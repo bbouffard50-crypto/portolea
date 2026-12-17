@@ -174,6 +174,14 @@
     return (D.np && D.np[code] && D.np[code][LANGUE.slice(0, 2)]) || D.zones[code] || '';
   }
   function pays(code) { return nomLocal(code) || D.zones[code] || code; }
+  /* Seuil ou écluse (D118) : la fenêtre d'accès autour de la pleine mer, calculée par le moteur, ou la consigne sans heures. */
+  function texteMaree(m) {
+    var ouvrage = m.type === 'ecluse' ? T('Écluse') : T('Seuil');
+    if (!m.debut) return m.sens === 'entree' ? T('{ouvrage} : entrez autour de la pleine mer (voir l’annuaire des marées).', { ouvrage: ouvrage })
+      : T('{ouvrage} : sortez autour de la pleine mer (voir l’annuaire des marées).', { ouvrage: ouvrage });
+    return T('{ouvrage} : passage de {debut} à {fin}, pleine mer à {pm} (marées calculées, indicatives).',
+      { ouvrage: ouvrage, debut: m.debut, fin: m.fin, pm: m.pm });
+  }
   function nomLieu(cle, lien) {
     var l = lieu(cle);
     return lien && l.u ? '<a href="' + esc(l.u) + '" target="_blank" rel="noopener">' + esc(court(cle)) + '</a>' : esc(court(cle));
@@ -566,7 +574,7 @@
   /* ---- brouillon : la saisie survit à la connexion et au rechargement ---- */
   var CHAMPS = ['depart', 'retour', 'quand', 'debut', 'fin', 'nuits', 'mois', 'type', 'longueur', 'tirant', 'style', 'heureDepart', 'heureRetour'];
   function brouillon() {
-    var b = { visites: visites, reglages: reglages, nuit: form.nuit.checked, exclure: form.exclureDifficiles.checked, heureChoisie: heureChoisie, retourChoisi: retourChoisi };
+    var b = { visites: visites, reglages: reglages, nuit: form.nuit.checked, exclure: form.exclureDifficiles.checked, echouage: form.echouage.checked, heureChoisie: heureChoisie, retourChoisi: retourChoisi };
     CHAMPS.forEach(function (c) { b[c] = form[c].value; });
     try { sessionStorage.setItem(CLE_BROUILLON, JSON.stringify(b)); } catch (e) { /* stockage refusé : tant pis */ }
   }
@@ -598,6 +606,7 @@
     CHAMPS.forEach(function (c) { if (b[c] != null && b[c] !== '') form[c].value = b[c]; });
     form.nuit.checked = b.nuit === true || b.nuit === 'utile' || b.nuit === 'voulue';
     form.exclureDifficiles.checked = !!b.exclure;
+    form.echouage.checked = !!b.echouage;
     visites = b.visites || []; reglages = b.reglages || {}; heureChoisie = !!b.heureChoisie;
     retourChoisi = b.retourChoisi != null ? !!b.retourChoisi : !!b.heureRetour && b.heureRetour !== '10:00';   // brouillon d'avant D066
     return true;
@@ -639,6 +648,7 @@
     d.bateau = { type: form.type.value, longueur: +form.longueur.value || 12.8, tirant: +form.tirant.value || 1.3 };
     // Un style de croisière fixe le rythme et le choix des escales ; le moteur compte un équipage expérimenté (D071).
     d.loue = true; d.niveau = 'confirme'; d.style = form.style.value; d.exclureDifficiles = form.exclureDifficiles.checked;
+    d.echouage = form.echouage.checked;   // D118 : mouillages qui assèchent
     d.nuit = form.nuit.checked ? 'utile' : 'non';
     d.heureDepart = form.heureDepart.value || '17:00'; d.heureRetour = form.heureRetour.value || '10:00';
     return d;
@@ -1078,8 +1088,10 @@
       var marge = f.coucher && f.type === 'navigation' ? (f.coucher - f.arrivee) / 3600000 : null;
       ajouter(heure(f.departLocal), ICONES[genre(f)], f.aube ? T('Appareillage, au lever du soleil') : T('Appareillage'),
         T('{distance} {allure}, {duree} de mer. Vent moyen de la saison : {secteur}, {force} nœuds.', { distance: capitale(milles(e.nm, e.nm < 10 ? 1 : 0)), allure: ALLURES[e.allure], duree: enJours(e.heures), secteur: secteur(e.vent.dir), force: nombre(e.vent.force, 0) }));
+      (f.marees || []).forEach(function (m) { if (m.sens === 'sortie') ajouter(m.debut ? heure(m.debut) + '–' + heure(m.fin) : '', 'waves', esc(nomLieu(m.lieu, true)), texteMaree(m)); });
       (f.ponts || []).forEach(function (p) { if (p.sens === 'sortie') ajouter(heure(heureLocale(p.heure, lieu(f.de))), 'flag', esc(p.nom), T('Ouverture du pont : on sort avec elle.')); });
       if (f.pause) ajouter(T('En route'), 'utensils', T('Pause déjeuner à {lieu}', { lieu: nomLieu(f.pause.lieu, true) }), T('Deux heures au mouillage, sur la route.'));
+      (f.marees || []).forEach(function (m) { if (m.sens === 'entree') ajouter(m.debut ? heure(m.debut) + '–' + heure(m.fin) : '', 'waves', esc(nomLieu(m.lieu, true)), texteMaree(m)); });
       (f.ponts || []).forEach(function (p) { if (p.sens === 'entree') ajouter(heure(heureLocale(p.heure, lieu(f.vers))), 'flag', esc(p.nom), T('Ouverture du pont : on entre avec elle.')); });
       // En traversée, l'arrivée se dit le jour où elle a lieu ; une route que le calcul fait au moteur sur plus d'un jour : le carburant.
       if (f.type === 'nuit_en_mer') ajouter('', 'moon', T('{duree} en mer', { duree: capitale(pluriel(nuitsMer, T('nuit'), T('nuits'))) }), T('Quarts et veille permanente. Atterrissage de jour {lieu}', { lieu: esc(a(court(f.vers))) })

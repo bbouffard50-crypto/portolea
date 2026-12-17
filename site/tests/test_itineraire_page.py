@@ -26,7 +26,7 @@ STYLES = (ICI.parent / "assets/itineraire.css").read_text(encoding="utf-8")
 class Page(unittest.TestCase):
     def test_adresse_et_scripts(self):
         self.assertEqual(PAGE["chemin"], "fr/itineraires/nouveau/index.html")  # la cible du bouton de l'accueil et de l'en-tête (D020, D039)
-        self.assertEqual(PAGE["scripts"][:4], ["site.js", "carte.js", "itineraire.js", "itineraire-page.js"])  # le moteur avant sa page ; l'envoi (D048) suit
+        self.assertEqual(PAGE["scripts"][:5], ["site.js", "carte.js", "maree.js", "itineraire.js", "itineraire-page.js"])  # marées (D118) et moteur avant sa page ; l'envoi (D048) suit
         self.assertTrue(set(PAGE["scripts"]) <= set(build.SCRIPTS))
         self.assertIn("<h1", HTML)
         self.assertLess(len(PAGE["description"]), 200)

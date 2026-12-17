@@ -31,7 +31,11 @@ LANGUES = {"anglais": ("EN", "Flag of the United Kingdom.svg"), "français": ("F
            "espagnol": ("ES", "Flag of Spain.svg"), "néerlandais": ("NL", "Flag of the Netherlands.svg"),
            # D114 : langues des nouveaux bassins qui ont un drapeau d'État (celui du pays, même fichier)
            "portugais": ("PT", "Flag of Portugal.svg"), "italien": ("IT", "Flag of Italy.svg"), "turc": ("TR", "Flag of Turkey.svg"),
-           "indonésien": ("ID", "Flag of Indonesia.svg")}
+           "indonésien": ("ID", "Flag of Indonesia.svg"),
+           # D122 : langues des pays des 600 escales OpenStreetMap (le drapeau du pays où elle est seule langue d'État)
+           "grec": ("GR", "Flag of Greece.svg"), "croate": ("HR", "Flag of Croatia.svg"), "slovène": ("SI", "Flag of Slovenia.svg"),
+           "albanais": ("AL", "Flag of Albania.svg"), "monténégrin": ("ME", "Flag of Montenegro.svg"), "maltais": ("MT", "Flag of Malta.svg"),
+           "malgache": ("MG", "Flag of Madagascar.svg"), "thaï": ("TH", "Flag of Thailand.svg"), "malais": ("MY", "Flag of Malaysia.svg")}
 
 
 def drapeau_actuel(element):

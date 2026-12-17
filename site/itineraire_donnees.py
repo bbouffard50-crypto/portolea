@@ -177,6 +177,21 @@ def escales_possibles(d, textes=None, fiches=None):
     return sortie
 
 
+def maree_escale(a):
+    """D118 : ce que le moteur sait de la marée d'une escale, d'après ses faits validés (fondateur ou fiche) :
+    « as » assèche (oui, partiel), « ac » [seuil ou ecluse, heures de part et d'autre de la pleine mer ou 0], « co » courant."""
+    if not a:
+        return {}
+    o = {}
+    if a.get("assechement") in ("oui", "partiel"):
+        o["as"] = a["assechement"]
+    if a.get("acces_maree") in ("seuil", "ecluse"):
+        o["ac"] = [a["acces_maree"], attributs_mouillage.fenetre_acces(a) or 0]
+    if a.get("courant") == "oui":
+        o["co"] = 1
+    return o
+
+
 def escale(lieu, noeud, url, a, score=None):
     """Une escale pour le moteur. Un port n'a pas d'attributs de mouillage : ni note ni filtre, il passe pour abrité."""
     e = {"k": lieu["ext_key"], "n": lieu["nom"], "t": TYPES[lieu["type"]], "p": lieu["zone_key"][:2], "z": lieu["zone_key"],
@@ -444,6 +459,8 @@ def construire(d, a_construire=None, rangs=None):
     if rangs is None:
         rangs = classement.calculer(d, {cle: scores.get(cle) for cle in fiches})
     classiques, deux_nuits, lieux, gardes = passages.classiques(), passages.classiques_deux_nuits(), [], []
+    import attributs_port
+    ports_fondateur, marees = attributs_port.corrections(), page_lieu.constantes_marees()  # D118 : faits validés des ports, constantes
     for x, a in possibles:
         cle = x["ext_key"]
         if cle not in fiches or cle not in d["chemins_lieux"]:
@@ -462,6 +479,9 @@ def construire(d, a_construire=None, rangs=None):
         cy = next((m for z, m in CYCLONES.items() if x["zone_key"] == z or x["zone_key"].startswith(z + "/")), None)
         if b["cle"] != donnees_site.bassin.DEFAUT:
             e["cy"] = cy or []  # mois de la saison cyclonique ([] : aucune) ; sans `cy`, celle des Antilles
+        e.update(maree_escale(a if a is not None else ports_fondateur.get(cle)))
+        if e.get("ac", [0, 0])[1] and cle in marees:  # fenêtre d'accès : le moteur calcule les pleines mers (maree.js)
+            e["mc"] = {k: marees[cle][k] for k in ("c", "z0")}
         if cle in classiques:
             e["cl"] = round(classiques[cle], 2)
         if cle in deux_nuits:

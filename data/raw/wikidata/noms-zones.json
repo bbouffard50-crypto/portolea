@@ -152,6 +152,29 @@
   },
   "wikidata": "Q7440521"
  },
+ "AL": {
+  "alias": [
+   "république d'Albanie",
+   "la république d’Albanie",
+   "Republic of Albania",
+   "Shqipërisë",
+   "People's Socialist Republic of Albania",
+   "People's Republic of Albania",
+   "Republika Popullore Socialiste e Shqiperise",
+   "Republika Popullore e Shqiperise"
+  ],
+  "libelles": {
+   "de": "Albanien",
+   "en": "Albania",
+   "es": "Albania",
+   "fr": "Albanie",
+   "it": "Albania",
+   "nl": "Albanië",
+   "pap": "Albania",
+   "pl": "Albania"
+  },
+  "wikidata": "Q222"
+ },
  "AS": {
   "alias": [
    "Territoire des Samoa américaines",
@@ -1298,6 +1321,65 @@
   },
   "wikidata": "Q26988"
  },
+ "CK/ile:Atiu": {
+  "alias": [
+   "Enuamanu",
+   "Wateeo",
+   "Vatiu",
+   "Atiu Island"
+  ],
+  "libelles": {
+   "de": "Atiu",
+   "en": "Atiu",
+   "es": "Atiu",
+   "fr": "Atiu",
+   "it": "Atiu",
+   "nl": "Atiu",
+   "pl": "Atiu"
+  },
+  "wikidata": "Q755982"
+ },
+ "CK/ile:Manihiki": {
+  "alias": [],
+  "libelles": {
+   "de": "Manihiki",
+   "en": "Manihiki",
+   "es": "Manihiki",
+   "fr": "Manihiki",
+   "it": "Manihiki",
+   "nl": "Manihiki",
+   "pl": "Manihiki"
+  },
+  "wikidata": "Q967796"
+ },
+ "CK/ile:Mauke": {
+  "alias": [
+   "Ma'uke"
+  ],
+  "libelles": {
+   "de": "Mauke",
+   "en": "Mauke",
+   "es": "Mauke",
+   "fr": "Mauke",
+   "it": "Mauke",
+   "nl": "Mauke",
+   "pl": "Mauke"
+  },
+  "wikidata": "Q511978"
+ },
+ "CK/ile:Mitiaro": {
+  "alias": [],
+  "libelles": {
+   "de": "Mitiaro",
+   "en": "Mitiaro",
+   "es": "Mitiaro",
+   "fr": "Mitiaro",
+   "it": "Mitiaro",
+   "nl": "Mitiaro",
+   "pl": "Mitiaro"
+  },
+  "wikidata": "Q596542"
+ },
  "CK/ile:Rarotonga": {
   "alias": [],
   "libelles": {
@@ -1760,6 +1842,38 @@
   },
   "wikidata": "Q5783"
  },
+ "ES/region:Asturies": {
+  "alias": [
+   "Principauté des Asturies",
+   "Principality of Asturias"
+  ],
+  "libelles": {
+   "de": "Asturien",
+   "en": "Asturias",
+   "es": "Asturias",
+   "fr": "Asturies",
+   "it": "Asturie",
+   "nl": "Asturië",
+   "pap": "Asturias",
+   "pl": "Asturia"
+  },
+  "wikidata": "Q3934"
+ },
+ "ES/region:Cantabrie": {
+  "alias": [
+   "The Mountain"
+  ],
+  "libelles": {
+   "de": "Kantabrien",
+   "en": "Cantabria",
+   "es": "Cantabria",
+   "fr": "Cantabrie",
+   "it": "Cantabria",
+   "nl": "Cantabrië",
+   "pl": "Kantabria"
+  },
+  "wikidata": "Q3946"
+ },
  "ES/region:Catalogne": {
   "alias": [
    "Catalonha",
@@ -2209,6 +2323,36 @@
   },
   "wikidata": "Q3593372"
  },
+ "FR/region:Normandie": {
+  "alias": [
+   "région normande",
+   "région Normandie",
+   "Normandy, France"
+  ],
+  "libelles": {
+   "de": "Normandie",
+   "en": "Normandy",
+   "es": "Normandía",
+   "fr": "Normandie",
+   "it": "Normandia",
+   "nl": "Normandië",
+   "pl": "Normandia"
+  },
+  "wikidata": "Q18677875"
+ },
+ "FR/region:Occitanie": {
+  "alias": [],
+  "libelles": {
+   "de": "Occitanie",
+   "en": "Occitanie Hôpitaux-Facultés",
+   "es": "Occitanie",
+   "fr": "Occitanie Hôpitaux-Facultés",
+   "it": "Occitanie",
+   "nl": "Occitanie",
+   "pl": "Occitanie"
+  },
+  "wikidata": "Q107290391"
+ },
  "FR/region:Provence-Alpes-Côte d’Azur": {
   "alias": [
    "région PACA",
@@ -2328,6 +2472,34 @@
   },
   "wikidata": "Q9679"
  },
+ "GB/region:Bournemouth, Christchurch et Poole": {
+  "alias": [],
+  "libelles": {
+   "de": "Bournemouth, Christchurch and Poole",
+   "en": "Bournemouth, Christchurch and Poole",
+   "fr": "Bournemouth, Christchurch et Poole",
+   "it": "Bournemouth, Christchurch and Poole",
+   "nl": "Bournemouth, Christchurch and Poole",
+   "pl": "Bournemouth, Christchurch and Poole"
+  },
+  "wikidata": "Q54366459"
+ },
+ "GB/region:Brighton and Hove": {
+  "alias": [
+   "City of Brighton and Hove",
+   "The City of Brighton and Hove"
+  ],
+  "libelles": {
+   "de": "Brighton and Hove",
+   "en": "Brighton and Hove",
+   "es": "Brighton & Hove",
+   "fr": "Brighton et Hove",
+   "it": "Brighton & Hove",
+   "nl": "Brighton and Hove",
+   "pl": "Brighton and Hove"
+  },
+  "wikidata": "Q1022488"
+ },
  "GB/region:Cornouailles": {
   "alias": [],
   "libelles": {
@@ -2353,6 +2525,19 @@
    "pl": "Devon"
   },
   "wikidata": "Q67393660"
+ },
+ "GB/region:East Sussex": {
+  "alias": [],
+  "libelles": {
+   "de": "East Sussex",
+   "en": "East Sussex",
+   "es": "Sussex Oriental",
+   "fr": "Sussex de l'Est",
+   "it": "East Sussex",
+   "nl": "East Sussex",
+   "pl": "East Sussex"
+  },
+  "wikidata": "Q23293"
  },
  "GB/region:Hampshire": {
   "alias": [
@@ -2446,6 +2631,37 @@
    "pl": "Grenada"
   },
   "wikidata": "Q769"
+ },
+ "GG": {
+  "alias": [
+   "bailliage de Guernesey",
+   "Great Britain Guernsey",
+   "Lisia"
+  ],
+  "libelles": {
+   "de": "Guernsey",
+   "en": "Guernsey",
+   "es": "Guernsey",
+   "fr": "Guernesey",
+   "it": "Guernsey",
+   "nl": "Guernsey",
+   "pl": "Guernsey"
+  },
+  "wikidata": "Q25230"
+ },
+ "GI": {
+  "alias": [],
+  "libelles": {
+   "de": "Gibraltar",
+   "en": "Gibraltar",
+   "es": "Gibraltar",
+   "fr": "Gibraltar",
+   "it": "Gibilterra",
+   "nl": "Gibraltar",
+   "pap": "Gibraltar",
+   "pl": "Gibraltar"
+  },
+  "wikidata": "Q1410"
  },
  "GP": {
   "alias": [
@@ -2586,6 +2802,133 @@
    "pl": "Petite Terre"
   },
   "wikidata": "Q292647"
+ },
+ "GR": {
+  "alias": [
+   "République hellénique",
+   "Hellenic Republic",
+   "Greek Republic",
+   "Hellas, Greece"
+  ],
+  "libelles": {
+   "de": "Griechenland",
+   "en": "Greece",
+   "es": "Grecia",
+   "fr": "Grèce",
+   "it": "Grecia",
+   "nl": "Griekenland",
+   "pap": "Gresia",
+   "pl": "Grecja"
+  },
+  "wikidata": "Q41"
+ },
+ "GR/region:Attique": {
+  "alias": [],
+  "libelles": {
+   "de": "Attika",
+   "en": "Attica",
+   "es": "Ática",
+   "fr": "Attique",
+   "it": "Attica",
+   "nl": "Attica",
+   "pl": "Attyka"
+  },
+  "wikidata": "Q122443"
+ },
+ "GR/region:Crète": {
+  "alias": [
+   "île de Crète",
+   "Candia"
+  ],
+  "libelles": {
+   "de": "Kreta",
+   "en": "Crete",
+   "es": "Creta",
+   "fr": "Crète",
+   "it": "Creta",
+   "nl": "Kreta",
+   "pl": "Kreta"
+  },
+  "wikidata": "Q34374"
+ },
+ "GR/region:Grèce-Occidentale": {
+  "alias": [
+   "Grèce de l'Ouest",
+   "West Greece Periphery",
+   "Western Greece"
+  ],
+  "libelles": {
+   "de": "Westgriechenland",
+   "en": "West Greece Region",
+   "es": "periferia de Grecia Occidental",
+   "fr": "Grèce-Occidentale",
+   "it": "Grecia Occidentale",
+   "nl": "West-Griekenland",
+   "pl": "Region Grecja Zachodnia"
+  },
+  "wikidata": "Q170291"
+ },
+ "GR/region:Épire": {
+  "alias": [
+   "Epirus Periphery",
+   "Ípeiros"
+  ],
+  "libelles": {
+   "de": "Epirus",
+   "en": "Epirus Region",
+   "es": "periferia de Epiro",
+   "fr": "Épire",
+   "it": "Epiro",
+   "nl": "Epirus",
+   "pl": "Epir"
+  },
+  "wikidata": "Q180484"
+ },
+ "HR": {
+  "alias": [
+   "la République de Croatie",
+   "Republic of Croatia"
+  ],
+  "libelles": {
+   "de": "Kroatien",
+   "en": "Croatia",
+   "es": "Croacia",
+   "fr": "Croatie",
+   "it": "Croazia",
+   "nl": "Kroatië",
+   "pap": "Kroatia",
+   "pl": "Chorwacja"
+  },
+  "wikidata": "Q224"
+ },
+ "HR/region:Comitat d'Istrie": {
+  "alias": [],
+  "libelles": {
+   "de": "Gespanschaft Istrien",
+   "en": "Istria County",
+   "es": "Istria",
+   "fr": "Comitat d'Istrie",
+   "it": "regione istriana",
+   "nl": "Istrië",
+   "pl": "Żupania istryjska"
+  },
+  "wikidata": "Q58268"
+ },
+ "HR/region:Comitat de Primorje-Gorski Kotar": {
+  "alias": [
+   "Primorsko-goranska županija",
+   "County of Primorje-Gorski Kotar"
+  ],
+  "libelles": {
+   "de": "Gespanschaft Primorje-Gorski kotar",
+   "en": "Primorje-Gorski Kotar County",
+   "es": "condado de Primorje-Gorski Kotar",
+   "fr": "Primorje-Gorski Kotar",
+   "it": "regione litoraneo-montana",
+   "nl": "Primorje-Gorski Kotar",
+   "pl": "Żupania primorsko-gorska"
+  },
+  "wikidata": "Q58071"
  },
  "HT": {
   "alias": [
@@ -2864,6 +3207,69 @@
   },
   "wikidata": "Q184469"
  },
+ "IE/region:Comté de Louth": {
+  "alias": [],
+  "libelles": {
+   "de": "County Louth",
+   "en": "County Louth",
+   "es": "condado de Louth",
+   "fr": "comté de Louth",
+   "it": "Louth",
+   "nl": "County Louth",
+   "pl": "Louth"
+  },
+  "wikidata": "Q183539"
+ },
+ "IE/region:Comté de Waterford": {
+  "alias": [
+   "Déise",
+   "Co Waterford",
+   "Port Láirge"
+  ],
+  "libelles": {
+   "de": "County Waterford",
+   "en": "County Waterford",
+   "es": "Waterford",
+   "fr": "comté de Waterford",
+   "it": "Waterford",
+   "nl": "County Waterford",
+   "pl": "Waterford"
+  },
+  "wikidata": "Q184594"
+ },
+ "IE/region:Comté de Wexford": {
+  "alias": [
+   "Co Wexford",
+   "Loch Garman"
+  ],
+  "libelles": {
+   "de": "County Wexford",
+   "en": "County Wexford",
+   "es": "Condado de Wexford",
+   "fr": "Wexford",
+   "it": "Wexford",
+   "nl": "County Wexford",
+   "pl": "Wexford"
+  },
+  "wikidata": "Q184599"
+ },
+ "IE/region:Comté de Wicklow": {
+  "alias": [
+   "Wiclow",
+   "Co Wicklow",
+   "Cill Mhantáin"
+  ],
+  "libelles": {
+   "de": "County Wicklow",
+   "en": "County Wicklow",
+   "es": "Condado de Wicklow",
+   "fr": "comté de Wicklow",
+   "it": "Wicklow",
+   "nl": "County Wicklow",
+   "pl": "Wicklow"
+  },
+  "wikidata": "Q182591"
+ },
  "IT": {
   "alias": [
    "République italienne",
@@ -2882,6 +3288,22 @@
    "pl": "Włochy"
   },
   "wikidata": "Q38"
+ },
+ "IT/region:Abruzzes": {
+  "alias": [
+   "Abruzzo region",
+   "Abruzzi"
+  ],
+  "libelles": {
+   "de": "Abruzzen",
+   "en": "Abruzzo",
+   "es": "Abruzos",
+   "fr": "Abruzzes",
+   "it": "Abruzzo",
+   "nl": "Abruzzen",
+   "pl": "Abruzja"
+  },
+  "wikidata": "Q1284"
  },
  "IT/region:Campanie": {
   "alias": [
@@ -3011,6 +3433,54 @@
   },
   "wikidata": "Q1085906"
  },
+ "IT/region:Ligurie": {
+  "alias": [],
+  "libelles": {
+   "de": "Ligurien",
+   "en": "Liguria",
+   "es": "Liguria",
+   "fr": "Ligurie",
+   "it": "Liguria",
+   "nl": "Ligurië",
+   "pap": "Liguria",
+   "pl": "Liguria"
+  },
+  "wikidata": "Q1256"
+ },
+ "IT/region:Sardaigne": {
+  "alias": [
+   "Région autonome de Sardaigne",
+   "Région autonome de la Sardaigne",
+   "Autonomous Region of Sardinia",
+   "Sardinia, Italy",
+   "Sardigna",
+   "Sardinian Autonomous Region"
+  ],
+  "libelles": {
+   "de": "Sardinien",
+   "en": "Sardinia",
+   "es": "Cerdeña",
+   "fr": "Sardaigne",
+   "it": "Sardegna",
+   "nl": "Sardinië",
+   "pap": "Sardegna",
+   "pl": "Sardynia"
+  },
+  "wikidata": "Q1462"
+ },
+ "IT/region:Sicile": {
+  "alias": [],
+  "libelles": {
+   "de": "Sizilien",
+   "en": "Sicily",
+   "es": "Sicilia",
+   "fr": "Sicile",
+   "it": "Sicilia",
+   "nl": "Sicilië",
+   "pl": "Sycylia"
+  },
+  "wikidata": "Q1460"
+ },
  "IT/region:Toscane": {
   "alias": [],
   "libelles": {
@@ -3079,6 +3549,19 @@
    "pl": "Elba"
   },
   "wikidata": "Q45328"
+ },
+ "JE": {
+  "alias": [
+   "bailliage de Jersey",
+   "Balliwick of Jersey",
+   "Bailliage de Jèrri",
+   "Jèrri"
+  ],
+  "libelles": {
+   "en": "Jersey",
+   "fr": "Jersey"
+  },
+  "wikidata": "Q785"
  },
  "JM": {
   "alias": [
@@ -3333,6 +3816,51 @@
   },
   "wikidata": "Q854"
  },
+ "LK/region:Province de l'Ouest": {
+  "alias": [
+   "Western Province, Sri Lanka"
+  ],
+  "libelles": {
+   "de": "Westprovinz",
+   "en": "Western Province",
+   "es": "Provincia del Oeste",
+   "fr": "Province de l'Ouest",
+   "it": "provincia Occidentale",
+   "nl": "Westelijke Provincie",
+   "pl": "Prowincja Zachodnia"
+  },
+  "wikidata": "Q856686"
+ },
+ "LK/region:Province du Nord": {
+  "alias": [
+   "Northern Province, Sri Lanka"
+  ],
+  "libelles": {
+   "de": "Nordprovinz",
+   "en": "Northern Province",
+   "es": "Provincia del Norte",
+   "fr": "Province du Nord",
+   "it": "provincia Settentrionale",
+   "nl": "Noordelijke Provincie",
+   "pl": "Prowincja Północna"
+  },
+  "wikidata": "Q598745"
+ },
+ "LK/region:Province du Sud": {
+  "alias": [
+   "Southern Province, Sri Lanka"
+  ],
+  "libelles": {
+   "de": "Südprovinz",
+   "en": "Southern Province",
+   "es": "Provincia del Sur",
+   "fr": "Province du Sud",
+   "it": "provincia Meridionale",
+   "nl": "Zuidelijke Provincie",
+   "pl": "Prowincja Południowa"
+  },
+  "wikidata": "Q876308"
+ },
  "MA": {
   "alias": [
    "Royaume du Maroc",
@@ -3447,6 +3975,46 @@
   },
   "wikidata": "Q19951300"
  },
+ "MC": {
+  "alias": [
+   "Principauté de Monaco",
+   "Fort-Hercule",
+   "la Principauté de Monaco",
+   "Principatu de Mu̍negu",
+   "Principality of Monaco",
+   "Principality and Diocese of Monaco",
+   "Mùnegu"
+  ],
+  "libelles": {
+   "de": "Monaco",
+   "en": "Monaco",
+   "es": "Mónaco",
+   "fr": "Monaco",
+   "it": "Principato di Monaco",
+   "nl": "Monaco",
+   "pap": "Monaco",
+   "pl": "Monako"
+  },
+  "wikidata": "Q235"
+ },
+ "ME": {
+  "alias": [
+   "le Monténégro",
+   "Republic of Montenegro",
+   "Cernogoria"
+  ],
+  "libelles": {
+   "de": "Montenegro",
+   "en": "Montenegro",
+   "es": "Montenegro",
+   "fr": "Monténégro",
+   "it": "Montenegro",
+   "nl": "Montenegro",
+   "pap": "Montenegro",
+   "pl": "Czarnogóra"
+  },
+  "wikidata": "Q236"
+ },
  "MF": {
   "alias": [
    "Saint-Martin (Antilles françaises)",
@@ -3526,6 +4094,52 @@
   },
   "wikidata": "Q21427420"
  },
+ "MG": {
+  "alias": [
+   "la république de Madagascar",
+   "république de Madagascar",
+   "Republic of Madagascar",
+   "Malagaskar",
+   "Malagascar"
+  ],
+  "libelles": {
+   "de": "Madagaskar",
+   "en": "Madagascar",
+   "es": "Madagascar",
+   "fr": "Madagascar",
+   "it": "Madagascar",
+   "nl": "Madagaskar",
+   "pap": "Madagascar",
+   "pl": "Madagaskar"
+  },
+  "wikidata": "Q1019"
+ },
+ "MG/region:Atsimo-Andrefana": {
+  "alias": [],
+  "libelles": {
+   "de": "Atsimo-Andrefana",
+   "en": "Atsimo-Andrefana",
+   "es": "Región de Atsimo-Andrefana",
+   "fr": "Atsimo-Andrefana",
+   "it": "regione di Atsimo-Andrefana",
+   "nl": "Atsimo-Andrefana",
+   "pl": "Atsimo-Andrefana"
+  },
+  "wikidata": "Q757781"
+ },
+ "MG/region:Atsimo-Atsinanana": {
+  "alias": [],
+  "libelles": {
+   "de": "Atsimo-Atsinanana",
+   "en": "Atsimo-Atsinanana",
+   "es": "Región de Atsimo-Atsinanana",
+   "fr": "Atsimo-Atsinanana",
+   "it": "regione di Atsimo-Atsinanana",
+   "nl": "Atsimo-Atsinanana",
+   "pl": "Atsimo-Atsinanana"
+  },
+  "wikidata": "Q757782"
+ },
  "MQ": {
   "alias": [
    "Iguanacaera",
@@ -3591,6 +4205,23 @@
   },
   "wikidata": "Q13353"
  },
+ "MT": {
+  "alias": [
+   "la République de Malte",
+   "Republic of Malta"
+  ],
+  "libelles": {
+   "de": "Malta",
+   "en": "Malta",
+   "es": "Malta",
+   "fr": "Malte",
+   "it": "Malta",
+   "nl": "Malta",
+   "pap": "Malta",
+   "pl": "Malta"
+  },
+  "wikidata": "Q233"
+ },
  "MU": {
   "alias": [
    "République de Maurice",
@@ -3647,6 +4278,31 @@
   },
   "wikidata": "Q826"
  },
+ "MV/archipel:Atoll Felidhu": {
+  "alias": [],
+  "libelles": {
+   "de": "Felidhu-Atoll",
+   "en": "Felidhu Atoll",
+   "fr": "Atoll Felidhu",
+   "nl": "Felidhu-atol"
+  },
+  "wikidata": "Q5265227"
+ },
+ "MV/archipel:Atoll Nilandhe Sud": {
+  "alias": [
+   "Nilandhe du Sud"
+  ],
+  "libelles": {
+   "de": "Dhaalu",
+   "en": "Dhaalu Atoll",
+   "es": "Atolón Dhaalu",
+   "fr": "Atoll Nilandhe Sud",
+   "it": "Atollo Dhaalu",
+   "nl": "Dhaalu-atol",
+   "pl": "Dhaalu"
+  },
+  "wikidata": "Q2290784"
+ },
  "MV/archipel:Atoll de Malé Nord": {
   "alias": [],
   "libelles": {
@@ -3656,6 +4312,51 @@
    "nl": "Noordelijke Malé-atol"
   },
   "wikidata": "Q957950"
+ },
+ "MV/archipel:Hadhdhunmathi": {
+  "alias": [],
+  "libelles": {
+   "de": "Haddhunmathi-Atoll",
+   "en": "Haddhunmathi Atoll",
+   "nl": "Haddhunmathi-atol"
+  },
+  "wikidata": "Q1890425"
+ },
+ "MY": {
+  "alias": [
+   "Fédération de Malaisie",
+   "Fédération malaise",
+   "Federation of Malaysia",
+   "Malaysia Federation"
+  ],
+  "libelles": {
+   "de": "Malaysia",
+   "en": "Malaysia",
+   "es": "Malasia",
+   "fr": "Malaisie",
+   "it": "Malaysia",
+   "nl": "Maleisië",
+   "pap": "Malaysia",
+   "pl": "Malezja"
+  },
+  "wikidata": "Q833"
+ },
+ "MY/ile:Langkawi": {
+  "alias": [
+   "Langkawi Island",
+   "Langkawi Islands",
+   "Langkawi, the Jewel of Kedah"
+  ],
+  "libelles": {
+   "de": "Pulau Langkawi",
+   "en": "Langkawi",
+   "es": "Archipiélago Langkawi",
+   "fr": "Langkawi",
+   "it": "Langkawi",
+   "nl": "Langkawi",
+   "pl": "Langkawi"
+  },
+  "wikidata": "Q273303"
  },
  "NC": {
   "alias": [
@@ -3692,6 +4393,45 @@
   },
   "wikidata": "Q292500"
  },
+ "NC/region:Province Nord": {
+  "alias": [],
+  "libelles": {
+   "de": "Nordprovinz",
+   "en": "North Province",
+   "es": "Provincia Norte",
+   "fr": "province Nord",
+   "it": "Provincia Nord",
+   "nl": "Province Nord",
+   "pl": "Prowincja Północna"
+  },
+  "wikidata": "Q1612920"
+ },
+ "NC/region:Province Sud": {
+  "alias": [],
+  "libelles": {
+   "de": "Südprovinz",
+   "en": "South Province",
+   "es": "Provincia Sur",
+   "fr": "Province Sud",
+   "it": "Provincia Sud",
+   "nl": "Province Sud",
+   "pl": "Prowincja Południowa"
+  },
+  "wikidata": "Q965632"
+ },
+ "NC/region:Province des îles Loyauté": {
+  "alias": [],
+  "libelles": {
+   "de": "Provinz Loyalitätsinseln",
+   "en": "Loyalty Islands Province",
+   "es": "Provincia de Islas de la Lealtad",
+   "fr": "province des îles Loyauté",
+   "it": "Isola della Lealtà",
+   "nl": "Loyaliteitseilanden",
+   "pl": "Wyspy Lojalności"
+  },
+  "wikidata": "Q18655787"
+ },
  "NU": {
   "alias": [
    "Nioué",
@@ -3707,6 +4447,95 @@
    "pl": "Niue"
   },
   "wikidata": "Q34020"
+ },
+ "NZ": {
+  "alias": [
+   "Dominion of New Zealand",
+   "Aotearoa New Zealand"
+  ],
+  "libelles": {
+   "de": "Neuseeland",
+   "en": "New Zealand",
+   "es": "Nueva Zelanda",
+   "fr": "Nouvelle-Zélande",
+   "it": "Nuova Zelanda",
+   "nl": "Nieuw-Zeeland",
+   "pap": "Nueva Zelandia",
+   "pl": "Nowa Zelandia"
+  },
+  "wikidata": "Q664"
+ },
+ "NZ/region:Auckland": {
+  "alias": [
+   "Auckland City",
+   "District d'Auckland",
+   "Auckland, New Zealand"
+  ],
+  "libelles": {
+   "de": "Auckland",
+   "en": "Auckland",
+   "es": "Auckland",
+   "fr": "Auckland",
+   "it": "Auckland",
+   "nl": "Auckland",
+   "pl": "Auckland"
+  },
+  "wikidata": "Q37100"
+ },
+ "NZ/region:Nelson": {
+  "alias": [
+   "Nelson District",
+   "District de Nelson",
+   "Nelson City",
+   "Nelson, New Zealand"
+  ],
+  "libelles": {
+   "de": "Nelson",
+   "en": "Nelson",
+   "es": "Nelson",
+   "fr": "Nelson",
+   "it": "Nelson",
+   "nl": "Nelson",
+   "pl": "Nelson"
+  },
+  "wikidata": "Q206687"
+ },
+ "NZ/region:Northland": {
+  "alias": [
+   "région du Northland"
+  ],
+  "libelles": {
+   "de": "Northland",
+   "en": "Northland Region",
+   "es": "Northland",
+   "fr": "Northland",
+   "it": "Northland",
+   "nl": "Northland",
+   "pl": "Northland"
+  },
+  "wikidata": "Q59596"
+ },
+ "NZ/region:Wellington": {
+  "alias": [
+   "Ville de Wellington",
+   "District de Wellington",
+   "Te Whanganui-a-Tara",
+   "Pōneke",
+   "Te Whanga-nui-a-Tara",
+   "Wellington, New Zealand",
+   "Wellington, NZ",
+   "Wellington metropolitan area"
+  ],
+  "libelles": {
+   "de": "Wellington",
+   "en": "Wellington",
+   "es": "Wellington",
+   "fr": "Wellington",
+   "it": "Wellington",
+   "nl": "Wellington",
+   "pl": "Wellington"
+  },
+  "wikidata": "Q23661"
  },
  "PA": {
   "alias": [
@@ -3818,6 +4647,44 @@
    "nl": "Ustupo"
   },
   "wikidata": "Q3254645"
+ },
+ "PF": {
+  "alias": [
+   "French Oceania",
+   "French Settlements in Oceania",
+   "French Establishments in Oceania",
+   "Territory of French Polynesia"
+  ],
+  "libelles": {
+   "de": "Französisch-Polynesien",
+   "en": "French Polynesia",
+   "es": "Polinesia Francesa",
+   "fr": "Polynésie française",
+   "it": "Polinesia francese",
+   "nl": "Frans-Polynesië",
+   "pl": "Polinezja Francuska"
+  },
+  "wikidata": "Q30971"
+ },
+ "PF/archipel:Îles Marquises": {
+  "alias": [
+   "Marquises",
+   "archipel des Marquises",
+   "Tefenuaenata",
+   "Te Henua Ènata",
+   "Te Fenua Enata",
+   "Marquesas"
+  ],
+  "libelles": {
+   "de": "Marquesas-Inseln",
+   "en": "Marquesas Islands",
+   "es": "islas Marquesas",
+   "fr": "îles Marquises",
+   "it": "Isole Marchesi",
+   "nl": "Marquesaseilanden",
+   "pl": "Markizy"
+  },
+  "wikidata": "Q172697"
  },
  "PG": {
   "alias": [
@@ -4422,6 +5289,26 @@
   },
   "wikidata": "Q581819"
  },
+ "SI": {
+  "alias": [
+   "République de Slovénie",
+   "la République de Slovénie",
+   "Carniole",
+   "Slovenija",
+   "Republic of Slovenia"
+  ],
+  "libelles": {
+   "de": "Slowenien",
+   "en": "Slovenia",
+   "es": "Eslovenia",
+   "fr": "Slovénie",
+   "it": "Slovenia",
+   "nl": "Slovenië",
+   "pap": "Slovenia",
+   "pl": "Słowenia"
+  },
+  "wikidata": "Q215"
+ },
  "SX": {
   "alias": [
    "État de Saint Martin",
@@ -4668,6 +5555,46 @@
   },
   "wikidata": "Q426843"
  },
+ "TH": {
+  "alias": [
+   "Royaume de Thaïlande",
+   "Thaïl",
+   "Kingdom of Thailand",
+   "Kingdom of Siam",
+   "The Kingdom of Thailand",
+   "The Kingdom of Siam",
+   "Thai"
+  ],
+  "libelles": {
+   "de": "Thailand",
+   "en": "Thailand",
+   "es": "Tailandia",
+   "fr": "Thaïlande",
+   "it": "Tailandia",
+   "nl": "Thailand",
+   "pap": "Thailand",
+   "pl": "Tajlandia"
+  },
+  "wikidata": "Q869"
+ },
+ "TH/region:Phuket": {
+  "alias": [
+   "Salanga",
+   "Djonkseylon",
+   "province de Phuket",
+   "Phuket Province"
+  ],
+  "libelles": {
+   "de": "Phuket",
+   "en": "Phuket",
+   "es": "Provincia de Phuket",
+   "fr": "Phuket",
+   "it": "provincia di Phuket",
+   "nl": "Changwat Phuket",
+   "pl": "Prowincja Phuket"
+  },
+  "wikidata": "Q182565"
+ },
  "TO": {
   "alias": [
    "Royaume des Tonga",
@@ -4686,6 +5613,19 @@
    "pl": "Tonga"
   },
   "wikidata": "Q678"
+ },
+ "TO/archipel:Haʻapai": {
+  "alias": [
+   "Ha'apai district",
+   "Ha'apai"
+  ],
+  "libelles": {
+   "de": "Haʻapai",
+   "en": "Haʻapai district",
+   "es": "Haʻapai",
+   "fr": "Haʻapai"
+  },
+  "wikidata": "Q4494291"
  },
  "TO/archipel:Vavaʻu": {
   "alias": [],
@@ -4760,6 +5700,22 @@
    "pl": "Muğla"
   },
   "wikidata": "Q123934"
+ },
+ "TR/region:İzmir": {
+  "alias": [
+   "Smyrne",
+   "Smyrna"
+  ],
+  "libelles": {
+   "de": "Izmir",
+   "en": "İzmir",
+   "es": "Esmirna",
+   "fr": "Izmir",
+   "it": "Smirne",
+   "nl": "İzmir",
+   "pl": "Izmir"
+  },
+  "wikidata": "Q35997"
  },
  "TT": {
   "alias": [
@@ -4855,6 +5811,53 @@
    "pl": "Tobago"
   },
   "wikidata": "Q185111"
+ },
+ "TZ": {
+  "alias": [
+   "république unie de Tanzanie",
+   "la république unie de Tanzanie",
+   "United Republic of Tanzania",
+   "United Republic of Tanganyika and Zanzibar",
+   "Tanzania, United Republic of"
+  ],
+  "libelles": {
+   "de": "Tansania",
+   "en": "Tanzania",
+   "es": "Tanzania",
+   "fr": "Tanzanie",
+   "it": "Tanzania",
+   "nl": "Tanzania",
+   "pap": "Tanzania",
+   "pl": "Tanzania"
+  },
+  "wikidata": "Q924"
+ },
+ "TZ/region:Dar es Salaam": {
+  "alias": [],
+  "libelles": {
+   "de": "Daressalam",
+   "en": "Dar es Salaam",
+   "es": "Dar es-Salaam",
+   "fr": "Dar es Salam",
+   "it": "Dar es Salaam",
+   "nl": "Dar es Salaam",
+   "pap": "Dar Es Salaam",
+   "pl": "Dar es Salaam"
+  },
+  "wikidata": "Q1960"
+ },
+ "TZ/region:Tanga": {
+  "alias": [],
+  "libelles": {
+   "de": "Tanga",
+   "en": "Tanga",
+   "es": "Tanga",
+   "fr": "Tanga",
+   "it": "Tanga",
+   "nl": "Tanga",
+   "pl": "Tanga"
+  },
+  "wikidata": "Q152902"
  },
  "UM": {
   "alias": [
@@ -5944,6 +6947,36 @@
    "pl": "Éfaté"
   },
   "wikidata": "Q266594"
+ },
+ "VU/region:Malampa": {
+  "alias": [
+   "Malampa Province"
+  ],
+  "libelles": {
+   "de": "Malampa",
+   "en": "Malampa",
+   "es": "Malampa",
+   "fr": "Malampa",
+   "it": "Malampa",
+   "nl": "Malampa",
+   "pl": "Malampa"
+  },
+  "wikidata": "Q740656"
+ },
+ "VU/region:Taféa": {
+  "alias": [
+   "Tafea Province"
+  ],
+  "libelles": {
+   "de": "Tafea",
+   "en": "Tafea",
+   "es": "Tafea",
+   "fr": "Taféa",
+   "it": "Tafea",
+   "nl": "Tafea",
+   "pl": "Tafea"
+  },
+  "wikidata": "Q576417"
  },
  "WS": {
   "alias": [

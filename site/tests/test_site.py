@@ -173,7 +173,7 @@ class Chemins(unittest.TestCase):
 
 
 # Pages de Portolea sur les réseaux (pied de page) : seuls liens sortants hors crédits ; pas une source citée (D036).
-RESEAUX = ("https://www.linkedin.com/company/portolea/", "https://www.facebook.com/portolea")
+RESEAUX = ("https://www.linkedin.com/company/portolea/", "https://www.facebook.com/portolea", "https://www.youtube.com/@portolea")
 
 
 def photo_du_fondateur(img):
@@ -1171,13 +1171,16 @@ class Carte(unittest.TestCase):
         self.assertEqual({(u, z["n"]) for u, z in loin.items()},
                          {("/fr/royaume-uni/", "Royaume-Uni"), ("/fr/irlande/", "Irlande"), ("/fr/france/bretagne/", "Bretagne"),
                           ("/fr/espagne/galice/", "Galice"), ("/fr/portugal/", "Portugal"), ("/fr/portugal/acores/", "Açores"),
-                          ("/fr/espagne/iles-canaries/", "Îles Canaries"), ("/fr/maroc/", "Maroc atlantique"), ("/fr/cap-vert/", "Cap-Vert")})
+                          ("/fr/espagne/iles-canaries/", "Îles Canaries"), ("/fr/maroc/", "Maroc atlantique"), ("/fr/cap-vert/", "Cap-Vert"),
+                          ("/fr/guernesey/", "Guernesey"), ("/fr/jersey/", "Jersey"), ("/fr/france/", "Côte atlantique française"),
+                          ("/fr/espagne/", "Côte cantabrique"), ("/fr/portugal/madere/", "Madère")})  # D122
         self.assertEqual(loin["/fr/france/bretagne/"]["nv"], "seul")  # nommée de loin comme un pays, de près comme une île
         self.assertTrue(36.9 < loin["/fr/portugal/"]["ce"][0] < 42 and -10 < loin["/fr/portugal/"]["ce"][1] < -7, loin["/fr/portugal/"])  # le continent, pas l'océan
         self.assertEqual([z["n"] for z in atlantique if z["u"] == "/fr/portugal/algarve/"], ["Algarve"])  # les régions du Portugal, de près
         mediterranee = json.loads(FICHIERS["assets/zones-mediterranee.json"])
         self.assertEqual({z["n"] for z in mediterranee if z["nv"] in ("pays", "seul")},
-                         {"Corse", "Provence-Alpes-Côte d’Azur", "Espagne méditerranéenne", "Îles Baléares", "Italie tyrrhénienne", "Turquie", "Maroc méditerranéen"})
+                         {"Corse", "Provence-Alpes-Côte d’Azur", "Espagne méditerranéenne", "Îles Baléares", "Italie tyrrhénienne", "Turquie", "Maroc méditerranéen",
+                          "Sardaigne et Sicile", "Monaco", "Gibraltar", "Malte", "Slovénie", "Croatie", "Monténégro", "Albanie", "Grèce"})  # D122
         en = json.loads(FICHIERS["assets/zones.en.json"])
         self.assertEqual([z["u"] for z in en if z["n"] == "Grenada"], ["/en/grenada/", "/en/grenada/"])
         self.assertNotIn("/fr/", FICHIERS["assets/zones.en.json"])
@@ -1265,9 +1268,9 @@ class PagesFixes(unittest.TestCase):
         self.assertIn('href="/fr/contact/"', page)
         self.assertIn('href="/fr/credits/"', page)
         self.assertEqual(re.findall(r'src="/assets/photos-fondateur/fondateur-\d\.webp"', page), ['src="/assets/photos-fondateur/fondateur-2.webp"'])  # une seule photo
-        self.assertNotIn("youtube.com", page)  # vidéos retirées de la page
+        self.assertEqual(re.findall(r'href="(https://www\.youtube\.com/[^"]+)"', page), [RESEAUX[2]] * 2)  # vidéos retirées : seule la chaîne Portolea
         self.assertIn('<ul class="s-pied__reseaux i-reseaux" aria-label="Suivre Portolea">', page)
-        for reseau in ("https://www.linkedin.com/company/portolea/", "https://www.facebook.com/portolea"):
+        for reseau in RESEAUX:
             self.assertEqual(page.count(f'href="{reseau}"'), 2)  # bloc « Prenez part » + pied de page
         chiffres = dict(re.findall(r"<dt>([^<]+)</dt><dd>(\d+)</dd>", page))
         self.assertEqual(set(chiffres), {"fiches d’escale", "pays et territoires", "photos créditées", "vidéos"})
@@ -1463,7 +1466,8 @@ class Recherche(unittest.TestCase):
             self.assertIn(z["p"], drapeaux)
             self.assertGreater(z["m"] + z["po"], 0)
             self.assertTrue(z["mo"] and len(z["mo"]) <= 45, z["mo"])
-            self.assertTrue(set(z["lg"]) <= {"EN", "FR", "ES", "NL", "PT", "IT", "TR", "ID"} and set(z["lg"]) <= drapeaux, z)  # D114
+            self.assertTrue(set(z["lg"]) <= {"EN", "FR", "ES", "NL", "PT", "IT", "TR", "ID", "GR", "HR", "SI", "AL", "ME", "MT", "MG", "TH", "MY"}
+                            and set(z["lg"]) <= drapeaux, z)  # D114, D122
         dominique = zones["/fr/dominique/"]
         self.assertEqual((dominique["p"], dominique.get("cp"), dominique["lg"], dominique["mo"], dominique["nv"]),
                          ("DM", None, ["EN"], "Dollar EC (XCD)", "seul"))  # l'île partage la page du pays
@@ -1582,7 +1586,7 @@ class FichesAuto(unittest.TestCase):
         return FICHIERS[D["chemins_lieux"][lieu["ext_key"]].strip("/") + "/index.html"]
 
     def test_une_page_par_escale(self):
-        self.assertEqual(len(self.ESCALES), 990)  # 184 escales de l'Atlantique, de la Méditerranée élargie, de l'océan Indien et du Pacifique (D112, 15/12) ; 13 escales de San Blas, Panama (D110, 15/12) ; Clifton – Bougainvilla Dock (Union Island) ajouté (15/12) ; 39 escales de Corse et de la Côte d'Azur (D109, 15/12) ; doublon OSM de Marina Casa de Campo archivé, Tyrell Bay Marina placée (13/12) ; 48 îles sans escale pourvues (D084, 03/12) ; The Baths (Virgin Gorda) ajoutée (D084, 03/12) ; osm/w375459494 archivé par le fondateur dans l'admin en ligne (28/11) ; lieux archivés par le fondateur dans l'admin (27/11, Guadeloupe surtout, Sainte-Luce) ; Privateer Bay (Norman Island) ajoutée par le fondateur (26/11) ; D047 (25/11) ; Anse Mabouyas retirée (interdit), Tobago Cays, Palm Island et PSV en mouillages (25/11) : repères de baie requalifiés, escales OpenStreetMap ; 292 la veille ; Salt Whistle Bay et Petite Martinique placées (D040)
+        self.assertEqual(len(self.ESCALES), 1577)  # 587 escales OpenStreetMap validées par le fondateur (D122, 16/12) ; 184 escales de l'Atlantique, de la Méditerranée élargie, de l'océan Indien et du Pacifique (D112, 15/12) ; 13 escales de San Blas, Panama (D110, 15/12) ; Clifton – Bougainvilla Dock (Union Island) ajouté (15/12) ; 39 escales de Corse et de la Côte d'Azur (D109, 15/12) ; doublon OSM de Marina Casa de Campo archivé, Tyrell Bay Marina placée (13/12) ; 48 îles sans escale pourvues (D084, 03/12) ; The Baths (Virgin Gorda) ajoutée (D084, 03/12) ; osm/w375459494 archivé par le fondateur dans l'admin en ligne (28/11) ; lieux archivés par le fondateur dans l'admin (27/11, Guadeloupe surtout, Sainte-Luce) ; Privateer Bay (Norman Island) ajoutée par le fondateur (26/11) ; D047 (25/11) ; Anse Mabouyas retirée (interdit), Tobago Cays, Palm Island et PSV en mouillages (25/11) : repères de baie requalifiés, escales OpenStreetMap ; 292 la veille ; Salt Whistle Bay et Petite Martinique placées (D040)
         for lieu in self.ESCALES:
             self.assertIn(D["chemins_lieux"][lieu["ext_key"]].strip("/") + "/index.html", FICHIERS)
 
