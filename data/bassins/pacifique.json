@@ -25,7 +25,7 @@
     {"nom": "Hawaï", "texte": "Oahu et Kauai : le carrefour du Pacifique Nord, alizé de nord-est, ports d’État et quelques baies ouvertes.", "zones": ["US/region:Hawaï"]}
   ],
   "exemples": [],
-  "destinations_accueil": [],
+  "destinations_accueil": ["NC", "FJ"],
   "textes": {
     "preparer": "Alizés et saison des cyclones de novembre à avril, grandes traversées, formalités d’entrée île par île et quarantaine australienne",
     "abri_tempete": "Abri cyclonique",

@@ -23,6 +23,7 @@ COUVERTURES = ICI / "contenu/itineraire-couvertures.json"  # photos jugées à l
 PORTRAIT = ICI / "assets/photos-fondateur/fondateur-2.webp"  # celui de qui-sommes-nous, licence Portolea
 ILLUSTRATIONS = ICI / "contenu/illustrations"  # etl/illustrations.py : images générées par IA ou photos du fondateur, index.json
 TOPS = 5  # mouillages les mieux notés du bassin montrés en cartes
+CARTES = 8  # destinations en cartes-photo, prises tour à tour dans chaque bassin publié (17/12)
 TAILLES = {"grande": "(min-width: 900px) 440px, 100vw", "petite": "(min-width: 900px) 216px, 50vw",
            "carte": "(min-width: 900px) 270px, 72vw", "fiche": "(min-width: 900px) 460px, 100vw",
            "plein": "100vw"}  # une seule illustration : le héros en plein cadre
@@ -40,7 +41,7 @@ def lire(chemin):
 
 def bloc_regions(d):
     """L'annuaire du bassin (/fr/<bassin>/, page_zone) : chaque région de donnees.REGIONS, sa présentation et ses destinations
-    en pilules comptées. L'accueil ne l'affiche plus (D060) : il garde l'index « Par région » sans texte ni compteur."""
+    en pilules comptées. L'accueil ne l'affiche plus (D060) : il garde l'index « Toutes les destinations » sans texte ni compteur."""
     o = []
     for region, texte, destinations in donnees.destinations(d):
         liens = "".join(
@@ -185,13 +186,23 @@ def bloc_heros(d, c, P, apercu, sauf):
     return "".join(o), (f"/assets/photos/{ids[0]}" if ids else None), [480, 960], TAILLES["grande"]
 
 
-def bloc_destinations(d, c, P, apercu, sauf):
-    """Une carte-photo par destination de donnees.DESTINATIONS_ACCUEIL : nom, mouillages et ports, photo choisie ou celle du
-    mouillage le mieux classé de la zone. Le nom et les nombres sont des blocs à part (traduction stable)."""
+def destinations_accueil(vues):
+    """[(vue du bassin, clé de zone)] : les destinations_accueil de chaque bassin publié, prises tour à tour (la 1re de chaque
+    bassin, puis la 2e…), CARTES au plus. Retour du fondateur 17/12 : l'accueil ne met plus en avant les seules Antilles."""
+    o, rang = [], 0
+    while len(o) < CARTES and any(rang < len(v["bassin"]["destinations_accueil"]) for v in vues):
+        o += [(v, v["bassin"]["destinations_accueil"][rang]) for v in vues if rang < len(v["bassin"]["destinations_accueil"])]
+        rang += 1
+    return o[:CARTES]
+
+
+def bloc_destinations(d, c, P, apercu, sauf, vues):
+    """Une carte-photo par destination de destinations_accueil(vues) : nom, mouillages et ports, photo choisie ou celle du
+    mouillage le mieux classé de la zone dans son bassin. Le nom et les nombres sont des blocs à part (traduction stable)."""
     o = []
-    for k in donnees.DESTINATIONS_ACCUEIL:
+    for v, k in destinations_accueil(vues):
         z = d["par_cle"][k]
-        i = choisie(P, P["choix"].get("destinations", {}).get(k), sauf) or meilleure_photo(d, c, P, lieux_de(d, k), sauf)
+        i = choisie(P, P["choix"].get("destinations", {}).get(k), sauf) or meilleure_photo(d, c, P, lieux_de(v, k), sauf)
         if i:
             sauf.add(i)
             img, credit = image(P, i, apercu, TAILLES["carte"])
@@ -204,12 +215,16 @@ def bloc_destinations(d, c, P, apercu, sauf):
     return "".join(o)
 
 
-def bloc_index(d):
-    """L'index « Par région » : les six régions de donnees.REGIONS et leurs pays, un lien par page (maillage), sans compteur."""
+def bloc_index(vues):
+    """L'index « Toutes les destinations » : chaque bassin publié et les destinations de ses régions, un lien par page
+    (maillage), sans compteur."""
     o = []
-    for region, _, destinations in donnees.destinations(d):
-        liens = "".join(f'<li><a href="{x["url"]}">{e(x["nom"])}</a></li>' for x in destinations)
-        o.append(f'<div class="h-index__region"><h3 class="t-etiquette h-index__titre">{e(region)}</h3>'
+    for v in vues:
+        urls = {}
+        for _, _, destinations in donnees.destinations(v):
+            urls.update((x["url"], x["nom"]) for x in destinations if x["url"] not in urls)
+        liens = "".join(f'<li><a href="{u}">{e(nom)}</a></li>' for u, nom in urls.items())
+        o.append(f'<div class="h-index__region"><h3 class="t-etiquette h-index__titre">{e(donnees.libelles(v["bassin"])["nom"])}</h3>'
                  f'<ul class="h-index__liens">{liens}</ul></div>')
     return "".join(o)
 
@@ -275,21 +290,20 @@ def construire(d, url_exemple, c=None, bassins=()):
     c = c or classement.VIDE
     modele = (ICI / "pages/accueil.html").read_text(encoding="utf-8")
     icones.ensure_files(icones_du_modele(modele) | {"star", "anchor"})
-    P = contexte(d)
-    t = donnees.totaux(d)
     relatif = f"/{donnees.LANGUE}/"
     url = f"{SITE_URL}{relatif}"
     vues = list(bassins) or [dict(d, bassin=d.get("bassin") or donnees.B)]
+    P = contexte(dict(d, lieux=[x for v in vues for x in v["lieux"]]))  # les photos des escales de tous les bassins publiés
     monde = {k: sum(donnees.totaux(v)[k] for v in vues) for k in ("mouillages", "ports")}  # tous les bassins, sans compter les pays
     description = DESCRIPTION.format(n=sum(donnees.totaux(v)["lieux"] for v in vues), ou=ou(vues))
 
     def page(apercu):
         sauf = set()
         mosaique, premiere, largeurs, taille = bloc_heros(d, c, P, apercu, sauf)
-        destinations = bloc_destinations(d, c, P, apercu, sauf)
+        destinations = bloc_destinations(d, c, P, apercu, sauf, vues)
         tops, liste = bloc_tops(d, c, P, apercu, sauf)
-        valeurs = {"bassins_ou": ou(vues), "n_mouillages": monde["mouillages"], "n_ports": monde["ports"], "n_pays": t["pays"], "n_iles": t["iles"],
-                   "mosaique": mosaique, "destinations": destinations, "bassins": bloc_bassins(bassins), "index_regions": bloc_index(d), "tops": tops,
+        valeurs = {"bassins_ou": ou(vues), "n_mouillages": monde["mouillages"], "n_ports": monde["ports"],
+                   "mosaique": mosaique, "destinations": destinations, "bassins": bloc_bassins(bassins), "index_regions": bloc_index(vues), "tops": tops,
                    "photo_fiche": bloc_fiche(d, P, apercu), "portrait": portrait(apercu), "url_exemple": url_exemple,
                    "rose": rose(set(donnees.B["textes"]["rose_exemple"]["secteurs"]), donnees.B["textes"]["rose_exemple"]["texte"])}
         return remplir(modele, valeurs), premiere, largeurs, taille, liste

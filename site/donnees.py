@@ -41,7 +41,6 @@ REGIONS = [(x["nom"], x["texte"], x["zones"]) for x in B["regions"]]
 HORS_ACCUEIL = {c for b in bassin.tous() for c in b["hors_accueil"]}  # pays présents dans les données mais absents de l'accueil (La Navasse : refuge fermé au public)
 PAYS_COURT = {c: v for b in bassin.tous() for c, v in b["pays_court"].items()}  # pour départager deux zones de même nom sans allonger le lien
 EXEMPLES = B["exemples"]  # lieux proposés sous le champ de recherche (clés d'import)
-DESTINATIONS_ACCUEIL = B["destinations_accueil"]  # cartes-photo de l'accueil (D060), dans l'ordre voulu par le fondateur
 
 REPERE_ILE = "Repère d’île / îlot"
 LIBELLE_SOUS_TYPE = {

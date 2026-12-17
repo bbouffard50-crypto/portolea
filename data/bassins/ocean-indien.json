@@ -27,7 +27,7 @@
     {"nom": "Indonésie", "texte": "De Bali et Lombok à Komodo et Raja Ampat : courants de détroit, mouillages profonds, permis de croisière et formalités portuaires.", "zones": ["ID"]}
   ],
   "exemples": [],
-  "destinations_accueil": [],
+  "destinations_accueil": ["SC", "MU"],
   "textes": {
     "preparer": "Alizé de sud-est et moussons, saison des cyclones de novembre à avril au sud de l’équateur, permis de croisière et agents obligatoires",
     "abri_tempete": "Abri cyclonique",

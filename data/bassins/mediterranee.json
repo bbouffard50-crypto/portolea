@@ -30,7 +30,7 @@
     {"nom": "Maroc méditerranéen", "texte": "Du détroit de Gibraltar à Saïdia : Tanger, Smir, Al Hoceïma, le levante et le poniente du détroit.", "zones": ["MA/region:Tanger-Tétouan-Al Hoceïma", "MA/region:Oriental"]}
   ],
   "exemples": [],
-  "destinations_accueil": [],
+  "destinations_accueil": ["IT", "TR"],
   "textes": {
     "preparer": "Mistral et coups de vent d’ouest, posidonie et zones de mouillage réglementées, places de port à réserver l’été",
     "abri_tempete": "Abri de coup de vent",
