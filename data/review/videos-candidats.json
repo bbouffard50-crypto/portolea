@@ -6119,6 +6119,69 @@
    }
   ]
  },
+ "mediterranee-guides/osm-es/Port de Premià": {
+  "fiche": "espagne-catalogne-port-de-premia",
+  "nom": "Port de Premià",
+  "videos": [
+   {
+    "id": "pxiWsnt2rxk",
+    "format": "video",
+    "titre": "Premià de Mar es prepara per acollir La Mitja del Maresme 2024 10 24",
+    "langue": "ca",
+    "chaine": "Premià Mèdia ",
+    "date": "2024-10-24",
+    "duree": 753
+   }
+  ]
+ },
+ "mediterranee-guides/osm-es/Port de Sant Feliu de Guíxols": {
+  "fiche": "espagne-catalogne-port-de-sant-feliu-de-guixols",
+  "nom": "Port de Sant Feliu de Guíxols",
+  "videos": [
+   {
+    "id": "5q21Q9sscco",
+    "format": "video",
+    "titre": "Eden Roc Mediterranean Hotel & Spa, Sant Feliu de Guixols, Spain | Travel With Urvi",
+    "langue": "ca",
+    "chaine": "Travel With Urvi",
+    "date": "2026-07-17",
+    "duree": 125
+   },
+   {
+    "id": "gO57wVO7Em0",
+    "format": "video",
+    "titre": "Eden Roc, Sant Feliu de Guixols, Spain | Travel With Urvi",
+    "langue": "ca",
+    "chaine": "Travel With Urvi",
+    "date": "2026-07-17",
+    "duree": 121
+   },
+   {
+    "id": "Uya3QK0X_XU",
+    "format": "video",
+    "titre": "El Tinglado 🇪🇸 Une adresse que j’aime face à la mer | Sant Feliu de Guíxols - Costa Brava",
+    "langue": "fr",
+    "chaine": "Juan’s España",
+    "date": "2026-03-15",
+    "duree": 79
+   }
+  ]
+ },
+ "mediterranee-guides/osm-es/Port del Port de la Selva": {
+  "fiche": "espagne-catalogne-port-del-port-de-la-selva",
+  "nom": "Port del Port de la Selva",
+  "videos": [
+   {
+    "id": "muGiJCVP_Co",
+    "format": "video",
+    "titre": "LLANCA Plage Del  Cau Del Llop -Port de la Selva au Far de Punta Sarnella",
+    "langue": "ca",
+    "chaine": "Sissi SMA",
+    "date": "2023-09-08",
+    "duree": 469
+   }
+  ]
+ },
  "osm/w323507973": {
   "fiche": "etats-unis-bahia-honda-key-bahia-honda-marina",
   "nom": "Bahia Honda Marina",
