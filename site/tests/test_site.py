@@ -1584,7 +1584,8 @@ class Recherche(unittest.TestCase):
         self.assertIn("data-autour", page)
         self.assertNotIn("data-recherche-entete", page)  # un seul champ sur la page
         self.assertIn('action="/fr/recherche/" data-recherche-entete', FICHE)  # « Entrée » mène aux résultats
-        self.assertIn("Disallow: /fr/recherche/", FICHIERS["robots.txt"])
+        self.assertNotIn("Disallow: /fr/recherche/", FICHIERS["robots.txt"])  # le moteur doit lire le noindex
+        self.assertIn('<meta name="robots" content="noindex, follow">', page)
         self.assertNotIn("/fr/recherche/", FICHIERS["sitemap.xml"])
 
     @unittest.skipUnless(shutil.which("node"), "node absent")
@@ -2000,8 +2001,9 @@ class Compte(unittest.TestCase):
     ESPACE = FICHIERS["fr/compte/index.html"]
 
     def test_pages_hors_moteurs(self):
-        self.assertIn("Disallow: /fr/compte/", FICHIERS["robots.txt"])
+        self.assertNotIn("Disallow: /fr/compte/", FICHIERS["robots.txt"])  # le moteur doit lire le noindex
         for page in (self.CONNEXION, self.INSCRIPTION, self.ESPACE):
+            self.assertIn('<meta name="robots" content="noindex, follow">', page)
             canonique = re.search(r'<link rel="canonical" href="([^"]+)"', page).group(1)
             self.assertNotIn(canonique, FICHIERS["sitemap.xml"])
             self.assertIn('<script src="/assets/compte.js?v=', page)

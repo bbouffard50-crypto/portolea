@@ -101,7 +101,7 @@ def fiches():
 
 def robots():
     return "\n".join(["User-agent: *", "Allow: /", "Disallow: /apercu/", "Disallow: /go/",
-                      f"Disallow: /{donnees.LANGUE}/compte/", f"Disallow: /{donnees.LANGUE}/recherche/", f"Disallow: /{donnees.LANGUE}/proposer-un-lieu/",
+                      f"Disallow: /{donnees.LANGUE}/proposer-un-lieu/",  # compte et recherche : noindex, lisible par les moteurs (17/12/2026)
                       *(f"Disallow: /{lg}/i/" for lg in i18n.LANGUES),
                       "", f"Sitemap: {SITE_URL}/sitemap.xml", ""])
 
@@ -149,7 +149,7 @@ def page_introuvable():
 
 def page_recherche():
     """Résultats d'une recherche (?q=…), remplis par recherche.js : filtres par type, lieux proches d'une position.
-    Hors plan du site et des moteurs (robots.txt) ; l'en-tête n'a pas son propre champ sur cette page."""
+    Hors plan du site et des moteurs (noindex) ; l'en-tête n'a pas son propre champ sur cette page."""
     filtres = (("", "Tout"), ("zone", "Îles et pays"), ("mouillage", "Mouillages"), ("top", "Top mouillages"), ("port", "Ports"))
     contenu = "\n".join([
         '<div class="s-contenu">', '<section class="s-section r-page" data-resultats>',
@@ -174,7 +174,7 @@ def page_recherche():
     return {"nom": "recherche", "chemin": f"{donnees.LANGUE}/recherche/index.html", "url": f"{SITE_URL}/{donnees.LANGUE}/recherche/",
             "titre": "Recherche | Portolea", "description": f"Chercher un mouillage, un port ou une île {donnees.DU_BASSIN} sur Portolea.",
             "json_ld": json_ld(noeuds_site()), "contenu": contenu, "contenu_apercu": None, "symboles": "", "scripts": ["site.js"],
-            "index": False}
+            "index": False, "noindex": True}
 
 
 def page_fixe(nom, titre, description, valeurs=None, graphe=None):

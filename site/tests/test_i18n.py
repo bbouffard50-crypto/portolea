@@ -225,7 +225,7 @@ class Site(unittest.TestCase):
                 "llms.txt": "# Portolea\n\n- [Tyrrel Bay](https://portolea.example/fr/grenade/carriacou/tyrrel-bay/)",
                 "sitemap.xml": "".join(f"<url><loc>{self.SITE}{u}</loc><lastmod>2026-11-20</lastmod></url>"
                                        for u in ("/fr/", "/fr/grenade/carriacou/tyrrel-bay/", "/fr/grenade/carriacou/hillsborough/")),
-                "robots.txt": "User-agent: *\nDisallow: /fr/compte/\nDisallow: /fr/recherche/\n", "_redirects": "/ /fr/ 302\n"}
+                "robots.txt": "User-agent: *\nDisallow: /fr/proposer-un-lieu/\n", "_redirects": "/ /fr/ 302\n"}
 
     def test_site_en_deux_langues(self):
         table = dict(TABLE, **{"Hillsborough | Portolea": "Hillsborough | Portolea", "Mouillage de Hillsborough": "Hillsborough anchorage",
@@ -257,7 +257,7 @@ class Site(unittest.TestCase):
         self.assertFalse(any(ligne.startswith("/ ") for ligne in fichiers["_redirects"].split("\n")))  # la racine n'est plus redirigée
         self.assertIn('<a href="/en/" lang="en" hreflang="en">English</a>', fichiers["index.html"])
         self.assertNotIn('hreflang="de"', fichiers["index.html"])
-        self.assertIn("Disallow: /en/compte/", fichiers["robots.txt"])
+        self.assertIn("Disallow: /en/proposer-un-lieu/", fichiers["robots.txt"])
         # D102 : un seul jeu de scripts ; le catalogue des textes des scripts par langue, et celui de la page dans la page
         self.assertNotIn("assets/en/site.js", fichiers)
         self.assertEqual(json.loads(fichiers["assets/textes.en.json"]), {"Bouées": "Buoys"})  # « Quai » manque : absent, le français restera
