@@ -40,6 +40,27 @@
   "superficie_km2": 98,
   "wikidata": "Q25228"
  },
+ "AL": {
+  "capitale": "Tirana",
+  "fuseaux": [
+   "UTC+01:00"
+  ],
+  "indicatif": "+355",
+  "langues": [
+   "albanais"
+  ],
+  "monnaies": [
+   "lek (ALL)"
+  ],
+  "population": 2811655,
+  "population_annee": 2023,
+  "sommet": {
+   "altitude_m": 2764,
+   "nom": "mont Korab"
+  },
+  "superficie_km2": 28748,
+  "wikidata": "Q222"
+ },
  "AS": {
   "capitale": "Pago Pago",
   "fuseaux": [
@@ -450,6 +471,48 @@
   "superficie_km2": 348,
   "wikidata": "Q769"
  },
+ "GG": {
+  "capitale": "Saint-Pierre-Port",
+  "fuseaux": [
+   "Temps moyen de Greenwich",
+   "Europe/Guernsey"
+  ],
+  "indicatif": "+44",
+  "langues": [
+   "anglais",
+   "français"
+  ],
+  "monnaies": [
+   "livre sterling (GBP)",
+   "livre de Guernesey"
+  ],
+  "population": 67787,
+  "population_annee": 2024,
+  "sommet": {
+   "altitude_m": 114,
+   "nom": "Le Moulin"
+  },
+  "superficie_km2": 78,
+  "wikidata": "Q25230"
+ },
+ "GI": {
+  "capitale": "Gibraltar",
+  "fuseaux": [
+   "UTC+01:00"
+  ],
+  "indicatif": "+350",
+  "langues": [
+   "anglais britannique"
+  ],
+  "monnaies": [
+   "Livre de Gibraltar (GIP)"
+  ],
+  "population": 37936,
+  "population_annee": 2026,
+  "sommet": null,
+  "superficie_km2": 7,
+  "wikidata": "Q1410"
+ },
  "GP": {
   "capitale": "Basse-Terre",
   "fuseaux": [
@@ -468,6 +531,48 @@
   },
   "superficie_km2": 1628,
   "wikidata": "Q17012"
+ },
+ "GR": {
+  "capitale": "Athènes",
+  "fuseaux": [
+   "UTC+02:00"
+  ],
+  "indicatif": "+30",
+  "langues": [
+   "grec"
+  ],
+  "monnaies": [
+   "euro (EUR)"
+  ],
+  "population": 10566531,
+  "population_annee": 2022,
+  "sommet": {
+   "altitude_m": 2918,
+   "nom": "mont Olympe"
+  },
+  "superficie_km2": 131957,
+  "wikidata": "Q41"
+ },
+ "HR": {
+  "capitale": "Zagreb",
+  "fuseaux": [
+   "UTC+01:00"
+  ],
+  "indicatif": "+385",
+  "langues": [
+   "croate"
+  ],
+  "monnaies": [
+   "euro (EUR)"
+  ],
+  "population": 3871833,
+  "population_annee": 2021,
+  "sommet": {
+   "altitude_m": 1831,
+   "nom": "Dinara"
+  },
+  "superficie_km2": 56594,
+  "wikidata": "Q224"
  },
  "HT": {
   "capitale": "Port-au-Prince",
@@ -562,6 +667,29 @@
   },
   "superficie_km2": 302068,
   "wikidata": "Q38"
+ },
+ "JE": {
+  "capitale": "Saint-Hélier",
+  "fuseaux": [
+   "Temps moyen de Greenwich",
+   "heure d'Europe de l'Ouest",
+   "UTC±00:00"
+  ],
+  "indicatif": "+44",
+  "langues": [
+   "anglais",
+   "français de Jersey",
+   "jersiais"
+  ],
+  "monnaies": [
+   "livre de Jersey",
+   "livre sterling (GBP)"
+  ],
+  "population": 103267,
+  "population_annee": 2021,
+  "sommet": null,
+  "superficie_km2": 118,
+  "wikidata": "Q785"
  },
  "JM": {
   "capitale": "Kingston",
@@ -696,6 +824,50 @@
   "superficie_km2": 446550,
   "wikidata": "Q1028"
  },
+ "MC": {
+  "capitale": "Monaco",
+  "fuseaux": [
+   "UTC+01:00",
+   "Europe/Monaco",
+   "heure normale d'Europe centrale"
+  ],
+  "indicatif": "+377",
+  "langues": [
+   "français"
+  ],
+  "monnaies": [
+   "euro (EUR)"
+  ],
+  "population": 38857,
+  "population_annee": 2025,
+  "sommet": {
+   "altitude_m": 162,
+   "nom": "chemin des Révoires"
+  },
+  "superficie_km2": 2,
+  "wikidata": "Q235"
+ },
+ "ME": {
+  "capitale": "Podgorica",
+  "fuseaux": [
+   "UTC+01:00"
+  ],
+  "indicatif": "+382",
+  "langues": [
+   "monténégrin"
+  ],
+  "monnaies": [
+   "euro (EUR)"
+  ],
+  "population": 617213,
+  "population_annee": 2022,
+  "sommet": {
+   "altitude_m": 2534,
+   "nom": "Zla Kolata"
+  },
+  "superficie_km2": 13883,
+  "wikidata": "Q236"
+ },
  "MF": {
   "capitale": "Marigot",
   "fuseaux": [
@@ -716,6 +888,28 @@
   },
   "superficie_km2": 56,
   "wikidata": "Q126125"
+ },
+ "MG": {
+  "capitale": "Antananarivo",
+  "fuseaux": [
+   "UTC+03:00"
+  ],
+  "indicatif": "+261",
+  "langues": [
+   "malgache",
+   "français"
+  ],
+  "monnaies": [
+   "ariary (MGA)"
+  ],
+  "population": 31964956,
+  "population_annee": 2024,
+  "sommet": {
+   "altitude_m": 2876,
+   "nom": "Maromokotro"
+  },
+  "superficie_km2": 587295,
+  "wikidata": "Q1019"
  },
  "MQ": {
   "capitale": "Fort-de-France",
@@ -751,6 +945,28 @@
   "sommet": null,
   "superficie_km2": 102,
   "wikidata": "Q13353"
+ },
+ "MT": {
+  "capitale": "La Valette",
+  "fuseaux": [
+   "UTC+01:00"
+  ],
+  "indicatif": "+356",
+  "langues": [
+   "maltais",
+   "anglais"
+  ],
+  "monnaies": [
+   "euro (EUR)"
+  ],
+  "population": 553214,
+  "population_annee": 2023,
+  "sommet": {
+   "altitude_m": 253,
+   "nom": "Ta' Dmejrek"
+  },
+  "superficie_km2": 316,
+  "wikidata": "Q233"
  },
  "MU": {
   "capitale": "Port-Louis",
@@ -797,6 +1013,28 @@
   "superficie_km2": 298,
   "wikidata": "Q826"
  },
+ "MY": {
+  "capitale": "Kuala Lumpur",
+  "fuseaux": [
+   "UTC+08:00",
+   "Asie/Kuala Lumpur"
+  ],
+  "indicatif": "+60",
+  "langues": [
+   "malais"
+  ],
+  "monnaies": [
+   "ringgit (MYR)"
+  ],
+  "population": 34231700,
+  "population_annee": 2025,
+  "sommet": {
+   "altitude_m": 4095,
+   "nom": "mont Kinabalu"
+  },
+  "superficie_km2": 330803,
+  "wikidata": "Q833"
+ },
  "NC": {
   "capitale": "Nouméa",
   "fuseaux": [
@@ -839,6 +1077,30 @@
   "superficie_km2": 260,
   "wikidata": "Q34020"
  },
+ "NZ": {
+  "capitale": "Wellington",
+  "fuseaux": [
+   "UTC+13:00",
+   "UTC+12:00"
+  ],
+  "indicatif": "+64",
+  "langues": [
+   "māori",
+   "langue des signes néo-zélandaise",
+   "anglais"
+  ],
+  "monnaies": [
+   "dollar néo-zélandais (NZD)"
+  ],
+  "population": 5307800,
+  "population_annee": 2024,
+  "sommet": {
+   "altitude_m": 3724,
+   "nom": "Aoraki/Mont Cook"
+  },
+  "superficie_km2": 268021,
+  "wikidata": "Q664"
+ },
  "PA": {
   "capitale": "Panama",
   "fuseaux": [
@@ -861,6 +1123,27 @@
   },
   "superficie_km2": 74177,
   "wikidata": "Q804"
+ },
+ "PF": {
+  "capitale": "Papeete",
+  "fuseaux": [
+   "UTC−10:00"
+  ],
+  "indicatif": "+689",
+  "langues": [
+   "français"
+  ],
+  "monnaies": [
+   "franc Pacifique (XPF)"
+  ],
+  "population": 278786,
+  "population_annee": 2022,
+  "sommet": {
+   "altitude_m": 2241,
+   "nom": "mont Orohena"
+  },
+  "superficie_km2": 4167,
+  "wikidata": "Q30971"
  },
  "PG": {
   "capitale": "Port Moresby",
@@ -998,6 +1281,27 @@
   "superficie_km2": 459,
   "wikidata": "Q1042"
  },
+ "SI": {
+  "capitale": "Ljubljana",
+  "fuseaux": [
+   "UTC+01:00"
+  ],
+  "indicatif": "+386",
+  "langues": [
+   "slovène"
+  ],
+  "monnaies": [
+   "euro (EUR)"
+  ],
+  "population": 2116972,
+  "population_annee": 2022,
+  "sommet": {
+   "altitude_m": 2864,
+   "nom": "Triglav"
+  },
+  "superficie_km2": 20271,
+  "wikidata": "Q215"
+ },
  "SX": {
   "capitale": "Philipsburg",
   "fuseaux": [
@@ -1040,6 +1344,28 @@
   },
   "superficie_km2": 417,
   "wikidata": "Q18221"
+ },
+ "TH": {
+  "capitale": "Bangkok",
+  "fuseaux": [
+   "UTC+07:00",
+   "Asie/Bangkok"
+  ],
+  "indicatif": "+66",
+  "langues": [
+   "thaï"
+  ],
+  "monnaies": [
+   "baht (THB)"
+  ],
+  "population": 66188503,
+  "population_annee": 2017,
+  "sommet": {
+   "altitude_m": 2565,
+   "nom": "Doi Inthanon"
+  },
+  "superficie_km2": 513120,
+  "wikidata": "Q869"
  },
  "TO": {
   "capitale": "Nukuʻalofa",
@@ -1108,6 +1434,30 @@
   },
   "superficie_km2": 5128,
   "wikidata": "Q754"
+ },
+ "TZ": {
+  "capitale": "Dodoma",
+  "fuseaux": [
+   "UTC+03:00",
+   "Heure d'Afrique orientale",
+   "Afrique/Dar es Salaam"
+  ],
+  "indicatif": "+255",
+  "langues": [
+   "swahili",
+   "anglais"
+  ],
+  "monnaies": [
+   "shilling tanzanien (TZS)"
+  ],
+  "population": 61741120,
+  "population_annee": 2022,
+  "sommet": {
+   "altitude_m": 5895,
+   "nom": "Kibo"
+  },
+  "superficie_km2": 947303,
+  "wikidata": "Q924"
  },
  "UM": {
   "capitale": null,

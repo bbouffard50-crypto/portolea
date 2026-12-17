@@ -36,8 +36,8 @@ ZONES = {"carriacou": {"emprise": (-61.58, 12.37, -61.32, 12.63), "zooms": (8, 1
          # D114 : Atlantique (8,6 Mo), océan Indien (7,6 Mo) et Pacifique (10,3 Mo, une emprise de chaque côté de l'antiméridien
          # dans la même archive ; son en-tête annonce alors le monde entier en longitude).
          "atlantique": {"emprise": (-35.0, 14.0, 2.0, 61.0), "zooms": (0, 7)},
-         "ocean-indien": {"emprise": (40.0, -30.0, 135.0, 12.0), "zooms": (0, 7)},
-         "pacifique": {"emprises": [(110.0, -48.0, 179.999, 25.0), (-179.999, -48.0, -145.0, 25.0)], "zooms": (0, 7)},
+         "ocean-indien": {"emprise": (38.0, -30.0, 135.0, 12.0), "zooms": (0, 7)},  # D122 : jusqu'à la Tanzanie
+         "pacifique": {"emprises": [(110.0, -48.0, 179.999, 25.0), (-179.999, -48.0, -132.0, 25.0)], "zooms": (0, 7)},  # D122 : Polynésie
          # Carte du monde (globe de /fr/carte/) : la Terre entière jusqu'au zoom 4 (6 Mo ; le zoom 5 en ajoute 9, le 6 encore 30).
          # Au-delà, chaque bassin prend le relais avec son propre fond. La photo de la Terre est faite par etl/terre.py.
          "monde": {"emprise": (-180.0, -85.0, 179.999, 85.0), "zooms": (0, 4)}}

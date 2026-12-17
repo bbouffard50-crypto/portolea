@@ -15,6 +15,14 @@
   "nom_courtoisie": "Red Ensign britannique",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Anguilla.svg"
  },
+ "AL": {
+  "auteur": "Sadik Kaceli",
+  "courtoisie": "AL",
+  "fichier": "Flag of Albania.svg",
+  "licence": "Public domain",
+  "nom_courtoisie": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Albania.svg"
+ },
  "AS": {
   "auteur": "by Tobias Jakobs",
   "courtoisie": "US",
@@ -155,6 +163,22 @@
   "nom_courtoisie": null,
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Grenada.svg"
  },
+ "GG": {
+  "auteur": "User:Nightstallion",
+  "courtoisie": "GB",
+  "fichier": "Flag of Guernsey.svg",
+  "licence": "CC0",
+  "nom_courtoisie": "Red Ensign britannique",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Guernsey.svg"
+ },
+ "GI": {
+  "auteur": "Created on behalf of Isabella I of Castile in 1502; this version uploaded by Denelson83 (talk · contribs)",
+  "courtoisie": "GB",
+  "fichier": "Flag of Gibraltar.svg",
+  "licence": "Public domain",
+  "nom_courtoisie": "Red Ensign britannique",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Gibraltar.svg"
+ },
  "GP": {
   "auteur": "Original: Unknown Vector:  SKopp",
   "courtoisie": "FR",
@@ -162,6 +186,22 @@
   "licence": "Public domain",
   "nom_courtoisie": "Drapeau français",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_France.svg"
+ },
+ "GR": {
+  "auteur": "Unknown authorUnknown author",
+  "courtoisie": "GR",
+  "fichier": "Flag of Greece.svg",
+  "licence": "Public domain",
+  "nom_courtoisie": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Greece.svg"
+ },
+ "HR": {
+  "auteur": "Nightstallion, Elephantus, Neoneo13, Denelson83, Rainman, R-41, Minestrone, Lupo, Zscout370,MaGa (based on Decision of the Parliament)",
+  "courtoisie": "HR",
+  "fichier": "Flag of Croatia.svg",
+  "licence": "Public domain",
+  "nom_courtoisie": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Croatia.svg"
  },
  "HT": {
   "auteur": "(colours and size changes of the now deleted versions) Madden, Vzb83, Denelson83, Chanheigeorge, Zscout370 and Nightstallion\n\nCoat of arms :Lokal_Profil and Myriam Thyes",
@@ -194,6 +234,14 @@
   "licence": "Public domain",
   "nom_courtoisie": null,
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Italy.svg"
+ },
+ "JE": {
+  "auteur": null,
+  "courtoisie": "GB",
+  "fichier": "Flag of Jersey.svg",
+  "licence": "Public domain",
+  "nom_courtoisie": "Red Ensign britannique",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Jersey.svg"
  },
  "JM": {
   "auteur": "The SVG code is valid. This vector image was created with Inkscape by SKopp, and then manually edited by Zscout370, Madden and others.",
@@ -243,6 +291,22 @@
   "nom_courtoisie": null,
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Morocco.svg"
  },
+ "MC": {
+  "auteur": "Drawn by User:SKopp",
+  "courtoisie": "MC",
+  "fichier": "Flag of Monaco.svg",
+  "licence": "Public domain",
+  "nom_courtoisie": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Monaco.svg"
+ },
+ "ME": {
+  "auteur": "B1mbo, Froztbyte, Great Brightstar",
+  "courtoisie": "ME",
+  "fichier": "Flag of Montenegro.svg",
+  "licence": "Public domain",
+  "nom_courtoisie": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Montenegro.svg"
+ },
  "MF": {
   "auteur": "Original: Unknown Vector:  SKopp",
   "courtoisie": "FR",
@@ -250,6 +314,14 @@
   "licence": "Public domain",
   "nom_courtoisie": "Drapeau français",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_France.svg"
+ },
+ "MG": {
+  "auteur": null,
+  "courtoisie": "MG",
+  "fichier": "Flag of Madagascar.svg",
+  "licence": "Public domain",
+  "nom_courtoisie": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Madagascar.svg"
  },
  "MQ": {
   "auteur": "User:MapGrid/User:HapHaxion/User:Femfem5/User:Triton, based on work by User:Carport",
@@ -267,6 +339,14 @@
   "nom_courtoisie": "Red Ensign britannique",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Montserrat.svg"
  },
+ "MT": {
+  "auteur": "See File history below for details.",
+  "courtoisie": "MT",
+  "fichier": "Flag of Malta.svg",
+  "licence": "Public domain",
+  "nom_courtoisie": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Malta.svg"
+ },
  "MU": {
   "auteur": "Zscout370",
   "courtoisie": "MU",
@@ -282,6 +362,14 @@
   "licence": "Public domain",
   "nom_courtoisie": null,
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Maldives.svg"
+ },
+ "MY": {
+  "auteur": "MapGrid (old version SKopp, Zscout370  and  Ranking Update)",
+  "courtoisie": "MY",
+  "fichier": "Flag of Malaysia.svg",
+  "licence": "Public domain",
+  "nom_courtoisie": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Malaysia.svg"
  },
  "NC": {
   "auteur": "User:WarX",
@@ -299,6 +387,14 @@
   "nom_courtoisie": null,
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Niue.svg"
  },
+ "NZ": {
+  "auteur": "Original: Albert Hastings Markham Vector:  Zscout370, Hugh Jass, s. File history",
+  "courtoisie": "NZ",
+  "fichier": "Flag of New Zealand.svg",
+  "licence": "Public domain",
+  "nom_courtoisie": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_New_Zealand.svg"
+ },
  "PA": {
   "auteur": "Zscout370 et al.",
   "courtoisie": "PA",
@@ -306,6 +402,14 @@
   "licence": "Public domain",
   "nom_courtoisie": null,
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Panama.svg"
+ },
+ "PF": {
+  "auteur": "Nightstallion",
+  "courtoisie": "FR",
+  "fichier": "Flag of French Polynesia.svg",
+  "licence": "CC0",
+  "nom_courtoisie": "Drapeau français",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_French_Polynesia.svg"
  },
  "PG": {
   "auteur": "User:Nightstallion",
@@ -355,6 +459,14 @@
   "nom_courtoisie": null,
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Seychelles.svg"
  },
+ "SI": {
+  "auteur": "Original: Marko Pogačnik Vector:  Achim1999",
+  "courtoisie": "SI",
+  "fichier": "Flag of Slovenia.svg",
+  "licence": "Public domain",
+  "nom_courtoisie": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Slovenia.svg"
+ },
  "SX": {
   "auteur": "User:Shervinafshar, based on work of User:Washiucho. Earlier non-PD versions by User:SiBr4, User:Fry1989, and User:Andrwsc.",
   "courtoisie": "NL",
@@ -370,6 +482,14 @@
   "licence": "Public domain",
   "nom_courtoisie": "Red Ensign britannique",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Turks_and_Caicos_Islands.svg"
+ },
+ "TH": {
+  "auteur": "Zscout370",
+  "courtoisie": "TH",
+  "fichier": "Flag of Thailand.svg",
+  "licence": "Public domain",
+  "nom_courtoisie": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Thailand.svg"
  },
  "TO": {
   "auteur": "Uelingatoni Ngu Tupoumalohi",
@@ -394,6 +514,14 @@
   "licence": "Public domain",
   "nom_courtoisie": null,
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Trinidad_and_Tobago.svg"
+ },
+ "TZ": {
+  "auteur": null,
+  "courtoisie": "TZ",
+  "fichier": "Flag of Tanzania.svg",
+  "licence": "Public domain",
+  "nom_courtoisie": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Tanzania.svg"
  },
  "UM": {
   "auteur": "Uploaded by Dbenbenn; edited by users such as Zscout370, Jacobolus, Indolences, and Technion.",
@@ -494,6 +622,12 @@
   }
  },
  "_langues": {
+  "AL": {
+   "auteur": "Sadik Kaceli",
+   "fichier": "Flag of Albania.svg",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Albania.svg"
+  },
   "EN": {
    "auteur": "Original: Acts of Union 1800 Vector:  Yaddah",
    "fichier": "Flag of the United Kingdom.svg",
@@ -512,6 +646,18 @@
    "licence": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Flag_of_France.svg"
   },
+  "GR": {
+   "auteur": "Unknown authorUnknown author",
+   "fichier": "Flag of Greece.svg",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Greece.svg"
+  },
+  "HR": {
+   "auteur": "Nightstallion, Elephantus, Neoneo13, Denelson83, Rainman, R-41, Minestrone, Lupo, Zscout370,MaGa (based on Decision of the Parliament)",
+   "fichier": "Flag of Croatia.svg",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Croatia.svg"
+  },
   "ID": {
    "auteur": "Jayakatwang",
    "fichier": "Flag of Indonesia.svg",
@@ -524,6 +670,30 @@
    "licence": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Italy.svg"
   },
+  "ME": {
+   "auteur": "B1mbo, Froztbyte, Great Brightstar",
+   "fichier": "Flag of Montenegro.svg",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Montenegro.svg"
+  },
+  "MG": {
+   "auteur": null,
+   "fichier": "Flag of Madagascar.svg",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Madagascar.svg"
+  },
+  "MT": {
+   "auteur": "See File history below for details.",
+   "fichier": "Flag of Malta.svg",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Malta.svg"
+  },
+  "MY": {
+   "auteur": "MapGrid (old version SKopp, Zscout370  and  Ranking Update)",
+   "fichier": "Flag of Malaysia.svg",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Malaysia.svg"
+  },
   "NL": {
    "auteur": "Zscout370",
    "fichier": "Flag of the Netherlands.svg",
@@ -535,6 +705,18 @@
    "fichier": "Flag of Portugal.svg",
    "licence": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Portugal.svg"
+  },
+  "SI": {
+   "auteur": "Original: Marko Pogačnik Vector:  Achim1999",
+   "fichier": "Flag of Slovenia.svg",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Slovenia.svg"
+  },
+  "TH": {
+   "auteur": "Zscout370",
+   "fichier": "Flag of Thailand.svg",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Thailand.svg"
   },
   "TR": {
    "auteur": "David Benbennick (original author)",
