@@ -477,8 +477,13 @@
     });
   }
   function supprimer() {
-    if (!existant || !window.confirm(T('Supprimer votre avis sur ce lieu ? Les photos jointes restent, retirez-les depuis Mes photos.'))) return;
-    sb.api('/rest/v1/avis?id=eq.' + existant.id, { method: 'DELETE' }).then(function () {
+    if (!existant || !window.confirm(T('Supprimer votre avis sur ce lieu et les photos envoyées avec lui ?'))) return;
+    var id = existant.id, f = '&avis_id=eq.' + id + '&membre_id=eq.' + uid;
+    // Recette B6 (14/12) : les photos de l'avis partent avec lui (fichiers, puis lignes), sinon elles restaient en base et dans l'export.
+    sb.api('/rest/v1/photos?select=id,chemin' + f).then(function (rows) {
+      return Promise.all(rows.map(function (p) { return sb.api('/storage/v1/object/photos/' + p.chemin, { method: 'DELETE' }).catch(function () {}); }))
+        .then(function () { return rows.length ? sb.api('/rest/v1/photos?' + f.slice(1), { method: 'DELETE' }) : null; });
+    }).then(function () { return sb.api('/rest/v1/avis?id=eq.' + id, { method: 'DELETE' }); }).then(function () {
       existant = null; dire(T('Avis supprimé.')); fermer(); marquerOuvreurs();
     }, function (e) { erreur(traduire(e)); });
   }
