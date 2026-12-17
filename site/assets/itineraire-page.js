@@ -175,6 +175,14 @@
   }
   function pays(code) { return nomLocal(code) || D.zones[code] || code; }
   /* Seuil ou écluse (D118) : la fenêtre d'accès autour de la pleine mer, calculée par le moteur, ou la consigne sans heures. */
+  /* Courant général de l'étape (D123) : direction où il porte, correction de cap et dérive sans correction ; indicatif. */
+  function rose(d) {
+    return [T('au nord'), T('au nord-est'), T('à l’est'), T('au sud-est'), T('au sud'), T('au sud-ouest'), T('à l’ouest'), T('au nord-ouest')][Math.round(((d % 360) + 360) % 360 / 45) % 8];
+  }
+  function texteCourant(c) {
+    return T('Courant portant {vers} (≈ {nd} nœud) {zone} : visez environ {angle}° plus {cote}, sinon {derive} milles de dérive (courant moyen, indicatif).',
+             { vers: rose(c.vers), nd: String(c.nd).replace('.', ','), zone: T(c.nom), angle: c.angle, cote: rose(c.cote), derive: String(c.derive).replace('.', ',') });
+  }
   function texteMaree(m) {
     var ouvrage = m.type === 'ecluse' ? T('Écluse') : T('Seuil');
     if (!m.debut) return m.sens === 'entree' ? T('{ouvrage} : entrez autour de la pleine mer (voir l’annuaire des marées).', { ouvrage: ouvrage })
@@ -1090,6 +1098,7 @@
         T('{distance} {allure}, {duree} de mer. Vent moyen de la saison : {secteur}, {force} nœuds.', { distance: capitale(milles(e.nm, e.nm < 10 ? 1 : 0)), allure: ALLURES[e.allure], duree: enJours(e.heures), secteur: secteur(e.vent.dir), force: nombre(e.vent.force, 0) }));
       (f.marees || []).forEach(function (m) { if (m.sens === 'sortie') ajouter(m.debut ? heure(m.debut) + '–' + heure(m.fin) : '', 'waves', esc(nomLieu(m.lieu, true)), texteMaree(m)); });
       (f.ponts || []).forEach(function (p) { if (p.sens === 'sortie') ajouter(heure(heureLocale(p.heure, lieu(f.de))), 'flag', esc(p.nom), T('Ouverture du pont : on sort avec elle.')); });
+      if (f.etape && f.etape.courant) ajouter(T('En route'), 'compass', T('Courant'), texteCourant(f.etape.courant));
       if (f.pause) ajouter(T('En route'), 'utensils', T('Pause déjeuner à {lieu}', { lieu: nomLieu(f.pause.lieu, true) }), T('Deux heures au mouillage, sur la route.'));
       (f.marees || []).forEach(function (m) { if (m.sens === 'entree') ajouter(m.debut ? heure(m.debut) + '–' + heure(m.fin) : '', 'waves', esc(nomLieu(m.lieu, true)), texteMaree(m)); });
       (f.ponts || []).forEach(function (p) { if (p.sens === 'entree') ajouter(heure(heureLocale(p.heure, lieu(f.vers))), 'flag', esc(p.nom), T('Ouverture du pont : on entre avec elle.')); });
