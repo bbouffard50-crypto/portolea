@@ -58,6 +58,7 @@ PAGES_TRADUITES = {
     "itineraires/nouveau": {"en": "itineraries/new", "de": "toernrouten/neu", "es": "itinerarios/nuevo", "pl": "trasy/nowa"},
     "carte": {"en": "map", "de": "karte", "es": "mapa", "pl": "mapa"},
     "qui-sommes-nous": {"en": "about-us", "de": "ueber-uns", "es": "quienes-somos", "pl": "o-nas"},
+    "calendrier": {"en": "events-calendar", "de": "veranstaltungskalender", "es": "calendario-de-eventos", "pl": "kalendarz-wydarzen"},
 }
 NOMS_ZONES = RACINE / "data/raw/wikidata/noms-zones.json"
 ADRESSES_A_JOUR = {}  # registre D124 après la dernière construction
