@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pages de destination : proposition à valider</title>
+<style>
+body{font:16px/1.5 system-ui;max-width:960px;margin:2em auto;padding:0 1em;color:#0F2942}
+h1{font-size:1.6em}h2{display:flex;gap:.5em;align-items:center;margin-top:2em;border-bottom:2px solid #0F2942;padding-bottom:.2em}
+table{border-collapse:collapse;width:100%;margin:.5em 0}td,th{border-top:1px solid #ddd;padding:.45em .5em;vertical-align:top;text-align:left}
+th{background:#f3f6f9;font-weight:600}td:first-child{width:2em}code{background:#f3f6f9;padding:0 .25em;border-radius:3px;font-size:.92em}
+.cle{background:#eef6f1;border-left:4px solid #2e7d5b;padding:.6em 1em;margin:1em 0}
+.note{color:#555;font-size:.92em}
+#barre{position:sticky;top:0;background:#fff;padding:.6em 0;border-bottom:1px solid #ddd;z-index:1}
+button{font-size:1.05em;padding:.5em 1em;cursor:pointer}
+input[type=checkbox]{transform:scale(1.25)}
+</style>
+
+<h1>Préparer sa croisière : quelles pages pour le monde entier ?</h1>
+<p>Votre retour du 17/12 : « Préparer ma croisière » ne parle que des Antilles. Faut-il une page par zone, voire par île ?
+J'ai regardé ce que les gens tapent vraiment (votre Planificateur Google Ads, 5 langues) et qui se classe aujourd'hui.</p>
+
+<div class="cle"><b>Ce que disent les chiffres</b>
+<ul>
+<li><b>Personne ne tape « préparer sa croisière {lieu} »</b>, ni « itinéraire voilier antilles », ni « meilleure saison voile… » : aucune recherche mesurable, dans aucune langue.</li>
+<li><b>Le volume est sur le nom du lieu</b> (bequia 10k–100k par mois en anglais, tobago cays 1k–10k) <b>et sur « naviguer à + pays ou région »</b> : sailing croatia 10k–100k, sailing bvi / caribbean / turkey / whitsundays 1k–10k, segeln kroatien 1k–10k, rejs po karaibach 1k–10k, croisière grenadines 100–1k.</li>
+<li><b>Les pages qui gagnent sont celles d'une région de navigation</b> (Grenadines, BVI, Cyclades) : saison, formalités, itinéraire de 7 jours et mouillages. Aucune ne met sur la même page des formalités datées, des mouillages notés reliés à leur fiche, un itinéraire chiffré et une carte. Portolea a déjà tout cela.</li>
+<li><b>Nos pages de pays et d'île contiennent déjà la préparation</b> (clearance, saison, carte d'identité). Mais leur titre est « Mouillages de la Grenade », pas « La Grenade en voilier ».</li>
+</ul></div>
+
+<p><b>En résumé, je propose de ne pas faire une page « préparer » par île</b> : elle doublerait la page de l'île, et Google pénalise les doublons multipliés par 5 langues. La page de l'île devient le guide « naviguer à X ». À côté, je propose une page « préparer » par bassin, un nouveau niveau « région de navigation », et une page par itinéraire type.</p>
+
+<p class="note">Tout est coché. Décochez ce que vous refusez, puis cliquez « Enregistrer ma validation » : un fichier part dans votre dossier de téléchargements. Dites ensuite « fait » à Claude. Aucun code ne sera écrit avant. Détail complet : <code>docs/PAGES-DESTINATION.md</code>.</p>
+
+<div id="barre"><button id="ok">Enregistrer ma validation</button> <span id="compte"></span></div>
+
+<h2><input type="checkbox" checked class="groupe" title="Tout le groupe"> 1. Les pages à créer ou à transformer</h2>
+<table>
+<tr><td><input type="checkbox" checked data-id="pas-de-page-preparer-par-ile"></td><td><b>Pas de page « préparer » par île ni par pays.</b> La page existante du pays ou de l'île devient le guide complet « naviguer à X ».<br><span class="note">Exemple : <code>/fr/grenade/carriacou/</code> reste l'adresse et gagne les blocs du groupe 3.</span></td></tr>
+<tr><td><input type="checkbox" checked data-id="preparer-par-bassin"></td><td><b>Une page « Préparer sa croisière » par bassin</b> (Antilles, Méditerranée, Atlantique, océan Indien, Pacifique) : saison et phénomènes (cyclones, meltem, mousson), formalités comparées des pays, redevances, monnaies, zones à éviter.<br><span class="note"><code>/fr/antilles/preparer-sa-croisiere/</code>, <code>/en/caribbean/plan-your-cruise/</code>, <code>/de/karibik/toern-vorbereiten/</code>… Requêtes visées : sailing caribbean, best time to sail caribbean, rejs po karaibach, croisière voilier méditerranée.</span></td></tr>
+<tr><td><input type="checkbox" checked data-id="preparer-monde"></td><td><b><code>/fr/preparer-sa-croisiere/</code> devient la page commune</b> : choix du bassin, plus la liste valable partout (papiers du bord, pavillon Q, assurance, VHF, sécurité). Le texte actuel, écrit pour les Antilles, déménage vers la page du bassin Antilles.<br><span class="note">Les tuiles « Avant de partir » de l'accueil pointeront vers la bonne page de bassin (à faire avec la session de l'accueil).</span></td></tr>
+<tr><td><input type="checkbox" checked data-id="regions-de-navigation"></td><td><b>Un nouveau niveau, la « région de navigation »</b>, seulement là où aucune page n'existe déjà : une zone à cheval sur deux pays (Grenadines) ou une région que nos zones n'ont pas encore (Cyclades). Liste au groupe 4.<br><span class="note">Adresse sous le bassin, parce qu'elle franchit les frontières : <code>/fr/antilles/grenadines/</code>, <code>/en/caribbean/grenadines/</code>.</span></td></tr>
+<tr><td><input type="checkbox" checked data-id="pages-itineraire"></td><td><b>Une page par idée de croisière</b> (23 aujourd'hui, dans les 5 bassins) : tracé sur la carte, milles et nuits par étape, liens vers les fiches, saison, frontières passées, bouton « Personnaliser cet itinéraire ».<br><span class="note"><code>/fr/itineraires/grenadines-7-nuits-depuis-le-marin/</code>. Requêtes : bvi sailing itinerary (100–1k), grenadines sailing itinerary. Seulement si toutes les étapes ont une fiche.</span></td></tr>
+</table>
+
+<h2><input type="checkbox" checked class="groupe" title="Tout le groupe"> 2. Les titres, dans chaque langue</h2>
+<table>
+<tr><td><input type="checkbox" checked data-id="titres-par-langue"></td><td><b>Un modèle de titre par langue</b> pour les pages de pays, d'île, de région et de bassin, avec les mots que les gens tapent dans cette langue :
+<table>
+<tr><th>FR</th><td>Grenadines en voilier : mouillages, formalités et saison</td></tr>
+<tr><th>EN</th><td>Sailing the Grenadines: anchorages, clearance and best season</td></tr>
+<tr><th>DE</th><td>Segeln Grenadinen: Ankerplätze, Einklarieren, Reisezeit</td></tr>
+<tr><th>ES</th><td>Navegar en las Granadinas: fondeaderos, trámites y temporada</td></tr>
+<tr><th>PL</th><td>Rejs Grenadyny: kotwicowiska, odprawa, sezon</td></tr>
+</table>
+<span class="note">Aujourd'hui, le titre est « Mouillages de la Grenade ». Le titre du haut de page (H1) garde une phrase naturelle.</span></td></tr>
+</table>
+
+<h2><input type="checkbox" checked class="groupe" title="Tout le groupe"> 3. Ce qu'on ajoute aux pages de pays et d'île</h2>
+<table>
+<tr><td><input type="checkbox" checked data-id="bloc-itineraires"></td><td><b>« Itinéraires qui passent ici »</b> : les cartes des itinéraires types qui touchent l'île.</td></tr>
+<tr><td><input type="checkbox" checked data-id="bloc-budget"></td><td><b>« Budget »</b> : permis de croisière, bouées, parcs marins, redevances et monnaie, tirés des montants déjà relevés sur les fiches, avec leur date.</td></tr>
+<tr><td><input type="checkbox" checked data-id="bloc-questions"></td><td><b>Trois à cinq questions fréquentes visibles</b> (« Où faire la clearance à Carriacou ? », « Quand venir ? »).</td></tr>
+<tr><td><input type="checkbox" checked data-id="bloc-generateur"></td><td><b>Bouton « Créer mon itinéraire ici »</b> qui ouvre le générateur avec l'île déjà choisie.</td></tr>
+<tr><td><input type="checkbox" checked data-id="lien-region-bassin"></td><td><b>Liens vers la région de navigation et la page « préparer » du bassin</b> depuis chaque île et chaque fiche (« Dans la région : Grenadines »).</td></tr>
+</table>
+
+<h2><input type="checkbox" checked class="groupe" title="Tout le groupe"> 4. Régions de navigation à créer (dans cet ordre)</h2>
+<p class="note">Chaque région est retenue parce que « sailing / segeln / rejs + région » a du volume et qu'elle n'a pas encore de page. Exumas, Abacos, San Blas, Corse, Baléares, Canaries, Croatie, Seychelles et Martinique gardent leur page actuelle, qui est déjà au bon niveau.</p>
+<table>
+<tr><td><input type="checkbox" checked data-id="region:grenadines"></td><td><b>Grenadines</b> : Saint-Vincent-et-les-Grenadines + Grenade (Bequia, Tobago Cays, Union, Carriacou…) · sailing grenadines 100–1k, croisière grenadines 100–1k</td></tr>
+<tr><td><input type="checkbox" checked data-id="region:iles-vierges"></td><td><b>Îles Vierges</b> : BVI, USVI, Culebra et Vieques · sailing bvi 1k–10k</td></tr>
+<tr><td><input type="checkbox" checked data-id="region:cyclades"></td><td><b>Cyclades</b> (Grèce) · sailing cyclades, segeln kykladen 100–1k, rejs cyklady</td></tr>
+<tr><td><input type="checkbox" checked data-id="region:ioniennes"></td><td><b>Îles Ioniennes</b> (Grèce) · sailing ionian 100–1k, segeln ionisches meer 100–1k</td></tr>
+<tr><td><input type="checkbox" checked data-id="region:whitsundays"></td><td><b>Whitsundays</b> (Australie) · sailing whitsundays 1k–10k</td></tr>
+<tr><td><input type="checkbox" checked data-id="region:societe"></td><td><b>Îles de la Société</b> (Tahiti, Moorea, Raiatea, Bora Bora) · sailing tahiti / french polynesia 100–1k</td></tr>
+<tr><td><input type="checkbox" checked data-id="region:andaman"></td><td><b>Mer d'Andaman</b> : Phuket et Langkawi (Thaïlande + Malaisie) · sailing phuket / thailand 100–1k</td></tr>
+<tr><td><input type="checkbox" checked data-id="region:eoliennes"></td><td><b>Îles Éoliennes</b> (Italie) · sailing aeolian islands, segeln liparische inseln</td></tr>
+<tr><td><input type="checkbox" checked data-id="region:fidji-ouest"></td><td><b>Fidji de l'ouest</b> : Mamanuca et Yasawa · sailing fiji 100–1k</td></tr>
+<tr><td><input type="checkbox" checked data-id="region:cote-lycienne"></td><td><b>Côte lycienne</b> (Turquie : Göcek, Fethiye, Kaş) · sailing turkey 1k–10k</td></tr>
+<tr><td><input type="checkbox" checked data-id="region:dalmatie"></td><td><b>Dalmatie</b> (Croatie : Split, Hvar, Kornati), en plus de la page Croatie · sailing croatia 10k–100k porte surtout sur le pays</td></tr>
+<tr><td><input type="checkbox" checked data-id="region:vavau"></td><td><b>Vava'u</b> (Tonga) · sailing tonga 10–100</td></tr>
+</table>
+
+<h2><input type="checkbox" checked class="groupe" title="Tout le groupe"> 5. Règles contre les pages vides</h2>
+<table>
+<tr><td><input type="checkbox" checked data-id="seuil-region"></td><td><b>Une région de navigation n'existe que si elle réunit au moins 10 escales publiées</b>, dont 5 avec des faits vérifiés, une saison sourcée, les formalités de chaque pays et au moins un itinéraire type. Sinon, pas de page.</td></tr>
+<tr><td><input type="checkbox" checked data-id="seuil-bassin"></td><td><b>Une page « préparer » de bassin n'est proposée à Google que si les formalités couvrent au moins 80 % de ses pays.</b> Avant, elle reste visible sur le site mais hors de Google.</td></tr>
+<tr><td><input type="checkbox" checked data-id="seuil-mots"></td><td><b>Contrôle à chaque construction</b> : une page qui a moins de 150 mots qui lui sont propres (hors gabarit) sort de Google, et la liste de ces pages m'est remontée.</td></tr>
+<tr><td><input type="checkbox" checked data-id="blocs-sans-vide"></td><td><b>Pas de titre vide</b> : un bloc (budget, itinéraires, questions) ne s'affiche que s'il a des données.</td></tr>
+<tr><td><input type="checkbox" checked data-id="sources-datees"></td><td><b>Chaque montant et chaque formalité porte sa date et sa source officielle.</b> Les textes sont rédigés à partir de nos faits et des sources officielles, jamais à partir des concurrents.</td></tr>
+</table>
+
+<h2><input type="checkbox" checked class="groupe" title="Tout le groupe"> 6. Ordre de travail</h2>
+<table>
+<tr><td><input type="checkbox" checked data-id="lot1-bassins"></td><td><b>Lot 1</b> : les 5 pages « préparer » par bassin et la page commune.</td></tr>
+<tr><td><input type="checkbox" checked data-id="lot2-titres-blocs"></td><td><b>Lot 2</b> : titres par langue et nouveaux blocs des pays et des îles.</td></tr>
+<tr><td><input type="checkbox" checked data-id="lot3-itineraires"></td><td><b>Lot 3</b> : une page par itinéraire type.</td></tr>
+<tr><td><input type="checkbox" checked data-id="lot4-regions"></td><td><b>Lot 4</b> : les régions de navigation cochées au groupe 4, en commençant par Grenadines et Îles Vierges.</td></tr>
+<tr><td><input type="checkbox" checked data-id="mesure-8-semaines"></td><td><b>Bilan à 8 semaines</b> dans Search Console (impressions par type de page, requêtes « sailing … »), puis on ajuste la liste des régions.</td></tr>
+</table>
+<p class="note">Chaque lot passe d'abord sur dev. Il n'ira en production qu'après votre oui.</p>
+
+<h2><input type="checkbox" checked class="groupe" title="Tout le groupe"> 7. Défaut trouvé au passage</h2>
+<table>
+<tr><td><input type="checkbox" checked data-id="corriger-sitemap-doublons"></td><td><b>Corriger le plan du site</b> : <code>/fr/france/</code>, <code>/fr/espagne/</code>, <code>/fr/maroc/</code> et <code>/fr/etats-unis/</code> y figurent deux fois, parce que ces pays ont une côte dans deux bassins. Ce sera un petit lot à part.</td></tr>
+</table>
+
+<script>
+const cases = () => [...document.querySelectorAll('input[data-id]')];
+const compter = () => document.getElementById('compte').textContent = cases().filter(c => c.checked).length + ' / ' + cases().length + ' acceptés';
+document.querySelectorAll('input.groupe').forEach(g => g.onchange = () => {
+  let el = g.closest('h2').nextElementSibling;
+  while (el && el.tagName !== 'H2') { el.querySelectorAll('input[data-id]').forEach(c => c.checked = g.checked); el = el.nextElementSibling; }
+  compter(); });
+cases().forEach(c => c.onchange = compter); compter();
+document.getElementById('ok').onclick = () => {
+  const v = {fichier: "validation-pages-destination.json", date: new Date().toISOString(),
+             oui: cases().filter(c => c.checked).map(c => c.dataset.id),
+             non: cases().filter(c => !c.checked).map(c => c.dataset.id)};
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(v, null, 1)], {type: 'application/json'}));
+  a.download = "validation-pages-destination.json"; a.click(); document.getElementById('ok').textContent = 'Enregistré : dites « fait » à Claude';
+};
+</script>
+</html>
