@@ -4,7 +4,7 @@ Connexion uniquement par un fournisseur tiers (Google, Facebook, LinkedIn) : auc
 Le HTML est assemblé ici ; compte.js parle à Supabase (adresse et clé publique lues sur l'élément racine, posées au build par
 PORTOLEA_SUPABASE_URL, PORTOLEA_SUPABASE_CLE, PORTOLEA_FOURNISSEURS, lues dans l'environnement puis dans .env, docs/SUPABASE.md).
 Sans elles : pages en démo, boutons explicatifs.
-Hors moteurs de recherche (robots.txt).
+Hors moteurs de recherche (noindex).
 """
 import os
 from pathlib import Path
