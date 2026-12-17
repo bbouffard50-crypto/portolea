@@ -228,14 +228,14 @@ def carte(d, lieu, fiche, proches):
         y = xy(lat, 0)[1]
         o.append(f'<line x1="0" y1="{y:.1f}" x2="{LARGEUR}" y2="{y:.1f}"/>')
         if 14 < y < HAUTEUR - 16:  # pas de graduation coupée par le bord
-            o.append(f'<text x="5" y="{y - 4:.1f}">{_dm(lat)} N</text>')
+            o.append(f'<text x="5" y="{y - 4:.1f}">{_dm(lat)} {"N" if lat >= 0 else "S"}</text>')
         lat += pas
     lon = math.ceil(ouest / pas) * pas
     while lon < est:
         x = xy(0, lon)[0]
         o.append(f'<line x1="{x:.1f}" y1="0" x2="{x:.1f}" y2="{HAUTEUR}"/>')
         if x + 44 < LARGEUR:
-            o.append(f'<text x="{x + 4:.1f}" y="{HAUTEUR - 6}">{_dm(-lon)} O</text>')
+            o.append(f'<text x="{x + 4:.1f}" y="{HAUTEUR - 6}">{_dm(lon)} {"E" if lon >= 0 else "O"}</text>')
         lon += pas
     o.append("</g>")
     o.append(f'<path class="n-carte__terre" d="{carte_hero.trace_terre(contours)}"/>')
