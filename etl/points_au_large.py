@@ -103,9 +103,16 @@ class Terre:
     def __init__(self, fond, emprise):
         n = 256 << Z
         self.x0 = int(self.px(emprise[0], 0)[0]) - FENETRE - 2; self.y0 = int(self.px(0, emprise[3])[1]) - FENETRE - 2
-        w = int(self.px(emprise[2], 0)[0]) + FENETRE + 2 - self.x0; h = int(self.px(0, emprise[1])[1]) + FENETRE + 2 - self.y0
+        x1 = int(self.px(emprise[2], 0)[0]) + FENETRE + 2; y1 = int(self.px(0, emprise[1])[1]) + FENETRE + 2
+        # Hors des tuiles du fond, pas de terre dessinée : la trame s'arrête une tuile au-delà (tampon MVT, flou de PRES), même
+        # résultat. Sur l'emprise du graphe monde (D116), elle pesait plusieurs Go et tuait la construction sur GitHub (D122).
+        ts = list(tuiles(fond, 7))
+        if ts:
+            self.x0 = max(self.x0, min(t[0] for t in ts) * 1024 - 1024); x1 = min(x1, (max(t[0] for t in ts) + 2) * 1024)
+            self.y0 = max(self.y0, min(t[1] for t in ts) * 1024 - 1024); y1 = min(y1, (max(t[1] for t in ts) + 2) * 1024)
+        w = max(1, x1 - self.x0); h = max(1, y1 - self.y0)
         im = Image.new('1', (w, h), 0); d = ImageDraw.Draw(im)
-        for tx, ty, b in tuiles(fond, 7):
+        for tx, ty, b in ts:
             for no, _, couche in champs(b):
                 if no != 3: continue
                 nom, ext, feats = None, 4096, []
