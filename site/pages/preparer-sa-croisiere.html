@@ -2,85 +2,63 @@
 <section class="s-section g-page" aria-labelledby="titre">
   <header class="s-section__tete g-tete">
     <p class="t-etiquette">Guide pratique</p>
-    <h1 class="t-h1" id="titre">Préparer sa croisière aux Antilles</h1>
-    <p class="t-lead s-section__chapo">Saison, formalités, redevances, monnaies et zones à éviter. Les montants viennent des autorités et des gestionnaires de parcs&nbsp;: faites-les confirmer avant de partir.</p>
+    <h1 class="t-h1" id="titre">Préparer sa croisière</h1>
+    <p class="t-lead s-section__chapo">Saison, vents, formalités et monnaies changent d’un bassin à l’autre&nbsp;: choisissez le vôtre. Plus bas, ce qu’un équipage vérifie avant de partir, où qu’il navigue.</p>
     <nav class="g-sommaire" aria-label="Sommaire">
+      <a href="#bassins">Bassins</a>
       <a href="#saison">Saison</a>
-      <a href="#securite">Zones à éviter</a>
       <a href="#formalites">Formalités</a>
       <a href="#redevances">Redevances</a>
-      <a href="#monnaies">Monnaies</a>
+      <a href="#securite">Zones à éviter</a>
+      <a href="#a-bord">Papiers et pavillons</a>
     </nav>
   </header>
+  <ul class="p-bassins" id="bassins">{{bassins}}</ul>
   <div class="h-guide">
       <article class="h-q" id="saison">
-        <h2 class="h-q__titre" data-faq-q>{{icone:calendar}}<span>Quand naviguer aux Antilles&nbsp;?</span></h2>
+        <h2 class="h-q__titre" data-faq-q>{{icone:calendar}}<span>Quand partir, selon le bassin&nbsp;?</span></h2>
         <div class="h-q__reponse" data-faq-r>
-          <p>La saison cyclonique de l’Atlantique va du 1er juin au 30 novembre. La plupart des croisières se font de décembre à mai, sous des alizés de nord-est à est.</p>
-          <p>De novembre à mars, des houles de nord à nord-est rendent inconfortables les mouillages ouverts au nord, comme Deshaies en Guadeloupe ou Hillsborough à Carriacou.</p>
-          <p>Deux cyclones ont touché la zone : Beryl en juillet 2024 dans les Grenadines, Melissa fin octobre 2025 en Jamaïque. Des quais et des services n’ont pas retrouvé leurs capacités : appelez avant de compter dessus.</p>
+          <p>La saison se règle d’abord sur les cyclones, là où il y en a, puis sur le vent. Chaque bassin a son calendrier&nbsp;:</p>
+          <ul class="h-puces">{{saison}}</ul>
         </div>
       </article>
-      <article class="h-q" id="securite">
-        <h2 class="h-q__titre" data-faq-q>{{icone:triangle-alert}}<span>Quelles zones éviter&nbsp;?</span></h2>
-        <div class="h-q__reponse" data-faq-r>
-          <p>Portolea répertorie <a href="/fr/haiti/">Haïti</a> et les <a href="/fr/venezuela/">îles vénézuéliennes</a> comme repères, sans y conseiller d’escale. Le 18 novembre 2026, France Diplomatie signalait des attaques contre des plaisanciers autour de Margarita, de Los Testigos et du golfe de Paria, et jugeait le mouillage hors des marinas surveillées à proscrire. Pour <a href="/fr/cuba/">Cuba</a>, l’avis français de novembre 2026 déconseille les déplacements non essentiels.</p>
-          <p>Au nord de la Grenade, le volcan sous-marin Kick ’em Jenny impose une zone d’exclusion de 1,5 km autour de son sommet, portée à 5 km si son niveau d’alerte monte. Avant chaque traversée, consultez les avis de sûreté et de navigation.</p>
-        </div>
-      </article>
-      <article class="h-q h-q--large" id="formalites">
+      <article class="h-q" id="formalites">
         <h2 class="h-q__titre" data-faq-q>{{icone:stamp}}<span>Quelles formalités pour passer d’un pays à l’autre&nbsp;?</span></h2>
         <div class="h-q__reponse" data-faq-r>
-          <p>Chaque pays a sa clearance, à l’entrée comme à la sortie, dans un port d’entrée désigné et pavillon Q hissé. Seul le capitaine débarque avant l’accord des autorités. Plusieurs pays utilisent la déclaration en ligne SailClear, qui ne dispense pas du passage au bureau.</p>
-          <dl class="h-pays">
-            <div><dt><a href="/fr/bahamas/">Bahamas</a></dt><dd>Déclaration Click2Clear, puis un port d’entrée. Permis de croisière de 30 jours : de 150 à 600 BSD selon la longueur (1 BSD vaut 1 USD), plus un droit d’ancrage si vous mouillez.</dd></div>
-            <div><dt><a href="/fr/turks-et-caicos/">Turks-et-Caïcos</a></dt><dd>SailClear au moins 24 h avant l’arrivée. 50 USD à l’entrée, 50 USD à la sortie et, selon les cas, un permis de croisière de 300 USD pour 90 jours.</dd></div>
-            <div><dt><a href="/fr/porto-rico/">Porto Rico</a>, <a href="/fr/iles-vierges-americaines/">Îles Vierges américaines</a></dt><dd>Déclaration aux douanes américaines (CBP), avec l’application ROAM si le bateau y a droit. Déclarez aussi une arrivée à Porto Rico depuis les Îles Vierges américaines.</dd></div>
-            <div><dt><a href="/fr/saint-martin/">Saint-Martin</a>, <a href="/fr/sint-maarten/">Sint Maarten</a></dt><dd>Une île, deux pays, deux formalités : de 5 à 15 € côté français selon le point de clearance, de 5 à 20 USD côté néerlandais selon le tonnage, hors pont et séjour.</dd></div>
-            <div><dt><a href="/fr/montserrat/">Montserrat</a></dt><dd>Little Bay est le seul port d’entrée. SailClear 24 h avant, puis appel sur le canal VHF 16.</dd></div>
-            <div><dt><a href="/fr/guadeloupe/">Guadeloupe</a></dt><dd>Déclaration de clearance à la Douane : gardez l’attestation, pas seulement le récépissé. Pour entrer dans un pays voisin, imprimez-la et faites-la viser par un point agréé. Au mouillage forain, 72 h au plus au même endroit.</dd></div>
-            <div><dt><a href="/fr/barbade/">Barbade</a></dt><dd>Faites la clearance à Bridgetown ou à Port St Charles, les deux seuls ports habilités. Pas de mouillage à Carlisle Bay avant.</dd></div>
-            <div><dt><a href="/fr/saint-vincent-et-les-grenadines/">Saint-Vincent-et-les-Grenadines</a></dt><dd>Entrée directe dans un port d’entrée (Port Elizabeth, Clifton, Canouan ou Mustique), sans arrêt avant. 35 XCD par personne de plus de 12 ans et par mois pour un yacht privé, montant à vérifier au bureau.</dd></div>
-            <div><dt><a href="/fr/grenade/">Grenade</a></dt><dd>À Carriacou, clearance à Tyrrel Bay ; Petite Martinique n’est pas un port d’entrée. Permis de croisière d’un mois : de 50 à 150 XCD selon la longueur.</dd></div>
-            <div><dt><a href="/fr/trinite-et-tobago/">Trinité-et-Tobago</a></dt><dd>Clearance à Chaguaramas, Charlotteville ou Scarborough, et permis pour mouiller dans les baies de Tobago. Environ 900 TTD (133 USD) pour deux équipiers et 30 jours (montant relevé en juin 2026, à confirmer).</dd></div>
-            <div><dt><a href="/fr/curacao/">Curaçao</a></dt><dd>Permis d’ancre obligatoire, valable dans les zones attribuées seulement.</dd></div>
-          </dl>
+          <p>Chaque pays a sa clearance, à l’entrée comme à la sortie, souvent dans un port d’entrée désigné, pavillon Q hissé. Entre deux pays de l’espace Schengen, il n’y en a souvent aucune. Les formalités, pays par pays&nbsp;:</p>
+          <ul class="h-puces">{{formalites}}</ul>
         </div>
       </article>
       <article class="h-q" id="redevances">
         <h2 class="h-q__titre" data-faq-q>{{icone:coins}}<span>Faut-il payer pour mouiller&nbsp;?</span></h2>
         <div class="h-q__reponse" data-faq-r>
-          <p>Souvent, oui. Parcs marins, champs de bouées et droits d’ancrage nationaux sont payants, et plusieurs réserves interdisent l’ancre. Quelques tarifs relevés :</p>
-          <ul class="h-puces">
-            <li><a href="/fr/saint-vincent-et-les-grenadines/tobago-cays/">Tobago Cays</a> : 60 XCD par bateau et 15 XCD par personne, par 24 h.</li>
-            <li>Salt Whistle Bay à Mayreau, Clifton à Union : bouée à 60 XCD les 24 h.</li>
-            <li><a href="/fr/iles-vierges-americaines/st-john/">St John</a>, Îles Vierges américaines : 26 USD la nuit, 7 nuits au plus dans la même baie.</li>
-            <li><a href="/fr/pays-bas-caribeens/bonaire/">Bonaire</a> : ancre interdite dans le parc marin, bouée à 35 USD la nuit.</li>
-            <li>Soufrière, Sainte-Lucie : 54 XCD (20 USD) la nuit, jusqu’à 70 pieds.</li>
-            <li><a href="/fr/guadeloupe/les-saintes/">Les Saintes</a> : 82 bouées payantes annoncées à Terre-de-Haut, et pas d’ancre entre les bouées.</li>
-            <li>Îlet à Cochon, Guadeloupe : de 8,49 à 21,21 € la journée selon la taille du bateau.</li>
-          </ul>
-          <p>Une bouée de plongée n’est jamais une bouée de mouillage.</p>
+          <p>Souvent, oui. Parcs marins, champs de bouées, taxes de croisière et droits d’ancrage sont payants dans de nombreux pays, et plusieurs réserves interdisent l’ancre. Les montants relevés sont sur chaque fiche de mouillage et dans les formalités de chaque pays&nbsp;:</p>
+          <ul class="h-puces">{{redevances}}</ul>
         </div>
       </article>
-      <article class="h-q" id="monnaies">
-        <h2 class="h-q__titre" data-faq-q>{{icone:banknote}}<span>Quelle monnaie emporter&nbsp;?</span></h2>
+      <article class="h-q" id="securite">
+        <h2 class="h-q__titre" data-faq-q>{{icone:triangle-alert}}<span>Quelles zones éviter&nbsp;?</span></h2>
         <div class="h-q__reponse" data-faq-r>
-          <p>Chaque territoire a sa monnaie, et un devis peut être libellé en dollars américains là où ce n’est pas la monnaie locale.</p>
-          <ul class="h-puces">
-            <li>Dollar des Caraïbes orientales (EC$ ou XCD), à 2,70 pour 1 USD : Anguilla, Antigua-et-Barbuda, Dominique, Grenade, Montserrat, Saint-Kitts-et-Nevis, Sainte-Lucie, Saint-Vincent-et-les-Grenadines.</li>
-            <li>Euro : Guadeloupe, Saint-Martin, Saint-Barthélemy.</li>
-            <li>Dollar américain : Porto Rico, Îles Vierges américaines et britanniques, Turks-et-Caïcos, Bonaire, Saba, Saint-Eustache. Le dollar bahaméen vaut 1 USD.</li>
-            <li>Florin, à 1,79 pour 1 USD : Aruba, Curaçao, Sint Maarten.</li>
-            <li>Dollar de la Barbade, 2 pour 1 USD ; dollar de Trinité-et-Tobago, environ 6,75 pour 1 USD ; dollar des Caïmans, 1 KYD pour environ 1,20 USD.</li>
-          </ul>
+          <p>Portolea signale les pays où les autorités déconseillent d’escaler, d’après leurs avis aux voyageurs. Consultez ceux de votre pays avant chaque traversée&nbsp;:</p>
+          <ul class="h-puces">{{securite}}</ul>
         </div>
       </article>
-    </div>
-  <div class="g-suite">
-    <a class="n-btn n-btn--primaire" href="/fr/itineraires/nouveau/">Préparer un itinéraire</a>
-    <a class="n-btn n-btn--secondaire" href="/fr/antilles/">Toutes les destinations</a>
+      <article class="h-q h-q--large" id="a-bord">
+        <h2 class="h-q__titre" data-faq-q>{{icone:list-checks}}<span>Quels papiers et quels pavillons avoir à bord&nbsp;?</span></h2>
+        <div class="h-q__reponse" data-faq-r>
+          <ul class="h-puces">
+            <li><strong>Le bateau</strong>&nbsp;: les originaux de son titre de navigation (acte de francisation ou certificat d’immatriculation), une attestation d’assurance valable dans les eaux visitées et, pour un bateau loué ou prêté, le contrat ou la procuration du propriétaire.</li>
+            <li><strong>L’équipage</strong>&nbsp;: les passeports, les visas que demande chaque pays selon la nationalité, et une liste d’équipage imprimée en plusieurs exemplaires.</li>
+            <li><strong>Le chef de bord</strong>&nbsp;: le permis ou le certificat demandé par le pavillon, le loueur ou le pays visité.</li>
+            <li><strong>La radio</strong>&nbsp;: la licence de la station du bord et le certificat d’opérateur de qui se sert de la VHF.</li>
+            <li><strong>Les pavillons</strong>&nbsp;: le pavillon de courtoisie de chaque pays, sous la barre de flèche tribord, et le pavillon Q jaune jusqu’à la fin de la clearance quand elle est exigée.</li>
+            <li><strong>La sécurité</strong>&nbsp;: l’armement exigé par le pavillon du bateau, les bulletins météo officiels du bassin repérés avant le départ, et votre route laissée à quelqu’un à terre.</li>
+          </ul>
+          <p>Ces règles dépendent du pavillon du bateau et de la nationalité de chacun&nbsp;: faites-les confirmer par les autorités compétentes.</p>
+        </div>
+      </article>
   </div>
-  <div class="n-alerte">{{icone:info}}<div><div class="n-alerte__titre">Informations indicatives</div>Portolea ne remplace ni les cartes marines officielles ni les bulletins météo. Les coordonnées sont des repères, pas des points d’approche. <a href="/fr/avertissement/">Lire l’avertissement de navigation</a></div></div>
+  <p class="h-section__suite"><a class="n-btn n-btn--primaire" href="/fr/itineraires/nouveau/">Préparer un itinéraire</a></p>
 </section>
+<p class="l-corriger">{{icone:info}} Informations indicatives&nbsp;: Portolea ne remplace ni les cartes marines officielles ni les bulletins météo. Les coordonnées sont des repères, pas des points d’approche.</p>
 </div>

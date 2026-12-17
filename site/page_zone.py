@@ -77,7 +77,7 @@ def contenu_zone(relatif):
 
 def formalites():
     """{chemin de pays : formalités} tirées du guide « Préparer sa croisière » (D060 ; « Quelles formalités… ») : une seule source."""
-    bloc = re.search(r'<dl class="h-pays">(.*?)</dl>', (ICI / "pages/preparer-sa-croisiere.html").read_text(encoding="utf-8"), re.S).group(1)
+    bloc = re.search(r'<dl class="h-pays">(.*?)</dl>', (ICI / "pages/preparer-antilles.html").read_text(encoding="utf-8"), re.S).group(1)
     return {href: dd for dt, dd in re.findall(r"<dt>(.*?)</dt><dd>(.*?)</dd>", bloc, re.S) for href in re.findall(r'href="([^"]+)"', dt)}
 
 
