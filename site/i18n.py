@@ -754,9 +754,9 @@ def multilingue(fichiers, d, site, scripts):
     if "robots.txt" in fichiers:
         lignes = fichiers["robots.txt"].split("\n")
         for lg in AUTRES:
-            if rapport[lg]["publiees"] and "Disallow: /fr/recherche/" in lignes:
-                i = lignes.index("Disallow: /fr/recherche/") + 1
-                lignes[i:i] = [f"Disallow: /{lg}/compte/", f"Disallow: /{lg}/recherche/", f"Disallow: /{lg}/proposer-un-lieu/"]
+            if rapport[lg]["publiees"] and "Disallow: /fr/proposer-un-lieu/" in lignes:
+                i = lignes.index("Disallow: /fr/proposer-un-lieu/") + 1
+                lignes[i:i] = [f"Disallow: /{lg}/proposer-un-lieu/"]
         fichiers["robots.txt"] = "\n".join(lignes)
     fichiers["index.html"] = racine(site, publiees)
     for c in [c for c in fichiers if c.startswith(f"{PIVOT}/") and c.endswith(".html")]:  # après traduction : les clés restent

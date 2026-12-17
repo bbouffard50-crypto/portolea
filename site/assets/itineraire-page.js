@@ -1539,7 +1539,10 @@
   /* La demande en une ligne, sous laquelle le programme prend la page. */
   function rappel() {
     var b = demande.bateau, morceaux = [court(demande.depart) + (demande.retour && demande.retour !== demande.depart ? ' → ' + court(demande.retour) : ''), pluriel(programme.nuits, T('nuit'), T('nuits'))];
-    (demande.visiter || []).forEach(function (z) { morceaux.push(D.zones[z] || (lieu(z) ? court(z) : z)); });
+    (demande.visiter || []).forEach(function (z) {
+      var nom = D.zones[z] || (lieu(z) ? court(z) : z);
+      if (morceaux.indexOf(nom) < 0) morceaux.push(nom);   // « Grenadines » de la Grenade et de Saint-Vincent : un seul nom
+    });
     morceaux.push({ cata: T('catamaran'), mono: T('monocoque'), moteur_lent: T('trawler'), moteur_semi: T('vedette'), moteur_rapide: T('moteur rapide') }[b.type] + ' ' + nombre(b.longueur) + ' m'
       + (demande.skipper ? T(', avec skipper') : ''));
     racine.querySelector('[data-rappel-texte]').textContent = morceaux.join(' · ');
