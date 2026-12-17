@@ -10,6 +10,10 @@ Historique complet des lots : `docs/STATUS-historique.md` (chercher par date ou 
 - D109 globe, D114 (184 escales Gemini), D116 lot 1 (« Créer mon itinéraire » 5 bassins), D118 marées (lots 1–3), D119 clics sortants, D120 lot 1 « Mes bateaux » (migration 028).
 - Recettes ROUGES : 1650eed (8 bloquants : fiches nouveaux bassins en français seul, textes antillais en croisière Corse, tests admin, Lighthouse carte 70) et 52293e3 (contact non testable hors site en ligne). PV dans `docs/recettes/`. Aucune promotion sans le oui du fondateur.
 
+- Accueil 17/12 : « Les mouillages les mieux notés du monde » ; vivier des 3 meilleurs de chaque bassin (plancher 7,5 pour varier les pays),
+  accueil.js en montre un par bassin, différent chaque jour ; liens vers le classement de chaque bassin. Sur dev, attend l'œil du fondateur avant prod.
+  Note estimée signalée sur la carte (Atlantique, océan Indien, Pacifique n'ont encore aucun mouillage classé).
+
 ## Chantiers ouverts / prochaines étapes
 - Corriger les bloquants de recette, puis nouvelle recette avant tout dev → prod.
 - D118 : traduire les nouveaux libellés ; faits marée « à confirmer ».
