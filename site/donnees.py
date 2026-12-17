@@ -285,7 +285,8 @@ def index_recherche(d, publiees=(), zones_carte=None, extras=None):
     `zones_carte` : {clé de zone: champs de la mini-fiche de la carte de l'accueil} (page_zone.zones_carte).
     `extras` : {chemin d'une fiche: {q: Portolea score, g: usages adaptés et services}} (page_lieu.construire).
     « a » : autres noms de la zone (toutes langues) ; « ph » : rang des îles phares, proposées au champ vide ;
-    « k » : clé d'un port publié, pour ajouter une base dans l'espace membre (D066)."""
+    « k » : clé d'un port publié, pour ajouter une base dans l'espace membre (D066) ; « z » : clé d'une zone, pour embarquer
+    d'une île ou d'une zone dans la bourse aux équipiers (D126)."""
     noms = json.loads(NOMS_ZONES.read_text(encoding="utf-8")) if NOMS_ZONES.exists() else {}
     phares = {z["cle"]: i for i, z in enumerate(iles_phares(d, 5), 1)}
     items = []
@@ -294,7 +295,7 @@ def index_recherche(d, publiees=(), zones_carte=None, extras=None):
         if z["niveau"] != "pays" and d["chemins"][cle] == d["chemins"][z["pays"]]:
             continue  # l'île principale partage la page du pays : une seule entrée
         precision = NIVEAU[z["niveau"]] if z["niveau"] == "pays" else f"{NIVEAU[z['niveau']]} · {imp.PAYS[z['pays']]}"
-        item = {"n": nom_zone(z), "s": precision, "u": d["chemins"][cle], "t": "zone", **(zones_carte or {}).get(cle, {})}
+        item = {"n": nom_zone(z), "s": precision, "u": d["chemins"][cle], "t": "zone", "z": cle, **(zones_carte or {}).get(cle, {})}
         if item["u"] in publiees:
             item["f"] = 1
         alias = alias_zone(noms.get(cle, {}), item["n"]) + ALIAS_ZONES.get(cle, [])

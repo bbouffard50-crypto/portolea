@@ -312,12 +312,12 @@
     var P = window.portolea, cle = embarquer.getAttribute('data-embarquer'), chercher = embarquer.querySelector('[data-embarquer-chercher]');
     chercher.href = P.chemin('equipiers') + '?depart=' + encodeURIComponent(embarquer.getAttribute('data-embarquer-nom'));
     var jour = new Date().toISOString().slice(0, 10);
-    P.sb.api('/rest/v1/annonces_publiques?select=id,sens,depart_nom,arrivee_nom,depart_cle,arrivee_cle,date_debut,places&statut=eq.publiee&depart_cle=eq.'
+    P.sb.api('/rest/v1/' + (/(^|\.)portolea\.com$/.test(location.hostname) && !/^dev\./.test(location.hostname) ? 'annonces_publiques' : 'annonces_essais') + '?select=id,sens,depart_nom,arrivee_nom,depart_cle,arrivee_cle,date_debut,places&statut=eq.publiee&depart_cle=eq.'
       + encodeURIComponent(cle) + '&date_fin=gte.' + jour + '&order=date_debut&limit=3', { anonyme: true }).then(function (rows) {
       var ol = embarquer.querySelector('[data-embarquer-liste]');
       rows.forEach(function (a) {
         var li = P.creer('li'), lien = P.bourse && P.bourse.lien ? P.bourse.lien(a) : P.chemin('equipiers') + 'annonce/' + a.id + '/';
-        li.innerHTML = '<a href="' + P.esc(lien) + '">' + P.esc(a.depart_cle === a.arrivee_cle ? a.depart_nom : a.depart_nom + ' → ' + a.arrivee_nom) + '</a> '
+        li.innerHTML = '<a href="' + P.esc(lien) + '">' + P.esc(!a.arrivee_nom || a.depart_cle === a.arrivee_cle ? a.depart_nom : a.depart_nom + ' → ' + a.arrivee_nom) + '</a> '
           + '<span class="t-petit">' + P.esc((a.sens === 'equipiers' ? P.T('cherche des équipiers') : P.T('cherche un bateau')) + ' · ' + P.date(a.date_debut)) + '</span>';
         ol.appendChild(li);
       });
