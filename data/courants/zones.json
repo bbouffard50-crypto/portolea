@@ -1,22 +1,1388 @@
 {
-  "_": "Courants généraux par zone (D123). Faits tirés de publications du gouvernement des États-Unis (domaine public) : H.O. 129 West Indies Pilot vol. 2 (US Navy, 1929, archive.org 1929westindiespilotvol2ed4) et U.S. Coast Pilot 4 (NOAA, éd. 13/12/2026). vers : direction vers laquelle porte le courant (degrés vrais) ; nd : vitesse moyenne retenue (nœuds) ; min/max : plage citée. boite : [lon min, lat min, lon max, lat max], la première zone qui contient le point l'emporte. Ne s'applique qu'à la part exposée des tronçons (sous le vent des îles, l'eau est généralement étale). valide : accepté par le fondateur.",
-  "zones": [
-    {"id": "grenade-trinite", "nom": "autour de la Grenade et vers Trinité-et-Tobago", "boite": [-62.2, 10.85, -60.3, 12.3], "vers": 285, "nd": 1.75, "min": 1.5, "max": 3, "source": "H.O. 129 p. 41 et 242 : le plus fort entre Trinité et la Grenade, 1 ½ à 2 nœuds, parfois 3 ; 2 nœuds vers l'ouest au sud de la Grenade", "valide": true},
-    {"id": "grenadines", "nom": "dans les canaux des Grenadines", "boite": [-61.9, 12.3, -61.0, 12.95], "vers": 270, "nd": 1.0, "min": 0.5, "max": 2.5, "source": "H.O. 129 p. 41 et 235 : courant équatorial vers l'ouest ; flot de 2 à 2 ½ nœuds vers l'ouest, jusant de 1 à 1 ½ vers l'est dans les passes", "valide": true},
-    {"id": "canal-saint-vincent", "nom": "dans le canal de Saint-Vincent", "boite": [-61.6, 12.95, -60.6, 13.7], "vers": 270, "nd": 1.0, "min": 0.5, "max": 2, "source": "H.O. 129 p. 42 et 226 : entre Bequia et Saint-Vincent, porte presque toujours à l'ouest au milieu", "valide": true},
-    {"id": "canal-sainte-lucie", "nom": "dans le canal de Sainte-Lucie", "boite": [-61.4, 14.05, -60.5, 14.45], "vers": 280, "nd": 0.5, "min": 0, "max": 1, "source": "H.O. 129 p. 42 et 191 : vers l'ouest, souvent imperceptible entre la Martinique et Sainte-Lucie", "valide": true},
-    {"id": "canal-martinique", "nom": "dans le canal de la Martinique", "boite": [-61.7, 14.85, -60.7, 15.25], "vers": 275, "nd": 0.75, "min": 0.5, "max": 1.5, "source": "H.O. 129 p. 42 : vers l'ouest dans les canaux, plus fort au sud qu'au nord", "valide": true},
-    {"id": "canal-dominique", "nom": "dans le canal de la Dominique", "boite": [-61.8, 15.6, -60.9, 15.9], "vers": 275, "nd": 0.75, "min": 0.5, "max": 1.5, "source": "H.O. 129 p. 42 : vers l'ouest dans les canaux, plus fort au sud qu'au nord", "valide": true},
-    {"id": "sous-le-vent-guadeloupe", "nom": "le long de la côte sous le vent de la Guadeloupe", "boite": [-62.0, 15.95, -61.75, 16.4], "vers": 135, "nd": 0.5, "min": 0, "max": 1.5, "source": "H.O. 129 p. 172 : courant fréquent vers le sud-est au large de la côte ouest, selon la force de l'alizé", "valide": true},
-    {"id": "canal-guadeloupe", "nom": "dans le canal de la Guadeloupe", "boite": [-62.3, 16.5, -61.0, 16.95], "vers": 280, "nd": 0.5, "min": 0.25, "max": 1, "source": "H.O. 129 p. 42 : vers l'ouest, de plus en plus faible vers le nord", "valide": true},
-    {"id": "nord-petites-antilles", "nom": "entre Antigua et Saint-Martin", "boite": [-63.4, 16.95, -61.5, 18.4], "vers": 290, "nd": 0.4, "min": 0, "max": 1, "source": "H.O. 129 p. 42 et 139 : faible ; peu ou pas de courant entre Antigua et Barbuda de novembre à mai, fort vers l'ouest au sud d'Antigua en juin", "valide": true},
-    {"id": "iles-vierges", "nom": "aux îles Vierges et dans le passage d'Anegada", "boite": [-65.2, 17.5, -63.4, 18.8], "vers": 270, "nd": 0.25, "min": 0, "max": 0.5, "source": "H.O. 129 p. 42 et 96 : pas d'autre courant que la marée dans le passage d'Anegada ; léger courant vers l'ouest entre Sainte-Croix et Saint-Thomas", "valide": true},
-    {"id": "passage-mona", "nom": "dans le passage de Mona", "boite": [-68.5, 17.8, -67.0, 18.8], "vers": 225, "nd": 0.5, "min": 0, "max": 1, "source": "H.O. 129 p. 41 : au milieu, porte au sud-ouest ; variable et troublé près des côtes par la marée", "valide": true},
-    {"id": "passage-du-vent", "nom": "dans le passage du Vent", "boite": [-75.2, 19.6, -73.3, 20.4], "vers": 225, "nd": 0.5, "min": 0, "max": 1, "source": "H.O. 129 p. 41 : au milieu, porte au sud-ouest ; variable près des côtes", "valide": true},
-    {"id": "detroit-floride", "nom": "dans le Gulf Stream, détroit de Floride", "boite": [-80.2, 24.8, -78.9, 27.5], "vers": 0, "nd": 2.5, "min": 1, "max": 4.5, "source": "Coast Pilot 4, ch. 3 : vitesse moyenne de surface 2,5 nœuds, jusqu'à 4,5 au large du cap Floride ; compter 2,5 nœuds vers le nord en traversant à Fowey Rocks ou Jupiter ; bord intérieur tout près de la côte entre Fowey Rocks et Jupiter", "valide": true},
-    {"id": "keys-cuba", "nom": "dans le détroit de Floride, entre les Keys et Cuba", "boite": [-83.2, 23.2, -80.2, 24.4], "vers": 70, "nd": 1.0, "min": 0.5, "max": 3, "source": "Coast Pilot 4, ch. 3 : en traversant depuis La Havane, compter en moyenne 1 nœud vers l'est-nord-est ; le long du récif des Keys, courants surtout de marée", "valide": true},
-    {"id": "bahamas", "nom": "aux Bahamas et au nord des Grandes Antilles", "boite": [-79.2, 20.4, -68.0, 27.5], "vers": 295, "nd": 0.5, "min": 0, "max": 1, "source": "H.O. 129 p. 41 : vers l'ouest et le nord-ouest, environ ½ nœud, très perturbé entre les bancs des Bahamas", "valide": true},
-    {"id": "venezuela", "nom": "au large du Venezuela et des îles sous le Vent", "boite": [-70.5, 10.3, -62.2, 12.8], "vers": 280, "nd": 0.75, "min": 0.5, "max": 3, "source": "H.O. 129 p. 373 et 390 : courant équatorial d'est en ouest au large, faible près de la côte (½ nœud), contre-courant côtier en automne ; jusqu'à 3 nœuds vers l'ouest au cap San Román", "valide": true},
-    {"id": "caraibes", "nom": "en mer des Caraïbes", "boite": [-88.0, 9.0, -59.0, 20.4], "vers": 280, "nd": 0.5, "min": 0.5, "max": 1, "source": "H.O. 129 p. 41 : dominante entre ouest et nord-ouest, ½ à 1 nœud au nord de la mer des Caraïbes ; étale sous le vent de chaque île", "valide": true}
-  ]
+ "_": "Courants généraux par zone (D123). Faits tirés de publications du gouvernement des États-Unis (domaine public) : H.O. 129 West Indies Pilot vol. 2 (US Navy, 1929, archive.org 1929westindiespilotvol2ed4) et U.S. Coast Pilot 4 (NOAA, éd. 13/12/2026). vers : direction vers laquelle porte le courant (degrés vrais) ; nd : vitesse moyenne retenue (nœuds) ; min/max : plage citée. boite : [lon min, lat min, lon max, lat max], la première zone qui contient le point l'emporte. Ne s'applique qu'à la part exposée des tronçons (sous le vent des îles, l'eau est généralement étale). type : g courant établi (appliqué à la vitesse), m courant de marée et v courant variable (conseil seul) ; mois : [début, fin] de validité. valide : accepté par le fondateur.",
+ "zones": [
+  {
+   "id": "grenade-trinite",
+   "nom": "autour de la Grenade et vers Trinité-et-Tobago",
+   "boite": [
+    -62.2,
+    10.85,
+    -60.3,
+    12.3
+   ],
+   "vers": 285,
+   "nd": 1.75,
+   "min": 1.5,
+   "max": 3,
+   "source": "H.O. 129 p. 41 et 242 : le plus fort entre Trinité et la Grenade, 1 ½ à 2 nœuds, parfois 3 ; 2 nœuds vers l'ouest au sud de la Grenade",
+   "valide": true
+  },
+  {
+   "id": "grenadines",
+   "nom": "dans les canaux des Grenadines",
+   "boite": [
+    -61.9,
+    12.3,
+    -61.0,
+    12.95
+   ],
+   "vers": 270,
+   "nd": 1.0,
+   "min": 0.5,
+   "max": 2.5,
+   "source": "H.O. 129 p. 41 et 235 : courant équatorial vers l'ouest ; flot de 2 à 2 ½ nœuds vers l'ouest, jusant de 1 à 1 ½ vers l'est dans les passes",
+   "valide": true
+  },
+  {
+   "id": "canal-saint-vincent",
+   "nom": "dans le canal de Saint-Vincent",
+   "boite": [
+    -61.6,
+    12.95,
+    -60.6,
+    13.7
+   ],
+   "vers": 270,
+   "nd": 1.0,
+   "min": 0.5,
+   "max": 2,
+   "source": "H.O. 129 p. 42 et 226 : entre Bequia et Saint-Vincent, porte presque toujours à l'ouest au milieu",
+   "valide": true
+  },
+  {
+   "id": "canal-sainte-lucie",
+   "nom": "dans le canal de Sainte-Lucie",
+   "boite": [
+    -61.4,
+    14.05,
+    -60.5,
+    14.45
+   ],
+   "vers": 280,
+   "nd": 0.5,
+   "min": 0,
+   "max": 1,
+   "source": "H.O. 129 p. 42 et 191 : vers l'ouest, souvent imperceptible entre la Martinique et Sainte-Lucie",
+   "valide": true
+  },
+  {
+   "id": "canal-martinique",
+   "nom": "dans le canal de la Martinique",
+   "boite": [
+    -61.7,
+    14.85,
+    -60.7,
+    15.25
+   ],
+   "vers": 275,
+   "nd": 0.75,
+   "min": 0.5,
+   "max": 1.5,
+   "source": "H.O. 129 p. 42 : vers l'ouest dans les canaux, plus fort au sud qu'au nord",
+   "valide": true
+  },
+  {
+   "id": "canal-dominique",
+   "nom": "dans le canal de la Dominique",
+   "boite": [
+    -61.8,
+    15.6,
+    -60.9,
+    15.9
+   ],
+   "vers": 275,
+   "nd": 0.75,
+   "min": 0.5,
+   "max": 1.5,
+   "source": "H.O. 129 p. 42 : vers l'ouest dans les canaux, plus fort au sud qu'au nord",
+   "valide": true
+  },
+  {
+   "id": "sous-le-vent-guadeloupe",
+   "nom": "le long de la côte sous le vent de la Guadeloupe",
+   "boite": [
+    -62.0,
+    15.95,
+    -61.75,
+    16.4
+   ],
+   "vers": 135,
+   "nd": 0.5,
+   "min": 0,
+   "max": 1.5,
+   "source": "H.O. 129 p. 172 : courant fréquent vers le sud-est au large de la côte ouest, selon la force de l'alizé",
+   "valide": true
+  },
+  {
+   "id": "canal-guadeloupe",
+   "nom": "dans le canal de la Guadeloupe",
+   "boite": [
+    -62.3,
+    16.5,
+    -61.0,
+    16.95
+   ],
+   "vers": 280,
+   "nd": 0.5,
+   "min": 0.25,
+   "max": 1,
+   "source": "H.O. 129 p. 42 : vers l'ouest, de plus en plus faible vers le nord",
+   "valide": true
+  },
+  {
+   "id": "nord-petites-antilles",
+   "nom": "entre Antigua et Saint-Martin",
+   "boite": [
+    -63.4,
+    16.95,
+    -61.5,
+    18.4
+   ],
+   "vers": 290,
+   "nd": 0.4,
+   "min": 0,
+   "max": 1,
+   "source": "H.O. 129 p. 42 et 139 : faible ; peu ou pas de courant entre Antigua et Barbuda de novembre à mai, fort vers l'ouest au sud d'Antigua en juin",
+   "valide": true
+  },
+  {
+   "id": "iles-vierges",
+   "nom": "aux îles Vierges et dans le passage d'Anegada",
+   "boite": [
+    -65.2,
+    17.5,
+    -63.4,
+    18.8
+   ],
+   "vers": 270,
+   "nd": 0.25,
+   "min": 0,
+   "max": 0.5,
+   "source": "H.O. 129 p. 42 et 96 : pas d'autre courant que la marée dans le passage d'Anegada ; léger courant vers l'ouest entre Sainte-Croix et Saint-Thomas",
+   "valide": true
+  },
+  {
+   "id": "passage-mona",
+   "nom": "dans le passage de Mona",
+   "boite": [
+    -68.5,
+    17.8,
+    -67.0,
+    18.8
+   ],
+   "vers": 225,
+   "nd": 0.5,
+   "min": 0,
+   "max": 1,
+   "source": "H.O. 129 p. 41 : au milieu, porte au sud-ouest ; variable et troublé près des côtes par la marée",
+   "valide": true
+  },
+  {
+   "id": "passage-du-vent",
+   "nom": "dans le passage du Vent",
+   "boite": [
+    -75.2,
+    19.6,
+    -73.3,
+    20.4
+   ],
+   "vers": 225,
+   "nd": 0.5,
+   "min": 0,
+   "max": 1,
+   "source": "H.O. 129 p. 41 : au milieu, porte au sud-ouest ; variable près des côtes",
+   "valide": true
+  },
+  {
+   "id": "detroit-floride",
+   "nom": "dans le Gulf Stream, détroit de Floride",
+   "boite": [
+    -80.2,
+    24.8,
+    -78.9,
+    27.5
+   ],
+   "vers": 0,
+   "nd": 2.5,
+   "min": 1,
+   "max": 4.5,
+   "source": "Coast Pilot 4, ch. 3 : vitesse moyenne de surface 2,5 nœuds, jusqu'à 4,5 au large du cap Floride ; compter 2,5 nœuds vers le nord en traversant à Fowey Rocks ou Jupiter ; bord intérieur tout près de la côte entre Fowey Rocks et Jupiter",
+   "valide": true
+  },
+  {
+   "id": "keys-cuba",
+   "nom": "dans le détroit de Floride, entre les Keys et Cuba",
+   "boite": [
+    -83.2,
+    23.2,
+    -80.2,
+    24.4
+   ],
+   "vers": 70,
+   "nd": 1.0,
+   "min": 0.5,
+   "max": 3,
+   "source": "Coast Pilot 4, ch. 3 : en traversant depuis La Havane, compter en moyenne 1 nœud vers l'est-nord-est ; le long du récif des Keys, courants surtout de marée",
+   "valide": true
+  },
+  {
+   "id": "bahamas",
+   "nom": "aux Bahamas et au nord des Grandes Antilles",
+   "boite": [
+    -79.2,
+    20.4,
+    -68.0,
+    27.5
+   ],
+   "vers": 295,
+   "nd": 0.5,
+   "min": 0,
+   "max": 1,
+   "source": "H.O. 129 p. 41 : vers l'ouest et le nord-ouest, environ ½ nœud, très perturbé entre les bancs des Bahamas",
+   "valide": true
+  },
+  {
+   "id": "venezuela",
+   "nom": "au large du Venezuela et des îles sous le Vent",
+   "boite": [
+    -70.5,
+    10.3,
+    -62.2,
+    12.8
+   ],
+   "vers": 280,
+   "nd": 0.75,
+   "min": 0.5,
+   "max": 3,
+   "source": "H.O. 129 p. 373 et 390 : courant équatorial d'est en ouest au large, faible près de la côte (½ nœud), contre-courant côtier en automne ; jusqu'à 3 nœuds vers l'ouest au cap San Román",
+   "valide": true
+  },
+  {
+   "id": "caraibes",
+   "nom": "en mer des Caraïbes",
+   "boite": [
+    -88.0,
+    9.0,
+    -59.0,
+    20.4
+   ],
+   "vers": 280,
+   "nd": 0.5,
+   "min": 0.5,
+   "max": 1,
+   "source": "H.O. 129 p. 41 : dominante entre ouest et nord-ouest, ½ à 1 nœud au nord de la mer des Caraïbes ; étale sous le vent de chaque île",
+   "valide": true
+  },
+  {
+   "id": "fromveur",
+   "nom": "dans le passage du Fromveur",
+   "bassin": "atlantique",
+   "boite": [
+    -5.1,
+    48.4,
+    -4.98,
+    48.48
+   ],
+   "type": "m",
+   "max": 9,
+   "source": "U.S. H.O. 133 Bay of Biscay Pilot (1917) (Ushant, Tidal streams) : 9 nœuds en vives-eaux au milieu du passage ; flot vers le nord-est",
+   "valide": true
+  },
+  {
+   "id": "chenal-du-four",
+   "nom": "dans le chenal du Four",
+   "bassin": "atlantique",
+   "boite": [
+    -4.85,
+    48.3,
+    -4.7,
+    48.55
+   ],
+   "type": "m",
+   "max": 7,
+   "source": "U.S. H.O. 133 Bay of Biscay Pilot (1917) (Chenal du Four) : 6 à 7 nœuds ; flot vers le nord",
+   "valide": true
+  },
+  {
+   "id": "raz-de-sein",
+   "nom": "dans le raz de Sein",
+   "bassin": "atlantique",
+   "boite": [
+    -4.8,
+    47.99,
+    -4.68,
+    48.08
+   ],
+   "type": "m",
+   "max": 7,
+   "source": "U.S. H.O. 133 Bay of Biscay Pilot (1917) (Ile de Sein) : 6 ou 7 nœuds en vives-eaux, 3 à 4 en mortes-eaux",
+   "valide": true
+  },
+  {
+   "id": "ouessant",
+   "nom": "au large d'Ouessant",
+   "bassin": "atlantique",
+   "boite": [
+    -5.35,
+    48.4,
+    -5.0,
+    48.65
+   ],
+   "type": "m",
+   "max": 4,
+   "source": "U.S. H.O. 133 Bay of Biscay Pilot (1917) (Approach to Ushant) : flot vers le nord-est, jusant vers le sud-ouest, 3 à 4 nœuds en vives-eaux",
+   "valide": true
+  },
+  {
+   "id": "iroise",
+   "nom": "en mer d'Iroise",
+   "bassin": "atlantique",
+   "boite": [
+    -5.3,
+    47.98,
+    -4.55,
+    48.55
+   ],
+   "type": "m",
+   "max": 4,
+   "source": "U.S. H.O. 133 Bay of Biscay Pilot (1917) (Tidal streams in Iroise) : environ 4 nœuds en vives-eaux au milieu de l'Iroise",
+   "valide": true
+  },
+  {
+   "id": "teignouse",
+   "nom": "dans le passage de la Teignouse",
+   "bassin": "atlantique",
+   "boite": [
+    -3.1,
+    47.42,
+    -2.98,
+    47.5
+   ],
+   "type": "m",
+   "max": 3.5,
+   "source": "U.S. H.O. 133 Bay of Biscay Pilot (1917) (Chaussée de la Teignouse) : 3 nœuds vers le nord-est à mi-flot, jusant vers le sud-ouest",
+   "valide": true
+  },
+  {
+   "id": "raz-de-portland",
+   "nom": "dans le raz de Portland",
+   "bassin": "atlantique",
+   "boite": [
+    -2.6,
+    50.4,
+    -2.3,
+    50.53
+   ],
+   "type": "m",
+   "max": 10,
+   "source": "NGA Pub. 191 English Channel (2010) §2.11 : jusqu'à 10 nœuds possibles dans le raz",
+   "valide": true
+  },
+  {
+   "id": "needles",
+   "nom": "dans le chenal des Needles",
+   "bassin": "atlantique",
+   "boite": [
+    -1.66,
+    50.62,
+    -1.5,
+    50.72
+   ],
+   "type": "m",
+   "max": 4.5,
+   "source": "NGA Pub. 191 English Channel (2010) §2.22 : jusqu'à 4,5 nœuds entre Hurst Point et Fort Albert",
+   "valide": true
+  },
+  {
+   "id": "cowes",
+   "nom": "devant Cowes",
+   "bassin": "atlantique",
+   "boite": [
+    -1.34,
+    50.75,
+    -1.25,
+    50.8
+   ],
+   "type": "m",
+   "max": 3.5,
+   "source": "NGA Pub. 191 English Channel (2010) §2.26 : 3,5 nœuds au jusant, 2,5 au flot en vives-eaux",
+   "valide": true
+  },
+  {
+   "id": "plymouth",
+   "nom": "dans les passes de Plymouth",
+   "bassin": "atlantique",
+   "boite": [
+    -4.21,
+    50.33,
+    -4.14,
+    50.38
+   ],
+   "type": "m",
+   "max": 2.5,
+   "source": "NGA Pub. 191 English Channel (2010) §1.22 : 2,5 nœuds en vives-eaux dans les Narrows",
+   "valide": true
+  },
+  {
+   "id": "manche-centrale",
+   "nom": "au milieu de la Manche",
+   "bassin": "atlantique",
+   "boite": [
+    -2.6,
+    49.7,
+    -1.2,
+    50.55
+   ],
+   "type": "m",
+   "max": 3.5,
+   "source": "NGA Pub. 191 English Channel (2010) §3.1 : jusqu'à environ 3,5 nœuds en vives-eaux",
+   "valide": true
+  },
+  {
+   "id": "manche-ouest",
+   "nom": "dans l'ouest de la Manche",
+   "bassin": "atlantique",
+   "boite": [
+    -6.0,
+    48.6,
+    -2.6,
+    50.3
+   ],
+   "type": "m",
+   "max": 2.5,
+   "source": "NGA Pub. 191 English Channel (2010) §3.1 : rarement plus de 2,5 nœuds en vives-eaux dans les parties larges",
+   "valide": true
+  },
+  {
+   "id": "algarve",
+   "nom": "au large de l'Algarve",
+   "bassin": "atlantique",
+   "boite": [
+    -9.0,
+    36.3,
+    -7.3,
+    37.2
+   ],
+   "type": "g",
+   "vers": 90,
+   "nd": 0.5,
+   "min": 0.1,
+   "max": 2.5,
+   "doute": "direction (H.O. 1893) et vitesse (courant du Portugal en général) de deux sources",
+   "source": "U.S. H.O. West coast of Africa (1893) p. 10 : vers l'est jusqu'au détroit ; Boisvert, Major currents in the North and South Atlantic (US Naval Oceanographic Office, 1967) : 0,5 nœud",
+   "valide": true
+  },
+  {
+   "id": "portugal",
+   "nom": "au large du Portugal",
+   "bassin": "atlantique",
+   "boite": [
+    -11.0,
+    37.0,
+    -8.6,
+    40.0
+   ],
+   "type": "g",
+   "vers": 180,
+   "nd": 0.5,
+   "min": 0.1,
+   "max": 2.5,
+   "source": "Boisvert, Major currents in the North and South Atlantic (US Naval Oceanographic Office, 1967) (Portugal Current) : environ 0,5 nœud hiver comme été ; rarement plus de 2,5 nœuds au sud de 40° N ; peut s'inverser par vents de sud",
+   "valide": true
+  },
+  {
+   "id": "galice",
+   "nom": "au large de la Galice et du nord du Portugal",
+   "bassin": "atlantique",
+   "boite": [
+    -11.0,
+    40.0,
+    -8.0,
+    43.8
+   ],
+   "type": "g",
+   "vers": 180,
+   "nd": 0.5,
+   "min": 0.1,
+   "max": 2,
+   "source": "Boisvert, Major currents in the North and South Atlantic (US Naval Oceanographic Office, 1967) (Portugal Current) ; Esnaola et al. 2013 (CC BY) : en hiver, faible courant vers le nord le long du talus (5 à 10 cm/s)",
+   "valide": true
+  },
+  {
+   "id": "nord-espagne",
+   "nom": "le long de la côte nord de l'Espagne",
+   "bassin": "atlantique",
+   "boite": [
+    -8.5,
+    43.3,
+    -2.0,
+    44.2
+   ],
+   "type": "v",
+   "max": 2,
+   "source": "U.S. H.O. 133 Bay of Biscay Pilot (1917) (Burela, cap Peñas) : vers l'est l'hiver par vents de nord-ouest, vers l'ouest l'été par vents de nord-est, environ 2 nœuds",
+   "valide": true
+  },
+  {
+   "id": "canaries",
+   "nom": "entre les îles Canaries",
+   "bassin": "atlantique",
+   "boite": [
+    -18.3,
+    27.5,
+    -13.3,
+    29.5
+   ],
+   "type": "g",
+   "vers": 225,
+   "nd": 0.5,
+   "min": 0.1,
+   "max": 2,
+   "source": "Boisvert, Major currents in the North and South Atlantic (US Naval Oceanographic Office, 1967) (Canary Current) : entre 30° et 20° N, vers le sud-ouest 55 % du temps, 0,5 nœud en moyenne",
+   "valide": true
+  },
+  {
+   "id": "madere",
+   "nom": "autour de Madère",
+   "bassin": "atlantique",
+   "boite": [
+    -17.6,
+    32.3,
+    -16.1,
+    33.2
+   ],
+   "type": "g",
+   "vers": 180,
+   "nd": 0.4,
+   "min": 0.1,
+   "max": 2,
+   "source": "Boisvert, Major currents in the North and South Atlantic (US Naval Oceanographic Office, 1967) (Canary Current) : au nord de 30° N, vers le sud 40 % du temps, 0,4 nœud en moyenne",
+   "valide": true
+  },
+  {
+   "id": "maroc-atlantique",
+   "nom": "le long de la côte atlantique du Maroc",
+   "bassin": "atlantique",
+   "boite": [
+    -10.5,
+    30.0,
+    -5.6,
+    35.75
+   ],
+   "type": "g",
+   "vers": 180,
+   "nd": 0.4,
+   "min": 0.1,
+   "max": 2,
+   "source": "Boisvert, Major currents in the North and South Atlantic (US Naval Oceanographic Office, 1967) (Canary Current) : vers le sud, 0,4 nœud en moyenne",
+   "valide": true
+  },
+  {
+   "id": "maroc-sud",
+   "nom": "au large du sud du Maroc et de Dakhla",
+   "bassin": "atlantique",
+   "boite": [
+    -18.5,
+    20.5,
+    -12.8,
+    30.0
+   ],
+   "type": "g",
+   "vers": 225,
+   "nd": 0.5,
+   "min": 0.1,
+   "max": 2,
+   "source": "Boisvert, Major currents in the North and South Atlantic (US Naval Oceanographic Office, 1967) (Canary Current) : vers le sud-ouest 55 % du temps, 0,5 nœud",
+   "valide": true
+  },
+  {
+   "id": "cap-vert",
+   "nom": "entre les îles du Cap-Vert",
+   "bassin": "atlantique",
+   "boite": [
+    -25.5,
+    14.7,
+    -22.5,
+    17.3
+   ],
+   "type": "g",
+   "vers": 202,
+   "nd": 0.6,
+   "min": 0.1,
+   "doute": "maximum non trouvé",
+   "source": "Boisvert, Major currents in the North and South Atlantic (US Naval Oceanographic Office, 1967) (Canary Current, sud de 20° N) : vers le sud-sud-ouest 45 à 60 % du temps, 0,6 nœud",
+   "valide": true
+  },
+  {
+   "id": "acores",
+   "nom": "autour des Açores",
+   "bassin": "atlantique",
+   "boite": [
+    -31.5,
+    36.8,
+    -24.5,
+    40.0
+   ],
+   "type": "g",
+   "vers": 135,
+   "nd": 0.4,
+   "min": 0.1,
+   "max": 1.3,
+   "source": "Boisvert, Major currents in the North and South Atlantic (US Naval Oceanographic Office, 1967) (Azores Current) : entre est et sud, 0,4 nœud en moyenne, 1,3 au plus",
+   "valide": true
+  },
+  {
+   "id": "detroit-gibraltar",
+   "nom": "dans le détroit de Gibraltar",
+   "bassin": "mediterranee",
+   "boite": [
+    -6.1,
+    35.75,
+    -5.28,
+    36.2
+   ],
+   "type": "g",
+   "vers": 90,
+   "nd": 2,
+   "min": 0,
+   "max": 6,
+   "source": "Admiralty Mediterranean Pilot vol. 1 (1913, hors droits) p. 55-56 : vers l'est continu au milieu du détroit, 2 à 3 nœuds ; 4 à 6 nœuds près de Tarifa et de la pointe Alcazar avec le flot portant à l'est",
+   "valide": true
+  },
+  {
+   "id": "maroc-ceuta",
+   "nom": "le long de la côte marocaine, de Ceuta au cap des Trois Fourches",
+   "bassin": "mediterranee",
+   "boite": [
+    -5.4,
+    35.1,
+    -2.95,
+    35.75
+   ],
+   "type": "g",
+   "vers": 285,
+   "nd": 1,
+   "source": "Admiralty Mediterranean Pilot vol. 1 (1951, hors droits) p. 8 : contre-courant côtier vers l'ouest, vers Ceuta, environ 1 nœud",
+   "valide": true
+  },
+  {
+   "id": "maroc-nador",
+   "nom": "à l'est du cap des Trois Fourches, vers Nador",
+   "bassin": "mediterranee",
+   "boite": [
+    -2.95,
+    35.0,
+    -1.7,
+    35.6
+   ],
+   "type": "g",
+   "vers": 90,
+   "nd": 2,
+   "source": "Admiralty Mediterranean Pilot vol. 1 (1951, hors droits) p. 8 : branche le long de la côte africaine vers l'est, environ 2 nœuds",
+   "valide": true
+  },
+  {
+   "id": "alboran-ouest",
+   "nom": "en mer d'Alboran, entre Gibraltar et Málaga",
+   "bassin": "mediterranee",
+   "boite": [
+    -5.28,
+    35.75,
+    -4.4,
+    36.85
+   ],
+   "type": "g",
+   "vers": 90,
+   "nd": 1,
+   "min": 0,
+   "max": 5,
+   "source": "Admiralty Mediterranean Pilot vol. 1 (1951, hors droits) p. 8 : parfois 5 nœuds entre le détroit et Málaga ; Sánchez-Garrido et Nadal 2022 (CC BY) : jet d'environ 1 m/s",
+   "valide": true
+  },
+  {
+   "id": "alboran-est",
+   "nom": "en mer d'Alboran, entre Málaga et le cap de Gata",
+   "bassin": "mediterranee",
+   "boite": [
+    -4.4,
+    35.6,
+    -2.15,
+    36.95
+   ],
+   "type": "g",
+   "vers": 90,
+   "nd": 1.5,
+   "min": 1,
+   "max": 2,
+   "source": "Admiralty Mediterranean Pilot vol. 1 (1913, hors droits) p. 53 : 1 à 2 nœuds entre Málaga et le cap de Gata",
+   "valide": true
+  },
+  {
+   "id": "gata-san-antonio",
+   "nom": "le long de la côte espagnole, du cap de Gata au cap San Antonio",
+   "bassin": "mediterranee",
+   "boite": [
+    -2.15,
+    36.5,
+    0.3,
+    38.85
+   ],
+   "type": "v",
+   "max": 2,
+   "source": "Admiralty Mediterranean Pilot vol. 1 (1951, hors droits) p. 8 : fort au cap de Gata, vers le nord-est au cap de Palos ; Admiralty Mediterranean Pilot vol. 1 (1913, hors droits) : un peu moins de 1 à 2 nœuds",
+   "valide": true
+  },
+  {
+   "id": "golfe-valence",
+   "nom": "dans le golfe de Valence",
+   "bassin": "mediterranee",
+   "boite": [
+    -0.6,
+    38.85,
+    0.6,
+    40.5
+   ],
+   "type": "v",
+   "max": 3,
+   "source": "Admiralty Mediterranean Pilot vol. 1 (1951, hors droits) p. 188 : courant dû au vent, vers la côte jusqu'à 2 ou 3 nœuds par vent d'est",
+   "valide": true
+  },
+  {
+   "id": "catalogne",
+   "nom": "le long de la côte catalane",
+   "bassin": "mediterranee",
+   "boite": [
+    0.5,
+    40.5,
+    3.4,
+    42.45
+   ],
+   "type": "v",
+   "source": "Berta et al. 2018 (CC BY) : courant Nord vers le sud-ouest le long du talus ; Admiralty Mediterranean Pilot vol. 1 (1951, hors droits) : à Barcelone, le long de la côte dans un sens ou dans l'autre selon le vent",
+   "valide": true
+  },
+  {
+   "id": "minorque",
+   "nom": "autour de Minorque",
+   "bassin": "mediterranee",
+   "boite": [
+    3.75,
+    39.75,
+    4.4,
+    40.15
+   ],
+   "type": "v",
+   "source": "Admiralty Mediterranean Pilot vol. 1 (1951, hors droits) p. 8 : courant vers le sud ou le sud-ouest presque toujours, inversé à l'est de l'île par fort vent de sud-ouest",
+   "valide": true
+  },
+  {
+   "id": "cote-d-azur",
+   "nom": "le long de la Côte d'Azur, de Menton à Antibes",
+   "bassin": "mediterranee",
+   "boite": [
+    6.95,
+    43.2,
+    8.2,
+    43.95
+   ],
+   "type": "g",
+   "vers": 240,
+   "nd": 1,
+   "min": 0,
+   "max": 2,
+   "doute": "vitesses du golfe de Gênes, pas de Nice",
+   "source": "U.S. H.O. Mediterranean Pilot vol. II (1917) p. 46 : vers le sud-ouest du cap Mele à Antibes ; Admiralty Mediterranean Pilot vol. 2 (1952, hors droits) p. 6 : 1 nœud en moyenne, parfois 2",
+   "valide": true
+  },
+  {
+   "id": "provence",
+   "nom": "le long des côtes de Provence, d'Antibes à Marseille",
+   "bassin": "mediterranee",
+   "boite": [
+    4.9,
+    42.8,
+    6.95,
+    43.45
+   ],
+   "type": "g",
+   "vers": 270,
+   "nd": 0.8,
+   "min": 0,
+   "max": 1,
+   "source": "Admiralty Mediterranean Pilot vol. 2 (1952, hors droits) p. 6 : faible, ne dépasse pas 1 nœud, en général vers l'ouest ; Berta et al. 2018 : cœur jusqu'à 0,4 m/s au large de Toulon",
+   "valide": true
+  },
+  {
+   "id": "bonifacio",
+   "nom": "dans les bouches de Bonifacio",
+   "bassin": "mediterranee",
+   "boite": [
+    8.55,
+    41.2,
+    9.6,
+    41.45
+   ],
+   "type": "v",
+   "max": 2,
+   "source": "Admiralty Mediterranean Pilot vol. 2 (1952, hors droits) p. 6 : vers l'est à 2 nœuds après un coup de vent de nord-ouest ; vers l'ouest par vent d'est",
+   "valide": true
+  },
+  {
+   "id": "corse-est",
+   "nom": "le long de la côte orientale de la Corse",
+   "bassin": "mediterranee",
+   "boite": [
+    9.2,
+    41.45,
+    9.75,
+    43.05
+   ],
+   "type": "v",
+   "max": 2,
+   "source": "Admiralty Mediterranean Pilot vol. 2 (1952, hors droits) p. 6 : remonte au nord le long de la côte est ; peut porter au sud à 2 nœuds au cap Corse",
+   "valide": true
+  },
+  {
+   "id": "elbe",
+   "nom": "dans l'archipel toscan, autour de l'île d'Elbe",
+   "bassin": "mediterranee",
+   "boite": [
+    9.75,
+    42.2,
+    11.2,
+    43.2
+   ],
+   "type": "v",
+   "max": 2.5,
+   "source": "Admiralty Mediterranean Pilot vol. 2 (1952, hors droits) p. 6-7 : très variable selon le vent ; 1 ½ à 2 ½ nœuds au canal de Piombino par vent frais de nord-ouest",
+   "valide": true
+  },
+  {
+   "id": "naples",
+   "nom": "dans le golfe de Naples et sur la côte amalfitaine",
+   "bassin": "mediterranee",
+   "boite": [
+    13.8,
+    40.45,
+    14.65,
+    40.92
+   ],
+   "type": "v",
+   "source": "Admiralty Mediterranean Pilot vol. 2 (1952, hors droits) p. 6 : le plus souvent vers le nord-est près de la terre ; faible et selon le vent autour d'Ischia",
+   "valide": true
+  },
+  {
+   "id": "turquie-sud-ouest",
+   "nom": "le long de la côte turque, de Marmaris à Kaş",
+   "bassin": "mediterranee",
+   "boite": [
+    28.0,
+    35.9,
+    30.2,
+    36.92
+   ],
+   "type": "g",
+   "vers": 270,
+   "nd": 1,
+   "min": 0.5,
+   "max": 1.5,
+   "source": "U.S. H.O. Mediterranean Pilot vol. IV (1916) p. 538 : courant vers l'ouest sur la côte de Karamanie, ½ à 1 ½ nœud près de Kastellorizo",
+   "valide": true
+  },
+  {
+   "id": "bodrum-kos",
+   "nom": "en mer Égée du Sud-Est, autour de Bodrum et Kos",
+   "bassin": "mediterranee",
+   "boite": [
+    26.8,
+    36.4,
+    28.45,
+    37.3
+   ],
+   "type": "g",
+   "vers": 180,
+   "nd": 1.25,
+   "min": 1,
+   "max": 1.5,
+   "mois": [
+    6,
+    9
+   ],
+   "doute": "la source dit « dans le sens du vent » ; le sud vient du meltem d'été (juin à septembre)",
+   "source": "U.S. H.O. Pub. 56 Mediterranean vol. V (1952) §1-54 : courant de 1 à 1 ½ nœud dans le sens du vent ; §1-36 : meltem surtout au sud-est de l'Égée",
+   "valide": true
+  },
+  {
+   "id": "seychelles",
+   "nom": "autour des Seychelles",
+   "bassin": "ocean-indien",
+   "boite": [
+    54.5,
+    -5.5,
+    56.5,
+    -3.5
+   ],
+   "type": "g",
+   "vers": 270,
+   "nd": 0.75,
+   "min": 0.5,
+   "max": 1,
+   "mois": [
+    6,
+    9
+   ],
+   "doute": "vitesse : observations de 2014 à l'approche de Port Victoria (0,5 à 1 nœud), milieu retenu",
+   "source": "NGA Pub. 171 (2020) §1.1 et §8.9 : le courant équatorial vers l'ouest passe sur le banc des Seychelles de juin à septembre",
+   "valide": true
+  },
+  {
+   "id": "mayotte",
+   "nom": "autour de Mayotte",
+   "bassin": "ocean-indien",
+   "boite": [
+    44.9,
+    -13.1,
+    45.4,
+    -12.5
+   ],
+   "type": "v",
+   "max": 3.5,
+   "source": "NGA Pub. 171 §9.43 : entre Anjouan et Mayotte, en général vers le sud-ouest, parfois vers le sud-est avec force ; 3,5 nœuds dans les passes",
+   "valide": true
+  },
+  {
+   "id": "reunion",
+   "nom": "autour de La Réunion",
+   "bassin": "ocean-indien",
+   "boite": [
+    55.2,
+    -21.4,
+    55.9,
+    -20.8
+   ],
+   "type": "v",
+   "max": 3,
+   "source": "NGA Pub. 171 §9.7 : vers l'ouest au nord de l'île, extrêmement variable à l'ouest, jusqu'à 3 nœuds au large de la Pointe des Galets",
+   "valide": true
+  },
+  {
+   "id": "rodrigues",
+   "nom": "autour de Rodrigues",
+   "bassin": "ocean-indien",
+   "boite": [
+    63.0,
+    -20.0,
+    63.7,
+    -19.5
+   ],
+   "type": "g",
+   "vers": 270,
+   "nd": 0.4,
+   "min": 0.2,
+   "max": 0.6,
+   "source": "NGA Pub. 171 §9.18 : par alizé de sud-est, courant constant vers l'ouest de 0,2 à 0,6 nœud",
+   "valide": true
+  },
+  {
+   "id": "maldives-ne",
+   "nom": "à travers les Maldives",
+   "bassin": "ocean-indien",
+   "boite": [
+    72.5,
+    -0.8,
+    73.9,
+    7.3
+   ],
+   "type": "g",
+   "vers": 270,
+   "nd": 1,
+   "min": 0.5,
+   "max": 4,
+   "mois": [
+    12,
+    3
+   ],
+   "source": "NGA Pub. 173 (2022) §5.16-5.57 : vers l'ouest en mousson de nord-est, jusqu'à 4 nœuds dans les passes ; Wikipédia (Indian Monsoon Current) : environ 1 nœud en février",
+   "valide": true
+  },
+  {
+   "id": "maldives-so",
+   "nom": "à travers les Maldives",
+   "bassin": "ocean-indien",
+   "boite": [
+    72.5,
+    -0.8,
+    73.9,
+    7.3
+   ],
+   "type": "g",
+   "vers": 90,
+   "nd": 0.6,
+   "min": 0.3,
+   "max": 4,
+   "mois": [
+    4,
+    11
+   ],
+   "doute": "vitesse moyenne de Wikipédia (pic d'environ 30 cm/s)",
+   "source": "NGA Pub. 173 §5.16 : vers l'est en mousson de sud-ouest ; Wikipédia (Indian Monsoon Current) : pic d'environ 0,6 nœud",
+   "valide": true
+  },
+  {
+   "id": "sri-lanka-sud",
+   "nom": "le long de la côte sud du Sri Lanka",
+   "bassin": "ocean-indien",
+   "boite": [
+    79.9,
+    5.8,
+    81.9,
+    6.6
+   ],
+   "type": "v",
+   "max": 3,
+   "source": "NGA Pub. 173 §4.24 et §4.38 : vers l'est en mousson de sud-ouest, vers l'ouest en mousson de nord-est ; 1 à 3 nœuds aux Little Basses",
+   "valide": true
+  },
+  {
+   "id": "sri-lanka-est",
+   "nom": "le long de la côte est du Sri Lanka",
+   "bassin": "ocean-indien",
+   "boite": [
+    81.0,
+    7.0,
+    81.7,
+    9.0
+   ],
+   "type": "v",
+   "max": 3,
+   "source": "NGA Pub. 173 §4.44 : d'octobre à février, vers le sud de 0,5 à 3 nœuds ; mars-avril et août, vers le nord",
+   "valide": true
+  },
+  {
+   "id": "colombo",
+   "nom": "au large de Colombo",
+   "bassin": "ocean-indien",
+   "boite": [
+    79.6,
+    6.5,
+    80.0,
+    9.0
+   ],
+   "type": "v",
+   "max": 1.5,
+   "source": "NGA Pub. 173 §4.17 : variable, rarement plus de 0,5 nœud",
+   "valide": true
+  },
+  {
+   "id": "lombok",
+   "nom": "dans le détroit de Lombok",
+   "bassin": "ocean-indien",
+   "boite": [
+    115.4,
+    -9.0,
+    116.1,
+    -8.2
+   ],
+   "type": "g",
+   "vers": 180,
+   "nd": 3.5,
+   "max": 6,
+   "mois": [
+    4,
+    10
+   ],
+   "doute": "3,5 nœuds mesurés dans le détroit de Badung voisin",
+   "source": "NGA Pub. 163 (2018) §5.20 : en mousson de sud-est, courant vers le sud, 6 nœuds au plus dans le goulet",
+   "valide": true
+  },
+  {
+   "id": "lombok-nw",
+   "nom": "dans le détroit de Lombok",
+   "bassin": "ocean-indien",
+   "boite": [
+    115.4,
+    -9.0,
+    116.1,
+    -8.2
+   ],
+   "type": "v",
+   "max": 6,
+   "mois": [
+    11,
+    3
+   ],
+   "source": "NGA Pub. 163 §5.20 : en mousson de nord-ouest, courant surtout vers le nord",
+   "valide": true
+  },
+  {
+   "id": "banda",
+   "nom": "en mer de Banda",
+   "bassin": "ocean-indien",
+   "boite": [
+    126.0,
+    -7.0,
+    132.0,
+    -3.5
+   ],
+   "type": "v",
+   "max": 1,
+   "source": "NGA Pub. 164 (2020) §4.1 : courants de mousson vers l'est ou l'ouest selon la saison, 0,5 à 1 nœud",
+   "valide": true
+  },
+  {
+   "id": "raja-ampat",
+   "nom": "autour de Raja Ampat",
+   "bassin": "ocean-indien",
+   "boite": [
+    129.5,
+    -2.3,
+    131.5,
+    0.6
+   ],
+   "type": "v",
+   "max": 5,
+   "source": "NGA Pub. 164 §5.1-5.3 : suit la mousson ; jusqu'à 5 nœuds dans les passes",
+   "valide": true
+  },
+  {
+   "id": "darwin-kimberley-nw",
+   "nom": "le long de la côte nord de l'Australie",
+   "bassin": "ocean-indien",
+   "boite": [
+    121.5,
+    -17.0,
+    132.5,
+    -10.5
+   ],
+   "type": "g",
+   "vers": 90,
+   "nd": 0.5,
+   "max": 3,
+   "mois": [
+    12,
+    4
+   ],
+   "source": "NGA Pub. 175 (2022) §1.1 : la mousson de nord-ouest crée un courant vers l'est le long de la côte nord, environ 0,5 nœud",
+   "valide": true
+  },
+  {
+   "id": "darwin-kimberley-se",
+   "nom": "le long de la côte nord de l'Australie",
+   "bassin": "ocean-indien",
+   "boite": [
+    121.5,
+    -17.0,
+    132.5,
+    -10.5
+   ],
+   "type": "v",
+   "max": 3,
+   "mois": [
+    5,
+    11
+   ],
+   "source": "NGA Pub. 175 §1.1 : en mousson de sud-est, vers l'ouest-sud-ouest à l'ouest ; courants de marée souvent plus forts",
+   "valide": true
+  },
+  {
+   "id": "leeuwin",
+   "nom": "le long de la côte ouest de l'Australie (courant de Leeuwin)",
+   "bassin": "ocean-indien",
+   "boite": [
+    114.5,
+    -34.5,
+    115.9,
+    -28.0
+   ],
+   "type": "g",
+   "vers": 180,
+   "nd": 1,
+   "min": 0.5,
+   "max": 3.5,
+   "source": "Wikipédia (Leeuwin Current) : environ 1 nœud, 2 nœuds courants, plus fort de mars à novembre ; NGA Pub. 175 : vers le sud, 0,5 à 1 nœud entre 30 et 32° S",
+   "valide": true
+  },
+  {
+   "id": "alenuihaha",
+   "nom": "dans le canal d'Alenuihaha (Hawaï–Maui)",
+   "bassin": "pacifique",
+   "boite": [
+    203.0,
+    20.0,
+    204.3,
+    20.8
+   ],
+   "type": "g",
+   "vers": 270,
+   "nd": 1.5,
+   "min": 1,
+   "max": 2,
+   "source": "U.S. Coast Pilot 7 (NOAA, 1991) : par forts alizés, courant de 1 à 2 nœuds vers l'ouest",
+   "valide": true
+  },
+  {
+   "id": "hawaii-ouest",
+   "nom": "entre Molokai, Oahu et Kauai",
+   "bassin": "pacifique",
+   "boite": [
+    199.5,
+    20.8,
+    203.0,
+    22.4
+   ],
+   "type": "v",
+   "source": "U.S. Coast Pilot 7 (1991) : par alizés, porte en général à l'ouest et se divise à Kauai ; s'inverse par vent de sud",
+   "valide": true
+  },
+  {
+   "id": "polynesie-ouest",
+   "nom": "entre les îles Cook, Niue, les Samoa et les Tonga",
+   "bassin": "pacifique",
+   "boite": [
+    184.0,
+    -23.0,
+    203.0,
+    -13.0
+   ],
+   "type": "g",
+   "vers": 270,
+   "nd": 0.5,
+   "max": 2,
+   "source": "NGA Pub. 126 (2017) §2.34 : courant en général vers l'ouest, environ 0,5 nœud, selon la force du vent",
+   "valide": true
+  },
+  {
+   "id": "fidji",
+   "nom": "autour des Fidji",
+   "bassin": "pacifique",
+   "boite": [
+    177.0,
+    -19.5,
+    181.0,
+    -15.5
+   ],
+   "type": "v",
+   "max": 1,
+   "source": "NGA Pub. 126 §3.1 : toutes directions, dominante vers l'ouest surtout de septembre à novembre",
+   "valide": true
+  },
+  {
+   "id": "vanuatu",
+   "nom": "autour du Vanuatu",
+   "bassin": "pacifique",
+   "boite": [
+    166.5,
+    -20.5,
+    170.5,
+    -13.0
+   ],
+   "type": "g",
+   "vers": 292,
+   "nd": 0.75,
+   "doute": "une seule observation",
+   "source": "NGA Pub. 126 §6.2 : entre les îles Loyauté et Efate, dérive vers l'ouest-nord-ouest de 0,75 nœud observée",
+   "valide": true
+  },
+  {
+   "id": "nouvelle-caledonie",
+   "nom": "entre la Nouvelle-Calédonie et les îles Loyauté",
+   "bassin": "pacifique",
+   "boite": [
+    164.0,
+    -23.0,
+    168.5,
+    -19.5
+   ],
+   "type": "v",
+   "source": "NGA Pub. 126 §6.2 : dérive vers le nord-ouest habituelle, inversée par vent de nord ; marée seulement dans le lagon (4 nœuds dans les passes)",
+   "valide": true
+  },
+  {
+   "id": "salomon",
+   "nom": "à travers les îles Salomon",
+   "bassin": "pacifique",
+   "boite": [
+    155.0,
+    -12.0,
+    163.0,
+    -6.0
+   ],
+   "type": "g",
+   "vers": 270,
+   "nd": 1,
+   "mois": [
+    4,
+    9
+   ],
+   "source": "NGA Pub. 126 §7.1 : par alizés de sud-est, environ 1 nœud, vers l'ouest",
+   "valide": true
+  },
+  {
+   "id": "salomon-nw",
+   "nom": "à travers les îles Salomon",
+   "bassin": "pacifique",
+   "boite": [
+    155.0,
+    -12.0,
+    163.0,
+    -6.0
+   ],
+   "type": "v",
+   "max": 1,
+   "mois": [
+    10,
+    3
+   ],
+   "source": "NGA Pub. 126 §7.1 : en mousson de nord-ouest, environ 0,8 nœud, peut porter au sud",
+   "valide": true
+  },
+  {
+   "id": "whitsundays",
+   "nom": "le long de la Grande Barrière (Whitsundays)",
+   "bassin": "pacifique",
+   "boite": [
+    148.3,
+    -21.0,
+    150.5,
+    -19.5
+   ],
+   "type": "v",
+   "max": 1,
+   "source": "NGA Pub. 127 (2017) §7.1 : d'avril à novembre, dérive vers le nord-ouest jusqu'à 1 nœud au large du récif ; marée de 2 à 3 nœuds dans les ouvertures",
+   "valide": true
+  },
+  {
+   "id": "est-australien",
+   "nom": "le long de la Nouvelle-Galles du Sud (courant est-australien)",
+   "bassin": "pacifique",
+   "boite": [
+    150.5,
+    -37.5,
+    154.0,
+    -26.0
+   ],
+   "type": "g",
+   "vers": 190,
+   "nd": 1.5,
+   "min": 0.5,
+   "max": 4.5,
+   "doute": "1,5 nœud estimé à partir des deux sources",
+   "source": "NGA Pub. 127 §5.1 : vers le sud, de 0,5 à plus de 3 nœuds, le plus fort de février à avril ; Wikipédia (East Australian Current) : environ 1,75 nœud au plus à 30° S",
+   "valide": true
+  },
+  {
+   "id": "tasmanie-est",
+   "nom": "le long de la côte est de la Tasmanie",
+   "bassin": "pacifique",
+   "boite": [
+    146.8,
+    -43.7,
+    148.6,
+    -40.7
+   ],
+   "type": "v",
+   "source": "NGA Pub. 127 §3.1 : sur la côte est, la dérive porte en général au sud",
+   "valide": true
+  }
+ ]
 }

@@ -186,7 +186,7 @@ class Itineraire(unittest.TestCase):
         for nom, contenu in (("moteur", {k: v for k, v in d.items() if k != "formulaires"}), ("fiches", self.F)):
             public = json.dumps(contenu, ensure_ascii=False, separators=(",", ":"))
             self.assertFalse("https://" in public or "verifie_le" in public, nom)  # ni provenance ni date de vérification (CLAUDE.md §5 et §8)
-            self.assertLess(len(gzip.compress(public.encode("utf-8"))) / 1024, 250, nom)  # ce que le réseau transporte (D116 : cinq bassins, 180 Ko aux Antilles seules)
+            self.assertLess(len(gzip.compress(public.encode("utf-8"))) / 1024, 360, nom)  # ce que le réseau transporte (D116 : cinq bassins, 180 Ko aux Antilles seules ; D122 : +585 escales du monde dans le graphe, 357 Ko)
         # Une étape existe sur le site (fondateur, 25/11/2026) : ni repère ni chantier sans fiche, donc ni Young Island ni Tobago Cays pour l'instant.
         self.assertEqual([e["k"] for e in d["lieux"] if not e.get("u") or e.get("rep") or e["t"] == "r"], [])
         self.assertFalse([e["n"] for e in d["lieux"] if e["n"].startswith("Young Island")])  # repère sans page (exemple du fondateur)
@@ -764,10 +764,10 @@ console.log(JSON.stringify({
         return Itineraire.P
 
     def test_titre_de_la_zone_parcourue(self):
-        # Recette du 16/12 : sept nuits au sud de la Corse ne s'appellent plus « Autour de France » ; l'île, l'archipel ou la région
+        # Recette du 16/12 : sept nuits au sud de la Corse (en Sardaigne aussi depuis D122) ne s'appellent plus « Autour de France » ; l'île, l'archipel ou la région
         # qui contient toutes les nuits, avec son article ; aux Antilles, la Martinique reste la Martinique (ses régions sont des côtes).
         self.assertEqual(self.page()["titres"], [
-            "Autour de la Corse", "Autour des Açores", "Autour des Fidji", "Autour d’Oahu", "Autour de la Martinique",
+            "Corse et Sardaigne", "Autour des Açores", "Autour des Fidji", "Autour de Hawaï", "Autour de la Martinique",
             "Martinique, Sainte-Lucie et Saint-Vincent-et-les-Grenadines", "Autour des Grenadines",  # les Tobago Cays vont avec les Grenadines
             "Autour de la Floride", "Sint Maarten, Saint-Martin et Saint-Barthélemy"])
         self.assertEqual(self.F["zones"]["FR/ile:Corse"]["n"], "la Corse")

@@ -181,10 +181,12 @@ COURANTS = ICI.parent / "data" / "courants" / "zones.json"
 
 
 def courants(toutes=False):
-    """Zones de courant général validées par le fondateur (D123) : [id, vers, nœuds, lon min, lat min, lon max, lat max, nom], dans
-    l'ordre du fichier (la première qui contient le point l'emporte)."""
+    """Zones de courant validées par le fondateur (D123) : [id, vers, nœuds, lon min, lat min, lon max, lat max, nom, type, max,
+    mois de début, mois de fin], dans l'ordre du fichier (la première qui contient le point ce mois-là l'emporte). Type g : courant
+    établi, appliqué à la vitesse ; m (marée) et v (variable) : conseil seul. 0 pour une valeur absente."""
     zones = json.loads(COURANTS.read_text(encoding="utf-8"))["zones"] if COURANTS.exists() else []
-    return [[z["id"], z["vers"], z["nd"], *z["boite"], z["nom"]] for z in zones if toutes or z.get("valide")]
+    return [[z["id"], z.get("vers") or 0, z.get("nd") or 0, *z["boite"], z["nom"], z.get("type", "g"), z.get("max") or 0,
+             *(z.get("mois") or [0, 0])] for z in zones if toutes or z.get("valide")]
 
 
 def maree_escale(a):
