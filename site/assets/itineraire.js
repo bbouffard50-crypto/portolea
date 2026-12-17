@@ -260,12 +260,28 @@
       return mieux ? { dir: mieux[0], force: mieux[1] } : { dir: 80, force: 14 };
     }
 
+    /* Zone de courant général (D123) qui contient le point : [id, vers (degrés), nœuds], la première de la liste ; null hors zone. */
+    function zoneCourant(lo, la) {
+      for (var i = 0, z; (z = (D.courants || [])[i]); i++) if (z[3] <= lo && lo <= z[5] && z[4] <= la && la <= z[6]) return z;
+      return null;
+    }
+
+    /* Le conseil de l'étape (D123) : la zone où le bateau passe le plus d'heures dans le courant, la dérive sans correction (milles,
+       positive vers la droite de la route) et la correction de cap (degrés) ; `cote` : direction où viser plus. Rien sous 1,5 mille ou 3°. */
+    function conseilCourant(res, zc, route) {
+      var z = Object.keys(zc).sort(function (x, y) { return zc[y] - zc[x]; })[0], angle = res.enCourant ? res.angle / res.enCourant : 0;
+      if (!z || Math.abs(res.derive) < 1.5 || Math.abs(angle) < 3) return null;
+      var q = (D.courants || []).filter(function (x) { return x[0] === z; })[0];
+      return { zone: z, nom: q[7], vers: q[1], nd: q[2], angle: Math.round(Math.abs(angle)), derive: Math.round(Math.abs(res.derive) * 2) / 2,
+               cote: Math.round((route + (res.derive > 0 ? -90 : 90) + 360) % 360) };
+    }
+
     /* Temps (heures) et nature d'un tronçon, en trois parts calculées à part : exposée à la mer du large (mer formée,
        courant), déventée sous une terre large (vent réduit), abritée de la mer mais dans le vent (mer plate, vent entier). */
-    function troncon(nm, route, expo, devente, v, w, bateau, r, alize) {
+    function troncon(nm, route, expo, devente, v, w, bateau, r, alize, cz) {
       var angle = ecart(route, w.dir), voilier = v.voile > 0, coque = bateau.type === 'mono' ? 'mono' : 'cata';
       var allure = angle < REGLES.pres[coque] ? 'louvoyage' : angle < 60 ? 'pres' : angle <= 150 ? 'travers' : 'arriere';
-      var res = { heures: 0, parcouru: 0, moteur: 0, allure: allure };
+      var res = { heures: 0, parcouru: 0, moteur: 0, allure: allure, derive: 0, angle: 0, enCourant: 0 };
       [[expo, true, 1], [devente, false, REGLES.devent], [1 - expo - devente, false, 1]].forEach(function (p) {
         if (p[0] <= 1e-9) return;
         var d = nm * p[0], force = w.force * p[2], vit, moteur = !voilier, fd = 1;
@@ -281,8 +297,11 @@
           vit = bateau.type === 'moteur_rapide' && p[1] ? Math.min(v.moteur, REGLES.rapideExpose) : v.moteur;
           if (p[1] && angle < 60) vit *= REGLES.faceMer;
         }
-        if (p[1] && alize) vit += REGLES.courant * Math.cos((route - 270) * RAD);   // canal et courant : l'alizé des Antilles (D116)
+        // Courant de la zone (D123, data/courants) sur la part exposée ; à défaut, l'alizé des Antilles (D116) : 0,5 nœud vers l'ouest.
+        var cv = cz ? cz[2] : alize ? REGLES.courant : 0, cd = cz ? cz[1] : 270, eau = vit, tr = 0;
+        if (p[1] && cv) { vit += cv * Math.cos((route - cd) * RAD); tr = cv * Math.sin((cd - route) * RAD); }
         var h = d * fd / Math.max(vit, 1);
+        if (tr) { res.derive += h * tr; res.angle += h * Math.asin(Math.max(-1, Math.min(1, tr / Math.max(eau, 1)))) / RAD; res.enCourant += h; }
         res.heures += h; res.parcouru += d * fd;
         if (moteur) res.moteur += h;
       });
@@ -308,11 +327,14 @@
       while (t.avant[n] >= 0) { n = t.avant[n]; noeuds.push(n); }
       noeuds.reverse();
       var w = vent((a.la + b.la) / 2, (a.lo + b.lo) / 2, mois);
-      var res = { nm: 0, parcouru: 0, brut: 0, moteur: 0, expose: 0, devente: 0, vent: w, trace: noeuds.map(function (x) { return D.noeuds[x]; }), allures: {} };
+      var res = { nm: 0, parcouru: 0, brut: 0, moteur: 0, expose: 0, devente: 0, vent: w, trace: noeuds.map(function (x) { return D.noeuds[x]; }), allures: {},
+                  derive: 0, angle: 0, enCourant: 0 }, zc = {};
       for (var i = 0; i + 1 < noeuds.length; i++) {
         var p = D.noeuds[noeuds[i]], q = D.noeuds[noeuds[i + 1]];
         var arete = voisins[noeuds[i]].filter(function (x) { return x[0] === noeuds[i + 1]; })[0];
-        var s = troncon(arete[1], cap(p, q), arete[2], arete[3], v, w, bateau, r, !a.bs);
+        var cz = zoneCourant((p[0] + q[0]) / 2, (p[1] + q[1]) / 2), s = troncon(arete[1], cap(p, q), arete[2], arete[3], v, w, bateau, r, !a.bs, cz);
+        res.derive += s.derive; res.angle += s.angle; res.enCourant += s.enCourant;
+        if (cz && s.enCourant) zc[cz[0]] = (zc[cz[0]] || 0) + s.enCourant;
         res.nm += arete[1]; res.parcouru += s.parcouru; res.brut += s.heures; res.moteur += s.moteur;
         res.expose += arete[1] * arete[2]; res.devente += arete[1] * arete[3];
         res.allures[s.allure] = (res.allures[s.allure] || 0) + s.heures;
@@ -324,6 +346,7 @@
       res.allure = res.partMoteur >= 0.6 ? 'moteur' : Object.keys(res.allures).sort(function (x, y) { return res.allures[y] - res.allures[x]; })[0] || 'travers';
       res.vitesse = res.brut ? res.nm / res.brut : 0;   // vitesse utile vers le but, avant marge
       res.marge = r.marge;
+      res.courant = conseilCourant(res, zc, cap([a.lo, a.la], [b.lo, b.la]));
       res.heures = Math.max(REGLES.etapeMin, Math.ceil((res.brut * (1 + r.marge) + REGLES.manoeuvres) * 4 - 1e-9) / 4);
       res.nm = Math.round(res.nm * 10) / 10; res.parcouru = Math.round(res.parcouru * 10) / 10;
       etapes_.set(cle, res);

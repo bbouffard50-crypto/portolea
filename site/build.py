@@ -509,6 +509,7 @@ def assembler():
     fichiers["sitemap.xml"] = plan_du_site(pages + fixes + carte + itineraire + [b for b in bourse if not b.get("noindex")])
     fichiers["llms.txt"] = resume_pour_ia(d, donnees.totaux(d), pages_lieux)
     fichiers, i18n.RAPPORT = i18n.multilingue(fichiers, d, SITE_URL, scripts)  # D043 : /en/, /de/… + hreflang, sitemaps
+    i18n.enregistrer_adresses()  # D124 : adresses publiées, pour rediriger celles qui changeront
     redirections, entetes = page_partage.regles_hebergeur(fichiers)  # D048 : un jeton → la page de partage de sa langue
     r_bourse, e_bourse = page_equipiers.regles_hebergeur(fichiers)  # D120 : une annonce → la page d'annonce de sa langue
     r_missions, e_missions = page_missions.regles_hebergeur(fichiers)  # lot 7 : une mission → la page de mission de sa langue

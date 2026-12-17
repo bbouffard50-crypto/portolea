@@ -382,5 +382,29 @@ class Verification(unittest.TestCase):
         self.assertEqual(traduire.lots({"un deux trois": {"n": 1}, "quatre": {"n": 1}}, 9, mots_max=3), [["quatre"], ["un deux trois"]])
 
 
+class AnciennesAdresses(unittest.TestCase):
+    """D124 : une adresse publiée qui change redirige en 301 vers la nouvelle, dans sa langue."""
+    D = {"chemins": {"svg": "/fr/svg/", "union": "/fr/svg/union-island/"},
+         "chemins_lieux": {"clifton": "/fr/svg/union-island/clifton/"}}
+    VERSIONS = {"/fr/svg/union-island/clifton/": {"fr": "/fr/svg/union-island/clifton/", "es": "/es/svg/union/clifton/"},
+                "/fr/svg/": {"fr": "/fr/svg/", "es": "/es/svg/"}, "/fr/carte/": {"fr": "/fr/carte/"}}
+
+    def test_redirige_vers_la_nouvelle_adresse_de_la_langue(self):
+        connues = {"/es/svg/granadinas/clifton/": "l:clifton", "/fr/svg/grenadines/clifton/": "l:clifton"}
+        publiees = {c for v in self.VERSIONS.values() for c in v.values()}
+        lignes, registre = i18n.anciennes_adresses(self.VERSIONS, self.D, publiees, connues)
+        self.assertEqual(lignes, ["/es/svg/granadinas/clifton/ /es/svg/union/clifton/ 301",
+                                  "/fr/svg/grenadines/clifton/ /fr/svg/union-island/clifton/ 301"])
+        self.assertEqual(registre["/es/svg/union/clifton/"], "l:clifton")  # l'adresse actuelle entre au registre
+        self.assertEqual(registre["/fr/svg/"], "z:svg")
+        self.assertNotIn("/fr/carte/", registre)  # pages fixes : D108 s'en occupe
+
+    def test_adresse_encore_publiee_ou_sans_cible_ne_redirige_pas(self):
+        connues = {"/es/svg/": "l:clifton", "/de/svg/alt/clifton/": "l:clifton", "/fr/vieux/": "l:disparu"}
+        publiees = {c for v in self.VERSIONS.values() for c in v.values()}
+        lignes, _ = i18n.anciennes_adresses(self.VERSIONS, self.D, publiees, connues)
+        self.assertEqual(lignes, [])  # publiée ; langue sans version ; lieu supprimé (404 voulu)
+
+
 if __name__ == "__main__":
     unittest.main()
