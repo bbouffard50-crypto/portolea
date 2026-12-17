@@ -38,6 +38,7 @@ import panneau_avis  # noqa: E402
 import page_proposer  # noqa: E402
 import page_itineraire  # noqa: E402  (D040 : générateur d'itinéraire)
 import page_carte  # noqa: E402  (D060 lot B : carte du bassin)
+import page_calendrier  # noqa: E402  (D127 : calendrier des événements)
 import page_partage  # noqa: E402  (D048 : itinéraire partagé, /fr/i/{jeton}/)
 import classement  # noqa: E402
 import page_lieu  # noqa: E402
@@ -457,6 +458,7 @@ def assembler():
         page_fixe("mentions-legales", "Mentions légales", "Éditeur, directeur de la publication et hébergeur du site Portolea.",
                   graphe=lambda c, u: [ariane("Mentions légales", u)])]
     itineraire = page_itineraire.construire()  # D040 : visible par tous, dans le plan du site
+    fixes.append(page_calendrier.construire(d, publies, {p["relatif"] for p in pages_zones}, {p["relatif"] for p in pages_lieux}, ariane))  # D127
     carte = [page_carte.construire(par_bassin[b["cle"]][0], [par_bassin[x["cle"]][0] for x in publies]) for b in publies]  # D060 lot B, D109 : la carte du monde, et la même ouverte sur chaque autre bassin
     # D084 : une page sans image de partage prend celle de l'accueil
     image_defaut = next(iter(re.findall(r'<meta property="og:image"[^>]*>', pages[0].get("meta_image", ""))), "")
