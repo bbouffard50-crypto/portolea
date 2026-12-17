@@ -1,0 +1,80 @@
+osm_id,nom,decision,distance_m,raison
+w26626200,Kirol Portua,gardée,0,position OSM dans le plan d'eau OSM du port (river)
+w184359395,Marina Isla Canela,gardée,0,"chenal de marée de l'estuaire du Guadiana, sans écluse ; position OSM dans le plan d'eau OSM du port (river)"
+w1046115214,Marina del Odiel,déplacée,133,position OSM à terre ; déplacée de 133 m dans le plan d'eau OSM le plus proche (river)
+w718468758,Puerto Deportivo de San Vicente de la Barquera,gardée,0,position OSM dans le plan d'eau OSM du port (river)
+w478950990,Ciboure - Larraldenia,gardée,0,position OSM dans le plan d'eau OSM du port (None)
+w808790803,La Nivelle - Port,gardée,0,position OSM dans le plan d'eau OSM du port (river)
+w1191518004,Le Port Neuf,écartée,0,"La Roche-Bernard, sur la Vilaine en amont du barrage d'Arzal"
+w414499744,Port Bayonne Anglet,déplacée,53,"position OSM à terre ; déplacée de 53 m dans le plan d'eau OSM le plus proche (river), dans l'emprise de l'objet"
+w233369379,Port Chantereyne,gardée,0,position OSM dans le plan d'eau OSM du port (basin)
+w746333082,Port Olona,gardée,0,position OSM dans le plan d'eau OSM du port (river)
+w136163320,Port de Capbreton,gardée,0,position OSM dans le plan d'eau OSM du port (None)
+w232379436,Port de La Vigne,gardée,0,position OSM dans le plan d'eau OSM du port (None)
+w408370460,Port de Plaisance du Brise-Lames,gardée,0,position OSM dans le plan d'eau OSM du port (river)
+w115766499,Port de Saint-Vaast-la-Hougue,gardée,0,position OSM dans le plan d'eau OSM du port (None)
+w124786044,Port de Saint-Valery-en-Caux,gardée,0,position OSM dans le plan d'eau OSM du port (harbour)
+w1163582285,Port de plaisance d'Isigny-sur-Mer,gardée,0,position OSM dans le plan d'eau OSM du port (river)
+n2113130387,Port de plaisance de Caen,écartée,0,"au bout du canal de Caen à la mer, derrière les écluses de Ouistreham"
+r2929874,Port du Légué,gardée,0,position OSM dans le plan d'eau OSM du port (None)
+r3518702,Hamble Point Marina,déplacée,83,"position OSM à terre ; déplacée de 83 m dans le plan d'eau OSM le plus proche (river), dans l'emprise de l'objet"
+w10524063,Hythe Marina Village,gardée,0,position OSM dans le plan d'eau OSM du port (None)
+w935741779,Island Harbour Marina,gardée,0,position OSM dans le plan d'eau OSM du port (None)
+w262376853,Ocean Village Marina,gardée,0,position OSM dans le plan d'eau OSM du port (None)
+w180547838,Port Hamble,déplacée,96,"position OSM à terre ; déplacée de 96 m dans le plan d'eau OSM le plus proche (river), dans l'emprise de l'objet"
+r65337,Port Solent,gardée,0,position OSM dans le plan d'eau OSM du port (None)
+w19578151,Sovereign Harbour,gardée,0,position OSM dans le plan d'eau OSM du port (harbour)
+w177272212,Sutton Harbour Marina,gardée,0,position OSM dans le plan d'eau OSM du port (dock)
+r3520742,Swanwick Marina,déplacée,81,"position OSM à terre ; déplacée de 81 m dans le plan d'eau OSM le plus proche (river), dans l'emprise de l'objet"
+r3520480,Town Quay Marina,déplacée,71,"position OSM à terre ; déplacée de 71 m dans le plan d'eau OSM le plus proche (river), dans l'emprise de l'objet"
+w128240091,Ancoradouro do Jardim Oudinot,déplacée,24,"position OSM à terre ; déplacée de 24 m dans le plan d'eau OSM le plus proche (river), dans l'emprise de l'objet"
+w135931606,Associação Náutica da Gafanha da Encarnação,gardée,0,position OSM dans le plan d'eau OSM du port (river)
+w1375049310,Cais do Bico,gardée,0,position OSM dans le plan d'eau OSM du port (river)
+r18400952,Doca de Alcântara,gardée,0,position OSM dans le plan d'eau OSM du port (river)
+w1550706301,Douro Marina,déplacée,17,"position OSM à terre ; déplacée de 17 m dans le plan d'eau OSM le plus proche (river), dans l'emprise de l'objet"
+w106116304,Marina Clube da Gafanha,gardée,0,position OSM dans le plan d'eau OSM du port (river)
+w104657734,Marina do Clube de Vela Costa Nova,gardée,0,position OSM dans le plan d'eau OSM du port (river)
+n10694646687,Porto da Palha,gardée,0,position OSM dans le plan d'eau OSM du port (river)
+w107490854,Porto de Abrigo da Torreira,gardée,0,position OSM dans le plan d'eau OSM du port (river)
+r21362653,Porto de Recreio de Viana do Castelo,gardée,0,"position OSM dans le plan d'eau OSM du port (harbour, river)"
+w1476402564,Club Nautic Sant Pere Pescador,gardée,0,"embouchure du Fluvià, atteinte depuis la mer sans écluse ni barrage ; position OSM dans le plan d'eau OSM du port (river)"
+w793547248,Club Nàutic de Santa Ponça,gardée,0,position OSM dans le plan d'eau OSM du port (None)
+n3012156137,Halte Nautique du Grau du Roi,gardée,0,position OSM dans le plan d'eau OSM du port (canal)
+w47867565,Port Ambonne,déplacée,59,"position OSM à terre ; déplacée de 59 m dans le plan d'eau OSM le plus proche (bassin), dans l'emprise de l'objet"
+n447770137,Port Grimaud,gardée,0,position OSM dans le plan d'eau OSM du port (None)
+w442551720,Port de Ferrières,gardée,0,"canal de Caronte, au niveau de la mer, sans écluse ; position OSM dans le plan d'eau OSM du port (canal)"
+w47422931,Port du Cap d'Agde,gardée,0,position OSM dans le plan d'eau OSM du port (None)
+r6627887,ACI Marina Skradin,gardée,0,"estuaire de la Krka, atteint depuis Šibenik sans écluse ni barrage ; position OSM dans le plan d'eau OSM du port (river)"
+w23980254,Marina Costa Corallina,gardée,0,position OSM dans le plan d'eau OSM du port (None)
+w183567197,Porto Turistico Portorose,gardée,0,position OSM dans le plan d'eau OSM du port (None)
+n10287387501,Boom Marina,gardée,0,position OSM dans le plan d'eau OSM du port (None)
+n3261318061,pantai sanur,déplacée,115,position OSM à terre ; déplacée de 115 m dans le côté mer du trait de côte OSM le plus proche
+w307823713,Dickowita Fishery Harbour,gardée,0,position OSM dans le plan d'eau OSM du port (None)
+w306093996,Valaichchenai Fishing Harbour,déplacée,81,position OSM à terre ; déplacée de 81 m dans le plan d'eau OSM le plus proche (bassin)
+n11913172341,kangesanthurai international harbour,déplacée,212,position OSM à terre ; déplacée de 212 m dans le côté mer du trait de côte OSM le plus proche
+n11085769628,Port Nosinakoho,déplacée,15,position OSM à terre ; déplacée de 15 m dans le plan d'eau OSM le plus proche (river)
+n1930998959,Port de Toamasina,déplacée,175,position OSM à terre ; déplacée de 175 m dans le côté mer du trait de côte OSM le plus proche
+n2504564145,Royal Phuket Marina,gardée,0,position OSM dans le plan d'eau OSM du port (river)
+w551785630,Bluewater Marina,déplacée,49,"position OSM à terre ; déplacée de 49 m dans le plan d'eau OSM le plus proche (bassin), dans l'emprise de l'objet"
+w1284733113,Camber Wharf Marina,déplacée,22,position OSM à terre ; déplacée de 22 m dans le plan d'eau OSM le plus proche (river)
+w1031135654,Como Marina,déplacée,48,"position OSM à terre ; déplacée de 48 m dans le plan d'eau OSM le plus proche (river), dans l'emprise de l'objet"
+w122112973,Cova Marina,gardée,0,position OSM côté mer du trait de côte OSM
+w437941336,Empire Marina Bobbin Head,déplacée,17,"position OSM à terre ; déplacée de 17 m dans le plan d'eau OSM le plus proche (river), dans l'emprise de l'objet"
+w1495804380,Hastings Marina,déplacée,40,position OSM à terre ; déplacée de 40 m dans le plan d'eau OSM le plus proche (harbour)
+w1248139223,Hope Harbour Marina,gardée,0,position OSM côté mer du trait de côte OSM
+w174080997,Horizon Shores,déplacée,32,"position OSM à terre ; déplacée de 32 m dans le plan d'eau OSM le plus proche (bassin), dans l'emprise de l'objet"
+w1248002448,Ivory Waterside Marina,gardée,0,position OSM dans le plan d'eau OSM du port (None)
+w473452605,Koolewong Marina,déplacée,83,position OSM à terre ; déplacée de 83 m dans le plan d'eau OSM le plus proche (bassin)
+r6052301,Marmong Point Marina,déplacée,74,"position OSM à terre ; déplacée de 74 m dans le plan d'eau OSM le plus proche (lake), dans l'emprise de l'objet"
+r9114380,Newport Marina,gardée,0,position OSM côté mer du trait de côte OSM
+w1031504406,Northbridge Marina,déplacée,54,position OSM à terre ; déplacée de 54 m dans le plan d'eau OSM le plus proche (harbour)
+w1079336933,Raby Bay Marina,déplacée,86,"position OSM à terre ; déplacée de 86 m dans le plan d'eau OSM le plus proche (canal), dans l'emprise de l'objet"
+w1190748533,Redlands Coast Marina,déplacée,24,"position OSM à terre ; déplacée de 24 m dans le plan d'eau OSM le plus proche (bassin), dans l'emprise de l'objet"
+w1093027882,Townsville Recreational Boating Park,déplacée,96,position OSM à terre ; déplacée de 96 m dans le plan d'eau OSM le plus proche (river)
+w1323713811,Wondakiah Marina,déplacée,43,"position OSM à terre ; déplacée de 43 m dans le plan d'eau OSM le plus proche (harbour), dans l'emprise de l'objet"
+w1047531794,Town Basin Marina,gardée,0,position OSM dans le plan d'eau OSM du port (river)
+r1988830,Hawaii Kai Marina,gardée,0,position OSM dans le plan d'eau OSM du port (None)
+w233698461,Honokōhau Small Boat Harbor,gardée,0,position OSM dans le plan d'eau OSM du port (None)
+w303421043,Maalaea Harbor,gardée,0,position OSM dans le plan d'eau OSM du port (None)
+w232497803,Wailoa River Small Boat Harbor,déplacée,16,"position OSM à terre ; déplacée de 16 m dans le plan d'eau OSM le plus proche (river), dans l'emprise de l'objet"
+w388128949,Wailua Marina,gardée,0,position OSM dans le plan d'eau OSM du port (river)
