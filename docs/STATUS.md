@@ -454,3 +454,4 @@
 - 2026-12-17 : accueil, bloc « Choisir une destination » (retour du fondateur) : plus de nombre de pays ni d'îles ; les 8 cartes-photo sont prises tour à tour dans chaque bassin publié (`destinations_accueil` de chaque `data/bassins/*.json`, 2 par bassin hors Antilles : Portugal, Cap-Vert, Italie, Turquie, Seychelles, Maurice, Nouvelle-Calédonie, Fidji).
   Le bouton « Toutes les destinations » vers `/fr/antilles/` est retiré ; l'index replié devient « Toutes les destinations », un groupe par bassin avec les liens de ses pays. `donnees.DESTINATIONS_ACCUEIL` supprimé.
   Validé par le fondateur le 17/12 sur capture avant/après (« go » : dev puis production).
+- 2026-12-17 : D124 : pages de destination validées par le fondateur (`docs/PAGES-DESTINATION.md`, page `data/review/pages-destination.html`) : « préparer » par bassin, page de l'île = guide, régions de navigation, itinéraires types ; lot 1 (préparer par bassin) en cours.
