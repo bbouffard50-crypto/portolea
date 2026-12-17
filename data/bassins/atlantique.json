@@ -25,7 +25,7 @@
     {"nom": "Cap-Vert", "texte": "Mindelo et les îles au vent, puis Santiago, Fogo et Brava sous le vent : la dernière escale avant les Antilles.", "zones": ["CV"]}
   ],
   "exemples": [],
-  "destinations_accueil": [],
+  "destinations_accueil": ["PT", "CV"],
   "textes": {
     "preparer": "Marées et courants, dépressions atlantiques, ports à seuil et écluses, formalités hors Schengen au Royaume-Uni et au Cap-Vert",
     "abri_tempete": "Abri de tempête",

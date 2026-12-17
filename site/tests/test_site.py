@@ -194,7 +194,9 @@ class Accueil(unittest.TestCase):
         for texte in (f"<li>{sum(m['mouillages'] for m in monde)} mouillages</li>", f"<li>{sum(m['ports'] for m in monde)} ports et marinas</li>"):
             self.assertIn(texte, hero)
         self.assertNotIn("pays et territoires", hero)
-        self.assertIn(f"{t['pays']} pays et territoires, {t['iles']} îles.", PAGE)
+        destinations = re.search(r'<section class="h-section" id="destinations".*?</section>', PAGE, re.S).group(0)
+        self.assertNotIn("pays et territoires", destinations)  # retour du fondateur 17/12 : plus de nombre de pays ni d'îles
+        self.assertNotIn(f"{t['iles']} îles", destinations)
         description = re.search(r'<meta name="description" content="([^"]+)"', PAGE).group(1)
         n = sum(donnees.totaux(donnees.vue(D, b))["lieux"] for b in donnees.bassins_publies(D))  # D109 : tous les bassins
         ou = page_accueil.ou([donnees.vue(D, b) for b in donnees.bassins_publies(D)])  # D114 : « aux Antilles, dans l'Atlantique, … »
@@ -237,22 +239,26 @@ class Accueil(unittest.TestCase):
         self.assertRegex(PAGE, r'<link rel="preload" as="image" href="/assets/(?:photos|illustrations)/')
 
     def test_destinations_en_cartes_photo(self):
-        """D060 : huit destinations en cartes-photo (nom, mouillages et ports, photo créditée hors du lien), puis l'index « Par région »
-        qui lie chaque pays de l'annuaire."""
+        """D060 : huit destinations en cartes-photo (nom, mouillages et ports, photo créditée hors du lien), prises tour à tour
+        dans chaque bassin publié (17/12), puis l'index « Toutes les destinations » qui lie chaque pays de chaque bassin."""
         section = re.search(r'<section class="h-section" id="destinations".*?</section>', PAGE, re.S).group(0)
         cartes = re.findall(r'<li class="h-carte">(.*?)</li>', section, re.S)
-        self.assertEqual(len(cartes), len(donnees.DESTINATIONS_ACCUEIL))
-        for carte, cle in zip(cartes, donnees.DESTINATIONS_ACCUEIL):
+        vues = [donnees.vue(D, b) for b in donnees.bassins_publies(D)]
+        choisies = [k for _, k in page_accueil.destinations_accueil(vues)]
+        self.assertEqual(len(cartes), page_accueil.CARTES)
+        self.assertEqual({v["bassin"]["cle"] for v, _ in page_accueil.destinations_accueil(vues)}, {v["bassin"]["cle"] for v in vues})
+        for carte, cle in zip(cartes, choisies):
             self.assertIn(f'<a class="h-carte__lien" href="{D["chemins"][cle]}">', carte)
             self.assertIn('<img src="/assets/photos/', carte)
             self.assertLess(carte.index("</div></a>"), carte.index('class="l-photo__credit"'))  # le crédit, avec ses propres liens, hors du lien de la carte
             self.assertRegex(carte, r'<div class="h-carte__faits">(?:<span>\d+ (?:mouillages?|ports?)</span>){1,2}</div>')  # un nombre nul ne s'affiche pas
         index = re.search(r'<details class="h-index">(.*?)</details>', section, re.S).group(1)
         liens = set(re.findall(r'href="([^"]+)"', index))
-        for region, _, cles in donnees.REGIONS:
-            self.assertIn(f'<h3 class="t-etiquette h-index__titre">{region}</h3>', index)
-            for cle in cles:
-                self.assertIn(D["chemins"][cle], liens)
+        for v in vues:
+            self.assertIn(f'<h3 class="t-etiquette h-index__titre">{donnees.libelles(v["bassin"])["nom"]}</h3>', index)
+            for region in v["bassin"]["regions"]:
+                for cle in region["zones"]:
+                    self.assertIn(D["chemins"][cle], liens)
         self.assertNotIn("h-ile", section)  # plus de cartes d'îles sans photo sur l'accueil (elles restent sur les pages de groupement)
 
     def test_chaque_photo_de_l_accueil_est_creditee(self):
@@ -284,7 +290,7 @@ class Accueil(unittest.TestCase):
         connus |= {"/" + c[:-len("index.html")] for c in FICHIERS if c.endswith("index.html")}  # D043 : accueils des autres langues
         liens = re.findall(r'<a [^>]*href="([^"]+)"', PAGE)
         internes = [l.split("#")[0] for l in liens if not l.startswith(("#", "http"))]
-        self.assertTrue(60 < len(internes) < 140, len(internes))  # D114 : cinq bassins au menu et au pied (133)
+        self.assertTrue(60 < len(internes) < 230, len(internes))  # D114 : cinq bassins au menu et au pied (133) ; 17/12 : index des destinations de tous les bassins (206)
         self.assertEqual([l for l in internes if l not in connus], [])
         self.assertEqual([l for l in liens if l.startswith("http") and l not in RESEAUX
                           and not l.startswith(("https://commons.wikimedia.org/", "https://creativecommons.org/", "https://www.flickr.com/"))], [])
