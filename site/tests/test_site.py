@@ -782,6 +782,17 @@ class Fiche(unittest.TestCase):
         for x, y in noms:
             self.assertTrue(20 < float(x) < page_lieu.LARGEUR - 20 and 10 < float(y) < page_lieu.HAUTEUR - 10, (x, y))
 
+    def test_grille_de_la_carte_dans_le_bon_hemisphere(self):
+        # recette 17/12 : Alimos (E) était gradué « O », Bayswater (S) « N »
+        for lat, lon, bons, faux in [(37.91, 23.71, ("N<", "E<"), ("S<", "O<")), (-36.82, 174.79, ("S<", "E<"), ("N<", "O<")),
+                                     (12.45, -61.48, ("N<", "O<"), ("S<", "E<"))]:
+            svg, _ = page_lieu.carte(D, {**TYRREL, "lat": lat, "lon": lon}, CONTENU, [])
+            textes = re.findall(r"<text [^>]*>([^<]*<)", svg)
+            for x in bons:
+                self.assertTrue(any(s.endswith(" " + x) for s in textes), (lat, lon, x))
+            for x in faux:
+                self.assertFalse(any(s.endswith(" " + x) for s in textes), (lat, lon, x))
+
     def test_carte_ne_pointe_que_les_positions_verifiees(self):
         vue, pointes = page_lieu.carte(D, TYRREL, CONTENU, page_lieu.voisins(D, TYRREL))
         self.assertEqual(vue.count('class="c-point '), len(pointes))
