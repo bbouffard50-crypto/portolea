@@ -451,3 +451,6 @@
 - 17/12 D124 : Search Console, 3 fiches en 404 (Union Island déplacée de « grenadines » vers sa zone). Registre `site/contenu/adresses-publiees.json` + 301 auto vers l'adresse actuelle ; 25 redirections, tests i18n verts. Dev puis prod le 17/12.
 - 2026-12-17 : courants D123 suite : 66 zones hors Antilles validées (courant établi, de marée, variable ; mois de mousson), conseils de marée et de courant variable dans le programme.
 - 2026-12-17 : graphe de navigation recalculé pour les 4 bassins hors Antilles (D122) : les 585 escales du monde entrent dans les croisières (Saint-Malo 7 nuits : 1 escale → 4 escales, 76 milles ; Bonifacio passe en Sardaigne). Moteur 357 Ko compressés (budget 360).
+- 2026-12-17 : accueil, bloc « Choisir une destination » (retour du fondateur) : plus de nombre de pays ni d'îles ; les 8 cartes-photo sont prises tour à tour dans chaque bassin publié (`destinations_accueil` de chaque `data/bassins/*.json`, 2 par bassin hors Antilles : Portugal, Cap-Vert, Italie, Turquie, Seychelles, Maurice, Nouvelle-Calédonie, Fidji).
+  Le bouton « Toutes les destinations » vers `/fr/antilles/` est retiré ; l'index replié devient « Toutes les destinations », un groupe par bassin avec les liens de ses pays. `donnees.DESTINATIONS_ACCUEIL` supprimé.
+  Validé par le fondateur le 17/12 sur capture avant/après (« go » : dev puis production).
