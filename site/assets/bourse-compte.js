@@ -211,7 +211,7 @@
   // Un avis s'ouvre le jour du départ et jusqu'à 30 jours après la fin, si je n'en ai pas déjà donné un.
   function avisPossible(c) {
     if (!c.annonce_id || !c.autre_id) return Promise.resolve(false);
-    var a = annonces[c.annonce_id] || (annonces[c.annonce_id] = sb.api('/rest/v1/annonces_publiques?select=id,date_debut,date_fin&id=eq.' + c.annonce_id)
+    var a = annonces[c.annonce_id] || (annonces[c.annonce_id] = sb.api('/rest/v1/' + (/(^|\.)portolea\.com$/.test(location.hostname) && !/^dev\./.test(location.hostname) ? 'annonces_publiques' : 'annonces_essais') + '?select=id,date_debut,date_fin&id=eq.' + c.annonce_id)
       .then(function (r) { return r[0] || null; }, function () { return null; }));
     return a.then(function (x) {
       if (!x) return false;

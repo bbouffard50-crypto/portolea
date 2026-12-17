@@ -290,7 +290,7 @@ class Accueil(unittest.TestCase):
         connus |= {"/" + c[:-len("index.html")] for c in FICHIERS if c.endswith("index.html")}  # D043 : accueils des autres langues
         liens = re.findall(r'<a [^>]*href="([^"]+)"', PAGE)
         internes = [l.split("#")[0] for l in liens if not l.startswith(("#", "http"))]
-        self.assertTrue(60 < len(internes) < 230, len(internes))  # D114 : cinq bassins au menu et au pied (133) ; 17/12 : index des destinations de tous les bassins (206)
+        self.assertTrue(60 < len(internes) < 250, len(internes))  # D114 : cinq bassins au menu et au pied (133) ; 17/12 : index des destinations de tous les bassins (206), section « Embarquer » D126
         self.assertEqual([l for l in internes if l not in connus], [])
         self.assertEqual([l for l in liens if l.startswith("http") and l not in RESEAUX
                           and not l.startswith(("https://commons.wikimedia.org/", "https://creativecommons.org/", "https://www.flickr.com/"))], [])
@@ -368,11 +368,11 @@ class Accueil(unittest.TestCase):
         self.assertNotIn("Sans réseau au mouillage", PAGE)  # promesse retirée tant que le hors ligne n'existe pas
 
     def test_entete(self):
-        """D039, D060 : cinq liens de navigation depuis D120 (icône seule de 900 à 1 279 px, libellé gardé), un menu <details> pour le téléphone."""
+        """D039, D060 : cinq liens de navigation depuis D120 (icône seule de 900 à 1 535 px depuis D126, libellé gardé), un menu <details> pour le téléphone."""
         entete = re.search(r'<header class="s-entete">(.*?)</header>', PAGE, re.S).group(1)
         nav = re.search(r'<nav class="s-entete__nav" aria-label="Portolea">(.*?)</nav>', entete, re.S).group(1)
         self.assertEqual(re.findall(r'href="([^"]+)"', nav), ["/fr/carte/", "/fr/itineraires/nouveau/", "/fr/preparer-sa-croisiere/", "/fr/equipiers/", "/fr/qui-sommes-nous/"])
-        self.assertEqual(re.findall(r'<span>([^<]+)</span></a>', nav), ["Cartes", "Créer mon itinéraire", "Préparer ma croisière", "Équipiers", "Qui sommes-nous"])
+        self.assertEqual(re.findall(r'<span>([^<]+)</span></a>', nav), ["Cartes", "Créer mon itinéraire", "Préparer ma croisière", "Bourse aux équipiers", "Qui sommes-nous"])
         self.assertNotIn("aria-current", nav)  # l'accueil n'est dans aucune rubrique
         for chemin, lien in (("fr/carte/index.html", "/fr/carte/"), ("fr/antilles/index.html", "/fr/carte/"), ("fr/grenade/carriacou/tyrrel-bay/index.html", "/fr/carte/"),
                              ("fr/itineraires/nouveau/index.html", "/fr/itineraires/nouveau/"),
@@ -415,7 +415,7 @@ class Accueil(unittest.TestCase):
 
     def test_poids(self):
         # La fiche porte les repères de sa carte, icônes comprises : une fois compressée, elle reste légère.
-        for chemin, maximum in (("fr/index.html", 80), ("fr/grenade/carriacou/tyrrel-bay/index.html", 155),  # D114 + D115 : cinq bassins au menu du téléphone et au pied, repère marina voisin (154,2 Ko)  # D099 : + module « Faire sa clearance ici » ≈ 4,5 Ko (151,5 Ko)  # D092 : vidéos en <bdi>, libellé du lien par aria-labelledby ≈ +60 o par vidéo (147,0 Ko)  # 28/11 : + prochaines éditions datées par la veille D073 (145,2 Ko)  # 27/11 : + agenda daté (Event) et date de mise à jour ≈ 1 Ko (143,9 Ko)  # 26/11 : + sélecteur de langue et menus ≈ 0,7 Ko (142,7 Ko ; 30,5 Ko compressée, sous 31)  # D060 lot B : + « Carte des Antilles » au menu du téléphone et au pied ≈ 0,4 Ko  # D060 : + menu du téléphone dans l'en-tête (7 icônes) ≈ 3 Ko  # D042 : + panneau d’avis et de suggestion ≈ 9,5 Ko (fiche à 123,3 Ko avant)
+        for chemin, maximum in (("fr/index.html", 80), ("fr/grenade/carriacou/tyrrel-bay/index.html", 156),  # D126 : « Bourse aux équipiers » au menu, à l’en-tête et en titre (155,3 Ko)  # D114 + D115 : cinq bassins au menu du téléphone et au pied, repère marina voisin (154,2 Ko)  # D099 : + module « Faire sa clearance ici » ≈ 4,5 Ko (151,5 Ko)  # D092 : vidéos en <bdi>, libellé du lien par aria-labelledby ≈ +60 o par vidéo (147,0 Ko)  # 28/11 : + prochaines éditions datées par la veille D073 (145,2 Ko)  # 27/11 : + agenda daté (Event) et date de mise à jour ≈ 1 Ko (143,9 Ko)  # 26/11 : + sélecteur de langue et menus ≈ 0,7 Ko (142,7 Ko ; 30,5 Ko compressée, sous 31)  # D060 lot B : + « Carte des Antilles » au menu du téléphone et au pied ≈ 0,4 Ko  # D060 : + menu du téléphone dans l'en-tête (7 icônes) ≈ 3 Ko  # D042 : + panneau d’avis et de suggestion ≈ 9,5 Ko (fiche à 123,3 Ko avant)
                                 ("assets/site.css", 112),  # D120 lot 8 : bloc « Embarquer ici » et D118 marées (111,3 Ko)  # recette 16/12 : signalement (D121) et image du globe sur téléphone (B7) ≈ 1,1 Ko (110,3 Ko)  # D109 : carte du monde, bouton « Me localiser » et point de position ≈ 1,4 Ko (109,2 Ko)  # D099 : + module « Faire sa clearance ici » ≈ 2,9 Ko (107,2 Ko)  # D088 : + invitation à créer un compte ≈ 1,3 Ko (104,3 Ko)  # 03/12 : en-tête du téléphone sur une ligne et hauteurs de la carte dès le premier affichage (103,03 Ko)  # 26/11 : + illustration du fondateur en héros de l’accueil (100,7 Ko), héros plein cadre (102,0 Ko)  # D045 : + liste classée ≈ 1 Ko, + lecteur vidéo en fenêtre ≈ 1,6 Ko, + qui sommes-nous en modules pleine largeur ≈ 2,9 Ko ; D060 : accueil en cartes-photo, menu du téléphone, pages guide ≈ +5 Ko (≈ 1 Ko compressé) ; D060 lot B : + carte des Antilles ≈ 1,5 Ko
                                 ("assets/accueil.js", 4),  # D060 : plus que la recherche
                                 ("assets/site.js", 14),  # D102 : le noyau (textes, client Supabase, modale) ; D120 lot 8 : chemins traduits de la bourse

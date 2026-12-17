@@ -604,7 +604,7 @@
   }
 
   /* ---- Ma flotte (D055) : bateaux trouvés sur le site ou ajoutés à la main, validés par le propriétaire ---- */
-  var TYPES = { cata: T('Catamaran'), mono: T('Voilier monocoque'), moteur_lent: T('Moteur, trawler'), moteur_semi: T('Moteur, vedette'), moteur_rapide: T('Moteur rapide') };
+  var TYPES = { cata: T('Catamaran'), trimaran: T('Trimaran'), mono: T('Voilier monocoque'), moteur_lent: T('Moteur, trawler'), moteur_semi: T('Moteur, vedette'), moteur_rapide: T('Moteur rapide') };
   var modeles = null;
   function chiffre(x, unite) { return String(x).replace('.', ',') + (unite ? ' ' + unite : ''); }
   function resumeBateau(b) {
@@ -1049,7 +1049,7 @@
     var zone = sel('[data-liste="annonces"]');
     if (!zone) return;
     if (videAnnonces === null) videAnnonces = zone.innerHTML;
-    sb.api('/rest/v1/annonces?select=id,sens,depart_cle,arrivee_cle,date_debut,date_fin,places,statut&membre_id=eq.' + utilisateur.id
+    sb.api('/rest/v1/annonces?select=id,sens,depart_cle,arrivee_cle,zone_depart,zone_arrivee,date_debut,date_fin,places,statut&membre_id=eq.' + utilisateur.id
       + '&statut=neq.retiree&order=date_debut.desc&limit=50').then(function (rows) {
       if (!rows.length) { zone.innerHTML = videAnnonces; return; }
       return fetch('/assets/recherche.json').then(function (r) { return r.json(); }, function () { return []; }).then(function (index) {
@@ -1065,10 +1065,10 @@
   }
   function ligneAnnonce(a, noms) {
     var li = document.createElement('li'), tete = document.createElement('div'), titre = document.createElement('a'), info = document.createElement('span');
-    var d = noms[a.depart_cle] || a.depart_cle, r = noms[a.arrivee_cle] || a.arrivee_cle;
+    var d = a.zone_depart ? a.zone_depart.n : noms[a.depart_cle] || a.depart_cle, r = a.zone_arrivee ? a.zone_arrivee.n : noms[a.arrivee_cle] || a.arrivee_cle || '';  // 035 : zone, arrivée facultative
     var lien = P.bourse && P.bourse.lien ? P.bourse.lien({ id: a.id, depart_nom: d, arrivee_nom: r }) : P.chemin('equipiers') + 'annonce/' + a.id + '/';
     tete.className = 'k-itin__tete';
-    titre.href = lien; titre.textContent = a.depart_cle === a.arrivee_cle ? T('{depart}, en boucle', { depart: d }) : d + ' → ' + r;
+    titre.href = lien; titre.textContent = !r ? T('Au départ de {depart}', { depart: d }) : a.depart_cle && a.depart_cle === a.arrivee_cle ? T('{depart}, en boucle', { depart: d }) : d + ' → ' + r;
     var etat = { publiee: T('ouverte'), pourvue: T('pourvue'), suspendue: T('suspendue par un modérateur') }[a.statut] || a.statut;
     info.className = 't-petit';
     info.textContent = T('du {debut} au {fin}', { debut: P.date(a.date_debut), fin: P.date(a.date_fin) }) + ' · ' + etat

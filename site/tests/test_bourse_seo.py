@@ -51,7 +51,7 @@ class Italien(unittest.TestCase):
     """Lot 9 : l'italien, langue partielle, pour la bourse seulement (validation du 16/12, Q1)."""
     def test_partielle(self):
         self.assertIn("it", i18n.LANGUES)
-        self.assertEqual(i18n.PARTIELLES["it"], ("equipiers", "regates", "emplois-en-mer"))
+        self.assertEqual(i18n.PARTIELLES["it"], ("equipiers", "regates", "emplois-en-mer", "bateau-stop", "convoyage-bateau"))
         self.assertNotIn("it", i18n.COMPLETES)
         self.assertTrue(i18n.couvre("/fr/equipiers/annonce/", "it"))
         self.assertTrue(i18n.couvre("/fr/regates/mango-bowl/", "it"))

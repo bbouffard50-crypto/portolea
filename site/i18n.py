@@ -76,6 +76,10 @@ PREFIXES_TRADUITS = {
     "equipiers": {"en": "crew", "de": "mitsegeln", "es": "tripulacion", "pl": "zaloga", "it": "equipaggi"},
     "regates": {"en": "regattas", "de": "regatten", "es": "regatas", "pl": "regaty", "it": "regate"},
     "emplois-en-mer": {"en": "yacht-crew-jobs", "de": "jobs-auf-see", "es": "trabajo-en-barco", "pl": "praca-na-jachcie", "it": "lavoro-in-barca"},
+    # guides de la bourse (page_bourse_seo) : slugs des requêtes réelles (docs/bourse-equipiers/mots-cles-2026-12-16.md)
+    "bateau-stop": {"en": "boat-hitchhiking", "de": "hand-gegen-koje", "es": "barco-stop", "pl": "autostop-jachtowy", "it": "imbarco-in-barca"},
+    "convoyage-bateau": {"en": "yacht-delivery", "de": "ueberfuehrungstoern", "es": "traslado-de-barcos", "pl": "przeprowadzanie-jachtow",
+                         "it": "trasferimento-barche"},
 }
 
 

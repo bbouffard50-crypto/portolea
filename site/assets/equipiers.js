@@ -13,8 +13,12 @@
   var vue = racine.getAttribute('data-vue'), URL_SB = racine.getAttribute('data-supabase-url');
   var COLONNES = 'id,membre_id,sens,depart_cle,depart_nom,depart_lat,depart_lon,depart_pays,arrivee_cle,arrivee_nom,arrivee_lat,arrivee_lon,'
     + 'arrivee_pays,escales,date_debut,date_fin,dates_souples,places,experience,caisse,langues,texte,langue,statut,cree_le,modifie_le,'
-    + 'depuis_itineraire,auteur,auteur_depuis,bateau';
-  var SENS = { equipiers: T('Cherche des équipiers'), embarquement: T('Cherche un bateau') };
+    + 'depuis_itineraire,auteur,auteur_depuis,bateau,regate,postes,jauge_kg,zone_depart,zone_arrivee,periode,pro,essai';
+  // 035 : les annonces d'essai (essai) ne paraissent que sur les sites de test ; la production lit la vue qui les écarte.
+  var HOTE = typeof location === 'undefined' ? 'portolea.com' : location.hostname;   // banc d'essai Node : pas de location
+  var VUE = /(^|\.)portolea\.com$/.test(HOTE) && !/^dev\./.test(HOTE) ? 'annonces_publiques' : 'annonces_essais';
+  var SENS = { equipiers: T('Cherche des équipiers'), embarquement: T('Cherche un bateau'), pro: T('Marin pro, cherche un embarquement payé') };
+  function sensDe(a) { return a.pro ? SENS.pro : SENS[a.sens]; }
   var EXPERIENCE = { aucune: T('Aucune expérience demandée'), navigue: T('A déjà navigué'), quarts: T('Sait tenir un quart de nuit'), confirme: T('Équipier confirmé') };
   var EXPERIENCE_EQUIPIER = { aucune: T('Débutant'), navigue: T('A déjà navigué'), quarts: T('Sait tenir un quart de nuit'), confirme: T('Équipier confirmé') };
   var LANGUES = { fr: T('Français'), en: T('Anglais'), es: T('Espagnol'), de: T('Allemand'), it: T('Italien'), pl: T('Polonais'), nl: T('Néerlandais'), pt: T('Portugais') };
@@ -25,7 +29,7 @@
     return (a.postes || []).map(function (p) { return POSTES_REGATE[p] || p; }).join(', ')
       + (a.jauge_kg ? ((a.postes || []).length ? ' · ' : '') + T('jauge : {n} kg d’équipage', { n: a.jauge_kg }) : '');
   }
-  var TYPES = { cata: T('Catamaran'), mono: T('Voilier monocoque'), moteur_lent: T('Moteur, trawler'), moteur_semi: T('Moteur, vedette'), moteur_rapide: T('Moteur rapide') };
+  var TYPES = { cata: T('Catamaran'), mono: T('Voilier monocoque'), trimaran: T('Trimaran'), moteur_lent: T('Moteur, trawler'), moteur_semi: T('Moteur, vedette'), moteur_rapide: T('Moteur rapide') };
   var SECURITE = { balise: T('Balise de détresse'), ais: T('AIS'), vhf_asn: T('VHF avec ASN'), lignes_vie: T('Harnais et lignes de vie') };
   var CONFORT = { dessalinisateur: T('Dessalinisateur'), annexe: T('Annexe'), solaire: T('Panneaux solaires'), eolienne: T('Éolienne'), groupe: T('Groupe électrogène'), internet: T('Internet en mer') };
   var REFUS = {
@@ -53,12 +57,30 @@
   function slug(s) {
     return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'trajet';
   }
-  function lien(a) { return BASE + 'annonce/' + a.id + '-' + slug(a.depart_nom) + '--' + slug(a.arrivee_nom) + '/'; }
+  function nomDepart(a) { return a.depart_nom || (a.zone_depart && a.zone_depart.n) || ''; }
+  function nomArrivee(a) { return a.arrivee_nom || (a.zone_arrivee && a.zone_arrivee.n) || ''; }
+  function lien(a) { return BASE + 'annonce/' + a.id + '-' + slug(nomDepart(a)) + (nomArrivee(a) ? '--' + slug(nomArrivee(a)) : '') + '/'; }
+  // Une annonce partie d'une zone (035) : le nom de la zone dans la langue de la page et son centre, comme un port.
+  function normaliser(I, a) {
+    [['depart', a.zone_depart], ['arrivee', a.zone_arrivee]].forEach(function (c) {
+      var z = c[1], x = z && I && I.parZone[z.k], cle = c[0];
+      if (a[cle + '_cle'] && I && I.parCle[a[cle + '_cle']]) {
+        var l = I.parCle[a[cle + '_cle']];
+        if (!a[cle + '_nom']) a[cle + '_nom'] = l.n;
+        if (a[cle + '_lat'] === undefined || a[cle + '_lat'] === null) { a[cle + '_lat'] = l.la; a[cle + '_lon'] = l.lo; }
+      }
+      if (!z) return;
+      a[cle + '_nom'] = x ? x.n : z.n; a[cle + '_lat'] = z.la; a[cle + '_lon'] = z.lo; a[cle + '_zone'] = x ? x.u : null;
+    });
+    return a;
+  }
   function milles(la1, lo1, la2, lo2) {
     var r = Math.PI / 180, x = (lo2 - lo1) * r * Math.cos((la1 + la2) / 2 * r), y = (la2 - la1) * r;
     return Math.sqrt(x * x + y * y) * 3440.065;
   }
   function periode(a) {
+    if (a.periode === 'mois') return T('En {mois}', { mois: P.mois(a.date_fin) });
+    if (a.periode === 'saison') return T('De {debut} à {fin}', { debut: P.mois(a.date_debut), fin: P.mois(a.date_fin) });
     var memeAnnee = a.date_debut.slice(0, 4) === a.date_fin.slice(0, 4);
     var debut = P.date(a.date_debut, memeAnnee ? { day: 'numeric', month: 'long' } : { day: 'numeric', month: 'long', year: 'numeric' });
     if (a.date_debut === a.date_fin) return T('Le {date}', { date: P.date(a.date_debut) });
@@ -69,19 +91,24 @@
     catch (e) { return m + ' ' + (devise || ''); }
   }
   function totalCaisse(c) { return ((c && c.postes) || []).reduce(function (s, p) { return s + (+p.m || 0); }, 0); }
-  function titre(a) { return a.depart_cle === a.arrivee_cle ? T('{depart}, en boucle', { depart: a.depart_nom }) : a.depart_nom + ' → ' + a.arrivee_nom; }
+  function titre(a) {
+    var d = nomDepart(a), r = nomArrivee(a);
+    if (!r) return T('Au départ de {depart}', { depart: d });
+    return a.depart_cle && a.depart_cle === a.arrivee_cle ? T('{depart}, en boucle', { depart: d }) : d + ' → ' + r;
+  }
 
   /* L'index de recherche de la page : {parCle, parLibelle, lieux (ports et mouillages à clé), tous (avec les îles)}. */
   var indexPromesse = null;
   function index() {
     if (!indexPromesse) indexPromesse = fetch(racine.getAttribute('data-index')).then(function (r) { return r.ok ? r.json() : []; }, function () { return []; })
       .then(function (liste) {
-        var I = { parCle: {}, parLibelle: {}, lieux: [], tous: [] };
+        var I = { parCle: {}, parLibelle: {}, parZone: {}, lieux: [], tous: [] };
         (liste.lieux || liste || []).forEach(function (x) {
           var pos = x.la !== undefined ? [x.la, x.lo] : (x.ce || null);
           if (!pos || !x.f) return;
           var ou = String(x.s || '').split(' · ').pop().split(', ').filter(function (v, i, t) { return t.indexOf(v) === i; }).join(', ');
-          var e = { k: x.k || null, n: x.n, u: x.u, t: x.t, la: pos[0], lo: pos[1], libelle: x.t === 'zone' ? x.n + ' (' + x.s + ')' : x.n + ' (' + ou + ')' };
+          var e = { k: x.k || null, z: x.t === 'zone' ? x.z || null : null, n: x.n, u: x.u, t: x.t, la: pos[0], lo: pos[1], libelle: x.t === 'zone' ? x.n + ' (' + x.s + ')' : x.n + ' (' + ou + ')' };
+          if (e.z) I.parZone[e.z] = e;
           if (x.t === 'zone' || x.t === 'port' || x.t === 'mouillage') { I.tous.push(e); I.parLibelle[e.libelle.toLowerCase()] = e; }
           if (e.k && (x.t === 'port' || x.t === 'mouillage')) { I.lieux.push(e); I.parCle[e.k] = e; }
         });
@@ -89,8 +116,8 @@
       });
     return indexPromesse;
   }
-  function remplirListe(liste) {
-    var dl = document.getElementById('q-lieux');
+  function remplirListe(liste, id) {
+    var dl = document.getElementById(id || 'q-lieux');
     if (!dl) return;
     dl.innerHTML = '';
     liste.forEach(function (x) { var o = document.createElement('option'); o.value = x.libelle; dl.appendChild(o); });
@@ -155,7 +182,7 @@
   }
   function texteAnnonce(a) {
     return '⛵ ' + titre(a) + '\n' + periode(a) + (a.dates_souples ? ' (' + T('dates souples') + ')' : '') + '\n'
-      + (a.sens === 'equipiers' ? (a.places > 1 ? T('Bateau cherche {n} équipiers', { n: a.places }) : T('Bateau cherche 1 équipier')) : T('Équipier cherche un bateau'))
+      + (a.sens === 'equipiers' ? (a.places > 1 ? T('Bateau cherche {n} équipiers', { n: a.places }) : T('Bateau cherche 1 équipier')) : sensDe(a))
       + '\n' + T('Détails et contact : {lien}', { lien: location.origin + lien(a) });
   }
   function partager(a) {
@@ -203,10 +230,12 @@
       carte.on('load', function () {
         var lignes = [], points = [], bornes = new maplibregl.LngLatBounds();
         annonces.forEach(function (a) {
-          var pts = [[a.depart_lon, a.depart_lat]].concat((a.trace || []), [[a.arrivee_lon, a.arrivee_lat]]);
-          lignes.push({ type: 'Feature', properties: { id: a.id, sens: a.sens }, geometry: { type: 'LineString', coordinates: pts } });
+          if (a.depart_lat === null || a.depart_lat === undefined) return;
+          var arrivee = a.arrivee_lat !== null && a.arrivee_lat !== undefined;
+          var pts = [[a.depart_lon, a.depart_lat]].concat((a.trace || []), arrivee ? [[a.arrivee_lon, a.arrivee_lat]] : []);
+          if (pts.length > 1) lignes.push({ type: 'Feature', properties: { id: a.id, sens: a.sens }, geometry: { type: 'LineString', coordinates: pts } });
           points.push({ type: 'Feature', properties: { id: a.id, role: 'depart' }, geometry: { type: 'Point', coordinates: pts[0] } });
-          points.push({ type: 'Feature', properties: { id: a.id, role: 'arrivee' }, geometry: { type: 'Point', coordinates: pts[pts.length - 1] } });
+          if (arrivee) points.push({ type: 'Feature', properties: { id: a.id, role: 'arrivee' }, geometry: { type: 'Point', coordinates: pts[pts.length - 1] } });
           pts.forEach(function (p) { bornes.extend(p); });
         });
         carte.addSource('trajets', { type: 'geojson', data: { type: 'FeatureCollection', features: lignes } });
@@ -247,10 +276,11 @@
     function filtrer(I) {
       var f = form.elements, d = point(I, f.depart.value), a = point(I, f.arrivee.value), du = f.du.value, au = f.au.value;
       var sens = (form.querySelector('input[name="sens"]:checked') || {}).value || '';
-      var pres = function (p, la, lo) { return !p || (!p.inconnu && milles(p.la, p.lo, la, lo) <= p.rayon); };
+      var pres = function (p, la, lo, large) { return !p || (!p.inconnu && (la === null || la === undefined ? large === 'partout' : milles(p.la, p.lo, la, lo) <= p.rayon + (large ? 60 : 0))); };
       return toutes.filter(function (x) {
         var marge = x.dates_souples ? 7 : 0;
-        return (!sens || x.sens === sens) && pres(d, x.depart_lat, x.depart_lon) && pres(a, x.arrivee_lat, x.arrivee_lon)
+        return (!sens || x.sens === sens) && pres(d, x.depart_lat, x.depart_lon, !!x.zone_depart)
+          && pres(a, x.arrivee_lat, x.arrivee_lon, x.arrivee_lat === null || x.arrivee_lat === undefined ? 'partout' : !!x.zone_arrivee)
           && (!du || jours(du, x.date_fin) >= -marge) && (!au || jours(x.date_debut, au) >= -marge);
       });
     }
@@ -261,7 +291,8 @@
         : (x.places > 1 ? T('{n} personnes', { n: x.places }) : T('1 personne')),
         (x.sens === 'equipiers' ? EXPERIENCE : EXPERIENCE_EQUIPIER)[x.experience]];
       if (x.bateau && x.bateau.type) resume.unshift(TYPES[x.bateau.type] + (x.bateau.longueur_m ? ' ' + String(x.bateau.longueur_m).replace('.', ',') + ' m' : ''));
-      li.innerHTML = '<p class="q-annonce-ligne__tete"><span class="n-badge q-sens q-sens--' + esc(x.sens) + '">' + esc(SENS[x.sens]) + '</span>'
+      li.innerHTML = '<p class="q-annonce-ligne__tete"><span class="n-badge q-sens q-sens--' + esc(x.sens) + '">' + esc(sensDe(x)) + '</span>'
+        + (x.essai ? '<span class="n-badge n-badge--attention">' + esc(T('Annonce d’essai')) + '</span>' : '')
         + '<span class="t-petit">' + esc(periode(x)) + (x.dates_souples ? ' · ' + esc(T('dates souples')) : '') + '</span></p>'
         + '<h2 class="t-h3"><a href="' + esc(lien(x)) + '">' + esc(titre(x)) + '</a></h2>'
         + '<p class="t-petit">' + esc(resume.join(' · ')) + '</p>'
@@ -320,8 +351,8 @@
       form.addEventListener('change', function (e) { if (e.target.name === 'sens' || e.target.type === 'date') chercher(I); });
       if (!URL_SB) { sel('[data-compte]').textContent = T('Site de test : les annonces arrivent avec l’ouverture.'); return; }
       sel('[data-compte]').textContent = T('Chargement des annonces…');
-      sb.api('/rest/v1/annonces_publiques?select=' + COLONNES + '&statut=eq.publiee&date_fin=gte.' + aujourdhui() + '&order=date_debut&limit=500', { anonyme: true })
-        .then(function (rows) { toutes = rows || []; afficher(I); }, function (e) { sel('[data-compte]').textContent = sb.erreur(e); });
+      sb.api('/rest/v1/' + VUE + '?select=' + COLONNES + '&statut=eq.publiee&date_fin=gte.' + aujourdhui() + '&order=date_debut&limit=500', { anonyme: true })
+        .then(function (rows) { toutes = (rows || []).map(function (a) { return normaliser(I, a); }); afficher(I); }, function (e) { sel('[data-compte]').textContent = sb.erreur(e); });
     });
   }
 
@@ -330,9 +361,10 @@
     var m = /\/annonce\/(\d+)/.exec(location.pathname);   // segment traduit selon la langue (lot 8)
     if (!m || !URL_SB) { montrer('introuvable'); return; }
     var id = +m[1];
-    Promise.all([index(), sb.api('/rest/v1/annonces_publiques?select=' + COLONNES + '&id=eq.' + id, { anonyme: true })]).then(function (r) {
+    Promise.all([index(), sb.api('/rest/v1/' + VUE + '?select=' + COLONNES + '&id=eq.' + id, { anonyme: true })]).then(function (r) {
       var a = r[1] && r[1][0];
       if (!a) { montrer('introuvable'); return; }
+      normaliser(r[0], a);
       remplirAnnonce(r[0], a);
       montrer('annonce');
       var pts = trajetDe(a);
@@ -342,14 +374,16 @@
     }, function () { montrer('introuvable'); });
   }
   function trajetDe(a) {
-    return [{ k: a.depart_cle, n: a.depart_nom, d: a.date_debut, la: a.depart_lat, lo: a.depart_lon }]
+    var flou = a.periode && a.periode !== 'dates';
+    return [{ k: a.depart_cle, n: nomDepart(a), u: a.depart_zone, d: flou ? null : a.date_debut, la: a.depart_lat, lo: a.depart_lon }]
       .concat((a.escales || []).map(function (x) { return { k: x.k, n: x.n, d: x.d }; }),
-        [{ k: a.arrivee_cle, n: a.arrivee_nom, d: a.date_fin, la: a.arrivee_lat, lo: a.arrivee_lon }]);
+        nomArrivee(a) ? [{ k: a.arrivee_cle, n: nomArrivee(a), u: a.arrivee_zone, d: flou ? null : a.date_fin, la: a.arrivee_lat, lo: a.arrivee_lon }] : []);
   }
   function remplirAnnonce(I, a) {
     var passee = a.date_fin < aujourdhui();
     document.title = titre(a) + ', ' + P.mois(a.date_debut) + ' | Portolea';
-    sel('[data-sens]').innerHTML = '<span class="n-badge q-sens q-sens--' + esc(a.sens) + '">' + esc(SENS[a.sens]) + '</span>';
+    sel('[data-sens]').innerHTML = '<span class="n-badge q-sens q-sens--' + esc(a.sens) + '">' + esc(sensDe(a)) + '</span>'
+      + (a.essai ? ' <span class="n-badge n-badge--attention">' + esc(T('Annonce d’essai : ne pas y répondre')) + '</span>' : '');
     sel('[data-publiee]').textContent = T('Publiée le {date}', { date: P.date(a.cree_le) })
       + (a.modifie_le && a.modifie_le.slice(0, 10) !== a.cree_le.slice(0, 10) ? ' · ' + T('mise à jour le {date}', { date: P.date(a.modifie_le) }) : '');
     sel('[data-titre]').textContent = titre(a);
@@ -372,7 +406,7 @@
       var x = I.parCle[p.k];
       if (x) { p.la = p.la === undefined ? x.la : p.la; p.lo = p.lo === undefined ? x.lo : p.lo; }
       var li = P.creer('li', 'q-escale');
-      var nom = x ? '<a href="' + esc(x.u) + '">' + esc(p.n) + '</a>' : esc(p.n);
+      var u = x ? x.u : p.u, nom = u ? '<a href="' + esc(u) + '">' + esc(p.n) + '</a>' : esc(p.n);
       var nm = prec && p.la !== undefined && prec.la !== undefined ? Math.round(milles(prec.la, prec.lo, p.la, p.lo)) : null;
       li.innerHTML = (p.d ? '<span class="q-escale__date">' + esc(P.date(p.d, { day: 'numeric', month: 'long' })) + '</span>' : '<span class="q-escale__date"></span>')
         + '<span class="q-escale__nom">' + nom + (nm ? ' <span class="t-petit">· ' + esc(T('{n} M', { n: nm })) + '</span>' : '') + '</span>';
@@ -408,6 +442,14 @@
         .concat(f.radeau_places ? [T('radeau de survie de {n} places', { n: f.radeau_places })] : []).join(', '));
       ligne(T('Confort'), Object.keys(CONFORT).filter(function (k) { return f[k]; }).map(function (k) { return CONFORT[k]; }).join(', '));
       ligne(T('Catégorie CE'), f.categorie_ce || '');
+      if (b.photos && b.photos.length && URL_SB) {   // 035 : de 1 à 5 photos, bucket public « bateaux »
+        var ph = P.creer('div', 'q-photos q-photos--annonce');
+        b.photos.forEach(function (c) {
+          ph.insertAdjacentHTML('beforeend', '<a href="' + esc(URL_SB + '/storage/v1/object/public/bateaux/' + c) + '" target="_blank" rel="noopener"><img loading="lazy" alt="'
+            + esc(T('Photo du bateau')) + '" src="' + esc(URL_SB + '/storage/v1/object/public/bateaux/' + c) + '"></a>');
+        });
+        dl.parentNode.insertBefore(ph, dl);
+      }
     }
     ligne(a.sens === 'equipiers' ? T('Expérience demandée') : T('Expérience'), (a.sens === 'equipiers' ? EXPERIENCE : EXPERIENCE_EQUIPIER)[a.experience]);
     ligne(T('Langues à bord'), (a.langues || []).map(function (l) { return LANGUES[l] || l; }).join(', '));
@@ -520,7 +562,7 @@
     var uid = m[1];
     Promise.all([sb.api('/rest/v1/equipiers_publics?select=*&membre_id=eq.' + uid, { anonyme: true }),
       sb.api('/rest/v1/avis_equipage_publics?select=*&cible_id=eq.' + uid + '&order=cree_le.desc&limit=50', { anonyme: true }).catch(function () { return []; }),
-      sb.api('/rest/v1/annonces_publiques?select=id,sens,depart_nom,arrivee_nom,depart_cle,arrivee_cle,date_debut,date_fin&membre_id=eq.' + uid
+      sb.api('/rest/v1/' + VUE + '?select=id,sens,depart_nom,arrivee_nom,depart_cle,arrivee_cle,date_debut,date_fin,zone_depart,zone_arrivee,periode,pro&membre_id=eq.' + uid
         + '&statut=eq.publiee&date_fin=gte.' + aujourdhui() + '&order=date_debut&limit=20', { anonyme: true }).catch(function () { return []; })]).then(function (r) {
       var x = r[0] && r[0][0];
       if (!x) { montrer('introuvable'); return; }
@@ -578,26 +620,80 @@
   }
 
   /* ================= vue « publier » ================= */
+  // D126 (17/12/2026) : « Que cherchez-vous ? » d'abord, six cartes ; le choix décide du formulaire. Le bateau se saisit ici
+  // (enregistré dans Mes bateaux), l'équipier embarque d'une île ou d'une zone, sur une période floue ; le texte est proposé.
+  var POUR = { equipier: 'embarquement', pro: 'embarquement', regate: 'embarquement', equipiers: 'equipiers', 'equipage-regate': 'equipiers' };
+  var NOMS_POUR = { equipier: T('Embarquer comme équipier'), pro: T('Un embarquement payé'), regate: T('Un bateau pour régater'),
+    equipiers: T('Des équipiers pour mon bateau'), 'equipage-regate': T('Un équipage pour une régate') };
+  var SAISONS = [[12, 3, T('Hiver')], [4, 6, T('Printemps')], [7, 9, T('Été')], [10, 11, T('Automne')]];
+  function finDeMois(y, m) { return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10); }
+  function saisons(jour) {
+    var l = [], y0 = +jour.slice(0, 4) - 1;
+    for (var y = y0; y <= y0 + 3; y++) {
+      SAISONS.forEach(function (s) {
+        var y2 = s[1] < s[0] ? y + 1 : y, du = y + '-' + String(s[0]).padStart(2, '0') + '-01', au = finDeMois(y2, s[1]);
+        if (au >= jour) l.push({ v: du + '|' + au, n: s[2] + ' ' + (y2 === y ? y : y + '-' + y2) + ' (' + T('{debut} à {fin}', { debut: P.mois(du).split(' ')[0], fin: P.mois(au).split(' ')[0] }) + ')' });
+      });
+    }
+    return l.sort(function (a, b) { return a.v < b.v ? -1 : 1; }).slice(0, 5);
+  }
+  function minuscules(t) { return /^(fr|es|it|pl)$/.test(LG) ? t.toLocaleLowerCase(LG) : t; }
+  function alleger(fichier) {   // comme les photos d'avis : WebP, 1600 px au plus, dans le navigateur
+    return new Promise(function (ok, ko) {
+      var img = new Image(), url = URL.createObjectURL(fichier);
+      img.onload = function () {
+        var k = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob(function (b) { if (b && b.type === 'image/webp') ok(b); else ko(new Error(T('Image illisible.'))); }, 'image/webp', 0.82);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); ko(new Error(T('Image illisible.'))); };
+      img.src = url;
+    });
+  }
   function vuePublier() {
     var form = sel('[data-form-annonce]'), I = null, uid = null, bateaux = [], itineraires = [], escales = [], edition = null;
-    var params = new URLSearchParams(location.search);
+    var params = new URLSearchParams(location.search), pour = params.get('pour'), photos = [], texteAuto = '';
+    if (!POUR[pour]) pour = params.get('itineraire') ? 'equipiers' : params.get('sens') === 'embarquement' ? 'equipier' : null;
     function erreur(t) { var el = form.querySelector('.k-erreur'); el.textContent = t || ''; el.hidden = !t; if (t) el.scrollIntoView({ block: 'nearest' }); }
-    function lieu(saisie) {
+    function lieu(saisie) {   // un port ou un mouillage à fiche
       saisie = String(saisie || '').trim().toLowerCase();
       if (!saisie) return null;
       return I.parLibelle[saisie] && I.parLibelle[saisie].k ? I.parLibelle[saisie]
         : I.lieux.filter(function (x) { return x.n.toLowerCase() === saisie; })[0] || null;
     }
+    function lieuOuZone(saisie) {   // l'équipier : une île, une zone ou un port
+      saisie = String(saisie || '').trim().toLowerCase();
+      if (!saisie) return null;
+      var x = I.parLibelle[saisie] || I.tous.filter(function (y) { return y.n.toLowerCase() === saisie; })[0];
+      return x && (x.k || x.z) ? x : null;
+    }
     function libelleDe(cle, nom) { var x = I.parCle[cle]; return x ? x.libelle : (nom || ''); }
-    function sens() { return (form.querySelector('input[name="sens"]:checked') || {}).value || 'equipiers'; }
-    function selonSens() {
-      var bateau = sens() === 'equipiers';
-      form.querySelectorAll('[data-si-bateau]').forEach(function (el) { el.hidden = !bateau; });
-      form.querySelector('label[for="q-places"]').textContent = bateau ? T('Places libres') : T('Nombre de personnes');
-      form.querySelector('label[for="q-experience"]').textContent = bateau ? T('Expérience demandée') : T('Votre expérience');
-      Array.prototype.forEach.call(form.elements.experience.options, function (o) { o.textContent = (bateau ? EXPERIENCE : EXPERIENCE_EQUIPIER)[o.value]; });
-      form.querySelector('label[for="q-p-depart"]').textContent = bateau ? T('Port de départ') : T('Où embarquer');
-      form.querySelector('label[for="q-p-arrivee"]').textContent = bateau ? T('Port d’arrivée') : T('Où aller');
+    function bateau() { return POUR[pour] === 'equipiers'; }
+    function regate() { return pour === 'regate' || pour === 'equipage-regate'; }
+    function appliquerPour() {
+      form.elements.sens.value = POUR[pour];
+      form.querySelectorAll('[data-si]').forEach(function (el) { el.hidden = el.getAttribute('data-si').split(' ').indexOf(pour) < 0; });
+      sel('[data-pour-nom]').textContent = NOMS_POUR[pour];
+      form.elements.regate.required = regate();
+      form.querySelector('label[for="q-places"]').textContent = bateau() ? T('Places libres') : T('Nombre de personnes');
+      form.querySelector('label[for="q-experience"]').textContent = bateau() ? T('Expérience demandée') : T('Votre expérience');
+      Array.prototype.forEach.call(form.elements.experience.options, function (o) { o.textContent = (bateau() ? EXPERIENCE : EXPERIENCE_EQUIPIER)[o.value]; });
+      form.elements.depart.required = form.elements.arrivee.required = bateau();
+      form.elements.z_depart.required = !bateau();
+    }
+    function quand() { return (form.querySelector('input[name="quand"]:checked') || {}).value || 'mois'; }
+    function montrerQuand() { form.querySelectorAll('[data-quand]').forEach(function (el) { el.hidden = el.getAttribute('data-quand') !== quand(); }); }
+    function choisirQuand(v) { var r = form.querySelector('input[name="quand"][value="' + v + '"]'); if (r) { r.checked = true; montrerQuand(); } }
+    // Les dates de l'équipier : un mois (à partir d'aujourd'hui s'il est commencé), une saison, ou des dates.
+    function datesEquipier() {
+      var f = form.elements, j = aujourdhui(), q = quand(), du, au;
+      if (q === 'mois') { if (!f.mois.value) return null; du = f.mois.value + '-01'; au = finDeMois(+f.mois.value.slice(0, 4), +f.mois.value.slice(5, 7)); }
+      else if (q === 'saison') { if (!f.saison.value) return null; du = f.saison.value.split('|')[0]; au = f.saison.value.split('|')[1]; }
+      else { if (!f.q_du.value || !f.q_au.value) return null; du = f.q_du.value; au = f.q_au.value; }
+      if (q !== 'dates' && du < j) du = j;
+      return { du: du, au: au, periode: q };
     }
     function dessinerEscales() {
       var ol = sel('[data-escales]');
@@ -608,6 +704,15 @@
           + '<button class="n-btn n-btn--discret" type="button" data-escale-retirer="' + i + '" aria-label="' + esc(T('Retirer cette escale')) + '">×</button>';
         ol.appendChild(li);
       });
+      if (escales.length) form.querySelector('.q-escales').closest('details').open = true;
+    }
+    function postesCaisse() {
+      var postes = [];
+      form.querySelectorAll('.q-poste').forEach(function (li) {
+        var l = li.querySelector('[name="poste_l"]').value.trim(), m = li.querySelector('[name="poste_m"]').value;
+        if (l && m !== '') postes.push({ l: l.slice(0, 40), m: Math.round(parseFloat(m) * 100) / 100 });
+      });
+      return postes;
     }
     function total() {
       var t = 0;
@@ -623,6 +728,33 @@
       li.querySelector('[name="poste_l"]').value = l || '';
       li.querySelector('[name="poste_m"]').value = m === undefined ? '' : m;
       sel('[data-postes]').appendChild(li);
+    }
+    function dessinerPhotos() {
+      var ul = sel('[data-photos]');
+      ul.innerHTML = '';
+      photos.forEach(function (p, i) {
+        var li = P.creer('li', 'q-photo');
+        li.innerHTML = '<img alt="" src="' + p.url + '"><button class="n-btn n-btn--discret" type="button" data-photo-retirer="' + i + '" aria-label="'
+          + esc(T('Retirer cette photo')) + '">×</button>';
+        ul.appendChild(li);
+      });
+    }
+    function choisirBateau() {
+      var v = form.elements.bateau_id.value;
+      sel('[data-bateau-nouveau]').hidden = bateaux.length > 0 && v !== 'nouveau';
+    }
+    function remplirBateaux(choisi) {
+      var s = form.elements.bateau_id;
+      s.innerHTML = '';
+      bateaux.forEach(function (b) {
+        var o = document.createElement('option'); o.value = b.id;
+        o.textContent = [b.nom ? T('« {nom} »', { nom: b.nom }) : '', b.modele, b.longueur_m ? String(b.longueur_m).replace('.', ',') + ' m' : ''].filter(Boolean).join(' · ');
+        if (choisi ? +choisi === b.id : b.par_defaut) o.selected = true;
+        s.appendChild(o);
+      });
+      var n = document.createElement('option'); n.value = 'nouveau'; n.textContent = T('Un autre bateau…'); s.appendChild(n);
+      sel('[data-bateaux-existants]').hidden = !bateaux.length;
+      choisirBateau();
     }
     function remplirDepuisItineraire(it) {
       var r = it && it.resultat;
@@ -643,13 +775,31 @@
       dessinerEscales();
       total();
     }
+    function pourDe(a) {
+      if (a.sens === 'equipiers') return a.regate ? 'equipage-regate' : 'equipiers';
+      return a.pro ? 'pro' : a.regate ? 'regate' : 'equipier';
+    }
+    function libelleZone(z) { var x = z && I.parZone[z.k]; return x ? x.libelle : (z ? z.n : ''); }
     function remplirEdition(a) {
       var f = form.elements;
-      var r = form.querySelector('input[name="sens"][value="' + a.sens + '"]'); if (r) r.checked = true;
-      f.bateau_id.value = a.bateau_id || '';
-      f.depart.value = libelleDe(a.depart_cle); f.arrivee.value = libelleDe(a.arrivee_cle);
-      f.date_debut.value = a.date_debut; f.date_fin.value = a.date_fin; f.dates_souples.checked = a.dates_souples;
-      f.places.value = a.places; f.experience.value = a.experience; f.texte.value = a.texte || '';
+      pour = pourDe(a); appliquerPour();
+      if (a.bateau_id) remplirBateaux(a.bateau_id);
+      if (bateau()) {
+        f.depart.value = libelleDe(a.depart_cle); f.arrivee.value = libelleDe(a.arrivee_cle);
+        f.date_debut.value = a.date_debut; f.date_fin.value = a.date_fin; f.dates_souples.checked = a.dates_souples;
+      } else {
+        f.z_depart.value = a.zone_depart ? libelleZone(a.zone_depart) : libelleDe(a.depart_cle);
+        f.z_arrivee.value = a.zone_arrivee ? libelleZone(a.zone_arrivee) : a.arrivee_cle ? libelleDe(a.arrivee_cle) : '';
+        choisirQuand(a.periode || 'dates');
+        if (a.periode === 'mois') f.mois.value = a.date_fin.slice(0, 7);
+        else if (a.periode === 'saison') {
+          if (!Array.prototype.some.call(f.saison.options, function (o) { return o.value.split('|')[1] === a.date_fin; })) {
+            var o = document.createElement('option'); o.value = a.date_debut + '|' + a.date_fin; o.textContent = periode(a); f.saison.appendChild(o);
+          }
+          Array.prototype.forEach.call(f.saison.options, function (o) { if (o.value.split('|')[1] === a.date_fin) f.saison.value = o.value; });
+        } else { f.q_du.value = a.date_debut; f.q_au.value = a.date_fin; }
+      }
+      f.places.value = a.places; f.experience.value = a.experience; f.texte.value = a.texte || ''; texteAuto = '';
       sel('[data-compteur]').textContent = String((a.texte || '').length);
       (a.langues || []).forEach(function (l) { if (f['langue_' + l]) f['langue_' + l].checked = true; });
       escales = (a.escales || []).slice(); dessinerEscales();
@@ -660,6 +810,7 @@
           else ajouterPoste(p.l, p.m);
         });
         f.devise.value = a.caisse.devise;
+        sel('[data-postes]').closest('details').open = true;
       }
       if (a.itineraire_id) f.itineraire_id.value = a.itineraire_id;
       remplirRegate(a.regate, a.postes, a.jauge_kg);
@@ -668,41 +819,134 @@
     }
     function remplirRegate(id, postes, jauge) {
       var f = form.elements;
-      if (id) { f.regate.value = id; sel('[data-bloc-regate]').open = true; }
+      if (id) f.regate.value = id;
       (postes || []).forEach(function (p) { if (f['poste_' + p]) f['poste_' + p].checked = true; });
       if (jauge) f.jauge_kg.value = jauge;
     }
-    function lire() {
-      var f = form.elements, s = sens(), d = lieu(f.depart.value), a = lieu(f.arrivee.value);
-      if (!d || !a) return { erreur: REFUS.lieu_inconnu };
-      if (!f.date_debut.value || !f.date_fin.value) return { erreur: T('Indiquez les dates du voyage.') };
-      if (f.date_fin.value < f.date_debut.value) return { erreur: T('La date d’arrivée vient avant celle du départ.') };
-      if (!edition && f.date_debut.value < aujourdhui()) return { erreur: REFUS.annonce_passee };
-      if (d.k === a.k && !escales.length) return { erreur: T('Une boucle revient au port de départ : ajoutez au moins une escale.') };
-      var places = parseInt(f.places.value, 10);
-      if (!(places >= 1 && places <= 20)) return { erreur: T('Une valeur sort des limites : {champ}.', { champ: T('Places libres') }) };
-      var postes = [];
-      if (s === 'equipiers') {
-        form.querySelectorAll('.q-poste').forEach(function (li) {
-          var l = li.querySelector('[name="poste_l"]').value.trim(), m = li.querySelector('[name="poste_m"]').value;
-          if (l && m !== '') postes.push({ l: l.slice(0, 40), m: Math.round(parseFloat(m) * 100) / 100 });
-        });
-        if (postes.some(function (p) { return !(p.m >= 0 && p.m <= 300); })) return { erreur: T('Une valeur sort des limites : {champ}.', { champ: T('Caisse de bord') }) };
+    function nomRegate() { var o = form.elements.regate.selectedOptions[0]; return o && o.value ? o.textContent : ''; }
+    function postesChoisis() { return Object.keys(POSTES_REGATE).filter(function (p) { var c = form.elements['poste_' + p]; return c && c.checked; }); }
+    function languesChoisies() { return Object.keys(LANGUES).filter(function (l) { var c = form.elements['langue_' + l]; return c && c.checked; }); }
+
+    // « Votre mot » proposé à partir des réponses, par modèle de phrases (CLAUDE.md § 3.5 : pas de LLM pour du déterministe).
+    function proposerTexte() {
+      var f = form.elements, p = [], n = parseInt(f.places.value, 10) || 1, xp = f.experience.value;
+      var langues = languesChoisies().map(function (l) { return minuscules(LANGUES[l]); }).join(', ');
+      var postes = postesChoisis().map(function (k) { return minuscules(POSTES_REGATE[k]); }).join(', ');
+      if (bateau()) {
+        var d = lieu(f.depart.value), a = lieu(f.arrivee.value), b = bateaux.filter(function (x) { return String(x.id) === f.bateau_id.value; })[0];
+        if (regate() && nomRegate()) p.push(T('Je complète mon équipage pour {regate}.', { regate: nomRegate() }) + (postes ? ' ' + T('Postes à pourvoir : {postes}.', { postes: postes }) : ''));
+        if (d && a && f.date_debut.value && f.date_fin.value) {
+          p.push(d.k === a.k ? T('Je pars de {depart} le {debut} pour une boucle qui y revient le {fin}.', { depart: d.n, debut: P.date(f.date_debut.value), fin: P.date(f.date_fin.value) })
+            : T('Je pars de {depart} le {debut} pour {arrivee}, arrivée prévue le {fin}.', { depart: d.n, arrivee: a.n, debut: P.date(f.date_debut.value), fin: P.date(f.date_fin.value) }));
+          if (f.dates_souples.checked) p.push(T('Les dates peuvent bouger de quelques jours.'));
+        }
+        if (escales.length) p.push(T('Escales prévues : {escales}.', { escales: escales.map(function (x) { return x.n; }).join(', ') }));
+        var desc = b ? [TYPES[b.type], b.modele, b.longueur_m ? String(b.longueur_m).replace('.', ',') + ' m' : ''].filter(Boolean)
+          : [({ mono: T('Monocoque'), cata: T('Catamaran'), trimaran: T('Trimaran'), moteur_lent: T('Bateau à moteur') })[f.b_type.value], f.b_modele.value.trim(),
+            f.b_longueur.value ? String(f.b_longueur.value).replace('.', ',') + ' m' : '', f.b_cabines.value ? T('{n} cabines', { n: f.b_cabines.value }) : ''].filter(Boolean);
+        if (desc.length > 1) p.push(T('Le bateau : {bateau}.', { bateau: desc.join(', ') }));
+        p.push(n > 1 ? T('Je cherche {n} équipiers.', { n: n }) : T('Je cherche 1 équipier.'));
+        p.push(({ aucune: T('Aucune expérience n’est demandée : vous apprendrez à bord.'), navigue: T('Il faut avoir déjà navigué.'),
+          quarts: T('Il faut savoir tenir un quart de nuit.'), confirme: T('Je cherche des équipiers confirmés.') })[xp]);
+        if (langues) p.push(T('À bord, on parle {langues}.', { langues: langues }));
+        var c = postesCaisse(), t = c.reduce(function (s, x) { return s + x.m; }, 0);
+        if (t) p.push(T('La caisse de bord est d’environ {montant} par jour et par personne ({postes}), réglée à bord à la fin du voyage.',
+          { montant: montant(t, f.devise.value), postes: c.map(function (x) { return minuscules(x.l); }).join(', ') }));
+        p.push(T('Écrivez-moi pour faire connaissance !'));
+      } else {
+        var z = lieuOuZone(f.z_depart.value), za = lieuOuZone(f.z_arrivee.value), dt = datesEquipier(), q = '';
+        if (dt) q = dt.periode === 'mois' ? T('en {mois}', { mois: P.mois(dt.au) }) : dt.periode === 'saison' ? T('entre {debut} et {fin}', { debut: P.mois(dt.du), fin: P.mois(dt.au) })
+          : T('du {debut} au {fin}', { debut: P.date(dt.du), fin: P.date(dt.au) });
+        var ou = z ? z.n : '';
+        if (pour === 'pro') p.push(ou ? T('Marin professionnel, je cherche un embarquement rémunéré au départ de {depart}{quand}.', { depart: ou, quand: q ? ', ' + q : '' })
+          : T('Marin professionnel, je cherche un embarquement rémunéré.'));
+        else if (pour === 'regate') {
+          p.push(nomRegate() ? T('Je cherche une place à bord pour {regate}.', { regate: nomRegate() }) : T('Je cherche une place à bord pour une régate.'));
+          if (postes) p.push(T('Postes : {postes}.', { postes: postes }));
+          if (ou) p.push(T('Je peux embarquer à {depart}{quand}.', { depart: ou, quand: q ? ', ' + q : '' }));
+        } else p.push(ou ? T('Je cherche un bateau au départ de {depart}{quand}.', { depart: ou, quand: q ? ', ' + q : '' }) : T('Je cherche un bateau.'));
+        if (za) p.push(T('J’aimerais aller vers {arrivee}.', { arrivee: za.n }));
+        if (n > 1) p.push(T('Nous sommes {n}.', { n: n }));
+        p.push(({ aucune: T('Je débute et j’ai envie d’apprendre.'), navigue: T('J’ai déjà navigué.'), quarts: T('Je sais tenir un quart de nuit.'),
+          confirme: T('Je suis un marin confirmé.') })[xp]);
+        if (pour === 'pro') p.push(T('Mes diplômes sont lus sur mon profil d’équipier.'));
+        else p.push(T('Je partage les frais du voyage (caisse de bord) et je participe à la vie du bord.'));
+        if (langues) p.push(T('Je parle {langues}.', { langues: langues }));
+        p.push(T('Au plaisir de vous lire !'));
       }
-      var langues = Object.keys(LANGUES).filter(function (l) { return f['langue_' + l] && f['langue_' + l].checked; });
-      return { corps: { sens: s, bateau_id: s === 'equipiers' && f.bateau_id.value ? +f.bateau_id.value : null,
-        depart_cle: d.k, arrivee_cle: a.k, escales: escales.map(function (x) { var o = { k: x.k, n: String(x.n).slice(0, 120) }; if (x.d) o.d = x.d; return o; }),
-        date_debut: f.date_debut.value, date_fin: f.date_fin.value, dates_souples: f.dates_souples.checked, places: places,
-        experience: f.experience.value, caisse: postes.length ? { devise: f.devise.value, postes: postes.slice(0, 8) } : {},
-        langues: langues, texte: f.texte.value.trim(), langue: LG, itineraire_id: f.itineraire_id.value || null,
-        regate: f.regate.value || null, postes: Object.keys(POSTES_REGATE).filter(function (p) { return f['poste_' + p] && f['poste_' + p].checked; }),
-        jauge_kg: f.regate.value && f.jauge_kg.value ? parseInt(f.jauge_kg.value, 10) : null } };
+      return p.filter(Boolean).join(' ').slice(0, 2000);
+    }
+    function rediger(forcer) {
+      var t = form.elements.texte;
+      if (!forcer && t.value.trim() && t.value !== texteAuto) return;   // le membre a écrit : son texte reste
+      texteAuto = proposerTexte();
+      t.value = texteAuto;
+      sel('[data-compteur]').textContent = String(t.value.length);
+    }
+
+    function lire() {
+      var f = form.elements, s = POUR[pour], places = parseInt(f.places.value, 10), c = { sens: s, pro: pour === 'pro' }, nouveau = null;
+      if (!(places >= 1 && places <= 20)) return { erreur: T('Une valeur sort des limites : {champ}.', { champ: bateau() ? T('Places libres') : T('Nombre de personnes') }) };
+      if (regate() && !f.regate.value) return { erreur: T('Choisissez la régate.') };
+      if (bateau()) {
+        var d = lieu(f.depart.value), a = lieu(f.arrivee.value);
+        if (!d || !a) return { erreur: REFUS.lieu_inconnu };
+        if (!f.date_debut.value || !f.date_fin.value) return { erreur: T('Indiquez les dates du voyage.') };
+        if (f.date_fin.value < f.date_debut.value) return { erreur: T('La date d’arrivée vient avant celle du départ.') };
+        if (!edition && f.date_debut.value < aujourdhui()) return { erreur: REFUS.annonce_passee };
+        if (d.k === a.k && !escales.length) return { erreur: T('Une boucle revient au port de départ : ajoutez au moins une escale.') };
+        if (!bateaux.length || f.bateau_id.value === 'nouveau') {
+          var modele = f.b_modele.value.trim();
+          if (modele.length < 2) return { erreur: T('Le bateau : indiquez au moins son type et son modèle.') };
+          nouveau = { type: f.b_type.value, modele: modele.slice(0, 80) };
+          if (f.b_longueur.value) nouveau.longueur_m = Math.round(parseFloat(f.b_longueur.value) * 10) / 10;
+          if (f.b_annee.value) nouveau.annee = parseInt(f.b_annee.value, 10);
+          nouveau.fiche = f.b_cabines.value ? { cabines: parseInt(f.b_cabines.value, 10) } : {};
+          if ((nouveau.longueur_m && !(nouveau.longueur_m >= 4 && nouveau.longueur_m <= 60)) || (nouveau.annee && !(nouveau.annee >= 1970 && nouveau.annee <= 2100))
+            || (nouveau.fiche.cabines !== undefined && !(nouveau.fiche.cabines >= 0 && nouveau.fiche.cabines <= 30))) return { erreur: T('Une valeur sort des limites : {champ}.', { champ: T('Le bateau') }) };
+        } else c.bateau_id = +f.bateau_id.value;
+        var postes = postesCaisse();
+        if (postes.some(function (p) { return !(p.m >= 0 && p.m <= 300); })) return { erreur: T('Une valeur sort des limites : {champ}.', { champ: T('Caisse de bord') }) };
+        Object.assign(c, { depart_cle: d.k, arrivee_cle: a.k, zone_depart: null, zone_arrivee: null, periode: 'dates',
+          escales: escales.map(function (x) { var o = { k: x.k, n: String(x.n).slice(0, 120) }; if (x.d) o.d = x.d; return o; }),
+          date_debut: f.date_debut.value, date_fin: f.date_fin.value, dates_souples: f.dates_souples.checked,
+          caisse: postes.length ? { devise: f.devise.value, postes: postes.slice(0, 8) } : {}, itineraire_id: f.itineraire_id.value || null });
+      } else {
+        var z = lieuOuZone(f.z_depart.value), za = f.z_arrivee.value.trim() ? lieuOuZone(f.z_arrivee.value) : null, dt = datesEquipier();
+        if (!z || (f.z_arrivee.value.trim() && !za)) return { erreur: T('Où embarquer, où aller : choisissez une île, une zone ou un port dans la liste.') };
+        if (!dt) return { erreur: T('Indiquez quand : un mois, une saison ou des dates.') };
+        if (dt.au < dt.du) return { erreur: T('La date d’arrivée vient avant celle du départ.') };
+        if (!edition && dt.du < aujourdhui()) return { erreur: REFUS.annonce_passee };
+        var enZone = function (x) { return x.k ? null : { k: x.z, n: String(x.n).slice(0, 80), la: Math.round(x.la * 1e4) / 1e4, lo: Math.round(x.lo * 1e4) / 1e4 }; };
+        Object.assign(c, { depart_cle: z.k || null, zone_depart: enZone(z), arrivee_cle: za && za.k || null, zone_arrivee: za ? enZone(za) : null,
+          periode: dt.periode, date_debut: dt.du, date_fin: dt.au, dates_souples: dt.periode !== 'dates', escales: [], caisse: {}, bateau_id: null, itineraire_id: null });
+      }
+      return { nouveau: nouveau, corps: Object.assign(c, { places: places, experience: f.experience.value, langues: languesChoisies(),
+        texte: f.texte.value.trim(), langue: LG, regate: regate() ? f.regate.value : null, postes: regate() ? postesChoisis() : [],
+        jauge_kg: pour === 'equipage-regate' && f.jauge_kg.value ? parseInt(f.jauge_kg.value, 10) : null }) };
     }
     function traduire(e) {
       var m = String((e && e.message) || '');
       for (var cle in REFUS) if (m.indexOf(cle) >= 0) return REFUS[cle];
+      if (/quota_bateaux/.test(m)) return T('Cinq bateaux au plus dans Mes bateaux : choisissez-en un dans la liste.');
       if (e && (e.code === '23514' || /check constraint/.test(m))) return T('Une valeur sort des limites : vérifiez les dates (un an au plus), la caisse et les escales.');
       return sb.erreur(e);
+    }
+    // Le bateau saisi : une ligne de Mes bateaux (028), puis ses photos dans le dossier du membre (bucket « bateaux », 035).
+    function creerBateau(b) {
+      return sb.api('/rest/v1/flotte', { method: 'POST', corps: Object.assign({ membre_id: uid }, b), prefer: 'return=representation' }).then(function (rows) {
+        var cree = rows[0], chemins = [];
+        bateaux.push(cree); remplirBateaux(cree.id);
+        return photos.reduce(function (suite, p) {
+          return suite.then(function () {
+            var chemin = uid + '/' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8) + '.webp';
+            return sb.api('/storage/v1/object/bateaux/' + chemin, { method: 'POST', corps: p.blob }).then(function () { chemins.push(chemin); });
+          });
+        }, Promise.resolve()).then(function () {
+          photos = []; dessinerPhotos();
+          return chemins.length ? sb.api('/rest/v1/flotte?id=eq.' + cree.id, { method: 'PATCH', corps: { photos: chemins } }) : null;
+        }).then(function () { return cree.id; });
+      });
     }
     var envoi = false;
     function envoyer() {
@@ -712,53 +956,82 @@
       erreur('');
       envoi = true;
       var bouton = sel('[data-publier]'); bouton.disabled = true;
-      var appel = edition
-        ? sb.api('/rest/v1/annonces?id=eq.' + edition.id, { method: 'PATCH', corps: x.corps, prefer: 'return=representation' })
-        : sb.api('/rest/v1/annonces', { method: 'POST', corps: Object.assign({ membre_id: uid }, x.corps), prefer: 'return=representation' });
-      sb.rafraichir().then(function () { return appel; }).then(function (rows) {
-        var a = rows && rows[0];
+      sb.rafraichir().then(function () {
+        return x.nouveau ? creerBateau(x.nouveau).then(function (id) { x.corps.bateau_id = id; }) : null;
+      }).then(function () {
+        return edition
+          ? sb.api('/rest/v1/annonces?id=eq.' + edition.id, { method: 'PATCH', corps: x.corps, prefer: 'return=representation' })
+          : sb.api('/rest/v1/annonces', { method: 'POST', corps: Object.assign({ membre_id: uid }, x.corps), prefer: 'return=representation' });
+      }).then(function (rows) {
+        var a = Object.assign({}, x.corps, { id: rows[0].id });
         try { sessionStorage.removeItem('portolea.annonce'); } catch (e) { /* stockage refusé */ }
-        var ld = lieu(form.elements.depart.value), la = lieu(form.elements.arrivee.value);
-        var noms = { id: a.id, depart_nom: ld.n, arrivee_nom: la.n };
-        sel('[data-voir]').href = lien(noms);
-        if (!edition) partager(Object.assign({}, x.corps, noms, { depart_lat: ld.la, depart_lon: ld.lo, arrivee_lat: la.la, arrivee_lon: la.lo }));
+        normaliser(I, a);
+        sel('[data-voir]').href = lien(a);
+        if (!edition) partager(a);
         montrer('publiee');
         window.scrollTo(0, 0);
-        P.suivre('annonce_publiee', { sens: x.corps.sens });
+        P.suivre('annonce_publiee', { sens: x.corps.sens, pour: pour });
       }, function (e) { erreur(traduire(e)); }).then(function () { envoi = false; bouton.disabled = false; });
     }
     function brouillon() {
-      try { sessionStorage.setItem('portolea.annonce', JSON.stringify({ texte: form.elements.texte.value, escales: escales })); } catch (e) { /* stockage refusé */ }
+      try { sessionStorage.setItem('portolea.annonce', JSON.stringify({ pour: pour, texte: form.elements.texte.value === texteAuto ? '' : form.elements.texte.value, escales: escales })); } catch (e) { /* stockage refusé */ }
     }
 
     form.addEventListener('submit', function (e) { e.preventDefault(); envoyer(); });
     form.addEventListener('input', function (e) {
-      if (e.target.name === 'texte') sel('[data-compteur]').textContent = String(e.target.value.length);
+      if (e.target.name === 'texte') { sel('[data-compteur]').textContent = String(e.target.value.length); brouillon(); return; }
       if (e.target.name === 'poste_m' || e.target.name === 'date_debut' || e.target.name === 'date_fin') total();
+      if (e.target.name !== 'post') rediger(false);
       brouillon();
     });
     form.addEventListener('change', function (e) {
-      if (e.target.name === 'sens') selonSens();
-      if (e.target.name === 'devise') total();
-      if (e.target.name === 'itineraire_id') remplirDepuisItineraire(itineraires.filter(function (it) { return it.id === e.target.value; })[0]);
-      if ((e.target.name === 'depart' || e.target.name === 'arrivee') && e.target.value.trim() && !lieu(e.target.value)) erreur(REFUS.lieu_inconnu);
+      var n = e.target.name;
+      if (n === 'quand') montrerQuand();
+      if (n === 'devise') total();
+      if (n === 'bateau_id') choisirBateau();
+      if (n === 'itineraire_id') remplirDepuisItineraire(itineraires.filter(function (it) { return it.id === e.target.value; })[0]);
+      if ((n === 'depart' || n === 'arrivee') && e.target.value.trim() && !lieu(e.target.value)) erreur(REFUS.lieu_inconnu);
+      if ((n === 'z_depart' || n === 'z_arrivee') && e.target.value.trim() && !lieuOuZone(e.target.value)) erreur(T('Où embarquer, où aller : choisissez une île, une zone ou un port dans la liste.'));
+      if (n === 'b_photos') {
+        var fichiers = Array.prototype.slice.call(e.target.files || [], 0, Math.max(0, 5 - photos.length));
+        e.target.value = '';
+        Promise.all(fichiers.map(alleger)).then(function (blobs) {
+          blobs.forEach(function (b) { photos.push({ blob: b, url: URL.createObjectURL(b) }); });
+          dessinerPhotos();
+          if (photos.length >= 5) erreur(T('Cinq photos au plus.')); else erreur('');
+        }, function (x) { erreur(x.message); });
+      }
+      if (n !== 'texte' && n !== 'post' && n !== 'b_photos') rediger(false);
     });
     racine.addEventListener('click', function (e) {
-      var f = e.target.closest('[data-fournisseur]');
-      if (f) {
-        if (f.hasAttribute('data-bientot')) { dire(T('Ce mode de connexion arrive bientôt.')); return; }
+      var fo = e.target.closest('[data-fournisseur]');
+      if (fo) {
+        if (fo.hasAttribute('data-bientot')) { dire(T('Ce mode de connexion arrive bientôt.')); return; }
         sessionStorage.setItem('portolea.retour', location.pathname + location.search);
-        sb.connecter(f.getAttribute('data-fournisseur'));
+        sb.connecter(fo.getAttribute('data-fournisseur'));
         return;
       }
+      var io = e.target.closest('[data-import-ouvrir]');
+      if (io) {
+        var corps = sel('[data-import]');
+        corps.hidden = !corps.hidden; io.setAttribute('aria-expanded', String(!corps.hidden));
+        if (!corps.hidden) form.elements.post.focus();
+        return;
+      }
+      if (e.target.closest('[data-rediger]')) { rediger(true); return; }
       if (e.target.closest('[data-lire-post]')) {   // D120 lot 4 : un post collé remplit le formulaire
         var lu = lirePost(form.elements.post.value, I.lieux, aujourdhui()), f = form.elements, rempli = [], dit = sel('[data-post-retour]');
-        if (lu.sens) { var rs = form.querySelector('input[name="sens"][value="' + lu.sens + '"]'); if (rs) { rs.checked = true; selonSens(); rempli.push(T('type d’annonce')); } }
-        if (lu.depart) { f.depart.value = lu.depart.libelle; rempli.push(T('départ')); }
-        if (lu.arrivee) { f.arrivee.value = lu.arrivee.libelle; rempli.push(T('arrivée')); }
-        if (lu.debut) { f.date_debut.value = lu.debut; f.date_fin.value = lu.fin; rempli.push(T('dates')); }
+        if (bateau()) {
+          if (lu.depart) { f.depart.value = lu.depart.libelle; rempli.push(T('départ')); }
+          if (lu.arrivee) { f.arrivee.value = lu.arrivee.libelle; rempli.push(T('arrivée')); }
+          if (lu.debut) { f.date_debut.value = lu.debut; f.date_fin.value = lu.fin; rempli.push(T('dates')); }
+        } else {
+          if (lu.depart) { f.z_depart.value = lu.depart.libelle; rempli.push(T('départ')); }
+          if (lu.arrivee && (!lu.depart || lu.arrivee.k !== lu.depart.k)) { f.z_arrivee.value = lu.arrivee.libelle; rempli.push(T('arrivée')); }
+          if (lu.debut) { choisirQuand('dates'); f.q_du.value = lu.debut; f.q_au.value = lu.fin; rempli.push(T('dates')); }
+        }
         if (lu.places) { f.places.value = lu.places; rempli.push(T('places')); }
-        if (lu.texte) { f.texte.value = lu.texte; sel('[data-compteur]').textContent = String(lu.texte.length); rempli.push(T('texte')); }
+        if (lu.texte) { f.texte.value = lu.texte; texteAuto = ''; sel('[data-compteur]').textContent = String(lu.texte.length); rempli.push(T('texte')); }
         dit.hidden = false;
         dit.className = 'n-alerte ' + (rempli.length > 1 ? 'n-alerte--succes' : 'n-alerte--attention');
         dit.textContent = (rempli.length ? T('Rempli : {champs}. Vérifiez chaque champ avant de publier.', { champs: rempli.join(', ') }) : T('Rien de reconnu : remplissez le formulaire à la main.'))
@@ -770,17 +1043,30 @@
         var champ = form.elements.escale, x = lieu(champ.value);
         if (!x) { erreur(REFUS.lieu_inconnu); return; }
         if (escales.length >= 20) { erreur(T('Vingt escales au plus.')); return; }
-        escales.push({ k: x.k, n: x.n }); champ.value = ''; erreur(''); dessinerEscales(); brouillon();
+        escales.push({ k: x.k, n: x.n }); champ.value = ''; erreur(''); dessinerEscales(); rediger(false); brouillon();
         return;
       }
       var r = e.target.closest('[data-escale-retirer]');
-      if (r) { escales.splice(+r.getAttribute('data-escale-retirer'), 1); dessinerEscales(); brouillon(); return; }
+      if (r) { escales.splice(+r.getAttribute('data-escale-retirer'), 1); dessinerEscales(); rediger(false); brouillon(); return; }
+      var ph = e.target.closest('[data-photo-retirer]');
+      if (ph) { var i = +ph.getAttribute('data-photo-retirer'); URL.revokeObjectURL(photos[i].url); photos.splice(i, 1); dessinerPhotos(); return; }
       if (e.target.closest('[data-poste-ajouter]')) { if (form.querySelectorAll('.q-poste').length < 8) ajouterPoste(); return; }
-      var p = e.target.closest('[data-poste-retirer]');
-      if (p) { var li = p.closest('.q-poste'); if (form.querySelectorAll('.q-poste').length > 1) li.remove(); else { li.querySelector('[name="poste_l"]').value = ''; li.querySelector('[name="poste_m"]').value = ''; } total(); }
+      var po = e.target.closest('[data-poste-retirer]');
+      if (po) { var li = po.closest('.q-poste'); if (form.querySelectorAll('.q-poste').length > 1) li.remove(); else { li.querySelector('[name="poste_l"]').value = ''; li.querySelector('[name="poste_m"]').value = ''; } total(); rediger(false); }
     });
 
+    // Que cherchez-vous ? Les cartes gardent les paramètres reçus (régate, port de départ) ; le marin pro mène aux missions.
+    function choix() {
+      racine.querySelectorAll('[data-pour]').forEach(function (a) {
+        var v = a.getAttribute('data-pour');
+        if (v === 'marin-pro') return;
+        var q = new URLSearchParams(location.search); q.delete('pour'); q.delete('sens'); q.set('pour', v);
+        a.href = location.pathname + '?' + q.toString();
+      });
+      montrer('choix');
+    }
     function demarrer() {
+      if (!pour && !params.get('id')) { choix(); return; }
       if (!URL_SB) { montrer('demo'); return; }
       if (!sb.session()) {
         montrer('connexion');
@@ -801,23 +1087,19 @@
         if (!r[1] || !r[1][0]) throw new Error('profil');
         bateaux = r[2] || []; itineraires = r[3] || [];
         remplirListe(I.lieux);
-        var sb_ = form.elements.bateau_id;
-        bateaux.forEach(function (b) {
-          var o = document.createElement('option'); o.value = b.id;
-          o.textContent = [b.nom ? T('« {nom} »', { nom: b.nom }) : '', b.modele].filter(Boolean).join(' · ');
-          if (b.par_defaut) o.selected = true;
-          sb_.appendChild(o);
-        });
-        if (!bateaux.length) sb_.closest('.n-champ').querySelector('.n-champ__aide').innerHTML = esc(T('Ajoutez d’abord votre bateau dans Mes bateaux : sa fiche accompagnera l’annonce.'))
-          + ' <a href="/' + LG + '/compte/#bateaux">' + esc(T('Mes bateaux')) + '</a>';
+        remplirListe(I.tous, 'q-zones');
+        saisons(aujourdhui()).forEach(function (s) { var o = document.createElement('option'); o.value = s.v; o.textContent = s.n; form.elements.saison.appendChild(o); });
+        form.elements.mois.min = aujourdhui().slice(0, 7);
+        if (!pour) pour = 'equipiers';
+        appliquerPour();
+        remplirBateaux();
         if (itineraires.length) {
           var si = form.elements.itineraire_id;
           itineraires.forEach(function (it) { var o = document.createElement('option'); o.value = it.id; o.textContent = it.titre; si.appendChild(o); });
           sel('[data-itineraires]').hidden = false;
         }
-        if (params.get('sens') === 'embarquement') { var re = form.querySelector('input[name="sens"][value="embarquement"]'); if (re) re.checked = true; }
         if (params.get('regate')) remplirRegate(params.get('regate'));   // depuis la page d'une régate (lot 6)
-        if (params.get('depart') && I.parCle[params.get('depart')]) form.elements.depart.value = libelleDe(params.get('depart'));
+        if (params.get('depart') && I.parCle[params.get('depart')]) form.elements[bateau() ? 'depart' : 'z_depart'].value = libelleDe(params.get('depart'));
         if (r[4]) {
           if (!r[4][0]) { erreur(T('Cette annonce n’est pas à vous, ou elle a été supprimée.')); }
           else { edition = r[4][0]; remplirEdition(edition); }
@@ -825,10 +1107,15 @@
           form.elements.itineraire_id.value = params.get('itineraire');
           remplirDepuisItineraire(itineraires.filter(function (it) { return it.id === params.get('itineraire'); })[0]);
         } else {
-          try { var b = JSON.parse(sessionStorage.getItem('portolea.annonce') || 'null'); if (b) { form.elements.texte.value = b.texte || ''; escales = b.escales || []; dessinerEscales(); } } catch (e) { /* brouillon illisible */ }
+          try {
+            var b = JSON.parse(sessionStorage.getItem('portolea.annonce') || 'null');
+            if (b && b.pour === pour) { form.elements.texte.value = b.texte || ''; escales = b.escales || []; dessinerEscales(); }
+          } catch (e) { /* brouillon illisible */ }
         }
-        selonSens();
+        sel('[data-changer]').hidden = !!edition;
+        montrerQuand();
         total();
+        rediger(false);
         montrer('formulaire');
       }).catch(function (e) {
         if (e.message === 'anonyme' || e.statut === 401) { sb.oublier(); demarrer(); }
@@ -843,7 +1130,7 @@
   function vueRegate() {
     var id = racine.getAttribute('data-regate');
     if (!URL_SB) return;
-    sb.api('/rest/v1/annonces_publiques?select=id,sens,depart_nom,arrivee_nom,depart_cle,arrivee_cle,date_debut,date_fin,places,postes,jauge_kg,auteur'
+    sb.api('/rest/v1/' + VUE + '?select=id,sens,depart_nom,arrivee_nom,depart_cle,arrivee_cle,date_debut,date_fin,zone_depart,zone_arrivee,periode,pro,places,postes,jauge_kg,auteur'
       + '&statut=eq.publiee&date_fin=gte.' + aujourdhui() + '&regate=eq.' + encodeURIComponent(id) + '&order=date_debut', { anonyme: true }).then(function (rows) {
       ['equipiers', 'embarquement'].forEach(function (s) {
         var ol = sel(s === 'equipiers' ? '[data-annonces-bateaux]' : '[data-annonces-equipiers]'), liste = rows.filter(function (a) { return a.sens === s; });
@@ -863,7 +1150,7 @@
   function vueTrajet() {
     var d = racine.getAttribute('data-depart'), r = racine.getAttribute('data-arrivee'), ol = sel('[data-annonces-trajet]');
     if (!URL_SB || !d) return;
-    sb.api('/rest/v1/annonces_publiques?select=id,sens,depart_cle,depart_nom,arrivee_cle,arrivee_nom,date_debut,date_fin,places,statut&depart_cle=eq.'
+    sb.api('/rest/v1/' + VUE + '?select=id,sens,depart_cle,depart_nom,arrivee_cle,arrivee_nom,date_debut,date_fin,zone_depart,zone_arrivee,periode,pro,places,statut&depart_cle=eq.'
       + encodeURIComponent(d) + (r ? '&arrivee_cle=eq.' + encodeURIComponent(r) : '') + '&order=date_debut&limit=100', { anonyme: true }).then(function (rows) {
       if (!rows.length) return;   // rien de neuf : l'instantané reste
       var jour = aujourdhui();

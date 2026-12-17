@@ -130,3 +130,53 @@
 .q-candidatures { display: grid; gap: var(--espace-3); margin: var(--espace-2) 0 0; padding: 0; list-style: none; }
 .q-candidature { padding: var(--espace-3); border: 1px solid var(--trait); border-radius: var(--rayon-m); }
 .q-candidature p { margin: 0 0 var(--espace-1); }
+
+/* D126 — « Que cherchez-vous ? » : deux colonnes illustrées, trois cartes chacune ; une colonne sur téléphone */
+.q-choix { display: flex; flex-direction: column; gap: var(--espace-4); }
+.q-choix .t-lead { margin: 0; font-weight: 600; }
+.q-choix__colonnes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--espace-4); }
+.q-choix__colonne { display: flex; flex-direction: column; gap: var(--espace-3); padding: var(--espace-4); border: 1px solid var(--trait); border-radius: var(--rayon-l); background: var(--surface); }
+.q-choix__colonne .t-h3 { margin: 0; }
+.q-choix__illus { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--haut-fond); color: var(--p-principale); }
+.q-choix__illus svg { width: 32px; height: 32px; }
+.q-choix__cartes { display: grid; gap: var(--espace-2); margin: 0; padding: 0; list-style: none; }
+.q-choix__carte { display: flex; align-items: center; gap: var(--espace-3); min-height: 64px; padding: var(--espace-3); border: 1px solid var(--trait); border-radius: var(--rayon-m); color: var(--encre); text-decoration: none; }
+.q-choix__carte:hover, .q-choix__carte:focus-visible { border-color: var(--p-principale); background: var(--haut-fond); }
+.q-choix__carte > svg { flex: none; margin-left: auto; color: var(--encre-douce); }
+.q-choix__icone { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: var(--rayon-m); background: var(--surface-creux); color: var(--p-principale); }
+.q-choix__texte { display: flex; flex-direction: column; gap: 2px; }
+.q-choix__texte span { color: var(--encre-douce); font-size: 14px; }
+
+/* La demande de connexion (publier une annonce, une mission) : un encadré, les boutons des fournisseurs l'un sous l'autre */
+.q-connexion { max-width: 460px; padding: var(--espace-5); border: 1px solid var(--trait); border-radius: var(--rayon-l); background: var(--surface); gap: var(--espace-3); }
+.q-connexion .t-h3 { display: flex; gap: 8px; align-items: center; margin: 0; }
+.q-bourse .v-etat { display: flex; flex-direction: column; gap: var(--espace-3); }
+.q-bourse .v-etat p { margin: 0; }
+.q-bourse .k-fournisseurs { display: flex; flex-direction: column; gap: var(--espace-2); margin: 0; padding: 0; list-style: none; }
+.n-scope .q-bourse .k-tiers { width: 100%; justify-content: flex-start; gap: 12px; }
+.n-scope .q-bourse .k-tiers[data-bientot] { color: var(--encre-douce); }
+.q-bourse .k-tiers__logo { width: 22px; height: 22px; flex: none; }
+.q-bourse .k-tiers > span { white-space: normal; text-align: left; }
+.q-bourse .k-bientot { flex: none; margin-left: auto; }
+
+/* Le formulaire selon le choix : son nom, l'import d'un post, les parties facultatives repliées, les photos du bateau */
+.q-pour { display: flex; gap: var(--espace-2); align-items: center; margin: 0 0 var(--espace-3); }
+.q-import { display: flex; flex-wrap: wrap; gap: var(--espace-2) var(--espace-3); align-items: center; margin-bottom: var(--espace-4);
+  padding: var(--espace-3) var(--espace-4); border: 1px dashed var(--trait); border-radius: var(--rayon-m); background: var(--surface-creux); }
+.q-import > p { margin: 0; flex: 1 1 260px; }
+.q-import__corps { flex: 1 1 100%; display: flex; flex-direction: column; gap: var(--espace-2); }
+.q-import__corps p { margin: 0; }
+.q-plus > summary { cursor: pointer; font-weight: 600; padding: var(--espace-2) 0; }
+.q-plus[open] > summary { margin-bottom: var(--espace-2); }
+.q-quand { margin: var(--espace-3) 0 0; padding: 0; border: 0; }
+.q-quand__choix { display: flex; flex-wrap: wrap; gap: var(--espace-2) var(--espace-4); margin-bottom: var(--espace-2); }
+.q-photos { display: flex; flex-wrap: wrap; gap: var(--espace-2); margin: var(--espace-2) 0; padding: 0; list-style: none; }
+.q-photo { position: relative; }
+.q-photo img, .q-photos--annonce img { display: block; width: 112px; height: 84px; object-fit: cover; border-radius: var(--rayon-m); }
+.q-photo .n-btn { position: absolute; top: 2px; right: 2px; min-height: 28px; padding: 0 8px; background: var(--surface); }
+.q-photos--annonce { margin: 0 0 var(--espace-3); }
+.q-photos--annonce img { width: 160px; height: 120px; }
+/* D126 : les groupes du formulaire (compte.css n'est pas chargé sur la bourse). */
+.q-bourse .k-groupe { display: flex; flex-direction: column; gap: var(--espace-3); margin: 0 0 var(--espace-4); padding: var(--espace-4); border: 1px solid var(--trait); border-radius: var(--rayon-m); }
+.q-bourse .k-groupe legend { padding: 0 6px; }
+.q-bourse .k-groupe .t-h3, .q-bourse .k-groupe p { margin: 0; }

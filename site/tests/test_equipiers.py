@@ -137,7 +137,7 @@ class Script(unittest.TestCase):
         sortie = subprocess.run(["node", "-e", harnais], input=JS, capture_output=True, text=True, timeout=30)
         self.assertEqual(sortie.returncode, 0, sortie.stderr)
         self.assertEqual(json.loads(sortie.stdout), ["/fr/equipiers/annonce/12-le-marin--bequia-port-elizabeth/",
-                                                     "/fr/equipiers/annonce/3-ile-a-vache--trajet/"])
+                                                     "/fr/equipiers/annonce/3-ile-a-vache/"])  # D126 : sans arrivée, le départ seul
         self.assertRegex(JS, r"/\\/annonce\\/\(\\d\+\)/")  # segment traduit selon la langue (lot 8)
 
 

@@ -70,7 +70,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .n-scope .s-entete__nav [aria-current="page"], .n-scope .s-menu__liens [aria-current="page"] { color: var(--large); font-weight: 600; background: var(--haut-fond); }
 .n-scope .s-entete__nav [aria-current="page"] { box-shadow: inset 0 -2px 0 var(--large); }
 .n-scope .s-menu__liens [aria-current="page"] svg.lucide { color: var(--large); }
-@media (min-width: 900px) and (max-width: 1279px) {
+@media (min-width: 900px) and (max-width: 1535px) {  /* D126 : « Bourse aux équipiers », libellés complets à partir de 1536 px */
   .s-entete__nav svg.lucide { display: block; }
   .s-entete__nav span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
@@ -87,7 +87,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .n-scope .s-menu__liens svg.lucide { display: block; width: 20px; height: 20px; color: var(--encre-douce); }
 .s-page:has(.h-hero):not(.s-entete--recherche) .s-entete__recherche { display: none; }
 @media (max-width: 899px) { .s-entete__nav { display: none; } }
-@media (min-width: 900px) { .s-menu { display: none; } .s-entete > .s-contenu { max-width: calc(1360px + 64px); } }
+@media (min-width: 900px) { .s-menu { display: none; } .s-entete > .s-contenu { max-width: calc(1360px + 64px); } .s-entete__actions { white-space: nowrap; } }
 
 /* Message bref */
 .n-scope .s-message {

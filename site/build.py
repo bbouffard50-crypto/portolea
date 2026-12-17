@@ -43,6 +43,7 @@ import page_equipiers  # noqa: E402  (D120 : bourse aux équipiers)
 import page_regates  # noqa: E402  (D120 lot 6 : une page par régate)
 import page_missions  # noqa: E402  (D120 lot 7 : missions et emplois en mer)
 import page_trajets  # noqa: E402  (D120 lot 8 : pages par trajet et par port de départ)
+import page_bourse_seo  # noqa: E402  (D120 : pages par zone, guides bateau-stop et convoyage, maillage)
 import classement  # noqa: E402
 import page_lieu  # noqa: E402
 import page_zone  # noqa: E402
@@ -461,7 +462,11 @@ def assembler():
     bourse = page_equipiers.construire()  # D120 : la recherche dans le plan du site, l'annonce et la publication hors moteurs
     bourse += page_regates.construire(d["chemins_lieux"], {k: donnees.nom_court(x["nom"]) for k, x in d["lieux_par_cle"].items()})  # lot 6
     bourse += page_missions.construire()  # lot 7 : la liste dans le plan du site, la mission et la publication hors moteurs
-    bourse += page_trajets.construire(page_trajets.instantane(), d["lieux_par_cle"], d["chemins_lieux"])  # lot 8 : trajets et ports de départ
+    annonces = page_trajets.instantane()
+    trajets = page_trajets.construire(annonces, d["lieux_par_cle"], d["chemins_lieux"])  # lot 8 : trajets et ports de départ
+    bourse += trajets + page_bourse_seo.construire(d, annonces, trajets)  # SEO : guides (bateau-stop, convoyage) et pages par zone
+    hub = next(p for p in bourse if p["contenu"].count(page_equipiers.MAILLAGE))  # D126 : le hub lie les zones, guides, ports et trajets
+    hub["contenu"] = hub["contenu"].replace(page_equipiers.MAILLAGE, page_bourse_seo.maillage(bourse))
     carte = [page_carte.construire(par_bassin[b["cle"]][0], [par_bassin[x["cle"]][0] for x in publies]) for b in publies]  # D060 lot B, D109 : la carte du monde, et la même ouverte sur chaque autre bassin
     # D084 : une page sans image de partage prend celle de l'accueil
     image_defaut = next(iter(re.findall(r'<meta property="og:image"[^>]*>', pages[0].get("meta_image", ""))), "")

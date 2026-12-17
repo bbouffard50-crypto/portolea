@@ -69,14 +69,15 @@ def _conseils():
             + "".join(f"<li>{t}</li>" for t in CONSEILS) + "</ul></aside>")
 
 
+MAILLAGE = "<!--maillage-bourse-->"
+
+
 def liste(config):
     sens = "".join(f'<label class="q-filtre"><input type="radio" name="sens" value="{v}"><span>{e(t)}</span></label>' for v, t in SENS)
     return _racine(config, "liste", "".join([
         '<header class="q-tete"><h1 class="t-h1">Bourse aux équipiers : trouver un bateau, un équipier</h1>',
-        '<p class="t-lead">Cherchez par trajet complet&nbsp;: le port de départ, le port d’arrivée et vos dates. '
-        'Publier une annonce et écrire aux membres est gratuit, pour toujours.</p>',
-        f'<p class="k-actions"><a class="n-btn n-btn--primaire" href="{PUBLIER}">{icones.svg("plus")}Publier une annonce</a>'
-        f'<a class="n-btn n-btn--secondaire" href="{PUBLIER}?sens=embarquement">{icones.svg("user")}Je cherche un bateau</a></p></header>',
+        '<p class="t-lead">Cherchez par trajet complet&nbsp;: le port de départ, le port d’arrivée et vos dates.</p>',
+        f'<p class="k-actions"><a class="n-btn n-btn--primaire" href="{PUBLIER}">{icones.svg("plus")}Publier une annonce</a></p></header>',
         '<form class="q-recherche" data-recherche role="search">',
         '<div class="n-champ"><label class="n-champ__label" for="q-depart">Départ</label>'
         '<input class="n-champ__saisie" id="q-depart" name="depart" type="search" list="q-lieux" autocomplete="off" placeholder="Port, mouillage ou île"></div>',
@@ -101,10 +102,11 @@ def liste(config):
         '<section class="q-bloc q-equipiers" data-bloc-equipiers hidden><h2 class="t-h2">Équipiers disponibles</h2>',
         '<p>Des membres qui ont ouvert leur profil à la bourse. Écrivez-leur quand votre trajet leur correspond.</p>',
         '<ul class="q-equipiers__liste" data-equipiers></ul></section>',
+        MAILLAGE,  # D126 : « Trouver un embarquement », rempli par build.py une fois les pages de zone construites
         '<section class="q-bloc"><h2 class="t-h2">Comment ça marche</h2><ol class="q-etapes">',
         '<li><strong>Le skipper publie son trajet</strong>, ses dates, les places libres et la caisse de bord, poste par poste.</li>',
         '<li><strong>L’équipier publie ses disponibilités</strong>&nbsp;: les zones, les dates, son expérience.</li>',
-        '<li><strong>Chacun écrit à l’autre par Portolea</strong>, sans abonnement&nbsp;: les numéros et les e-mails restent cachés.</li>',
+        '<li><strong>Chacun écrit à l’autre par Portolea</strong>&nbsp;: les numéros et les e-mails restent cachés.</li>',
         '<li><strong>La caisse se règle à bord</strong>, à la fin du voyage&nbsp;: Portolea ne touche jamais l’argent des voyages.</li></ol></section>',
         '<section class="q-bloc"><h2 class="t-h2">Les règles des annonces</h2><ul>' + "".join(f"<li>{t}</li>" for t in REGLES) + "</ul></section>",
         _conseils()]))
@@ -141,7 +143,7 @@ def annonce(config):
         'du membre, sans contrôle du document par Portolea.</p>',
         '<p class="t-petit"><a data-auteur-profil hidden href="#">Voir son profil d’équipier</a></p>',
         f'<button class="n-btn n-btn--primaire n-btn--large" type="button" data-ecrire>{icones.svg("message-circle")}<span data-ecrire-texte>Écrire</span></button>',
-        '<p class="t-petit">Gratuit, sans abonnement. Votre numéro et votre e-mail restent cachés. Seuls les profils vérifiés écrivent.</p></section>',
+        '<p class="t-petit">Votre numéro et votre e-mail restent cachés. Seuls les profils vérifiés écrivent.</p></section>',
         f'<div class="k-actions q-annonce__actions"><button class="n-btn n-btn--secondaire" type="button" data-partager>{icones.svg("share-2")}Partager l’annonce</button>',
         f'<button class="n-btn n-btn--discret" type="button" data-signaler>{icones.svg("flag")}Signaler l’annonce</button></div>',
         partage(), _conseils(), "</aside></div>",
@@ -224,83 +226,161 @@ def _postes():
 
 
 def _bloc_regate():
-    """Lot 6 (033) : la régate visée (calendrier relu), les postes à bord, le poids d'équipage de la jauge."""
+    """Lot 6 (033) : la régate visée (calendrier relu), les postes à bord, le poids d'équipage de la jauge ; montré seulement
+    quand le membre a choisi une annonce de régate (D126)."""
     import evenements  # noqa: PLC0415
     regates = sorted((x for x in evenements.lire() if x["genre"] in ("regate", "course_au_large")), key=lambda x: (x["mois"][0], x["nom"]))
     options = "".join(f'<option value="{e(x["id"])}">{e(x["nom"])}</option>' for x in regates)
     postes = "".join(page_compte.case(f"poste_{k}", v) for k, v in POSTES_REGATE)
     return "".join([
-        '<details class="k-groupe q-regate" data-bloc-regate><summary>Pour une régate (facultatif)</summary>',
+        '<fieldset class="k-groupe q-regate" data-si="regate equipage-regate"><legend class="t-h3">La régate</legend>',
         page_compte.champ("q-regate", "Régate", f'<select class="n-champ__saisie" id="q-regate" name="regate"><option value="">—</option>{options}</select>',
                           "L’annonce paraît aussi sur la page de la régate."),
         f'<fieldset class="q-postes-regate"><legend class="n-champ__label">Postes à bord</legend>{postes}</fieldset>',
+        '<div data-si="equipage-regate">',
         page_compte.champ("q-jauge", "Poids d’équipage autorisé par la jauge (kg, total)",
                           '<input class="n-champ__saisie" id="q-jauge" name="jauge_kg" type="number" min="100" max="2000" step="1" inputmode="numeric">',
                           "Une règle de la classe, jamais un critère sur la personne."),
-        "</details>"])
+        "</div></fieldset>"])
+
+
+# Que cherchez-vous ? (D126, 17/12/2026) : six cartes en deux colonnes ; le choix décide du formulaire. Le marin pro rémunéré
+# (loueur ou propriétaire qui paie) passe par les missions (034), où un compte entreprise distingue le loueur.
+CHOIX = (
+    ("Je cherche un bateau", "sailboat", (
+        ("equipier", "user", "Embarquer comme équipier", "Je partage les frais du voyage&nbsp;: la caisse de bord."),
+        ("pro", "banknote", "Un embarquement payé", "Je suis marin professionnel&nbsp;: skipper, hôte·sse, cuisinier, convoyeur."),
+        ("regate", "flag", "Un bateau pour régater", "Je cherche une place à bord pour une régate."))),
+    ("Je cherche quelqu’un pour mon bateau", "anchor", (
+        ("equipiers", "users", "Des équipiers", "Ils partagent les frais du voyage avec moi."),
+        ("marin-pro", "ship-wheel", "Un marin pro rémunéré", "Skipper, hôte·sse, convoyeur&nbsp;: je paie la mission."),
+        ("equipage-regate", "flag", "Un équipage pour une régate", "Je complète mon équipage pour une régate."))))
+TYPES_BATEAU = (("mono", "Monocoque"), ("cata", "Catamaran"), ("trimaran", "Trimaran"), ("moteur_lent", "Bateau à moteur"))
+
+
+def _choix():
+    colonnes = []
+    for titre, icone, cartes in CHOIX:
+        liens = "".join(
+            f'<li><a class="q-choix__carte" href="{"/" + LG + "/emplois-en-mer/publier/" if v == "marin-pro" else "?pour=" + v}" data-pour="{v}">'
+            f'<span class="q-choix__icone">{icones.svg(i)}</span><span class="q-choix__texte"><strong>{t}</strong><span>{d}</span></span>'
+            f'{icones.svg("chevron-right")}</a></li>' for v, i, t, d in cartes)
+        colonnes.append(f'<section class="q-choix__colonne"><div class="q-choix__illus" aria-hidden="true">{icones.svg(icone)}</div>'
+                        f'<h2 class="t-h3">{titre}</h2><ul class="q-choix__cartes">{liens}</ul></section>')
+    return ('<div class="q-choix" data-etat="choix"><p class="t-lead">Que cherchez-vous&nbsp;?</p>'
+            f'<div class="q-choix__colonnes">{"".join(colonnes)}</div></div>')
+
+
+def connexion_bourse(quoi):
+    """La demande de connexion des pages de la bourse (publier une annonce, une mission) : un encadré, les boutons des
+    fournisseurs (avis.js), et la promesse de revenir sur le formulaire."""
+    return ('<div class="v-etat q-connexion" data-etat="connexion" hidden>'
+            f'<h2 class="t-h3">{icones.svg("log-in")}Connectez-vous pour {quoi}</h2>'
+            '<p>Un clic, sans mot de passe&nbsp;: vous revenez ensuite sur ce formulaire. Votre pseudo signe l’annonce, '
+            'votre e-mail reste caché.</p><ul class="k-fournisseurs" role="list" data-fournisseurs-liste></ul></div>')
 
 
 def publier(config):
-    sens = "".join(f'<label class="w-type"><input type="radio" name="sens" value="{v}"{" checked" if i == 0 else ""}>'
-                   f'<span class="w-type__nom">{e(t)}</span></label>' for i, (v, t) in enumerate(SENS))
     experience = "".join(f'<option value="{v}">{e(t)}</option>' for v, t in EXPERIENCES)
     langues = "".join(page_compte.case(f"langue_{v}", e(t)) for v, t in LANGUES_BORD)
     devises = "".join(f'<option value="{d}">{d}</option>' for d in DEVISES)
-    texte = '<input class="n-champ__saisie" id="{0}" name="{1}" type="text" list="q-lieux" autocomplete="off" maxlength="160" required placeholder="Port ou mouillage">'
-    connexion = ('<div class="v-etat" data-etat="connexion" hidden><p>Connectez-vous pour publier une annonce&nbsp;: gratuit, sans mot de passe, '
-                 'votre pseudo signe l’annonce.</p><ul class="k-fournisseurs" role="list" data-fournisseurs-liste></ul></div>')
+    types = "".join(f'<option value="{v}">{e(t)}</option>' for v, t in TYPES_BATEAU)
+    port = '<input class="n-champ__saisie" id="{0}" name="{1}" type="text" list="q-lieux" autocomplete="off" maxlength="160"{2} placeholder="Port ou mouillage">'
+    zone = '<input class="n-champ__saisie" id="{0}" name="{1}" type="text" list="q-zones" autocomplete="off" maxlength="160"{2} placeholder="{3}">'
     demo = '<div class="v-etat" data-etat="demo" hidden><p>La connexion n’est pas encore activée sur ce site de test&nbsp;: les annonces arrivent avec l’ouverture.</p></div>'
     attente = f'<div class="v-etat" data-etat="attente" hidden><p>{icones.svg("loader")} Un instant…</p></div>'
     return _racine(config, "publier", "".join([
         f'<p class="q-retour"><a href="{CHEMIN}">{icones.svg("arrow-left")}Toutes les annonces</a></p>',
         '<h1 class="t-h1" data-titre-page>Publier une annonce</h1>',
-        '<p class="t-lead">Un trajet, des dates, des places&nbsp;: les membres qui partent sur ce trajet vous écrivent par Portolea.</p>',
-        attente, demo, connexion,
+        _choix(), attente, demo, connexion_bourse("publier votre annonce"),
         '<form class="k-form q-form" data-etat="formulaire" data-form-annonce hidden novalidate>',
-        f'<fieldset class="k-groupe"><legend class="t-h3">Votre annonce</legend><div class="w-types q-sens-choix" role="group">{sens}</div></fieldset>',
-        '<details class="k-groupe q-coller"><summary>Partir d’un post déjà écrit (Facebook, forum)</summary>',  # D120 lot 4
-        '<p class="t-petit">Collez le texte de votre post&nbsp;: Portolea en tire le trajet, les dates et les places. Rien n’est lu sur '
-        'Facebook&nbsp;; les numéros, e-mails et liens sont retirés, les membres vous écrivent par Portolea.</p>',
-        '<textarea class="n-champ__saisie" name="post" rows="5" maxlength="5000" aria-label="Texte du post"></textarea>',
-        f'<p class="k-actions"><button class="n-btn n-btn--secondaire" type="button" data-lire-post>Remplir le formulaire</button></p>',
-        '<p class="n-alerte" role="status" data-post-retour hidden></p></details>',
+        '<input type="hidden" name="sens" value="equipiers">',
+        '<p class="q-pour"><span class="n-badge" data-pour-nom></span> '
+        f'<a class="t-petit" href="{PUBLIER}" data-changer>Changer</a></p>',
+        # D120 lot 4, rendu visible (D126) : un post déjà écrit remplit le formulaire.
+        '<div class="q-import"><p>Votre annonce est déjà écrite sur Facebook, un forum ou un autre site&nbsp;?</p>'
+        f'<button class="n-btn n-btn--secondaire" type="button" data-import-ouvrir aria-expanded="false">{icones.svg("download")}Importer son texte</button>',
+        '<div class="q-import__corps" data-import hidden>',
+        '<p class="t-petit">Collez le texte&nbsp;: Portolea en tire le trajet, les dates et les places. Rien n’est lu sur Facebook&nbsp;; '
+        'les numéros, e-mails et liens sont retirés, les membres vous écrivent par Portolea.</p>',
+        '<textarea class="n-champ__saisie" name="post" rows="5" maxlength="5000" aria-label="Texte de votre annonce"></textarea>',
+        '<p class="k-actions"><button class="n-btn n-btn--primaire" type="button" data-lire-post>Remplir le formulaire</button></p>',
+        '<p class="n-alerte" role="status" data-post-retour hidden></p></div></div>',
         _bloc_regate(),
-        '<fieldset class="k-groupe" data-si-bateau><legend class="t-h3">Le bateau</legend>',
-        page_compte.champ("q-bateau", "Bateau", '<select class="n-champ__saisie" id="q-bateau" name="bateau_id"><option value="">—</option></select>',
-                          'Pris dans <a href="/fr/compte/#bateaux">Mes bateaux</a>&nbsp;: sa fiche publique accompagne l’annonce.'),
-        "</fieldset>",
-        '<fieldset class="k-groupe"><legend class="t-h3">Le trajet</legend>',
+        # Le bateau : saisi ici, enregistré dans Mes bateaux (D126) ; ou un bateau déjà enregistré.
+        '<fieldset class="k-groupe" data-si="equipiers equipage-regate"><legend class="t-h3">Le bateau</legend>',
+        '<div data-bateaux-existants hidden>',
+        page_compte.champ("q-bateau", "Votre bateau", '<select class="n-champ__saisie" id="q-bateau" name="bateau_id"></select>'),
+        "</div>",
+        '<div data-bateau-nouveau><div class="k-grille">',
+        page_compte.champ("q-b-type", "Type", f'<select class="n-champ__saisie" id="q-b-type" name="b_type">{types}</select>'),
+        page_compte.champ("q-b-modele", "Modèle", '<input class="n-champ__saisie" id="q-b-modele" name="b_modele" type="text" minlength="2" maxlength="80" '
+                          'placeholder="Lagoon 42, Oceanis 46.1…">'),
+        page_compte.champ("q-b-longueur", "Longueur (m)", '<input class="n-champ__saisie" id="q-b-longueur" name="b_longueur" type="number" min="4" max="60" step="0.1" inputmode="decimal">'),
+        page_compte.champ("q-b-cabines", "Cabines", '<input class="n-champ__saisie" id="q-b-cabines" name="b_cabines" type="number" min="0" max="30" step="1" inputmode="numeric">'),
+        page_compte.champ("q-b-annee", "Année", '<input class="n-champ__saisie" id="q-b-annee" name="b_annee" type="number" min="1970" max="2100" step="1" inputmode="numeric">'),
+        "</div>",
+        page_compte.champ("q-b-photos", "Photos <span class=\"t-petit\">(1 à 5)</span>",
+                          '<input class="n-champ__saisie" id="q-b-photos" name="b_photos" type="file" accept="image/*" multiple>',
+                          "Allégées dans votre navigateur avant l’envoi. En les publiant, vous en cédez l’usage à Portolea (CGU)."),
+        '<ul class="q-photos" data-photos></ul>',
+        '<p class="t-petit">Enregistré dans <a href="/fr/compte/#bateaux">Mes bateaux</a>&nbsp;: vous le retrouverez pour vos prochaines annonces.</p>',
+        "</div></fieldset>",
+        # Le trajet du bateau : ports et dates ; l'itinéraire est facultatif et replié (D126).
+        '<fieldset class="k-groupe" data-si="equipiers equipage-regate"><legend class="t-h3">Le trajet</legend><div class="k-grille">',
+        page_compte.champ("q-p-depart", "Port de départ", port.format("q-p-depart", "depart", " required")),
+        page_compte.champ("q-p-arrivee", "Port d’arrivée", port.format("q-p-arrivee", "arrivee", " required")),
+        page_compte.champ("q-p-debut", "Départ le", '<input class="n-champ__saisie" id="q-p-debut" name="date_debut" type="date">'),
+        page_compte.champ("q-p-fin", "Arrivée le", '<input class="n-champ__saisie" id="q-p-fin" name="date_fin" type="date">'),
+        "</div>",
+        page_compte.case("dates_souples", "Dates souples, à quelques jours près"),
+        '<details class="q-plus"><summary>Itinéraire et escales <span class="t-petit">(facultatif)</span></summary>',
         '<div class="k-grille q-itineraire" data-itineraires hidden>',
         page_compte.champ("q-itin", "Reprendre un de mes itinéraires", '<select class="n-champ__saisie" id="q-itin" name="itineraire_id"><option value="">—</option></select>',
                           "Départ, arrivée, escales et dates sont remplis depuis l’itinéraire."),
-        "</div><div class=\"k-grille\">",
-        page_compte.champ("q-p-depart", "Port de départ", texte.format("q-p-depart", "depart")),
-        page_compte.champ("q-p-arrivee", "Port d’arrivée", texte.format("q-p-arrivee", "arrivee")),
-        page_compte.champ("q-p-debut", "Départ le", '<input class="n-champ__saisie" id="q-p-debut" name="date_debut" type="date" required>'),
-        page_compte.champ("q-p-fin", "Arrivée le", '<input class="n-champ__saisie" id="q-p-fin" name="date_fin" type="date" required>'),
         "</div>",
-        page_compte.case("dates_souples", "Dates souples, à quelques jours près"),
-        '<div class="q-escales"><p class="n-champ__label">Escales <span class="t-petit">(facultatif)</span></p><ol data-escales></ol>',
+        '<div class="q-escales"><p class="n-champ__label">Escales</p><ol data-escales></ol>',
         '<div class="q-escale-ajout"><input class="n-champ__saisie" name="escale" type="text" list="q-lieux" autocomplete="off" maxlength="160" '
         'placeholder="Ajouter une escale" aria-label="Ajouter une escale">',
-        f'<button class="n-btn n-btn--secondaire" type="button" data-escale-ajouter>{icones.svg("plus")}Ajouter</button></div></div>',
+        f'<button class="n-btn n-btn--secondaire" type="button" data-escale-ajouter>{icones.svg("plus")}Ajouter</button></div></div></details>',
         "</fieldset>",
+        # L'équipier : une île ou une zone suffit, une période floue aussi (D126).
+        '<fieldset class="k-groupe" data-si="equipier pro regate"><legend class="t-h3">Où et quand</legend><div class="k-grille">',
+        page_compte.champ("q-z-depart", "Où embarquer", zone.format("q-z-depart", "z_depart", " required", "Une île, une zone ou un port"),
+                          "« Martinique » suffit."),
+        page_compte.champ("q-z-arrivee", "Où aller <span class=\"t-petit\">(facultatif)</span>", zone.format("q-z-arrivee", "z_arrivee", "", "Peu importe")),
+        "</div>",
+        '<fieldset class="q-quand"><legend class="n-champ__label">Quand</legend><div class="q-quand__choix" role="radiogroup">',
+        '<label class="q-filtre"><input type="radio" name="quand" value="mois" checked><span>Un mois</span></label>',
+        '<label class="q-filtre"><input type="radio" name="quand" value="saison"><span>Une saison</span></label>',
+        '<label class="q-filtre"><input type="radio" name="quand" value="dates"><span>Des dates précises</span></label></div>',
+        '<div class="k-grille">',
+        '<div data-quand="mois">' + page_compte.champ("q-q-mois", "Mois", '<input class="n-champ__saisie" id="q-q-mois" name="mois" type="month">') + "</div>",
+        '<div data-quand="saison" hidden>' + page_compte.champ("q-q-saison", "Saison", '<select class="n-champ__saisie" id="q-q-saison" name="saison"></select>') + "</div>",
+        '<div data-quand="dates" hidden>' + page_compte.champ("q-q-du", "Du", '<input class="n-champ__saisie" id="q-q-du" name="q_du" type="date">') + "</div>",
+        '<div data-quand="dates" hidden>' + page_compte.champ("q-q-au", "Au", '<input class="n-champ__saisie" id="q-q-au" name="q_au" type="date">') + "</div>",
+        "</div></fieldset></fieldset>",
+        '<datalist id="q-lieux"></datalist><datalist id="q-zones"></datalist>',
         '<fieldset class="k-groupe"><legend class="t-h3">L’équipage</legend><div class="k-grille">',
         page_compte.champ("q-places", "Places libres", '<input class="n-champ__saisie" id="q-places" name="places" type="number" min="1" max="20" value="1" required inputmode="numeric">'),
         page_compte.champ("q-experience", "Expérience demandée", f'<select class="n-champ__saisie" id="q-experience" name="experience">{experience}</select>'),
         "</div>",
         f'<fieldset class="q-langues"><legend class="n-champ__label">Langues à bord</legend>{langues}</fieldset>',
+        '<p class="t-petit" data-si="pro">Vos diplômes sont lus sur votre téléphone, dans <a href="/fr/compte/#equipier">Mon profil d’équipier</a>&nbsp;: '
+        'ils accompagnent votre annonce.</p>',
         "</fieldset>",
-        '<fieldset class="k-groupe" data-si-bateau><legend class="t-h3">La caisse de bord</legend>',
+        '<details class="k-groupe q-plus" data-si="equipiers equipage-regate"><summary class="t-h3">La caisse de bord <span class="t-petit">(facultatif)</span></summary>',
         '<p class="t-petit">Par jour et par personne. Partage des frais sans bénéfice&nbsp;: les montants s’additionnent tout seuls.</p>',
         f'<ul class="q-postes" data-postes>{_postes()}</ul>',
         f'<p class="k-actions"><button class="n-btn n-btn--discret" type="button" data-poste-ajouter>{icones.svg("plus")}Ajouter un poste</button>',
         f'<label class="q-devise">Devise <select class="n-champ__saisie" name="devise">{devises}</select></label></p>',
-        '<p class="q-total" data-total aria-live="polite"></p></fieldset>',
+        '<p class="q-total" data-total aria-live="polite"></p></details>',
         '<fieldset class="k-groupe"><legend class="t-h3">Votre mot</legend>',
+        '<p class="t-petit">Un texte est proposé à partir de vos réponses&nbsp;: adaptez-le, il est à vous.</p>',
         page_compte.champ("q-texte", "Présentez le voyage et ce que vous attendez",
-                          '<textarea class="n-champ__saisie" id="q-texte" name="texte" maxlength="2000" rows="6"></textarea>',
+                          '<textarea class="n-champ__saisie" id="q-texte" name="texte" maxlength="2000" rows="7"></textarea>',
                           '<span data-compteur>0</span> / 2000'),
+        f'<p class="k-actions"><button class="n-btn n-btn--discret" type="button" data-rediger>{icones.svg("refresh-cw")}Reprendre le texte proposé</button></p>',
         '<ul class="t-petit q-regles">' + "".join(f"<li>{t}</li>" for t in REGLES) + "</ul></fieldset>",
         '<p class="n-alerte n-alerte--danger k-erreur" role="alert" hidden></p>',
         '<div class="k-actions"><button class="n-btn n-btn--primaire n-btn--large" type="submit" data-publier>Publier l’annonce</button></div></form>',
@@ -319,7 +399,7 @@ def construire():
     scripts = ["site.js", "carte.js", "equipiers.js"]
     return [
         page("equipiers", CHEMIN, "Bourse aux équipiers : trouver un bateau ou un équipier | Portolea",
-             "Équipier ou skipper, cherchez par trajet : port de départ, port d’arrivée et dates. Annonces gratuites, partage des "
+             "Équipier ou skipper, cherchez par trajet : port de départ, port d’arrivée et dates. Partage des "
              "frais sans bénéfice, caisse de bord détaillée.", liste(config), True, scripts),
         page("equipiers-annonce", ANNONCE, "Annonce d’équipier | Portolea", "Une annonce de la bourse aux équipiers de Portolea.",
              annonce(config), False, scripts),
