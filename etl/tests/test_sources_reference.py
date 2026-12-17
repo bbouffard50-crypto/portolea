@@ -32,6 +32,21 @@ class Inventaire(unittest.TestCase):
     def test_une_marina_ne_va_pas_a_un_mouillage(self):
         self.assertEqual(self.lignes(osm=[objet("port", "https://m.fr", 16.247, -61.206)]), [])
 
+    def test_office_de_tourisme_a_10_km(self):
+        r = self.lignes(osm=[objet("tourisme", "https://ot-sainte-anne.fr", 16.25, -61.25),
+                             objet("tourisme", "https://loin.fr", 16.6, -61.2)])
+        self.assertEqual({(x["cle"], x["genre"], x["url"]) for x in r},
+                         {(ANSE["ext_key"], "tourisme", "https://ot-sainte-anne.fr")})
+
+    def test_emprises_wikidata_par_case(self):
+        e = s.emprises([PORT, {**ANSE, "lat": 43.3, "lon": 5.4}])
+        self.assertEqual([x[0] for x in e], [list(s.CARAIBES), [-1, 39, 11, 51]])
+        self.assertEqual(e[1][1].name, "sites-officiels-0_40.csv")
+
+    def test_cases_osm(self):
+        self.assertEqual(s.cases_osm([PORT, ANSE, {**ANSE, "lat": 16.9}]), [(15, -62), (16, -62)])
+        self.assertIn("[bbox:14.9,-62.1,16.1,-60.9]", s.requete_osm((15, -62)))
+
     def test_parc_et_commune_pour_le_mouillage(self):
         r = self.lignes(wd=[objet("parc", "https://parc.fr", 16.25, -61.25, origine="wikidata"),
                             objet("commune", "https://saint-francois.fr", 16.25, -61.27, origine="wikidata")])

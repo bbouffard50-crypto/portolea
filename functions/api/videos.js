@@ -50,8 +50,8 @@ export function page(attente, decision) {
     });
     if (fiche) blocs.push('</ul></section>');
     if (maj.length) {
-      blocs.push('<h2 class="partie">Mises à jour de fiche</h2><p class="consigne">D’après les vidéos de vos fiches, l’agent propose '
-        + 'de remplir ces champs. Décochez « Accepter » si c’est faux.</p>');
+      blocs.push('<h2 class="partie">Mises à jour de fiche</h2><p class="consigne">D’après les vidéos et les sites officiels de vos fiches, l’agent propose '
+        + 'de remplir ou de mettre à jour ces champs. Décochez « Accepter » si c’est faux.</p>');
       let lieu = null;
       maj.forEach((m, rang) => {
         if (m.lieu !== lieu) {
@@ -60,7 +60,8 @@ export function page(attente, decision) {
           blocs.push(`<section><h2>${e(m.nom)}</h2><ul class="maj">`);
         }
         const voir = /^https:\/\/www\.youtube\.com\//.test(m.url || '')
-          ? ` · <a href="${e(m.url)}" target="_blank" rel="noopener">Voir le passage</a>` : '';
+          ? ` · <a href="${e(m.url)}" target="_blank" rel="noopener">Voir le passage</a>`
+          : /^https?:\/\//.test(m.url || '') ? ` · <a href="${e(m.url)}" target="_blank" rel="noopener">Voir la page</a>` : '';
         blocs.push(`<li><p class="titre">${e(m.titre)} : ${e(m.texte)}</p><p class="meta">${e(m.justification)}${voir}</p>`
           + `<label><input type="checkbox" data-maj value="${rang}" checked> Accepter</label></li>`);
       });

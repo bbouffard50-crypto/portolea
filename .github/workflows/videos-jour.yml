@@ -71,10 +71,15 @@ jobs:
         run: python3 etl/videos_validation.py publier
       - name: Mail au fondateur
         if: ${{ github.event_name == 'schedule' || inputs.envoyer }}
+        # D126 : le lundi, les pages surveillées qui ont changé dans la semaine (surveillance-sources.yml) s'ajoutent au mail
         env:
           RESEND_CLE: ${{ secrets.RESEND_CLE }}
           VIDEOS_DESTINATAIRE: ${{ secrets.VIDEOS_DESTINATAIRE }}
-        run: python3 etl/videos_validation.py envoyer
+        run: |
+          mkdir -p data/raw/surveillance
+          git fetch -q --depth 1 origin donnees
+          git show origin/donnees:surveillance/etat.json > data/raw/surveillance/etat.json 2>/dev/null || rm -f data/raw/surveillance/etat.json
+          python3 etl/videos_validation.py envoyer
       - name: Cache sur la branche donnees
         run: |
           git worktree add -q --detach /tmp/donnees origin/donnees

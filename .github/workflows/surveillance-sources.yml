@@ -1,6 +1,8 @@
 # Surveillance des sites de référence des fiches (D107, etl/surveillance_sources.py) : chaque jour, les pages dues sont relues
 # poliment (robots.txt, 2 s entre deux requêtes), sans LLM ; l'état (empreintes et changements à relire) vit sur la branche
-# `donnees` (surveillance/etat.json). Les changements pertinents partent dans le mail du lundi (etl/fraicheur.py).
+# `donnees` (surveillance/etat.json). Les changements pertinents partent dans le mail du lundi (etl/fraicheur.py) ; ceux d'une page
+# propre à une fiche sont lus par Gemini (etl/propositions_sites.py, secret GEMINI_API_KEY) : les mises à jour de fiche proposées
+# vont, en attente, dans attributs-ia.csv / attributs-ports-ia.csv sur main ; le fondateur les valide dans le mail du lundi (D126).
 name: Surveillance des sites de référence
 on:
   schedule:
@@ -25,17 +27,31 @@ jobs:
           git fetch -q --depth 1 origin donnees
           mkdir -p data/raw/surveillance
           git show origin/donnees:surveillance/etat.json > data/raw/surveillance/etat.json 2>/dev/null || rm -f data/raw/surveillance/etat.json
+          git show origin/donnees:surveillance/ia.json > data/raw/surveillance/ia.json 2>/dev/null || rm -f data/raw/surveillance/ia.json
       - name: Relire les pages dues
         run: python3 etl/surveillance_sources.py
-      - name: Garder l'état sur la branche donnees
+      - name: Lire les changements des fiches (mises à jour proposées)
+        continue-on-error: true   # une panne ici n'arrête pas la surveillance : rien n'est marqué lu, tout est relu demain
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 etl/propositions_sites.py
+      - name: Garder les propositions sur main
         run: |
           git config user.name "portolea-bot"
           git config user.email "bot@users.noreply.github.com"
+          git add data/review/attributs-ia.csv data/review/attributs-ports-ia.csv
+          git diff --cached --quiet && exit 0
+          git commit -qm "Sites surveillés : mises à jour de fiche proposées ($(date -u +%Y-%m-%d))"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 10; done
+          exit 1   # l'état n'est pas gardé : les mêmes changements seront relus demain
+      - name: Garder l'état sur la branche donnees
+        run: |
           git worktree add -q --detach /tmp/donnees origin/donnees
           mkdir -p /tmp/donnees/surveillance
           cp data/raw/surveillance/etat.json /tmp/donnees/surveillance/etat.json
+          if [ -f data/raw/surveillance/ia.json ]; then cp data/raw/surveillance/ia.json /tmp/donnees/surveillance/ia.json; fi
           cd /tmp/donnees
-          git add surveillance/etat.json
+          git add surveillance/etat.json surveillance/ia.json 2>/dev/null || git add surveillance/etat.json
           git diff --cached --quiet && exit 0
           git commit -qm "Surveillance des sites de référence : passage du $(date -u +%Y-%m-%d)"
           for i in 1 2 3; do git push -q origin HEAD:donnees && exit 0; sleep 10; git fetch -q --depth 1 origin donnees && git rebase -q origin/donnees; done

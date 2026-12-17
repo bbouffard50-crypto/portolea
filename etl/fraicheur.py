@@ -3,7 +3,8 @@
 Usage : python3 etl/fraicheur.py [--envoyer]
   Chaque info a une durée de vie. Le rapport liste ce qui l'a dépassée : flux rapides arrêtés (météo, sargasses),
   événements dont la prochaine édition est passée, sources de la veille qui ne répondent plus, pays sans aucune source
-  d'événements, fiches inchangées depuis 18 mois, sites de référence qui ont changé (D107). Aucun LLM, une seule requête réseau (le flux météo publié).
+  d'événements, fiches inchangées depuis 18 mois (les sites de référence qui ont changé partent dans le mail de validation du
+  lundi, D126). Aucun LLM, une seule requête réseau (le flux météo publié).
   --envoyer : envoie le rapport par mail au fondateur s'il contient une alerte (RESEND_CLE, VIDEOS_DESTINATAIRE).
   Lancé chaque lundi après la veille des événements (.github/workflows/veille-evenements.yml).
 """
@@ -104,9 +105,6 @@ def rapport(maintenant, lire_flux=None):
     surveillance = surveillance_sources.lire_etat()
     return {
         "Flux rapides": flux(maintenant, lire_flux) + surveillance_arretee(surveillance, maintenant.date()),
-        "Sites de référence qui ont changé (à relire)": [
-            f"{c['fiches'][0][2]} · {c['url']} : « {c['extraits'][0]} »"
-            for c in surveillance_sources.recents(surveillance, maintenant.date())],
         "Événements à redater": evenements_passes(evenements.lire(), maintenant.date()),
         "Sources d'événements mortes": mortes,
         "Pays sans aucune source d'événements": sans,

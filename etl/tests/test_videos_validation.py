@@ -78,8 +78,19 @@ class Validation(unittest.TestCase):
         self.assertEqual(maj[0]["fiche"], "a-fiche")
         self.assertNotEqual(vv.attente()["lot"], self._lot_sans_maj())  # une mise à jour change le lot
 
+    def test_propositions_des_sites_le_lundi_seulement(self):
+        lignes = ci.lire(self.ia_port) + [{"lieu": "k/b", "champ": "vhf", "valeur": "68", "source": "site", "relu": "",
+                                           "url": "https://marina.gp", "justification": "Site officiel"}]
+        ci.ecrire(lignes, self.ia_port)
+        self.assertNotIn("vhf", [m["champ"] for m in vv.attente()["maj"]])  # en semaine : la page n'en montre aucune
+        maj = vv.attente(sites=True)["maj"]
+        self.assertIn(("vhf", "68"), [(m["champ"], m["valeur"]) for m in maj])
+        self.assertEqual(vv.appliquer_maj(maj, {i for i, m in enumerate(maj) if m["champ"] == "vhf"}, {"mouillage": lambda k: (len(k), 0),
+                                                                                                        "port": lambda k: (len(k), 0)}), (2, 1))
+        self.assertEqual([r["relu"] for r in ci.lire(self.ia_port)], ["", "non"])  # refusée : jamais reproposée
+
     def _lot_sans_maj(self):
-        with mock.patch.object(vv, "propositions", lambda: []):
+        with mock.patch.object(vv, "propositions", lambda sites=False: []):
             return vv.attente()["lot"]
 
     def test_appliquer_maj_refusees_jamais_reproposees(self):
@@ -101,6 +112,23 @@ class Validation(unittest.TestCase):
     def test_courriel_singulier(self):
         att = {"videos": vv.attente()["videos"][2:]}
         self.assertEqual(vv.courriel(att, "u")[0], "Portolea : 1 vidéo à valider (1 fiche)")
+
+    def test_alerte_des_sites_changes_ce_matin(self):
+        from datetime import date
+        etat = {"changements": [
+            {"date": "2026-12-28", "url": "https://marina.gp/tarifs", "fiches": [["lieu", "k", "Marina", "port"]], "extraits": ["0,72€"]},
+            {"date": "2026-12-27", "url": "https://hier.gp", "fiches": [["lieu", "h", "Hier", "port"]], "extraits": ["x"]}]}
+        sites = vv.sites_changes(date(2026, 12, 28), etat, jours=0)
+        self.assertEqual([x["url"] for x in sites], ["https://marina.gp/tarifs"])
+        self.assertEqual(len(vv.sites_changes(date(2026, 12, 28), etat)), 2)  # la semaine
+        self.assertTrue(vv.hebdo(date(2026, 12, 28)))  # un lundi
+        self.assertFalse(vv.hebdo(date(2026, 12, 29)))
+        objet, corps, texte = vv.courriel({"videos": [], "maj": [], "sites": sites}, "u")
+        self.assertEqual(objet, "Portolea : des sites de vos fiches ont changé")
+        self.assertIn('<a href="https://marina.gp/tarifs">', corps)
+        self.assertNotIn("Valider", texte)  # rien à valider sur la page : pas de bouton
+        att = {"videos": vv.attente()["videos"][2:], "sites": sites}
+        self.assertEqual(vv.courriel(att, "u")[0], "Portolea : 1 vidéo à valider (1 fiche), 1 site changé")
 
 
 if __name__ == "__main__":

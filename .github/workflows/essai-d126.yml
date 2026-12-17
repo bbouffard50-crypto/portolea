@@ -1,0 +1,62 @@
+# Essai des alertes des sites officiels (D126), à la main seulement : Gemini lit un changement de page fabriqué (rien n'est écrit
+# dans le dépôt), puis un mail « [Essai] » au format du lundi part au fondateur. Ne touche ni main, ni donnees, ni la page privée.
+name: Essai des alertes des sites (D126)
+on:
+  workflow_dispatch:
+    inputs:
+      mail:
+        description: "Envoyer aussi le mail d'essai au fondateur"
+        type: boolean
+        default: true
+permissions:
+  contents: read
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+      - name: Gemini lit un changement fabriqué
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 - <<'EOF'
+          import os, sys, tempfile
+          from datetime import date
+          from pathlib import Path
+          sys.path[:0] = ["etl", "site"]
+          import completer_ia as ci, propositions_sites as ps, veille_gemini
+          cle = "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Marina Bas-du-Fort, Le Gosier"
+          etat = {"changements": [{"date": date.today().isoformat(), "url": "https://www.marinaguadeloupe.com/tarifs",
+                   "fiches": [["lieu", cle, "Marina Bas-du-Fort", "port"]],
+                   "extraits": ["Escale visiteurs · Tarif nuitée 2027 pour un voilier de 12 mètres : 38,50 € TTC, eau et électricité comprises · Capitainerie VHF canal 09"]}]}
+          t = Path(tempfile.mkdtemp())
+          ci.SORTIE, ci.SORTIE_PORT = t / "m.csv", t / "p.csv"
+          ia = veille_gemini.Gemini(os.environ["GEMINI_API_KEY"], cache=t / "ia.json")
+          n = ps.run(etat, ia, date.today())
+          print(f"{n} propositions ; {ia.appels} appels ; arrêt : {ia.arret}")
+          for x in ci.lire(ci.SORTIE_PORT):
+              print(x["champ"], "=", x["valeur"], "|", x["justification"])
+          sys.exit(0 if n else 1)
+          EOF
+      - name: Mail d'essai au format du lundi
+        if: ${{ inputs.mail }}
+        env:
+          RESEND_CLE: ${{ secrets.RESEND_CLE }}
+          VIDEOS_DESTINATAIRE: ${{ secrets.VIDEOS_DESTINATAIRE }}
+        run: |
+          python3 - <<'EOF'
+          import os, sys
+          sys.path[:0] = ["etl", "site"]
+          import videos_validation as vv
+          sites = [{"nom": "Marina Bas-du-Fort", "url": "https://www.marinaguadeloupe.com/tarifs", "fiches": 1,
+                    "extrait": "Tarif nuitée 2027 pour un voilier de 12 mètres : 38,50 € TTC (exemple fabriqué)"}]
+          objet, corps, texte = vv.courriel({"videos": [], "maj": [], "sites": sites}, "")
+          vv.appel("POST", "https://api.resend.com/emails",
+                   {"from": vv.EXPEDITEUR, "to": [os.environ["VIDEOS_DESTINATAIRE"]], "subject": "[Essai] " + objet,
+                    "html": corps, "text": texte}, {"Authorization": "Bearer " + os.environ["RESEND_CLE"]})
+          print("Mail d'essai envoyé :", objet)
+          EOF
