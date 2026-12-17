@@ -23,7 +23,9 @@ CHOIX = ICI / "contenu/accueil-photos.json"  # photos choisies à l'œil ; à d�
 COUVERTURES = ICI / "contenu/itineraire-couvertures.json"  # photos jugées à l'œil comme montrant vraiment l'escale
 PORTRAIT = ICI / "assets/photos-fondateur/fondateur-2.webp"  # celui de qui-sommes-nous, licence Portolea
 ILLUSTRATIONS = ICI / "contenu/illustrations"  # etl/illustrations.py : images générées par IA ou photos du fondateur, index.json
-TOPS = 5  # mouillages les mieux notés du bassin montrés en cartes
+TOPS = 5  # mouillages les mieux notés du monde montrés en cartes, un par bassin, qui changent chaque jour (accueil.js)
+VIVIER = 3  # les mieux notés de chaque bassin entre lesquels accueil.js tourne
+PLANCHER = 7.5  # sous cette note, un autre pays ne passe pas devant un mouillage mieux noté
 CARTES = 8  # destinations en cartes-photo, prises tour à tour dans chaque bassin publié (17/12)
 TAILLES = {"grande": "(min-width: 900px) 440px, 100vw", "petite": "(min-width: 900px) 216px, 50vw",
            "carte": "(min-width: 900px) 270px, 72vw", "fiche": "(min-width: 900px) 460px, 100vw",
@@ -230,12 +232,35 @@ def bloc_index(vues):
     return "".join(o)
 
 
-def bloc_tops(d, c, P, apercu, sauf):
-    """Les TOPS mieux classés du bassin (D045) en cartes : photo de couverture ou planche de carte, rang, note, nom, zone,
-    badge. Renvoie (html, éléments de l'ItemList)."""
+def vivier(palmares, notes, pays, n=VIVIER):
+    """Pour chaque bassin, ses `n` premiers du palmarès (classés avant estimés), d'un pays différent tant que la note reste
+    au moins à PLANCHER. `palmares` : liste par bassin ; `pays` : clé -> pays. -> liste par bassin, dans l'ordre du palmarès."""
+    res = []
+    for p in palmares:
+        choix, vus = [], set()
+        for k in p:
+            if len(choix) < n and pays(k) not in vus and notes[k] >= PLANCHER:
+                choix.append(k)
+                vus.add(pays(k))
+        choix += [k for k in p if k not in choix][:n - len(choix)]
+        res.append(sorted(choix, key=p.index))
+    return [v for v in res if v]
+
+
+def bloc_tops(d, c, P, apercu, sauf, palmares):
+    """Les mouillages du monde en cartes : le vivier de chaque bassin (photo de couverture ou planche de carte, position, note,
+    nom, zone, badge : top de sa zone, ou note estimée). Sans JavaScript, le premier de chaque bassin (TOPS au plus, du mieux noté
+    au moins bien) ; accueil.js en montre chaque jour un autre par bassin (data-b : le bassin, data-n : la note).
+    `c` : le classement de tous les bassins. Renvoie (html, éléments de l'ItemList)."""
     o, liste = [], []
-    for k in c["par_zone"].get(None, [])[:TOPS]:
-        lieu, r, f = P["lieux"][k], c["rangs"][k], c["fiches"][k]
+    pays = lambda k: d["par_cle"][P["lieux"][k]["zone_key"]]["pays"]  # noqa: E731
+    groupes = vivier(palmares, c["notes"], pays)
+    bassin = {k: b for b, g in enumerate(groupes) for k in g}
+    visibles = sorted((g[0] for g in groupes), key=lambda k: -c["notes"][k])[:TOPS]
+    autres = [k for g in groupes for k in g if k not in visibles]
+    rang = {k: n for n, k in enumerate(sorted(bassin, key=lambda k: -c["notes"][k]), 1)}
+    for n, k in enumerate(visibles + autres, 1):
+        lieu, r = P["lieux"][k], c["rangs"].get(k)
         zone = d["par_cle"][lieu["zone_key"]]
         ou = donnees.nom_zone(zone) if zone["niveau"] == "pays" else f'{zone["nom"]}, {donnees.nom_zone(d["par_cle"][zone["pays"]])}'
         i = photo_du_lieu(P, lieu, sauf)
@@ -245,14 +270,23 @@ def bloc_tops(d, c, P, apercu, sauf):
         else:
             planche = carte_affiche.planche(lieu["lat"], lieu["lon"], reperes.cle(lieu)) if lieu.get("lat") is not None else ""
             img, credit = planche or '<span class="h-carte__vide" aria-hidden="true"></span>', ""
-        badge = f'<span class="n-badge n-badge--top">{icones.svg("star")}Top mouillage · {e(r["zone_nom"])}</span>' if r["top"] else ""
+        badge = ('<span class="n-badge">Note estimée</span>' if not r else
+                 f'<span class="n-badge n-badge--top">{icones.svg("star")}Top mouillage · {e(r["zone_nom"])}</span>' if r["top"] else "")
         nom = donnees.nom_court(lieu["nom"])
-        o.append(f'<li class="h-carte h-score"><a class="h-carte__lien" href="{d["chemins_lieux"][k]}">'
-                 f'<div class="h-carte__visuel">{img}<span class="h-score__rang">{c["bassin"][k]}</span></div>'
-                 f'<div class="h-score__corps"><div class="h-score__note">{page_lieu._dec(f["note"])}<small>/10</small></div>'
+        cache = "" if k in visibles else " hidden"
+        o.append(f'<li class="h-carte h-score" data-b="{bassin[k]}" data-n="{c["notes"][k]}"{cache}><a class="h-carte__lien" href="{d["chemins_lieux"][k]}">'
+                 f'<div class="h-carte__visuel">{img}<span class="h-score__rang">{n}</span></div>'
+                 f'<div class="h-score__corps"><div class="h-score__note">{page_lieu._dec(c["notes"][k])}<small>/10</small></div>'
                  f'<div class="h-carte__nom">{e(nom)}</div><div class="h-score__ou">{e(ou)}</div>{badge}</div></a>{credit}</li>')
-        liste.append({"@type": "ListItem", "position": c["bassin"][k], "name": nom, "url": f"{SITE_URL}{d['chemins_lieux'][k]}"})
-    return "".join(o), liste
+        liste.append({"@type": "ListItem", "position": rang[k], "name": nom, "url": f"{SITE_URL}{d['chemins_lieux'][k]}"})
+    return "".join(o), sorted(liste, key=lambda x: x["position"])
+
+
+def bloc_classements(vues):
+    """Sous les cartes : le classement complet de chaque bassin publié (sa page mouillages)."""
+    liens = "".join(f'<li><a class="h-lien" href="{donnees.libelles(v["bassin"])["url"]}mouillages/">{e(donnees.libelles(v["bassin"])["nom"])}</a></li>'
+                    for v in vues)
+    return f'<ul class="h-liens">{liens}</ul>'
 
 
 def bloc_fiche(d, P, apercu):
@@ -285,10 +319,12 @@ def bloc_bassins(bassins):
             f'<div class="h-regions">{"".join(o)}</div></div></section>\n')
 
 
-def construire(d, url_exemple, c=None, bassins=()):
+def construire(d, url_exemple, c=None, bassins=(), meilleurs=None):
     """La page d'accueil. `url_exemple` : la fiche que montre « Ce que vous dit chaque fiche » ; `c` : classement.calculer (D045) ;
-    `bassins` : donnees.vue de chaque bassin publié (D109)."""
+    `bassins` : donnees.vue de chaque bassin publié (D109) ; `meilleurs` : (classement fusionné, palmarès de chaque bassin publié),
+    pour les meilleurs mouillages du monde (à défaut, ceux de `c`)."""
     c = c or classement.VIDE
+    cm, palmares = meilleurs or (c, [c.get("palmares", [])])
     modele = (ICI / "pages/accueil.html").read_text(encoding="utf-8")
     icones.ensure_files(icones_du_modele(modele) | {"star", "anchor"})
     relatif = f"/{donnees.LANGUE}/"
@@ -302,9 +338,9 @@ def construire(d, url_exemple, c=None, bassins=()):
         sauf = set()
         mosaique, premiere, largeurs, taille = bloc_heros(d, c, P, apercu, sauf)
         destinations = bloc_destinations(d, c, P, apercu, sauf, vues)
-        tops, liste = bloc_tops(d, c, P, apercu, sauf)
+        tops, liste = bloc_tops(d, cm, P, apercu, sauf, palmares)
         valeurs = {"bassins_ou": ou(vues), "n_mouillages": monde["mouillages"], "n_ports": monde["ports"],
-                   "mosaique": mosaique, "destinations": destinations, "bassins": bloc_bassins(bassins), "index_regions": bloc_index(vues), "tops": tops,
+                   "mosaique": mosaique, "destinations": destinations, "bassins": bloc_bassins(bassins), "index_regions": bloc_index(vues), "tops": tops, "classements": bloc_classements(vues),
                    "photo_fiche": bloc_fiche(d, P, apercu), "portrait": portrait(apercu), "url_exemple": url_exemple,
                    "bourse_zones": page_bourse_seo.bloc_accueil(d),  # D120 : bloc « Embarquer comme équipier »
                    "rose": rose(set(donnees.B["textes"]["rose_exemple"]["secteurs"]), donnees.B["textes"]["rose_exemple"]["texte"])}
@@ -316,7 +352,7 @@ def construire(d, url_exemple, c=None, bassins=()):
                 "isPartOf": {"@id": f"{SITE_URL}/#site"}, "about": {"@type": "Place", "name": donnees.NOM_BASSIN, "description": donnees.ETENDUE_MAJ}}
     graphe = noeuds_site() + [page_web]
     if liste:
-        graphe.append({"@type": "ItemList", "@id": f"{url}#mieux-notes", "name": f"Les mouillages les mieux notés {donnees.DU_BASSIN}",
+        graphe.append({"@type": "ItemList", "@id": f"{url}#mieux-notes", "name": "Les mouillages les mieux notés du monde",
                        "itemListOrder": "https://schema.org/ItemListOrderDescending", "numberOfItems": len(liste), "itemListElement": liste})
     meta_image = ""
     if premiere:
