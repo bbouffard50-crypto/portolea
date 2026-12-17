@@ -2,14 +2,12 @@
 
 Google Analytics 4, chargé seulement après « Accepter » dans le bandeau (`site/assets/mesure.js`). Refus : rien ne part, cookies `_ga` effacés. Choix gardé 6 mois ; lien « Cookies » dans le pied de chaque page.
 
-## 1. Mise en route (fondateur)
-1. analytics.google.com → Admin → Créer une propriété « Portolea » (fuseau Martinique, devise EUR) → flux Web sur le domaine de production → copier l'ID `G-XXXXXXXXXX` dans `ID` en tête de `mesure.js`.
-2. Propriété → Collecte des données → Conservation : **14 mois**. Google Signals : **désactivé**.
-3. Flux Web → Mesure améliorée : garder pages vues, défilement, recherche sur le site (paramètre `q`) ; **décocher « Clics sortants » et « Interactions avec les formulaires »** (`mesure.js` les envoie déjà, avec l'emplacement).
-4. Admin → Définitions personnalisées → dimensions *de portée événement* : `type_page`, `langue`, `zone`, `lieu`, `connecte`, `emplacement`, `libelle`, `vers`, `section`, `formulaire`, `dernier_champ`, `terme`, `type_resultat`, `erreur`, `message`, `fichier`, `filtre`, `mode`, `etape`, `style`, `genre`, `method`, `page_demandee`, `origine` ; métriques : `nb_resultats`, `position`, `nuits`, `milles`, `hors_portee`, `note`.
-5. Admin → Filtres de données → « Trafic interne » : **actif**. Vos visites de test (`?mesure=test`, arrêt par `?mesure=fin`) portent `traffic_type=internal` et apparaissent dans DebugView.
-6. Événements clés : `itineraire_genere`, `sign_up`, `avis_envoye`, `suggestion_envoyee`, `contact_envoye`.
+## 1. Propriété GA4 (créée le 27/11/2026)
+Compte « Portolea » (417618041), propriété « Portolea - site web » (566081176, fuseau Martinique, EUR), flux « Portolea web » sur https://portolea.com, ID `G-VE75T0NLWV` (dans `mesure.js`). Conditions GA et avenant RGPD acceptés (France). Partages de données avec Google : tous décochés. Google Signals : désactivé. Conservation : 14 mois. Mesure améliorée : pages vues, défilement, recherche (`q`), vidéos, téléchargements ; clics sortants et formulaires désactivés (`mesure.js` les envoie avec l'emplacement). 24 dimensions et 6 métriques personnalisées (paramètres du §3). Filtre « Internal Traffic » (`traffic_type=internal`) : actif.
 
+Événements clés (vérifié le 15/12/2026) : `itineraire_genere`, `sign_up`, `contact_envoye`. Reste à étoiler `avis_envoye` et `suggestion_envoyee` dès leur première réception (GA4 ne marque qu'un événement déjà reçu). Exploration « Parcours : itinéraire, compte, avis » (Explorer), un onglet par entonnoir : Itinéraire = `formulaire_debut` → `formulaire_envoi` (formulaire contient itineraire) → `itineraire_genere` ; Compte = `connexion_debut` → `sign_up` (l'étape 1 compte aussi les connexions de membres existants) ; Avis = `avis_ouverture` → `avis_envoye`. Changer l'URL du flux si le domaine change.
+
+Tests : `?mesure=test` (arrêt par `?mesure=fin`) marque vos visites `internal` et `debug_mode` : visibles dans DebugView, exclues des rapports.
 Sur localhost, rien ne part sans `?mesure=test`. Dans l'aperçu (artifact), jamais.
 
 ## 2. Contexte envoyé avec chaque événement
@@ -20,6 +18,7 @@ Sur localhost, rien ne part sans `?mesure=test`. Dans l'aperçu (artifact), jama
 |---|---|---|---|
 | Navigation | `lien_clic` | vers, emplacement (entete, menu, pied, carte, id de section), libelle | mesure.js |
 | | `lien_sortant` | domaine, emplacement | mesure.js |
+| | (hors GA) mise en relation | clearance / reservation, domaine, fiche : KV `SORTIES`, sans cookie (D119) | site.js → /api/sortie |
 | | `bouton_clic`, `depliage` | libelle, emplacement | mesure.js |
 | | `section_vue` | section (id) | mesure.js |
 | | `langue_changement` | vers | mesure.js |

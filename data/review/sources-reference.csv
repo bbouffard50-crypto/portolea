@@ -15,6 +15,8 @@ pays,AI,Department of Natural Resources – Fisheries Unit,parc,https://naturalr
 pays,AI,Marine Parks Permit,parc,https://naturalresources.gov.ai/wp-content/uploads/2022/02/Marine-Parks-PERMIT.pdf,recherche,actif,200,,2026-12-14
 pays,AI,Marine Protected Areas brochure,parc,https://naturalresources.gov.ai/wp-content/uploads/2022/02/NEW-MPA-Brochure.pdf,recherche,actif,200,,2026-12-14
 pays,AI,Visit Anguilla,tourisme,https://ivisitanguilla.com/,recherche,actif,200,,2026-12-14
+pays,AL,Albanie,evenements,https://akt.gov.al/events-al/,recherche,actif,200,,2026-12-17
+pays,AL,Albanie,tourisme,https://akt.gov.al/en/,recherche,actif,200,,2026-12-17
 pays,AW,Aruba,douane,https://edcardaruba.aw/,recherche,actif,200,,2026-12-14
 pays,AW,Aruba,douane,https://www.douane.aw/,recherche,actif,200,,2026-12-14
 pays,AW,Aruba,evenements,https://www.aruba.com/us/calendar,recherche,actif,200,,2026-12-14
@@ -76,6 +78,8 @@ pays,CW,Curaçao,parc,https://www.carmabi.org/marinepark,recherche,actif,200,,20
 pays,CW,Curaçao,port,https://curports.com/our-ports/harbor-tariffs/,recherche,actif,200,,2026-12-14
 pays,CW,Curaçao,port,https://curports.com/shipping/yachting/,recherche,actif,200,,2026-12-14
 pays,CW,Curaçao,tourisme,https://www.curacao.com/,recherche,actif,200,,2026-12-14
+pays,CY,Chypre,evenements,https://www.visitcyprus.com/events/,recherche,actif,200,,2026-12-17
+pays,CY,Chypre,tourisme,https://www.visitcyprus.com/,recherche,actif,200,,2026-12-17
 pays,DM,Dominica Customs,douane,https://customs.gov.dm/,recherche,actif,200,,2026-12-14
 pays,DM,SailClear,douane,https://www.sailclear.com/,recherche,actif,200,,2026-12-14
 pays,DM,Dominica Meteorological Service,meteo,https://www.weather.gov.dm/en/,recherche,actif,200,,2026-12-14
@@ -87,6 +91,11 @@ pays,DO,République dominicaine,meteo,https://indomet.gob.do/,recherche,actif,20
 pays,DO,République dominicaine,port,https://portuaria.gob.do/,recherche,actif,200,,2026-12-14
 pays,DO,République dominicaine,port,https://portuaria.gob.do/listado-de-puertos-comerciales-dominicanos-terminales-turisticas-fondeaderos-muelles-y-marinas/,recherche,actif,200,,2026-12-14
 pays,DO,République dominicaine,tourisme,https://www.godominicanrepublic.com/,recherche,actif,200,,2026-12-14
+pays,ES,Espagne,evenements,https://www.spain.info/en/calendar/,recherche,actif,200,,2026-12-17
+pays,ES,Espagne,tourisme,https://www.spain.info/en/,recherche,actif,200,,2026-12-17
+pays,FJ,Fidji,tourisme,https://www.visitfiji.com/,recherche,actif,200,,2026-12-17
+pays,FR,France,evenements,https://www.france.fr/fr/evenement,recherche,actif,200,,2026-12-17
+pays,FR,France,tourisme,https://www.france.fr/fr,recherche,actif,200,,2026-12-17
 pays,GD,Grenade,administration,https://www.gov.gd/,recherche,mort,0,,2026-12-14
 pays,GD,Grenade,douane,https://www.puregrenada.com/experiences/sailing/,recherche,actif,200,,2026-12-14
 pays,GD,Grenade,douane,https://www.sailclear.com/,recherche,actif,200,,2026-12-14
@@ -118,9 +127,14 @@ pays,GP,Guadeloupe,sante,https://baignades.sante.gouv.fr/baignades/navigMap.do?i
 pays,GP,Guadeloupe,sante,https://www.guadeloupe.ars.sante.fr/qualite-des-eaux-de-baignade-1,recherche,actif,200,,2026-12-14
 pays,GP,Guadeloupe,sante,https://www.guadeloupe.ars.sante.fr/sargasses,recherche,actif,200,,2026-12-14
 pays,GP,Guadeloupe,tourisme,https://www.lesilesdeguadeloupe.com/,recherche,actif,200,,2026-12-14
+pays,GR,Grèce,evenements,https://www.visitgreece.gr/en/events,recherche,actif,200,,2026-12-17
+pays,GR,Grèce,tourisme,https://www.visitgreece.gr/en,recherche,actif,200,,2026-12-17
 pays,HT,Haïti,douane,https://www.douane.gouv.ht/,recherche,actif,200,,2026-12-14
 pays,HT,Haïti,meteo,https://www.meteo-haiti.gouv.ht/,recherche,actif,200,,2026-12-14
 pays,HT,Haïti,tourisme,https://www.tourisme.gouv.ht/,recherche,actif,200,,2026-12-14
+pays,ID,Indonésie,tourisme,https://www.indonesia.travel/,recherche,actif,200,,2026-12-17
+pays,IT,Italie,evenements,https://www.italia.it/en/italy/things-to-do/events,recherche,actif,200,,2026-12-17
+pays,IT,Italie,tourisme,https://www.italia.it/en,recherche,actif,200,,2026-12-17
 pays,JM,Jamaïque,douane,https://jca.gov.jm/,recherche,actif,200,,2026-12-14
 pays,JM,Jamaïque,douane,https://www.pica.gov.jm/,recherche,actif,200,,2026-12-14
 pays,JM,Jamaïque,mer,https://www.fisheries.gov.jm/,recherche,actif,200,,2026-12-14
@@ -148,10 +162,15 @@ pays,LC,Sainte-Lucie,douane,https://www.stlucia.org/en/plan-your-saint-lucia-tri
 pays,LC,Saint Lucia Tourism Authority – événements,evenements,https://stlucia.org/en/things-to-do/festivals/,recherche,actif,200,,2026-12-14
 pays,LC,Saint Lucia Meteorological Services,meteo,https://met.gov.lc/,recherche,actif,200,,2026-12-14
 pays,LC,Saint Lucia Air and Sea Ports Authority,port,https://www.slaspa.com/,recherche,actif,200,,2026-12-14
+pays,LK,Sri Lanka,tourisme,https://www.srilanka.travel/,recherche,actif,200,,2026-12-17
+pays,MA,Maroc,tourisme,https://www.visitmorocco.com/en,recherche,actif,200,,2026-12-17
+pays,ME,Monténégro,evenements,https://www.montenegro.travel/en/explore-montenegro/events-in-montenegro,recherche,actif,200,,2026-12-17
+pays,ME,Monténégro,tourisme,https://www.montenegro.travel/en,recherche,actif,200,,2026-12-17
 pays,MF,Collectivité de Saint-Martin,commune,https://www.com-saint-martin.fr/,recherche,actif,200,,2026-12-14
 pays,MF,Déclaration de clearance Antilles,douane,https://www.demarches-simplifiees.fr/commencer/declaration-clearance-antilles,recherche,actif,200,,2026-12-14
 pays,MF,Douane – points de clearance agréés,douane,https://www.douane.gouv.fr/sites/default/files/2026-01/30/liste-points-clearance-agrees-mise-a-jour.pdf,recherche,actif,200,,2026-12-14
 pays,MF,Établissement portuaire – clairances,douane,https://www.portdemarigot.com/clearances,recherche,actif,200,,2026-12-14
+pays,MF,Saint-Martin,evenements,https://www.st-martin.org/agenda-des-evenements-a-saint-martin/,recherche,actif,200,,2026-12-17
 pays,MF,DEAL Guadeloupe – prévisions d'échouement,mer,https://www.guadeloupe.developpement-durable.gouv.fr/bulletins-des-previsions-d-echouement-r1452.html,recherche,actif,200,,2026-12-14
 pays,MF,Météo-France Antilles,meteo,https://meteofrance.gp/fr,recherche,actif,200,,2026-12-14
 pays,MF,Établissement portuaire de Saint-Martin,port,https://www.portdemarigot.com/,recherche,actif,200,,2026-12-14
@@ -183,27 +202,55 @@ pays,MS,Government of Montserrat,administration,https://www.gov.ms/,recherche,ac
 pays,MS,Montserrat Customs & Revenue Service,douane,https://mcrs.ms/customs/,recherche,actif,200,,2026-12-14
 pays,MS,Montserrat Volcano Observatory – aléas,mer,https://www.mvo.ms/hazards/volcanic-hazard/,recherche,actif,200,,2026-12-14
 pays,MS,Montserrat Tourism Authority,tourisme,https://www.visitmontserrat.com/,recherche,actif,200,,2026-12-14
+pays,MT,Malte,evenements,https://www.visitmalta.com/en/a/events/,recherche,actif,200,,2026-12-17
+pays,MT,Malte,tourisme,https://www.visitmalta.com/en/,recherche,actif,200,,2026-12-17
+pays,MU,Maurice,tourisme,https://mymauritius.travel/,recherche,actif,200,,2026-12-17
+pays,MV,Maldives,evenements,https://events.visitmaldives.com/,recherche,actif,200,,2026-12-17
+pays,MV,Maldives,tourisme,https://visitmaldives.com/en,recherche,actif,200,,2026-12-17
+pays,NC,Nouvelle-Calédonie,evenements,https://www.nouvellecaledonie.travel/planifier-son-voyage/agenda/,recherche,actif,200,,2026-12-17
+pays,NC,Nouvelle-Calédonie,tourisme,https://www.nouvellecaledonie.travel/,recherche,actif,200,,2026-12-17
+pays,NU,Niue,evenements,https://www.niueisland.com/events,recherche,actif,200,,2026-12-17
+pays,NU,Niue,tourisme,https://www.niueisland.com/,recherche,actif,200,,2026-12-17
+pays,PA,Panama,tourisme,https://www.tourismpanama.com/,recherche,actif,200,,2026-12-17
+pays,PG,Papouasie-Nouvelle-Guinée,evenements,https://papuanewguinea.travel/events/,recherche,actif,200,,2026-12-17
+pays,PG,Papouasie-Nouvelle-Guinée,tourisme,https://papuanewguinea.travel/,recherche,actif,200,,2026-12-17
 pays,PR,CBP – Puerto Rico and US Virgin Islands,douane,https://www.cbp.gov/travel/pleasure-boats/pleasure-boat-locations/pr-us-vi,recherche,actif,200,,2026-12-14
 pays,PR,CBP ROAM,douane,https://www.cbp.gov/travel/pleasure-boats/pleasure-boat-overview/roam,recherche,actif,200,,2026-12-14
 pays,PR,DRNA Puerto Rico,mer,https://www.drna.pr.gov/,recherche,mort,0,,2026-12-14
 pays,PR,NWS San Juan,meteo,https://www.weather.gov/sju/,recherche,actif,200,,2026-12-14
 pays,PR,Autoridad de los Puertos de Puerto Rico,port,https://www.prpa.pr.gov/,recherche,actif,200,,2026-12-14
 pays,PR,Discover Puerto Rico,tourisme,https://www.discoverpuertorico.com/,recherche,bloque,403,,2026-12-14
+pays,PR,Porto Rico,tourisme,https://www.pr.gov/turismo,recherche,actif,200,,2026-12-17
+pays,RE,La Réunion,evenements,https://www.reunion.fr/agenda,recherche,actif,200,,2026-12-17
+pays,RE,La Réunion,tourisme,https://reunion.fr/,recherche,actif,200,,2026-12-17
+pays,SB,Îles Salomon,evenements,https://www.visitsolomons.com.sb/things-to-do/events/,recherche,actif,200,,2026-12-17
+pays,SB,Îles Salomon,tourisme,https://www.visitsolomons.com.sb/,recherche,actif,200,,2026-12-17
+pays,SC,Seychelles,tourisme,https://tourism.gov.sc/,recherche,actif,200,,2026-12-17
+pays,SI,Slovénie,evenements,https://www.slovenia.info/en/things-to-do/events,recherche,actif,200,,2026-12-17
+pays,SI,Slovénie,tourisme,https://www.slovenia.info/en,recherche,actif,200,,2026-12-17
 pays,SX,Government of Sint Maarten,administration,https://www.sintmaartengov.org/,recherche,actif,200,,2026-12-14
 pays,SX,Sint Maarten Yacht Club,evenements,https://smyc.com/,recherche,actif,200,,2026-12-14
 pays,SX,St. Maarten Heineken Regatta,evenements,https://www.heinekenregatta.com/,recherche,actif,200,,2026-12-14
 pays,SX,Meteorological Department St. Maarten,meteo,https://www.meteosxm.com/,recherche,actif,200,,2026-12-14
 pays,SX,Nature Foundation – Marine Park,parc,https://naturefoundationsxm.org/marine-park/,recherche,actif,200,,2026-12-14
 pays,TC,Turks-et-Caïcos,douane,https://borderforce.gov.tc/vessel-clearance,agents,actif,200,,2026-12-14
+pays,TC,Îles Turques-et-Caïques,evenements,https://visittci.com/events/major-events,recherche,actif,200,,2026-12-17
 pays,TC,Turks-et-Caïcos,mer,https://gov.tc/maritime/domestic-vessel-services/visiting-vessels,recherche,actif,200,,2026-12-14
 pays,TC,Turks-et-Caïcos,mer,https://gov.tc/maritime/information-centre/marine-notices,recherche,actif,200,,2026-12-14
 pays,TC,Turks-et-Caïcos,parc,https://gov.tc/decr/areas/protected,recherche,actif,200,,2026-12-14
 pays,TC,Turks-et-Caïcos,parc,https://gov.tc/decr/images/docs/National%20Parks%20Order%20Maps.pdf,recherche,actif,200,,2026-12-14
 pays,TC,Turks-et-Caïcos,tourisme,https://www.visitturksandcaicos.com/,recherche,actif,200,,2026-12-14
+pays,TN,Tunisie,evenements,https://www.discovertunisia.com/evenements,recherche,actif,200,,2026-12-17
+pays,TN,Tunisie,tourisme,https://www.discovertunisia.com/,recherche,actif,200,,2026-12-17
+pays,TO,Tonga,evenements,https://www.tongatourism.travel/plan/calendar-events,recherche,actif,200,,2026-12-17
+pays,TO,Tonga,tourisme,https://www.tongatourism.travel/,recherche,actif,200,,2026-12-17
+pays,TR,Turquie,evenements,https://www.goturkiye.com/turkiye-events,recherche,actif,200,,2026-12-17
+pays,TR,Turquie,tourisme,https://goturkiye.com/,recherche,actif,200,,2026-12-17
 pays,TT,Ministry of Trade and Industry – Leisure Marine,administration,https://tradeind.gov.tt/leisure-marine1/,recherche,actif,200,,2026-12-14
 pays,TT,Trinidad & Tobago Yachting Association,evenements,https://ttsailing.org/,recherche,actif,200,,2026-12-14
 pays,TT,Trinidad and Tobago Meteorological Service,meteo,https://www.metoffice.gov.tt/,recherche,actif,200,,2026-12-14
 pays,TT,Port Authority of Trinidad and Tobago,port,https://www.patnt.com/,recherche,actif,200,,2026-12-14
+pays,TT,Trinité-et-Tobago,tourisme,https://visittrinbago.tt/,recherche,actif,200,,2026-12-17
 pays,US,États-Unis,douane,https://www.cbp.gov/travel/pleasure-boats-private-flyers/pleasure-boat-overview,recherche,actif,200,,2026-12-14
 pays,US,États-Unis,douane,https://www.cbp.gov/travel/pleasure-boats/pleasure-boat-overview/roam,recherche,actif,200,,2026-12-14
 pays,US,États-Unis,mer,https://navcen.uscg.gov/local-notices-to-mariners,recherche,actif,200,,2026-12-14
@@ -224,6 +271,7 @@ pays,VE,Venezuela,mer,https://inea.gob.ve/category/tramites/gente-de-mar/tramite
 pays,VE,Venezuela,meteo,http://www.inameh.gob.ve/web/,recherche,actif,200,,2026-12-14
 pays,VE,Venezuela,parc,https://www.inparques.gob.ve/,recherche,actif,200,,2026-12-14
 pays,VE,Venezuela,port,https://inea.gob.ve/category/tramites/industria-naval/instructivo-general-para-los-tramites-de-industria-naval/listado-de-correos-electronicos-de-las-capitanias-de-puerto/,recherche,actif,200,,2026-12-14
+pays,VE,Venezuela,tourisme,https://www.mintur.gob.ve/,recherche,actif,200,,2026-12-17
 pays,VG,Department of Disaster Management,administration,https://gov.vg/department-disaster-management,recherche,actif,200,,2026-12-14
 pays,VG,Department of Immigration (BVI),douane,https://gov.vg/department-immigration,recherche,actif,200,,2026-12-14
 pays,VG,His Majesty's Customs (BVI),douane,https://gov.vg/his-majestys-customs,recherche,actif,200,,2026-12-14
@@ -232,6 +280,7 @@ pays,VG,SailClear,douane,https://www.sailclear.com/,recherche,actif,200,,2026-12
 pays,VG,BVI Spring Regatta,evenements,https://www.bvispringregatta.org/,recherche,actif,200,,2026-12-14
 pays,VG,National Parks Trust of the Virgin Islands,parc,https://www.bvinationalparkstrust.org/,recherche,actif,200,,2026-12-14
 pays,VG,BVI Ports Authority,port,https://gov.vg/bvi-ports-authority,recherche,actif,200,,2026-12-14
+pays,VG,Îles Vierges britanniques,tourisme,https://gov.vg/ministry-tourism-culture-and-sustainable-development,recherche,actif,200,,2026-12-17
 pays,VG,BVI Tourist Board,tourisme,https://www.bvitourism.com/,recherche,bloque,403,,2026-12-14
 pays,VI,CBP – Puerto Rico and US Virgin Islands,douane,https://www.cbp.gov/travel/pleasure-boats/pleasure-boat-locations/pr-us-vi,recherche,actif,200,,2026-12-14
 pays,VI,CBP ROAM,douane,https://www.cbp.gov/travel/pleasure-boats/pleasure-boat-overview/roam,recherche,actif,200,,2026-12-14
@@ -242,25 +291,45 @@ pays,VI,NWS San Juan,meteo,https://www.weather.gov/sju/,recherche,actif,200,,202
 pays,VI,Virgin Islands Port Authority,port,https://www.viport.com/,recherche,actif,200,,2026-12-14
 pays,VI,DPNR – Environmental Protection,sante,https://dpnr.vi.gov/environmental-protection/,recherche,actif,200,,2026-12-14
 pays,VI,USVI Department of Tourism,tourisme,https://www.visitusvi.com/,recherche,bloque,403,,2026-12-14
+pays,VU,Vanuatu,evenements,https://www.vanuatu.travel/en/things-to-do/events,recherche,actif,200,,2026-12-17
+pays,VU,Vanuatu,tourisme,https://www.vanuatu.travel/,recherche,actif,200,,2026-12-17
+pays,YT,Mayotte,tourisme,https://www.mayotte-tourisme.com/,recherche,actif,200,,2026-12-17
 ile,AG/ile:Antigua,Antigua Yacht Club,evenements,https://www.antiguayachtclub.com/,recherche,actif,200,,2026-12-14
 ile,AG/ile:Antigua,Jolly Harbour Marina,port,https://www.jollyharbourmarina.com/,recherche,actif,200,,2026-12-14
 ile,AG/ile:Barbuda,Barbuda,ile,http://www.antigua-barbuda.org/Agbar01.htm,wikidata,actif,200,,2026-12-14
+ile,AS/ile:Tutuila,Tutuila,tourisme,https://www.visitamericansamoa.org/,recherche,actif,200,,2026-12-17
+ile,AU/region:Australie-Occidentale,Australie-Occidentale,evenements,https://www.westernaustralia.com/en/whats-on,recherche,actif,200,,2026-12-17
+ile,AU/region:Australie-Occidentale,Australie-Occidentale,tourisme,https://www.westernaustralia.com/en/,recherche,actif,200,,2026-12-17
+ile,AU/region:Nouvelle-Galles du Sud,Nouvelle-Galles du Sud,evenements,https://www.visitnsw.com/events,recherche,actif,200,,2026-12-17
+ile,AU/region:Nouvelle-Galles du Sud,Nouvelle-Galles du Sud,tourisme,https://www.visitnsw.com/,recherche,actif,200,,2026-12-17
+ile,AU/region:Tasmanie,Tasmanie,evenements,https://www.discovertasmania.com.au/whats-on/,recherche,actif,200,,2026-12-17
+ile,AU/region:Tasmanie,Tasmanie,tourisme,https://www.discovertasmania.com.au/,recherche,actif,200,,2026-12-17
+ile,AU/region:Territoire du Nord,Territoire du Nord,evenements,https://northernterritory.com/things-to-do/festivals-and-events,recherche,actif,200,,2026-12-17
+ile,AU/region:Territoire du Nord,Territoire du Nord,tourisme,https://northernterritory.com/,recherche,actif,200,,2026-12-17
+ile,BB/ile:Barbade,Barbade,tourisme,https://www.visitbarbados.org/,recherche,actif,200,,2026-12-17
 ile,BQ/ile:Bonaire,Bonaire,administration,https://bonairegov.com/,recherche,actif,200,,2026-12-14
 ile,BQ/ile:Bonaire,Bonaire,administration,https://bonairegov.com/natuur-en-milieu/toeristenbelasting,recherche,actif,200,,2026-12-14
+ile,BQ/ile:Bonaire,Bonaire,evenements,https://bonaireisland.com/events-calendar/,recherche,actif,200,,2026-12-17
 ile,BQ/ile:Bonaire,Bonaire,parc,https://stinapabonaire.org/,recherche,actif,200,,2026-12-14
 ile,BQ/ile:Bonaire,Bonaire,parc,https://stinapabonaire.org/bonaire-national-marine-park/,recherche,actif,200,,2026-12-14
 ile,BQ/ile:Bonaire,Bonaire,parc,https://stinapabonaire.org/rules-and-regulations/mooring/,recherche,actif,200,,2026-12-14
 ile,BQ/ile:Bonaire,Bonaire,port,https://www.harbourvillage.com/,recherche,actif,200,,2026-12-14
+ile,BQ/ile:Bonaire,Bonaire,tourisme,https://bonaireisland.com/,recherche,actif,200,,2026-12-17
+ile,BQ/ile:Klein Bonaire,Klein Bonaire,evenements,https://bonaireisland.com/events-calendar/,recherche,actif,200,,2026-12-17
 ile,BQ/ile:Klein Bonaire,Klein Bonaire,parc,https://stinapabonaire.org/bonaire-national-marine-park/klein-bonaire/,recherche,actif,200,,2026-12-14
+ile,BQ/ile:Klein Bonaire,Klein Bonaire,tourisme,https://bonaireisland.com/,recherche,actif,200,,2026-12-17
+ile,BQ/ile:Saba,Saba,evenements,https://www.sabatourism.com/events/,recherche,actif,200,,2026-12-17
 ile,BQ/ile:Saba,Saba,ile,https://www.sabagov.com/,wikidata,mort,0,,2026-12-14
 ile,BQ/ile:Saba,Saba,parc,https://sabapark.org/yachting-mooring/,recherche,actif,200,,2026-12-14
 ile,BQ/ile:Saba,Saba,parc,https://sabapark.org/yachting-mooring/check-in-procedure-coming-ashore/,recherche,actif,200,,2026-12-14
 ile,BQ/ile:Saba,Saba,parc,https://sabapark.org/yachting-mooring/cost-of-mooring/,recherche,actif,200,,2026-12-14
 ile,BQ/ile:Saba,Saba,port,https://www.sabagov.nl/units-directorates/fort-bay-harbor,recherche,mort,0,,2026-12-14
 ile,BQ/ile:Saba,Saba,tourisme,https://www.sabatourism.com/,recherche,actif,200,,2026-12-14
+ile,BQ/ile:Saint-Eustache,Saint-Eustache,evenements,https://www.statia-tourism.com/events,recherche,actif,200,,2026-12-17
 ile,BQ/ile:Saint-Eustache,Saint-Eustache,ile,https://www.statiagovernment.com/,wikidata,actif,200,,2026-12-14
 ile,BQ/ile:Saint-Eustache,Saint-Eustache,parc,https://statiapark.org/faq/,recherche,actif,200,,2026-12-14
 ile,BQ/ile:Saint-Eustache,Saint-Eustache,parc,https://statiapark.org/yachting/,recherche,actif,200,,2026-12-14
+ile,BQ/ile:Saint-Eustache,Saint-Eustache,tourisme,https://www.statia-tourism.com/,recherche,actif,200,,2026-12-17
 ile,BS/archipel:Abacos/ile:Elbow Cay,Elbow Cay,tourisme,https://www.bahamas.com/islands/abacos,recherche,actif,200,,2026-12-14
 ile,BS/archipel:Abacos/ile:Grand Cay,Grand Cay,tourisme,https://www.bahamas.com/islands/abacos,recherche,actif,200,,2026-12-14
 ile,BS/archipel:Abacos/ile:Great Abaco,Great Abaco,parc,https://bnt.bs/explore/abaco/pelican-cays-land-and-sea-park/,recherche,actif,200,,2026-12-14
@@ -328,10 +397,56 @@ ile,BS/ile:San Salvador Island,San Salvador Island,tourisme,https://www.bahamas.
 ile,CU/archipel:Canarreos/ile:Cayo Largo,Cayo Largo,tourisme,https://www.cuba.travel/destinos/cayolargoisladelajuventud/homecayolargo,recherche,actif,200,,2026-12-14
 ile,CU/archipel:Canarreos/ile:Isla de la Juventud,Isla de la Juventud,tourisme,https://www.cuba.travel/destinos/isla-de-la-juventud,recherche,actif,200,,2026-12-14
 ile,CU/archipel:Sabana-Camagüey/ile:Cayo Coco,Cayo Coco,port,https://www.gaviota-grupo.com/es/marina/marina-gaviota-cayo-coco.html,recherche,actif,200,,2026-12-14
+ile,CV/archipel:Îles de Barlavento/ile:Boa Vista,Boa Vista,ile,http://www.municipiodaboavista.cv/,wikidata,actif,200,,2026-12-17
+ile,CW/ile:Curaçao,Curaçao,evenements,https://www.curacao.com/en/events,recherche,actif,200,,2026-12-17
+ile,CW/ile:Klein Curaçao,Klein Curaçao,evenements,https://www.curacao.com/en/events,recherche,actif,200,,2026-12-17
 ile,CW/ile:Klein Curaçao,Klein Curaçao,mer,https://curports.com/shipping/yachting/,recherche,actif,200,,2026-12-14
+ile,DM/ile:Dominique,Dominique,evenements,https://discoverdominica.com/festivals-and-events/,recherche,actif,200,,2026-12-17
 ile,DM/ile:Dominique,Forestry – National Parks Section,parc,https://www.forestry.gov.dm/units/national_parks/,recherche,actif,200,,2026-12-14
 ile,DM/ile:Dominique,Forestry – User Fees Programme,parc,https://www.forestry.gov.dm/units/national_parks/user_fees_programme/,recherche,actif,200,,2026-12-14
 ile,DO/ile:Cayo Levantado,Cayo Levantado,tourisme,https://www.godominicanrepublic.com/destinations/samana,recherche,actif,200,,2026-12-14
+ile,ES/region:Andalousie,Andalousie,evenements,https://en.andalucia.org/events/,recherche,actif,200,,2026-12-17
+ile,ES/region:Communauté valencienne,Communauté valencienne,evenements,https://www.comunitatvalenciana.com/en/events,recherche,actif,200,,2026-12-17
+ile,ES/region:Communauté valencienne,Communauté valencienne,tourisme,https://www.comunitatvalenciana.com/en,recherche,actif,200,,2026-12-17
+ile,ES/region:Galice,Galice,evenements,https://www.turismo.gal/axenda-cultural?langId=en_US,recherche,actif,200,,2026-12-17
+ile,ES/region:Galice,Galice,tourisme,https://www.turismo.gal/inicio,recherche,actif,200,,2026-12-17
+ile,ES/region:Région de Murcie,Région de Murcie,evenements,https://www.turismoregiondemurcia.es/en/agenda/,recherche,actif,200,,2026-12-17
+ile,ES/region:Région de Murcie,Région de Murcie,tourisme,https://www.turismoregiondemurcia.es/en/,recherche,actif,200,,2026-12-17
+ile,ES/region:Îles Baléares/ile:Cabrera,Cabrera,evenements,https://www.illesbalears.travel/en/illes-balears/agenda,recherche,actif,200,,2026-12-17
+ile,ES/region:Îles Baléares/ile:Cabrera,Cabrera,tourisme,https://www.illesbalears.travel/en,recherche,actif,200,,2026-12-17
+ile,ES/region:Îles Baléares/ile:Formentera,Formentera,evenements,https://www.illesbalears.travel/en/illes-balears/agenda,recherche,actif,200,,2026-12-17
+ile,ES/region:Îles Baléares/ile:Formentera,Formentera,tourisme,https://www.illesbalears.travel/en,recherche,actif,200,,2026-12-17
+ile,ES/region:Îles Baléares/ile:Ibiza,Ibiza,evenements,https://www.illesbalears.travel/en/illes-balears/agenda,recherche,actif,200,,2026-12-17
+ile,ES/region:Îles Baléares/ile:Ibiza,Ibiza,tourisme,https://www.illesbalears.travel/en,recherche,actif,200,,2026-12-17
+ile,ES/region:Îles Baléares/ile:Majorque,Majorque,evenements,https://www.illesbalears.travel/en/illes-balears/agenda,recherche,actif,200,,2026-12-17
+ile,ES/region:Îles Baléares/ile:Majorque,Majorque,tourisme,https://www.illesbalears.travel/en,recherche,actif,200,,2026-12-17
+ile,ES/region:Îles Baléares/ile:Minorque,Minorque,evenements,https://www.illesbalears.travel/en/illes-balears/agenda,recherche,actif,200,,2026-12-17
+ile,ES/region:Îles Baléares/ile:Minorque,Minorque,tourisme,https://www.illesbalears.travel/en,recherche,actif,200,,2026-12-17
+ile,ES/region:Îles Canaries/ile:Grande Canarie,Grande Canarie,evenements,https://www.hellocanaryislands.com/events/,recherche,actif,200,,2026-12-17
+ile,ES/region:Îles Canaries/ile:Grande Canarie,Grande Canarie,tourisme,https://www.hellocanaryislands.com/,recherche,actif,200,,2026-12-17
+ile,ES/region:Îles Canaries/ile:La Gomera,La Gomera,evenements,https://www.hellocanaryislands.com/events/,recherche,actif,200,,2026-12-17
+ile,ES/region:Îles Canaries/ile:La Gomera,La Gomera,ile,https://www.lagomera.es/,wikidata,actif,200,,2026-12-17
+ile,ES/region:Îles Canaries/ile:La Gomera,La Gomera,tourisme,https://www.hellocanaryislands.com/,recherche,actif,200,,2026-12-17
+ile,ES/region:Îles Canaries/ile:La Graciosa,La Graciosa,evenements,https://www.hellocanaryislands.com/events/,recherche,actif,200,,2026-12-17
+ile,ES/region:Îles Canaries/ile:La Graciosa,La Graciosa,tourisme,https://www.hellocanaryislands.com/,recherche,actif,200,,2026-12-17
+ile,ES/region:Îles Canaries/ile:Lanzarote,Lanzarote,evenements,https://www.hellocanaryislands.com/events/,recherche,actif,200,,2026-12-17
+ile,ES/region:Îles Canaries/ile:Lanzarote,Lanzarote,ile,https://www.cabildodelanzarote.com/,wikidata,actif,200,,2026-12-17
+ile,ES/region:Îles Canaries/ile:Lanzarote,Lanzarote,tourisme,https://www.hellocanaryislands.com/,recherche,actif,200,,2026-12-17
+ile,ES/region:Îles Canaries/ile:Tenerife,Tenerife,evenements,https://www.hellocanaryislands.com/events/,recherche,actif,200,,2026-12-17
+ile,ES/region:Îles Canaries/ile:Tenerife,Tenerife,ile,https://www.tenerife.es,wikidata,mort,0,,2026-12-17
+ile,ES/region:Îles Canaries/ile:Tenerife,Tenerife,tourisme,https://www.hellocanaryislands.com/,recherche,actif,200,,2026-12-17
+ile,FR/ile:Corse,Corse,evenements,https://www.visit-corsica.com/fr/Preparer-mon-sejour/Agenda,recherche,actif,200,,2026-12-17
+ile,FR/ile:Corse,Corse,tourisme,https://www.visit-corsica.com/,recherche,actif,200,,2026-12-17
+ile,FR/region:Bretagne,Bretagne,evenements,https://www.tourismebretagne.com/preparer-mon-sejour/agenda/,recherche,actif,200,,2026-12-17
+ile,FR/region:Bretagne,Bretagne,tourisme,https://www.tourismebretagne.com/,recherche,actif,200,,2026-12-17
+ile,FR/region:Provence-Alpes-Côte d’Azur,Provence-Alpes-Côte d’Azur,evenements,https://provence-alpes-cotedazur.com/que-faire/sortir/,recherche,actif,200,,2026-12-17
+ile,FR/region:Provence-Alpes-Côte d’Azur,Provence-Alpes-Côte d’Azur,tourisme,https://www.provence-alpes-cotedazur.com/,recherche,actif,200,,2026-12-17
+ile,GB/ile:Île de Wight,Île de Wight,evenements,https://www.visitisleofwight.co.uk/whats-on,recherche,actif,200,,2026-12-17
+ile,GB/ile:Île de Wight,Île de Wight,tourisme,https://www.visitisleofwight.co.uk/,recherche,actif,200,,2026-12-17
+ile,GB/region:Cornouailles,Cornouailles,evenements,https://www.visitcornwall.com/whats-on,recherche,actif,200,,2026-12-17
+ile,GB/region:Devon,Devon,evenements,https://www.visitdevon.co.uk/whats-on,recherche,actif,200,,2026-12-17
+ile,GB/region:Hampshire,Hampshire,evenements,https://www.visit-hampshire.co.uk/whats-on,recherche,actif,200,,2026-12-17
+ile,GB/region:Hampshire,Hampshire,tourisme,https://www.visit-hampshire.co.uk/,recherche,actif,200,,2026-12-17
 ile,GD/archipel:Grenadines/ile:Carriacou,Carriacou,evenements,https://www.puregrenada.com/product/carriacou-regatta,recherche,actif,200,,2026-12-14
 ile,GP/archipel:Les Saintes/ile:Terre-de-Bas,Terre-de-Bas,commune,http://www.terredebas-lessaintes.com,recherche,actif,200,,2026-12-14
 ile,GP/archipel:Les Saintes/ile:Terre-de-Bas,Terre-de-Bas,tourisme,https://www.lesilesdeguadeloupe.com/iles/les-saintes/terre-de-bas/,recherche,actif,200,,2026-12-14
@@ -351,12 +466,96 @@ ile,GP/ile:Marie-Galante,Marie-Galante,tourisme,https://www.lesilesdeguadeloupe.
 ile,GP/ile:Marie-Galante,Marie-Galante,tourisme,https://www.ot-mariegalante.com/,recherche,actif,200,,2026-12-14
 ile,GP/ile:Petite-Terre,Petite-Terre,commune,https://www.mairie-ladesirade.fr/cadre-de-vie/article/iles-de-la-petite-terre,recherche,actif,200,,2026-12-14
 ile,GP/ile:Petite-Terre,Petite-Terre,parc,https://reserves-naturelles.org/reserves/iles-de-la-petite-terre/,recherche,actif,200,,2026-12-14
+ile,GR/region:Attique,Attique,evenements,https://athensattica.com/events/,recherche,actif,200,,2026-12-17
+ile,GR/region:Attique,Attique,tourisme,https://athensattica.com/,recherche,actif,200,,2026-12-17
+ile,GR/region:Attique/ile:Poros,Poros,commune,https://www.poros.gr/,recherche,actif,200,,2026-12-17
+ile,GR/region:Attique/ile:Poros,Poros,evenements,https://www.poros.gr/ekdilwseis.html,recherche,actif,200,,2026-12-17
+ile,GR/region:Attique/ile:Poros,Poros,ile,http://www.poros.gr,wikidata,actif,200,,2026-12-17
+ile,GR/region:Attique/ile:Spetses,Spetses,commune,https://spetses.gov.gr/,recherche,actif,200,,2026-12-17
+ile,GR/region:Crète/ile:Crète,Crète,commune,https://www.incrediblecrete.gr/,recherche,actif,200,,2026-12-17
+ile,GR/region:Crète/ile:Crète,Crète,evenements,https://www.incrediblecrete.gr/en/events/,recherche,actif,200,,2026-12-17
+ile,GR/region:Crète/ile:Gavdos,Gavdos,ile,https://gavdos.gr,wikidata,actif,200,,2026-12-17
+ile,GR/region:Péloponnèse,Péloponnèse,evenements,https://www.visitpeloponnese.com/en/boxed/events-calendar,recherche,actif,200,,2026-12-17
+ile,GR/region:Péloponnèse,Péloponnèse,tourisme,https://www.visitpeloponnese.com/en,recherche,actif,200,,2026-12-17
+ile,GR/region:Thessalie/archipel:Sporades/ile:Alonissos,Alonissos,commune,https://alonissos.gov.gr/,recherche,actif,200,,2026-12-17
+ile,GR/region:Thessalie/archipel:Sporades/ile:Skiathos,Skiathos,ile,http://www.skiathos.gov.gr/,wikidata,mort,0,,2026-12-17
+ile,GR/region:Thessalie/archipel:Sporades/ile:Skopélos,Skopélos,ile,http://www.skopelos.gov.gr,wikidata,actif,200,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Cyclades/ile:Amorgos,Amorgos,ile,https://amorgos.gr/,wikidata,mort,500,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Cyclades/ile:Andros,Andros,commune,https://www.andros.gr/gr/,recherche,actif,200,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Cyclades/ile:Andros,Andros,ile,http://www.andros.gr/,wikidata,actif,200,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Cyclades/ile:Antiparos,Antiparos,ile,https://antiparos.gr/en/,wikidata,bloque,403,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Cyclades/ile:Folégandros,Folégandros,ile,http://www.folegandros.gr,wikidata,actif,200,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Cyclades/ile:Ios,Ios,commune,https://www.ios.gr/,recherche,actif,200,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Cyclades/ile:Ios,Ios,ile,http://ios.gr,wikidata,actif,200,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Cyclades/ile:Kythnos,Kythnos,ile,http://www.kythnos.gr/,wikidata,actif,200,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Cyclades/ile:Kéa,Kéa,commune,https://kea.gr/,recherche,actif,200,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Cyclades/ile:Milos,Milos,commune,https://milos.gr/,recherche,actif,200,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Cyclades/ile:Milos,Milos,ile,http://www.milos.gr,wikidata,actif,200,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Cyclades/ile:Mykonos,Mykonos,ile,http://www.mykonos.gr/,wikidata,actif,301,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Cyclades/ile:Naxos,Naxos,commune,https://www.naxos.gr/,recherche,actif,200,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Cyclades/ile:Naxos,Naxos,evenements,https://www.naxos.gr/category/%ce%bd%ce%ac%ce%be%ce%bf%cf%82/e%ce%ba%ce%b4%ce%b7%ce%bb%cf%8e%cf%83%ce%b5%ce%b9%cf%82/,recherche,actif,200,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Cyclades/ile:Naxos,Naxos,ile,http://www.naxos.gr/,wikidata,actif,200,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Cyclades/ile:Paros,Paros,commune,https://www.paros.gr/,recherche,actif,200,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Cyclades/ile:Santorin,Santorin,commune,https://www.thira.gr/,recherche,actif,200,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Cyclades/ile:Santorin,Santorin,evenements,https://www.thira.gr/el/egovernment/εκδηλώσεις,recherche,actif,200,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Cyclades/ile:Siphnos,Siphnos,commune,https://sifnos.gr/,recherche,actif,200,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Cyclades/ile:Sérifos,Sérifos,ile,http://www.serifos.gr,wikidata,actif,200,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Cyclades/ile:Tinos,Tinos,ile,http://www.tinos.gr,wikidata,actif,200,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Kalymnos,Kalymnos,commune,https://kalymnos.gr/,recherche,actif,200,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Kalymnos,Kalymnos,ile,http://kalymnos.gov.gr/,wikidata,actif,200,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Karpathos,Karpathos,ile,http://www.karpathos.gr/,wikidata,bloque,403,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Kastellorizo,Kastellorizo,ile,https://kastellorizo.gov.gr/,wikidata,bloque,403,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Kos,Kos,commune,https://kos.gr/,recherche,actif,200,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Kos,Kos,evenements,https://kos.gr/culture-and-events/upcoming,recherche,actif,200,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Kos,Kos,ile,https://kos.gov.gr,wikidata,actif,200,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Leros,Leros,commune,https://leros.gr/,recherche,actif,200,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Leros,Leros,ile,http://www.leros.gr/,wikidata,actif,200,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Nisyros,Nisyros,commune,https://www.nisyros.gr/en,recherche,actif,200,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Nisyros,Nisyros,ile,http://www.nisyros.gr,wikidata,actif,200,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Patmos,Patmos,commune,https://patmos.gov.gr/,recherche,actif,200,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Patmos,Patmos,ile,http://www.patmos.gr/,wikidata,actif,200,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Rhodes,Rhodes,commune,https://www.rhodes.gr/,recherche,actif,200,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Rhodes,Rhodes,evenements,https://www.rhodes.gr/events/,recherche,actif,200,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Rhodes,Rhodes,ile,http://www.rhodes.gr/,wikidata,actif,200,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Symi,Symi,commune,https://www.symi.gr/,recherche,actif,200,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Symi,Symi,ile,http://www.symi.gr,wikidata,actif,200,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Tilos,Tilos,commune,https://www.tilos.gr/,recherche,actif,200,,2026-12-17
+ile,GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Tilos,Tilos,ile,http://www.tilos.gr/,wikidata,actif,200,,2026-12-17
+ile,GR/region:Îles Ioniennes/ile:Corfou,Corfou,commune,https://corfu.gr/,recherche,actif,200,,2026-12-17
+ile,GR/region:Îles Ioniennes/ile:Kalamos,Kalamos,ile,http://www.kalamos.tk,wikidata,mort,0,,2026-12-17
+ile,GR/region:Îles Ioniennes/ile:Lefkada,Lefkada,commune,https://lefkada.gov.gr/,recherche,actif,200,,2026-12-17
+ile,GR/region:Îles Ioniennes/ile:Lefkada,Lefkada,evenements,https://lefkada.gov.gr/politistikes-ekdiloseis/,recherche,actif,200,,2026-12-17
+ile,GR/region:Îles Ioniennes/ile:Lefkada,Lefkada,ile,http://www.lefkada.gr,wikidata,actif,200,,2026-12-17
+ile,GR/region:Îles Ioniennes/ile:Paxos,Paxos,ile,http://www.paxi.gr,wikidata,actif,200,,2026-12-17
+ile,GR/region:Îles Ioniennes/ile:Zante,Zante,commune,https://www.zakynthos.gov.gr/,recherche,actif,200,,2026-12-17
+ile,ID/region:Bali,Bali,evenements,https://lovebali.baliprov.go.id/event,recherche,actif,200,,2026-12-17
+ile,ID/region:Bali,Bali,tourisme,https://lovebali.baliprov.go.id/,recherche,actif,200,,2026-12-17
+ile,ID/region:Bali/ile:Nusa Penida,Nusa Penida,evenements,https://lovebali.baliprov.go.id/event,recherche,actif,200,,2026-12-17
+ile,ID/region:Bali/ile:Nusa Penida,Nusa Penida,tourisme,https://lovebali.baliprov.go.id/,recherche,actif,200,,2026-12-17
+ile,IE/region:Comté de Cork,Comté de Cork,tourisme,https://purecork.ie/whats-on,recherche,actif,200,,2026-12-17
+ile,IE/region:Comté de Dublin,Comté de Dublin,evenements,https://www.visitdublin.com/events,recherche,actif,200,,2026-12-17
+ile,IE/region:Comté de Dublin,Comté de Dublin,tourisme,https://www.visitdublin.com/,recherche,actif,200,,2026-12-17
+ile,IT/region:Latium/archipel:Îles Pontines/ile:Palmarola,Palmarola,evenements,https://www.visitlazio.com/eventi/,recherche,actif,200,,2026-12-17
+ile,IT/region:Latium/archipel:Îles Pontines/ile:Palmarola,Palmarola,tourisme,https://www.visitlazio.com/,recherche,actif,200,,2026-12-17
+ile,IT/region:Latium/archipel:Îles Pontines/ile:Ponza,Ponza,evenements,https://www.visitlazio.com/eventi/,recherche,actif,200,,2026-12-17
+ile,IT/region:Latium/archipel:Îles Pontines/ile:Ponza,Ponza,tourisme,https://www.visitlazio.com/,recherche,actif,200,,2026-12-17
+ile,IT/region:Latium/archipel:Îles Pontines/ile:Ventotene,Ventotene,evenements,https://www.visitlazio.com/eventi/,recherche,actif,200,,2026-12-17
+ile,IT/region:Latium/archipel:Îles Pontines/ile:Ventotene,Ventotene,tourisme,https://www.visitlazio.com/,recherche,actif,200,,2026-12-17
+ile,IT/region:Toscane/archipel:Archipel toscan/ile:Capraia,Capraia,evenements,https://www.visittuscany.com/en/events,recherche,actif,200,,2026-12-17
+ile,IT/region:Toscane/archipel:Archipel toscan/ile:Capraia,Capraia,tourisme,https://www.visittuscany.com/en/,recherche,actif,200,,2026-12-17
+ile,IT/region:Toscane/archipel:Archipel toscan/ile:Giglio,Giglio,evenements,https://www.visittuscany.com/en/events,recherche,actif,200,,2026-12-17
+ile,IT/region:Toscane/archipel:Archipel toscan/ile:Giglio,Giglio,tourisme,https://www.visittuscany.com/en/,recherche,actif,200,,2026-12-17
+ile,IT/region:Toscane/archipel:Archipel toscan/ile:Île d'Elbe,Île d'Elbe,evenements,https://visitelba.info/gli-eventi-allelba/,recherche,actif,200,,2026-12-17
+ile,IT/region:Toscane/archipel:Archipel toscan/ile:Île d'Elbe,Île d'Elbe,tourisme,https://www.visitelba.info/,recherche,actif,200,,2026-12-17
+ile,JM/ile:Jamaïque,Jamaïque,evenements,https://www.visitjamaica.com/experiences/events/events-calendar/,recherche,actif,200,,2026-12-17
+ile,JM/ile:Lime Cay,Lime Cay,evenements,https://www.visitjamaica.com/experiences/events/events-calendar/,recherche,actif,200,,2026-12-17
 ile,KN/ile:Nevis,Nevis,ile,https://nia.gov.kn/,wikidata,actif,200,,2026-12-14
 ile,KN/ile:Nevis,Nevis Tourism Authority,tourisme,https://www.nevisisland.com/,recherche,actif,200,,2026-12-14
 ile,KN/ile:Saint-Kitts,Christophe Harbour,port,https://christopheharbour.com/,recherche,actif,200,,2026-12-14
 ile,KY/ile:Cayman Brac,Cayman Brac,ile,http://www.itsyourstoexplore.com,wikidata,mort,0,,2026-12-14
 ile,KY/ile:Grand Cayman,Grand Cayman,ile,http://www.grandcayman.ky,wikidata,mort,0,,2026-12-14
 ile,LC/ile:Sainte-Lucie,Piton Management Area (PMD),parc,https://pmd.govt.lc/statutory-body/piton-management-area/,recherche,actif,200,,2026-12-14
+ile,LC/ile:Sainte-Lucie,Sainte-Lucie,tourisme,https://stlucia.org/,recherche,actif,200,,2026-12-17
 ile,MF/ile:Saint-Martin,Marina Fort Louis,port,https://www.marinafortlouis.com/,recherche,actif,200,,2026-12-14
 ile,MF/ile:Saint-Martin,Mouillage baie de Marigot,zmel,https://www.portdemarigot.com/mouillage,recherche,actif,200,,2026-12-14
 ile,MQ/region:Anses-d’Arlet et Diamant,Anses-d’Arlet et Diamant,mer,https://www.dm.martinique.developpement-durable.gouv.fr/anses-d-arlets-r208.html,recherche,actif,200,,2026-12-14
@@ -381,15 +580,42 @@ ile,MQ/region:Nord Caraïbe,Nord Caraïbe,mer,https://www.dm.martinique.developp
 ile,MQ/region:Nord Caraïbe,Nord Caraïbe,parc,https://pnr-martinique.com/explorer/la-reserve-naturelle-albert-falco/,recherche,actif,200,,2026-12-14
 ile,MQ/region:Nord Caraïbe,Nord Caraïbe,tourisme,https://tourismenordmartinique.fr/agenda-de-peyi-nord/,recherche,actif,200,,2026-12-14
 ile,MQ/region:Nord Caraïbe,Nord Caraïbe,zmel,https://saint-pierre.marina-martinique.fr/,recherche,actif,200,,2026-12-14
+ile,MS/ile:Montserrat,Montserrat,evenements,https://www.visitmontserrat.com/festivals-events/,recherche,actif,200,,2026-12-17
+ile,MT/ile:Gozo,Gozo,commune,https://visitgozo.com/,recherche,actif,200,,2026-12-17
+ile,MT/ile:Gozo,Gozo,evenements,https://visitgozo.com/experience/cultural-festive-events/,recherche,actif,200,,2026-12-17
+ile,MT/ile:Gozo,Gozo,ile,http://mgoz.gov.mt/,wikidata,bloque,403,,2026-12-17
+ile,MU/ile:Rodrigues,Rodrigues,ile,https://govmu.org/EN/Pages/rodrigues.aspx,wikidata,mort,0,,2026-12-17
 ile,PR/ile:Cayo Luis Peña,Reserva Natural Canal Luis Peña,parc,https://www.coralesdelestepr.com/en/reserva-natural-canal-luis-pena,recherche,actif,200,,2026-12-14
 ile,PR/ile:Culebra,Corales del Este de Puerto Rico,parc,https://www.coralesdelestepr.com/en,recherche,actif,200,,2026-12-14
+ile,PT/region:Algarve,Algarve,evenements,https://eventos.visitalgarve.pt/,recherche,actif,200,,2026-12-17
+ile,PT/region:Algarve,Algarve,tourisme,https://visitalgarve.pt/en,recherche,actif,200,,2026-12-17
+ile,PT/region:Açores/ile:Corvo,Corvo,tourisme,https://www.visitazores.com/en,recherche,actif,200,,2026-12-17
+ile,PT/region:Açores/ile:Faial,Faial,tourisme,https://www.visitazores.com/en,recherche,actif,200,,2026-12-17
+ile,PT/region:Açores/ile:Flores,Flores,tourisme,https://www.visitazores.com/en,recherche,actif,200,,2026-12-17
+ile,PT/region:Açores/ile:Graciosa,Graciosa,ile,http://www.cm-graciosa.pt,wikidata,actif,200,,2026-12-17
+ile,PT/region:Açores/ile:Graciosa,Graciosa,tourisme,https://www.visitazores.com/en,recherche,actif,200,,2026-12-17
+ile,PT/region:Açores/ile:Pico,Pico,tourisme,https://www.visitazores.com/en,recherche,actif,200,,2026-12-17
+ile,PT/region:Açores/ile:Santa Maria,Santa Maria,tourisme,https://www.visitazores.com/en,recherche,actif,200,,2026-12-17
+ile,PT/region:Açores/ile:São Jorge,São Jorge,tourisme,https://www.visitazores.com/en,recherche,actif,200,,2026-12-17
+ile,PT/region:Açores/ile:São Miguel,São Miguel,tourisme,https://www.visitazores.com/en,recherche,actif,200,,2026-12-17
+ile,PT/region:Açores/ile:Terceira,Terceira,tourisme,https://www.visitazores.com/en,recherche,actif,200,,2026-12-17
+ile,PT/region:Lisbonne,Lisbonne,evenements,https://www.visitlisboa.com/en/events,recherche,actif,200,,2026-12-17
+ile,PT/region:Lisbonne,Lisbonne,tourisme,https://www.visitlisboa.com/en,recherche,actif,200,,2026-12-17
+ile,PT/region:Madère,Madère,evenements,https://visitmadeira.com/en/whats-on/events/,recherche,actif,200,,2026-12-17
+ile,PT/region:Madère,Madère,tourisme,https://www.visitmadeira.com/en/,recherche,actif,200,,2026-12-17
+ile,PT/region:Région Centre,Région Centre,evenements,https://turismodocentro.pt/agenda/,recherche,actif,200,,2026-12-17
+ile,PT/region:Région Centre,Région Centre,tourisme,https://turismodocentro.pt/en/,recherche,actif,200,,2026-12-17
+ile,PT/region:Région Nord,Région Nord,tourisme,https://www.visitportoandnorth.travel/,recherche,actif,200,,2026-12-17
+ile,SX/ile:Sint Maarten,Sint Maarten,tourisme,https://www.vacationstmaarten.com/,recherche,actif,200,,2026-12-17
 ile,TC/archipel:Caïcos/ile:Providenciales,Providenciales,tourisme,https://www.visitturksandcaicos.com/turks-caicos-islands/providenciales,recherche,actif,200,,2026-12-14
 ile,TC/archipel:Caïcos/ile:South Caicos,South Caicos,tourisme,https://www.visitturksandcaicos.com/turks-caicos-islands/south-caicos,recherche,actif,200,,2026-12-14
 ile,TC/archipel:Turks/ile:Grand Turk,Grand Turk,tourisme,https://www.visitturksandcaicos.com/turks-caicos-islands/grand-turk,recherche,actif,200,,2026-12-14
 ile,TC/archipel:Turks/ile:Salt Cay,Salt Cay,tourisme,https://www.visitturksandcaicos.com/turks-caicos-islands/salt-cay,recherche,actif,200,,2026-12-14
+ile,TR/region:Muğla,Muğla,tourisme,https://mugla.ktb.gov.tr/,recherche,actif,200,,2026-12-17
 ile,TT/ile:Tobago,Tobago House of Assembly,administration,https://www.tha.gov.tt/,recherche,actif,200,,2026-12-14
 ile,TT/ile:Tobago,Tobago House of Assembly – accostage direct,douane,https://www.tha.gov.tt/office-of-the-chief-secretary/tobago-welcomes-back-direct-berthing-of-yachts-after-pandemic-pause/,recherche,actif,200,,2026-12-14
 ile,TT/ile:Tobago,Visit Tobago – événements,evenements,https://visittobago.gov.tt/festivals-events,recherche,actif,200,,2026-12-14
+ile,TT/ile:Tobago,Tobago,tourisme,https://visittobago.gov.tt/,recherche,actif,200,,2026-12-17
 ile,TT/ile:Trinidad,Chaguaramas Development Authority,administration,https://chaguaramas.com/,recherche,actif,200,,2026-12-14
 ile,TT/ile:Trinidad,Visit Trinidad – Yachting,tourisme,https://www.visittrinidad.tt/things-to-do/yachting/,recherche,actif,200,,2026-12-14
 ile,US/region:Floride,Floride,douane,https://www.cbp.gov/travel/pleasure-boats/pleasure-boat-locations/fl,recherche,actif,200,,2026-12-14
@@ -441,6 +667,70 @@ ile,VI/ile:St John,Virgin Islands National Park – compendium,parc,https://www.
 ile,VI/ile:St John,Virgin Islands National Park – marine visitor use,parc,https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm,recherche,actif,200,,2026-12-14
 ile,VI/ile:St John,VI National Park Overnight Mooring (recreation.gov),parc,https://www.recreation.gov/camping/campgrounds/10214380,recherche,actif,200,,2026-12-14
 ile,VI/ile:St Thomas,St. Thomas Yacht Club,evenements,https://stthomasyachtclub.org/,recherche,actif,200,,2026-12-14
+lieu,atlantique-guides/acores/Angra do Heroísmo,Angra do Heroísmo,port,https://portosdosacores.pt/portos/porto-angra-do-heroismo/,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/acores/Horta,Horta,port,https://portosdosacores.pt/marinas/marina-da-horta/,wikidata,actif,200,oui,2026-12-17
+lieu,atlantique-guides/acores/Horta,Horta,port,https://portosdosacores.pt/portos/porto-da-horta/,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/acores/Lajes do Pico,Lajes do Pico,port,https://portosdosacores.pt/portos/porto-das-lajes-do-pico/,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/acores/Ponta Delgada,Ponta Delgada,port,https://portosdosacores.pt/portos/porto-de-ponta-delgada/,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/acores/Praia,Praia,port,https://portosdosacores.pt/portos/porto-da-praia-da-graciosa/,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/acores/Praia da Vitória,Praia da Vitória,port,https://portosdosacores.pt/portos/porto-da-praia-da-vitoria/,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/acores/Velas,Velas,port,https://portosdosacores.pt/portos/porto-das-velas/,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/acores/Vila do Porto,Vila do Porto,port,https://portosdosacores.pt/portos/porto-de-vila-do-porto/,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/angleterre/Cowes,Cowes,port,https://www.cowes.co.uk/,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/angleterre/Dartmouth,Dartmouth,port,https://www.dartharbour.org/,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/angleterre/Dartmouth,Dartmouth,web,https://dartharbour.org/visitors/mooring-locations/dartmouth-and-kingswear,agents,actif,200,oui,2026-12-17
+lieu,atlantique-guides/angleterre/Falmouth,Falmouth,port,https://www.falmouthharbour.co.uk/,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/angleterre/Falmouth,Falmouth,web,https://falmouthharbour.co.uk/?p=6691,agents,actif,200,oui,2026-12-17
+lieu,atlantique-guides/angleterre/Fowey,Fowey,port,https://www.foweyharbour.co.uk/,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/angleterre/Fowey,Fowey,web,https://foweyharbour.co.uk/visitor-facilities/,agents,actif,200,oui,2026-12-17
+lieu,atlantique-guides/angleterre/Plymouth,Plymouth,web,https://www.yachthavens.com/yacht-haven-quay-plymouth/getting-here,agents,actif,200,oui,2026-12-17
+lieu,atlantique-guides/angleterre/Yarmouth,Yarmouth,port,https://www.yarmouth-harbour.co.uk/,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/bretagne/Aber Wrac'h,Aber Wrac'h,port,https://www.landeda.fr/mer-et-ports/ports-zone-de-mouillage-2/,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/bretagne/Brest / Moulin Blanc,Brest / Moulin Blanc,port,https://www.marinasbrest.fr/,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/bretagne/Camaret,Camaret,port,https://www.camaret-sur-mer.fr/fr/ports-et-mer/port-de-plaisance,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/bretagne/Concarneau,Concarneau,port,https://www.port-plaisance-concarneau.fr/,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/bretagne/Le Palais,Le Palais,port,https://www.lepalais.fr/contacts/le-port/,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/bretagne/Lézardrieux,Lézardrieux,port,https://www.port-lezardrieux.fr/,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/bretagne/Perros-Guirec,Perros-Guirec,port,https://www.perros-guirec.com/port-de-plaisance,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/bretagne/Perros-Guirec,Perros-Guirec,web,https://www.perros-guirec.com/app/uploads/perros-guirec/2026/01/Guide-Port-Perros-2026.pdf,agents,a_verifier,200,non,2026-12-17
+lieu,atlantique-guides/bretagne/Port-Tudy,Port-Tudy,port,https://www.groix.fr/?mode=port_plaisance,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/bretagne/Saint-Malo,Saint-Malo,port,https://bretagne.plaisance.bzh/nos-ports/saint-malo/,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/bretagne/Sauzon,Sauzon,port,https://www.sauzon.fr/port.html,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/bretagne/Tréboul,Tréboul,port,https://www.douarnenez.bzh/port-de-plaisance,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/bretagne/Tréboul,Tréboul,web,https://cdt29.media.tourinsoft.eu/upload/Guide-des-ports---Baie-de-Douarnenez--2026.pdf,agents,a_verifier,200,non,2026-12-17
+lieu,atlantique-guides/canaries/Las Palmas,Las Palmas,commune,http://www.laspalmasgc.es,wikidata,actif,200,oui,2026-12-17
+lieu,atlantique-guides/canaries/Puerto Calero,Puerto Calero,commune,http://www.arrecife.es/,wikidata,actif,200,oui,2026-12-17
+lieu,atlantique-guides/canaries/Puerto Calero,Puerto Calero,port,https://www.caleromarinas.com/en/puerto-calero/,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/canaries/Rubicón,Rubicón,port,https://www.marinarubicon.com,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/canaries/San Sebastián,San Sebastián,commune,https://www.sansebastiangomera.org/,wikidata,actif,200,oui,2026-12-17
+lieu,atlantique-guides/canaries/San Sebastián,San Sebastián,port,https://marinalagomera.es,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/canaries/Santa Cruz de Tenerife,Santa Cruz de Tenerife,commune,https://www.santacruzdetenerife.es/,wikidata,actif,200,oui,2026-12-17
+lieu,atlantique-guides/canaries/Santa Cruz de Tenerife,Santa Cruz de Tenerife,port,https://www.puertosdetenerife.org/,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/cap-vert/Mindelo,Mindelo,port,https://www.marinamindelo.cv,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/galice/A Coruña,A Coruña,port,https://www.marinacoruna.es,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/galice/Baiona,Baiona,port,https://marina-baiona.com/,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/galice/Sanxenxo,Sanxenxo,port,https://www.nautasanxenxo.com,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/galice/Vigo,Vigo,port,https://www.apvigo.es,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/irlande/Crosshaven / Cork Harbour,Crosshaven / Cork Harbour,port,https://www.royalcork.com/marina,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/irlande/Crosshaven / Cork Harbour,Crosshaven / Cork Harbour,web,https://afloat.ie/resources/irish-coastal-marinas,agents,bloque,403,non,2026-12-17
+lieu,atlantique-guides/irlande/Dún Laoghaire,Dún Laoghaire,port,https://www.dlmarina.com/,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/irlande/Kinsale,Kinsale,port,https://www.kyc.ie/,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/irlande/Kinsale,Kinsale,web,https://www.pbo.co.uk/marina-guide/visitor-berth-guide-2017/kinsale-yacht-club-marina,agents,actif,200,oui,2026-12-17
+lieu,atlantique-guides/maroc-atlantique/Agadir,Agadir,web,https://skipper.adac.de/en/marinas/marina-agadir,agents,mort,404,oui,2026-12-17
+lieu,atlantique-guides/maroc-atlantique/Casablanca,Casablanca,port,http://www.mtpnet.gov.ma/infrastructure/patrimoine/port/p_CASABLANCA.htm,wikidata,mort,0,non,2026-12-17
+lieu,atlantique-guides/maroc-atlantique/Rabat,Rabat,port,http://www.bouregregmarina.com,wikidata,a_verifier,200,non,2026-12-17
+lieu,atlantique-guides/portugal/Cascais,Cascais,port,https://www.amn.pt/DGAM/Capitanias/Cascais/Paginas/Capitania-do-Porto-de-Cascais.aspx,wikidata,actif,200,oui,2026-12-17
+lieu,atlantique-guides/portugal/Culatra,Culatra,web,https://www.manorhouses.com/ports/culatra.htm,agents,mort,404,non,2026-12-17
+lieu,atlantique-guides/portugal/Figueira da Foz,Figueira da Foz,port,https://portofigueiradafoz.pt/,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/portugal/Lagos,Lagos,port,https://www.marinadelagos.pt/,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/portugal/Leixões,Leixões,port,https://www.apdl.pt/,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/portugal/Leixões,Leixões,web,https://dgrm.pt/en/marinas-e-portos-de-recreio,agents,a_verifier,200,non,2026-12-17
+lieu,atlantique-guides/portugal/Parque das Nações,Parque das Nações,parc,https://informacoeseservicos.lisboa.pt/contactos/diretorio-da-cidade/parque-florestal-de-monsanto,wikidata,bloque,403,oui,2026-12-17
+lieu,atlantique-guides/portugal/Parque das Nações,Parque das Nações,port,https://marinaparquedasnacoes.pt/,wikidata,actif,200,oui,2026-12-17
+lieu,atlantique-guides/portugal/Portimão,Portimão,port,https://marinadeportimao.com/,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/portugal/Portimão,Portimão,web,https://www.marinadeportimao.com/en/,agents,actif,200,oui,2026-12-17
+lieu,atlantique-guides/portugal/Sines,Sines,port,https://www.portodesines.pt/,recherche,actif,200,oui,2026-12-17
+lieu,atlantique-guides/portugal/Vilamoura,Vilamoura,port,https://marinadevilamoura.com/,recherche,actif,200,oui,2026-12-17
 lieu,caraibes-gps/1.01/Dinner Key Marina,Dinner Key Marina,administration,https://miami.gov/Parks-Public-Places/Marinas/Dinner-Key-Marina-Mooring-Facility,agents,actif,200,oui,2026-12-14
 lieu,caraibes-gps/1.01/Dinner Key Marina,Dinner Key Marina,administration,https://www.miami.gov/Parks-Public-Places/Marinas/Marina-Rates,agents,actif,200,oui,2026-12-14
 lieu,caraibes-gps/1.01/Dinner Key Marina,Dinner Key Marina,document,http://archive.miamigov.com/marinas/doc/DKMF%20Diagram%2015OCT09.pdf,documents-ports,verifie,200,non,2026-12-14
@@ -488,11 +778,13 @@ lieu,caraibes-gps/1.05/Marine Stadium Marina,Marine Stadium Marina,document,http
 lieu,caraibes-gps/1.05/Marine Stadium Marina,Marine Stadium Marina,port,https://www.rmimarina.com/about,osm,mort,404,non,2026-12-14
 lieu,caraibes-gps/1.06/Bimini Big Game Club Marina,Bimini Big Game Club Marina,port,https://www.biggameclubbimini.com/,osm,actif,200,oui,2026-12-14
 lieu,caraibes-gps/1.06/Bimini Big Game Club Marina,Bimini Big Game Club Marina,web,https://biggameclubbimini.com/?p=10312,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.08/Old Bahama Bay Marina,Old Bahama Bay Marina,port,https://www.oldbahamabayresorts.com/marina,recherche,actif,200,oui,2026-12-17
 lieu,caraibes-gps/1.08/Old Bahama Bay Marina,Old Bahama Bay Marina,web,https://oldbahamabayresorts.com/marina,agents,actif,200,oui,2026-12-14
 lieu,caraibes-gps/1.08/Old Bahama Bay Marina,Old Bahama Bay Marina,web,https://oldbahamabayresorts.com/marina-rates,agents,actif,200,oui,2026-12-14
 lieu,caraibes-gps/1.09/Port Lucaya Marina,Port Lucaya Marina,port,https://www.grandbahamayachtclub.com/,osm,actif,200,oui,2026-12-14
 lieu,caraibes-gps/1.10/Great Harbour Cay Marina,Great Harbour Cay Marina,port,https://greatharbourcay.com/marina,reservations-ports,verifie,200,oui,2026-12-14
 lieu,caraibes-gps/1.10/Great Harbour Cay Marina,Great Harbour Cay Marina,web,https://greatharbourcay.com/index.html,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.11/Chub Cay Marina,Chub Cay Marina,port,https://chubcay.com,recherche,actif,200,oui,2026-12-17
 lieu,caraibes-gps/1.11/Chub Cay Marina,Chub Cay Marina,web,https://chubcay.com/marina,agents,actif,200,oui,2026-12-14
 lieu,caraibes-gps/1.11/Chub Cay Marina,Chub Cay Marina,web,https://chubcay.com/visit,agents,actif,200,oui,2026-12-14
 lieu,caraibes-gps/1.12/Boat Harbour Marina,Boat Harbour Marina,port,https://www.abacobahamasmarina.com/,reservations-ports,verifie,200,oui,2026-12-14
@@ -506,7 +798,9 @@ lieu,caraibes-gps/1.15/Hope Town Harbour,Hope Town Harbour,port,https://www.hope
 lieu,caraibes-gps/1.15/Hope Town Harbour,Hope Town Harbour,web,https://discoverbahamas.com/directory/best-marinas-in-abaco-full-boaters-guide-to-fees-fuel-approaches-and-docking-article-928.aspx,agents,bloque,403,non,2026-12-14
 lieu,caraibes-gps/1.16/Great Guana Cay,Great Guana Cay,web,https://fodors.fodors.com/world/caribbean/bahamas/the-abacos/things-to-do/sports-activities/great-guana-cay-scuba-diving-169384390,agents,bloque,403,oui,2026-12-14
 lieu,caraibes-gps/1.16/Great Guana Cay,Great Guana Cay,web,https://www.friendsoftheenvironment.org/_files/ugd/04dc81_086bec6c57c3497fb05740b4b0fa3553.pdf,agents,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/1.17/Spanish Cay Marina,Spanish Cay Marina,port,https://www.spanishcay.com,recherche,actif,200,oui,2026-12-17
 lieu,caraibes-gps/1.17/Spanish Cay Marina,Spanish Cay Marina,web,https://www.spanishcay.com/marina.htm,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.17/Walker’s Cay Marina,Walker’s Cay Marina,port,https://www.walkerscay.com,recherche,actif,200,oui,2026-12-17
 lieu,caraibes-gps/1.17/Walker’s Cay Marina,Walker’s Cay Marina,web,https://walkerscay.com/marina,agents,actif,200,oui,2026-12-14
 lieu,caraibes-gps/1.18/Nassau Harbour,Nassau Harbour,port,https://nassaucruiseport.com/,recherche,actif,200,oui,2026-12-14
 lieu,caraibes-gps/1.18/Nassau Harbour,Nassau Harbour,port,https://www.arawakport.com/essential-info/,recherche,actif,200,oui,2026-12-14
@@ -556,8 +850,10 @@ lieu,caraibes-gps/2.07/Marina Cienfuegos,Marina Cienfuegos,tourisme,https://www.
 lieu,caraibes-gps/2.09/Marina Santiago de Cuba,Marina Santiago de Cuba,port,https://www.marinasmarlin.com/marine/reservation,reservations-ports,verifie,200,oui,2026-12-14
 lieu,caraibes-gps/2.10/George Town Harbour,George Town Harbour,document,https://www.caymanport.com/mariners-notice-and-warnings/,documents-ports,verifie,200,oui,2026-12-14
 lieu,caraibes-gps/2.10/George Town Harbour,George Town Harbour,document,https://www.caymanport.com/navigational-aids/,documents-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/2.10/George Town Harbour,George Town Harbour,port,https://www.caymanport.com/,recherche,actif,200,oui,2026-12-17
 lieu,caraibes-gps/2.10/George Town Harbour,George Town Harbour,web,https://gov.ky/en/web/cbc/trade/ocean-vessel,agents,actif,200,oui,2026-12-14
 lieu,caraibes-gps/2.10/Spotts Port Terminal,Spotts Port Terminal,document,https://www.caymanport.com/mariners-notice-and-warnings/,documents-ports,verifie,200,non,2026-12-14
+lieu,caraibes-gps/2.10/Spotts Port Terminal,Spotts Port Terminal,port,https://www.caymanport.com/,recherche,actif,200,oui,2026-12-17
 lieu,caraibes-gps/2.11/Camana Bay,Camana Bay,document,https://www.caymanport.com/mariners-notice-and-warnings/,documents-ports,verifie,200,non,2026-12-14
 lieu,caraibes-gps/2.11/Camana Bay,Camana Bay,web,https://camanabay.com/things-to-do-grand-cayman/the-harbour-watersports,agents,actif,200,oui,2026-12-14
 lieu,caraibes-gps/2.11/Camana Bay,Camana Bay,web,https://www.camanabay.com/media/ldvpvbs0/camana-bay_dock_slip_2025.pdf,agents,a_verifier,200,non,2026-12-14
@@ -565,6 +861,7 @@ lieu,caraibes-gps/2.11/Camana Bay,Camana Bay,web,https://www.camanabay.com/media
 lieu,caraibes-gps/2.11/Stingray City,Stingray City,parc,https://doe.ky/marine/stingrays/,recherche,actif,200,oui,2026-12-14
 lieu,caraibes-gps/2.12/Cayman Brac Port of Entry,Cayman Brac Port of Entry,document,https://www.caymanport.com/mariners-notice-and-warnings/,documents-ports,verifie,200,oui,2026-12-14
 lieu,caraibes-gps/2.12/Cayman Brac Port of Entry,Cayman Brac Port of Entry,document,https://www.caymanport.com/navigational-aids/,documents-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/2.12/Cayman Brac Port of Entry,Cayman Brac Port of Entry,port,https://www.caymanport.com/,recherche,actif,200,oui,2026-12-17
 lieu,caraibes-gps/2.13/Bloody Bay,Bloody Bay,web,https://scubadiverlife.com/bloody-bay-marine-park-little-caymans-biggest-attraction/,agents,bloque,403,non,2026-12-14
 lieu,caraibes-gps/2.14/Errol Flynn Marina,Errol Flynn Marina,web,https://powerandmotoryacht.com/voyaging/errol-flynn-marina-jamaica/,agents,actif,200,oui,2026-12-14
 lieu,caraibes-gps/2.14/Errol Flynn Marina,Errol Flynn Marina,web,https://theculturetrip.com/north-america/caribbean/jamaica/articles/exploring-jamaicas-errol-flynn-marina-through-17-instagrams,agents,mort,0,non,2026-12-14
@@ -663,6 +960,7 @@ lieu,caraibes-gps/2.45/Christiansted Harbor,Christiansted Harbor,web,https://www
 lieu,caraibes-gps/2.45/Christiansted Harbor,Christiansted Harbor,web,https://www.gotostcroix.com/getting-around/moorings-anchoring-sites-on-st-croix/,agents,actif,200,oui,2026-12-14
 lieu,caraibes-gps/2.45/Green Cay Marina,Green Cay Marina,document,https://www.navcen.uscg.gov/local-notices-to-mariners,documents-ports,verifie,200,non,2026-12-14
 lieu,caraibes-gps/2.45/Green Cay Marina,Green Cay Marina,parc,https://www.nps.gov/chri/index.htm,wikidata,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.45/Green Cay Marina,Green Cay Marina,port,https://greencaymarina.com/,recherche,actif,200,oui,2026-12-17
 lieu,caraibes-gps/2.45/Green Cay Marina,Green Cay Marina,web,https://www.gotostcroix.com/boaters-cruisers/green-cay-marina,agents,actif,200,oui,2026-12-14
 lieu,caraibes-gps/2.46/Nanny Cay Marina,Nanny Cay Marina,document,https://nannycay.com/interactive-map/,documents-ports,verifie,200,oui,2026-12-14
 lieu,caraibes-gps/2.46/Nanny Cay Marina,Nanny Cay Marina,document,https://nannycay.com/wp-content/uploads/2026/10/Nanny-cay-marina-entrance-102126.png,documents-ports,verifie,200,non,2026-12-14
@@ -684,6 +982,7 @@ lieu,caraibes-gps/2.50/North Sound (Virgin Gorda),North Sound (Virgin Gorda),web
 lieu,caraibes-gps/2.50/Oil Nut Bay,Oil Nut Bay,web,https://oilnutbay.com/wp-content/uploads/2025/04/ONB_Marina-Rates.pdf,agents,mort,404,,2026-12-14
 lieu,caraibes-gps/2.50/Oil Nut Bay,Oil Nut Bay,web,https://www.oilnutbay.com/marina-village?pop=0,agents,actif,200,,2026-12-14
 lieu,caraibes-gps/2.50/Oil Nut Bay,Oil Nut Bay,web,https://www.oilnutbay.com/onb-luxury-marina-boating-in-the-bvi/,agents,actif,200,,2026-12-14
+lieu,caraibes-gps/2.50/Saba Rock,Saba Rock,port,https://sabarock.com/,recherche,actif,200,oui,2026-12-17
 lieu,caraibes-gps/2.50/Saba Rock,Saba Rock,web,https://sabarock.com/marina-slips-and-moorings,agents,actif,200,oui,2026-12-14
 lieu,caraibes-gps/2.51/Setting Point,Setting Point,web,https://bvipirate.com/NavToAnegada.html,agents,actif,200,oui,2026-12-14
 lieu,caraibes-gps/2.52/The Indians,The Indians,web,https://bvivacation.com/yachts/moorings-anchorage.php,agents,a_verifier,200,non,2026-12-14
@@ -699,6 +998,7 @@ lieu,caraibes-gps/2.54/Scrub Island Marina,Scrub Island Marina,web,https://www.s
 lieu,caraibes-gps/3.01/Road Bay,Road Bay,web,https://theanguillian.com/?p=56615,agents,actif,200,oui,2026-12-14
 lieu,caraibes-gps/3.02/Crocus Bay,Crocus Bay,web,https://theanguillian.com/?p=47830,agents,actif,200,oui,2026-12-14
 lieu,caraibes-gps/3.03/Sandy Island,Sandy Island,web,https://axanewz.com/ecocorner/03081.php,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.04/Blowing Point,Blowing Point,port,https://www.gov.ai/ministry/micuhites-2/anguilla-air-sea-ports-authority,recherche,actif,200,oui,2026-12-17
 lieu,caraibes-gps/3.04/Blowing Point,Blowing Point,web,https://distantshores.ca/news_files/category-anguilla.html,agents,bloque,403,non,2026-12-14
 lieu,caraibes-gps/3.04/Blowing Point,Blowing Point,web,https://www.cruisingearth.com/port-tracker/caribbean/blowing-point-anguilla/,agents,actif,200,oui,2026-12-14
 lieu,caraibes-gps/3.04/Shoal Bay East,Shoal Bay East,web,https://anguillafocus.com/safety-fears-spark-prosecution-warning-for-anguillas-reckless-boat-operators/,agents,actif,200,oui,2026-12-14
@@ -795,6 +1095,7 @@ lieu,caraibes-gps/3.25/Falmouth Harbour Marina,Falmouth Harbour Marina,port,http
 lieu,caraibes-gps/3.25/Falmouth Harbour Marina,Falmouth Harbour Marina,port,https://antigua-marina.com/book-a-berth/,reservations-ports,verifie,200,oui,2026-12-14
 lieu,caraibes-gps/3.25/Falmouth Harbour Marina,Falmouth Harbour Marina,web,https://sailingweek.com/island-guide/marinas,agents,actif,200,oui,2026-12-14
 lieu,caraibes-gps/3.25/Falmouth Harbour Marina,Falmouth Harbour Marina,web,https://www.antigua-marina.com,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.26/Jolly Harbour Marina,Jolly Harbour Marina,port,https://www.jollyharbourmarina.com,recherche,actif,200,oui,2026-12-17
 lieu,caraibes-gps/3.26/Jolly Harbour Marina,Jolly Harbour Marina,web,https://sailingweek.com/island-guide/marinas,agents,actif,200,oui,2026-12-14
 lieu,caraibes-gps/3.27/Heritage Quay,Antigua & Barbuda Port Authority,port,https://anuport.com/,recherche,actif,200,oui,2026-12-14
 lieu,caraibes-gps/3.27/Heritage Quay,Heritage Quay,web,https://antiguanice.com/page.php?page=40,agents,bloque,403,non,2026-12-14
@@ -838,6 +1139,7 @@ lieu,caraibes-gps/4.09/Pebbles Beach,Pebbles Beach,plongee,https://freedivingbar
 lieu,caraibes-gps/4.09/Pebbles Beach,Pebbles Beach,plongee,https://www.divebarbadosblue.com/,osm,a_verifier,200,non,2026-12-14
 lieu,caraibes-gps/4.09/Pebbles Beach,Pebbles Beach,web,https://www.barbados.org/pebbles-beach-barbados.htm,agents,actif,200,oui,2026-12-14
 lieu,caraibes-gps/4.10/Port St Charles Marina,Port St Charles Marina,document,https://www.portstcharles.com/sites/default/files/file-attachments/psc-entrance.pdf,documents-ports,verifie,200,non,2026-12-14
+lieu,caraibes-gps/4.10/Port St Charles Marina,Port St Charles Marina,port,https://www.portstcharles.com,recherche,actif,200,oui,2026-12-17
 lieu,caraibes-gps/4.10/Port St Charles Marina,Port St Charles Marina,web,https://www.barbadospocketguide.com/component/content/article/1255-port-st-charles.html,agents,actif,200,oui,2026-12-14
 lieu,caraibes-gps/4.11/Paynes Bay,Paynes Bay,parc,http://www.nccbarbados.gov.bb/queens-park,wikidata,mort,0,non,2026-12-14
 lieu,caraibes-gps/4.11/Paynes Bay,Paynes Bay,web,https://barbados.org/bcpaynesbay.htm,agents,actif,200,oui,2026-12-14
@@ -858,6 +1160,7 @@ lieu,caraibes-gps/4.24/Le Phare Bleu Marina,Le Phare Bleu Marina,web,http://www.
 lieu,caraibes-gps/4.25/Saint David’s Harbour,Saint David’s Harbour,port,https://grenadamarine.com/,recherche,actif,200,oui,2026-12-14
 lieu,caraibes-gps/4.25/Saint David’s Harbour,Saint David’s Harbour,port,https://grenadaports.com/index.php/ports-of-entry/port-of-st-davids,recherche,actif,200,oui,2026-12-14
 lieu,caraibes-gps/4.26/Chaguaramas Bay,Chaguaramas Development Authority,administration,https://chaguaramas.com/,recherche,actif,200,oui,2026-12-14
+lieu,caraibes-gps/4.26/Coral Cove Marina,Coral Cove Marina,port,https://coralcovemarinatt.com/,recherche,actif,200,oui,2026-12-17
 lieu,caraibes-gps/4.26/CrewsInn Marina,CrewsInn Marina,web,https://form.jotform.com/242955028587064,agents,a_verifier,200,non,2026-12-14
 lieu,caraibes-gps/4.26/CrewsInn Marina,CrewsInn Marina,web,https://www.crewsinn.com/our-marina/,agents,actif,200,oui,2026-12-14
 lieu,caraibes-gps/4.27/Chacachacare,Chacachacare,web,https://justalittlefurther.com/just-a-little-further/north-america/unwinding-at-chacachacare-island,agents,actif,200,oui,2026-12-14
@@ -1170,6 +1473,254 @@ lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlet Madame / Pointe La R
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlets Oscar et Thierry / Baignoire de Joséphine,Îlets Oscar et Thierry / Baignoire de Joséphine,commune,https://www.ville-francois.fr/,wikidata,actif,200,non,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlets Oscar et Thierry / Baignoire de Joséphine,Îlets Oscar et Thierry / Baignoire de Joséphine,mer,https://www.dm.martinique.developpement-durable.gouv.fr/interdiction-d-organisation-d-evenement-sur-les-a772.html,recherche,actif,200,oui,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlets Oscar et Thierry / Baignoire de Joséphine,Îlets Oscar et Thierry / Baignoire de Joséphine,mer,https://www.dm.martinique.developpement-durable.gouv.fr/reglementation-des-usages-au-sein-du-perimetre-du-a552.html,recherche,actif,200,oui,2026-12-14
+lieu,mediterranee-guides/albanie/Himarë port,Himarë port,commune,http://www.himara.gov.al/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/albanie/Ksamil,Ksamil,parc,http://akzm.gov.al/?option=com_k2&view=item&id=114%3Anational-park-of-butrinti&Itemid=435&lang=us,wikidata,mort,404,non,2026-12-17
+lieu,mediterranee-guides/albanie/Porto Palermo,Porto Palermo,commune,http://www.himara.gov.al/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/albanie/Sarandë port,Sarandë port,commune,http://bashkiasarande.gov.al/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/albanie/Vlorë port,Vlorë port,commune,https://vlora.gov.al,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/albanie/Vlorë port,Vlorë port,port,http://www.portivlore.com,wikidata,mort,0,non,2026-12-17
+lieu,mediterranee-guides/baleares/Botafoc,Botafoc,commune,https://www.eivissa.es/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/baleares/Botafoc,Botafoc,port,https://www.portsdebalears.com/es/eivissa,recherche,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/baleares/Ciutadella,Ciutadella,commune,http://www.ajciutadella.org/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/baleares/Ciutadella,Ciutadella,port,https://www.cnciutadella.com,recherche,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/baleares/Fornells,Fornells,commune,http://www.aj-esmercadal.org/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/baleares/La Savina,La Savina,commune,http://consellformentera.com/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/baleares/La Savina,La Savina,parc,http://www.caib.es/sites/espaisnaturalsprotegits/ca/parc_natural_de_ses_salines_deivissa_i_formentera-21765/,wikidata,mort,404,non,2026-12-17
+lieu,mediterranee-guides/baleares/La Savina,La Savina,port,https://www.portsdebalears.com/es/la-savina,recherche,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/baleares/Maó,Maó,commune,http://www.aj-escastell.org/,wikidata,actif,200,,2026-12-17
+lieu,mediterranee-guides/baleares/Maó,Maó,port,https://www.portsdebalears.com/es/mao,recherche,actif,200,,2026-12-17
+lieu,mediterranee-guides/baleares/Palma,Palma,commune,https://www.palma.es/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/baleares/Palma,Palma,port,https://www.portsdebalears.com/es/palma,recherche,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/baleares/Pollença,Pollença,commune,http://www.alcudia.net/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/baleares/Pollença,Pollença,port,https://rcnpp.club,recherche,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/baleares/Port d'Andratx,Port d'Andratx,commune,http://www.andratx.es/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/baleares/Port d'Andratx,Port d'Andratx,port,https://www.cvpa.es,recherche,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/baleares/Port de Sóller,Port de Sóller,commune,https://ajsoller.net,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/baleares/S'Espalmador,S'Espalmador,parc,http://www.caib.es/sites/espaisnaturalsprotegits/ca/parc_natural_de_ses_salines_deivissa_i_formentera-21765/,wikidata,mort,404,non,2026-12-17
+lieu,mediterranee-guides/baleares/Sant Antoni,Sant Antoni,commune,http://www.santantoni.net/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/baleares/Sant Antoni,Sant Antoni,port,https://www.esnautic.com/en/,recherche,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/chypre/Agia Triada fishing shelter,Agia Triada fishing shelter,commune,http://www.paralimni.org.cy,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/chypre/Agios Georgios Pegeias fishing shelter,Agios Georgios Pegeias fishing shelter,commune,https://pegeiamunicipality.com/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/chypre/Ayia Napa Marina,Ayia Napa Marina,commune,http://www.agianapa.org.cy,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/chypre/Ayia Napa fishing shelter,Ayia Napa fishing shelter,commune,http://www.agianapa.org.cy,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/chypre/Cape Greco — Blue Lagoon,Cape Greco — Blue Lagoon,commune,http://www.agianapa.org.cy,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/chypre/Coral Bay,Coral Bay,commune,https://pegeiamunicipality.com/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/chypre/Fig Tree Bay,Fig Tree Bay,commune,http://www.agianapa.org.cy,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/chypre/Konnos Bay,Konnos Bay,commune,http://www.agianapa.org.cy,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/chypre/Larnaca Marina,Larnaca Marina,commune,http://www.larnaka.org.cy,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/chypre/Larnaca fishing shelter,Larnaca fishing shelter,commune,http://www.larnaka.org.cy,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/chypre/Latchi Harbour,Latchi Harbour,commune,https://www.polis.org.cy/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/chypre/Limassol Marina,Limassol Marina,commune,http://www.limassolmunicipal.com.cy/,wikidata,mort,0,non,2026-12-17
+lieu,mediterranee-guides/chypre/Limassol Old Port,Limassol Old Port,commune,http://www.limassolmunicipal.com.cy/,wikidata,mort,0,non,2026-12-17
+lieu,mediterranee-guides/chypre/Nissi Bay,Nissi Bay,commune,http://www.agianapa.org.cy,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/chypre/Paphos Harbour,Paphos Harbour,commune,http://www.pafos.org.cy,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/chypre/Paralimni fishing shelter,Paralimni fishing shelter,commune,http://www.paralimni.org.cy,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/chypre/Potamos Liopetriou fishing shelter,Potamos Liopetriou fishing shelter,commune,https://www.sotira.org.cy,wikidata,mort,0,non,2026-12-17
+lieu,mediterranee-guides/chypre/Saint Raphael Marina,Saint Raphael Marina,commune,http://www.yermasoyia.org,wikidata,mort,0,non,2026-12-17
+lieu,mediterranee-guides/corse/Port Tino Rossi (Ajaccio),Port Tino Rossi (Ajaccio),port,https://ajaccio-tinorossi-port.cci.corsica/,recherche,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/corse/Port Xavier Colonna,Port Xavier Colonna,port,https://www.calvi-marina.corsica/,recherche,a_verifier,200,non,2026-12-17
+lieu,mediterranee-guides/corse/Port de Cargèse,Port de Cargèse,port,https://www.cargese.corsica/le-port,recherche,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/corse/Port de Macinaggio,Port de Macinaggio,port,https://portmacinaggio.com/,recherche,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/corse/Port de Plaisance de Bonifacio,Port de Plaisance de Bonifacio,port,https://www.bonifacio-marina.corsica/,recherche,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/corse/Port de Plaisance de Porto-Vecchio,Port de Plaisance de Porto-Vecchio,port,https://marina.portivechju.corsica/,recherche,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/corse/Port de Plaisance de Propriano,Port de Plaisance de Propriano,port,https://www.port-de-propriano.com/,recherche,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/corse/Port de Solenzara,Port de Solenzara,port,https://www.portdesolenzara.com/,recherche,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/crete/Agia Roumeli ferry pier,Agia Roumeli ferry pier,parc,https://www.samaria.gr,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/crete/Arvi harbour,Arvi harbour,commune,https://viannos.gov.gr/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/crete/Chania — Nea Chora fishing harbour,Chania — Nea Chora fishing harbour,commune,https://opencouncil.chania.gr,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/crete/Chania — Venetian harbour marina,Chania — Venetian harbour marina,commune,https://opencouncil.chania.gr,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/crete/Falasarna harbour,Falasarna harbour,commune,https://www.kissamos.gr/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/crete/Finikas Bay,Finikas Bay,commune,https://sfakia.gov.gr/el,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/crete/Gavdos — Karave port,Gavdos — Karave port,commune,https://gavdos.gr/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/crete/Gavdos — Sarakiniko bay,Gavdos — Sarakiniko bay,commune,https://gavdos.gr/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/crete/Georgioupoli — Almyros river mouth,Georgioupoli — Almyros river mouth,commune,https://apokoronas.gov.gr/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/crete/Heraklion — Venetian harbour,Heraklion — Venetian harbour,commune,https://www.heraklion.gr/,wikidata,mort,0,non,2026-12-17
+lieu,mediterranee-guides/crete/Hersonissos harbour,Hersonissos harbour,commune,http://www.hersonissos.gr,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/crete/Ierapetra harbour,Ierapetra harbour,commune,https://dimos-ierapetras.gr,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/crete/Kalyves harbour,Kalyves harbour,commune,https://apokoronas.gov.gr/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/crete/Kissamos — Kavonisi port,Kissamos — Kavonisi port,commune,https://www.kissamos.gr/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/crete/Kolymvari harbour,Kolymvari harbour,commune,http://www.chania.gr/dimoishow.jsp?lang=en&id=15,wikidata,actif,301,non,2026-12-17
+lieu,mediterranee-guides/crete/Loutro,Loutro,commune,https://sfakia.gov.gr/el,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/crete/Paleochora harbour,Paleochora harbour,commune,http://www.paleochora.gr,wikidata,mort,500,non,2026-12-17
+lieu,mediterranee-guides/crete/Plakias new harbour,Plakias new harbour,commune,http://www.finikas.gr,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/crete/Rethymno marina,Rethymno marina,commune,http://www.rethymno.gr,wikidata,actif,301,non,2026-12-17
+lieu,mediterranee-guides/crete/Rethymno — Venetian (old) harbour,Rethymno — Venetian (old) harbour,commune,http://www.rethymno.gr,wikidata,mort,0,non,2026-12-17
+lieu,mediterranee-guides/crete/Sitia marina,Sitia marina,commune,https://sitia.gr/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/crete/Souda port,Souda port,commune,https://opencouncil.chania.gr,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/cyclades/Adamas port,Adamas port,commune,https://milos.gr/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/cyclades/Antiparos port,Antiparos port,commune,https://antiparos.gr/,wikidata,bloque,403,oui,2026-12-17
+lieu,mediterranee-guides/cyclades/Despotiko,Despotiko,commune,https://antiparos.gr/,wikidata,bloque,403,non,2026-12-17
+lieu,mediterranee-guides/cyclades/Ios port,Ios port,commune,https://www.ios.gr/,wikidata,actif,200,,2026-12-17
+lieu,mediterranee-guides/cyclades/Kamares port,Kamares port,commune,https://dimos.sifnos.gr/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/cyclades/Karavostasis port,Karavostasis port,commune,https://www.folegandros.gov.gr/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/cyclades/Katapola port,Katapola port,commune,https://dimos.amorgos.gr/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/cyclades/Livadi port,Livadi port,commune,https://serifos.gr/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/cyclades/Loutra harbour,Loutra harbour,commune,https://www.kythnos.gr/δήμος-κύθνου/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/cyclades/Mykonos Marina,Mykonos Marina,commune,https://mykonos.gr/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/cyclades/Mykonos Marina,Mykonos Marina,port,https://mykonosports.gr/service/new-port/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/cyclades/Naxos port,Naxos port,commune,https://e-naxos.eu/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/cyclades/Parikia port,Parikia port,commune,http://dimos.paros.gr/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/cyclades/Tinos port,Tinos port,commune,http://www.dimostinou.eu/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/cyclades/Vourkari,Vourkari,commune,https://kea.gr/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/dodecanese/Gialos harbour,Gialos harbour,commune,https://www.symi.gr/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/dodecanese/Kasos — Fry harbour,Kasos — Fry harbour,commune,http://kasos.gr/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/dodecanese/Kastellorizo harbour,Kastellorizo harbour,commune,https://www.kastellorizo.online/,wikidata,mort,0,non,2026-12-17
+lieu,mediterranee-guides/dodecanese/Lakki harbour,Lakki harbour,commune,https://www.leros.gr/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/dodecanese/Lipsi port,Lipsi port,commune,http://www.lipsi.gov.gr/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/dodecanese/Livadia port,Livadia port,commune,https://www.tilos.gr/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/dodecanese/Pali harbour,Pali harbour,commune,https://www.nisyros.gr/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/dodecanese/Panormitis bay,Panormitis bay,commune,https://www.symi.gr/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/dodecanese/Pothia port,Pothia port,commune,https://www.kalymnos.gov.gr/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/dodecanese/Skala port,Skala port,commune,https://patmos.gov.gr/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/dodecanese/Skala port (Astypalaia),Skala port (Astypalaia),commune,https://www.astypalaia.gr/ο-δημοσ/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/espagne-mediterraneenne/Almerimar,Almerimar,port,https://almerimarpuerto.com,recherche,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/espagne-mediterraneenne/Barcelone,Barcelone,port,https://www.marinaportvell.com,recherche,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/espagne-mediterraneenne/Cartagena,Cartagena,commune,http://www.cartagena.es,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/espagne-mediterraneenne/Cartagena,Cartagena,port,https://www.clubregatascartagena.es,recherche,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/espagne-mediterraneenne/Dénia,Dénia,commune,http://www.denia.es,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/espagne-mediterraneenne/Dénia,Dénia,port,https://www.marinadedenia.com,recherche,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/espagne-mediterraneenne/Marina de las Dunas,Marina de las Dunas,commune,http://ayto.sanpedrodelpinatar.es/,wikidata,mort,0,non,2026-12-17
+lieu,mediterranee-guides/espagne-mediterraneenne/Marina de las Dunas,Marina de las Dunas,port,https://www.marinadelasdunas.es,recherche,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/espagne-mediterraneenne/Málaga,Málaga,commune,http://www.malaga.eu/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/espagne-mediterraneenne/Málaga,Málaga,port,http://www.puertomalaga.com,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/espagne-mediterraneenne/Valence,Valence,commune,https://www.valencia.es/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/golfe-saronique/Aegina port,Aegina port,commune,http://www.aegina.gr/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/golfe-saronique/Alimos Marina,Alimos Marina,commune,https://palaiofaliro.gr/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/golfe-saronique/Flisvos Marina,Flisvos Marina,commune,https://palaiofaliro.gr/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/golfe-saronique/Moni island,Moni island,commune,http://www.aegina.gr/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/golfe-saronique/Olympic Marine Lavrio,Olympic Marine Lavrio,commune,https://www.lavreotiki.gr/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/golfe-saronique/Olympic Marine Lavrio,Olympic Marine Lavrio,parc,http://www.visitgreece.gr/en/nature/forests/sounio_national_park,wikidata,mort,404,oui,2026-12-17
+lieu,mediterranee-guides/golfe-saronique/Perdika harbour,Perdika harbour,commune,http://www.aegina.gr/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/golfe-saronique/Poros harbour,Poros harbour,commune,https://poros.gr/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/golfe-saronique/Russian Bay,Russian Bay,commune,https://poros.gr/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/golfe-saronique/Spetses Old Harbour,Spetses Old Harbour,commune,https://spetses.gov.gr/hm-eimai-dimotis/,wikidata,mort,404,oui,2026-12-17
+lieu,mediterranee-guides/iles-ioniennes/Abelike bay,Abelike bay,commune,https://meganisi.gov.gr/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/iles-ioniennes/Agia Efimia harbour,Agia Efimia harbour,commune,https://www.sami.gov.gr/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/iles-ioniennes/Agios Stefanos bay,Agios Stefanos bay,parc,http://akzm.gov.al/?option=com_k2&view=item&id=114%3Anational-park-of-butrinti&Itemid=435&lang=us,wikidata,mort,404,non,2026-12-17
+lieu,mediterranee-guides/iles-ioniennes/Argostoli port,Argostoli port,commune,https://www.kefallonia.gov.gr/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/iles-ioniennes/Frikes harbour,Frikes harbour,commune,https://ithaki.gr/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/iles-ioniennes/Gaios harbour,Gaios harbour,commune,http://www.paxi.gr,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/iles-ioniennes/Gouvia Marina,Gouvia Marina,commune,https://corfu.gr/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/iles-ioniennes/Kalami bay,Kalami bay,parc,http://akzm.gov.al/?option=com_k2&view=item&id=114%3Anational-park-of-butrinti&Itemid=435&lang=us,wikidata,mort,404,non,2026-12-17
+lieu,mediterranee-guides/iles-ioniennes/Kassiopi harbour,Kassiopi harbour,parc,http://akzm.gov.al/?option=com_k2&view=item&id=114%3Anational-park-of-butrinti&Itemid=435&lang=us,wikidata,mort,404,non,2026-12-17
+lieu,mediterranee-guides/iles-ioniennes/Kioni harbour,Kioni harbour,commune,https://ithaki.gr/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/iles-ioniennes/Lakka bay,Lakka bay,commune,http://www.paxi.gr,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/iles-ioniennes/Loggos harbour,Loggos harbour,commune,http://www.paxi.gr,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/iles-ioniennes/Nidri harbour,Nidri harbour,commune,https://lefkada.gov.gr/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/iles-ioniennes/Sami port,Sami port,commune,https://www.sami.gov.gr/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/iles-ioniennes/Spilia harbour,Spilia harbour,commune,https://meganisi.gov.gr/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/iles-ioniennes/Syvota harbour (Lefkada),Syvota harbour (Lefkada),commune,https://meganisi.gov.gr/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/iles-ioniennes/Vathy harbour,Vathy harbour,commune,https://meganisi.gov.gr/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/iles-ioniennes/Vathy harbour (Ithaca),Vathy harbour (Ithaca),commune,https://ithaki.gr/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/iles-ioniennes/Vliho bay,Vliho bay,commune,https://lefkada.gov.gr/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/iles-ioniennes/Voutoumi bay,Voutoumi bay,commune,http://www.paxi.gr,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/iles-ioniennes/Zakynthos port,Zakynthos port,parc,http://www.nmp-zak.org,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/italie-tyrrhenienne/Ischia Porto,Ischia Porto,commune,https://www.comune.ischia.na.it/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/italie-tyrrhenienne/Ischia Porto,Ischia Porto,parc,http://www.nettunoamp.it,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/italie-tyrrhenienne/Marina Grande di Capri,Marina Grande di Capri,commune,https://www.cittadicapri.it,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/italie-tyrrhenienne/Marina Grande di Capri,Marina Grande di Capri,parc,http://www.puntacampanella.org,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/italie-tyrrhenienne/Marina Grande di Capri,Marina Grande di Capri,port,https://www.portoturisticodicapri.com/,recherche,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/italie-tyrrhenienne/Marina di Procida,Marina di Procida,commune,https://www.comune.procida.na.it/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/italie-tyrrhenienne/Marina di Procida,Marina di Procida,parc,http://www.areamarinaprotettabaia.eu,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/italie-tyrrhenienne/Marina di Procida,Marina di Procida,parc,http://www.parcodeicampiflegrei.it,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/italie-tyrrhenienne/Marina di Procida,Marina di Procida,parc,https://www.parcosommersobaia.beniculturali.it/it/home,wikidata,mort,0,non,2026-12-17
+lieu,mediterranee-guides/italie-tyrrhenienne/Porto di Amalfi,Porto di Amalfi,commune,https://comune.amalfi.sa.it,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/italie-tyrrhenienne/Porto di Amalfi,Porto di Amalfi,parc,https://www.lavalledelleferriere.com/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/italie-tyrrhenienne/Porto di Capraia,Porto di Capraia,port,https://www.portodicapraia.it/,recherche,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/italie-tyrrhenienne/Porto di Ponza / Frontone,Porto di Ponza / Frontone,commune,http://www.comune.ponza.lt.it,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/italie-tyrrhenienne/Ventotene,Ventotene,commune,http://www.comune.ventotene.lt.it,wikidata,mort,0,non,2026-12-17
+lieu,mediterranee-guides/italie-tyrrhenienne/Ventotene,Ventotene,parc,http://www.parks.it/riserva.marina.ventotene/index.html,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/malte/Anchor Bay,Anchor Bay,commune,https://sanpawlilbaharlc.gov.mt/,wikidata,bloque,403,non,2026-12-17
+lieu,mediterranee-guides/malte/Anchor Bay,Anchor Bay,parc,http://birdlifemalta.org/reserves/ghadira/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/malte/Anchor Bay,Anchor Bay,parc,http://birdlifemalta.org/reserves/is%E2%80%90simar/,wikidata,mort,404,non,2026-12-17
+lieu,mediterranee-guides/malte/Armier Bay,Armier Bay,commune,https://sanpawlilbaharlc.gov.mt/,wikidata,bloque,403,non,2026-12-17
+lieu,mediterranee-guides/malte/Armier Bay,Armier Bay,parc,http://birdlifemalta.org/reserves/ghadira/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/malte/Armier Bay,Armier Bay,parc,http://birdlifemalta.org/reserves/is%E2%80%90simar/,wikidata,mort,404,non,2026-12-17
+lieu,mediterranee-guides/malte/Blue Lagoon,Blue Lagoon,commune,http://www.ghajnsielem.com/,wikidata,mort,500,non,2026-12-17
+lieu,mediterranee-guides/malte/Blue Lagoon,Blue Lagoon,parc,http://birdlifemalta.org/reserves/ghadira/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/malte/Blue Lagoon,Blue Lagoon,parc,http://birdlifemalta.org/reserves/is%E2%80%90simar/,wikidata,mort,404,oui,2026-12-17
+lieu,mediterranee-guides/malte/Dwejra,Dwejra,commune,http://www.sanlawrenz.gov.mt,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/malte/Golden Bay,Golden Bay,commune,https://sanpawlilbaharlc.gov.mt/,wikidata,bloque,403,non,2026-12-17
+lieu,mediterranee-guides/malte/Golden Bay,Golden Bay,parc,http://birdlifemalta.org/reserves/ghadira/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/malte/Golden Bay,Golden Bay,parc,http://birdlifemalta.org/reserves/is%E2%80%90simar/,wikidata,mort,404,non,2026-12-17
+lieu,mediterranee-guides/malte/Grand Harbour Marina,Grand Harbour Marina,commune,https://localgovernmentdivisioncms.gov.mt/en/lc/Paola/Pages/default.aspx,wikidata,mort,0,,2026-12-17
+lieu,mediterranee-guides/malte/Grand Harbour Marina,Grand Harbour Marina,parc,http://www.mediterraneopark.com/,wikidata,mort,404,,2026-12-17
+lieu,mediterranee-guides/malte/Kalkara — Marina,Kalkara — Marina,commune,https://localgovernmentdivisioncms.gov.mt/en/lc/Xghajra/Pages/default.aspx,wikidata,mort,0,non,2026-12-17
+lieu,mediterranee-guides/malte/Kalkara — Marina,Kalkara — Marina,parc,http://www.mediterraneopark.com/,wikidata,mort,404,non,2026-12-17
+lieu,mediterranee-guides/malte/Manoel Island — Marina,Manoel Island — Marina,commune,http://www.taxbiex.com/,wikidata,bloque,403,non,2026-12-17
+lieu,mediterranee-guides/malte/Manoel Island — Marina,Manoel Island — Marina,parc,http://www.mediterraneopark.com/,wikidata,mort,404,non,2026-12-17
+lieu,mediterranee-guides/malte/Marsalforn,Marsalforn,commune,http://www.ghasri.com/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/malte/Marsaskala,Marsaskala,commune,https://localgovernmentdivisioncms.gov.mt/en/lc/Xghajra/Pages/default.aspx,wikidata,mort,0,non,2026-12-17
+lieu,mediterranee-guides/malte/Marsaxlokk,Marsaxlokk,commune,http://santalucija.gov.mt/,wikidata,mort,404,non,2026-12-17
+lieu,mediterranee-guides/malte/Mellieħa Bay — Għadira,Mellieħa Bay — Għadira,commune,https://sanpawlilbaharlc.gov.mt/,wikidata,bloque,403,non,2026-12-17
+lieu,mediterranee-guides/malte/Mellieħa Bay — Għadira,Mellieħa Bay — Għadira,parc,http://birdlifemalta.org/reserves/ghadira/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/malte/Mellieħa Bay — Għadira,Mellieħa Bay — Għadira,parc,http://birdlifemalta.org/reserves/is%E2%80%90simar/,wikidata,mort,404,oui,2026-12-17
+lieu,mediterranee-guides/malte/Mellieħa Bay — Għadira,Mellieħa Bay — Għadira,parc,http://www.mediterraneopark.com/,wikidata,mort,404,non,2026-12-17
+lieu,mediterranee-guides/malte/Msida & Ta' Xbiex — Marina,Msida & Ta' Xbiex — Marina,commune,http://www.taxbiex.com/,wikidata,bloque,403,oui,2026-12-17
+lieu,mediterranee-guides/malte/Msida & Ta' Xbiex — Marina,Msida & Ta' Xbiex — Marina,parc,http://www.mediterraneopark.com/,wikidata,mort,404,non,2026-12-17
+lieu,mediterranee-guides/malte/Mġarr ix-Xini,Mġarr ix-Xini,commune,http://www.ghajnsielem.com/,wikidata,mort,500,non,2026-12-17
+lieu,mediterranee-guides/malte/Mġarr ix-Xini,Mġarr ix-Xini,parc,http://birdlifemalta.org/reserves/ghadira/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/malte/Mġarr — Marina,Mġarr — Marina,commune,http://www.ghajnsielem.com/,wikidata,mort,500,non,2026-12-17
+lieu,mediterranee-guides/malte/Mġarr — Marina,Mġarr — Marina,parc,http://birdlifemalta.org/reserves/ghadira/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/malte/Paradise Bay,Paradise Bay,commune,http://www.ghajnsielem.com/,wikidata,mort,500,non,2026-12-17
+lieu,mediterranee-guides/malte/Paradise Bay,Paradise Bay,parc,http://birdlifemalta.org/reserves/ghadira/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/malte/Paradise Bay,Paradise Bay,parc,http://birdlifemalta.org/reserves/is%E2%80%90simar/,wikidata,mort,404,non,2026-12-17
+lieu,mediterranee-guides/malte/Portomaso — Marina,Portomaso — Marina,commune,http://www.swieqi.gov.mt/,wikidata,mort,0,non,2026-12-17
+lieu,mediterranee-guides/malte/Portomaso — Marina,Portomaso — Marina,parc,http://www.mediterraneopark.com/,wikidata,mort,404,non,2026-12-17
+lieu,mediterranee-guides/malte/Ramla Bay,Ramla Bay,commune,http://www.ghajnsielem.com/,wikidata,mort,500,non,2026-12-17
+lieu,mediterranee-guides/malte/San Niklaw Bay,San Niklaw Bay,commune,http://www.ghajnsielem.com/,wikidata,mort,500,non,2026-12-17
+lieu,mediterranee-guides/malte/San Niklaw Bay,San Niklaw Bay,parc,http://birdlifemalta.org/reserves/ghadira/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/malte/San Niklaw Bay,San Niklaw Bay,parc,http://birdlifemalta.org/reserves/is%E2%80%90simar/,wikidata,mort,404,non,2026-12-17
+lieu,mediterranee-guides/malte/Santa Maria Bay,Santa Maria Bay,commune,http://www.ghajnsielem.com/,wikidata,mort,500,non,2026-12-17
+lieu,mediterranee-guides/malte/Santa Maria Bay,Santa Maria Bay,parc,http://birdlifemalta.org/reserves/ghadira/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/malte/Santa Maria Bay,Santa Maria Bay,parc,http://birdlifemalta.org/reserves/is%E2%80%90simar/,wikidata,mort,404,non,2026-12-17
+lieu,mediterranee-guides/malte/St George's Bay,St George's Bay,commune,https://pembrokelc.gov.mt/,wikidata,bloque,403,non,2026-12-17
+lieu,mediterranee-guides/malte/St George's Bay,St George's Bay,parc,http://birdlifemalta.org/reserves/is%E2%80%90simar/,wikidata,mort,404,non,2026-12-17
+lieu,mediterranee-guides/malte/St George's Bay,St George's Bay,parc,http://www.mediterraneopark.com/,wikidata,mort,404,non,2026-12-17
+lieu,mediterranee-guides/malte/St Paul's Bay — Mistra,St Paul's Bay — Mistra,commune,https://sanpawlilbaharlc.gov.mt/,wikidata,bloque,403,non,2026-12-17
+lieu,mediterranee-guides/malte/St Paul's Bay — Mistra,St Paul's Bay — Mistra,parc,http://birdlifemalta.org/reserves/ghadira/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/malte/St Paul's Bay — Mistra,St Paul's Bay — Mistra,parc,http://birdlifemalta.org/reserves/is%E2%80%90simar/,wikidata,mort,404,non,2026-12-17
+lieu,mediterranee-guides/malte/St Paul's Bay — Mistra,St Paul's Bay — Mistra,parc,http://www.mediterraneopark.com/,wikidata,mort,404,non,2026-12-17
+lieu,mediterranee-guides/malte/St Thomas Bay,St Thomas Bay,commune,https://localgovernmentdivisioncms.gov.mt/en/lc/Xghajra/Pages/default.aspx,wikidata,mort,0,non,2026-12-17
+lieu,mediterranee-guides/malte/Xlendi,Xlendi,commune,http://lc.gov.mt/Page.aspx?catid=40&pid=184&lid=1,wikidata,bloque,403,non,2026-12-17
+lieu,mediterranee-guides/malte/Ġnejna Bay,Ġnejna Bay,commune,https://mtarfalc.gov.mt/,wikidata,bloque,403,non,2026-12-17
+lieu,mediterranee-guides/malte/Ġnejna Bay,Ġnejna Bay,parc,http://birdlifemalta.org/reserves/ghadira/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/malte/Ġnejna Bay,Ġnejna Bay,parc,http://birdlifemalta.org/reserves/is%E2%80%90simar/,wikidata,mort,404,non,2026-12-17
+lieu,mediterranee-guides/peloponnese/Ermioni harbour,Ermioni harbour,commune,https://ermionida.gr/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/peloponnese/Nafplio port,Nafplio port,commune,https://nafplio.gr/en/,wikidata,bloque,403,oui,2026-12-17
+lieu,mediterranee-guides/peloponnese/Plaka harbour,Plaka harbour,commune,http://www.notiakynouria.gov.gr/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/peloponnese/Porto Heli,Porto Heli,commune,https://ermionida.gr/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/peloponnese/Pylos harbour,Pylos harbour,commune,https://pylos-nestor.gr/,wikidata,bloque,403,non,2026-12-17
+lieu,mediterranee-guides/provence-cote-d-azur/Port Vauban (Antibes),Port Vauban (Antibes),port,https://www.leportvauban.com/,recherche,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/provence-cote-d-azur/Port d'Hyères (Port Saint-Pierre),Port d'Hyères (Port Saint-Pierre),port,https://www.portshyeres.fr/,recherche,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/provence-cote-d-azur/Port de Cassis,Port de Cassis,port,https://www.portdecassis.com/,recherche,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/provence-cote-d-azur/Port de Saint-Tropez,Port de Saint-Tropez,port,https://www.portsainttropez.com/,recherche,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/provence-cote-d-azur/Vieux-Port de Marseille,Vieux-Port de Marseille,port,https://ampmetropole.fr/missions/amenagement-du-territoire-et-urbanisme/ports-de-plaisance/,recherche,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/sporades/Linaria port,Linaria port,commune,https://skyros.gr/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/sporades/Panormos bay,Panormos bay,commune,http://www.skopelos.gov.gr/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/sporades/Skiathos port,Skiathos port,commune,https://www.n-skiathos.gr/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/sporades/Skopelos port,Skopelos port,commune,http://www.skopelos.gov.gr/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/sporades/Steni Vala harbour,Steni Vala harbour,commune,https://alonissos.gov.gr,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/tunisie/Mahdia,Mahdia,commune,http://www.commune-mahdia.gov.tn/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/tunisie/Marina Gammarth,Marina Gammarth,commune,http://www.communemarsa.tn/,wikidata,mort,404,non,2026-12-17
+lieu,mediterranee-guides/tunisie/Marina de Bizerte,Marina de Bizerte,commune,http://www.commune-bizerte.gov.tn/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/tunisie/Port El Haouaria,Port El Haouaria,commune,http://www.commune-elhaouaria.gov.tn/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/tunisie/Port El Kantaoui,Port El Kantaoui,commune,http://www.commune-akouda.gov.tn/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/tunisie/Port de Béni Khiar,Port de Béni Khiar,commune,http://www.commune-maamoura.gov.tn/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/tunisie/Port de Cap Zebib,Port de Cap Zebib,commune,http://www.commune-metline.gov.tn/,wikidata,mort,503,non,2026-12-17
+lieu,mediterranee-guides/tunisie/Port de Kélibia,Port de Kélibia,commune,http://www.commune-kelibia.gov.tn/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/tunisie/Port de La Goulette,Port de La Goulette,commune,http://www.commune-lagoulette.gov.tn,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/tunisie/Port de Monastir,Port de Monastir,commune,http://www.commune-monastir.gov.tn/web/en/about,wikidata,mort,500,non,2026-12-17
+lieu,mediterranee-guides/tunisie/Port de Plaisance Yasmine Hammamet,Port de Plaisance Yasmine Hammamet,commune,http://www.commune-hammamet.gov.tn/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/tunisie/Port de Pêche Ghar El Melh,Port de Pêche Ghar El Melh,commune,http://www.commune-gharelmelh.gov.tn/,wikidata,mort,503,non,2026-12-17
+lieu,mediterranee-guides/tunisie/Port de Pêche de Ajim,Port de Pêche de Ajim,commune,https://www.commune-ajim.gov.tn/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/tunisie/Port de Pêche de Zarzis,Port de Pêche de Zarzis,commune,http://www.commune-zarzis.gov.tn/,wikidata,mort,503,non,2026-12-17
+lieu,mediterranee-guides/tunisie/Port de plaisance de Houmt Souk,Port de plaisance de Houmt Souk,commune,http://www.commune-houmtsouk.gov.tn/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/tunisie/Port de pêche de Sfax,Port de pêche de Sfax,commune,http://www.commune-sfax.gov.tn/,wikidata,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/tunisie/Sidi Bou Said,Sidi Bou Said,commune,http://www.commune-carthage.gov.tn/,wikidata,actif,200,non,2026-12-17
+lieu,mediterranee-guides/turquie/Bodrum Limanı,Bodrum Limanı,port,https://www.miltabodrummarina.com/,recherche,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/turquie/Göcek,Göcek,port,https://www.d-marin.com/en/marinas/gocek/,recherche,actif,200,oui,2026-12-17
+lieu,mediterranee-guides/turquie/Marmaris Limanı,Marmaris Limanı,port,https://www.netselmarina.com/,recherche,actif,200,oui,2026-12-17
 lieu,nootic/33c9ac7b,"Sainte-Luce, devant le bourg",commune,http://www.sainteluce.fr,wikidata,actif,200,oui,2026-12-14
 lieu,nootic/33c9ac7b,"Sainte-Luce, devant le bourg",plongee,https://www.karibaplongee.com/,osm,actif,200,oui,2026-12-14
 lieu,nootic/33e6ebeb,Baie de Saint-Pée,commune,https://www.ville-francois.fr/,wikidata,actif,200,,2026-12-14
@@ -1182,6 +1733,23 @@ lieu,nootic/b7f3ef26,Caye Pariade,commune,http://ville-vauclin.fr/,wikidata,mort
 lieu,nootic/f85ea8eb,Pointe Étienne,commune,http://www.trois-ilets.com,wikidata,actif,200,non,2026-12-14
 lieu,nootic/f85ea8eb,Pointe Étienne,mer,https://www.dm.martinique.developpement-durable.gouv.fr/plan-de-balisage-de-la-commune-des-trois-ilets-a474.html,recherche,actif,200,non,2026-12-14
 lieu,nootic/f85ea8eb,Pointe Étienne,parc,http://www.pnr-martinique.com/,wikidata,actif,301,non,2026-12-14
+lieu,ocean-indien-guides/indonesie/Sorong,Sorong,commune,https://sorongkota.go.id/,wikidata,actif,200,oui,2026-12-17
+lieu,ocean-indien-guides/la-reunion/Port de Saint-Gilles,Port de Saint-Gilles,commune,https://www.mairie-saintpaul.re/,wikidata,actif,200,oui,2026-12-17
+lieu,ocean-indien-guides/la-reunion/Port de Saint-Gilles,Port de Saint-Gilles,parc,http://www.reservemarinereunion.fr,wikidata,actif,302,non,2026-12-17
+lieu,ocean-indien-guides/la-reunion/Port de Saint-Gilles,Port de Saint-Gilles,port,https://www.tco.re/plaisance/port-de-plaisance-de-saint-gilles/,recherche,actif,200,oui,2026-12-17
+lieu,ocean-indien-guides/la-reunion/Port de Saint-Pierre,Port de Saint-Pierre,commune,https://www.saintpierre.re/,wikidata,actif,200,oui,2026-12-17
+lieu,ocean-indien-guides/maurice/Port Louis,Port Louis,port,https://www.caudan.com/,wikidata,bloque,403,non,2026-12-17
+lieu,ocean-indien-guides/maurice/Port Louis,Port Louis,port,https://www.mauport.com/,recherche,actif,200,oui,2026-12-17
+lieu,ocean-indien-guides/mayotte/Bouéni,Bouéni,commune,https://kanikeli.com/,wikidata,actif,200,non,2026-12-17
+lieu,ocean-indien-guides/mayotte/Bouéni,Bouéni,parc,https://www.conservatoire-du-littoral.fr/siteLittoral/612/28-baie-de-boueni-976_mayotte.htm,wikidata,actif,200,oui,2026-12-17
+lieu,ocean-indien-guides/mayotte/Dzaoudzi,Dzaoudzi,commune,http://djabir.abdallah.free.fr,wikidata,actif,200,oui,2026-12-17
+lieu,ocean-indien-guides/mayotte/Dzaoudzi,Dzaoudzi,parc,https://www.naturalistesmayotte.fr/les-naturalistes/la-r%C3%A9serve-naturelle-nationale-de-l-%C3%AElot-m-bouzi/,wikidata,mort,404,non,2026-12-17
+lieu,ocean-indien-guides/mayotte/Dzaoudzi,Dzaoudzi,web,https://www.iedom.fr/IMG/rapport_annuel_iedom_mayotte_2020/index-125.html,agents,actif,200,oui,2026-12-17
+lieu,ocean-indien-guides/mayotte/Mamoudzou,Mamoudzou,administration,https://www.mayotte.developpement-durable.gouv.fr/IMG/pdf/partie1_ei_mayotte-tome_dzaoudzi03aout2022.pdf,agents,actif,200,non,2026-12-17
+lieu,ocean-indien-guides/mayotte/Mamoudzou,Mamoudzou,commune,https://www.mamoudzou.yt,wikidata,actif,200,oui,2026-12-17
+lieu,ocean-indien-guides/mayotte/Mamoudzou,Mamoudzou,parc,https://www.naturalistesmayotte.fr/les-naturalistes/la-r%C3%A9serve-naturelle-nationale-de-l-%C3%AElot-m-bouzi/,wikidata,mort,404,non,2026-12-17
+lieu,ocean-indien-guides/sri-lanka/Colombo,Colombo,port,http://www.slpa.lk/,wikidata,mort,0,non,2026-12-17
+lieu,ocean-indien-guides/sri-lanka/Colombo,Colombo,port,https://www.slpa.lk/,recherche,actif,200,oui,2026-12-17
 lieu,osm/n10166376244,Port de Blachon,commune,http://villelamentin971.fr/,wikidata,mort,0,non,2026-12-14
 lieu,osm/n10166376244,Port de Blachon,commune,https://www.ville-lamentin.fr/,recherche,actif,200,oui,2026-12-14
 lieu,osm/n10166376244,Port de Blachon,mer,https://www.dm.guadeloupe.developpement-durable.gouv.fr/arrete-no2021-552-dm-mico-dpm-du-15-novembre-2021-a378.html,recherche,actif,200,non,2026-12-14
@@ -1194,6 +1762,7 @@ lieu,osm/n1023922745,Port Autonome de Pointe-à-Pitre,web,https://atlas-caraibe.
 lieu,osm/n1023922846,Port de pêche d'Anse-Bertrand,commune,https://www.ansebertrand.fr,wikidata,actif,200,oui,2026-12-14
 lieu,osm/n1023922846,Port de pêche d'Anse-Bertrand,web,https://archimer.ifremer.fr/doc/00912/102382/113644.pdf,agents,a_verifier,200,non,2026-12-14
 lieu,osm/n1026960317,Port de Goyave,commune,https://villedegoyave.fr/fr,wikidata,actif,200,oui,2026-12-14
+lieu,osm/n1382988171,Marina De Salinas,port,https://www.marinadesalinas.com/,recherche,actif,200,oui,2026-12-17
 lieu,osm/n1382988171,Marina De Salinas,web,https://au.hotels.com/ho749116832/marina-de-salinas-salinas-puerto-rico,agents,mort,0,non,2026-12-14
 lieu,osm/n1382988171,Marina De Salinas,web,https://marinadesalinas.com,agents,actif,200,oui,2026-12-14
 lieu,osm/n1545998150,Marlin Marina Trinidad,port,https://www.marinasmarlin.com/marine/reservation,reservations-ports,verifie,200,oui,2026-12-14
@@ -1243,6 +1812,7 @@ lieu,osm/n3060410108,Captain Hook's Marina & Dive Center,web,https://www.captain
 lieu,osm/n3060499556,Sea Dog Charters Marina,port,https://seadogcharters.net,osm,bloque,403,non,2026-12-14
 lieu,osm/n3060595241,Murray Marine,web,https://www.mapquest.com/us/florida/murray-marine-4312883,agents,a_verifier,202,non,2026-12-14
 lieu,osm/n3060595253,Hurricane Hole Marina,port,http://www.sunsetmarinakw.com/,osm,a_verifier,200,non,2026-12-14
+lieu,osm/n3060595253,Hurricane Hole Marina,port,https://www.hurricaneholekeywest.com/,recherche,actif,200,oui,2026-12-17
 lieu,osm/n3060595253,Hurricane Hole Marina,web,http://hurricaneholekeywest.com,agents,actif,200,oui,2026-12-14
 lieu,osm/n3060595253,Hurricane Hole Marina,web,https://keywesttourist.com/marinas-boatyards/hurricane-hole-marina,agents,actif,200,oui,2026-12-14
 lieu,osm/n3067883937,Stock Island Yacht Club & Marina - Key West Harbour,port,https://spottswoodmarinas.com/stock-island-yacht-club/,osm,actif,200,oui,2026-12-14
@@ -1251,6 +1821,7 @@ lieu,osm/n3101301760,Aquamania,web,https://www.simpsonbayresort.com/aqua-mania.a
 lieu,osm/n3254873600,Marina Tarará,tourisme,https://www.cuba.travel/destinos/la-habana/actividades-nauticas,recherche,actif,200,oui,2026-12-14
 lieu,osm/n3254873600,Marina Tarará,web,https://holiadventure.com/en/tour/52286/tour-pesca-a-fondo-en-tarara,agents,bloque,429,non,2026-12-14
 lieu,osm/n3291957080,Club Nautico Internacional Hemingway de La Habana,port,http://www.hemingwayyachtclub.org/,osm,actif,200,oui,2026-12-14
+lieu,osm/n3292400817,Hollywood City Marina,port,https://www.hollywoodfl.org/Facilities/Facility/Details/Hollywood-Marina-110,recherche,actif,200,oui,2026-12-17
 lieu,osm/n3358983501,Scouts BSA Florida Sea Base,port,https://caloosacove.com/,osm,actif,200,oui,2026-12-14
 lieu,osm/n3358983501,Scouts BSA Florida Sea Base,web,https://seabaseha.org/,agents,actif,200,oui,2026-12-14
 lieu,osm/n3358983501,Scouts BSA Florida Sea Base,web,https://seabaseha.org/about-sea-base/,agents,actif,200,oui,2026-12-14
@@ -1273,6 +1844,7 @@ lieu,osm/n4013157848,James Young Marina,web,https://www.navigare-yachting.com/do
 lieu,osm/n4115456554,Bell Channel Club & Marina,port,https://www.grandbahamayachtclub.com/,osm,actif,200,oui,2026-12-14
 lieu,osm/n4115456554,Bell Channel Club & Marina,web,https://sarlesrealty.com/?p=261634,agents,mort,404,oui,2026-12-14
 lieu,osm/n4509681294,Cruise Ship Dock,web,https://www.cruisehive.com/aruba-cruise-port/132372,agents,actif,200,oui,2026-12-14
+lieu,osm/n4556357357,Terminal Amber Cove,port,https://www.ambercoveport.com/,recherche,actif,200,oui,2026-12-17
 lieu,osm/n4556357357,Terminal Amber Cove,web,https://cruzely.com/visiting-amber-cove-on-a-cruise-things-to-do-prices-map-and-more,agents,actif,200,oui,2026-12-14
 lieu,osm/n4595645711,Watson Island Marina,administration,https://www.miami.gov/Parks-Public-Places/Marinas,agents,actif,200,oui,2026-12-14
 lieu,osm/n4595645711,Watson Island Marina,administration,https://www.miami.gov/Parks-Public-Places/Marinas/Marina-Rates,agents,actif,200,oui,2026-12-14
@@ -1330,6 +1902,7 @@ lieu,osm/n9275528032,Port de Basse-Terre,commune,http://ville-basseterre.fr,wiki
 lieu,osm/n9275528032,Port de Basse-Terre,port,https://guadeloupe-portcaraibes.com/nos-sites-portuaires/,recherche,actif,200,oui,2026-12-14
 lieu,osm/n9310643534,Port du Fond Curé,commune,https://www.mairiedeterredehaut.fr/,wikidata,actif,200,non,2026-12-14
 lieu,osm/n9310643534,Port du Fond Curé,plongee,https://www.dive-bouteille.com/,osm,actif,200,oui,2026-12-14
+lieu,osm/r13328791,Sandyport Marina Village & Resort,port,https://www.sandyport.com,recherche,actif,200,oui,2026-12-17
 lieu,osm/r13328791,Sandyport Marina Village & Resort,web,https://sandyportmanagement.zendesk.com/hc/en-us/articles/360000112903-Marina-slips,agents,actif,200,oui,2026-12-14
 lieu,osm/r15741992,Oasis Marina,port,https://www.integramarinas.com/marinas/the-perry-marina/,reservations-ports,verifie,200,non,2026-12-14
 lieu,osm/r15741992,Oasis Marina,port,https://www.oasismarinas.com/,osm,mort,0,non,2026-12-14
@@ -1429,10 +2002,12 @@ lieu,osm/w489494924,NSU Vessel Basin,web,https://handwiki.org/wiki/Organization:
 lieu,osm/w491885487,Santa Barbara Marina,plongee,https://thelittlegreenboat.eco/,osm,a_verifier,200,non,2026-12-14
 lieu,osm/w491885487,Santa Barbara Marina,port,https://www.serubocamarina.com/,reservations-ports,verifie,200,oui,2026-12-14
 lieu,osm/w491941323,Seru Boca Marina,port,https://www.serubocamarina.com/,reservations-ports,verifie,200,oui,2026-12-14
+lieu,osm/w493483962,Old Wooden Bridge Guest Cottages & Marina LLC,port,https://www.oldwoodenbridge.com/,recherche,actif,200,oui,2026-12-17
 lieu,osm/w493483962,Old Wooden Bridge Guest Cottages & Marina LLC,web,https://www.floridarambler.com/?p=30167,agents,actif,200,oui,2026-12-14
 lieu,osm/w494903704,Sunshine Key Marina,port,http://www.rvonthego.com/florida/sunshine-key-rv-resort-marina/,osm,actif,200,oui,2026-12-14
 lieu,osm/w494903704,Sunshine Key Marina,web,https://www.rvonthego.com/sunshine-key-rv-resort.html,agents,actif,200,oui,2026-12-14
 lieu,osm/w522138607,Hawksbill Marina,web,https://century21tci.com/en/d/hawksbill-marina-land-for-sale-turks-caicos-1153036,agents,bloque,403,non,2026-12-14
+lieu,osm/w522512644,Hawks Nest Marina,port,https://www.hawks-nest.com,recherche,actif,200,oui,2026-12-17
 lieu,osm/w522512644,Hawks Nest Marina,web,https://www.hawks-nest.com/contact-us,agents,actif,200,oui,2026-12-14
 lieu,osm/w522613051,Nassau Harbour Club Marina,port,https://hurricaneholemarina.com/,osm,actif,200,oui,2026-12-14
 lieu,osm/w522947109,Marinas & Náutica Marlin Isabela,port,https://www.marinasmarlin.com/marine/reservation,reservations-ports,verifie,200,oui,2026-12-14
@@ -1480,3 +2055,29 @@ lieu,osm/w965392909,Caribee Boat Sales & Marina,commune,http://www.islamorada.fl
 lieu,osm/w965392909,Caribee Boat Sales & Marina,port,https://www.caribeeboats.com/,osm,actif,200,oui,2026-12-14
 lieu,osm/w985663079,Salt River Marina,administration,https://dpnr.vi.gov/press_releases/hurricane-preparation-guidelines-for-boaters-in-the-u-s-virgin-islands,agents,actif,200,oui,2026-12-14
 lieu,osm/w985663079,Salt River Marina,parc,https://www.nps.gov/chri/index.htm,wikidata,actif,200,non,2026-12-14
+lieu,pacifique-guides/australie/Airlie Beach,Airlie Beach,parc,http://www.nprsr.qld.gov.au/parks/conway,wikidata,mort,0,non,2026-12-17
+lieu,pacifique-guides/australie/Airlie Beach,Airlie Beach,port,https://www.abellpointmarina.com.au,recherche,a_verifier,200,non,2026-12-17
+lieu,pacifique-guides/australie/Brisbane,Brisbane,parc,http://www.nprsr.qld.gov.au/parks/fort-lytton/,wikidata,mort,0,non,2026-12-17
+lieu,pacifique-guides/australie/Cairns,Cairns,parc,http://www.nprsr.qld.gov.au/parks/mount-whitfield,wikidata,mort,0,non,2026-12-17
+lieu,pacifique-guides/australie/Cairns,Cairns,port,https://www.portsnorth.com.au,recherche,actif,200,oui,2026-12-17
+lieu,pacifique-guides/australie/Cullen Bay,Cullen Bay,parc,http://www.nt.gov.au/nreta/parks/find/charlesdarwin.html,wikidata,bloque,403,non,2026-12-17
+lieu,pacifique-guides/australie/Cullen Bay,Cullen Bay,web,https://cullenbaymarina.com.au/marina,agents,mort,0,non,2026-12-17
+lieu,pacifique-guides/australie/Darwin,Darwin,parc,http://www.nt.gov.au/nreta/parks/find/charlesdarwin.html,wikidata,bloque,403,non,2026-12-17
+lieu,pacifique-guides/australie/Fremantle (Success Harbour),Fremantle (Success Harbour),port,https://www.fremantlesailingclub.com.au,recherche,actif,200,oui,2026-12-17
+lieu,pacifique-guides/australie/Hamilton Island,Hamilton Island,port,https://www.hamiltonisland.com.au/real-estate-and-marina/marina,recherche,actif,200,oui,2026-12-17
+lieu,pacifique-guides/australie/Hobart,Hobart,tourisme,https://www.hobarttravelcentre.com.au/,osm,actif,200,oui,2026-12-17
+lieu,pacifique-guides/australie/Lizard Island,Lizard Island,parc,http://www.nprsr.qld.gov.au/parks/lizard-island,wikidata,mort,0,non,2026-12-17
+lieu,pacifique-guides/australie/Pittwater,Pittwater,parc,http://www.nationalparks.nsw.gov.au/visit-a-park/parks/Kuringgai-Chase-National-Park,wikidata,actif,200,oui,2026-12-17
+lieu,pacifique-guides/australie/Sydney,Sydney,port,https://sydneywharfmarina.net.au,osm,actif,200,oui,2026-12-17
+lieu,pacifique-guides/australie/Townsville,Townsville,tourisme,https://www.townsvillenorthqueensland.com.au,osm,actif,200,oui,2026-12-17
+lieu,pacifique-guides/australie/Townsville,Townsville,web,https://s3-ap-southeast-2.amazonaws.com/os-data-2/breakwatermarina/documents/maintenance_dredging_and_sea_placement_2026_proposal_memo_with_qr.pdf,agents,a_verifier,200,non,2026-12-17
+lieu,pacifique-guides/fidji/Port Denarau,Port Denarau,port,https://www.denaraumarina.com/,recherche,actif,200,oui,2026-12-17
+lieu,pacifique-guides/hawai/Ala Wai Boat Harbor,Ala Wai Boat Harbor,parc,https://dlnr.hawaii.gov/dsp/parks/oahu/puu-ualakaa-state-wayside/,wikidata,actif,200,non,2026-12-17
+lieu,pacifique-guides/hawai/Ala Wai Boat Harbor,Ala Wai Boat Harbor,port,https://dlnr.hawaii.gov/dobor/oahu-island-facilities/ala-wai-harbor/,recherche,actif,200,oui,2026-12-17
+lieu,pacifique-guides/iles-cook/Avatiu Harbour,Avatiu Harbour,parc,https://www.maraemoana.gov.ck/,wikidata,actif,200,non,2026-12-17
+lieu,pacifique-guides/iles-cook/Avatiu Harbour,Avatiu Harbour,port,https://www.ports.gov.ck,recherche,actif,200,oui,2026-12-17
+lieu,pacifique-guides/nouvelle-caledonie/Port Moselle,Port Moselle,commune,https://www.noumea.nc/,wikidata,actif,200,non,2026-12-17
+lieu,pacifique-guides/nouvelle-caledonie/Port Moselle,Port Moselle,port,https://sodemo.nc/port-moselle/,recherche,actif,200,oui,2026-12-17
+lieu,pacifique-guides/samoa-americaines/Pago Pago,Pago Pago,parc,https://nps.gov/npsa,wikidata,actif,200,oui,2026-12-17
+lieu,pacifique-guides/samoa/Apia Harbour,Apia Harbour,port,https://www.spasamoa.ws/,recherche,actif,200,oui,2026-12-17
+lieu,pacifique-guides/vanuatu/Luganville / Segond Channel,Luganville / Segond Channel,tourisme,https://www.vanuatuisland.org/,osm,actif,200,oui,2026-12-17

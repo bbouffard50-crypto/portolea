@@ -72,6 +72,22 @@ class Passage(unittest.TestCase):
         self.assertEqual(len(s.recents(etat, date(2026, 12, 30))), 1)
         self.assertEqual(s.recents(etat, date(2027, 1, 20)), [])
 
+    def test_prix_d_une_grille_vu_avec_son_contexte(self):
+        grille = "<div>Tarifs d'amarrage 2026 en euros TTC</div><div>Cat. 1 :</div><div>10 - 21 pieds</div><div>Jour/pied</div><div>{}</div>"
+        etat, pages = {}, {"https://m.gp": (200, grille.format("0,69€")), "https://bloque.gp": (999, "")}
+        s.passage(self.URLS, etat, pages.get, AUJ)
+        pages["https://m.gp"] = (200, grille.format("0,72€"))
+        c = s.passage(self.URLS, etat, pages.get, date(2026, 12, 28))
+        self.assertEqual(c[0]["extraits"], ["Tarifs d'amarrage 2026 en euros TTC · Cat. 1 : · 10 - 21 pieds · Jour/pied · 0,72€"])
+
+    def test_nouveau_decoupage_nouvelle_reference(self):
+        etat, pages = {}, {"https://m.gp": (200, PAGE), "https://bloque.gp": (999, "")}
+        s.passage(self.URLS, etat, pages.get, AUJ)
+        etat["pages"]["https://m.gp"]["v"] = s.VERSION - 1  # empreintes d'un ancien découpage
+        pages["https://m.gp"] = (200, PAGE.replace("8 h à 17 h", "8 h à 12 h"))
+        self.assertEqual(s.passage(self.URLS, etat, pages.get, date(2026, 12, 28)), [])
+        self.assertEqual(etat["pages"]["https://m.gp"]["v"], s.VERSION)
+
     def test_pas_dues_pas_relues(self):
         etat = {"pages": {"https://m.gp": {"prochain": "2026-12-20"}, "https://bloque.gp": {"prochain": "2026-12-20"}}}
         s.passage(self.URLS, etat, lambda u: self.fail("lu alors que pas dû"), AUJ)

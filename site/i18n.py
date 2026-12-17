@@ -69,6 +69,7 @@ PAGES_TRADUITES = {
     "itineraires/nouveau": {"en": "itineraries/new", "de": "toernrouten/neu", "es": "itinerarios/nuevo", "pl": "trasy/nowa"},
     "carte": {"en": "map", "de": "karte", "es": "mapa", "pl": "mapa"},
     "qui-sommes-nous": {"en": "about-us", "de": "ueber-uns", "es": "quienes-somos", "pl": "o-nas"},
+    "calendrier": {"en": "events-calendar", "de": "veranstaltungskalender", "es": "calendario-de-eventos", "pl": "kalendarz-wydarzen"},
 }
 # D120 lot 8 : les rubriques de la bourse, traduites avec tout ce qui est dessous (annonces, régates, missions) ; l'ancien
 # segment français de chaque langue redirige en 301. Les sous-segments (annonce, publier, trajets…) et les slugs restent.

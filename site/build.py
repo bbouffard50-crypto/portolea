@@ -38,6 +38,7 @@ import panneau_avis  # noqa: E402
 import page_proposer  # noqa: E402
 import page_itineraire  # noqa: E402  (D040 : générateur d'itinéraire)
 import page_carte  # noqa: E402  (D060 lot B : carte du bassin)
+import page_calendrier  # noqa: E402  (D127 : calendrier des événements)
 import page_partage  # noqa: E402  (D048 : itinéraire partagé, /fr/i/{jeton}/)
 import page_equipiers  # noqa: E402  (D120 : bourse aux équipiers)
 import page_regates  # noqa: E402  (D120 lot 6 : une page par régate)
@@ -470,6 +471,7 @@ def assembler():
     bourse += trajets + page_bourse_seo.construire(d, annonces, trajets)  # SEO : guides (bateau-stop, convoyage) et pages par zone
     hub = next(p for p in bourse if p["contenu"].count(page_equipiers.MAILLAGE))  # D126 : le hub lie les zones, guides, ports et trajets
     hub["contenu"] = hub["contenu"].replace(page_equipiers.MAILLAGE, page_bourse_seo.maillage(bourse))
+    fixes.append(page_calendrier.construire(d, publies, {p["relatif"] for p in pages_zones}, {p["relatif"] for p in pages_lieux}, ariane))  # D127
     carte = [page_carte.construire(par_bassin[b["cle"]][0], [par_bassin[x["cle"]][0] for x in publies]) for b in publies]  # D060 lot B, D109 : la carte du monde, et la même ouverte sur chaque autre bassin
     # D084 : une page sans image de partage prend celle de l'accueil
     image_defaut = next(iter(re.findall(r'<meta property="og:image"[^>]*>', pages[0].get("meta_image", ""))), "")

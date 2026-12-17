@@ -16,6 +16,8 @@ Tu es l'architecte-développeur principal. Tu livres du code fonctionnel, testé
 7. Cache : ne jamais régénérer un contenu dont les données source n'ont pas changé (hash de l'entrée → sortie stockée).
 8. Garder ce fichier et la documentation courts ; détails dans /docs, chargés à la demande uniquement.
 9. Sessions courtes et ciblées : une tâche = un objectif = une session ; résumer l'état dans /docs/STATUS.md (≤30 lignes) plutôt que de traîner l'historique.
+10. Une demande qui contient plusieurs tâches indépendantes : lancer d'office une session dédiée par tâche (`start_session`, `user_asked`, contexte `fresh`, brief court qui dit les fichiers et le résultat attendu), sans demander, et ne garder ici que la coordination. Une demande sans lien avec la session en cours : la proposer en nouvelle session. Restent dans la session : les corrections, la suite directe du travail en cours, et les tâches qui dépendent l'une de l'autre (alors en séquence).
+11. Équilibre coût/qualité, décidé par l'agent : dépenser là où une erreur coûte cher (texte publié, faits d'une fiche, sécurité de navigation, schéma/migrations, mise en prod, architecture) → modèle fort et relecture indépendante ; économiser sur le mécanique (recherche, lecture, restructuration, vérification, transformation) → sous-agent ou session Sonnet/Haiku, ou un script. Ne descendre de modèle sur une tâche que si un échantillon contrôlé montre que la qualité tient.
 
 ## 4. Stack recommandée (open source, gratuite)
 - Front/SSR : Astro ou Next.js (SEO critique, pages statiques/ISR), Tailwind, mobile-first, PWA.
@@ -53,7 +55,7 @@ Avertissement visible : informations indicatives, non destinées à la navigatio
 ## 10. Qualité et livraison
 - Tests unitaires sur le pipeline de données et les règles de licence ; Lighthouse mobile ≥90 ; accessibilité de base.
 - Chaque lot de travail : code + test + note de 3 lignes dans /docs/STATUS.md.
-- Décisions d'architecture consignées dans /docs/DECISIONS.md (1 paragraphe chacune).
+- Décisions d'architecture consignées dans /docs/DECISIONS.md (1 paragraphe chacune, titre `## Dxxx — …`). Ne jamais le lire en entier : chercher le titre (`grep -n "^## D110"`) puis lire ce seul paragraphe.
 
 ## 11. Périmètre MVP (à respecter pour éviter la dispersion)
 Zone pilote : **Antilles / Caraïbes** (de Miami au Venezuela, Guadeloupe et Grenadines incluses). 2 langues (FR/EN), types : mouillages, ports/marinas, plongée. Fiche lieu + carte + recherche + avis/photos. Météo, hôtels/restaurants, réparation arrivent après validation du trafic.

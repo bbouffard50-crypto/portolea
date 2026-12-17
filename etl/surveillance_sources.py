@@ -27,7 +27,9 @@ ETAT = DOSSIER / "etat.json"
 SUIVIS = {"actif", "verifie", "valide", "a_verifier"}  # mort, bloque, ecarte : pas relus
 INTERVALLES = (7, 14, 28, 56)  # jours
 MAX_PAR_PASSAGE = 250  # ≈ 10 min de lecture polie
-PASSAGE_MIN = 25  # caractères : en dessous, un menu ou un bouton
+PASSAGE_MIN = 25  # caractères : en dessous, un menu ou un bouton, sauf un prix (cellule d'une grille de tarifs)
+VERSION = 2  # découpage des pages : à changer avec passages(), une page relue sert alors de nouvelle référence
+CONTEXTE = 4  # lignes d'avant jointes à un extrait : « Tarifs 2026 · Cat. 1 : · 10 - 21 pieds · Jour/pied · 0,72€ »
 PASSAGES_MAX = 400  # empreintes gardées par page
 GARDE_J = 60  # jours de changements gardés dans l'état
 EXTRAITS = 3
@@ -42,21 +44,30 @@ PERTINENT = re.compile(
 BRUIT = re.compile(r"^[\d\s:/.,\-–|•©®°%()]+$|cookie|copyright|all rights reserved|tous droits|last update|updated:|"
                    r"derni[èe]re mise à jour|mis à jour le|local time|heure locale|"
                    r"\b\d{1,2}:\d{2}(:\d{2})?\s*(am|pm)?\s*(est|edt|ast|utc|gmt)\b|\bgust(ing|s)?\b|\b\d+(\.\d+)? ?ft seas", re.I)
+PRIX = re.compile(r"\d\s*(€|\$|eur\b|usd\b|xcd\b)|(€|\$|ec\$|us\$)\s*\d", re.I)
 # Les pages météo changent par nature : seuls les avis et alertes y comptent.
 ALERTE = re.compile(r"warning|advisory|watch|alerte|vigilance|avis|hurricane|ouragan|cyclone|tropical storm|tempête", re.I)
 
 
-def passages(page):
-    """Passages de texte visibles d'une page HTML (un par paragraphe, ligne de liste, cellule ou titre)."""
-    if page.startswith("%PDF") or "\x00" in page[:4096] or "\ufffd" in page[:64]:
-        return [hashlib.sha256(page.encode("utf-8", "ignore")).hexdigest()]  # un document ou une image : il change en bloc
+def binaire(page):
+    return page.startswith("%PDF") or "\x00" in page[:4096] or "\ufffd" in page[:64]
+
+
+def lignes(page):
+    """Toutes les lignes visibles d'une page HTML (une par paragraphe, ligne de liste, cellule ou titre), même courtes."""
     t = re.sub(r"<(script|style|noscript|svg|head|nav|footer)\b.*?</\1>", " ", page, flags=re.S | re.I)
     t = re.sub(r"<(/?(p|li|tr|td|th|h[1-6]|div|section|article|br|dd|dt)\b)[^>]*>", "\n", t, flags=re.I)
     t = html.unescape(re.sub(r"<[^>]+>", " ", t))
+    return [x for x in (re.sub(r"\s+", " ", ligne).strip() for ligne in t.split("\n")) if x]
+
+
+def passages(page):
+    """Passages de texte d'une page HTML : ses lignes, sans menus, bruit ni doublons."""
+    if binaire(page):
+        return [hashlib.sha256(page.encode("utf-8", "ignore")).hexdigest()]  # un document ou une image : il change en bloc
     out, vus = [], set()  # au plus PASSAGES_MAX : les mêmes de part et d'autre de la comparaison
-    for ligne in t.split("\n"):
-        ligne = re.sub(r"\s+", " ", ligne).strip()
-        if len(ligne) >= PASSAGE_MIN and not BRUIT.search(ligne) and ligne not in vus:
+    for ligne in lignes(page):
+        if (len(ligne) >= PASSAGE_MIN or PRIX.search(ligne)) and not BRUIT.search(ligne) and ligne not in vus:
             vus.add(ligne)
             out.append(ligne)
     return out[:PASSAGES_MAX]
@@ -71,6 +82,15 @@ def comparer(anciennes, textes, filtre=PERTINENT):
     avant = set(anciennes)
     nouveaux = [t for t in textes if empreinte(t) not in avant]
     return [t for t in nouveaux if filtre.search(t)], len(nouveaux)
+
+
+def avec_contexte(lignes_page, t, n=300):
+    """Le passage `t` précédé des CONTEXTE lignes d'avant de la page (un prix seul ne dit pas de quoi il est le prix),
+    n caractères au plus."""
+    if t not in lignes_page:
+        return t[:n]
+    i = lignes_page.index(t)
+    return " · ".join(lignes_page[max(0, i - CONTEXTE):i + 1])[-n:]
 
 
 def prochain_intervalle(intervalle, change):
@@ -107,18 +127,18 @@ def passage(urls, etat, lire, aujourdhui, maximum=MAX_PAR_PASSAGE):
             continue
         p["echecs"] = 0
         textes = passages(texte)
-        premiere = "empreintes" not in p
+        premiere = "empreintes" not in p or p.get("v") != VERSION
         filtre = ALERTE if all(x[3] == "meteo" for x in urls[url]) else PERTINENT
         pertinents, n = ([], 0) if premiere else comparer(p["empreintes"], textes, filtre)
         change = n > 0
-        p["empreintes"] = [empreinte(t) for t in textes]
+        p["empreintes"], p["v"] = [empreinte(t) for t in textes], VERSION
         p["intervalle"] = prochain_intervalle(p.get("intervalle", INTERVALLES[0]), change)
         p["prochain"] = (aujourdhui + timedelta(days=p["intervalle"])).isoformat()
         if change:
             p["change"] = jour
         if pertinents:
             c = {"date": jour, "url": url, "fiches": [list(x) for x in urls[url]],
-                 "extraits": [t[:300] for t in pertinents[:EXTRAITS]], "pertinents": len(pertinents), "nouveaux": n}
+                 "extraits": [avec_contexte([] if binaire(texte) else lignes(texte), t) for t in pertinents[:EXTRAITS]], "pertinents": len(pertinents), "nouveaux": n}
             nouveaux_changements.append(c)
     limite = (aujourdhui - timedelta(days=GARDE_J)).isoformat()
     etat["changements"] = [c for c in etat.get("changements", []) if c["date"] >= limite] + nouveaux_changements

@@ -5,7 +5,8 @@ Chaque matin, le workflow « Vidéos du jour » (.github/workflows/videos-jour.y
              sont gardées dans site/contenu/videos-escales.json, sauf les écartées ; une escale vue n'est plus proposée ;
              les mises à jour de fiche montrées (D093) passent dans les fiches, sauf les refusées (relu = non) ;
   publier    sur la page privée ce qui attend : les vidéos (etl/revue_videos.numerotees) et les mises à jour de fiche que
-             l'agent des vidéos a tirées des vidéos validées ou ajoutées dans l'admin (etl/videos_faits.py, source « video »,
+             l'agent des vidéos a tirées des vidéos validées ou ajoutées dans l'admin (etl/videos_faits.py, source « video »)
+             et celles lues sur les sites officiels surveillés (etl/propositions_sites.py, source « site »),
              relu vide dans data/review/attributs-ia.csv et attributs-ports-ia.csv), en effaçant le choix appliqué ;
   envoyer    s'il reste quelque chose, le mail au fondateur (Resend) : objet clair (« Portolea : N vidéos à valider (M fiches) »,
              « … mises à jour de fiche à valider … ») et lien.
@@ -23,12 +24,14 @@ from pathlib import Path
 
 import completer_ia as ci
 import revue_videos as rv
+import surveillance_sources as ss
 
 APPLIQUE = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "videos-applique.txt"  # lot appliqué par ce passage
 EXPEDITEUR = "Portolea <videos@portolea.com>"
 FICHES_DANS_LE_MAIL = 15
 LOT_MAX = 40  # vidéos par mail, escales entières : quelques minutes de tri par jour
 MAJ_MAX = 60  # mises à jour de fiche par mail
+SITES_MAX = 30  # sites changés listés dans le mail (alerte, D126)
 SORTIES = (("mouillage", ci.SORTIE, ci.CIBLES), ("port", ci.SORTIE_PORT, ci.CIBLES_PORT))
 
 
@@ -52,7 +55,13 @@ def appel(methode, url, corps=None, entetes=None):
     return json.loads(brut) if brut else None
 
 
-def attente():
+def hebdo(aujourdhui=None):
+    """Le lundi (ou VALIDATION_HEBDO=1, essai) : le mail et la page portent aussi la partie « sites » de la semaine (D126,
+    « un mail par semaine pour validation ») ; les autres jours, ni alerte ni proposition tirée d'un site."""
+    return os.environ.get("VALIDATION_HEBDO") == "1" or (aujourdhui or date.today()).weekday() == 0
+
+
+def attente(sites=False):
     """Les premières vidéos qui attendent le choix du fondateur (LOT_MAX, escales entières) ; le lot est l'empreinte de
     cette liste, `total` le nombre de vidéos qui attendent en tout."""
     tout = [{"cle": cle, "fiche": escale["fiche"], "nom": escale["nom"], "video": video}
@@ -62,7 +71,7 @@ def attente():
         if len(videos) >= LOT_MAX and x["cle"] != videos[-1]["cle"]:
             break
         videos.append(x)
-    maj = propositions()
+    maj = propositions(sites)
     cles = [[x["cle"], x["video"]["id"]] for x in videos]
     if maj:  # sans mise à jour, le lot reste celui des vidéos seules
         cles = [cles, [[m["lieu"], m["champ"], m["valeur"]] for m in maj[:MAJ_MAX]]]
@@ -82,18 +91,19 @@ def noms():
     return res
 
 
-def propositions():
-    """Les mises à jour de fiche tirées des vidéos qui attendent le choix du fondateur (D093), par escale."""
+def propositions(sites=False):
+    """Les mises à jour de fiche tirées des vidéos (D093), et avec `sites` celles lues sur les sites officiels (D126), qui
+    attendent le choix du fondateur, par escale."""
     connus, res = noms(), []
     for type_, chemin, cibles in SORTIES:
         for r in ci.lire(chemin):
-            if r.get("source") != "video" or r.get("relu", "").strip():
+            if r.get("source") not in (("video", "site") if sites else ("video",)) or r.get("relu", "").strip():
                 continue
             fiche, nom = connus.get(r["lieu"], ("", r["lieu"]))
             titre = cibles[r["champ"]][0] if r["champ"] in cibles else r["champ"]
             texte = ci.libelle(r["champ"], r["valeur"], cibles)
             res.append({"type": type_, "lieu": r["lieu"], "fiche": fiche, "nom": nom, "champ": r["champ"], "titre": titre,
-                        "valeur": r["valeur"], "texte": texte.rsplit(" (", 1)[0] if r["champ"] in cibles else texte,
+                        "valeur": r["valeur"], "texte": texte.removesuffix(f" ({titre})"),  # un libellé peut avoir ses parenthèses
                         "url": r.get("url", ""), "justification": r.get("justification", "")})
     return sorted(res, key=lambda m: (m["nom"], m["lieu"], m["titre"]))
 
@@ -109,7 +119,7 @@ def appliquer_maj(maj, refusees, accepter=None):
         if non:
             lignes = ci.lire(chemin)
             for r in lignes:
-                if r.get("source") == "video" and not r.get("relu", "").strip() and (r["lieu"], r["champ"], r["valeur"]) in non:
+                if r.get("source") in ("video", "site") and not r.get("relu", "").strip() and (r["lieu"], r["champ"], r["valeur"]) in non:
                     r["relu"] = "non"
             ci.ecrire(lignes, chemin)
     if accepter is None:
@@ -141,6 +151,16 @@ def pluriel(n, mot, s="s"):
     return f"{n} {mot}{s if n > 1 else ''}"
 
 
+def sites_changes(aujourdhui=None, etat=None, jours=7):
+    """Alerte hebdomadaire du fondateur (D126) : les pages surveillées qui ont changé ces `jours` derniers jours
+    (etl/surveillance_sources.py), avec un extrait ; l'état vient de la branche `donnees` (data/raw/surveillance/etat.json,
+    posé par le workflow)."""
+    jour = (aujourdhui or date.today()).isoformat()
+    etat = ss.lire_etat() if etat is None else etat
+    return [{"nom": c["fiches"][0][2], "url": c["url"], "extrait": c["extraits"][0] if c["extraits"] else "",
+             "fiches": len(c["fiches"])} for c in ss.recents(etat, date.fromisoformat(jour), jours)]
+
+
 def courriel(att, adresse):
     """(objet, html, texte) du mail quotidien."""
     maj = att.get("maj") or []
@@ -153,8 +173,11 @@ def courriel(att, adresse):
     def mises(u):
         return "1 mise à jour de fiche" if u == 1 else f"{u} mises à jour de fiche"
 
+    sites = att.get("sites") or []
     quoi = " et ".join(q for q in (n and pluriel(n, "vidéo"), k and mises(k)) if q)
-    objet = f"Portolea : {quoi} à valider ({pluriel(m, 'fiche')})"
+    objet = (f"Portolea : {quoi} à valider ({pluriel(m, 'fiche')})" if quoi else "Portolea : des sites de vos fiches ont changé")
+    if quoi and sites:
+        objet += f", {pluriel(len(sites), 'site')} changé{'s' if len(sites) > 1 else ''}"
     lignes = [f"{nom} : " + ", ".join(q for q in (v and pluriel(v, "vidéo"), u and mises(u).replace(" de fiche", "")) if q)
               for nom, v, u in list(fiches.values())[:FICHES_DANS_LE_MAIL]]
     if m > FICHES_DANS_LE_MAIL:
@@ -165,21 +188,36 @@ def courriel(att, adresse):
         phrases.append(f"{pluriel(n, 'vidéo')} YouTube attend{'ent' if n > 1 else ''} votre choix"
                        + (f" (encore {reste} ensuite, dans les prochains mails)" if reste else "") + ".")
     if k:
-        phrases.append(f"D'après les vidéos de vos fiches, l'agent propose {mises(k)}"
+        phrases.append(f"D'après les vidéos et les sites officiels de vos fiches, l'agent propose {mises(k)}"
                        + (f" (encore {reste_maj} ensuite)" if reste_maj else "") + ".")
+    if sites:
+        phrases.append(f"{pluriel(len(sites), 'page officielle')} de vos fiches {'ont' if len(sites) > 1 else 'a'} changé cette semaine"
+                       " (liste en bas) : ce que l'agent a su en tirer est proposé à la validation, le reste est à vérifier"
+                       " et, si besoin, à corriger dans l'admin.")
     intro = " ".join(phrases) + " Rien n'est publié avant votre validation."
-    fin = "Ce lien est personnel : ne le transférez pas. Ce mail revient chaque matin tant que quelque chose attend."
-    action = "Valider les vidéos" if not k else "Valider les mises à jour" if not n else "Valider les vidéos et les mises à jour"
+    changes = [f"{x['nom']} · {x['url']} : « {x['extrait']} »" for x in sites[:SITES_MAX]]
+    if len(sites) > SITES_MAX:
+        changes.append(f"et {len(sites) - SITES_MAX} autres pages")
+    fin = ("Ce lien est personnel : ne le transférez pas. Ce mail revient chaque matin tant que quelque chose attend." if n or k
+           else "Ce mail revient chaque lundi quand une page officielle de vos fiches a changé.")
+    action = ("Valider les vidéos" if not k else "Valider les mises à jour" if not n else "Valider les vidéos et les mises à jour"
+              ) if n or k else ""
     bouton = ("display:inline-block;padding:14px 22px;background:#0b4f6c;color:#ffffff;text-decoration:none;"
               "border-radius:8px;font-weight:600")
     corps = ('<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">'
              '<meta name="viewport" content="width=device-width, initial-scale=1"></head><body>'
              f'<div style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;font-size:16px;line-height:1.5;color:#1b2a33">'
              f"<p>Bonjour,</p><p>{html.escape(intro)}</p>"
-             f'<p><a href="{html.escape(adresse)}" style="{bouton}">{html.escape(action)}</a></p>'
-             f"<ul>{''.join(f'<li>{html.escape(l)}</li>' for l in lignes)}</ul>"
+             + (f'<p><a href="{html.escape(adresse)}" style="{bouton}">{html.escape(action)}</a></p>'
+                f"<ul>{''.join(f'<li>{html.escape(l)}</li>' for l in lignes)}</ul>" if action else "")
+             + ("<p><strong>Sites qui ont changé</strong></p><ul>" + "".join(
+                 f'<li>{html.escape(x["nom"])} · <a href="{html.escape(x["url"])}">{html.escape(x["url"])}</a> : '
+                 f'« {html.escape(x["extrait"])} »</li>' for x in sites[:SITES_MAX])
+                + (f"<li>et {len(sites) - SITES_MAX} autres pages</li>" if len(sites) > SITES_MAX else "")
+                + "</ul>" if sites else "") +
              f'<p style="font-size:13px;color:#5b6b75">{html.escape(fin)}</p></div></body></html>')
-    texte = "\n".join(["Bonjour,", "", intro, "", f"{action} : {adresse}", "", *(f"- {l}" for l in lignes), "", fin])
+    texte = "\n".join(["Bonjour,", "", intro, "", *([f"{action} : {adresse}", "", *(f"- {l}" for l in lignes), ""] if action else []),
+                       *(["Sites qui ont changé :", *(f"- {l}" for l in changes), ""] if changes else []), fin])
     return objet, corps, texte
 
 
@@ -197,14 +235,15 @@ def main(action):
         print(f"Choix du {decision['date'][:10]} appliqué : {gardees} vidéos gardées, {len(decision['ecartees'])} écartées ; "
               f"{oui} mises à jour de fiche acceptées, {non} refusées.")
     elif action == "publier":
-        att = attente()
+        att = attente(hebdo())
         applique = APPLIQUE.read_text(encoding="utf-8") if APPLIQUE.exists() else None
         appel("PUT", adresse, {"attente": att, "applique": applique}, entetes=jeton)
         print(f"Page privée : {len(att['videos'])} vidéos et {len(att['maj'])} mises à jour à valider (lot {att['lot']}).")
     elif action == "envoyer":
-        att = attente()
-        if not att["videos"] and not att["maj"]:
-            print("Rien à valider : pas de mail.")
+        att = attente(hebdo())
+        att["sites"] = sites_changes() if hebdo() else []
+        if not att["videos"] and not att["maj"] and not att["sites"]:
+            print("Rien à valider ni à signaler : pas de mail.")
             return
         objet, corps, texte = courriel(att, lien())
         appel("POST", "https://api.resend.com/emails",

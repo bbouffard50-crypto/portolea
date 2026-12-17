@@ -193,6 +193,7 @@ def accepter_tout(chemin=None, seulement=None):
     """Accepte d'un coup toutes les propositions de l'agent encore en attente (relu vide), comme un clic « oui » sur chacune
     (décision du fondateur, 25/11/2026) : une ligne écartée (relu = non) le reste ; une valeur hors référentiel reste en attente.
     `seulement` : {(lieu, champ, valeur)} acceptées par le fondateur dans le mail du jour (D093) ; les autres attendent.
+    Une ligne d'un site surveillé (source « site ») n'est acceptée que par ce choix, et remplace alors la valeur de la fiche.
     Renvoie (acceptées, laissées en attente)."""
     chemin = chemin or am.IA
     with chemin.open(encoding="utf-8") as f:
@@ -205,7 +206,8 @@ def accepter_tout(chemin=None, seulement=None):
         lieu, champ = ligne["lieu"], ligne["champ"]
         if ligne.get("relu", "").strip() or lieu not in connus or ligne.get("source") == "gemini":  # Gemini : « à confirmer » (15/12)
             continue
-        if seulement is not None and (lieu, champ, ligne["valeur"]) not in seulement:
+        if (seulement is None and ligne.get("source") == "site") or (
+                seulement is not None and (lieu, champ, ligne["valeur"]) not in seulement):
             continue
         auto = autos.setdefault(lieu, am.automatique(connus[lieu]))
         try:
@@ -215,7 +217,8 @@ def accepter_tout(chemin=None, seulement=None):
             continue
         ligne["relu"] = "oui"
         acceptees += 1
-        if proposee and champ not in fondateur.get(lieu, {}):  # ce que le fondateur a saisi lui-même reste
+        if proposee and (champ not in fondateur.get(lieu, {}) or ligne.get("source") == "site"):  # ce que le fondateur a saisi
+            # lui-même reste, sauf la mise à jour d'un site officiel qu'il vient d'accepter
             fondateur.setdefault(lieu, {})[champ] = proposee
     with chemin.open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, colonnes)

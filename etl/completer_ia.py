@@ -345,11 +345,12 @@ def appuyees(lignes):
 
 def fusionner(anciennes, nouvelles, traites, video=False):
     """Les anciennes lignes des lieux non traités, puis les nouvelles, qui héritent de relu quand lieu, champ et valeur sont inchangés.
-    Les lignes de l'agent des vidéos (source « video », etl/videos_faits.py, `video` = True) et celles de cet agent se remplacent à part."""
+    Les lignes de l'agent des vidéos (source « video », etl/videos_faits.py, `video` = True) et celles de cet agent se remplacent à part ;
+    celles des sites surveillés (source « site », etl/propositions_sites.py) ne sont remplacées par aucun des deux."""
     relus = {(r["lieu"], r["champ"], r["valeur"]): r.get("relu", "") for r in anciennes}
     for r in nouvelles:
         r["relu"] = relus.get((r["lieu"], r["champ"], r["valeur"]), "")
-    return [r for r in anciennes if r["lieu"] not in traites or (r.get("source") == "video") != video] + nouvelles
+    return [r for r in anciennes if r["lieu"] not in traites or r.get("source") == "site" or (r.get("source") == "video") != video] + nouvelles
 
 
 def empreinte(doss, modele, reseau):
@@ -361,18 +362,23 @@ def empreinte(doss, modele, reseau):
 def accepter_ports(chemin=SORTIE_PORT, ecrire_csv=None, seulement=None):
     """Comme attributs_mouillages.accepter_tout, pour les ports (D057) : chaque proposition en attente passe dans la colonne du
     fondateur de attributs-ports.csv, sauf si le fondateur a déjà rempli ce champ ; « relu = non » reste écartée.
-    Les valeurs ont déjà été vérifiées contre le référentiel (verifier). `seulement` : comme pour accepter_tout (D093).
+    Les valeurs ont déjà été vérifiées contre le référentiel (verifier). `seulement` : comme pour accepter_tout (D093) ;
+    une ligne d'un site surveillé (source « site ») n'est acceptée que par ce choix, et remplace alors la valeur de la fiche.
     Renvoie (acceptées, laissées en attente)."""
     lignes = lire(chemin)
     fondateur, acceptees = ap.corrections(), 0
     for ligne in lignes:
         if ligne.get("relu", "").strip() or ligne.get("source") == "gemini":  # Gemini : « à confirmer » (15/12)
             continue
-        if seulement is not None and (ligne["lieu"], ligne["champ"], ligne["valeur"]) not in seulement:
+        if (seulement is None and ligne.get("source") == "site") or (
+                seulement is not None and (ligne["lieu"], ligne["champ"], ligne["valeur"]) not in seulement):
             continue
         ligne["relu"] = "oui"
         acceptees += 1
-        fondateur.setdefault(ligne["lieu"], {}).setdefault(ligne["champ"], ligne["valeur"])
+        if ligne.get("source") == "site":  # mise à jour lue sur le site officiel, acceptée par le fondateur
+            fondateur.setdefault(ligne["lieu"], {})[ligne["champ"]] = ligne["valeur"]
+        else:
+            fondateur.setdefault(ligne["lieu"], {}).setdefault(ligne["champ"], ligne["valeur"])
     ecrire(lignes, chemin)
     if ecrire_csv is None:
         import attributs_ports
@@ -406,19 +412,25 @@ def mouillages(d, pays, lieu=None, type_="mouillage"):
             yield l
 
 
-def dossier_lieu(d, l, port, fiches, fondateur, passages, officiels=None, cibles_=CIBLES):
-    """(slug, dossier) d'une escale : ce que l'agent reçoit, sans ses propres propositions."""
+def attributs_lieu(d, l, port, fiches, fondateur, passages, officiels=None):
+    """(slug, nom affiché, zone, attributs) d'une escale : ses valeurs actuelles, sans les propositions de l'agent."""
     cle = l["ext_key"]
     z = d["par_cle"][l["zone_key"]]
     zone = donnees.imp.PAYS[z["pays"]] if z["niveau"] == "pays" else f'{donnees.imp.PAYS[z["pays"]]} · {z["nom"]}'
     slug, nom = fiche_auto.nom_fiche(d, l), fiche_auto.nom_affiche(d, l)
     if port:
-        auto = ap.automatique(l, passages.get(cle), slug, officiels.get(cle), nom=nom)
+        auto = ap.automatique(l, passages.get(cle), slug, (officiels or {}).get(cle), nom=nom)
         a = ap.attributs(cle, passages.get(cle), l, slug, fondateur, auto=auto, nom=nom)
     else:
         a = am.attributs(cle, passages.get(cle), fondateur, redige=(fiches.get(cle) or {}).get("criteres"),
                          faits_ia={})  # sans ses propres propositions : il redit ce qu'il a déjà proposé, ou mieux
-    return slug, dossier(nom, zone, l, passages.get(cle), a, cibles_)
+    return slug, nom, zone, a
+
+
+def dossier_lieu(d, l, port, fiches, fondateur, passages, officiels=None, cibles_=CIBLES):
+    """(slug, dossier) d'une escale : ce que l'agent reçoit, sans ses propres propositions."""
+    slug, nom, zone, a = attributs_lieu(d, l, port, fiches, fondateur, passages, officiels)
+    return slug, dossier(nom, zone, l, passages.get(l["ext_key"]), a, cibles_)
 
 
 def run(pays=("MQ",), lieu=None, limite=None, reseau=True, essai=False, relancer=False, modele="haiku", appel=None, navigateur=True,
