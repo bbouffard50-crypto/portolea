@@ -187,11 +187,15 @@ def bloc_monnaies(d, pays, faits):
     return '<ul class="h-puces">' + "".join(f"<li><strong>{e(m)}</strong> : {', '.join(ps)}.</li>" for m, ps in par.items()) + "</ul>" if par else ""
 
 
-def question(cle, icone, titre, corps, large=False):
+def question(cle, icone, titre, corps, large=False, faq="tout"):
+    """Une question du guide. faq : « tout » (la réponse entière dans la FAQPage), « intro » (son premier paragraphe
+    seulement : un tableau ou une liste de pays aplatis en un bloc ne se lisent pas, ni ne se traduisent) ou None (hors FAQ)."""
     if not corps:
         return ""
-    return (f'<article class="h-q{" h-q--large" if large else ""}" id="{cle}"><h2 class="h-q__titre" data-faq-q>{{{{icone:{icone}}}}}'
-            f'<span>{titre}</span></h2><div class="h-q__reponse" data-faq-r>{corps}</div></article>')
+    if faq == "intro":
+        corps = corps.replace("<p>", "<p data-faq-r>", 1)
+    return (f'<article class="h-q{" h-q--large" if large else ""}" id="{cle}"><h2 class="h-q__titre"{" data-faq-q" if faq else ""}>'
+            f'{{{{icone:{icone}}}}}<span>{titre}</span></h2><div class="h-q__reponse"{" data-faq-r" if faq == "tout" else ""}>{corps}</div></article>')
 
 
 def ariane(b, titre, url):
@@ -253,9 +257,9 @@ def construire(d, faits=None):
     titre = f"Préparer sa croisière {mots['au']}"
     corps = [
         question("saison", "calendar", f"Quand naviguer {e(mots['au'])}&nbsp;?", bloc_cyclones(d, pays)),
-        question("vents", "wind", "Quel vent attendre, mois par mois&nbsp;?", bloc_vent(lignes_vent(d, pays, vents())), large=True),
+        question("vents", "wind", "Quel vent attendre, mois par mois&nbsp;?", bloc_vent(lignes_vent(d, pays, vents())), large=True, faq=None),
         question("securite", "triangle-alert", "Quelles zones éviter&nbsp;?", bloc_securite(d, pays, regles)),
-        question("formalites", "stamp", "Quelles formalités dans chaque pays&nbsp;?", bloc_formalites(d, pays, regles), large=True),
+        question("formalites", "stamp", "Quelles formalités dans chaque pays&nbsp;?", bloc_formalites(d, pays, regles), large=True, faq="intro"),
         question("monnaies", "banknote", "Quelle monnaie emporter&nbsp;?", bloc_monnaies(d, pays, faits))]
     sommaire = [(c, t) for c, t in (("saison", "Saison"), ("vents", "Vents"), ("securite", "Zones à éviter"),
                                     ("formalites", "Formalités"), ("monnaies", "Monnaies")) if f'id="{c}"' in "".join(corps)]

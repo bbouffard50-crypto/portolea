@@ -323,7 +323,7 @@ class Accueil(unittest.TestCase):
             self.assertIn(f'href="{x["url"][len(build.SITE_URL):]}"', PAGE)
         self.assertNotIn("data-faq-q", PAGE)
         for chemin, minimum in (("fr/questions-frequentes/index.html", 8), ("fr/preparer-sa-croisiere/index.html", 5),
-                                ("fr/antilles/preparer-sa-croisiere/index.html", 5), ("fr/mediterranee/preparer-sa-croisiere/index.html", 4)):
+                                ("fr/antilles/preparer-sa-croisiere/index.html", 5), ("fr/mediterranee/preparer-sa-croisiere/index.html", 3)):  # D125 : vents hors FAQ
             page = FICHIERS[chemin]
             faq = next(n for n in graphe_de(page) if n["@type"] == "FAQPage")
             self.assertEqual(len(faq["mainEntity"]), page.count("data-faq-q"))
