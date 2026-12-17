@@ -26,6 +26,7 @@ import i18n  # noqa: E402
 import attributs_mouillage  # noqa: E402
 import page_accueil  # noqa: E402
 import page_lieu  # noqa: E402
+import page_preparer  # noqa: E402
 import page_zone  # noqa: E402
 import passages  # noqa: E402
 import services_port  # noqa: E402
@@ -321,7 +322,8 @@ class Accueil(unittest.TestCase):
         for x in liste["itemListElement"]:
             self.assertIn(f'href="{x["url"][len(build.SITE_URL):]}"', PAGE)
         self.assertNotIn("data-faq-q", PAGE)
-        for chemin, minimum in (("fr/questions-frequentes/index.html", 8), ("fr/preparer-sa-croisiere/index.html", 5)):
+        for chemin, minimum in (("fr/questions-frequentes/index.html", 8), ("fr/preparer-sa-croisiere/index.html", 5),
+                                ("fr/antilles/preparer-sa-croisiere/index.html", 5), ("fr/mediterranee/preparer-sa-croisiere/index.html", 4)):
             page = FICHIERS[chemin]
             faq = next(n for n in graphe_de(page) if n["@type"] == "FAQPage")
             self.assertEqual(len(faq["mainEntity"]), page.count("data-faq-q"))
@@ -330,7 +332,26 @@ class Accueil(unittest.TestCase):
                 self.assertTrue(q["name"].endswith("?"), q["name"])
                 self.assertGreater(len(q["acceptedAnswer"]["text"]), 40, q["name"])
             self.assertIn("BreadcrumbList", {n["@type"] for n in graphe_de(page)})
-        self.assertIn("Bahamas : Déclaration Click2Clear", json.dumps(graphe_de(FICHIERS["fr/preparer-sa-croisiere/index.html"]), ensure_ascii=False))
+        self.assertIn("Bahamas : Déclaration Click2Clear", json.dumps(graphe_de(FICHIERS["fr/antilles/preparer-sa-croisiere/index.html"]), ensure_ascii=False))
+
+    def test_preparer_par_bassin(self):
+        """D125 : une page « préparer » par bassin publié, liée depuis la page commune, dans le plan du site, avec son fil
+        d'Ariane à trois niveaux et les formalités de chacun de ses pays, liés à leur page."""
+        commune = FICHIERS["fr/preparer-sa-croisiere/index.html"]
+        plan = FICHIERS.get("sitemap-fr.xml", FICHIERS["sitemap.xml"])
+        for b in donnees.bassins_publies(donnees.charger()):
+            chemin = page_preparer.chemin(b)
+            page = FICHIERS[chemin.lstrip("/") + "index.html"]
+            self.assertEqual(len(re.findall(r"<h1[ >]", page)), 1)
+            self.assertIn(f'href="{chemin}"', commune)
+            self.assertIn(f"{build.SITE_URL}{chemin}", plan)
+            ariane = next(n for n in graphe_de(page) if n["@type"] == "BreadcrumbList")
+            self.assertEqual(len(ariane["itemListElement"]), 3)
+        med = FICHIERS["fr/mediterranee/preparer-sa-croisiere/index.html"]
+        self.assertIn('<dt><a href="/fr/croatie/">Croatie</a></dt>', med)
+        self.assertIn("Relevé le", med)
+        self.assertIn('class="p-vent"', med)
+        self.assertNotIn("{{", med)
 
     def test_exemple_mene_a_la_fiche(self):
         self.assertIn(f'<a class="n-btn h-sombre__btn" href="{URL_FICHE}">Voir la fiche de Tyrrel Bay</a>', PAGE)
@@ -352,16 +373,19 @@ class Accueil(unittest.TestCase):
     def test_pages_dediees(self):
         """D060 : guide, questions fréquentes, avertissement et crédits construits, dans le plan du site et llms.txt ;
         les formalités des pages pays se lisent toujours, depuis le guide."""
-        for nom, titre in (("preparer-sa-croisiere", "Préparer sa croisière aux Antilles"), ("questions-frequentes", "Questions fréquentes sur Portolea"),
+        for nom, titre in (("preparer-sa-croisiere", "Préparer sa croisière"), ("questions-frequentes", "Questions fréquentes sur Portolea"),
                            ("avertissement", "Avertissement de navigation"), ("credits", "Crédits, sources et licences")):
             page = FICHIERS[f"fr/{nom}/index.html"]
             self.assertEqual(len(re.findall(r"<h1[ >]", page)), 1)
             self.assertIn(f'<h1 class="t-h1" id="titre">{titre}</h1>', page)
             self.assertIn(f"{build.SITE_URL}/fr/{nom}/", FICHIERS.get("sitemap-fr.xml", FICHIERS["sitemap.xml"]))
             self.assertIn(f"/fr/{nom}/", FICHIERS.get("fr/llms.txt", FICHIERS["llms.txt"]))  # D043 : la racine sert l'anglais
-        guide = FICHIERS["fr/preparer-sa-croisiere/index.html"]
+        guide = FICHIERS["fr/antilles/preparer-sa-croisiere/index.html"]  # D125 : le guide rédigé des Antilles, sous son bassin
         for ancre in ("saison", "securite", "formalites", "redevances", "monnaies"):
             self.assertIn(f'id="{ancre}"', guide)
+        commune = FICHIERS["fr/preparer-sa-croisiere/index.html"]  # les tuiles « Avant de partir » de l'accueil y mènent toujours
+        for ancre in ("saison", "securite", "formalites", "redevances"):
+            self.assertIn(f'id="{ancre}"', commune)
         self.assertEqual(len(page_zone.formalites()), 13)  # 11 lignes, dont deux à deux pays (Porto Rico et Îles Vierges, Saint-Martin et Sint Maarten)
         self.assertIn("Permis de croisière de 30 jours", FICHIERS["fr/bahamas/index.html"])
         self.assertIn(donnees.DATE_DONNEES, FICHIERS["fr/credits/index.html"])
@@ -416,7 +440,7 @@ class Accueil(unittest.TestCase):
     def test_poids(self):
         # La fiche porte les repères de sa carte, icônes comprises : une fois compressée, elle reste légère.
         for chemin, maximum in (("fr/index.html", 80), ("fr/grenade/carriacou/tyrrel-bay/index.html", 155),  # D114 + D115 : cinq bassins au menu du téléphone et au pied, repère marina voisin (154,2 Ko)  # D099 : + module « Faire sa clearance ici » ≈ 4,5 Ko (151,5 Ko)  # D092 : vidéos en <bdi>, libellé du lien par aria-labelledby ≈ +60 o par vidéo (147,0 Ko)  # 28/11 : + prochaines éditions datées par la veille D073 (145,2 Ko)  # 27/11 : + agenda daté (Event) et date de mise à jour ≈ 1 Ko (143,9 Ko)  # 26/11 : + sélecteur de langue et menus ≈ 0,7 Ko (142,7 Ko ; 30,5 Ko compressée, sous 31)  # D060 lot B : + « Carte des Antilles » au menu du téléphone et au pied ≈ 0,4 Ko  # D060 : + menu du téléphone dans l'en-tête (7 icônes) ≈ 3 Ko  # D042 : + panneau d’avis et de suggestion ≈ 9,5 Ko (fiche à 123,3 Ko avant)
-                                ("assets/site.css", 111),  # recette 16/12 : signalement (D121) et image du globe sur téléphone (B7) ≈ 1,1 Ko (110,3 Ko)  # D109 : carte du monde, bouton « Me localiser » et point de position ≈ 1,4 Ko (109,2 Ko)  # D099 : + module « Faire sa clearance ici » ≈ 2,9 Ko (107,2 Ko)  # D088 : + invitation à créer un compte ≈ 1,3 Ko (104,3 Ko)  # 03/12 : en-tête du téléphone sur une ligne et hauteurs de la carte dès le premier affichage (103,03 Ko)  # 26/11 : + illustration du fondateur en héros de l’accueil (100,7 Ko), héros plein cadre (102,0 Ko)  # D045 : + liste classée ≈ 1 Ko, + lecteur vidéo en fenêtre ≈ 1,6 Ko, + qui sommes-nous en modules pleine largeur ≈ 2,9 Ko ; D060 : accueil en cartes-photo, menu du téléphone, pages guide ≈ +5 Ko (≈ 1 Ko compressé) ; D060 lot B : + carte des Antilles ≈ 1,5 Ko
+                                ("assets/site.css", 113),  # D125 : « préparer » par bassin, tableau des vents et cartes de bassin ≈ 1,6 Ko (112,5 Ko)  # recette 16/12 : signalement (D121) et image du globe sur téléphone (B7) ≈ 1,1 Ko (110,3 Ko)  # D109 : carte du monde, bouton « Me localiser » et point de position ≈ 1,4 Ko (109,2 Ko)  # D099 : + module « Faire sa clearance ici » ≈ 2,9 Ko (107,2 Ko)  # D088 : + invitation à créer un compte ≈ 1,3 Ko (104,3 Ko)  # 03/12 : en-tête du téléphone sur une ligne et hauteurs de la carte dès le premier affichage (103,03 Ko)  # 26/11 : + illustration du fondateur en héros de l’accueil (100,7 Ko), héros plein cadre (102,0 Ko)  # D045 : + liste classée ≈ 1 Ko, + lecteur vidéo en fenêtre ≈ 1,6 Ko, + qui sommes-nous en modules pleine largeur ≈ 2,9 Ko ; D060 : accueil en cartes-photo, menu du téléphone, pages guide ≈ +5 Ko (≈ 1 Ko compressé) ; D060 lot B : + carte des Antilles ≈ 1,5 Ko
                                 ("assets/accueil.js", 4),  # D060 : plus que la recherche
                                 ("assets/site.js", 13),  # D102 : le noyau (textes, client Supabase, modale)
                                 ("assets/lieu.js", 18),  # D088 : + invitation à créer un compte ≈ 1,9 Ko (17,1 Ko)  # + lecteur vidéo en fenêtre ≈ 0,9 Ko

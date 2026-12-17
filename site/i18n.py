@@ -532,6 +532,7 @@ def correspondances(d, lg):
             corr[f"{racine}{segment}/"] = f"{corr[racine]}{SEGMENTS[segment][lg]}/"
         if b["cle"] != donnees.B["cle"]:
             corr[f"{racine}carte/"] = f"{corr[racine]}{PAGES_TRADUITES['carte'][lg]}/"
+        corr[f"{racine}preparer-sa-croisiere/"] = f"{corr[racine]}{PAGES_TRADUITES['preparer-sa-croisiere'][lg]}/"  # D125
     for cle, chemin in donnees.chemins_lieux(d["lieux"], zones, d["par_cle"]).items():
         corr[d["chemins_lieux"][cle]] = chemin
     pris = set(corr.values())

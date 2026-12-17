@@ -39,6 +39,7 @@ import page_proposer  # noqa: E402
 import page_itineraire  # noqa: E402  (D040 : générateur d'itinéraire)
 import page_carte  # noqa: E402  (D060 lot B : carte du bassin)
 import page_partage  # noqa: E402  (D048 : itinéraire partagé, /fr/i/{jeton}/)
+import page_preparer  # noqa: E402  (D125 : préparer sa croisière, par bassin)
 import classement  # noqa: E402
 import page_lieu  # noqa: E402
 import page_zone  # noqa: E402
@@ -121,7 +122,7 @@ def resume_pour_ia(d, t, pages_lieux):
         o.append("")
     if pages_lieux:
         o += ["## Fiches", ""] + [f"- [{p['titre'].split(' | ')[0]}]({p['url']}) : {p['description']}" for p in pages_lieux] + [""]
-    o += ["## Informations", "", f"- [Préparer sa croisière {donnees.AU_BASSIN}]({SITE_URL}/fr/preparer-sa-croisiere/)",
+    o += ["## Informations", "", f"- [Préparer sa croisière]({SITE_URL}/fr/preparer-sa-croisiere/)",
           f"- [Questions fréquentes]({SITE_URL}/fr/questions-frequentes/)", f"- [Avertissement de navigation]({SITE_URL}/fr/avertissement/)",
           f"- [Crédits et sources]({SITE_URL}/fr/credits/)", ""]
     return "\n".join(o)
@@ -426,9 +427,10 @@ def assembler():
              page_fixe("contact", "Contact", "Écrire à Portolea : une question, une erreur sur une fiche, un lieu à ajouter "
                        "ou une proposition de partenariat.")]
     fixes += [  # D060 : le guide et les questions quittent l'accueil ; avertissement et crédits, exigés par CLAUDE.md §6 et §8
-        page_fixe("preparer-sa-croisiere", f"Préparer sa croisière {donnees.AU_BASSIN}",
-                  f"{donnees.B['textes']['preparer']} : ce qu’un équipage "
-                  f"vérifie avant une croisière {donnees.AU_BASSIN}.", graphe=questions(f"Préparer sa croisière {donnees.AU_BASSIN}")),
+        page_fixe("preparer-sa-croisiere", "Préparer sa croisière",  # D125 : le choix du bassin et ce qui vaut partout
+                  "Saison, vents, formalités et monnaies de chaque bassin de navigation, et ce qu’un équipage vérifie avant de "
+                  "partir, où qu’il navigue.", page_preparer.valeurs_commune([par_bassin[b["cle"]][0] for b in publies]),
+                  graphe=questions("Préparer sa croisière")),
         page_fixe("questions-frequentes", "Questions fréquentes",
                   "Portolea est-il gratuit, d’où viennent les informations, peut-on naviguer avec ses coordonnées : les réponses "
                   "aux questions des équipages.", graphe=questions("Questions fréquentes")),
@@ -440,6 +442,7 @@ def assembler():
                   "licence libre et carnets de bord du fondateur.",
                   {"date_donnees": donnees.DATE_DONNEES, "illustrations": page_accueil.mention_illustrations()},
                   graphe=lambda c, u: [ariane("Crédits, sources et licences", u)])]
+    fixes += [page_preparer.construire(par_bassin[b["cle"]][0]) for b in publies]  # D125 : « préparer » de chaque bassin
     fixes += [  # D061 : pages légales liées par l'inscription et le pied ; la version affichée est celle que le membre accepte
         page_fixe("conditions", "Conditions d’utilisation",
                   "Les règles de Portolea : compte, avis et photos des membres, licence accordée sur les contributions, modération, "

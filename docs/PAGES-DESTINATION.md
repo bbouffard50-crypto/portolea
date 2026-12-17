@@ -1,7 +1,7 @@
 # Pages de destination et « Préparer sa croisière » : proposition SEO (17/12/2026)
 
 Demande du fondateur (17/12) : « Préparer ma croisière » ne parle que des Antilles. Faut-il une page par zone, voire par île ?
-Validé par le fondateur le 17/12/2026 (D124, toutes les propositions ; page à cases : `data/review/pages-destination.html`).
+Validé par le fondateur le 17/12/2026 (D125, toutes les propositions ; page à cases : `data/review/pages-destination.html`).
 
 ## 1. L'existant
 - `/fr/preparer-sa-croisiere/` (D060, adresse traduite D108) : un guide écrit pour les Antilles. On y trouve la saison, les zones à éviter, les formalités de 11 pays, les redevances et les monnaies. `page_zone.py` y lit les formalités des pays. Les quatre tuiles « Avant de partir » de l'accueil pointent vers ses ancres.

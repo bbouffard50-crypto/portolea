@@ -1034,3 +1034,21 @@ svg.n-repere--liste { width: 22px; height: 22px; flex: none; vertical-align: mid
 @media (scripting: none) { .m-plan__affiche { display: none; } }
 .m-annuaire .s-section__tete { max-width: none; }
 .m-annuaire .s-section__chapo { max-width: var(--mesure); }
+
+/* D124 : « Préparer sa croisière » par bassin, vent moyen par mois et choix du bassin */
+.p-vent { overflow-x: auto; }
+.p-vent table { width: 100%; min-width: 560px; border-collapse: separate; border-spacing: 2px; font-size: 12px; line-height: 15px; text-align: center; }
+.p-vent thead th { color: var(--encre-douce); font-weight: 600; }
+.p-vent tbody th { max-width: 180px; padding-right: var(--espace-2); text-align: left; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.p-vent td { padding: 3px 0; background: var(--surface-creux); border-radius: 3px; }
+.p-vent td b { font-weight: 600; }
+.n-scope .p-bassins { display: grid; gap: var(--espace-3); margin-block: var(--espace-5) var(--espace-7); padding: 0; list-style: none; }
+.p-bassin { display: flex; flex-direction: column; gap: 2px; height: 100%; padding: var(--espace-4); border: 1px solid var(--trait); border-radius: 12px; color: inherit; text-decoration: none; }
+.p-bassin strong { font: 600 19px/26px var(--font-display); color: var(--large); }
+.p-bassin span { color: var(--encre-douce); font-size: 14px; }
+.p-bassin:hover { border-color: var(--large); }
+@media (min-width: 700px) { .n-scope .p-bassins { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); } }
+.p-vent tbody th { width: 26%; }
+.p-vent td.p-f2 { background: color-mix(in srgb, var(--large) 22%, var(--surface-creux)); }
+.p-vent td.p-f3 { background: color-mix(in srgb, var(--large) 45%, var(--surface-creux)); }
+.p-vent td.p-f4 { background: color-mix(in srgb, var(--large) 70%, var(--surface-creux)); color: #fff; }
