@@ -123,6 +123,7 @@ def textes_donnees(fichiers):
     moteur = json.loads(brut)
     textes = [c.get("n") for c in moteur.get("clearance", {}).values()]
     textes += [r.get(k) for r in moteur.get("formalites", {}).values() for k in ("d", "frais", "note")]
+    textes += [z[7] for z in moteur.get("courants", [])]  # D123 : nom de la zone de courant
     return list(dict.fromkeys(t for t in textes if t and LETTRE.search(t)))
 
 

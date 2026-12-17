@@ -177,6 +177,16 @@ def escales_possibles(d, textes=None, fiches=None):
     return sortie
 
 
+COURANTS = ICI.parent / "data" / "courants" / "zones.json"
+
+
+def courants(toutes=False):
+    """Zones de courant général validées par le fondateur (D123) : [id, vers, nœuds, lon min, lat min, lon max, lat max, nom], dans
+    l'ordre du fichier (la première qui contient le point l'emporte)."""
+    zones = json.loads(COURANTS.read_text(encoding="utf-8"))["zones"] if COURANTS.exists() else []
+    return [[z["id"], z["vers"], z["nd"], *z["boite"], z["nom"]] for z in zones if toutes or z.get("valide")]
+
+
 def maree_escale(a):
     """D118 : ce que le moteur sait de la marée d'une escale, d'après ses faits validés (fondateur ou fiche) :
     « as » assèche (oui, partiel), « ac » [seuil ou ecluse, heures de part et d'autre de la pleine mer ou 0], « co » courant."""
@@ -547,7 +557,7 @@ def construire(d, a_construire=None, rangs=None):
                          "t": f["type"], "o": int(f["fiabilite"] == "officiel")} for f in passages.formulaires()],
         "formalites": formalites(lieux),
         "ev": [{k: ev[k] for k in ("i", "g", "m", "p", "j") if k in ev} for ev in agenda],
-        "vent": vent, "fuseaux": {pays: FUSEAUX[pays] for pays in sorted({e["p"] for e in lieux})},
+        "vent": vent, "courants": courants(), "fuseaux": {pays: FUSEAUX[pays] for pays in sorted({e["p"] for e in lieux})},
         # Repères de carte (D112) : les images des repères présents, avec (`cle`) et sans (`cle-s`) rose des vents, pour la carte du tracé
         "reperes": {c: s for c, s in reperes.images().items() if c.split("-")[0] in {e["r"] for e in lieux}},
     }
