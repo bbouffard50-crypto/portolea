@@ -106,7 +106,7 @@ def generer():
         l.append("INSERT INTO auth.users (id, instance_id, aud, role, email, raw_app_meta_data, raw_user_meta_data, created_at, updated_at) VALUES "
                  f"({sql(uid(i))}, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', {sql(f'essai-{i + 1}@{DOMAINE}')}, "
                  "'{}', '{}', now(), now());")
-        l.append(f"INSERT INTO profils (id, pseudo) VALUES ({sql(uid(i))}, {sql('Essai ' + nom)});")
+        l.append(f"INSERT INTO profils (id, pseudo, cgu_version) VALUES ({sql(uid(i))}, {sql('Essai ' + nom)}, 'essai');")  # cgu_version : NOT NULL (002)
     # Un bateau par membre d'essai (Mes bateaux, 028) : l'annonce d'un bateau le montre.
     for i, (t, modele, longueur, cabines) in enumerate(TYPES):
         l.append(f"INSERT INTO flotte (membre_id, modele, type, longueur_m, annee, fiche) VALUES ({sql(uid(i))}, {sql(modele)}, {sql(t)}, {longueur}, "

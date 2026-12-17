@@ -2,17 +2,17 @@
 -- À jouer dans l'éditeur SQL de Supabase après 035. Effacer : db/essais/annonces_essai_effacer.sql.
 BEGIN;
 INSERT INTO auth.users (id, instance_id, aud, role, email, raw_app_meta_data, raw_user_meta_data, created_at, updated_at) VALUES ('46fc0ad7-5534-5fe3-baba-8fe35df0e7c8', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'essai-1@portolea.invalid', '{}', '{}', now(), now());
-INSERT INTO profils (id, pseudo) VALUES ('46fc0ad7-5534-5fe3-baba-8fe35df0e7c8', 'Essai Alizé');
+INSERT INTO profils (id, pseudo, cgu_version) VALUES ('46fc0ad7-5534-5fe3-baba-8fe35df0e7c8', 'Essai Alizé', 'essai');
 INSERT INTO auth.users (id, instance_id, aud, role, email, raw_app_meta_data, raw_user_meta_data, created_at, updated_at) VALUES ('aacccf15-2be4-5802-a590-22a6a96401e3', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'essai-2@portolea.invalid', '{}', '{}', now(), now());
-INSERT INTO profils (id, pseudo) VALUES ('aacccf15-2be4-5802-a590-22a6a96401e3', 'Essai Bosco');
+INSERT INTO profils (id, pseudo, cgu_version) VALUES ('aacccf15-2be4-5802-a590-22a6a96401e3', 'Essai Bosco', 'essai');
 INSERT INTO auth.users (id, instance_id, aud, role, email, raw_app_meta_data, raw_user_meta_data, created_at, updated_at) VALUES ('1b4918c4-b0c3-5beb-879e-2dbf1e909acb', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'essai-3@portolea.invalid', '{}', '{}', now(), now());
-INSERT INTO profils (id, pseudo) VALUES ('1b4918c4-b0c3-5beb-879e-2dbf1e909acb', 'Essai Cabestan');
+INSERT INTO profils (id, pseudo, cgu_version) VALUES ('1b4918c4-b0c3-5beb-879e-2dbf1e909acb', 'Essai Cabestan', 'essai');
 INSERT INTO auth.users (id, instance_id, aud, role, email, raw_app_meta_data, raw_user_meta_data, created_at, updated_at) VALUES ('63357e93-3f21-57e7-a584-2b20e52bdffb', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'essai-4@portolea.invalid', '{}', '{}', now(), now());
-INSERT INTO profils (id, pseudo) VALUES ('63357e93-3f21-57e7-a584-2b20e52bdffb', 'Essai Drisse');
+INSERT INTO profils (id, pseudo, cgu_version) VALUES ('63357e93-3f21-57e7-a584-2b20e52bdffb', 'Essai Drisse', 'essai');
 INSERT INTO auth.users (id, instance_id, aud, role, email, raw_app_meta_data, raw_user_meta_data, created_at, updated_at) VALUES ('ff357298-8392-5a7f-925a-8d88fdb00b8e', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'essai-5@portolea.invalid', '{}', '{}', now(), now());
-INSERT INTO profils (id, pseudo) VALUES ('ff357298-8392-5a7f-925a-8d88fdb00b8e', 'Essai Écoute');
+INSERT INTO profils (id, pseudo, cgu_version) VALUES ('ff357298-8392-5a7f-925a-8d88fdb00b8e', 'Essai Écoute', 'essai');
 INSERT INTO auth.users (id, instance_id, aud, role, email, raw_app_meta_data, raw_user_meta_data, created_at, updated_at) VALUES ('d02cc553-17f7-5cf1-95f7-c29b56e37380', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'essai-6@portolea.invalid', '{}', '{}', now(), now());
-INSERT INTO profils (id, pseudo) VALUES ('d02cc553-17f7-5cf1-95f7-c29b56e37380', 'Essai Foc');
+INSERT INTO profils (id, pseudo, cgu_version) VALUES ('d02cc553-17f7-5cf1-95f7-c29b56e37380', 'Essai Foc', 'essai');
 INSERT INTO flotte (membre_id, modele, type, longueur_m, annee, fiche) VALUES ('46fc0ad7-5534-5fe3-baba-8fe35df0e7c8', 'Lagoon 42', 'cata', 12.8, 2012, '{"cabines": 4}');
 INSERT INTO flotte (membre_id, modele, type, longueur_m, annee, fiche) VALUES ('aacccf15-2be4-5802-a590-22a6a96401e3', 'Leopard 45', 'cata', 13.7, 2014, '{"cabines": 4}');
 INSERT INTO flotte (membre_id, modele, type, longueur_m, annee, fiche) VALUES ('1b4918c4-b0c3-5beb-879e-2dbf1e909acb', 'Oceanis 46.1', 'mono', 14.6, 2016, '{"cabines": 3}');
