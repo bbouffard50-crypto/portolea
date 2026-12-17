@@ -450,3 +450,4 @@
 - 2026-12-17 : courants par zone (D123) : 17 zones Antilles validées (H.O. 129, Coast Pilot 4, domaine public), durée des étapes et conseil de cap « visez N° plus à … » au-delà de 1,5 mille de dérive ; tests `test_itineraire_courant`.
 - 17/12 D124 : Search Console, 3 fiches en 404 (Union Island déplacée de « grenadines » vers sa zone). Registre `site/contenu/adresses-publiees.json` + 301 auto vers l'adresse actuelle ; 25 redirections, tests i18n verts. Dev puis prod le 17/12.
 - 2026-12-17 : courants D123 suite : 66 zones hors Antilles validées (courant établi, de marée, variable ; mois de mousson), conseils de marée et de courant variable dans le programme.
+- 2026-12-17 : graphe de navigation recalculé pour les 4 bassins hors Antilles (D122) : les 585 escales du monde entrent dans les croisières (Saint-Malo 7 nuits : 1 escale → 4 escales, 76 milles ; Bonifacio passe en Sardaigne). Moteur 357 Ko compressés (budget 360).
