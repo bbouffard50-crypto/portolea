@@ -260,9 +260,13 @@
       return mieux ? { dir: mieux[0], force: mieux[1] } : { dir: 80, force: 14 };
     }
 
-    /* Zone de courant général (D123) qui contient le point : [id, vers (degrés), nœuds], la première de la liste ; null hors zone. */
-    function zoneCourant(lo, la) {
-      for (var i = 0, z; (z = (D.courants || [])[i]); i++) if (z[3] <= lo && lo <= z[5] && z[4] <= la && la <= z[6]) return z;
+    /* Zone de courant (D123) qui contient le point ce mois-ci : [id, vers (degrés), nœuds, lon, lat, lon, lat, nom, type, max, mois
+       de début, mois de fin], la première de la liste ; null hors zone. Type g : courant établi ; m : de marée ; v : variable. */
+    function zoneCourant(lo, la, mois) {
+      for (var i = 0, z; (z = (D.courants || [])[i]); i++) {
+        if (z[10] && (z[10] <= z[11] ? mois < z[10] || mois > z[11] : mois < z[10] && mois > z[11])) continue;
+        if (z[3] <= lo && lo <= z[5] && z[4] <= la && la <= z[6]) return z;
+      }
       return null;
     }
 
@@ -328,11 +332,13 @@
       noeuds.reverse();
       var w = vent((a.la + b.la) / 2, (a.lo + b.lo) / 2, mois);
       var res = { nm: 0, parcouru: 0, brut: 0, moteur: 0, expose: 0, devente: 0, vent: w, trace: noeuds.map(function (x) { return D.noeuds[x]; }), allures: {},
-                  derive: 0, angle: 0, enCourant: 0 }, zc = {};
+                  derive: 0, angle: 0, enCourant: 0 }, zc = {}, avis = {};
       for (var i = 0; i + 1 < noeuds.length; i++) {
         var p = D.noeuds[noeuds[i]], q = D.noeuds[noeuds[i + 1]];
         var arete = voisins[noeuds[i]].filter(function (x) { return x[0] === noeuds[i + 1]; })[0];
-        var cz = zoneCourant((p[0] + q[0]) / 2, (p[1] + q[1]) / 2), s = troncon(arete[1], cap(p, q), arete[2], arete[3], v, w, bateau, r, !a.bs, cz);
+        var cz = zoneCourant((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, mois);
+        if (cz && cz[8] && cz[8] !== 'g') { if (!avis[cz[0]]) avis[cz[0]] = { zone: cz[0], nom: cz[7], type: cz[8], max: cz[9] }; cz = null; }   // conseil seul
+        var s = troncon(arete[1], cap(p, q), arete[2], arete[3], v, w, bateau, r, !a.bs, cz);
         res.derive += s.derive; res.angle += s.angle; res.enCourant += s.enCourant;
         if (cz && s.enCourant) zc[cz[0]] = (zc[cz[0]] || 0) + s.enCourant;
         res.nm += arete[1]; res.parcouru += s.parcouru; res.brut += s.heures; res.moteur += s.moteur;
@@ -347,6 +353,7 @@
       res.vitesse = res.brut ? res.nm / res.brut : 0;   // vitesse utile vers le but, avant marge
       res.marge = r.marge;
       res.courant = conseilCourant(res, zc, cap([a.lo, a.la], [b.lo, b.la]));
+      res.avisCourant = Object.keys(avis).map(function (k) { return avis[k]; });   // courants de marée et variables traversés
       res.heures = Math.max(REGLES.etapeMin, Math.ceil((res.brut * (1 + r.marge) + REGLES.manoeuvres) * 4 - 1e-9) / 4);
       res.nm = Math.round(res.nm * 10) / 10; res.parcouru = Math.round(res.parcouru * 10) / 10;
       etapes_.set(cle, res);

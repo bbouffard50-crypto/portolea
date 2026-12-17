@@ -25,7 +25,9 @@ const conseils = d => {
 };
 const sans = conseils(D);
 D.courants = D.toutes;
-console.log(JSON.stringify({sans: sans, avec: conseils(D)}));
+const iroise = window.portolea.itineraire.creer(D).programme({depart: k('Camaret'), debut: '2027-07-03', fin: '2027-07-10',
+  bateau: {type: 'mono', longueur: 12, tirant: 1.8}, heureDepart: '09:00', visiter: [k('Brest')]});
+console.log(JSON.stringify({sans: sans, avec: conseils(D), iroise: iroise.erreur ? [iroise.erreur] : [].concat(...iroise.jours.map(f => (f.etape && f.etape.avisCourant) || []))}));
 """
 
 
@@ -33,10 +35,12 @@ class Donnees(unittest.TestCase):
     def test_zones_validees_seulement(self):
         toutes = itineraire_donnees.courants(toutes=True)
         self.assertGreaterEqual(len(toutes), 17)
-        self.assertEqual(toutes[-1][0], "caraibes")  # le fond de la mer des Caraïbes en dernier : les canaux l'emportent
+        ids = [z[0] for z in toutes]
+        self.assertLess(ids.index("canal-guadeloupe"), ids.index("caraibes"))  # le fond de la mer des Caraïbes après les canaux
         for z in toutes:
-            ident, vers, nd, lo0, la0, lo1, la1, nom = z
-            self.assertTrue(0 <= vers < 360 and 0 < nd <= 4.5 and lo0 < lo1 and la0 < la1 and nom, z)
+            ident, vers, nd, lo0, la0, lo1, la1, nom, genre, maxi, m0, m1 = z
+            self.assertTrue(0 <= vers < 360 and lo0 < lo1 and la0 < la1 and nom and genre in "gmv" and 0 <= m0 <= 12 and 0 <= m1 <= 12, z)
+            self.assertTrue(0 < nd <= 4.5 if genre == "g" else nd == 0, z)  # marée et variable : conseil seul, sans vitesse
         brut = json.loads(itineraire_donnees.COURANTS.read_text(encoding="utf-8"))["zones"]
         self.assertEqual([z[0] for z in itineraire_donnees.courants()], [z["id"] for z in brut if z.get("valide")])
         self.assertTrue(all(z["source"] for z in brut))
@@ -61,6 +65,9 @@ class Moteur(unittest.TestCase):
             self.assertEqual(c["vers"], 280)
             self.assertTrue(45 <= c["cote"] <= 135, c)  # route nord-sud, courant vers l'ouest : viser plus à l'est
             self.assertTrue(c["derive"] >= 1.5 and c["angle"] >= 3, c)
+
+    def test_courant_de_maree_en_conseil(self):
+        self.assertIn({"zone": "iroise", "nom": "en mer d'Iroise", "type": "m", "max": 4}, self.R["iroise"])
 
 
 if __name__ == "__main__":
