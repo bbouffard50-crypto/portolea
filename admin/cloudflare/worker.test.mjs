@@ -116,6 +116,19 @@ test("parcours : sans Access rien ; connexion ; page de l'admin ; déconnexion",
   assert.equal((await requete("/api/deconnexion", { methode: "POST", corps: {}, cookie })).headers.get("Set-Cookie").includes("Max-Age=0"), true);
 });
 
+test("robot de vérification : jeton de service Access, sans mot de passe, lecture seule", async () => {
+  const envR = { ...env, ROBOT_ID: "robot.access" };
+  const robot = await jeton(bonneCharge({ email: undefined, common_name: "robot.access" }));
+  assert.equal(await verifierAccess(robot, envR), "robot");
+  assert.equal(await verifierAccess(robot, env), null); // sans ROBOT_ID, aucun robot
+  assert.equal(await verifierAccess(await jeton(bonneCharge({ email: undefined, common_name: "autre.access" })), envR), null);
+  assert.equal(await verifierAccess(await jeton(bonneCharge({ email: undefined, common_name: "robot.access", aud: ["autre"] })), envR), null);
+  const h = (m) => ({ method: m, headers: { "Cf-Access-Jwt-Assertion": robot, Origin: ORIGINE, "Content-Type": "application/json" } });
+  assert.equal(await (await worker.fetch(new Request(ORIGINE + "/", h("GET")), envR)).text(), "ADMIN");
+  assert.equal((await worker.fetch(new Request(ORIGINE + "/api/lieu", { ...h("POST"), body: "{}" }), envR)).status, 403);
+  assert.equal((await worker.fetch(new Request(ORIGINE + "/api/connexion", { ...h("POST"), body: "{}" }), envR)).status, 403);
+});
+
 // ---- Lot 1 : À valider, Avis, Membres, croisés avec admin/moderation.py et admin/membres.py ----
 // Mêmes réponses Supabase des deux côtés ; le Python reçoit un faux moderation.appeler qui lit le même tableau.
 const PYTHON = `

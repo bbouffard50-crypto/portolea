@@ -6,7 +6,7 @@
 //    cette empreinte, si bien qu'une fuite du secret ne donne pas l'accès.
 // 3. Une session de 12 h : cookie HttpOnly signé (HMAC), lié à l'adresse Access.
 // Secrets (wrangler secret put) : ACCESS_AUD, ACCESS_EQUIPE, ADMIN_COURRIEL, ADMIN_IDENTIFIANT, ADMIN_SEL, ADMIN_EMPREINTE_H,
-// CLE_SESSION ; lot 1 (À valider, Avis, Membres) : SUPABASE_URL, SUPABASE_SERVICE ; lot 2 (fiches) : GITHUB_JETON ; vidéos : YOUTUBE_CLE.
+// CLE_SESSION, ROBOT_ID (Client ID du jeton de service « robot-recette » : entre sans mot de passe, GET seulement) ; lot 1 (À valider, Avis, Membres) : SUPABASE_URL, SUPABASE_SERVICE ; lot 2 (fiches) : GITHUB_JETON ; vidéos : YOUTUBE_CLE.
 
 import INSTANTANE from "./genere/instantane.json" with { type: "json" }; // copier.sh → instantane.py
 import { ErreurSupabase, appeler, file, listerAvis, decider, listerMembres, agirMembre } from "./supabase.js";
@@ -85,6 +85,7 @@ export const ROUTES = {
 };
 
 const DUREE_SESSION = 12 * 3600;
+export const ROBOT = "robot"; // identité du jeton de service : pas un courriel, jamais dans ADMIN_COURRIEL
 const COOKIE = "__Host-portolea_admin";
 const PUBLICS = new Set(["/tokens.css"]); // la page de connexion en a besoin
 const STATIQUES = new Set(["/campagnes.js", "/admin.js", "/tableaux.js", "/traces.js", "/moderation.js", "/sources.js", "/membres.js",
@@ -141,6 +142,9 @@ export async function verifierAccess(jeton, env, maintenant = Date.now() / 1000)
     const k = await crypto.subtle.importKey("jwk", cle, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
     if (!(await crypto.subtle.verify("RSASSA-PKCS1-v1_5", k, b64url(morceaux[2]), enc.encode(`${morceaux[0]}.${morceaux[1]}`)))) return null;
     const aud = Array.isArray(charge.aud) ? charge.aud : [charge.aud];
+    if (!aud.includes(env.ACCESS_AUD) || charge.iss !== `https://${env.ACCESS_EQUIPE}.cloudflareaccess.com` || !(charge.exp > maintenant)) return null;
+    // Robot de vérification (jeton de service Access « robot-recette ») : pas d'adresse, lecture seule (voir fetch)
+    if (!charge.email && env.ROBOT_ID && egaux(String(charge.common_name || ""), env.ROBOT_ID)) return ROBOT;
     const courriel = String(charge.email || "").toLowerCase();
     const autorises = String(env.ADMIN_COURRIEL || "").toLowerCase().split(",").map((s) => s.trim()).filter(Boolean);
     if (!aud.includes(env.ACCESS_AUD) || charge.iss !== `https://${env.ACCESS_EQUIPE}.cloudflareaccess.com`
@@ -203,6 +207,7 @@ export default {
     const url = new URL(requete.url);
     const courriel = await verifierAccess(requete.headers.get("Cf-Access-Jwt-Assertion"), env).catch(() => null);
     if (!courriel) return repondre(403, { erreur: "Refusé : passez par https://admin.portolea.com (Cloudflare Access)." });
+    if (courriel === ROBOT && requete.method !== "GET") return repondre(403, { erreur: "Robot : lecture seule." });
 
     if (requete.method === "POST") {
       // même garde que admin/serveur.py : une page d'un autre site n'envoie ni notre Origin ni du JSON sans requête préalable
@@ -220,7 +225,7 @@ export default {
       }
     }
 
-    const connecte = await sessionValide(env, cookieDe(requete), courriel);
+    const connecte = courriel === ROBOT || await sessionValide(env, cookieDe(requete), courriel);
     if (!connecte) {
       if (requete.method === "GET" && url.pathname === "/") return pageConnexion(env);
       if (requete.method === "GET" && PUBLICS.has(url.pathname)) return statique(env, url.pathname);
