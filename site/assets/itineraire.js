@@ -193,7 +193,7 @@
     lieux.forEach(function (l) {
       var c = D.clearance[l.k];
       if (!c || c.en === 0) return;
-      var dort = l.st !== 'interdit' && l.t !== 'r' && l.nuit !== 'jour' && !(l.rep && !l.nuit) && !(l.st === 'restreint' && l.note == null && !l.nuit && (l.us || {}).nuit == null);
+      var dort = l.st !== 'interdit' && l.t !== 'r' && !l.cm && l.nuit !== 'jour' && !(l.rep && !l.nuit) && !(l.st === 'restreint' && l.note == null && !l.nuit && (l.us || {}).nuit == null);
       if (dort) ouverts[l.p] = 1; else if (!ouverts[l.p]) fermes[l.p] = 1;
     });
     Object.keys(ouverts).forEach(function (p) { delete fermes[p]; });
@@ -526,6 +526,7 @@
         if (l.t === 'r') return 'chantier';   // on y va pour des travaux, pas en croisière
         // Connue par la seule carte OpenStreetMap : chantier, shipchandler, terminal de paquebots, bouée sans nom… pas une nuit.
         if (l.osm) return 'escale connue par son seul nom';
+        if (l.cm) return 'port de commerce, pas d’accueil plaisance';   // D129 : port d'entrée ou repère, on n'y dort pas
         if (l.nuit === 'jour' && !ouvreur(l)) return 'mouillage de jour';   // comme sa fiche (« Mouillage de jour »)
         if (l.rep && !l.nuit) return 'repère sans avis sur la nuit';   // îlot ou récif où l'on mouille de jour, faute de mieux savoir
         // Zone réglementée dont on ne sait rien d'autre (ni note, ni avis sur la nuit) : pas d'étape de nuit à l'aveugle.
