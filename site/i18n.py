@@ -775,12 +775,14 @@ def multilingue(fichiers, d, site, scripts):
             if not cible:  # page omise dans la langue : vers le français, comme les autres pages omises
                 cible, code = f"/{PIVOT}/{fr}/", 302
             redirections += [f"/{lg}/{fr}/ {cible} {code}", f"/{lg}/{fr} {cible} {code}"]
-        for o in rapport[lg]["omises"][:1900 // len(AUTRES)]:
-            redirections.append(f"{traduire_chemin(o, lg, corrs[lg])} {o} 302")
     global ADRESSES_A_JOUR
     connues = json.loads(ADRESSES.read_text()) if ADRESSES.exists() else {}
     anciennes, ADRESSES_A_JOUR = anciennes_adresses(versions, d, publiees, connues)
-    redirections += anciennes
+    redirections += anciennes  # D124 : les 301 des adresses déjà publiées passent avant les 302 des pages omises
+    reste = max(0, 2000 - len(redirections)) // len(AUTRES)  # les pages omises prennent la place laissée sous la limite
+    for lg in AUTRES:
+        if rapport[lg]["publiees"]:
+            redirections += [f"{traduire_chemin(o, lg, corrs[lg])} {o} 302" for o in rapport[lg]["omises"][:min(reste, 1900 // len(AUTRES))]]
     if len(redirections) > 2000:  # limite de Cloudflare Pages pour les redirections fixes
         print(f"_redirects : {len(redirections)} lignes, au-delà de 2 000 Cloudflare ignore la suite", file=sys.stderr)
     fichiers["_redirects"] = "\n".join(redirections) + "\n"
