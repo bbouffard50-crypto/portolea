@@ -42,8 +42,9 @@ export const ROUTES = {
   "GET /api/etat": async (env, inst) => json(etatTexte(inst, (await lire(env)).corr)),
   "GET /api/tableau": async (env) => json(await tableau(env)),
   "POST /api/lieu": async (env, inst, e) => {
+    // enregistrerLieuServices rend {k, corr} (commitFichiers), modifier {res, corr} : le robot a trouvé l'écart (18/12)
     const { res, corr } = e.services !== undefined ? await enregistrerLieuServices(env, inst, e, enregistrerLieu, aujourdhui())
-      : await modifier(env, "lieu", (c) => enregistrerLieu(inst, c, e, aujourdhui()));
+      .then((r) => ({ res: r.k, corr: r.corr })) : await modifier(env, "lieu", (c) => enregistrerLieu(inst, c, e, aujourdhui()));
     return json(`{"k":${JSON.stringify(res)},"etat":${etatTexte(inst, corr)}}`);
   },
   "POST /api/zone": async (env, inst, e) => {

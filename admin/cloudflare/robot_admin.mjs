@@ -124,7 +124,7 @@ async function enregistrements() {
   await evaluer("window.confirm = () => true; document.getElementById('voir-carte').click()");
   const marque = `[robot ${BRANCHE}]`, url = `https://essai-robot.example/${BRANCHE}`;
   const k = await evaluer(`(async () => { const x = E.lieux.find(l => l.pub === 'publie' && l.type === 'port_marina'); await ouvrirLieu(parCle[x.k], true); return x.k; })()`);
-  await geste("fiche : note interne enregistrée", `$('l-note').value += ' ${marque}'; $('form-lieu').requestSubmit()`, "l-message",
+  await geste("fiche : note interne enregistrée", `$('l-note').value += ' ${marque}'; $('form-lieu').requestSubmit($('form-lieu').querySelector('[type=submit]'))`, "l-message",
     "data/admin/corrections.json", marque);
   await evaluer(`(async () => { await ouvrirLieu(parCle[${JSON.stringify(k)}], false); })()`);
   await attendre("document.querySelectorAll('#l-sources-liste .a-sources-lieu__ligne').length > 0", 20000);
@@ -137,8 +137,8 @@ async function enregistrements() {
   verifier("sources : fichiers revenus à l'identique", CSV_SOURCES.every((c, i) => brut(c, BRANCHE) === sourcesAvant[i]));
   await capture("fiche-enregistree");
   await evaluer("document.getElementById('onglet-zones').click()");
-  await evaluer(`(() => { const z = E.zones.find(z => z.niveau === 'ile' && z.texte); ouvrirZone(zones[z.k]); })()`);
-  await geste("zone : texte enregistré", `$('z-texte').value += '\\n\\n${marque}'; $('form-zone').requestSubmit()`, "z-message",
+  await evaluer(`(() => { const z = E.zones.find(z => z.niveau !== 'pays'); ouvrirZone(zones[z.k]); })()`);
+  await geste("zone : texte enregistré", `$('z-texte').value += '\\n\\n${marque}'; $('form-zone').requestSubmit($('form-zone').querySelector('[type=submit]'))`, "z-message",
     "data/admin/corrections.json", marque);
   // « En bref » d'un mouillage (vue Tableaux) : une remarque ajoutée dans le premier champ de texte libre
   await evaluer("document.getElementById('voir-tableaux').click()");
