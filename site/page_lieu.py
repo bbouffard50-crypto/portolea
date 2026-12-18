@@ -476,6 +476,8 @@ def bloc_documents(docs):
             '<p class="l-plan__note">Publiés par l’exploitant ou l’autorité, sur leur site. Vérifiez leur date.</p></div>')
 
 
+# Statut affiché (recette 17/12, G4) : un formulaire « hors_schengen » n'est dû qu'en venant d'un pays hors Schengen ou en y allant
+STATUTS_FORMULAIRE = {"obligatoire": "Obligatoire", "conseille": "Conseillé", "hors_schengen": "Obligatoire seulement hors Schengen"}
 TYPES_FORMULAIRE = {"bateau_equipage": "Bateau et équipage", "personne": "Chaque personne à bord", "port": "Déclaration au port"}
 BUREAU_PROCHE = 2  # milles : une escale de la même baie que le bureau reçoit aussi ses formulaires propres (Marigot, Gustavia)
 
@@ -493,9 +495,11 @@ def formulaires_fiche(d, lieu, pays):
         m = 0.0 if siege is lieu else milles((lieu["lat"], lieu["lon"]), (siege["lat"], siege["lon"]))
         if m <= ecart:
             bureau, ecart = c, m
-    if bureau:  # horaires lisibles : le texte de la table, pas les minutes de passages.horaires()
-        bureau = dict(bureau, horaires_texte=next(r["horaires"] for r in passages._lire("clearance.csv") if r["cle"] == bureau["cle"]))
-    return bureau, passages.formulaires_du_lieu(pays, bureau["cle"] if bureau else "")
+    if bureau is None:  # recette 17/12 (G4) : pas de module « Faire sa clearance ici » sans bureau dans la baie
+        return None, []
+    # horaires lisibles : le texte de la table, pas les minutes de passages.horaires()
+    bureau = dict(bureau, horaires_texte=next(r["horaires"] for r in passages._lire("clearance.csv") if r["cle"] == bureau["cle"]))
+    return bureau, passages.formulaires_du_lieu(pays, bureau["cle"])
 
 
 def texte_horaires(brut):
@@ -521,7 +525,7 @@ def bloc_clearance(bureau, formulaires):
     puis Bateau et équipage. Les conseils de chaque formulaire et les rappels se replient sous « Détails »."""
     if not formulaires:
         return ""
-    formulaires = sorted(formulaires, key=lambda f: f["statut"] != "obligatoire")
+    formulaires = sorted(formulaires, key=lambda f: f["statut"] == "conseille")
     tete = ""
     if bureau:
         heures = (f'<p class="l-clearance__heures">{icones.svg("clock")}Clearance : {e(texte_horaires(bureau["horaires_texte"]))}</p>'
@@ -529,7 +533,7 @@ def bloc_clearance(bureau, formulaires):
         tete = f'<p class="l-clearance__bureau">{icones.svg("stamp")}<strong>{e(bureau["nom"])}</strong></p>{heures}'
     etapes = "".join(
         f'<li><span class="l-clearance__quoi"><strong>{e(f["nom"])}</strong>'
-        f'<span class="l-clearance__statut">{"Obligatoire" if f["statut"] == "obligatoire" else "Conseillé"} · '
+        f'<span class="l-clearance__statut">{STATUTS_FORMULAIRE[f["statut"]]} · '
         f'{e(TYPES_FORMULAIRE[f["type"]].lower())}{" · service privé" if f["fiabilite"] != "officiel" else ""}'
         f'{MENTION_PAYANT if "payant" in (f["note"] or "").lower() else ""}</span></span>'
         f'<a class="n-btn n-btn--secondaire" href="{e(f["url"])}" rel="noopener nofollow" target="_blank">Remplir'

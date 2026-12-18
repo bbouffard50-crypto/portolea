@@ -117,7 +117,7 @@ def formalites():
     return sortie
 
 
-STATUTS_FORMULAIRE = ("obligatoire", "conseille")
+STATUTS_FORMULAIRE = ("obligatoire", "conseille", "hors_schengen")  # hors_schengen : seulement en venant d'un pays hors Schengen ou en y allant
 # bateau_equipage : déclaration du bateau et de l'équipage avant l'arrivée ; personne : fiche d'entrée de chaque personne ; port : déclaration du port
 TYPES_FORMULAIRE = ("bateau_equipage", "personne", "port")
 
