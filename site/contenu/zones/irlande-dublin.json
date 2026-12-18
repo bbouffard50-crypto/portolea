@@ -1,0 +1,45 @@
+{
+  "_note": "Rédigé par l'agent (D059, 2026-12-17, sonnet) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/Dún_Laoghaire, https://www.visitmyharbour.com/harbour/dun-laoghaire/, https://afloat.ie/port-news/dublin-bay-news/dun-laoghaire-marina, https://www.dlrcoco.ie/dun-laoghaire-harbour/harbour-information/who-uses-dun-laoghaire-harbour. Vérifié par un second agent, publié sans relecture (D057). Faits vérifiés sur le web le 2026-12-18 (etl/verifier_faits.py).",
+  "nom_article": "le comté de Dublin",
+  "description": [
+    "Le comté de Dublin occupe la façade orientale de l’Irlande, sur la mer d’Irlande. La capitale en forme le cœur, avec la baie de Dublin ouverte entre la presqu’île de Howth au nord et la pointe de Dalkey au sud. La côte alterne villes balnéaires, falaises basses, plages et petits ports de pêche. On y vient pour la ville, ses musées, ses pubs et ses promenades littorales accessibles en train.",
+    "Pour un voilier, l’escale de référence est Dún Laoghaire, sur la rive sud de la baie. Son grand port artificiel, protégé par deux longues jetées de pierre, s’aborde de jour comme de nuit. La marina, la plus grande du pays, offre environ 820 places et reçoit des unités de 6 à 46 mètres (déplacement maximal 240 tonnes). Le carburant, l’eau et l’électricité sont à disposition, et un chantier avec grue travaille sur place.",
+    "Plusieurs clubs nautiques historiques bordent le port, dont certains disposent de pontons réservés aux visiteurs. À terre, la gare est juste devant la marina et dessert le centre de Dublin. Commerces, restaurants et avitaillement se trouvent à quelques minutes à pied."
+  ],
+  "arriver": [
+    [
+      "Entrée et formalités",
+      "Dún Laoghaire est le port d’escale principal du comté. Pour les formalités d’entrée en Irlande, renseignez-vous à la capitainerie. Contactez la marina avant d’arriver pour la disponibilité des places."
+    ],
+    [
+      "Marina et clubs",
+      "La marina est ouverte jour et nuit, pour des tirants d’eau jusqu’à 4 m. Les pontons détachés derrière la jetée ouest ne sont pas pour les visiteurs. Le Royal St George Yacht Club peut accueillir quelques visiteurs."
+    ],
+    [
+      "Services",
+      "Carburant, eau et électricité à la marina. Petit chantier avec grue de levage. Train et bus pour Dublin devant la marina."
+    ]
+  ],
+  "histoire": [
+    [
+      "1807",
+      "Le naufrage de deux navires de troupes, avec plus de 400 morts, décide la construction d’un port de refuge à Dún Laoghaire."
+    ],
+    [
+      "1817-1859",
+      "Les deux jetées du port sont bâties en quarante-deux ans."
+    ],
+    [
+      "1821",
+      "Le port prend le nom de Kingstown, à l’occasion de la visite de George IV. Le nom irlandais est rétabli en 1920."
+    ],
+    [
+      "2001",
+      "La marina de Dún Laoghaire ouvre."
+    ],
+    [
+      "2014",
+      "La dernière traversée de ferry entre Dún Laoghaire et Holyhead a lieu le 9 septembre ; la liaison ne reprend pas."
+    ]
+  ]
+}

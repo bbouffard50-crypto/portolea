@@ -60,6 +60,7 @@ PAGES_TRADUITES = {
     "qui-sommes-nous": {"en": "about-us", "de": "ueber-uns", "es": "quienes-somos", "pl": "o-nas"},
 }
 NOMS_ZONES = RACINE / "data/raw/wikidata/noms-zones.json"
+NAVIGATION = json.loads((RACINE / "data/ref/noms-zones-navigation.json").read_text(encoding="utf-8"))["zones"]  # D128
 ADRESSES_A_JOUR = {}  # registre D124 après la dernière construction
 RAPPORT = {}  # dernier rapport de multilingue(), lu par etl/traduire.py et les tests
 
@@ -467,8 +468,8 @@ def noms_zones():
 
 
 def libelle(cle_zone, lg):
-    """Le nom d'une zone dans la langue (Wikidata), ou None."""
-    return noms_zones().get(cle_zone, {}).get("libelles", {}).get(lg)
+    """Le nom d'une zone dans la langue : nom de navigation (D128), sinon Wikidata, ou None."""
+    return NAVIGATION.get(cle_zone, {}).get(lg) or noms_zones().get(cle_zone, {}).get("libelles", {}).get(lg)
 
 
 def chemins_zones(d, lg):
@@ -640,8 +641,9 @@ def anciennes_adresses(versions, d, publiees, connues):
     ident = {c: f"z:{k}" for k, c in sorted(d["chemins"].items(), reverse=True)}  # page partagée : la première clé
     ident.update({c: f"l:{k}" for k, c in d["chemins_lieux"].items()})
     actuelles = {(ident[fr], lg): c for fr, v in versions.items() if fr in ident for lg, c in v.items()}
-    lignes = [f"{c} {actuelles[(i, c.split('/')[1])]} 301" for c, i in sorted(connues.items())
-              if c not in publiees and actuelles.get((i, c.split("/")[1]), c) != c]
+    fusion = {f"z:{k}": f"z:{v['fusion']}" for k, v in NAVIGATION.items() if "fusion" in v}  # D128 : zone fusionnée
+    lignes = [f"{c} {actuelles[(fusion.get(i, i), c.split('/')[1])]} 301" for c, i in sorted(connues.items())
+              if c not in publiees and actuelles.get((fusion.get(i, i), c.split("/")[1]), c) != c]
     return lignes, dict(sorted({**connues, **{c: i for (i, _), c in actuelles.items()}}.items()))
 
 

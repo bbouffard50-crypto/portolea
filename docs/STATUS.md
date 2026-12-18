@@ -7,6 +7,9 @@ Historique complet des lots : `docs/STATUS-historique.md` (chercher par date ou 
 - Pas en prod : globe D109 (attend les points mondiaux du fondateur), D114 (4 bassins par océan), D116 (itinéraire monde), D118 (marées), D119, D120 lot 1.
 
 ## Sur dev, en attente de validation
+- D128 (18/12, validé par le fondateur, sur dev ; prod sur son oui) : noms de navigation des zones (`data/ref/noms-zones-navigation.json`),
+  54 zones dont la Croatie en 5 régions nautiques (choix B), Maroc, Grèce, Irlande, Portugal… ; clés inchangées, fusions, 301 par le registre D124 ;
+  textes-zones refera les textes riches de ces zones aux nouveaux chemins.
 - D109 globe, D114 (184 escales Gemini), D116 lot 1 (« Créer mon itinéraire » 5 bassins), D118 marées (lots 1–3), D119 clics sortants, D120 lot 1 « Mes bateaux » (migration 028).
 - Recettes ROUGES : 1650eed (8 bloquants : fiches nouveaux bassins en français seul, textes antillais en croisière Corse, tests admin, Lighthouse carte 70) et 52293e3 (contact non testable hors site en ligne). PV dans `docs/recettes/`. Aucune promotion sans le oui du fondateur.
 

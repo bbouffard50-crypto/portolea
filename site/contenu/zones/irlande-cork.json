@@ -1,0 +1,60 @@
+{
+  "_note": "Rédigé par l'agent (D059, 2026-12-17, sonnet) d'après les guides des escales et le web. Vérifié par un second agent, publié sans relecture (D057). Faits vérifiés sur le web le 2026-12-18 (etl/verifier_faits.py).",
+  "nom_article": "le comté de Cork",
+  "description": [
+    "Cork est le plus grand comté d’Irlande. Il occupe tout le sud-ouest de l’île. Sa côte est très découpée: larges estuaires, rias profondes, falaises, îles et petits ports de pêche. Le climat océanique est doux et souvent humide. On y vient pour les paysages verts, la cuisine, les villages colorés et une tradition maritime très ancienne.",
+    "Pour un voilier, la côte offre trois pôles bien distincts. Cork Harbour, l’un des plus grands abris naturels du pays, accueille la marina de Crosshaven. Kinsale, plus à l’ouest, a un port de plaisance au pied de la vieille ville. Baltimore, tout au sud-ouest, est un mouillage de départ pour les îles voisines et pour la route vers l’ouest. Les services sont complets dans les deux premiers, plus simples à Baltimore."
+  ],
+  "arriver": [
+    [
+      "Entrée dans le pays",
+      "L’Irlande est hors de l’espace Schengen: les formalités de douane et d’immigration s’appliquent à l’arrivée d’un voilier venant de l’étranger. Il faut signaler son arrivée aux autorités avant de descendre à terre."
+    ],
+    [
+      "Crosshaven et Kinsale",
+      "Crosshaven, dans Cork Harbour, offre marina, chantiers et clubs nautiques, avec un accès sûr dans toutes les conditions raisonnables. Kinsale a une marina d’accès aisé, à quelques pas des restaurants, commerces et ruelles de la vieille ville."
+    ],
+    [
+      "Baltimore",
+      "À Baltimore, on mouille devant le village, dans un abri bien protégé. Le débarquement se fait à l’embarcadère. On y trouve des pubs, quelques commerces et des liaisons vers les îles de Sherkin et de Cape Clear."
+    ]
+  ],
+  "histoire": [
+    [
+      "1720",
+      "Le Royal Cork Yacht Club, fondé à Cork Harbour, est considéré comme le plus ancien club nautique du monde."
+    ],
+    [
+      "1601",
+      "La bataille de Kinsale oppose l’armée anglaise aux forces irlandaises et à leurs alliés espagnols; elle marque un tournant dans la conquête de l’Irlande."
+    ],
+    [
+      "1631",
+      "Des corsaires venus d’Alger attaquent Baltimore et enlèvent une grande partie de ses habitants."
+    ],
+    [
+      "1912",
+      "Cobh, dans Cork Harbour, est la dernière escale du Titanic avant sa traversée de l’Atlantique."
+    ],
+    [
+      "1915",
+      "Le paquebot Lusitania est coulé par un sous-marin allemand au large de l’Old Head of Kinsale."
+    ]
+  ],
+  "evenements": [
+    {
+      "mois": [
+        8
+      ],
+      "nom": "Calves Week",
+      "texte": "Régate de plusieurs jours organisée à Schull, sur la côte sud-ouest du comté."
+    },
+    {
+      "mois": [
+        10
+      ],
+      "nom": "Festival gastronomique de Kinsale",
+      "texte": "Rendez-vous annuel de la cuisine dans les restaurants et les pubs de la ville."
+    }
+  ]
+}

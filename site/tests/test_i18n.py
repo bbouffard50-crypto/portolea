@@ -405,6 +405,14 @@ class AnciennesAdresses(unittest.TestCase):
         lignes, _ = i18n.anciennes_adresses(self.VERSIONS, self.D, publiees, connues)
         self.assertEqual(lignes, [])  # publiée ; langue sans version ; lieu supprimé (404 voulu)
 
+    def test_zone_fusionnee(self):
+        """D128 : la page de l'ancien comitat de Šibenik-Knin redirige vers la Dalmatie du Nord, qui l'a absorbé."""
+        d = {"chemins": {"HR/region:Comitat de Zadar": "/fr/croatie/dalmatie-du-nord/"}, "chemins_lieux": {}}
+        versions = {"/fr/croatie/dalmatie-du-nord/": {"fr": "/fr/croatie/dalmatie-du-nord/", "en": "/en/croatia/north-dalmatia/"}}
+        connues = {"/en/croatia/comitat-de-sibenik-knin/": "z:HR/region:Comitat de Šibenik-Knin"}
+        lignes, _ = i18n.anciennes_adresses(versions, d, set(versions["/fr/croatie/dalmatie-du-nord/"].values()), connues)
+        self.assertEqual(lignes, ["/en/croatia/comitat-de-sibenik-knin/ /en/croatia/north-dalmatia/ 301"])
+
 
 if __name__ == "__main__":
     unittest.main()

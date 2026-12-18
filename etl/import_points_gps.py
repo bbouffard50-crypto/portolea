@@ -14,6 +14,7 @@ zones-points.csv. Relancer l'import ne crée pas de doublon : clé = ext_key
 import argparse
 import csv
 import hashlib
+import json
 import os
 import re
 import sys
@@ -49,6 +50,8 @@ TYPES = {
 }
 
 PAYS = bassin.noms_pays("fr", list(bassin.par_pays()))  # {code ISO: nom français} des pays de tous les bassins (data/ref/pays.csv)
+# D128 : noms de navigation des zones à la place des noms administratifs (« Comitat de Zadar » -> « Zadar ») ; la clé ne change pas
+NAVIGATION = json.loads((ROOT / "data/ref/noms-zones-navigation.json").read_text(encoding="utf-8"))["zones"]
 NIVEAUX = ("region", "archipel", "ile")  # sous le pays, du plus large au plus précis
 
 
@@ -70,8 +73,10 @@ def zone_chain(z, ext_key, b=B):
         nom = z[niveau].strip()
         if nom:
             parent = chain[-1]["ext_key"]
-            chain.append({"ext_key": f"{parent}/{niveau}:{nom}", "parent": parent,
-                          "niveau": niveau, "nom": nom, "pays": pays})
+            cle = f"{parent}/{niveau}:{nom}"
+            cle = NAVIGATION.get(cle, {}).get("fusion", cle)  # « Comitat de Šibenik-Knin » rejoint la Dalmatie du Nord
+            chain.append({"ext_key": cle, "parent": parent,
+                          "niveau": niveau, "nom": NAVIGATION.get(cle, {}).get("fr", nom), "pays": pays})
     return chain
 
 

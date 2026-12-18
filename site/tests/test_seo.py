@@ -33,6 +33,8 @@ class Descriptions(unittest.TestCase):
         self.assertEqual(fiche_auto.de("Anguilla"), "d’Anguilla")
         self.assertEqual(fiche_auto.de("Carriacou, Grenade"), "de Carriacou, Grenade")
         self.assertEqual(fiche_auto.de("Îles Vierges britanniques"), "des Îles Vierges britanniques")
+        kvarner = {"ext_key": "HR/region:Comitat de Primorje-Gorski Kotar", "nom": "Kvarner"}  # D128 : l'article de la zone
+        self.assertEqual(fiche_auto.de_zone(kvarner, "Kvarner, Croatie"), "du Kvarner, Croatie")
         d = build.donnees.charger()
         for lieu in d["lieux"]:
             zone = d["par_cle"].get(lieu.get("zone_key"))

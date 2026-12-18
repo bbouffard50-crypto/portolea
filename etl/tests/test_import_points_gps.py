@@ -160,6 +160,25 @@ class VraisFichiers(unittest.TestCase):
         self.assertEqual(par_nom["Marina Royale"], "MF/ile:Saint-Martin")
         self.assertEqual(par_nom["Simpson Bay Marina"], "SX/ile:Sint Maarten")
 
+    def test_noms_de_navigation(self):
+        """D128 : « Comitat de Zadar » s'affiche « Dalmatie du Nord », sa clé ne change pas ; aucun nom administratif ne reste."""
+        z = m.zone_chain({"pays": "HR", "region": "Comitat de Zadar", "archipel": "", "ile": ""}, "t",
+                         next(b for b in m.bassin.tous() if "HR" in b["pays"]))[-1]
+        self.assertEqual((z["ext_key"], z["nom"]), ("HR/region:Comitat de Zadar", "Dalmatie du Nord"))
+        z = m.zone_chain({"pays": "HR", "region": "Comitat de Šibenik-Knin", "archipel": "", "ile": ""}, "t",
+                         next(b for b in m.bassin.tous() if "HR" in b["pays"]))[-1]
+        self.assertEqual(z["ext_key"], "HR/region:Comitat de Zadar")  # fusion
+        import re
+        sys.path.insert(0, str(m.ROOT / "site"))
+        import i18n
+        admin = re.compile(r"comitat|comté|county|condado|gespanschaft|żupania|province|provinz|provincia|prowincj|"
+                           r"municipio|gmina|district|région (nord|centre)|region$", re.I)
+        zones, _ = m.load()
+        for z in zones:
+            if z["niveau"] != "pays":
+                for nom in [z["nom"]] + [i18n.libelle(z["ext_key"], lg) or "" for lg in ("en", "de", "es", "pl")]:
+                    self.assertIsNone(admin.search(nom), f"{z['ext_key']} : {nom}")
+
 
 @unittest.skipUnless(os.environ.get("TEST_DATABASE_URL"), "TEST_DATABASE_URL non défini")
 class Integration(unittest.TestCase):

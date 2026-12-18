@@ -222,12 +222,31 @@ def de(ou):
     return f"d’{ou}" if ou[:1] in "AEIOUYÉÈÊÎÔ" else f"de {ou}"
 
 
-def resume(nom, genre, ou, p):
+def de_zone(zone, ou):
+    """« du Kvarner, Croatie », « de la côte sud du Sri Lanka, Sri Lanka » : une zone renommée en nom de navigation (D128)
+    prend son article (site/contenu/articles-zones.json) ; les autres gardent de(ou)."""
+    import i18n
+    article_ = articles_zones().get(zone["ext_key"]) if zone["ext_key"] in i18n.NAVIGATION else None
+    if not article_ or not ou.startswith(zone["nom"]):
+        return de(ou)
+    reste = ou[len(zone["nom"]):]
+    for a, b in (("les ", "des "), ("le ", "du "), ("la ", "de la "), ("l’", "de l’")):
+        if article_.startswith(a):
+            return b + re.sub(r" et (les|le) ", lambda m: " et des " if m.group(1) == "les" else " et du ", article_[len(a):]) + reste
+    return de(article_ + reste)  # « Athènes et le golfe Saronique » : pas d'article en tête
+
+
+@lru_cache(maxsize=None)
+def articles_zones():
+    return json.loads((Path(__file__).resolve().parent / "contenu/articles-zones.json").read_text(encoding="utf-8"))
+
+
+def resume(nom, genre, ou, p, de_ou=None):
     """Ce qu'est l'escale et, quand la ligne du guide en réunit plusieurs, laquelle la décrit.
 
     La première phrase du guide n'est pas reprise : dans une ligne qui couvre plusieurs baies, elle parle souvent d'une autre.
     """
-    texte = f"{article(genre)[0].upper()}{article(genre)[1:]} {de(ou)}"
+    texte = f"{article(genre)[0].upper()}{article(genre)[1:]} {de_ou or de(ou)}"
     if p and nom.lower() not in p["titre"].lower():
         texte += f", que nos guides traitent avec « {p['titre']} »"
     return texte + "."
@@ -257,13 +276,13 @@ def construire(d, lieu, voisins, photos, videos=()):
     zone = d["par_cle"][lieu["zone_key"]]
     pays = donnees.imp.PAYS[zone["pays"]]
     ou = pays if zone["niveau"] == "pays" or zone["nom"] == pays else f'{zone["nom"]}, {pays}'  # pas « Anguilla, Anguilla »
-    de_ou = de(ou)
+    de_ou = de_zone(zone, ou)
     genre = etiquette(lieu)
     source = passages().get(lieu["ext_key"])
     p = reecrit(source, descriptions().get(lieu["ext_key"])) if lieu["type"] == "mouillage" else source
     p = textes_uniques.passage(p)  # D036 : aucun texte des guides publié tel quel
     texte_resume = (lieu.get("description")  # rédigée par le fondateur dans l'admin (D015)
-                    or attributs_mouillage.intro(p, nom) or resume(nom, genre, ou, p))  # le guide dit plus que « un mouillage de »
+                    or attributs_mouillage.intro(p, nom) or resume(nom, genre, ou, p, de_ou))  # le guide dit plus que « un mouillage de »
     entre = ou_chercher(zone) if ou_chercher(zone) != nom else pays  # pas « Sandy Island (Sandy Island) »
     titre = next(t for t in (f"{nom} ({entre}) : {genre.lower()} | Portolea", f"{nom} : {genre.lower()} | Portolea",
                              f"{nom} | Portolea") if len(t) <= 60 or t.endswith(f"{nom} | Portolea"))

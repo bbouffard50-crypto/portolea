@@ -1,0 +1,41 @@
+{
+ "_note": "Rédigé par l'agent (D059, 2026-12-17, sonnet) d'après les guides des escales et le web : https://noonsite.com/place/portugal/atlantic-coast-portugal/leixoes-nr-porto-oporto/view/docking, https://www.cruiserswiki.org/wiki/Leixoes, https://portusonline.org/the-port-of-leixoes-information-sheet/, https://en.wikipedia.org/wiki/Leix%C3%B5es. Vérifié par un second agent, publié sans relecture (D057). Faits vérifiés sur le web le 2026-12-18 (etl/verifier_faits.py).",
+ "nom_article": "le nord du Portugal",
+ "description": [
+  "Le nord du Portugal s’étend de l’estuaire du Douro à la frontière espagnole, le long d’une côte atlantique ouverte, sableuse et battue par la houle. Cette région porte la grande agglomération de Porto, ses caves de vin, ses quartiers anciens et la vallée du Douro, qui attire autant que le littoral. On y vient surtout pour la ville et l’arrière-pays.",
+  "Pour un voilier, la côte offre peu d’abris naturels et la barre du Douro est dangereuse par grosse mer. Le port de Leixões, à Matosinhos, au nord de l’embouchure, est le refuge le plus sûr et le plus accessible autour de Porto. Il est protégé par deux grandes digues. Une marina de plaisance y est installée à Leça da Palmeira.",
+  "Sur cette côte, la houle d’ouest est fréquente toute l’année, mais la brume de mer est surtout fréquente en été, de juillet à septembre."
+ ],
+ "arriver": [
+  [
+   "Port d’entrée",
+   "Leixões est le point d’arrivée naturel du nord du pays. Le port est abrité derrière ses digues. Renseignez-vous à la capitainerie sur les modalités d’arrivée."
+  ],
+  [
+   "Marina et mouillage",
+   "Renseignez-vous à la marina de Leça da Palmeira sur l’accueil des visiteurs. Un mouillage public existe dans l’enceinte du port, abrité des vents de nord."
+  ],
+  [
+   "Approche",
+   "Évitez la barre du Douro par houle d’ouest ou de nord-ouest."
+  ]
+ ],
+ "histoire": [
+  [
+   "XVIIIe siècle",
+   "Les premières études pour un port à l’embouchure du Leça prévoient d’utiliser les rochers dits « Leixões » comme appui des digues."
+  ],
+  [
+   "1883",
+   "Le projet de l’ingénieur Afonso Joaquim Nogueira Soares est approuvé."
+  ],
+  [
+   "1884-1892",
+   "Les travaux du port artificiel commencent en 1884 et s’achèvent pour l’essentiel en 1892."
+  ],
+  [
+   "XIXe siècle",
+   "Le port est conçu comme une alternative à la barre dangereuse du Douro."
+  ]
+ ]
+}
