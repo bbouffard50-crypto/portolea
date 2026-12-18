@@ -536,7 +536,7 @@ def bloc_clearance(bureau, formulaires):
         f'<span class="l-clearance__statut">{STATUTS_FORMULAIRE[f["statut"]]} · '
         f'{e(TYPES_FORMULAIRE[f["type"]].lower())}{" · service privé" if f["fiabilite"] != "officiel" else ""}'
         f'{MENTION_PAYANT if "payant" in (f["note"] or "").lower() else ""}</span></span>'
-        f'<a class="n-btn n-btn--secondaire" href="{e(f["url"])}" rel="noopener nofollow" target="_blank">Remplir'
+        f'<a class="n-btn n-btn--secondaire" href="{e(f["url"])}" rel="noopener nofollow" target="_blank" data-sortie="clearance">Remplir'
         f'{icones.svg("external-link")}</a></li>' for f in formulaires)
     etapes += ('<li><span class="l-clearance__quoi"><strong>Au bureau</strong><span class="l-clearance__statut">Pavillon Q hissé, '
                'le capitaine présente les papiers du bateau et les passeports</span></span></li>')
@@ -1199,7 +1199,8 @@ def bloc_faits_port(a, reservation=""):
     faits = attributs_port.faits_fiche(a or {})
     bouton = ""
     if reservation:
-        bouton = (f'<a class="n-btn n-btn--primaire n-attributs__action" href="{e(reservation)}" rel="noopener nofollow" target="_blank">'
+        bouton = (f'<a class="n-btn n-btn--primaire n-attributs__action" href="{e(reservation)}" rel="noopener nofollow" target="_blank" '
+                  f'data-sortie="reservation">'
                   f'{icones.svg("calendar-check")}Réserver une place</a>')
         faits = [("Réservation", "En ligne")] + [(l, v) for l, v in faits if l != "Réservation"]
     lignes = "".join(ligne_attribut(l, v, action=bouton if l == "Réservation" else "") for l, v in faits)

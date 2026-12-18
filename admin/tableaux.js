@@ -23,6 +23,7 @@ function basculer(vue) {
   $('vue-membres').hidden = vue !== 'membres';
   $('vue-publications').hidden = vue !== 'publications';
   $('vue-campagnes').hidden = vue !== 'campagnes';
+  $('vue-sorties').hidden = vue !== 'sorties';
   $('voir-tableaux').setAttribute('aria-pressed', String(vue === 'tableaux'));
   $('voir-carte').setAttribute('aria-pressed', String(vue === 'carte'));
   $('voir-moderation').setAttribute('aria-pressed', String(vue === 'moderation'));
@@ -31,6 +32,7 @@ function basculer(vue) {
   $('voir-membres').setAttribute('aria-pressed', String(vue === 'membres'));
   $('voir-publications').setAttribute('aria-pressed', String(vue === 'publications'));
   $('voir-campagnes').setAttribute('aria-pressed', String(vue === 'campagnes'));
+  $('voir-sorties').setAttribute('aria-pressed', String(vue === 'sorties'));
   if (vue !== 'carte' || !carte) return;
   carte.resize();
   if (!carteVue) carte.fitBounds([[-85, 9], [-59, 27.5]], { duration: 0 });
@@ -403,6 +405,7 @@ $('voir-sources').addEventListener('click', () => { basculer('sources'); documen
 $('voir-membres').addEventListener('click', () => { basculer('membres'); document.dispatchEvent(new Event('membres')); });
 $('voir-publications').addEventListener('click', () => { basculer('publications'); document.dispatchEvent(new Event('publications')); });
 $('voir-campagnes').addEventListener('click', () => { basculer('campagnes'); document.dispatchEvent(new Event('campagnes')); });
+$('voir-sorties').addEventListener('click', () => { basculer('sorties'); document.dispatchEvent(new Event('sorties')); });
 $('ajouter').addEventListener('click', () => basculer('carte'));
 $('t-onglets').addEventListener('click', e => { const b = e.target.closest('[data-table]'); if (b) { table = b.dataset.table; afficherTableau(); } });
 for (const id of ['t-q', 't-pays', 't-niveau']) $(id).addEventListener('input', afficherTableau);

@@ -19,6 +19,7 @@
   <script src="membres.js" defer></script>
   <script src="publications.js" defer></script>
   <script src="campagnes.js" defer></script>
+  <script src="sorties.js" defer></script>
 </head>
 <body>
   <header class="a-tete">
@@ -33,6 +34,7 @@
       <button type="button" id="voir-membres" aria-pressed="false">Membres</button>
       <button type="button" id="voir-publications" aria-pressed="false">Publications <span id="p-compte" class="a-badge a-badge--brouillon" hidden></span></button>
       <button type="button" id="voir-campagnes" aria-pressed="false">Campagnes</button>
+      <button type="button" id="voir-sorties" aria-pressed="false">Clics</button>
     </div>
     <button type="button" id="exporter" class="a-bouton" title="Exporte les fiches de la liste affichée, filtres compris">Exporter</button>
     <a class="a-lien" id="tout-exporter" href="api/export" download title="Toutes les fiches, sans filtre">tout exporter</a>
@@ -119,6 +121,27 @@
     <div class="a-table-defile"><table class="a-table a-sources">
       <thead id="c-tete"></thead>
       <tbody id="c-corps"></tbody>
+    </table></div>
+  </main>
+  <main id="vue-sorties" class="a-moderation" hidden>
+    <div class="a-moderation__barre">
+      <label>Période <select id="o-periode"><option value="7">7 jours</option><option value="30" selected>30 jours</option>
+        <option value="90">90 jours</option><option value="0">Depuis le début</option></select></label>
+      <label>Démarche <select id="o-type"><option value="">Toutes</option><option value="reservation">Réservation de place</option>
+        <option value="clearance">Clearance</option></select></label>
+      <p id="o-resume" class="a-aide"></p>
+      <button type="button" id="o-rafraichir" class="a-bouton">Rafraîchir</button>
+    </div>
+    <p id="o-message" class="a-message" aria-live="polite"></p>
+    <h2 class="a-ecarts__titre">Par lieu</h2>
+    <div class="a-table-defile"><table class="a-table a-sources">
+      <thead><tr><th>Lieu</th><th>Démarche</th><th>Site visé</th><th>Clics</th><th>Dernier clic</th></tr></thead>
+      <tbody id="o-lieux"></tbody>
+    </table></div>
+    <h2 class="a-ecarts__titre">Par jour</h2>
+    <div class="a-table-defile"><table class="a-table a-sources">
+      <thead><tr><th>Jour</th><th>Réservation de place</th><th>Clearance</th><th>Total</th></tr></thead>
+      <tbody id="o-jours"></tbody>
     </table></div>
   </main>
   <main id="vue-publications" class="a-moderation" hidden>
