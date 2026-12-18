@@ -1,9 +1,9 @@
 """Seuil de fiche complète avant la production (D130) : la mesure d'une fiche et la liste des fiches admises en production.
 
-Référence : Point Bay (Bequia). Bloquants : texte propre ≥ 400 caractères, Portolea score renseigné (8 critères sur 16 pour un
-mouillage, 6 pour un port), faits de base d'un mouillage (amarrage, fond, prix, réglementation), un site source propre au lieu
+Référence : Point Bay (Bequia). Bloquants : texte propre ≥ 400 caractères, faits de base d'un mouillage (amarrage, fond, prix, réglementation), un site source propre au lieu
 (data/review/sources-reference.csv, niveau lieu, actif), de l'histoire ou un événement (le lieu ou son île). Photo et vidéo :
-cherchées, jamais bloquantes. Traductions : une page non traduite est déjà omise dans sa langue (302).
+cherchées, jamais bloquantes ; le Portolea score (8 critères sur 16
+pour un mouillage, 6 pour un port) non plus : mesuré et complété par l'agent, il ne retient aucune fiche. Traductions : une page non traduite est déjà omise dans sa langue (302).
 
 Verrou : une construction de production (PORTOLEA_CIBLE=prod) ne garde que les lieux de site/contenu/fiches-production.json ;
 une fiche absente de la liste reste sur dev. La liste ne fait que grandir (etl/admission_production.py) : une fiche en ligne y
@@ -23,7 +23,9 @@ SEUIL_TEXTE = 400
 SEUIL_SCORE = {"mouillage": 8, "port_marina": 6}
 FAITS_BASE = ("amarrage", "fond", "prix", "statut")
 PRIX_PERIME = re.compile(r"\b(?:19\d\d|20[01]\d|202[0-2])\b|\bkn\b|kuna|\bHRK\b", re.I)
-BLOQUANTS = ("texte", "score", "faits", "source", "histoire")
+BLOQUANTS = ("texte", "faits", "source", "histoire")
+# Le Portolea score est mesuré et complété, mais ne bloque plus (fondateur, 18/12 à 23 h 02 : « on peut aller en prod sans note »)
+CRITERES = BLOQUANTS + ("score",)
 
 
 def production():
@@ -89,5 +91,5 @@ def mesurer(d, lieu, fiche, score, nb_sources):
     ok = {"texte": m["texte"] >= SEUIL_TEXTE, "score": m["score"] >= SEUIL_SCORE.get(lieu["type"], 8),
           "faits": m["faits"] == len(FAITS_BASE), "source": m["source"] >= 1, "histoire": bool(m["histoire"])}
     m.update({f"{k}_ok": v for k, v in ok.items()})
-    m["complete"] = all(ok.values())
+    m["complete"] = all(ok[c] for c in BLOQUANTS)
     return m
