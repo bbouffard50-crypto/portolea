@@ -190,6 +190,7 @@ async function enregistrements() {
   else await geste(`En bref : champ « ${champ} » enregistré`, "document.getElementById('db-enregistrer').click()", "db-message",
     champ.startsWith("desc_") ? "data/review/descriptions.csv" : "data/review/attributs-mouillages.csv", marque);
   await capture("en-bref-enregistre");
+  await evaluer("document.getElementById('d-bref').close()");
   await autresEnregistrements(marque);
   const surMain = ["data/admin/corrections.json", "data/admin/arbitrages.json", "site/contenu/photos-escales.json", "site/contenu/videos-escales.json", "data/review/attributs-mouillages.csv", "data/review/descriptions.csv", ...CSV_SOURCES].filter((c) => { try { return brut(c, "main").includes(BRANCHE); } catch { return false; } });
   verifier("main n'a pas été touché", !surMain.length, surMain.join(", "));
