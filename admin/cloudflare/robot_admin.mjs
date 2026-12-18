@@ -9,9 +9,9 @@
 // la branche, puis la supprime. Aussi par les boutons : une ligne des Tableaux, photos (mettre en premier, retirer, envoyer) et
 // vidéo (ajouter, retirer), import Google Earth puis « Écarter ce tracé », un écart des avis (« Attendre »).
 // Base des membres (Supabase, commune à dev et à la production) : seulement le compte de test « recette » (021, docs/RECETTE.md ;
-// le Worker refuse tout autre membre au robot). Le robot crée son avis, un signalement et un lieu proposé, puis dans l'admin :
-// refuser l'avis, signalement traité, « Créer la fiche » (sur la branche), bloquer / débloquer le compte, le supprimer ; tout
-// est effacé à la fin. Clé de service : PORTOLEA_SUPABASE_SERVICE de .env.
+// le Worker refuse tout autre membre au robot). Le robot crée son avis et un lieu proposé, puis dans l'admin : refuser l'avis,
+// « Créer la fiche » (sur la branche), bloquer / débloquer le compte, le supprimer ; il efface ses contenus en membre (la clé de
+// service ne peut pas). Pas de signalement : rien ne permet d'en effacer un. Clé de service : PORTOLEA_SUPABASE_SERVICE de .env.
 // Échec (code 1) sur une erreur de la page, une réponse /api/ en erreur, une vue vide ou un
 // enregistrement absent du fichier attendu. --lecture : sans les enregistrements. Jeton GitHub : gh auth token.
 import { execFileSync, spawn } from "node:child_process";
@@ -283,8 +283,17 @@ async function autresEnregistrements(marque) {
 // ---- Base des membres : le compte de test « recette » seulement ----
 async function compteRecette(marque) {
   const { RECETTE: EMAIL } = await import("./supabase.js");
-  const crees = { avis: null, signalements: null, suggestions: null };
-  let id = null, cree = false;
+  const crees = { avis: null, suggestions: null };
+  let id = null, cree = false, session = null;
+  const effacer = async () => { // en membre (avis_supprimer, suggestions_supprimer de 004) ; un lieu proposé accepté repasse d'abord en refusé
+    if (crees.suggestions) await sb(`/rest/v1/suggestions?id=eq.${crees.suggestions}`, { methode: "PATCH", corps: { statut: "refuse", motif_refus: "essai du robot" } });
+    for (const t of Object.keys(crees)) {
+      if (!crees[t]) continue;
+      const r = await sb(`/rest/v1/${t}?id=eq.${crees[t]}`, { methode: "DELETE", cle: SB.PORTOLEA_SUPABASE_CLE, jeton: session.access_token, prefer: "return=representation" });
+      if (r.length !== 1) throw new Error(`${t} ${crees[t]} non effacé`);
+      crees[t] = null;
+    }
+  };
   try {
     try {
       id = (await sb("/auth/v1/admin/users", { methode: "POST", corps: { email: EMAIL, email_confirm: true } })).id; cree = true;
@@ -296,35 +305,34 @@ async function compteRecette(marque) {
         if (u.length < 1000 && !id) throw new Error("compte « recette » introuvable");
       }
     }
-    await sb("/rest/v1/profils", { methode: "POST", prefer: "resolution=ignore-duplicates",
-      corps: { id, pseudo: `robot-${String(Date.now()).slice(-8)}`, cgu_version: "robot" } });
-    const [{ pseudo }] = await sb(`/rest/v1/profils?select=pseudo&id=eq.${id}`);
     const lien = await sb("/auth/v1/admin/generate_link", { methode: "POST", corps: { type: "magiclink", email: EMAIL } });
-    const session = await sb("/auth/v1/verify", { methode: "POST", cle: SB.PORTOLEA_SUPABASE_CLE,
+    session = await sb("/auth/v1/verify", { methode: "POST", cle: SB.PORTOLEA_SUPABASE_CLE,
       corps: { type: "magiclink", token_hash: lien.hashed_token || lien.properties.hashed_token } });
+    let [profil] = await sb(`/rest/v1/profils?select=pseudo&id=eq.${id}`);
+    if (!profil) { // comme l'inscription du site (compte.js) : le membre crée son profil, la clé de service n'en a pas le droit
+      [profil] = await sb("/rest/v1/profils", { methode: "POST", cle: SB.PORTOLEA_SUPABASE_CLE, jeton: session.access_token, prefer: "return=representation",
+        corps: { id, pseudo: `robot-${String(Date.now()).slice(-8)}`, langue: "fr", alertes_email: false, cgu_version: "robot" } });
+    }
+    const { pseudo } = profil;
     const commeMembre = (table, corps) => sb(`/rest/v1/${table}`, { methode: "POST", cle: SB.PORTOLEA_SUPABASE_CLE, jeton: session.access_token,
       prefer: "return=representation", corps }).then(([x]) => { crees[table] = x.id; return x; });
     const lieu = await evaluer("E.lieux.find(l => l.pub === 'publie' && l.type === 'mouillage').k");
     const mois = new Date().toISOString().slice(0, 8) + "01";
     await commeMembre("avis", { ext_key: lieu, note: 3, texte: `[recette] ${marque}`, langue: "fr", visite: mois });
-    await commeMembre("signalements", { objet: "lieu", objet_id: lieu, motif: "autre", texte: `[recette] ${marque}` });
     await commeMembre("suggestions", { genre: "ajout", type_lieu: "mouillage", nom: `Robot ${BRANCHE.slice(-6)}`, lat: 14.4405, lon: -60.8601,
       texte: `[recette] ${marque}`, contenu: {} });
 
-    // À valider : refuser l'avis, signalement traité, « Créer la fiche » du lieu proposé
+    // À valider : refuser l'avis, « Créer la fiche » du lieu proposé
     await evaluer("document.getElementById('voir-moderation').click()");
     await evaluer("document.getElementById('m-rafraichir').click()");
     const carteDe = (genre) => `[...document.querySelectorAll('#vue-moderation li.a-carte')].find(c => !c.classList.contains('a-carte--fait')
       && c.textContent.includes(${JSON.stringify(marque)}) && c.querySelector('.a-carte__genre').textContent.toLowerCase().startsWith('${genre}'))`;
-    const vu = await attendre(`[...document.querySelectorAll('#vue-moderation li.a-carte')].filter(c => c.textContent.includes(${JSON.stringify(marque)})).length >= 3`, 30000);
-    verifier("À valider : avis, signalement et lieu proposé du compte « recette » affichés", vu);
+    const vu = await attendre(`[...document.querySelectorAll('#vue-moderation li.a-carte')].filter(c => c.textContent.includes(${JSON.stringify(marque)})).length >= 2`, 30000);
+    verifier("À valider : avis et lieu proposé du compte « recette » affichés", vu);
     await capture("a-valider-recette");
     await geste("À valider : refuser l'avis", `(() => { const c = ${carteDe("avis")}; const m = c.querySelector('select[aria-label="Motif du refus"]');
       m.value = m.options[1].value; [...c.querySelectorAll('button')].find(b => b.textContent === 'Refuser').click(); })()`, "m-message");
     verifier("avis refusé dans la base", (await sb(`/rest/v1/avis?select=statut&id=eq.${crees.avis}`))[0].statut === "refuse");
-    await geste("À valider : signalement traité", `(() => { const c = ${carteDe("signal")};
-      [...c.querySelectorAll('button')].find(b => b.textContent === 'Traité').click(); })()`, "m-message");
-    verifier("signalement traité dans la base", (await sb(`/rest/v1/signalements?select=statut&id=eq.${crees.signalements}`))[0].statut === "traite");
     await geste("À valider : « Créer la fiche » du lieu proposé", `(() => { const c = [...document.querySelectorAll('#vue-moderation li.a-carte')]
       .find(c => !c.classList.contains('a-carte--fait') && c.textContent.includes(${JSON.stringify(marque)}));
       [...c.querySelectorAll('button')].find(b => b.textContent === 'Créer la fiche').click(); })()`, "m-message", "data/admin/corrections.json", `Robot ${BRANCHE.slice(-6)}`);
@@ -352,15 +360,16 @@ async function compteRecette(marque) {
     const libre = (await sb(`/auth/v1/admin/users/${id}`)).banned_until;
     verifier("compte débloqué dans la base", !libre || Date.parse(libre) <= Date.now(), String(libre));
     await capture("membres-recette");
+    await effacer();
+    verifier("contenus d'essai effacés de la base", true);
     if (cree) {
-      for (const t of Object.keys(crees)) if (crees[t]) await sb(`/rest/v1/${t}?id=eq.${crees[t]}`, { methode: "DELETE" });
       await membre("Membres : supprimer", "Supprimer", "supprimé");
       const parti = await sb(`/auth/v1/admin/users/${id}`).then(() => false, (err) => err.status === 404);
       verifier("compte supprimé de la base", parti);
       if (parti) id = null;
     } else verifier("Membres : supprimer (non essayé : le compte « recette » existait déjà, l'agent de recette s'en sert peut-être)", true);
   } finally {
-    for (const t of Object.keys(crees)) if (crees[t]) await sb(`/rest/v1/${t}?id=eq.${crees[t]}`, { methode: "DELETE" }).catch(() => {});
+    if (session && Object.values(crees).some(Boolean)) await effacer().catch((err) => console.log(`ÉCHEC : effacer à la main ${JSON.stringify(crees)} (${err.message})`));
     if (id && cree) await sb(`/auth/v1/admin/users/${id}`, { methode: "DELETE" }).catch(() => console.log("ÉCHEC : supprimer le compte « recette » à la main"));
     else if (id) await sb(`/auth/v1/admin/users/${id}`, { methode: "PUT", corps: { ban_duration: "none" } }).catch(() => {});
   }

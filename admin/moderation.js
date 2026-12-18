@@ -88,7 +88,7 @@
         carte.querySelectorAll('button, select, input, textarea').forEach(b => { b.disabled = true; });
         if (zoneMsg() === 'av') { A = null; setTimeout(() => chargerAvis(true), 1200); } else { F.total -= 1; resume(); }
         if (r.export) rappeler();
-        message(zoneMsg(), `${GENRES[genre]} : ${action === 'refuser' || action === 'rejeter' ? 'refusé' : action === 'retirer' ? 'retiré' : 'publié'}.${r.export ? ' ' + r.export : ''}`);
+        message(zoneMsg(), `${GENRES[genre]} : ${action === 'refuser' || action === 'rejeter' ? 'refusé' : action === 'retirer' ? 'retiré' : action === 'traiter' ? 'traité' : 'publié'}.${r.export ? ' ' + r.export : ''}`);
         suivant(carte);
       } catch (err) { message(zoneMsg(), err.message, true); }
     };
