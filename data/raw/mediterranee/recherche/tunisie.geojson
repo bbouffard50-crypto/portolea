@@ -1,0 +1,1955 @@
+{
+ "type": "FeatureCollection",
+ "name": "portolea_tunisie",
+ "metadata": {
+  "basin": "mediterranee",
+  "schema_version": "1.2.0",
+  "coordinate_system": "WGS84",
+  "generated_at": "2026-12-17",
+  "data_license_note": "Coordinates and coastline from OpenStreetMap contributors (ODbL).",
+  "method": "wind_protection / swell_protection: computed from the OpenStreetMap coastline (ODbL) — for each sector, the longest open-water distance over a ±20° fan of rays from the point (protected < 1.5 km, tolerable < 5 km, exposed beyond). Inside harbours it describes the basin, not the approach. depth_range_m, capacity_estimate and services only where an official or open source states them; services not sourced are 'unreliable'. Coordinates: OSM object of the same name (verified_area) or approximate position (approx).",
+  "region": "Tunisia (TN), Mediterranean coast from Tabarka to Zarzis",
+  "ports_of_entry": {
+   "list": [
+    "Tabarka",
+    "Bizerte",
+    "Sidi Bou Saïd (Goulette-Nord office)",
+    "La Goulette-Nord",
+    "Kélibia",
+    "Yasmine Hammamet",
+    "Sousse El Kantaoui",
+    "Marina Monastir",
+    "Mahdia",
+    "Djerba Houmt Souk"
+   ],
+   "rule": "A foreign pleasure craft must first berth at a port with a customs office; online entry declaration; 180 days per 365.",
+   "sources": [
+    "https://www.douane.gov.tn/navigation-de-plaisance/",
+    "https://www.douane.gov.tn/declaration-dentree-pour-les-navigations-de-plaisance/"
+   ]
+  },
+  "excluded": {
+   "Zembra / Zembretta": "National park: anchoring and landing forbidden without APAL authorisation (https://www.lapresse.tn/2026/06/01/zembra-et-zembretta-des-atteintes-aux-nids-du-goeland-daudouin-menacent-la-saison-de-reproduction/)"
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "tn-nord-tabarka-marina",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.76123,
+     36.95915
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "tunisia_north",
+    "island": "Tunisia",
+    "spot_id": "tn-nord-tabarka-marina",
+    "name": "Tabarka — Marina",
+    "local_name": "Port de Tabarka",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": {
+     "min": 2,
+     "max": 4.5
+    },
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 303,
+     "NE": 298,
+     "E": 114,
+     "SE": 126,
+     "S": 200,
+     "SW": 107,
+     "W": 109,
+     "NW": 120
+    },
+    "capacity_estimate": 100,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "unreliable",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "confirmed"
+    },
+    "hazards": [],
+    "port_of_entry": true,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.discovertunisia.com/tunisie-activites/plaisance",
+     "https://www.douane.gov.tn/navigation-de-plaisance/",
+     "https://www.openstreetmap.org/way/252885708"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "tn-nord-la-galite",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.93648,
+     37.52356
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "tunisia_north",
+    "island": "La Galite",
+    "spot_id": "tn-nord-la-galite",
+    "name": "La Galite",
+    "local_name": "Île de la Galite",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 82,
+     "NE": 390,
+     "E": 897,
+     "SE": 10000,
+     "S": 10000,
+     "SW": 10000,
+     "W": 380,
+     "NW": 134
+    },
+    "fetch_origin": [
+     8.93648,
+     37.52243
+    ],
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Marine protected area in project (Galite); rules to confirm with APAL"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.rac-spa.org/sites/default/files/doc_medmpanet/final_docs_tunisia/47_plan_de_gestion_kuriat_tunisie.pdf",
+     "https://www.openstreetmap.org/relation/3152152"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "tn-nord-bizerte-marina",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.88135,
+     37.2758
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "tunisia_north",
+    "island": "Tunisia",
+    "spot_id": "tn-nord-bizerte-marina",
+    "name": "Bizerte — Marina Cap 3000",
+    "local_name": "Marina de Bizerte",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": {
+     "min": 3.5,
+     "max": 12
+    },
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 383,
+     "NE": 97,
+     "E": 77,
+     "SE": 210,
+     "S": 298,
+     "SW": 233,
+     "W": 203,
+     "NW": 408
+    },
+    "fetch_origin": [
+     9.88078,
+     37.2758
+    ],
+    "capacity_estimate": 800,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "confirmed"
+    },
+    "hazards": [],
+    "port_of_entry": true,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.discovertunisia.com/tunisie-activites/plaisance",
+     "https://www.marina-bizerte.com/",
+     "https://www.douane.gov.tn/navigation-de-plaisance/",
+     "https://www.openstreetmap.org/way/252785343"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "tn-nord-cap-zebib",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.06905,
+     37.26708
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "tunisia_north",
+    "island": "Tunisia",
+    "spot_id": "tn-nord-cap-zebib",
+    "name": "Cap Zebib",
+    "local_name": "Port de Cap Zebib",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 10000,
+     "NE": 10000,
+     "E": 10000,
+     "SE": 10000,
+     "S": 1667,
+     "SW": 79,
+     "W": 74,
+     "NW": 10000
+    },
+    "fetch_origin": [
+     10.07018,
+     37.26821
+    ],
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Small fishing harbour"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.6,
+    "sources": [
+     "https://www.openstreetmap.org/node/1132941130"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "tn-nord-ghar-el-melh",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.22964,
+     37.15512
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "tunisia_north",
+    "island": "Tunisia",
+    "spot_id": "tn-nord-ghar-el-melh",
+    "name": "Ghar El Melh",
+    "local_name": "Port de Pêche Ghar El Melh",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "exposed",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "exposed",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 96,
+     "NE": 129,
+     "E": 180,
+     "SE": 160,
+     "S": 10000,
+     "SW": 105,
+     "W": 101,
+     "NW": 101
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Fishing harbour"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.6,
+    "sources": [
+     "https://www.openstreetmap.org/node/7637616217"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "tn-tunis-gammarth-marina",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.30893,
+     36.92083
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "gulf_of_tunis",
+    "island": "Tunisia",
+    "spot_id": "tn-tunis-gammarth-marina",
+    "name": "Gammarth — Marina",
+    "local_name": "Marina Gammarth",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 185,
+     "NE": 188,
+     "E": 94,
+     "SE": 69,
+     "S": 85,
+     "SW": 126,
+     "W": 162,
+     "NW": 167
+    },
+    "fetch_origin": [
+     10.30837,
+     36.92038
+    ],
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Not a customs port of entry"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Gammarth",
+     "https://www.openstreetmap.org/way/521380961"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "tn-tunis-sidi-bou-said",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.35161,
+     36.86682
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "gulf_of_tunis",
+    "island": "Tunisia",
+    "spot_id": "tn-tunis-sidi-bou-said",
+    "name": "Sidi Bou Saïd — Marina",
+    "local_name": "Sidi Bou Said",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": {
+     "min": 2,
+     "max": 3.5
+    },
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 109,
+     "NE": 143,
+     "E": 129,
+     "SE": 76,
+     "S": 167,
+     "SW": 10000,
+     "W": 93,
+     "NW": 113
+    },
+    "capacity_estimate": 400,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "unreliable",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "confirmed"
+    },
+    "hazards": [],
+    "port_of_entry": true,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.discovertunisia.com/tunisie-activites/plaisance",
+     "https://www.douane.gov.tn/navigation-de-plaisance/",
+     "https://www.tourisme.gov.tn/fr/tourisme/structures-administratives/societe-des-loisirs-touristiques/",
+     "https://www.openstreetmap.org/way/90272677"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "tn-tunis-la-goulette",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.30023,
+     36.8115
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "gulf_of_tunis",
+    "island": "Tunisia",
+    "spot_id": "tn-tunis-la-goulette",
+    "name": "La Goulette",
+    "local_name": "Port de La Goulette",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 139,
+     "NE": 82,
+     "E": 137,
+     "SE": 10000,
+     "S": 407,
+     "SW": 322,
+     "W": 1245,
+     "NW": 460
+    },
+    "fetch_origin": [
+     10.29883,
+     36.81037
+    ],
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Commercial, ferry and cruise port traffic"
+    ],
+    "port_of_entry": true,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.douane.gov.tn/navigation-de-plaisance/",
+     "https://www.ommp.nat.tn/port-de-la-goulette/",
+     "https://www.openstreetmap.org/way/93164784"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "tn-capbon-sidi-daoud",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.90808,
+     37.02039
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "cap_bon",
+    "island": "Tunisia",
+    "spot_id": "tn-capbon-sidi-daoud",
+    "name": "Sidi Daoud",
+    "local_name": "Port de Sidi Daoud",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 10000,
+     "NE": 228,
+     "E": 85,
+     "SE": 1256,
+     "S": 1547,
+     "SW": 10000,
+     "W": 10000,
+     "NW": 10000
+    },
+    "fetch_origin": [
+     10.90611,
+     37.01971
+    ],
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Fishing harbour"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.6,
+    "sources": [
+     "https://www.openstreetmap.org/node/1374950189"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "tn-capbon-el-haouaria",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.06524,
+     37.04154
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "cap_bon",
+    "island": "Tunisia",
+    "spot_id": "tn-capbon-el-haouaria",
+    "name": "El Haouaria",
+    "local_name": "Port El Haouaria",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 154,
+     "NE": 808,
+     "E": 10000,
+     "SE": 10000,
+     "S": 10000,
+     "SW": 2021,
+     "W": 107,
+     "NW": 84
+    },
+    "fetch_origin": [
+     11.06693,
+     37.04086
+    ],
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Fishing harbour"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.6,
+    "sources": [
+     "https://www.openstreetmap.org/way/676026056"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "tn-capbon-kelibia",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.11182,
+     36.83488
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "cap_bon",
+    "island": "Tunisia",
+    "spot_id": "tn-capbon-kelibia",
+    "name": "Kélibia",
+    "local_name": "Port de Kélibia",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 78,
+     "NE": 76,
+     "E": 84,
+     "SE": 81,
+     "S": 221,
+     "SW": 349,
+     "W": 358,
+     "NW": 98
+    },
+    "fetch_origin": [
+     11.11267,
+     36.83421
+    ],
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Fishing harbour"
+    ],
+    "port_of_entry": true,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.douane.gov.tn/navigation-de-plaisance/",
+     "https://www.openstreetmap.org/node/2403443526"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "tn-capbon-beni-khiar",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.7974,
+     36.45452
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "gulf_of_hammamet",
+    "island": "Tunisia",
+    "spot_id": "tn-capbon-beni-khiar",
+    "name": "Béni Khiar",
+    "local_name": "Port de Béni Khiar",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 110,
+     "NE": 332,
+     "E": 251,
+     "SE": 131,
+     "S": 10000,
+     "SW": 10000,
+     "W": 198,
+     "NW": 92
+    },
+    "fetch_origin": [
+     10.796,
+     36.45271
+    ],
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Fishing harbour"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.6,
+    "sources": [
+     "https://www.openstreetmap.org/node/1864349862"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "tn-hammamet-yasmine",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.54592,
+     36.37361
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "gulf_of_hammamet",
+    "island": "Tunisia",
+    "spot_id": "tn-hammamet-yasmine",
+    "name": "Yasmine Hammamet — Marina",
+    "local_name": "Port de Plaisance Yasmine Hammamet",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": {
+     "min": 2.3,
+     "max": 4
+    },
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 320,
+     "NE": 248,
+     "E": 255,
+     "SE": 261,
+     "S": 276,
+     "SW": 212,
+     "W": 242,
+     "NW": 79
+    },
+    "fetch_origin": [
+     10.54648,
+     36.37316
+    ],
+    "capacity_estimate": 704,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "confirmed"
+    },
+    "hazards": [],
+    "port_of_entry": true,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://portyasmine.com.tn/en/",
+     "https://portyasmine.com.tn/en/the-port/formalities-of-entry-and-exit.html",
+     "https://www.discovertunisia.com/tunisie-activites/plaisance",
+     "https://www.douane.gov.tn/navigation-de-plaisance/",
+     "https://www.openstreetmap.org/way/519760233"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "tn-sahel-el-kantaoui",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.59941,
+     35.89374
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "sahel",
+    "island": "Tunisia",
+    "spot_id": "tn-sahel-el-kantaoui",
+    "name": "Port El Kantaoui",
+    "local_name": "Port El Kantaoui",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": {
+     "min": 1.6,
+     "max": 3
+    },
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 10000,
+     "NE": 10000,
+     "E": 10000,
+     "SE": 10000,
+     "S": 90,
+     "SW": 71,
+     "W": 72,
+     "NW": 10000
+    },
+    "fetch_origin": [
+     10.60108,
+     35.89397
+    ],
+    "capacity_estimate": 340,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "unreliable",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "confirmed"
+    },
+    "hazards": [],
+    "port_of_entry": true,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.discovertunisia.com/tunisie-activites/plaisance",
+     "http://www.portdeplaisance.com.tn/eng/pages/48/Services",
+     "https://en.wikipedia.org/wiki/Port_El_Kantaoui",
+     "https://www.douane.gov.tn/navigation-de-plaisance/",
+     "https://www.openstreetmap.org/way/104217129"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "tn-sahel-monastir",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.83395,
+     35.78006
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "sahel",
+    "island": "Tunisia",
+    "spot_id": "tn-sahel-monastir",
+    "name": "Monastir — Marina Cap Monastir",
+    "local_name": "Port de Monastir",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": {
+     "min": 3.5,
+     "max": 5.5
+    },
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 84,
+     "NE": 82,
+     "E": 129,
+     "SE": 10000,
+     "S": 171,
+     "SW": 163,
+     "W": 195,
+     "NW": 140
+    },
+    "fetch_origin": [
+     10.83367,
+     35.78006
+    ],
+    "capacity_estimate": 300,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "unreliable",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "confirmed"
+    },
+    "hazards": [],
+    "port_of_entry": true,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.discovertunisia.com/tunisie-activites/plaisance",
+     "https://www.douane.gov.tn/navigation-de-plaisance/",
+     "https://www.openstreetmap.org/way/221613713"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "tn-sahel-kuriat",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.033,
+     35.797
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "sahel",
+    "island": "Kuriat",
+    "spot_id": "tn-sahel-kuriat",
+    "name": "Îles Kuriat",
+    "local_name": "Îles Kuriat",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "unknown",
+     "NE": "unknown",
+     "E": "unknown",
+     "SE": "unknown",
+     "S": "unknown",
+     "SW": "unknown",
+     "W": "unknown",
+     "NW": "unknown"
+    },
+    "swell_protection": {
+     "N": "unknown",
+     "NE": "unknown",
+     "E": "unknown",
+     "SE": "unknown",
+     "S": "unknown",
+     "SW": "unknown",
+     "W": "unknown",
+     "NW": "unknown"
+    },
+    "fetch_m": {
+     "N": 934,
+     "NE": 1069,
+     "E": 1130,
+     "SE": 775,
+     "S": 821,
+     "SW": 1292,
+     "W": 1213,
+     "NW": 777
+    },
+    "fetch_origin": [
+     11.033,
+     35.797
+    ],
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Marine protected area in project; anchoring on seagrass/sensitive habitats to be avoided, APAL rules to confirm"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "approx",
+    "confidence_score": 0.4,
+    "sources": [
+     "https://www.rac-spa.org/sites/default/files/doc_medmpanet/final_docs_tunisia/47_plan_de_gestion_kuriat_tunisie.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "tn-sahel-mahdia",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.05857,
+     35.48705
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "sahel",
+    "island": "Tunisia",
+    "spot_id": "tn-sahel-mahdia",
+    "name": "Mahdia",
+    "local_name": "Mahdia",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 78,
+     "NE": 10000,
+     "E": 10000,
+     "SE": 10000,
+     "S": 10000,
+     "SW": 99,
+     "W": 179,
+     "NW": 175
+    },
+    "fetch_origin": [
+     11.05885,
+     35.48683
+    ],
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Fishing harbour"
+    ],
+    "port_of_entry": true,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.douane.gov.tn/navigation-de-plaisance/",
+     "https://www.openstreetmap.org/node/4280847893"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "tn-sahel-chebba",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.1601,
+     35.23276
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "sahel",
+    "island": "Tunisia",
+    "spot_id": "tn-sahel-chebba",
+    "name": "Chebba",
+    "local_name": "Port de Pêche de Chebba",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 84,
+     "NE": 155,
+     "E": 492,
+     "SE": 328,
+     "S": 426,
+     "SW": 202,
+     "W": 216,
+     "NW": 204
+    },
+    "fetch_origin": [
+     11.1601,
+     35.23185
+    ],
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Fishing harbour"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.6,
+    "sources": [
+     "https://www.openstreetmap.org/node/5992332847"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "tn-sfax-sfax",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.76557,
+     34.7164
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "gulf_of_gabes",
+    "island": "Tunisia",
+    "spot_id": "tn-sfax-sfax",
+    "name": "Sfax",
+    "local_name": "Port de pêche de Sfax",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 577,
+     "NE": 390,
+     "E": 384,
+     "SE": 552,
+     "S": 570,
+     "SW": 148,
+     "W": 419,
+     "NW": 310
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Fishing and commercial port, no marina"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://fr.wikipedia.org/wiki/Tourisme_en_Tunisie",
+     "https://www.openstreetmap.org/way/521566193"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "tn-kerk-sidi-youssef",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.96974,
+     34.65678
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "gulf_of_gabes",
+    "island": "Kerkennah",
+    "spot_id": "tn-kerk-sidi-youssef",
+    "name": "Kerkennah — Sidi Youssef",
+    "local_name": "Sidi Youssef",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 279,
+     "NE": 81,
+     "E": 98,
+     "SE": 80,
+     "S": 105,
+     "SW": 112,
+     "W": 10000,
+     "NW": 10000
+    },
+    "fetch_origin": [
+     10.96892,
+     34.65678
+    ],
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Ferry and fishing port"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.webmanagercenter.com/2019/08/28/438193/le-port-de-sidi-youssef-a-kerkennah-entrera-en-service-au-cours-de-lete-2020/",
+     "https://www.openstreetmap.org/node/2500777623"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "tn-kerk-el-attaya",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.29897,
+     34.72747
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "gulf_of_gabes",
+    "island": "Kerkennah",
+    "spot_id": "tn-kerk-el-attaya",
+    "name": "Kerkennah — El Attaya",
+    "local_name": "Port de Pêche El Ataya",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 115,
+     "NE": 108,
+     "E": 117,
+     "SE": 84,
+     "S": 102,
+     "SW": 253,
+     "W": 273,
+     "NW": 179
+    },
+    "fetch_origin": [
+     11.2987,
+     34.72589
+    ],
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Fishing harbour"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.6,
+    "sources": [
+     "https://www.openstreetmap.org/node/1854983506"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "tn-djerba-houmt-souk",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.8553,
+     33.88868
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "djerba_zarzis",
+    "island": "Djerba",
+    "spot_id": "tn-djerba-houmt-souk",
+    "name": "Djerba — Houmt Souk",
+    "local_name": "Port de plaisance de Houmt Souk",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": {
+     "min": 3.5,
+     "max": 3.5
+    },
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 10000,
+     "NE": 221,
+     "E": 137,
+     "SE": 180,
+     "S": 214,
+     "SW": 99,
+     "W": 80,
+     "NW": 139
+    },
+    "fetch_origin": [
+     10.85611,
+     33.88868
+    ],
+    "capacity_estimate": 100,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "unreliable",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Access channel about 4.5 km long, stated 4 m deep"
+    ],
+    "port_of_entry": true,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.discovertunisia.com/tunisie-activites/plaisance",
+     "https://www.douane.gov.tn/navigation-de-plaisance/",
+     "https://www.openstreetmap.org/node/13473101301"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "tn-djerba-ajim",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.74212,
+     33.71716
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "djerba_zarzis",
+    "island": "Djerba",
+    "spot_id": "tn-djerba-ajim",
+    "name": "Djerba — Ajim",
+    "local_name": "Port de Pêche de Ajim",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 281,
+     "NE": 293,
+     "E": 799,
+     "SE": 10000,
+     "S": 10000,
+     "SW": 2090,
+     "W": 93,
+     "NW": 117
+    },
+    "fetch_origin": [
+     10.7432,
+     33.71716
+    ],
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Fishing harbour"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.6,
+    "sources": [
+     "https://www.openstreetmap.org/node/7637785113"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "tn-zarzis-zarzis",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.11873,
+     33.49329
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "djerba_zarzis",
+    "island": "Tunisia",
+    "spot_id": "tn-zarzis-zarzis",
+    "name": "Zarzis",
+    "local_name": "Port de Pêche de Zarzis",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 275,
+     "NE": 85,
+     "E": 344,
+     "SE": 245,
+     "S": 262,
+     "SW": 239,
+     "W": 254,
+     "NW": 273
+    },
+    "fetch_origin": [
+     11.11793,
+     33.49284
+    ],
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Fishing harbour; commercial port nearby, no marina"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://kapitalis.com/tunisie/2026/04/26/litalie-relance-le-port-de-zarzis-en-tunisie/",
+     "https://www.openstreetmap.org/node/7637849819"
+    ]
+   }
+  }
+ ]
+}

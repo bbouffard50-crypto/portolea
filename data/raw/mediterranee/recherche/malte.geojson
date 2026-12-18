@@ -1,0 +1,1985 @@
+{
+ "type": "FeatureCollection",
+ "name": "portolea_malte",
+ "metadata": {
+  "basin": "mediterranee",
+  "schema_version": "1.2.0",
+  "coordinate_system": "WGS84",
+  "generated_at": "2026-12-17",
+  "data_license_note": "Coordinates and coastline from OpenStreetMap contributors (ODbL).",
+  "method": "wind_protection / swell_protection: computed from the OpenStreetMap coastline (ODbL) — for each sector, the longest open-water distance over a ±20° fan of rays from the point (protected < 1.5 km, tolerable < 5 km, exposed beyond). Inside harbours it describes the basin, not the approach. depth_range_m, capacity_estimate and services only where an official or open source states them; services not sourced are 'unreliable'. Coordinates: OSM object of the same name (verified_area) or approximate position (approx).",
+  "region": "Malta (MT): Malta, Gozo, Comino",
+  "ports_of_entry": {
+   "list": [],
+   "status": "not confirmed by an official page read: Transport Malta and servizz.gov.mt refuse automated reading",
+   "rule": "Yachts report to Valletta VTS at least 2 hours before arrival (name, ETA, LOA, persons aboard, last port, intentions); pleasure craft from non-EU ports lodge pratique forms with Customs Seaport.",
+   "sources": [
+    "https://www.transport.gov.mt/maritime/local-waters/maritime-leisure-activities/safety-of-navigation-91",
+    "https://www.servizz.gov.mt/en/Pages/Tax-and-Finance/Taxation/Customs-and-Excise/default.aspx"
+   ],
+   "to_check": "Grand Harbour / Valletta, Msida & Ta' Xbiex, Mġarr (Gozo)"
+  },
+  "seasonal_rules": {
+   "text": "About 50 seasonal swimmers' zones marked by buoys: no navigation inside, no mooring to marker buoys, keep 5 m off.",
+   "sources": [
+    "https://www.transport.gov.mt/Not_042_of_2019.pdf-f3545",
+    "https://news.transport.gov.mt/50-swimmer-zones-for-summer/"
+   ]
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "mt-gh-grand-harbour-marina",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.51871,
+     35.88865
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "grand_harbour",
+    "island": "Malta",
+    "spot_id": "mt-gh-grand-harbour-marina",
+    "name": "Grand Harbour Marina",
+    "local_name": "Grand Harbour Marina",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 355,
+     "NE": 159,
+     "E": 147,
+     "SE": 478,
+     "S": 290,
+     "SW": 102,
+     "W": 118,
+     "NW": 900
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "confirmed"
+    },
+    "hazards": [
+     "Commercial, cruise-ship and ferry traffic in Grand Harbour",
+     "VHF 13"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.grandharbourmarina.com/",
+     "https://www.openstreetmap.org/way/132741674"
+    ],
+    "local_name_native": "Grand Harbour Marina (Il-Birgu)"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "mt-gh-kalkara-marina",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.52373,
+     35.89066
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "grand_harbour",
+    "island": "Malta",
+    "spot_id": "mt-gh-kalkara-marina",
+    "name": "Kalkara — Marina",
+    "local_name": "Kalkara — Marina",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 1124,
+     "NE": 84,
+     "E": 222,
+     "SE": 391,
+     "S": 166,
+     "SW": 156,
+     "W": 375,
+     "NW": 1039
+    },
+    "fetch_origin": [
+     14.52345,
+     35.89043
+    ],
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Commercial, cruise-ship and ferry traffic in Grand Harbour"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.6,
+    "sources": [
+     "https://www.openstreetmap.org/way/699732123"
+    ],
+    "local_name_native": "Il-Marina tal-Kalkara"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "mt-mx-msida-marina",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.49247,
+     35.89685
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "marsamxett",
+    "island": "Malta",
+    "spot_id": "mt-mx-msida-marina",
+    "name": "Msida & Ta' Xbiex — Marina",
+    "local_name": "Msida & Ta' Xbiex — Marina",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 84,
+     "NE": 452,
+     "E": 662,
+     "SE": 77,
+     "S": 102,
+     "SW": 131,
+     "W": 131,
+     "NW": 112
+    },
+    "fetch_origin": [
+     14.49192,
+     35.89595
+    ],
+    "capacity_estimate": 720,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "unreliable",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Breakwater against NE swell"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "approx",
+    "confidence_score": 0.4,
+    "sources": [
+     "https://marinamalta.com/",
+     "https://www.transport.gov.mt/maritime/local-waters/ports-in-malta/other-ports-115"
+    ],
+    "local_name_native": "Marina ta' Msida u Ta' Xbiex"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "mt-mx-manoel-island",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.49933,
+     35.90394
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "marsamxett",
+    "island": "Malta",
+    "spot_id": "mt-mx-manoel-island",
+    "name": "Manoel Island — Marina",
+    "local_name": "Manoel Island — Marina",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 70,
+     "NE": 93,
+     "E": 396,
+     "SE": 814,
+     "S": 243,
+     "SW": 235,
+     "W": 302,
+     "NW": 148
+    },
+    "fetch_origin": [
+     14.49877,
+     35.90258
+    ],
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.6,
+    "sources": [
+     "https://www.openstreetmap.org/way/699731173"
+    ],
+    "local_name_native": "Manoel Island Yacht Marina"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "mt-ne-portomaso",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.49382,
+     35.92137
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "malta_northeast",
+    "island": "Malta",
+    "spot_id": "mt-ne-portomaso",
+    "name": "Portomaso — Marina",
+    "local_name": "Portomaso — Marina",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 10000,
+     "NE": 10000,
+     "E": 10000,
+     "SE": 10000,
+     "S": 789,
+     "SW": 527,
+     "W": 110,
+     "NW": 136
+    },
+    "fetch_origin": [
+     14.49632,
+     35.92137
+    ],
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "confirmed",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.portomasomarina.com/",
+     "https://www.openstreetmap.org/way/24361088"
+    ],
+    "local_name_native": "Portomaso Marina"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "mt-ne-st-george-bay",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.48886,
+     35.92636
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "malta_northeast",
+    "island": "Malta",
+    "spot_id": "mt-ne-st-george-bay",
+    "name": "St George's Bay",
+    "local_name": "St George's Bay",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 93,
+     "NE": 10000,
+     "E": 10000,
+     "SE": 74,
+     "S": 83,
+     "SW": 71,
+     "W": 84,
+     "NW": 88
+    },
+    "fetch_origin": [
+     14.48858,
+     35.92614
+    ],
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Seasonal buoyed swimmers' zone: no navigation inside, no mooring to marker buoys"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.transport.gov.mt/Not_042_of_2019.pdf-f3545",
+     "https://www.openstreetmap.org/node/5305522964"
+    ],
+    "local_name_native": "Bajja ta' San Ġorġ"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "mt-ne-st-paul-bay",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.39165,
+     35.95816
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "malta_north",
+    "island": "Malta",
+    "spot_id": "mt-ne-st-paul-bay",
+    "name": "St Paul's Bay — Mistra",
+    "local_name": "St Paul's Bay — Mistra",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 145,
+     "NE": 117,
+     "E": 2371,
+     "SE": 1753,
+     "S": 1151,
+     "SW": 160,
+     "W": 176,
+     "NW": 177
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Seasonal buoyed swimmers' zone: no navigation inside, no mooring to marker buoys"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.transport.gov.mt/Not_042_of_2019.pdf-f3545",
+     "https://www.openstreetmap.org/node/3900402615"
+    ],
+    "local_name_native": "Il-Bajja tal-Mistra"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "mt-n-ghadira-bay",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.35473,
+     35.9709
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "malta_north",
+    "island": "Malta",
+    "spot_id": "mt-n-ghadira-bay",
+    "name": "Mellieħa Bay — Għadira",
+    "local_name": "Mellieħa Bay — Għadira",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 794,
+     "NE": 10000,
+     "E": 10000,
+     "SE": 955,
+     "S": 530,
+     "SW": 458,
+     "W": 458,
+     "NW": 508
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Seasonal buoyed swimmers' zone: no navigation inside, no mooring to marker buoys"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.transport.gov.mt/Not_042_of_2019.pdf-f3545",
+     "https://www.openstreetmap.org/way/516819786"
+    ],
+    "local_name_native": "Il-Bajja tal-Għadira"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "mt-n-paradise-bay",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.33221,
+     35.98367
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "malta_north",
+    "island": "Malta",
+    "spot_id": "mt-n-paradise-bay",
+    "name": "Paradise Bay",
+    "local_name": "Paradise Bay",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 281,
+     "NE": 192,
+     "E": 181,
+     "SE": 144,
+     "S": 192,
+     "SW": 10000,
+     "W": 10000,
+     "NW": 9293
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Gozo ferry traffic at nearby Ċirkewwa"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.6,
+    "sources": [
+     "https://www.openstreetmap.org/way/516880615"
+    ],
+    "local_name_native": "Il-Bajja taċ-Ċirkewwa"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "mt-n-armier-bay",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.35959,
+     35.99266
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "malta_north",
+    "island": "Malta",
+    "spot_id": "mt-n-armier-bay",
+    "name": "Armier Bay",
+    "local_name": "Armier Bay",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "exposed",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "exposed",
+     "NW": "tolerable"
+    },
+    "fetch_m": {
+     "N": 10000,
+     "NE": 10000,
+     "E": 519,
+     "SE": 187,
+     "S": 382,
+     "SW": 472,
+     "W": 10000,
+     "NW": 3063
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.6,
+    "sources": [
+     "https://www.openstreetmap.org/way/518243877"
+    ],
+    "local_name_native": "Bajjet L-Armier"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "mt-w-anchor-bay",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.33979,
+     35.95954
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "malta_west",
+    "island": "Malta",
+    "spot_id": "mt-w-anchor-bay",
+    "name": "Anchor Bay",
+    "local_name": "Anchor Bay",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 68,
+     "NE": 145,
+     "E": 224,
+     "SE": 94,
+     "S": 146,
+     "SW": 10000,
+     "W": 10000,
+     "NW": 10000
+    },
+    "fetch_origin": [
+     14.33924,
+     35.95999
+    ],
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.6,
+    "sources": [
+     "https://www.openstreetmap.org/way/515002276"
+    ],
+    "local_name_native": "Il-Prajjet"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "mt-w-golden-bay",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.34364,
+     35.93341
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "malta_west",
+    "island": "Malta",
+    "spot_id": "mt-w-golden-bay",
+    "name": "Golden Bay",
+    "local_name": "Golden Bay",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 148,
+     "NE": 77,
+     "E": 81,
+     "SE": 101,
+     "S": 560,
+     "SW": 10000,
+     "W": 10000,
+     "NW": 298
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Natura 2000 marine site MT0000101 (Posidonia, reefs)",
+     "Seasonal buoyed swimmers' zone"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://era.org.mt/wp-content/uploads/2021/07/MPA-Conservation-Objectives-Measures-2021-including-annex-Final_reduced-size.pdf",
+     "https://www.transport.gov.mt/Not_042_of_2019.pdf-f3545",
+     "https://www.openstreetmap.org/way/515002284"
+    ],
+    "local_name_native": "Ir-Ramla tal-Mixquqa"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "mt-w-gnejna-bay",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.34195,
+     35.92214
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "malta_west",
+    "island": "Malta",
+    "spot_id": "mt-w-gnejna-bay",
+    "name": "Ġnejna Bay",
+    "local_name": "Ġnejna Bay",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 558,
+     "NE": 228,
+     "E": 205,
+     "SE": 236,
+     "S": 214,
+     "SW": 195,
+     "W": 10000,
+     "NW": 10000
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Natura 2000 marine site MT0000101 (Posidonia, reefs)"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://era.org.mt/wp-content/uploads/2021/07/MPA-Conservation-Objectives-Measures-2021-including-annex-Final_reduced-size.pdf",
+     "https://www.openstreetmap.org/way/515002298"
+    ],
+    "local_name_native": "Il-Bajja tal-Ġnejna"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "mt-se-marsaxlokk",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.549,
+     35.8355
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "malta_southeast",
+    "island": "Malta",
+    "spot_id": "mt-se-marsaxlokk",
+    "name": "Marsaxlokk",
+    "local_name": "Marsaxlokk",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 411,
+     "NE": 276,
+     "E": 289,
+     "SE": 10000,
+     "S": 10000,
+     "SW": 1549,
+     "W": 416,
+     "NW": 691
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Fishing harbour (about 70 % of the Maltese fleet)",
+     "Malta Freeport container traffic in the bay"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "approx",
+    "confidence_score": 0.4,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Marsaxlokk"
+    ],
+    "local_name_native": "Il-Port ta' Marsaxlokk"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "mt-se-st-thomas-bay",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.56871,
+     35.85291
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "malta_southeast",
+    "island": "Malta",
+    "spot_id": "mt-se-st-thomas-bay",
+    "name": "St Thomas Bay",
+    "local_name": "St Thomas Bay",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 518,
+     "NE": 10000,
+     "E": 10000,
+     "SE": 10000,
+     "S": 343,
+     "SW": 481,
+     "W": 505,
+     "NW": 453
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.6,
+    "sources": [
+     "https://www.openstreetmap.org/node/3671273322"
+    ],
+    "local_name_native": "Il-Bajja ta' San Tumas"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "mt-se-marsaskala",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.56871,
+     35.86584
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "malta_southeast",
+    "island": "Malta",
+    "spot_id": "mt-se-marsaskala",
+    "name": "Marsaskala",
+    "local_name": "Marsaskala",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 113,
+     "NE": 183,
+     "E": 10000,
+     "SE": 10000,
+     "S": 105,
+     "SW": 681,
+     "W": 658,
+     "NW": 152
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Seasonal buoyed swimmers' zone"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.transport.gov.mt/Not_042_of_2019.pdf-f3545",
+     "https://www.openstreetmap.org/node/3671273321"
+    ],
+    "local_name_native": "Il-Bajja ta' Marsaskala"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "mt-co-blue-lagoon",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.32314,
+     36.0138
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "comino",
+    "island": "Comino",
+    "spot_id": "mt-co-blue-lagoon",
+    "name": "Blue Lagoon (Comino)",
+    "local_name": "Blue Lagoon (Comino)",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "fetch_m": {
+     "N": 1404,
+     "NE": 143,
+     "E": 111,
+     "SE": 386,
+     "S": 344,
+     "SW": 125,
+     "W": 109,
+     "NW": 2298
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Natura 2000 site",
+     "Very heavy excursion-boat traffic",
+     "Seasonal buoyed swimmers' zone and reserved zone: no navigation inside, no mooring to marker buoys"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Comino",
+     "https://www.transport.gov.mt/Not_042_of_2019.pdf-f3545",
+     "https://www.transport.gov.mt/maritime/local-waters/official-notices/notices-to-mariners-local-archive-3545",
+     "https://www.openstreetmap.org/node/11125602294"
+    ],
+    "local_name_native": "Bejn il-Kmiemen"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "mt-co-santa-maria-bay",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.33717,
+     36.01724
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "comino",
+    "island": "Comino",
+    "spot_id": "mt-co-santa-maria-bay",
+    "name": "Santa Maria Bay (Comino)",
+    "local_name": "Santa Maria Bay (Comino)",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "fetch_m": {
+     "N": 1599,
+     "NE": 232,
+     "E": 78,
+     "SE": 96,
+     "S": 109,
+     "SW": 114,
+     "W": 80,
+     "NW": 1567
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Natura 2000 site"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Comino",
+     "https://www.openstreetmap.org/way/518344757"
+    ],
+    "local_name_native": "Il-Bajja ta’ Santa Marija"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "mt-co-san-niklaw-bay",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.33011,
+     36.01786
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "comino",
+    "island": "Comino",
+    "spot_id": "mt-co-san-niklaw-bay",
+    "name": "San Niklaw Bay (Comino)",
+    "local_name": "San Niklaw Bay (Comino)",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 10000,
+     "NE": 10000,
+     "E": 143,
+     "SE": 114,
+     "S": 185,
+     "SW": 162,
+     "W": 98,
+     "NW": 1255
+    },
+    "fetch_origin": [
+     14.32984,
+     36.01786
+    ],
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Natura 2000 site",
+     "Buoyed fairway: no anchoring or mooring inside it"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Comino",
+     "https://www.transport.gov.mt/Not-27-of-2014.pdf-f1331",
+     "https://www.openstreetmap.org/way/518344758"
+    ],
+    "local_name_native": "Il-Bajja ta’ San Niklaw"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "mt-go-mgarr-marina",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.29945,
+     36.02559
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "gozo",
+    "island": "Gozo",
+    "spot_id": "mt-go-mgarr-marina",
+    "name": "Mġarr — Marina (Gozo)",
+    "local_name": "Mġarr — Marina (Gozo)",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 131,
+     "NE": 281,
+     "E": 10000,
+     "SE": 182,
+     "S": 211,
+     "SW": 266,
+     "W": 250,
+     "NW": 147
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Gozo Channel ferry terminal (Ro-Ro berths) in the harbour"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.transport.gov.mt/maritime/local-waters/ports-in-malta/other-ports-115",
+     "https://www.openstreetmap.org/node/1831281641"
+    ],
+    "local_name_native": "Mġarr Marina"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "mt-go-mgarr-ix-xini",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.2714,
+     36.02032
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "gozo",
+    "island": "Gozo",
+    "spot_id": "mt-go-mgarr-ix-xini",
+    "name": "Mġarr ix-Xini (Gozo)",
+    "local_name": "Mġarr ix-Xini (Gozo)",
+    "entity_level": "spot",
+    "type": "shelter_cove",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 216,
+     "NE": 106,
+     "E": 8239,
+     "SE": 10000,
+     "S": 10000,
+     "SW": 10000,
+     "W": 306,
+     "NW": 475
+    },
+    "fetch_origin": [
+     14.27363,
+     36.01647
+    ],
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.6,
+    "sources": [
+     "https://www.openstreetmap.org/way/222739100"
+    ],
+    "local_name_native": "Mġarr ix-Xini"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "mt-go-xlendi",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.21619,
+     36.02988
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "gozo",
+    "island": "Gozo",
+    "spot_id": "mt-go-xlendi",
+    "name": "Xlendi (Gozo)",
+    "local_name": "Xlendi (Gozo)",
+    "entity_level": "spot",
+    "type": "shelter_cove",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 120,
+     "NE": 336,
+     "E": 104,
+     "SE": 232,
+     "S": 93,
+     "SW": 10000,
+     "W": 10000,
+     "NW": 1392
+    },
+    "fetch_origin": [
+     14.21397,
+     36.02875
+    ],
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Reef and wreck near the mouth of the bay (dive site)"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Xlendi",
+     "https://www.openstreetmap.org/node/5305429297"
+    ],
+    "local_name_native": "Il-Bajja tax-Xlendi"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "mt-go-dwejra",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.19121,
+     36.04681
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "gozo",
+    "island": "Gozo",
+    "spot_id": "mt-go-dwejra",
+    "name": "Dwejra (Gozo)",
+    "local_name": "Dwejra (Gozo)",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 177,
+     "NE": 176,
+     "E": 203,
+     "SE": 222,
+     "S": 176,
+     "SW": 10000,
+     "W": 200,
+     "NW": 10000
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Natura 2000 marine site MT0000103 (Posidonia, reefs)"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://era.org.mt/wp-content/uploads/2019/05/PublicConsultation_ManagementMaltaMarineN2K.pdf",
+     "https://www.openstreetmap.org/way/518601024"
+    ],
+    "local_name_native": "Il-Qala tad-Dwejra"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "mt-go-marsalforn",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.26055,
+     36.07236
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "gozo",
+    "island": "Gozo",
+    "spot_id": "mt-go-marsalforn",
+    "name": "Marsalforn (Gozo)",
+    "local_name": "Marsalforn (Gozo)",
+    "entity_level": "spot",
+    "type": "shelter_cove",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 10000,
+     "NE": 10000,
+     "E": 175,
+     "SE": 118,
+     "S": 125,
+     "SW": 137,
+     "W": 136,
+     "NW": 229
+    },
+    "fetch_origin": [
+     14.25944,
+     36.07236
+    ],
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Fishing harbour"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Marsalforn",
+     "https://www.openstreetmap.org/node/325639899"
+    ],
+    "local_name_native": "Marsalforn"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "mt-go-ramla-bay",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.28366,
+     36.06275
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "gozo",
+    "island": "Gozo",
+    "spot_id": "mt-go-ramla-bay",
+    "name": "Ramla Bay (Gozo)",
+    "local_name": "Ramla Bay (Gozo)",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 10000,
+     "NE": 10000,
+     "E": 368,
+     "SE": 205,
+     "S": 121,
+     "SW": 214,
+     "W": 541,
+     "NW": 10000
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Ramla_Bay",
+     "https://www.openstreetmap.org/node/5305149549"
+    ],
+    "local_name_native": "Il-Bajja tar-Ramla l-Ħamra"
+   }
+  }
+ ]
+}
