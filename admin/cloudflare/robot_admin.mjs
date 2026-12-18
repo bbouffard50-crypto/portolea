@@ -18,7 +18,14 @@ const LECTURE = process.argv.includes("--lecture");
 const BASE = (ARGS[0] || "https://admin.portolea.com").replace(/\/$/, "");
 const SORTIE = ARGS[1] || mkdtempSync(join(tmpdir(), "robot-admin-"));
 const DEPOT = "bbouffard50-crypto/portolea";
-const gh = (...a) => execFileSync("gh", ["api", ...a], { maxBuffer: 64e6 }).toString();
+function gh(...a) { // le réseau coupe parfois (connection reset) : trois essais
+  for (let i = 0; ; i++) {
+    try { return execFileSync("gh", ["api", ...a], { maxBuffer: 64e6, stdio: ["ignore", "pipe", "pipe"] }).toString(); } catch (err) {
+      if (i === 2 || !/reset|timeout|EOF|50[234]/i.test(String(err.stderr))) throw err;
+      execFileSync("sleep", ["3"]);
+    }
+  }
+}
 const brut = (chemin, ref) => gh("-H", "Accept: application/vnd.github.raw+json", `repos/${DEPOT}/contents/${chemin}?ref=${ref}`);
 const RACINE = new URL("../../", import.meta.url).pathname;
 const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
@@ -152,9 +159,9 @@ async function enregistrements() {
     return c.dataset.c; })()`);
   if (!champ) verifier("En bref : champ de texte trouvé", false);
   else await geste(`En bref : champ « ${champ} » enregistré`, "document.getElementById('db-enregistrer').click()", "db-message",
-    "data/review/attributs-mouillages.csv", marque);
+    champ.startsWith("desc_") ? "data/review/descriptions.csv" : "data/review/attributs-mouillages.csv", marque);
   await capture("en-bref-enregistre");
-  const surMain = ["data/admin/corrections.json", "data/review/attributs-mouillages.csv", ...CSV_SOURCES].filter((c) => brut(c, "main").includes(BRANCHE));
+  const surMain = ["data/admin/corrections.json", "data/review/attributs-mouillages.csv", "data/review/descriptions.csv", ...CSV_SOURCES].filter((c) => brut(c, "main").includes(BRANCHE));
   verifier("main n'a pas été touché", !surMain.length, surMain.join(", "));
 }
 

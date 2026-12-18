@@ -27,7 +27,7 @@ Historique complet des lots : `docs/STATUS-historique.md` (chercher par date ou 
 - Après lancement : app mobile.
 
 ## Notes de lot récentes
-- 18/12 Robot de l'admin en ligne : `node admin/cloudflare/robot_admin.mjs` après chaque déploiement du Worker (jeton « portolea-recette », lecture seule, règle Service Auth sur l'app Access). Premier passage : 11/11 vert après correction d'un bug de « À valider » (TypeError carte.on) qu'il a trouvé.
+- 18/12 Robot de l'admin en ligne : `node admin/cloudflare/robot_admin.mjs` après chaque déploiement du Worker (jeton « portolea-recette », lecture seule, règle Service Auth sur l'app Access). Il enregistre aussi (fiche, sources, zone, En bref) sur une branche d'essai : 20/20 vert. Bugs trouvés et corrigés : « À valider » (TypeError carte.on), enregistrer un port en ligne (réponse illisible depuis le 13/12).
 - 18/12 D129 : le moteur d'itinéraire ne fait plus dormir dans un port de commerce fermé aux plaisanciers (nature `commerce` et visiteurs `non` : fondateur, sinon IA non écartée, sinon auto ; 19 lieux, dont Saint-Nazaire).
   `itineraire_donnees.ports_commerce` → drapeau `cm`, `refusNuit` dans `itineraire.js` ; test `test_pas_de_nuit_dans_un_port_de_commerce` (Basse-Terre refusé, Rivière-Sens accepté, Grand-Bourg gardé).
   18/12 : visiteurs des 18 ports inconnus cherchés sur le web (attributs-ports-ia.csv, relu vide) : 6 non (Casablanca, Bridgetown DWH, Port of Spain, Colombo, quai paquebots SXM, Ponce), 12 oui/réservation ; 19 exclus en tout.
