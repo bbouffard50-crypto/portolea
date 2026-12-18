@@ -290,7 +290,7 @@ class Accueil(unittest.TestCase):
         connus |= {"/" + c[:-len("index.html")] for c in FICHIERS if c.endswith("index.html")}  # D043 : accueils des autres langues
         liens = re.findall(r'<a [^>]*href="([^"]+)"', PAGE)
         internes = [l.split("#")[0] for l in liens if not l.startswith(("#", "http"))]
-        self.assertTrue(60 < len(internes) < 230, len(internes))  # D114 : cinq bassins au menu et au pied (133) ; 17/12 : index des destinations de tous les bassins (206)
+        self.assertTrue(60 < len(internes) < 230, len(internes))  # D114 : cinq bassins au menu et au pied (133) ; 17/12 : index des destinations de tous les bassins (206) ; + vivier des mieux notés du monde et classement de chaque bassin
         self.assertEqual([l for l in internes if l not in connus], [])
         self.assertEqual([l for l in liens if l.startswith("http") and l not in RESEAUX
                           and not l.startswith(("https://commons.wikimedia.org/", "https://creativecommons.org/", "https://www.flickr.com/"))], [])
@@ -317,7 +317,9 @@ class Accueil(unittest.TestCase):
         self.assertEqual(set(organisation["sameAs"]), set(RESEAUX))
         self.assertEqual(organisation["founder"]["@type"], "Person")
         liste = next(n for n in graphe if n["@type"] == "ItemList")
-        self.assertEqual([x["position"] for x in liste["itemListElement"]], [1, 2, 3, 4, 5])
+        positions = [x["position"] for x in liste["itemListElement"]]  # le vivier entier, du mieux noté au moins bien
+        self.assertEqual(positions, list(range(1, len(positions) + 1)))
+        self.assertGreaterEqual(len(positions), 5)
         for x in liste["itemListElement"]:
             self.assertIn(f'href="{x["url"][len(build.SITE_URL):]}"', PAGE)
         self.assertNotIn("data-faq-q", PAGE)
@@ -336,16 +338,19 @@ class Accueil(unittest.TestCase):
         self.assertIn(f'<a class="n-btn h-sombre__btn" href="{URL_FICHE}">Voir la fiche de Tyrrel Bay</a>', PAGE)
 
     def test_mieux_notes_en_cartes(self):
-        """D060 : les cinq premiers du bassin (D045) en cartes : rang, note seule dans son élément, photo ou planche de carte, lien."""
+        """D060 : les cinq mieux notés du monde (D045, un par bassin) en cartes : rang, note seule dans son élément, photo ou planche de carte, lien."""
         section = re.search(r'<section class="h-section h-section--surface" id="mieux-notes".*?</section>', PAGE, re.S).group(0)
-        cartes = re.findall(r'<li class="h-carte h-score">(.*?)</li>', section, re.S)
+        tout = re.findall(r'<li class="h-carte h-score" data-b="\d+" data-n="[\d.]+"( hidden)?>(.*?)</li>', section, re.S)
+        cartes = [c for cache, c in tout if not cache]  # sans JavaScript ; accueil.js en montre d'autres du vivier chaque jour
         self.assertEqual(len(cartes), 5)
+        self.assertGreater(len(tout), 5)
         self.assertEqual([re.search(r'<span class="h-score__rang">(\d+)</span>', c).group(1) for c in cartes], ["1", "2", "3", "4", "5"])
         for carte in cartes:
             self.assertRegex(carte, r'<div class="h-score__note">\d,\d<small>/10</small></div>')
             self.assertTrue('<img src="/assets/photos/' in carte or '<svg class="h-planche"' in carte, carte[:200])
             self.assertRegex(carte, r'<a class="h-carte__lien" href="/fr/[^"]+/">')
-        self.assertIn("Tout le classement des Antilles", section)
+        for b in donnees.bassins_publies(D):  # le classement de chaque bassin publié
+            self.assertIn(f'href="{donnees.libelles(b)["url"]}mouillages/"', section)
         self.assertNotIn("h-ile__top", PAGE)
         self.assertNotIn('<ol class="z-classement">', PAGE)
 
@@ -415,7 +420,7 @@ class Accueil(unittest.TestCase):
 
     def test_poids(self):
         # La fiche porte les repères de sa carte, icônes comprises : une fois compressée, elle reste légère.
-        for chemin, maximum in (("fr/index.html", 80), ("fr/grenade/carriacou/tyrrel-bay/index.html", 155),  # D114 + D115 : cinq bassins au menu du téléphone et au pied, repère marina voisin (154,2 Ko)  # D099 : + module « Faire sa clearance ici » ≈ 4,5 Ko (151,5 Ko)  # D092 : vidéos en <bdi>, libellé du lien par aria-labelledby ≈ +60 o par vidéo (147,0 Ko)  # 28/11 : + prochaines éditions datées par la veille D073 (145,2 Ko)  # 27/11 : + agenda daté (Event) et date de mise à jour ≈ 1 Ko (143,9 Ko)  # 26/11 : + sélecteur de langue et menus ≈ 0,7 Ko (142,7 Ko ; 30,5 Ko compressée, sous 31)  # D060 lot B : + « Carte des Antilles » au menu du téléphone et au pied ≈ 0,4 Ko  # D060 : + menu du téléphone dans l'en-tête (7 icônes) ≈ 3 Ko  # D042 : + panneau d’avis et de suggestion ≈ 9,5 Ko (fiche à 123,3 Ko avant)
+        for chemin, maximum in (("fr/index.html", 88), ("fr/grenade/carriacou/tyrrel-bay/index.html", 155),  # D114 + D115 : cinq bassins au menu du téléphone et au pied, repère marina voisin (154,2 Ko)  # D099 : + module « Faire sa clearance ici » ≈ 4,5 Ko (151,5 Ko)  # D092 : vidéos en <bdi>, libellé du lien par aria-labelledby ≈ +60 o par vidéo (147,0 Ko)  # 28/11 : + prochaines éditions datées par la veille D073 (145,2 Ko)  # 27/11 : + agenda daté (Event) et date de mise à jour ≈ 1 Ko (143,9 Ko)  # 26/11 : + sélecteur de langue et menus ≈ 0,7 Ko (142,7 Ko ; 30,5 Ko compressée, sous 31)  # D060 lot B : + « Carte des Antilles » au menu du téléphone et au pied ≈ 0,4 Ko  # D060 : + menu du téléphone dans l'en-tête (7 icônes) ≈ 3 Ko  # D042 : + panneau d’avis et de suggestion ≈ 9,5 Ko (fiche à 123,3 Ko avant)
                                 ("assets/site.css", 111),  # recette 16/12 : signalement (D121) et image du globe sur téléphone (B7) ≈ 1,1 Ko (110,3 Ko)  # D109 : carte du monde, bouton « Me localiser » et point de position ≈ 1,4 Ko (109,2 Ko)  # D099 : + module « Faire sa clearance ici » ≈ 2,9 Ko (107,2 Ko)  # D088 : + invitation à créer un compte ≈ 1,3 Ko (104,3 Ko)  # 03/12 : en-tête du téléphone sur une ligne et hauteurs de la carte dès le premier affichage (103,03 Ko)  # 26/11 : + illustration du fondateur en héros de l’accueil (100,7 Ko), héros plein cadre (102,0 Ko)  # D045 : + liste classée ≈ 1 Ko, + lecteur vidéo en fenêtre ≈ 1,6 Ko, + qui sommes-nous en modules pleine largeur ≈ 2,9 Ko ; D060 : accueil en cartes-photo, menu du téléphone, pages guide ≈ +5 Ko (≈ 1 Ko compressé) ; D060 lot B : + carte des Antilles ≈ 1,5 Ko
                                 ("assets/accueil.js", 4),  # D060 : plus que la recherche
                                 ("assets/site.js", 13),  # D102 : le noyau (textes, client Supabase, modale)
@@ -424,7 +429,7 @@ class Accueil(unittest.TestCase):
                                 ("assets/zone.js", 6)):
             self.assertLess(len(FICHIERS[chemin].encode("utf-8")) / 1024, maximum, chemin)
         self.assertLess(len(gzip.compress(FICHE.encode("utf-8"))) / 1024, 34)  # D114 + D115 : bassins au menu, repère marina voisin (33,1 Ko)  # D099 : + module « Faire sa clearance ici » (32,7 Ko)  # 27/11 : + agenda daté et date de mise à jour (31,1 Ko)  # D060 lot B : lien « Carte des Antilles » au menu et au pied (30,0 Ko)
-        self.assertLess(len(gzip.compress(PAGE.encode("utf-8"))) / 1024, 20)  # D060 : accueil court, sans carte ni guide
+        self.assertLess(len(gzip.compress(PAGE.encode("utf-8"))) / 1024, 22)  # D060 : accueil court, sans carte ni guide ; 17/12 : vivier des mieux notés du monde (20,5)
 
 
 def graphe(page):
