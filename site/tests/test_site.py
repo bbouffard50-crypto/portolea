@@ -1191,7 +1191,7 @@ class Carte(unittest.TestCase):
         self.assertEqual({(u, z["n"]) for u, z in loin.items()},
                          {("/fr/royaume-uni/", "Royaume-Uni"), ("/fr/irlande/", "Irlande"), ("/fr/france/bretagne/", "Bretagne"),
                           ("/fr/espagne/galice/", "Galice"), ("/fr/portugal/", "Portugal"), ("/fr/portugal/acores/", "Açores"),
-                          ("/fr/espagne/iles-canaries/", "Îles Canaries"), ("/fr/maroc/", "Maroc atlantique"), ("/fr/cap-vert/", "Cap-Vert"),
+                          ("/fr/espagne/iles-canaries/", "Îles Canaries"), ("/fr/maroc/cote-atlantique-du-maroc/", "Côte atlantique du Maroc"), ("/fr/cap-vert/", "Cap-Vert"),
                           ("/fr/guernesey/", "Guernesey"), ("/fr/jersey/", "Jersey"), ("/fr/france/", "Côte atlantique française"),
                           ("/fr/espagne/", "Côte cantabrique"), ("/fr/portugal/madere/", "Madère")})  # D122
         self.assertEqual(loin["/fr/france/bretagne/"]["nv"], "seul")  # nommée de loin comme un pays, de près comme une île
@@ -1199,7 +1199,7 @@ class Carte(unittest.TestCase):
         self.assertEqual([z["n"] for z in atlantique if z["u"] == "/fr/portugal/algarve/"], ["Algarve"])  # les régions du Portugal, de près
         mediterranee = json.loads(FICHIERS["assets/zones-mediterranee.json"])
         self.assertEqual({z["n"] for z in mediterranee if z["nv"] in ("pays", "seul")},
-                         {"Corse", "Provence-Alpes-Côte d’Azur", "Espagne méditerranéenne", "Îles Baléares", "Italie tyrrhénienne", "Turquie", "Maroc méditerranéen",
+                         {"Corse", "Provence-Alpes-Côte d’Azur", "Espagne méditerranéenne", "Îles Baléares", "Italie tyrrhénienne", "Turquie", "Côte méditerranéenne du Maroc",
                           "Sardaigne et Sicile", "Monaco", "Gibraltar", "Malte", "Slovénie", "Croatie", "Monténégro", "Albanie", "Grèce"})  # D122
         en = json.loads(FICHIERS["assets/zones.en.json"])
         self.assertEqual([z["u"] for z in en if z["n"] == "Grenada"], ["/en/grenada/", "/en/grenada/"])

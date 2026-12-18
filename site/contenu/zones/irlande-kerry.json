@@ -1,0 +1,25 @@
+{
+  "_note": "Rédigé par l'agent (D059, 2026-12-17, sonnet) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/County_Kerry, https://areq.net/lang/fr/Comt%C3%A9_de_Kerry.html. Vérifié par un second agent, publié sans relecture (D057). Faits vérifiés sur le web le 2026-12-18 (etl/verifier_faits.py).",
+  "nom_article": "le comté de Kerry",
+  "description": [
+    "Le Kerry occupe l’extrême sud-ouest de l’Irlande, face à l’Atlantique. Surnommé « le Royaume », il se découpe en longues péninsules montagneuses, dont celles de Dingle et de l’Iveragh, la seconde portant le célèbre Anneau du Kerry. Falaises, baies profondes, îles du large et villages gaéliques en font l’une des côtes les plus spectaculaires du pays. Le chef-lieu est Tralee.",
+    "Pour un voilier, la côte est exposée aux houles de l’Atlantique, et la navigation y demande de la prudence et une bonne météo. Le port de Dingle dispose d’une marina ; renseignez-vous à la capitainerie avant l’escale.",
+    "À terre, Dingle est une petite ville vivante, avec de nombreux restaurants de poisson et des pubs où l’on joue de la musique traditionnelle. La région est aussi un bastion de la langue irlandaise."
+  ],
+  "arriver": [
+    [
+      "Dingle",
+      "Le port de Dingle dispose d’une marina ; renseignez-vous à la capitainerie."
+    ],
+    [
+      "Approche",
+      "La côte ouest est battue par les houles atlantiques. Attendez une fenêtre météo favorable avant de longer les péninsules et de doubler les caps du comté."
+    ]
+  ],
+  "histoire": [
+    [
+      "Antiquité",
+      "Le nom irlandais du comté, Ciarraí, rappelle les Ciar, un peuple qui y vivait."
+    ]
+  ]
+}

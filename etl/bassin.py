@@ -15,6 +15,7 @@ RACINE = Path(__file__).resolve().parent.parent
 DOSSIER = RACINE / "data/bassins"
 LANGUES_JSON = RACINE / "data/ref/langues.json"
 PAYS_CSV = RACINE / "data/ref/pays.csv"
+NAVIGATION = RACINE / "data/ref/noms-zones-navigation.json"  # D128
 DEFAUT = "antilles"
 MONDE = {"lat": (-90.0, 90.0), "lon": (-180.0, 180.0)}
 OBLIGATOIRES = ("slug", "nom", "etendue", "complement", "pays", "hors_accueil", "pays_court", "emprise", "fond", "sources",
@@ -63,7 +64,9 @@ def charger(slug=None):
     inconnus = [c for c in b["pays"] if c not in pays()]
     if inconnus:
         raise ValueError(f"bassin {slug} : pays hors de data/ref/pays.csv {inconnus}")
+    fusion = {k: v["fusion"] for k, v in json.loads(NAVIGATION.read_text(encoding="utf-8"))["zones"].items() if "fusion" in v}
     for r in b["regions"]:
+        r["zones"] = list(dict.fromkeys(fusion.get(z, z) for z in r["zones"]))  # D128 : zone fusionnée dans une autre
         hors = [z for z in r["zones"] if z.split("/")[0] not in b["pays"]]
         if hors:
             raise ValueError(f"bassin {slug} : région « {r['nom']} » hors des pays du bassin {hors}")

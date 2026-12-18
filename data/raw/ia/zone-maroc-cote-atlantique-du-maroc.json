@@ -1,0 +1,73 @@
+{
+ "empreinte": "288fdf088e15b17f18e5fece9be4016a58d9ac72",
+ "date": "2026-12-18",
+ "modele": "sonnet",
+ "dossier": {
+  "zone": "Côte atlantique du Maroc",
+  "niveau": "région",
+  "pays": "Maroc",
+  "dans": "Maroc",
+  "escales": [
+   "Rabat (port ou marina)",
+   "Mohammedia (port ou marina)",
+   "Casablanca (port ou marina)",
+   "Essaouira (mouillage)",
+   "Agadir (port ou marina)",
+   "Dakhla (mouillage)"
+  ],
+  "guide": []
+ },
+ "reponse": {
+  "nom_article": "la côte atlantique du Maroc",
+  "description": [
+   "Du détroit de Gibraltar aux confins du Sahara, la façade atlantique du Maroc s'étire sur plus de 2 000 kilomètres de falaises, de plages et de lagunes. Elle passe par des villes très différentes : Rabat, capitale administrative, Casablanca, métropole économique, Essaouira, cité fortifiée aux remparts battus par les vagues, puis Agadir et sa grande baie. Plus au sud, Dakhla s'ouvre sur une longue lagune au milieu du désert. On vient y chercher des escales de caractère, du vent et un vrai dépaysement.",
+   "Pour un voilier, la côte est exposée à la houle de l'Atlantique et le vent du nord y est établi en été. Les abris sont rares et espacés. Rabat, Mohammedia, Casablanca et Agadir offrent un port ou une marina. Essaouira se pratique au mouillage, à l'abri de l'île de Mogador et de la jetée du port de pêche. Dakhla offre un vaste plan d'eau protégé, mais le passage de la barre et les bancs de sable demandent de la prudence. À terre, on trouve vivres, avitaillement et ateliers dans les grandes villes."
+  ],
+  "arriver": [
+   [
+    "Entrée et formalités",
+    "L'entrée dans le pays se fait dans un port ouvert aux formalités, comme Casablanca ou Agadir. Police, douane et capitainerie contrôlent l'équipage et le bateau. Prévoyez passeports, papiers du bateau et assurance."
+   ],
+   [
+    "Ports et mouillages",
+    "Rabat se rejoint par l'embouchure du Bouregreg, dont la barre devient dangereuse par forte houle. Mohammedia, Casablanca et Agadir ont des bassins abrités. Essaouira se fait au mouillage, derrière l'île de Mogador."
+   ],
+   [
+    "Approche et services",
+    "Les côtes sont exposées à la houle et aux brumes. Les engins de pêche sont nombreux près des ports. Les grandes villes offrent avitaillement, carburant et réparations. Dakhla demande une approche soignée à cause des bancs."
+   ]
+  ],
+  "histoire": [
+   [
+    "1505",
+    "Les Portugais fondent à Agadir le fort de Santa Cruz do Cabo de Gué, repris par les Saadiens en 1541."
+   ],
+   [
+    "Vers 1764",
+    "Le sultan Mohammed ben Abdallah fait bâtir la ville fortifiée d'Essaouira, alors appelée Mogador, sur un plan d'inspiration européenne."
+   ],
+   [
+    "1912-1956",
+    "Le Maroc est sous protectorat français et espagnol, puis retrouve son indépendance en 1956."
+   ],
+   [
+    "29 février 1960",
+    "Un séisme détruit une grande partie d'Agadir, reconstruite ensuite plus au sud."
+   ]
+  ],
+  "evenements": [
+   {
+    "mois": [
+     6
+    ],
+    "nom": "Festival Gnaoua et Musiques du Monde",
+    "texte": "Chaque année, Essaouira accueille plusieurs jours de concerts gnaouas et de musiques du monde dans la médina et sur la plage."
+   }
+  ],
+  "sources": [],
+  "_tours": 3,
+  "_cout_usd": 0.0664447,
+  "_faux": []
+ },
+ "verifie": true
+}

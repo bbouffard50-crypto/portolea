@@ -1,0 +1,71 @@
+{
+ "empreinte": "c250148a48083de6cdecff9c8e0d213fe6575dd0",
+ "date": "2026-12-18",
+ "modele": "sonnet",
+ "dossier": {
+  "zone": "Côte ionienne",
+  "niveau": "région",
+  "pays": "Grèce",
+  "dans": "Grèce",
+  "escales": [
+   "Cleopatra Marina (port ou marina)",
+   "Katakolon Port (port ou marina)",
+   "Marina Amfilochias-Gulf Marina (port ou marina)",
+   "Kerentzas (port ou marina)",
+   "Limanaki Igoumenitsas (port ou marina)",
+   "Preveza Marina (port ou marina)",
+   "Salaoras (port ou marina)"
+  ],
+  "guide": []
+ },
+ "reponse": {
+  "nom_article": "la côte ionienne",
+  "description": [
+   "La côte ionienne grecque borde le continent face aux îles de Corfou, Paxos et Leucade. Au nord, l'Épire offre des rivages montagneux et peu bâtis, avec Igoumenitsa comme grande porte d'entrée maritime. Plus au sud, le golfe d'Ambracie forme une vaste mer intérieure calme, entourée de zones humides riches en oiseaux. Plus bas encore, le Péloponnèse occidental ouvre sur l'Élide et la région d'Olympie.",
+   "Pour un voilier, la région compte plusieurs ports et marinas. Autour de Préveza, on trouve Preveza Marina, Cleopatra Marina, Salaoras et Kerentzas, des bases très utilisées pour l'hivernage, l'entretien et les travaux. Plus à l'est, Marina Amfilochias, dans le golfe d'Ambracie, offre un abri bien protégé. Igoumenitsa dispose d'un petit port de plaisance, Limanaki, à côté du trafic des ferries. Plus au sud, Katakolon est surtout un port de croisière et de commerce.",
+   "Le plan d'eau de la côte épirote est souvent abrité par les îles, et le vent d'ouest se lève l'après-midi en été. Le passage vers le golfe d'Ambracie se fait par le chenal de Préveza, étroit et à passer avec attention aux profondeurs indiquées. Les villes offrent commerces, tavernes et chantiers pour les réparations."
+  ],
+  "arriver": [
+   [
+    "Entrée et formalités",
+    "Igoumenitsa, Préveza et Katakolon sont des ports d'entrée où se font les formalités de douane et de police. Présentez-vous au quai désigné avant toute descente à terre."
+   ],
+   [
+    "Marinas et ports",
+    "Preveza Marina, Cleopatra Marina, Salaoras et Kerentzas se concentrent autour de Préveza. Marina Amfilochias est au fond du golfe d'Ambracie, Limanaki à Igoumenitsa."
+   ],
+   [
+    "Approche et services",
+    "Le chenal de Préveza, vers le golfe d'Ambracie, demande de la prudence. Les marinas de la zone offrent grutage, hivernage et chantiers pour les équipages en escale longue."
+   ]
+  ],
+  "histoire": [
+   [
+    "776 av. J.-C.",
+    "Début traditionnel des Jeux olympiques à Olympie, en Élide, à peu de distance de Katakolon."
+   ],
+   [
+    "31 av. J.-C.",
+    "Octavien bat Antoine et Cléopâtre à la bataille d'Actium, à l'entrée du golfe d'Ambracie."
+   ],
+   [
+    "29 av. J.-C.",
+    "Octavien fonde Nicopolis près de Préveza pour commémorer sa victoire."
+   ],
+   [
+    "1538",
+    "La flotte ottomane l'emporte sur la Sainte-Ligue lors de la bataille de Préveza."
+   ],
+   [
+    "1913",
+    "L'Épire est rattachée à la Grèce après les guerres balkaniques."
+   ]
+  ],
+  "evenements": [],
+  "sources": [],
+  "_tours": 2,
+  "_cout_usd": 0.0352169,
+  "_faux": []
+ },
+ "verifie": true
+}

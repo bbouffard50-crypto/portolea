@@ -1,0 +1,61 @@
+{
+ "_note": "Rédigé par l'agent (D059, 2026-12-17, sonnet) d'après les guides des escales et le web : https://www.visitportugal.com/en/node/132974, https://diariodarepublica.pt/dr/detalhe/edital/312-2023-207863521, https://diariodarepublica.pt/dr/detalhe/edital/277-2015-66913309, https://www.noonsite.com/?p=27052. Vérifié par un second agent, publié sans relecture (D057). Histoire ajoutée par l'agent (D125, 2026-12-18, sonnet), vérifiée par un second agent.",
+ "nom_article": "le centre du Portugal",
+ "description": [
+  "Le centre du Portugal s’étend de la côte atlantique aux montagnes de la Beira. Côté mer, de longues plages de sable, des dunes et des pinèdes bordent une côte plate et exposée à la houle d’ouest. À l’intérieur, on trouve Coimbra et sa vieille université, les vallées du Mondego et les villages de schiste.",
+  "Pour un voilier, la côte est difficile : peu d’abris, des barres à l’entrée des rivières et une houle atlantique souvent forte. Le port de plaisance de la région est Figueira da Foz, sur la rive nord du Mondego. On y trouve une marina d’environ 200 places, avec carburant, eau, électricité et réparation de moteurs.",
+  "Figueira da Foz est aussi une grande station balnéaire, avec casino, commerces et restaurants à proximité de la marina. Depuis le port, on rejoint Coimbra et l’intérieur par la route. C’est une escale utile entre Porto et Lisbonne, à condition de choisir une mer maniable."
+ ],
+ "arriver": [
+  [
+   "Entrée de Figueira da Foz",
+   "L’entrée se fait par la barre du Mondego, draguée, de préférence à marée montante. Houle et courant peuvent la rendre dangereuse : en hiver, entrez de jour par mer calme. Appelez le pilotage sur le VHF 14 avant chaque passage, même par bonne visibilité."
+  ],
+  [
+   "Marina",
+   "Le port de plaisance se trouve sur la rive nord, à environ 0,8 mille de l’embouchure. Il compte environ 200 places sur pontons flottants pour des bateaux de 6 à 15 m. Appel sur les VHF 16 et 62."
+  ],
+  [
+   "Services",
+   "Carburant, eau, électricité, réparation de moteurs, laverie. La marina dépend de l’administration du port de Figueira da Foz, où se règlent les formalités."
+  ]
+ ],
+ "histoire": [
+  [
+   "IIe siècle av. J.-C. – Ier siècle",
+   "Conímbriga, établissement des Conii, est romanisée à partir du IIe siècle av. J.-C., puis embellie sous Auguste ; ses mosaïques et ses thermes se visitent encore."
+  ],
+  [
+   "1131–1255",
+   "Coimbra est la capitale du royaume du Portugal, depuis Afonso Henriques, premier roi, jusqu’au transfert de la cour à Lisbonne."
+  ],
+  [
+   "1537",
+   "L’université, fondée en 1290, s’installe définitivement à Coimbra, où elle est restée la plus ancienne du pays."
+  ],
+  [
+   "1808",
+   "Un corps expéditionnaire britannique débarque dans la baie du Mondego, près de Figueira da Foz, au début de la guerre contre les troupes de Napoléon dans la péninsule Ibérique."
+  ],
+  [
+   "2013",
+   "L’université de Coimbra, avec sa haute ville et sa rue de la Sofia, est inscrite au patrimoine mondial de l’UNESCO."
+  ]
+ ],
+ "evenements": [
+  {
+   "mois": [
+    5
+   ],
+   "nom": "Queima das Fitas (Coimbra)",
+   "texte": "Les étudiants de Coimbra célèbrent la fin de l’année universitaire par des cortèges, des sérénades et des concerts, en mai."
+  },
+  {
+   "mois": [
+    6
+   ],
+   "nom": "Festas de São João (Figueira da Foz)",
+   "texte": "Dans la nuit du 23 au 24 juin, Figueira da Foz fête la Saint-Jean avec des animations populaires et des bains de minuit sur la plage."
+  }
+ ]
+}
