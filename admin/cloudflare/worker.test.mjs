@@ -139,9 +139,8 @@ test("robot de vérification : jeton de service Access, sans mot de passe, lectu
   globalThis.fetch = async (u, o = {}) => {
     u = String(u);
     if ((o.method || "GET") !== "GET") { ecrits.push(u); return new Response("[{}]"); }
-    if (u.includes("/reglages")) return new Response('[{"valeur":"Test+Recette@exemple.org"}]');
     if (u.includes("/avis?select=membre_id")) return new Response(JSON.stringify([{ membre_id: u.endsWith("id=eq.1") ? RECETTE : AUTRE }]));
-    if (u.includes(`/users/${RECETTE}`)) return new Response('{"email":"test+recette@exemple.org"}');
+    if (u.includes(`/users/${RECETTE}`)) return new Response('{"email":"BBouffard50+recette@gmail.com"}');
     if (u.includes(`/users/${AUTRE}`)) return new Response('{"email":"vrai@membre.org"}');
     return new Response("[]");
   };
@@ -155,6 +154,9 @@ test("robot de vérification : jeton de service Access, sans mot de passe, lectu
     assert.equal(await poster("/api/moderation", { genre: "avis", id: 1, action: "refuser", motif: "essai" }), 200);
     assert.equal(await poster("/api/membre", { id: RECETTE, action: "bloquer" }), 200);
     assert.equal(ecrits.length, 2);
+    // lire « À valider » ne passe pas par la garde (le robot l'ouvre comme le fondateur)
+    const lu = await worker.fetch(new Request(ORIGINE + "/api/moderation", h("GET")), { ...envS, INSTANTANE: { libelles: {}, fiches: {}, edition: { lieux: [], zones: [] } } });
+    assert.ok(![...ecrits].some((u) => u.includes("reglages")) && lu.status !== 400, `GET /api/moderation : ${lu.status}`);
   } finally { globalThis.fetch = avant; }
 });
 

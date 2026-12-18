@@ -97,7 +97,12 @@ sock.addEventListener("message", (e) => {
     const r = m.params.response;
     if (r.url.startsWith(BASE) && r.status >= 400) {
       const chemin = r.url.slice(BASE.length);
-      if (/\.(woff2?|ico)$/.test(chemin)) fonds.add(`${r.status} ${chemin}`); else erreurs.push(`${r.status} ${chemin}`);
+      if (/\.(woff2?|ico)$/.test(chemin)) fonds.add(`${r.status} ${chemin}`);
+      else { // le texte de l'erreur, quand la réponse est arrivée
+        const i = erreurs.push(`${r.status} ${chemin}`) - 1;
+        setTimeout(() => cdp("Network.getResponseBody", { requestId: m.params.requestId })
+          .then((b) => { erreurs[i] += ` (${b.body.slice(0, 160)})`; }, () => {}), 1500);
+      }
     }
   }
 });
@@ -240,7 +245,7 @@ async function autresEnregistrements(marque) {
   // Import Google Earth : un repère en plein Atlantique, sans lieu → « À rattacher », puis « Écarter ce tracé »
   const nomTrace = `Robot ${BRANCHE}`;
   const kml = `<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><Placemark><name>${nomTrace}</name>`
-    + `<Point><coordinates>-41.${String(Date.now()).slice(-5)},31.5,0</coordinates></Point></Placemark></Document></kml>`;
+    + `<Point><coordinates>-75.${String(Date.now()).slice(-5)},14.2,0</coordinates></Point></Placemark></Document></kml>`;
   await evaluer(clique("#importer"));
   await evaluer(`(() => { const d = new DataTransfer(); d.items.add(new File([${JSON.stringify(kml)}], 'robot.kml', { type: 'application/vnd.google-earth.kml+xml' }));
     const i = document.getElementById('di-fichier'); i.files = d.files; i.dispatchEvent(new Event('change')); })()`);
@@ -277,7 +282,7 @@ async function autresEnregistrements(marque) {
 
 // ---- Base des membres : le compte de test « recette » seulement ----
 async function compteRecette(marque) {
-  const [{ valeur: EMAIL }] = await sb("/rest/v1/reglages?select=valeur&cle=eq.compte_recette");
+  const { RECETTE: EMAIL } = await import("./supabase.js");
   const crees = { avis: null, signalements: null, suggestions: null };
   let id = null, cree = false;
   try {

@@ -260,7 +260,7 @@ async function servir(requete, env, url, courriel) {
     if (route) {
       try {
         const entree = requete.method === "POST" ? await requete.json() : url.searchParams;
-        if (courriel === ROBOT && ROBOT_RECETTE.has(url.pathname)) await duCompteRecette(env, url.pathname, entree);
+        if (courriel === ROBOT && requete.method === "POST" && ROBOT_RECETTE.has(url.pathname)) await duCompteRecette(env, url.pathname, entree);
         const res = await route(env, env.INSTANTANE || INSTANTANE, entree);
         if (res instanceof Response) {
           for (const [k, v] of Object.entries(ENTETES)) res.headers.set(k, v);
