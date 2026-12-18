@@ -12,6 +12,7 @@ import INSTANTANE from "./genere/instantane.json" with { type: "json" }; // copi
 import { ErreurSupabase, appeler, file, listerAvis, decider, listerMembres, agirMembre } from "./supabase.js";
 import { photoVersFiche } from "./medias.js";
 import { lire as lireCampagnes } from "./campagnes.js";
+import { lire as lireSorties } from "./sorties.js";
 import { arbitrer, ecartsEnLigne, enregistrerBref, enregistrerLieuServices, lireBref, lireServices } from "./bref.js";
 import { media } from "./medias.js";
 import { construire, mesurer, promouvoir } from "./publier.js";
@@ -71,6 +72,7 @@ export const ROUTES = {
   "POST /api/trace": async (env, inst, e) => { const r = await trace(env, inst, e, aujourdhui()); return avecEtat(env, inst, r.k, r.corr); },
   "POST /api/reporter": (env, inst, e) => reporter(env, inst, e),
   "GET /api/campagnes": (env) => lireCampagnes(env), // D098 : chez le programme d'envoi du Gmail du fondateur
+  "GET /api/sorties": (env, inst) => lireSorties(env, inst), // D119 : clics vers une clearance ou une réservation (KV SORTIES)
   "POST /api/photo-fiche": (env, inst, e) => photoVersFiche(env, inst, e, appeler, decider), // lot 4c
   "POST /api/lignes": async (env, inst, e) => {
     const { res, corr } = await modifier(env, "lignes", (c) => enregistrerLignes(inst, c, e, aujourdhui()));
@@ -82,7 +84,7 @@ const DUREE_SESSION = 12 * 3600;
 const COOKIE = "__Host-portolea_admin";
 const PUBLICS = new Set(["/tokens.css"]); // la page de connexion en a besoin
 const STATIQUES = new Set(["/campagnes.js", "/admin.js", "/tableaux.js", "/traces.js", "/moderation.js", "/sources.js", "/membres.js",
-  "/publications.js", "/admin.css", "/tokens.css"]);
+  "/publications.js", "/sorties.js", "/admin.css", "/tokens.css"]);
 
 const enc = new TextEncoder();
 const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");

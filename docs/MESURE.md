@@ -20,6 +20,7 @@ Sur localhost, rien ne part sans `?mesure=test`. Dans l'aperçu (artifact), jama
 |---|---|---|---|
 | Navigation | `lien_clic` | vers, emplacement (entete, menu, pied, carte, id de section), libelle | mesure.js |
 | | `lien_sortant` | domaine, emplacement | mesure.js |
+| | (hors GA) mise en relation | clearance / reservation, domaine, fiche : KV `SORTIES`, sans cookie (D119) | site.js → /api/sortie |
 | | `bouton_clic`, `depliage` | libelle, emplacement | mesure.js |
 | | `section_vue` | section (id) | mesure.js |
 | | `langue_changement` | vers | mesure.js |

@@ -54,6 +54,7 @@ class ClearanceFiche(unittest.TestCase):
         self.assertIn("Lun–ven 8 h–12 h", h)
         self.assertLess(h.index("Douane"), h.index("SailClear"))  # l'obligatoire d'abord
         self.assertEqual(h.count(">Remplir"), 2)
+        self.assertEqual(h.count('data-sortie="clearance">Remplir'), 2)  # D119 : chaque bouton compté par /api/sortie
         self.assertIn("service privé", h)
         self.assertIn('href="/fr/compte/#papiers"', h)  # Bateau et équipage, en évidence
         self.assertIn("vérifiés le 13/12/2026", h)
