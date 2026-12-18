@@ -113,6 +113,20 @@ class ClearanceFiche(unittest.TestCase):
         plateau = next(r for r in lignes if r["lieu"].endswith("/Plateau du Milieu"))
         self.assertEqual(plateau["valeur"], "Cannes, port Pierre Canto, seulement hors Schengen")
 
+    def test_ports_eligibles_de_la_douane(self):
+        """Retour du fondateur 18/12 : chaque port de la liste douane (mai 2026) qui a une fiche porte son module, avec
+        sa réserve hors Schengen ; le Vieux-Port de Cannes, absent de la liste, n'en a pas."""
+        clearance = {c["cle"]: c for c in passages.clearance() if c["pays"] == "FR"}
+        for cle in ("fr-cherbourg", "fr-saint-vaast", "fr-port-en-bessin", "fr-barneville-carteret", "fr-portbail", "fr-dielette",
+                    "fr-saint-valery-en-caux", "fr-binic", "fr-saint-quay-portrieux", "fr-saint-cast", "fr-la-rochelle-minimes", "fr-cap-d-ail"):
+            c = clearance[cle]
+            self.assertIn("hors Schengen", c["note"])
+            port = lieu(c["lieu"], 47.0, -2.0)
+            bureau, formulaires = page_lieu.formulaires_fiche({"lieux_par_cle": {port["ext_key"]: port}}, port, "FR")
+            self.assertEqual(bureau["cle"], cle)
+            self.assertTrue(formulaires)
+        self.assertFalse(any("Vieux Port" in c["lieu"] for c in clearance.values()))
+
 
 if __name__ == "__main__":
     unittest.main()
