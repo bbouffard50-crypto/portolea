@@ -9,7 +9,7 @@
 // CLE_SESSION, ROBOT_ID (Client ID du jeton de service « robot-recette » : entre sans mot de passe, GET seulement) ; lot 1 (À valider, Avis, Membres) : SUPABASE_URL, SUPABASE_SERVICE ; lot 2 (fiches) : GITHUB_JETON ; vidéos : YOUTUBE_CLE.
 
 import INSTANTANE from "./genere/instantane.json" with { type: "json" }; // copier.sh → instantane.py
-import { ErreurSupabase, appeler, file, listerAvis, decider, listerMembres, agirMembre } from "./supabase.js";
+import { ErreurSupabase, appeler, file, listerAvis, decider, listerMembres, agirMembre, duCompteRecette } from "./supabase.js";
 import { photoVersFiche } from "./medias.js";
 import { lire as lireCampagnes } from "./campagnes.js";
 import { lire as lireSorties } from "./sorties.js";
@@ -87,10 +87,12 @@ export const ROUTES = {
 
 const DUREE_SESSION = 12 * 3600;
 export const ROBOT = "robot"; // identité du jeton de service : pas un courriel, jamais dans ADMIN_COURRIEL
-// Le robot écrit seulement sur une branche d'essai (en-tête X-Portolea-Essai) et seulement par ces routes, qui n'écrivent
-// que sur GitHub : jamais Supabase (avis, membres), R2 (photos) ni la publication du site.
+// Le robot écrit seulement avec une branche d'essai (en-tête X-Portolea-Essai) et seulement par ces routes : celles qui
+// n'écrivent que sur GitHub (redirigées vers la branche), et deux routes Supabase limitées au compte de test « recette »
+// (duCompteRecette). Jamais la publication du site, ni une photo d'avis vers une fiche.
 export const ROBOT_ECRIT = new Set(["/api/lieu", "/api/zone", "/api/bref", "/api/source-lieu", "/api/lignes", "/api/ecart", "/api/trace",
-  "/api/import", "/api/export"]);
+  "/api/import", "/api/export", "/api/media", "/api/reporter"]);
+export const ROBOT_RECETTE = new Set(["/api/moderation", "/api/membre"]);
 const BRANCHE_ESSAI = /^essai-robot-[a-z0-9-]{1,40}$/;
 const COOKIE = "__Host-portolea_admin";
 const PUBLICS = new Set(["/tokens.css"]); // la page de connexion en a besoin
@@ -214,8 +216,8 @@ export default {
     const courriel = await verifierAccess(requete.headers.get("Cf-Access-Jwt-Assertion"), env).catch(() => null);
     if (!courriel) return repondre(403, { erreur: "Refusé : passez par https://admin.portolea.com (Cloudflare Access)." });
     const essai = courriel === ROBOT ? requete.headers.get("X-Portolea-Essai") || "" : "";
-    if (courriel === ROBOT && requete.method !== "GET" && !(BRANCHE_ESSAI.test(essai) && ROBOT_ECRIT.has(url.pathname))) {
-      return repondre(403, { erreur: "Robot : écriture refusée (branche d'essai et routes GitHub seulement)." });
+    if (courriel === ROBOT && requete.method !== "GET" && !(BRANCHE_ESSAI.test(essai) && (ROBOT_ECRIT.has(url.pathname) || ROBOT_RECETTE.has(url.pathname)))) {
+      return repondre(403, { erreur: "Robot : écriture refusée (branche d'essai, routes GitHub et compte « recette » seulement)." });
     }
     if (BRANCHE_ESSAI.test(essai)) return ESSAI.run(essai, () => servir(requete, env, url, courriel));
     return servir(requete, env, url, courriel);
@@ -258,6 +260,7 @@ async function servir(requete, env, url, courriel) {
     if (route) {
       try {
         const entree = requete.method === "POST" ? await requete.json() : url.searchParams;
+        if (courriel === ROBOT && ROBOT_RECETTE.has(url.pathname)) await duCompteRecette(env, url.pathname, entree);
         const res = await route(env, env.INSTANTANE || INSTANTANE, entree);
         if (res instanceof Response) {
           for (const [k, v] of Object.entries(ENTETES)) res.headers.set(k, v);

@@ -280,6 +280,22 @@ export async function listerMembres(env, maintenant = Date.now()) {
   };
 }
 
+/** Le robot de l'admin (worker.js, ROBOT_RECETTE) ne décide que sur le compte de test « recette » (réglage compte_recette, 021) :
+ * ses avis, photos, suggestions et signalements, et son compte. Sinon RangeError, rien n'est écrit. */
+export async function duCompteRecette(env, chemin, e) {
+  const [r] = (await appeler(env, "/rest/v1/reglages?select=valeur&cle=eq.compte_recette")) || [];
+  let membre = String(e.id || "");
+  if (chemin === "/api/moderation") {
+    const id = Number.parseInt(e.id, 10);
+    const [ligne] = TABLES[e.genre] && Number.isFinite(id) ? (await appeler(env, `/rest/v1/${TABLES[e.genre]}?select=membre_id&id=eq.${id}`)) || [] : [];
+    membre = (ligne && ligne.membre_id) || "";
+  }
+  const u = /^[0-9a-f-]{36}$/.test(membre) ? await appeler(env, `/auth/v1/admin/users/${membre}`) : null;
+  if (!r || !r.valeur || !u || String(u.email || "").toLowerCase() !== r.valeur.toLowerCase()) {
+    throw new RangeError("Robot : seulement les contenus et le compte de test « recette ».");
+  }
+}
+
 /** {id, action : bloquer | debloquer | supprimer, confirmation?} → {id, action} (= membres.agir()). */
 export async function agirMembre(env, e) {
   const id = String(e.id || ""), action = e.action;

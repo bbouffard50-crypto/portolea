@@ -129,11 +129,33 @@ test("robot de vérification : jeton de service Access, sans mot de passe, lectu
   assert.equal((await worker.fetch(new Request(ORIGINE + "/api/connexion", { ...h("POST"), body: "{}" }), envR)).status, 403);
   // avec une branche d'essai : les routes GitHub seulement, jamais Supabase, les photos ni la publication
   const e = (m, b) => ({ ...h(m), headers: { ...h(m).headers, "X-Portolea-Essai": b } });
-  for (const [chemin, b, code] of [["/api/moderation", "essai-robot-1", 403], ["/api/construire", "essai-robot-1", 403],
-    ["/api/media", "essai-robot-1", 403], ["/api/lieu", "main", 403], ["/api/lieu", "essai-robot-../main", 403]]) {
+  for (const [chemin, b, code] of [["/api/moderation", "", 403], ["/api/construire", "essai-robot-1", 403], ["/api/photo-fiche", "essai-robot-1", 403],
+    ["/api/promouvoir", "essai-robot-1", 403], ["/api/media", "", 403], ["/api/lieu", "main", 403], ["/api/lieu", "essai-robot-../main", 403]]) {
     assert.equal((await worker.fetch(new Request(ORIGINE + chemin, { ...e("POST", b), body: "{}" }), envR)).status, code, `${chemin} ${b}`);
   }
   assert.notEqual((await worker.fetch(new Request(ORIGINE + "/api/lieu", { ...e("POST", "essai-robot-1"), body: "{}" }), envR)).status, 403);
+  // Supabase : seulement le compte de test « recette » ; un autre membre → 400, et rien n'est envoyé à Supabase en écriture
+  const RECETTE = "11111111-1111-1111-1111-111111111111", AUTRE = "22222222-2222-2222-2222-222222222222", ecrits = [], avant = globalThis.fetch;
+  globalThis.fetch = async (u, o = {}) => {
+    u = String(u);
+    if ((o.method || "GET") !== "GET") { ecrits.push(u); return new Response("[{}]"); }
+    if (u.includes("/reglages")) return new Response('[{"valeur":"Test+Recette@exemple.org"}]');
+    if (u.includes("/avis?select=membre_id")) return new Response(JSON.stringify([{ membre_id: u.endsWith("id=eq.1") ? RECETTE : AUTRE }]));
+    if (u.includes(`/users/${RECETTE}`)) return new Response('{"email":"test+recette@exemple.org"}');
+    if (u.includes(`/users/${AUTRE}`)) return new Response('{"email":"vrai@membre.org"}');
+    return new Response("[]");
+  };
+  const envS = { ...envR, SUPABASE_URL: "https://sb.exemple", SUPABASE_SERVICE: "s" };
+  const poster = async (chemin, corps) => (await worker.fetch(new Request(ORIGINE + chemin, { ...e("POST", "essai-robot-1"), body: JSON.stringify(corps) }), envS)).status;
+  try {
+    assert.equal(await poster("/api/moderation", { genre: "avis", id: 2, action: "publier" }), 400);
+    assert.equal(await poster("/api/membre", { id: AUTRE, action: "supprimer", confirmation: "x" }), 400);
+    assert.equal(await poster("/api/membre", { id: "pas-un-id", action: "bloquer" }), 400);
+    assert.deepEqual(ecrits, []);
+    assert.equal(await poster("/api/moderation", { genre: "avis", id: 1, action: "refuser", motif: "essai" }), 200);
+    assert.equal(await poster("/api/membre", { id: RECETTE, action: "bloquer" }), 200);
+    assert.equal(ecrits.length, 2);
+  } finally { globalThis.fetch = avant; }
 });
 
 test("branche d'essai : lectures et écritures de main redirigées, écriture sur main impossible", async () => {
