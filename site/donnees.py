@@ -12,6 +12,7 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE / "etl"))
 import bassin  # noqa: E402
+import completude  # noqa: E402  (D130 : verrou des fiches admises en production)
 import import_points_gps as imp  # noqa: E402
 import reperes  # noqa: E402  (D115 : le genre affiché suit le repère)
 from corrections import ACTIVITES  # noqa: E402,F401 : catalogue des activités cochées dans l'admin
@@ -186,6 +187,7 @@ def charger(brouillons=False):
     zones, lieux = imp.load()
     garder = ("publie", "brouillon") if brouillons else ("publie",)
     lieux = [x for x in lieux if x["statut_publication"] in garder]  # brouillons et archives restent dans l'admin
+    lieux = completude.filtrer(lieux)  # D130 : en production, seules les fiches admises (les autres restent sur dev)
     par_cle = {z["ext_key"]: z for z in zones}
     chemins = chemins_zones(zones)
     total, par_type = compter(par_cle, lieux)
