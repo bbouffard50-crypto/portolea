@@ -821,14 +821,19 @@ def multilingue(fichiers, d, site, scripts):
         for fr in PREFIXES_TRADUITS:  # D120 lot 8 : /en/equipiers/… → /en/crew/…
             if f"/{PIVOT}/{fr}/" in versions and prefixe(fr, lg) != f"/{lg}/{fr}/":
                 redirections.append(f"/{lg}/{fr}/* {prefixe(fr, lg)}:splat 301")
-        for o in ([] if lg in PARTIELLES else rapport[lg]["omises"][:1900 // len(COMPLETES[1:] or AUTRES)]):
-            redirections.append(f"{traduire_chemin(o, lg, corrs[lg])} {o} 302")
     global ADRESSES_A_JOUR
     connues = json.loads(ADRESSES.read_text()) if ADRESSES.exists() else {}
     anciennes, ADRESSES_A_JOUR = anciennes_adresses(versions, d, publiees, connues)
-    redirections += anciennes
-    if len(redirections) > 2000:  # limite de Cloudflare Pages pour les redirections fixes
-        print(f"_redirects : {len(redirections)} lignes, au-delà de 2 000 Cloudflare ignore la suite", file=sys.stderr)
+    redirections += anciennes  # D124 : les 301 des adresses déjà publiées passent avant les 302 des pages omises
+    completes = COMPLETES[1:] or AUTRES
+    statiques = sum(1 for r in redirections if "*" not in r.split()[0])  # Cloudflare : 2 000 fixes, 100 avec « * » à part
+    reste = max(0, 2000 - statiques) // len(completes)  # les pages omises prennent la place laissée sous la limite
+    for lg in AUTRES:
+        if rapport[lg]["publiees"] and lg not in PARTIELLES:
+            redirections += [f"{traduire_chemin(o, lg, corrs[lg])} {o} 302" for o in rapport[lg]["omises"][:min(reste, 1900 // len(completes))]]
+    statiques = sum(1 for r in redirections if "*" not in r.split()[0])
+    if statiques > 2000:  # limite de Cloudflare Pages pour les redirections fixes
+        print(f"_redirects : {statiques} lignes fixes, au-delà de 2 000 Cloudflare ignore la suite", file=sys.stderr)
     fichiers["_redirects"] = "\n".join(redirections) + "\n"
     if "llms.txt" in fichiers:
         fichiers["fr/llms.txt"] = fichiers["llms.txt"]
