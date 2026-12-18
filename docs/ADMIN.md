@@ -159,3 +159,6 @@ Les membres du site public n'ont jamais accès à l'admin. Rôles de l'admin :
 
 ## Prérequis
 L'admin a besoin de la base en ligne : c'est le moment où le compte Supabase devient nécessaire. Le domaine est facultatif au début (adresse gratuite `*.pages.dev`).
+
+Sources de la fiche (18/12) : bloc de la fiche, `admin/sources_lieu.py` = `admin/cloudflare/sources_lieu.js` (test croisé `sources_lieu.test.mjs`).
+Essai réel en ligne, sans toucher main : `node admin/cloudflare/essai_sources_en_ligne.mjs` (routes du Worker contre GitHub, sur une branche jetable supprimée à la fin).
