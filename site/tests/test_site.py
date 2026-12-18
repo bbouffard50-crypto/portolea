@@ -362,11 +362,13 @@ class Accueil(unittest.TestCase):
         self.assertNotIn("Sans réseau au mouillage", PAGE)  # promesse retirée tant que le hors ligne n'existe pas
 
     def test_entete(self):
-        """D039, D060 : cinq liens de navigation depuis D120 (icône seule de 900 à 1 535 px depuis D126, libellé gardé), un menu <details> pour le téléphone."""
+        """D039, D060 : cinq liens de navigation depuis D120 (icône seule de 900 à 1 279 px, libellé court, intitulé complet en title, fondateur 17/12), un menu <details> pour le téléphone."""
         entete = re.search(r'<header class="s-entete">(.*?)</header>', PAGE, re.S).group(1)
         nav = re.search(r'<nav class="s-entete__nav" aria-label="Portolea">(.*?)</nav>', entete, re.S).group(1)
         self.assertEqual(re.findall(r'href="([^"]+)"', nav), ["/fr/carte/", "/fr/itineraires/nouveau/", "/fr/preparer-sa-croisiere/", "/fr/equipiers/", "/fr/qui-sommes-nous/"])
-        self.assertEqual(re.findall(r'<span>([^<]+)</span></a>', nav), ["Cartes", "Créer mon itinéraire", "Préparer ma croisière", "Bourse aux équipiers", "Qui sommes-nous"])
+        self.assertEqual(re.findall(r'<span>([^<]+)</span></a>', nav), ["Cartes", "Itinéraire", "Préparer", "Bourse aux équipiers", "Qui sommes-nous"])
+        self.assertIn('title="Bourse aux équipiers"><svg', nav)
+        self.assertEqual(len(set(re.findall(r"<svg.*?</svg>", nav, re.S))), 5)  # une icône différente par lien
         self.assertNotIn("aria-current", nav)  # l'accueil n'est dans aucune rubrique
         for chemin, lien in (("fr/carte/index.html", "/fr/carte/"), ("fr/antilles/index.html", "/fr/carte/"), ("fr/grenade/carriacou/tyrrel-bay/index.html", "/fr/carte/"),
                              ("fr/itineraires/nouveau/index.html", "/fr/itineraires/nouveau/"),
