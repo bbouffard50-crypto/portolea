@@ -37,9 +37,21 @@ class ClearanceFiche(unittest.TestCase):
             self.assertEqual(bureau["cle"], "marigot-galisbay")
             self.assertTrue(bureau["horaires_texte"])
             self.assertTrue(any(f["type"] == "port" for f in formulaires))  # la clairance du port de Marigot
-        bureau, formulaires = page_lieu.formulaires_fiche(d, loin, "MF")
-        self.assertIsNone(bureau)
-        self.assertFalse(any(f["type"] == "port" for f in formulaires))  # le pays seulement
+        self.assertEqual(page_lieu.formulaires_fiche(d, loin, "MF"), (None, []))  # recette 17/12 (G4) : sans bureau, pas de module
+
+    def test_mouillage_francais_sans_bureau(self):
+        """Recette 17/12 (G4) : Roccapina n'a pas de bureau (« Pas de clearance sur place : Propriano ou Bonifacio ») :
+        pas de module « Faire sa clearance ici » ; à Bonifacio, le formulaire hors Schengen n'est pas dit « Obligatoire » tout court."""
+        bonifacio = next(c for c in passages.clearance() if c["cle"] == "fr-bonifacio")
+        port = lieu(bonifacio["lieu"], 41.3871, 9.1597)
+        roccapina = lieu("roccapina", 41.4934, 8.9353)
+        d = {"lieux_par_cle": {port["ext_key"]: port}}
+        self.assertEqual(page_lieu.formulaires_fiche(d, roccapina, "FR"), (None, []))
+        bureau, formulaires = page_lieu.formulaires_fiche(d, port, "FR")
+        self.assertEqual(bureau["cle"], "fr-bonifacio")
+        h = page_lieu.bloc_clearance(bureau, formulaires)
+        self.assertIn("Obligatoire seulement hors Schengen", h)
+        self.assertNotIn("Obligatoire ·", h)
 
     def test_module(self):
         self.assertEqual(page_lieu.bloc_clearance(None, []), "")
@@ -68,6 +80,20 @@ class ClearanceFiche(unittest.TestCase):
         self.assertIn("Galisbay", h)
         self.assertEqual(h.count('href="#clearance"'), 1)
         self.assertIn("Formalités en ligne", page_lieu.ligne_douane(None))
+
+    def test_mouillage_loin_du_bureau_garde_sa_ligne_douane(self):
+        """Retour du fondateur 18/12 : Plateau du Milieu (Lérins), Port Vauban à 5,5 M : pas de module, seulement la
+        ligne Douane du guide, sans renvoi vers un module absent."""
+        antibes = next(c for c in passages.clearance() if c["cle"] == "fr-antibes-vauban")
+        port = lieu(antibes["lieu"], 43.5853, 7.1272)
+        plateau = lieu("plateau-du-milieu", 43.5133, 7.0469)
+        bureau, formulaires = page_lieu.formulaires_fiche({"lieux_par_cle": {port["ext_key"]: port}}, plateau, "FR")
+        self.assertEqual((bureau, formulaires), (None, []))
+        self.assertEqual(page_lieu.bloc_clearance(bureau, formulaires), "")
+        h = page_lieu.bloc_rubriques_bref({"attributs": []}, [("Douane", "Pas de clearance sur place", "Cannes")],
+                                          (bureau or True) if formulaires else False)  # l'appel de la fiche
+        self.assertIn("Pas de clearance sur place", h)
+        self.assertNotIn("#clearance", h)
 
 
 if __name__ == "__main__":
