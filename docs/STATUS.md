@@ -7,6 +7,9 @@ Historique complet des lots : `docs/STATUS-historique.md` (chercher par date ou 
 - Pas en prod : globe D109 (attend les points mondiaux du fondateur), D114 (4 bassins par océan), D116 (itinéraire monde), D118 (marées), D119, D120 lot 1.
 
 ## Sur dev, en attente de validation
+- Ports de Méditerranée française (18/12, fiches et photos validées par le fondateur, sur dev ; prod sur son oui) : 24 fiches remplies depuis les sites
+  officiels 2026 (Cannes ×5 dont Pierre Canto et Saint-Honorat créées, Corse ×7, PACA ×8, Occitanie ×4 ; guide `data/raw/mediterranee/guides/osm-fr.md`),
+  15 photos ; Aspretto (militaire) et Pouss' Vague (loueur) retirés. Contient attributs-ports.csv et photos-escales.json : ne pas fusionner dans main avant le oui.
 - D128 (18/12, validé par le fondateur, sur dev ; prod sur son oui) : noms de navigation des zones (`data/ref/noms-zones-navigation.json`),
   54 zones dont la Croatie en 5 régions nautiques (choix B), Maroc, Grèce, Irlande, Portugal… ; clés inchangées, fusions, 301 par le registre D124 ;
   textes-zones refera les textes riches de ces zones aux nouveaux chemins.

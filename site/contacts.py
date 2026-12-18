@@ -6,7 +6,7 @@ Chaque contact prend pour nom ce qui le précède dans sa proposition (« Appele
 import re
 
 VHF = re.compile(r"VHF\s*(?:canal\s*)?(\d{1,2}(?:A\b)?(?:\s*(?:/|ou|et)\s*\d{1,2}(?:A\b)?)*)")  # « 79A » : canal américain
-TEL = re.compile(r"\+\d{1,3}(?:[  .-]?\(?\d{2,4}\)?){2,5}")
+TEL = re.compile(r"\+\d{1,3}[  .-]?\(?\d{1,4}\)?(?:[  .-]?\(?\d{2,4}\)?){1,4}")  # « +33 4 92 98 70 21 » : chiffre seul après l'indicatif français
 # Fin de phrase, sauf après un jour abrégé (« sam. 8 h–12 h »).
 PHRASE = re.compile(r"(?<!\blun)(?<!\bmar)(?<!\bmer)(?<!\bjeu)(?<!\bven)(?<!\bsam)(?<!\bdim)[.;]\s")
 PROPOSITION = re.compile(r"[,()]|\bet\b")
