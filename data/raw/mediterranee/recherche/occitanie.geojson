@@ -1,0 +1,1119 @@
+{
+ "type": "FeatureCollection",
+ "name": "portolea_occitanie",
+ "metadata": {
+  "basin": "mediterranee",
+  "schema_version": "1.2.0",
+  "coordinate_system": "WGS84",
+  "generated_at": "2026-12-18",
+  "data_license_note": "Coordinates and coastline from OpenStreetMap contributors (ODbL).",
+  "method": "wind_protection / swell_protection: computed from the land drawn on the site basemaps (Protomaps, OpenStreetMap ODbL, zoom 13) at the marker placed on water — for each sector, the longest open-water distance over a ±20° fan of rays, up to 5 km (protected < 1.5 km, tolerable < 5 km, exposed beyond). depth_range_m, bottom_types, anchoring_method, services and rules only where an official or open source states them; services not sourced are 'unreliable'. Coordinates: OSM object of the same name (verified_area) or approximate position (approx).",
+  "excluded_duplicates": [],
+  "region": "France (FR), Occitanie Mediterranean coast — anchorages"
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "fr-pyrenees-ori-ilots-des-canadells",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     3.1705,
+     42.447
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Pyrénées-Orientales",
+    "island": "Pyrénées-Orientales",
+    "spot_id": "fr-pyrenees-ori-ilots-des-canadells",
+    "name": "Îlots des Canadells",
+    "local_name": "Îlots des Canadells",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "depth_range_m": {
+     "min": 5,
+     "max": null
+    },
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": "mooring_buoy",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 1086,
+     "NE": 5000,
+     "E": 5000,
+     "SE": 5000,
+     "S": 760,
+     "SW": 287,
+     "W": 158,
+     "NW": 1007
+    },
+    "capacity_estimate": 3,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "none",
+     "fuel": "none",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Mooring buoys free, no reservation",
+     "Day use limited to 4 h; overnight allowed",
+     "Max vessel length 20 m (rafting allowed within 20 m total)",
+     "Speed limit 3 kn in the ZMEL",
+     "Buoys not to be used above Beaufort 7",
+     "White buoys: priority to visiting pleasure boats; red buoys: priority to dive boats",
+     "Fee: Free",
+     "Season: 1 Apr – 30 Nov"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://www.dirm.mediterranee.developpement-durable.gouv.fr/IMG/pdf/inventaire_zmel_2024.pdf",
+     "https://www.openstreetmap.org/node/854596200"
+    ],
+    "local_name_native": "Cap Canadell"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-pyrenees-ori-anse-de-peyrefite",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     3.16,
+     42.4605
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Pyrénées-Orientales",
+    "island": "Pyrénées-Orientales",
+    "spot_id": "fr-pyrenees-ori-anse-de-peyrefite",
+    "name": "Anse de Peyrefite",
+    "local_name": "Anse de Peyrefite",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "depth_range_m": {
+     "min": 6,
+     "max": 9
+    },
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": "mooring_buoy",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 148,
+     "NE": 5000,
+     "E": 5000,
+     "SE": 5000,
+     "S": 198,
+     "SW": 247,
+     "W": 257,
+     "NW": 168
+    },
+    "capacity_estimate": 8,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "none",
+     "fuel": "none",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Inside Cerbère-Banyuls Marine Nature Reserve",
+     "Anchoring prohibited in the whole cove; mooring on ZMEL buoys only",
+     "No night mooring; day use limited to 4 h",
+     "Max vessel length 20 m",
+     "Speed limit 3 kn in the ZMEL",
+     "Buoys not to be used above Beaufort 7",
+     "Spearfishing and sea-urchin/shellfish collecting prohibited",
+     "Fee: Free",
+     "Season: 1 Apr – 30 Nov (2 buoys in winter)"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://www.dirm.mediterranee.developpement-durable.gouv.fr/IMG/pdf/inventaire_zmel_2024.pdf",
+     "https://ledepartement66.fr/wp-content/uploads/2025/01/2022_005_AP_Reglementation-RNM-Cerbere-Banyuls-66.pdf",
+     "https://www.openstreetmap.org/way/169265633"
+    ],
+    "local_name_native": "Crique de Peyrefite"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-pyrenees-ori-cap-l-abeille",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     3.1562,
+     42.477
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Pyrénées-Orientales",
+    "island": "Pyrénées-Orientales",
+    "spot_id": "fr-pyrenees-ori-cap-l-abeille",
+    "name": "Cap l'Abeille",
+    "local_name": "Cap l'Abeille",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "depth_range_m": {
+     "min": 2,
+     "max": 7
+    },
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": "mooring_buoy",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "fetch_m": {
+     "N": 5000,
+     "NE": 5000,
+     "E": 5000,
+     "SE": 5000,
+     "S": 99,
+     "SW": 129,
+     "W": 148,
+     "NW": 4470
+    },
+    "capacity_estimate": 24,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "none",
+     "fuel": "none",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Inside Cerbère-Banyuls Marine Nature Reserve",
+     "Anchoring prohibited in the ZMEL; mooring on buoys only",
+     "No night mooring; day use limited to 4 h",
+     "Max vessel length 20 m",
+     "Speed limit 3 kn in the ZMEL",
+     "Buoys not to be used above Beaufort 7",
+     "Blue buoys: priority to professional (dive) boats",
+     "Spearfishing and sea-urchin/shellfish collecting prohibited",
+     "Fee: Free",
+     "Season: 1 Apr – 30 Nov (7 buoys in winter)"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://www.dirm.mediterranee.developpement-durable.gouv.fr/IMG/pdf/inventaire_zmel_2024.pdf",
+     "https://ledepartement66.fr/wp-content/uploads/2025/01/2022_005_AP_Reglementation-RNM-Cerbere-Banyuls-66.pdf",
+     "https://www.openstreetmap.org/node/9025450194"
+    ],
+    "local_name_native": "Cap de l'Abeille"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-pyrenees-ori-baie-de-banyuls",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     3.13121,
+     42.48245
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Pyrénées-Orientales",
+    "island": "Pyrénées-Orientales",
+    "spot_id": "fr-pyrenees-ori-baie-de-banyuls",
+    "name": "Baie de Banyuls",
+    "local_name": "Baie de Banyuls",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "depth_range_m": {
+     "min": 2,
+     "max": 7
+    },
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": "mooring_buoy",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 178,
+     "NE": 5000,
+     "E": 5000,
+     "SE": 168,
+     "S": 129,
+     "SW": 119,
+     "W": 129,
+     "NW": 139
+    },
+    "capacity_estimate": 8,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "none",
+     "fuel": "none",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Max stay 3 days",
+     "Max vessel length 20 m",
+     "Buoys not to be used above Beaufort 5",
+     "Speed limit 3 kn in the ZMEL",
+     "Grey/black water holding tanks mandatory",
+     "Season: 15 Apr – 15 Oct"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "approx",
+    "confidence_score": 0.3,
+    "sources": [
+     "https://www.dirm.mediterranee.developpement-durable.gouv.fr/IMG/pdf/inventaire_zmel_2024.pdf",
+     "https://www.openstreetmap.org/node/5591114277"
+    ],
+    "local_name_native": "Anse du Fontaulé"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-pyrenees-ori-anse-de-paulilles",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     3.12551,
+     42.50255
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Pyrénées-Orientales",
+    "island": "Pyrénées-Orientales",
+    "spot_id": "fr-pyrenees-ori-anse-de-paulilles",
+    "name": "Anse de Paulilles",
+    "local_name": "Anse de Paulilles",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "depth_range_m": {
+     "min": 2,
+     "max": 7
+    },
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": "mooring_buoy",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 553,
+     "NE": 5000,
+     "E": 5000,
+     "SE": 168,
+     "S": 129,
+     "SW": 79,
+     "W": 99,
+     "NW": 188
+    },
+    "capacity_estimate": 51,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "none",
+     "fuel": "none",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Anchoring prohibited inside the ZMEL all year",
+     "Day use limited to 4 h; overnight allowed",
+     "Max length per buoy marked on it (up to 20 m)",
+     "Speed limit 3 kn in the ZMEL",
+     "Buoys not to be used above Beaufort 7",
+     "Blue buoys: priority to professional boats",
+     "Fee: Free",
+     "Season: 1 May – 30 Sep"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://www.dirm.mediterranee.developpement-durable.gouv.fr/IMG/pdf/inventaire_zmel_2024.pdf",
+     "https://www.ledepartement66.fr/dossier/zmel/",
+     "https://www.openstreetmap.org/node/5591113059"
+    ],
+    "local_name_native": "Anse de Paulilles"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-pyrenees-ori-anse-sainte-catherine",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     3.135,
+     42.513
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Pyrénées-Orientales",
+    "island": "Pyrénées-Orientales",
+    "spot_id": "fr-pyrenees-ori-anse-sainte-catherine",
+    "name": "Anse Sainte-Catherine",
+    "local_name": "Anse Sainte-Catherine",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "depth_range_m": {
+     "min": 5,
+     "max": 5
+    },
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": "mooring_buoy",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 168,
+     "NE": 5000,
+     "E": 5000,
+     "SE": 5000,
+     "S": 4161,
+     "SW": 1361,
+     "W": 237,
+     "NW": 168
+    },
+    "capacity_estimate": 28,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "none",
+     "fuel": "none",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Mooring buoys free, no reservation",
+     "Day use limited to 4 h; overnight allowed",
+     "Max vessel length 20 m (rafting allowed within 20 m total)",
+     "Speed limit 3 kn in the ZMEL",
+     "Buoys not to be used above Beaufort 7",
+     "White buoys: priority to visiting pleasure boats; red buoys: priority to dive boats",
+     "Fee: Free",
+     "Season: 1 Apr – 30 Nov"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://www.dirm.mediterranee.developpement-durable.gouv.fr/IMG/pdf/inventaire_zmel_2024.pdf",
+     "https://www.openstreetmap.org/node/5591111087"
+    ],
+    "local_name_native": "Ansa Santa Catarina"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-pyrenees-ori-anse-d-en-baux-cap-gros",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     3.1022,
+     42.5258
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Pyrénées-Orientales",
+    "island": "Pyrénées-Orientales",
+    "spot_id": "fr-pyrenees-ori-anse-d-en-baux-cap-gros",
+    "name": "Anse d'En Baux (Cap Gros)",
+    "local_name": "Anse d'En Baux (Cap Gros)",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "depth_range_m": {
+     "min": 5,
+     "max": 5
+    },
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": "mooring_buoy",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 5000,
+     "NE": 5000,
+     "E": 5000,
+     "SE": 99,
+     "S": 168,
+     "SW": 345,
+     "W": 1755,
+     "NW": 5000
+    },
+    "capacity_estimate": 16,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "none",
+     "fuel": "none",
+     "electricity": "unreliable",
+     "groceries": "confirmed",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Mooring buoys free, no reservation",
+     "Day use limited to 4 h; overnight allowed",
+     "Max vessel length 20 m (rafting allowed within 20 m total)",
+     "Speed limit 3 kn in the ZMEL",
+     "Buoys not to be used above Beaufort 7",
+     "White buoys: priority to visiting pleasure boats; red buoys: priority to dive boats",
+     "Fee: Free",
+     "Season: 1 Apr – 30 Nov"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://www.dirm.mediterranee.developpement-durable.gouv.fr/IMG/pdf/inventaire_zmel_2024.pdf",
+     "https://www.openstreetmap.org/way/71087180"
+    ],
+    "local_name_native": "En Baus"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-pyrenees-ori-baie-de-collioure",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     3.0942,
+     42.5253
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Pyrénées-Orientales",
+    "island": "Pyrénées-Orientales",
+    "spot_id": "fr-pyrenees-ori-baie-de-collioure",
+    "name": "Baie de Collioure",
+    "local_name": "Baie de Collioure",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "depth_range_m": {
+     "min": 6,
+     "max": 6
+    },
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": "mooring_buoy",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 5000,
+     "NE": 5000,
+     "E": 5000,
+     "SE": 207,
+     "S": 178,
+     "SW": 129,
+     "W": 661,
+     "NW": 5000
+    },
+    "capacity_estimate": 20,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "none",
+     "electricity": "unreliable",
+     "groceries": "confirmed",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Max vessel length 20 m",
+     "Arrival before 20:00; overnight only on reservable buoys n°2–4",
+     "Speed limit 3 kn in the ZMEL",
+     "Buoys not to be used above Beaufort 7",
+     "Grey/black water holding tanks mandatory",
+     "Fee: 15 € for 4 h; 55 € (<12 m) / 60 € (12–20 m) 11:00 to 11:00 on reservable buoys",
+     "Season: 1 May – 30 Oct"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://www.dirm.mediterranee.developpement-durable.gouv.fr/IMG/pdf/inventaire_zmel_2024.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-aude-anse-de-la-franqui",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     3.045,
+     42.93
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Aude",
+    "island": "Aude",
+    "spot_id": "fr-aude-anse-de-la-franqui",
+    "name": "Anse de La Franqui",
+    "local_name": "Anse de La Franqui",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 5000,
+     "NE": 5000,
+     "E": 5000,
+     "SE": 5000,
+     "S": 177,
+     "SW": 226,
+     "W": 461,
+     "NW": 1137
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "approx",
+    "confidence_score": 0.3,
+    "sources": [
+     "https://www.openstreetmap.org/node/508079043",
+     "https://www.openstreetmap.org/node/508079043"
+    ],
+    "local_name_native": "La Franqui"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-herault-roc-de-brescou",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     3.5005,
+     43.2653
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Hérault",
+    "island": "Hérault",
+    "spot_id": "fr-herault-roc-de-brescou",
+    "name": "Roc de Brescou",
+    "local_name": "Roc de Brescou",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "depth_range_m": {
+     "min": 2,
+     "max": 4
+    },
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": "mooring_buoy",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "tolerable"
+    },
+    "fetch_m": {
+     "N": 1121,
+     "NE": 5000,
+     "E": 5000,
+     "SE": 5000,
+     "S": 5000,
+     "SW": 5000,
+     "W": 5000,
+     "NW": 2816
+    },
+    "capacity_estimate": 38,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "none",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Day use only (sunrise to sunset), no night mooring",
+     "Max vessel length 17 m",
+     "Speed limit 5 kn",
+     "No rafting (except dive clubs on their buoys)",
+     "Brescou floating pontoon closed to boats over 21 m LOA / 1.6 m draft",
+     "Blue-and-white buoys reserved for dive clubs",
+     "Inside Aire marine protégée de la Côte agathoise (Natura 2000)",
+     "Fee: Free",
+     "Season: 1 Jun – 30 Sep"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://www.dirm.mediterranee.developpement-durable.gouv.fr/IMG/pdf/inventaire_zmel_2024.pdf",
+     "https://www.openstreetmap.org/way/41064884"
+    ],
+    "local_name_native": "Fort de Brescou"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-herault-les-tables",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     3.515,
+     43.2708
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Hérault",
+    "island": "Hérault",
+    "spot_id": "fr-herault-les-tables",
+    "name": "Les Tables",
+    "local_name": "Les Tables",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "depth_range_m": {
+     "min": 2,
+     "max": 4
+    },
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": "mooring_buoy",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 1160,
+     "NE": 5000,
+     "E": 5000,
+     "SE": 5000,
+     "S": 5000,
+     "SW": 5000,
+     "W": 692,
+     "NW": 488
+    },
+    "capacity_estimate": 6,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "none",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Day use only (sunrise to sunset), no night mooring",
+     "Max vessel length 13 m",
+     "Speed limit 5 kn",
+     "Inside Aire marine protégée de la Côte agathoise (Natura 2000)",
+     "Fee: Free",
+     "Season: 1 Apr – 15 Oct"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://www.dirm.mediterranee.developpement-durable.gouv.fr/IMG/pdf/inventaire_zmel_2024.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-herault-etang-de-thau",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     3.61912,
+     43.39226
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Hérault",
+    "island": "Hérault",
+    "spot_id": "fr-herault-etang-de-thau",
+    "name": "Étang de Thau",
+    "local_name": "Étang de Thau",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": "anchor_only",
+    "wind_protection": {
+     "N": "unknown",
+     "NE": "unknown",
+     "E": "unknown",
+     "SE": "unknown",
+     "S": "unknown",
+     "SW": "unknown",
+     "W": "unknown",
+     "NW": "unknown"
+    },
+    "swell_protection": {
+     "N": "unknown",
+     "NE": "unknown",
+     "E": "unknown",
+     "SE": "unknown",
+     "S": "unknown",
+     "SW": "unknown",
+     "W": "unknown",
+     "NW": "unknown"
+    },
+    "fetch_m": {
+     "N": 30,
+     "NE": 30,
+     "E": 30,
+     "SE": 30,
+     "S": 30,
+     "SW": 30,
+     "W": 30,
+     "NW": 30
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Anchoring prohibited along the lido, in Anse du Barrou and in the Crique de l'Angle",
+     "Speed limit 5 kn near shellfish farms (25 kn elsewhere)",
+     "Lagoon classed as clean-anchoring zone: holding tanks / closed seacocks required"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "approx",
+    "confidence_score": 0.3,
+    "sources": [
+     "https://www.herault-tourisme.com/fr/fiche/patrimoine-naturel/l-etang-de-thau-sete_TFOPNALAR034V511VCD/",
+     "https://www.tourisme-sete.com/medias/documents/FlyerNavigation2018Web.pdf",
+     "https://www.openstreetmap.org/relation/1255743"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-gard-pointe-de-l-espiguette",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.128,
+     43.505
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Gard",
+    "island": "Gard",
+    "spot_id": "fr-gard-pointe-de-l-espiguette",
+    "name": "Pointe de l'Espiguette",
+    "local_name": "Pointe de l'Espiguette",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": "anchor_only",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 5000,
+     "NE": 224,
+     "E": 108,
+     "SE": 5000,
+     "S": 5000,
+     "SW": 5000,
+     "W": 5000,
+     "NW": 5000
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Anchor only in 'clean anchoring zone' ZMP n°1 (150 m wide, between the sand spit and Port-Camargue transit corridor)",
+     "ZMP reserved to registered boats fitted with holding tanks",
+     "Access to ZMP n°1 only from outside the 300 m band; 5 kn inside",
+     "Navigation and anchoring by motor boats prohibited in the marked 300 m band outside channels and ZMPs",
+     "No mooring on buoyage buoys"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "approx",
+    "confidence_score": 0.3,
+    "sources": [
+     "https://ville-legrauduroi.fr/app/uploads/sites/10/2023/06/2022-Arrete-Prefectoral-PREMAR.pdf",
+     "https://www.openstreetmap.org/way/432953386"
+    ],
+    "local_name_native": "L'Espiguette"
+   }
+  }
+ ]
+}

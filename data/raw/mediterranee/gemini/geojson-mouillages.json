@@ -1,0 +1,1905 @@
+{
+ "bassin": "mediterranee",
+ "zones": [
+  {
+   "zone": {
+    "nom": "Croatie",
+    "pays": "HR"
+   },
+   "places": [
+    {
+     "nom": "Uvala Portić",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Comitat d'Istrie",
+     "archipel": "",
+     "lat": 44.7767,
+     "lon": 13.9164,
+     "coord_status": "ok",
+     "autres_noms": "Uvala Portić",
+     "gemini_id": "hr-istria-uvala-portic",
+     "houle_de": [
+      "NE",
+      "E"
+     ],
+     "abri_de": [
+      "N",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ],
+     "fond": [
+      "herbier"
+     ]
+    },
+    {
+     "nom": "Uvala Polje",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Comitat d'Istrie",
+     "archipel": "",
+     "lat": 44.7854,
+     "lon": 13.904,
+     "coord_status": "ok",
+     "autres_noms": "Uvala Polje",
+     "gemini_id": "hr-istria-uvala-polje",
+     "houle_de": [
+      "S",
+      "SO",
+      "O"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "NO"
+     ],
+     "fond": [
+      "herbier"
+     ]
+    },
+    {
+     "nom": "Luka Budava",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Comitat d'Istrie",
+     "archipel": "",
+     "lat": 44.8948,
+     "lon": 13.9928,
+     "coord_status": "ok",
+     "autres_noms": "Luka Budava",
+     "gemini_id": "hr-istria-luka-budava",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Luka Sveta Fuska",
+     "type": "mouillage",
+     "ile": "Krk",
+     "region": "Comitat de Primorje-Gorski Kotar",
+     "archipel": "",
+     "lat": 45.0384,
+     "lon": 14.4751,
+     "coord_status": "ok",
+     "autres_noms": "Luka Sveta Fuska",
+     "gemini_id": "hr-primorje-gor-luka-sveta-fuska",
+     "houle_de": [
+      "S",
+      "SO",
+      "O"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Uvala Krušćica",
+     "type": "mouillage",
+     "ile": "Cres",
+     "region": "Comitat de Primorje-Gorski Kotar",
+     "archipel": "",
+     "lat": 44.9487,
+     "lon": 14.465,
+     "coord_status": "ok",
+     "autres_noms": "Uvala Krušćica",
+     "gemini_id": "hr-primorje-gor-uvala-kruscica",
+     "houle_de": [
+      "E",
+      "SE",
+      "S"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Uvala Čikat",
+     "type": "mouillage",
+     "ile": "Lošinj",
+     "region": "Comitat de Primorje-Gorski Kotar",
+     "archipel": "",
+     "lat": 44.5285,
+     "lon": 14.451,
+     "coord_status": "ok",
+     "autres_noms": "Uvala Čikat",
+     "gemini_id": "hr-primorje-gor-uvala-cikat",
+     "houle_de": [
+      "SO",
+      "O"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Uvala Krivica",
+     "type": "mouillage",
+     "ile": "Lošinj",
+     "region": "Comitat de Primorje-Gorski Kotar",
+     "archipel": "",
+     "lat": 44.4986,
+     "lon": 14.4939,
+     "coord_status": "ok",
+     "autres_noms": "Uvala Krivica",
+     "gemini_id": "hr-primorje-gor-uvala-krivica",
+     "houle_de": [
+      "S",
+      "SO"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "O",
+      "NO"
+     ],
+     "amarrage": [
+      "bouee"
+     ]
+    },
+    {
+     "nom": "Uvala Balvanida",
+     "type": "mouillage",
+     "ile": "Lošinj",
+     "region": "Comitat de Primorje-Gorski Kotar",
+     "archipel": "",
+     "lat": 44.4915,
+     "lon": 14.5005,
+     "coord_status": "ok",
+     "autres_noms": "Uvala Balvanida",
+     "gemini_id": "hr-primorje-gor-uvala-balvanida",
+     "houle_de": [
+      "SO",
+      "O"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Ilovik – Sveti Petar",
+     "type": "mouillage",
+     "ile": "Ilovik",
+     "region": "Comitat de Primorje-Gorski Kotar",
+     "archipel": "",
+     "lat": 44.4653,
+     "lon": 14.5495,
+     "coord_status": "ok",
+     "autres_noms": "Ilovik – Sveti Petar (Ilovički kanal)",
+     "gemini_id": "hr-primorje-gor-ilovik-sveti-petar-ilovicki-kanal",
+     "houle_de": [
+      "O"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "NO"
+     ],
+     "amarrage": [
+      "bouee"
+     ]
+    },
+    {
+     "nom": "Uvala Bok",
+     "type": "mouillage",
+     "ile": "Susak",
+     "region": "Comitat de Primorje-Gorski Kotar",
+     "archipel": "",
+     "lat": 44.5088,
+     "lon": 14.3173,
+     "coord_status": "ok",
+     "autres_noms": "Uvala Bok (Susak)",
+     "gemini_id": "hr-primorje-gor-uvala-bok-susak",
+     "houle_de": [
+      "N",
+      "NE",
+      "NO"
+     ],
+     "abri_de": [
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ]
+    },
+    {
+     "nom": "Uvala Maračol",
+     "type": "mouillage",
+     "ile": "Unije",
+     "region": "Comitat de Primorje-Gorski Kotar",
+     "archipel": "",
+     "lat": 44.6447,
+     "lon": 14.2545,
+     "coord_status": "ok",
+     "autres_noms": "Uvala Maračol",
+     "gemini_id": "hr-primorje-gor-uvala-maracol",
+     "houle_de": [
+      "SE"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Kamporska draga",
+     "type": "mouillage",
+     "ile": "Rab",
+     "region": "Comitat de Primorje-Gorski Kotar",
+     "archipel": "",
+     "lat": 44.7988,
+     "lon": 14.6869,
+     "coord_status": "ok",
+     "autres_noms": "Kamporska draga",
+     "gemini_id": "hr-primorje-gor-kamporska-draga",
+     "houle_de": [
+      "N",
+      "O",
+      "NO"
+     ],
+     "abri_de": [
+      "E",
+      "S",
+      "SO"
+     ]
+    },
+    {
+     "nom": "Uvala Vela Sabuša",
+     "type": "mouillage",
+     "ile": "Ugljan",
+     "region": "Comitat de Zadar",
+     "archipel": "",
+     "lat": 44.0237,
+     "lon": 15.2425,
+     "coord_status": "ok",
+     "autres_noms": "Uvala Vela Sabuša",
+     "gemini_id": "hr-zadar-uvala-vela-sabusa",
+     "houle_de": [
+      "SO",
+      "O"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Uvala Sakarun",
+     "type": "mouillage",
+     "ile": "Dugi Otok",
+     "region": "Comitat de Zadar",
+     "archipel": "",
+     "lat": 44.1324,
+     "lon": 14.8743,
+     "coord_status": "ok",
+     "autres_noms": "Uvala Sakarun",
+     "gemini_id": "hr-zadar-uvala-sakarun",
+     "houle_de": [
+      "SE",
+      "S"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Zaljev Pantera",
+     "type": "mouillage",
+     "ile": "Dugi Otok",
+     "region": "Comitat de Zadar",
+     "archipel": "",
+     "lat": 44.1487,
+     "lon": 14.8438,
+     "coord_status": "ok",
+     "autres_noms": "Zaljev Pantera",
+     "gemini_id": "hr-zadar-zaljev-pantera",
+     "houle_de": [
+      "N"
+     ],
+     "abri_de": [
+      "NE",
+      "E",
+      "S",
+      "SO",
+      "O"
+     ]
+    },
+    {
+     "nom": "Uvala Brbišćica",
+     "type": "mouillage",
+     "ile": "Dugi Otok",
+     "region": "Comitat de Zadar",
+     "archipel": "",
+     "lat": 44.0542,
+     "lon": 14.9905,
+     "coord_status": "ok",
+     "autres_noms": "Uvala Brbišćica",
+     "gemini_id": "hr-zadar-uvala-brbiscica",
+     "houle_de": [
+      "S",
+      "SO",
+      "O"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Luka Telašćica",
+     "type": "mouillage",
+     "ile": "Dugi Otok",
+     "region": "Comitat de Zadar",
+     "archipel": "",
+     "lat": 43.9012,
+     "lon": 15.1733,
+     "coord_status": "ok",
+     "autres_noms": "Luka Telašćica",
+     "gemini_id": "hr-zadar-luka-telascica",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SO",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Uvala Mir",
+     "type": "mouillage",
+     "ile": "Dugi Otok",
+     "region": "Comitat de Zadar",
+     "archipel": "",
+     "lat": 43.8924,
+     "lon": 15.1589,
+     "coord_status": "ok",
+     "autres_noms": "Uvala Mir",
+     "gemini_id": "hr-zadar-uvala-mir",
+     "abri_de": [
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ],
+     "amarrage": [
+      "bouee"
+     ]
+    },
+    {
+     "nom": "Uvala Tripuljak",
+     "type": "mouillage",
+     "ile": "Dugi Otok",
+     "region": "Comitat de Zadar",
+     "archipel": "",
+     "lat": 43.8984,
+     "lon": 15.151,
+     "coord_status": "ok",
+     "autres_noms": "Uvala Tripuljak",
+     "gemini_id": "hr-zadar-uvala-tripuljak",
+     "abri_de": [
+      "N",
+      "NE",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ],
+     "amarrage": [
+      "bouee"
+     ]
+    },
+    {
+     "nom": "Brguljski zaljev",
+     "type": "mouillage",
+     "ile": "Molat",
+     "region": "Comitat de Zadar",
+     "archipel": "",
+     "lat": 44.218,
+     "lon": 14.8359,
+     "coord_status": "ok",
+     "autres_noms": "Brguljski zaljev",
+     "gemini_id": "hr-zadar-brguljski-zaljev",
+     "houle_de": [
+      "SE"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "SO",
+      "O"
+     ]
+    },
+    {
+     "nom": "Široka uvala",
+     "type": "mouillage",
+     "ile": "Ist",
+     "region": "Comitat de Zadar",
+     "archipel": "",
+     "lat": 44.2643,
+     "lon": 14.7758,
+     "coord_status": "ok",
+     "autres_noms": "Široka uvala (Ist)",
+     "gemini_id": "hr-zadar-siroka-uvala-ist",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Luka Krijal",
+     "type": "mouillage",
+     "ile": "Premuda",
+     "region": "Comitat de Zadar",
+     "archipel": "",
+     "lat": 44.3359,
+     "lon": 14.5954,
+     "coord_status": "ok",
+     "autres_noms": "Luka Krijal",
+     "gemini_id": "hr-zadar-luka-krijal",
+     "houle_de": [
+      "SE",
+      "S",
+      "O"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SO",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Sidrište Sveti Ante",
+     "type": "mouillage",
+     "ile": "Silba",
+     "region": "Comitat de Zadar",
+     "archipel": "",
+     "lat": 44.3583,
+     "lon": 14.7004,
+     "coord_status": "ok",
+     "autres_noms": "Sidrište Sveti Ante (Silba)",
+     "gemini_id": "hr-zadar-sidriste-sveti-ante-silba",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Uvala Lavsa",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Comitat de Šibenik-Knin",
+     "archipel": "Kornati",
+     "lat": 43.756,
+     "lon": 15.3694,
+     "coord_status": "ok",
+     "autres_noms": "Uvala Lavsa",
+     "gemini_id": "hr-sibenik-knin-uvala-lavsa",
+     "abri_de": [
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ],
+     "fond": [
+      "herbier"
+     ],
+     "capacite": "moyenne",
+     "amarrage": [
+      "bouee"
+     ]
+    },
+    {
+     "nom": "Uvala Lojena",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Comitat de Šibenik-Knin",
+     "archipel": "Kornati",
+     "lat": 43.8193,
+     "lon": 15.2475,
+     "coord_status": "ok",
+     "autres_noms": "Uvala Lojena (Levrnaka)",
+     "gemini_id": "hr-sibenik-knin-uvala-lojena-levrnaka",
+     "houle_de": [
+      "S",
+      "SO",
+      "O"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "NO"
+     ],
+     "capacite": "grande",
+     "amarrage": [
+      "bouee"
+     ]
+    },
+    {
+     "nom": "Ravni Žakan / Kameni Žakan",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Comitat de Šibenik-Knin",
+     "archipel": "Kornati",
+     "lat": 43.72,
+     "lon": 15.4203,
+     "coord_status": "ok",
+     "autres_noms": "Ravni Žakan / Kameni Žakan",
+     "gemini_id": "hr-sibenik-knin-ravni-zakan-kameni-zakan",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ],
+     "abri_de": [
+      "N"
+     ],
+     "capacite": "grande",
+     "amarrage": [
+      "bouee"
+     ]
+    },
+    {
+     "nom": "Uvala Vrulje",
+     "type": "mouillage",
+     "ile": "Kornat",
+     "region": "Comitat de Šibenik-Knin",
+     "archipel": "Kornati",
+     "lat": 43.8106,
+     "lon": 15.3,
+     "coord_status": "ok",
+     "autres_noms": "Uvala Vrulje (Kornat)",
+     "gemini_id": "hr-sibenik-knin-uvala-vrulje-kornat",
+     "houle_de": [
+      "SO"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "O",
+      "NO"
+     ],
+     "capacite": "grande",
+     "amarrage": [
+      "bouee"
+     ]
+    },
+    {
+     "nom": "Stupica Vela",
+     "type": "mouillage",
+     "ile": "Žirje",
+     "region": "Comitat de Šibenik-Knin",
+     "archipel": "",
+     "lat": 43.6337,
+     "lon": 15.6906,
+     "coord_status": "ok",
+     "autres_noms": "Stupica Vela",
+     "gemini_id": "hr-sibenik-knin-stupica-vela",
+     "houle_de": [
+      "E",
+      "SE"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Uvala Kosirina",
+     "type": "mouillage",
+     "ile": "Murter",
+     "region": "Comitat de Šibenik-Knin",
+     "archipel": "",
+     "lat": 43.7949,
+     "lon": 15.6092,
+     "coord_status": "ok",
+     "autres_noms": "Uvala Kosirina",
+     "gemini_id": "hr-sibenik-knin-uvala-kosirina",
+     "houle_de": [
+      "S",
+      "SO"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Luka Tijašćica",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Comitat de Šibenik-Knin",
+     "archipel": "",
+     "lat": 43.7175,
+     "lon": 15.7694,
+     "coord_status": "ok",
+     "autres_noms": "Luka Tijašćica",
+     "gemini_id": "hr-sibenik-knin-luka-tijascica",
+     "houle_de": [
+      "SE"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Uvala Nečujam",
+     "type": "mouillage",
+     "ile": "Šolta",
+     "region": "Comitat de Split-Dalmatie",
+     "archipel": "",
+     "lat": 43.38756,
+     "lon": 16.32133,
+     "coord_status": "ok",
+     "autres_noms": "Uvala Nečujam",
+     "gemini_id": "hr-split-dalmat-uvala-necujam",
+     "houle_de": [
+      "N"
+     ],
+     "abri_de": [
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Uvala Šešula",
+     "type": "mouillage",
+     "ile": "Šolta",
+     "region": "Comitat de Split-Dalmatie",
+     "archipel": "",
+     "lat": 43.39247,
+     "lon": 16.21007,
+     "coord_status": "ok",
+     "autres_noms": "Uvala Šešula",
+     "gemini_id": "hr-split-dalmat-uvala-sesula",
+     "houle_de": [
+      "SO"
+     ],
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "O",
+      "NO"
+     ],
+     "amarrage": [
+      "bouee"
+     ]
+    },
+    {
+     "nom": "Uvala Lučice",
+     "type": "mouillage",
+     "ile": "Brač",
+     "region": "Comitat de Split-Dalmatie",
+     "archipel": "",
+     "lat": 43.3041,
+     "lon": 16.45005,
+     "coord_status": "ok",
+     "autres_noms": "Uvala Lučice",
+     "gemini_id": "hr-split-dalmat-uvala-lucice",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "NO"
+     ],
+     "amarrage": [
+      "ancre"
+     ]
+    },
+    {
+     "nom": "Uvala Osibova",
+     "type": "mouillage",
+     "ile": "Brač",
+     "region": "Comitat de Split-Dalmatie",
+     "archipel": "",
+     "lat": 43.30982,
+     "lon": 16.4331,
+     "coord_status": "ok",
+     "autres_noms": "Uvala Osibova",
+     "gemini_id": "hr-split-dalmat-uvala-osibova",
+     "houle_de": [
+      "S",
+      "SO",
+      "O"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "NO"
+     ],
+     "amarrage": [
+      "ancre"
+     ]
+    },
+    {
+     "nom": "Uvala Vinogradišće",
+     "type": "mouillage",
+     "ile": "Sveti Klement",
+     "region": "Comitat de Split-Dalmatie",
+     "archipel": "Îles Pakleni",
+     "lat": 43.15724,
+     "lon": 16.3894,
+     "coord_status": "ok",
+     "autres_noms": "Uvala Vinogradišće (Palmižana)",
+     "gemini_id": "hr-split-dalmat-uvala-vinogradisce-palmizana",
+     "houle_de": [
+      "S"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Ždrilca",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Comitat de Split-Dalmatie",
+     "archipel": "Îles Pakleni",
+     "lat": 43.15715,
+     "lon": 16.41665,
+     "coord_status": "ok",
+     "autres_noms": "Ždrilca",
+     "gemini_id": "hr-split-dalmat-zdrilca",
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Stipanska uvala",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Comitat de Split-Dalmatie",
+     "archipel": "Îles Pakleni",
+     "lat": 43.15909,
+     "lon": 16.4228,
+     "coord_status": "ok",
+     "autres_noms": "Stipanska uvala",
+     "gemini_id": "hr-split-dalmat-stipanska-uvala",
+     "houle_de": [
+      "SE",
+      "S"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Uvala Pokonji dol",
+     "type": "mouillage",
+     "ile": "Hvar",
+     "region": "Comitat de Split-Dalmatie",
+     "archipel": "",
+     "lat": 43.16289,
+     "lon": 16.45504,
+     "coord_status": "ok",
+     "autres_noms": "Uvala Pokonji dol",
+     "gemini_id": "hr-split-dalmat-uvala-pokonji-dol",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Uvala Dubovica",
+     "type": "mouillage",
+     "ile": "Hvar",
+     "region": "Comitat de Split-Dalmatie",
+     "archipel": "",
+     "lat": 43.144,
+     "lon": 16.53362,
+     "coord_status": "ok",
+     "autres_noms": "Uvala Dubovica",
+     "gemini_id": "hr-split-dalmat-uvala-dubovica",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Uvala Veliki Pokrivenik",
+     "type": "mouillage",
+     "ile": "Hvar",
+     "region": "Comitat de Split-Dalmatie",
+     "archipel": "",
+     "lat": 43.14951,
+     "lon": 16.88558,
+     "coord_status": "ok",
+     "autres_noms": "Uvala Veliki Pokrivenik",
+     "gemini_id": "hr-split-dalmat-uvala-veliki-pokrivenik",
+     "houle_de": [
+      "N",
+      "NE"
+     ],
+     "abri_de": [
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ],
+     "amarrage": [
+      "ancre"
+     ]
+    },
+    {
+     "nom": "Uvala Stončica",
+     "type": "mouillage",
+     "ile": "Vis",
+     "region": "Comitat de Split-Dalmatie",
+     "archipel": "",
+     "lat": 43.06858,
+     "lon": 16.24355,
+     "coord_status": "ok",
+     "autres_noms": "Uvala Stončica",
+     "gemini_id": "hr-split-dalmat-uvala-stoncica",
+     "houle_de": [
+      "N",
+      "NE"
+     ],
+     "abri_de": [
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Budikovac",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Comitat de Split-Dalmatie",
+     "archipel": "",
+     "lat": 43.02595,
+     "lon": 16.24255,
+     "coord_status": "approx",
+     "autres_noms": "Budikovac (laguna)",
+     "gemini_id": "hr-split-dalmat-budikovac-laguna",
+     "houle_de": [
+      "E",
+      "SE",
+      "S"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Ravnik",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Comitat de Split-Dalmatie",
+     "archipel": "",
+     "lat": 43.01797,
+     "lon": 16.22552,
+     "coord_status": "approx",
+     "autres_noms": "Ravnik",
+     "gemini_id": "hr-split-dalmat-ravnik",
+     "houle_de": [
+      "NE",
+      "SO"
+     ],
+     "abri_de": [
+      "N",
+      "E",
+      "SE",
+      "S",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Luka Rukavac",
+     "type": "mouillage",
+     "ile": "Vis",
+     "region": "Comitat de Split-Dalmatie",
+     "archipel": "",
+     "lat": 43.02087,
+     "lon": 16.21526,
+     "coord_status": "ok",
+     "autres_noms": "Luka Rukavac",
+     "gemini_id": "hr-split-dalmat-luka-rukavac",
+     "houle_de": [
+      "SE",
+      "S"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Uvala Mezuporat",
+     "type": "mouillage",
+     "ile": "Biševo",
+     "region": "Comitat de Split-Dalmatie",
+     "archipel": "",
+     "lat": 42.98227,
+     "lon": 16.02005,
+     "coord_status": "ok",
+     "autres_noms": "Uvala Mezuporat",
+     "gemini_id": "hr-split-dalmat-uvala-mezuporat",
+     "houle_de": [
+      "N",
+      "NE",
+      "E"
+     ],
+     "abri_de": [
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Skrivena Luka",
+     "type": "mouillage",
+     "ile": "Lastovo",
+     "region": "Comitat de Dubrovnik-Neretva",
+     "archipel": "",
+     "lat": 42.73298,
+     "lon": 16.88864,
+     "coord_status": "ok",
+     "autres_noms": "Skrivena Luka",
+     "gemini_id": "hr-dubrovnik-ne-skrivena-luka",
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ],
+     "capacite": "grande",
+     "amarrage": [
+      "bouee"
+     ]
+    },
+    {
+     "nom": "Uvala Zaklopatica",
+     "type": "mouillage",
+     "ile": "Lastovo",
+     "region": "Comitat de Dubrovnik-Neretva",
+     "archipel": "",
+     "lat": 42.77362,
+     "lon": 16.87608,
+     "coord_status": "ok",
+     "autres_noms": "Uvala Zaklopatica",
+     "gemini_id": "hr-dubrovnik-ne-uvala-zaklopatica",
+     "houle_de": [
+      "NE"
+     ],
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "N",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ],
+     "capacite": "grande",
+     "amarrage": [
+      "bouee"
+     ]
+    },
+    {
+     "nom": "Uvala Saplun",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Comitat de Dubrovnik-Neretva",
+     "archipel": "",
+     "lat": 42.78022,
+     "lon": 16.98566,
+     "coord_status": "ok",
+     "autres_noms": "Uvala Saplun",
+     "gemini_id": "hr-dubrovnik-ne-uvala-saplun",
+     "houle_de": [
+      "N",
+      "E",
+      "O",
+      "NO"
+     ],
+     "abri_de": [
+      "NE",
+      "SE",
+      "S",
+      "SO"
+     ],
+     "capacite": "moyenne",
+     "amarrage": [
+      "bouee"
+     ]
+    },
+    {
+     "nom": "Luka Velji Lago",
+     "type": "mouillage",
+     "ile": "Lastovo",
+     "region": "Comitat de Dubrovnik-Neretva",
+     "archipel": "",
+     "lat": 42.75712,
+     "lon": 16.81901,
+     "coord_status": "ok",
+     "autres_noms": "Luka Velji Lago",
+     "gemini_id": "hr-dubrovnik-ne-luka-velji-lago",
+     "houle_de": [
+      "SO"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "O",
+      "NO"
+     ],
+     "capacite": "grande",
+     "amarrage": [
+      "bouee"
+     ]
+    },
+    {
+     "nom": "Luka Polače",
+     "type": "mouillage",
+     "ile": "Mljet",
+     "region": "Comitat de Dubrovnik-Neretva",
+     "archipel": "",
+     "lat": 42.78731,
+     "lon": 17.37844,
+     "coord_status": "ok",
+     "autres_noms": "Luka Polače",
+     "gemini_id": "hr-dubrovnik-ne-luka-polace",
+     "abri_de": [
+      "N",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Uvala Pomena",
+     "type": "mouillage",
+     "ile": "Mljet",
+     "region": "Comitat de Dubrovnik-Neretva",
+     "archipel": "",
+     "lat": 42.78864,
+     "lon": 17.34352,
+     "coord_status": "ok",
+     "autres_noms": "Uvala Pomena (Lokva)",
+     "gemini_id": "hr-dubrovnik-ne-uvala-pomena-lokva",
+     "abri_de": [
+      "N",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Luka Okuklje",
+     "type": "mouillage",
+     "ile": "Mljet",
+     "region": "Comitat de Dubrovnik-Neretva",
+     "archipel": "",
+     "lat": 42.72629,
+     "lon": 17.67068,
+     "coord_status": "ok",
+     "autres_noms": "Luka Okuklje",
+     "gemini_id": "hr-dubrovnik-ne-luka-okuklje",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Prožurska Luka",
+     "type": "mouillage",
+     "ile": "Mljet",
+     "region": "Comitat de Dubrovnik-Neretva",
+     "archipel": "",
+     "lat": 42.73067,
+     "lon": 17.64871,
+     "coord_status": "ok",
+     "autres_noms": "Prožurska Luka",
+     "gemini_id": "hr-dubrovnik-ne-prozurska-luka",
+     "houle_de": [
+      "N"
+     ],
+     "abri_de": [
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Luka Saplunara",
+     "type": "mouillage",
+     "ile": "Mljet",
+     "region": "Comitat de Dubrovnik-Neretva",
+     "archipel": "",
+     "lat": 42.69704,
+     "lon": 17.73637,
+     "coord_status": "ok",
+     "autres_noms": "Luka Saplunara",
+     "gemini_id": "hr-dubrovnik-ne-luka-saplunara",
+     "houle_de": [
+      "S",
+      "SO"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Badija",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Comitat de Dubrovnik-Neretva",
+     "archipel": "",
+     "lat": 42.948,
+     "lon": 17.162,
+     "coord_status": "approx",
+     "autres_noms": "Badija (south shore)",
+     "gemini_id": "hr-dubrovnik-ne-badija-south-shore",
+     "houle_de": [
+      "E"
+     ],
+     "abri_de": [
+      "N",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ],
+     "amarrage": [
+      "ancre"
+     ]
+    },
+    {
+     "nom": "Uvala Pupnatska Luka",
+     "type": "mouillage",
+     "ile": "Korčula",
+     "region": "Comitat de Dubrovnik-Neretva",
+     "archipel": "",
+     "lat": 42.92652,
+     "lon": 17.00212,
+     "coord_status": "ok",
+     "autres_noms": "Uvala Pupnatska Luka",
+     "gemini_id": "hr-dubrovnik-ne-uvala-pupnatska-luka",
+     "houle_de": [
+      "S",
+      "SO"
+     ],
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Uvala Žuljana",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Comitat de Dubrovnik-Neretva",
+     "archipel": "",
+     "lat": 42.89173,
+     "lon": 17.45309,
+     "coord_status": "ok",
+     "autres_noms": "Uvala Žuljana",
+     "gemini_id": "hr-dubrovnik-ne-uvala-zuljana",
+     "houle_de": [
+      "SO",
+      "O",
+      "NO"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S"
+     ]
+    },
+    {
+     "nom": "Uvala Prapratna",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Comitat de Dubrovnik-Neretva",
+     "archipel": "",
+     "lat": 42.81026,
+     "lon": 17.67382,
+     "coord_status": "ok",
+     "autres_noms": "Uvala Prapratna",
+     "gemini_id": "hr-dubrovnik-ne-uvala-prapratna",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Šipanska Luka",
+     "type": "mouillage",
+     "ile": "Šipan",
+     "region": "Comitat de Dubrovnik-Neretva",
+     "archipel": "Îles Élaphites",
+     "lat": 42.7297,
+     "lon": 17.8663,
+     "coord_status": "approx",
+     "autres_noms": "Šipanska Luka",
+     "gemini_id": "hr-dubrovnik-ne-sipanska-luka",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ]
+    },
+    {
+     "nom": "Uvala Šunj",
+     "type": "mouillage",
+     "ile": "Lopud",
+     "region": "Comitat de Dubrovnik-Neretva",
+     "archipel": "Îles Élaphites",
+     "lat": 42.679,
+     "lon": 17.95449,
+     "coord_status": "ok",
+     "autres_noms": "Uvala Šunj",
+     "gemini_id": "hr-dubrovnik-ne-uvala-sunj",
+     "houle_de": [
+      "E",
+      "SE"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Uvala Donje Čelo",
+     "type": "mouillage",
+     "ile": "Koločep",
+     "region": "Comitat de Dubrovnik-Neretva",
+     "archipel": "Îles Élaphites",
+     "lat": 42.67898,
+     "lon": 18.00377,
+     "coord_status": "ok",
+     "autres_noms": "Uvala Donje Čelo",
+     "gemini_id": "hr-dubrovnik-ne-uvala-donje-celo",
+     "houle_de": [
+      "NO"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO"
+     ]
+    },
+    {
+     "nom": "Uvala Tiha",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Comitat de Dubrovnik-Neretva",
+     "archipel": "",
+     "lat": 42.58327,
+     "lon": 18.22083,
+     "coord_status": "ok",
+     "autres_noms": "Uvala Tiha",
+     "gemini_id": "hr-dubrovnik-ne-uvala-tiha",
+     "houle_de": [
+      "NO"
+     ],
+     "abri_de": [
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ]
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Occitanie",
+    "pays": "FR"
+   },
+   "places": [
+    {
+     "nom": "Îlots des Canadells",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Occitanie",
+     "archipel": "",
+     "lat": 42.447,
+     "lon": 3.1705,
+     "coord_status": "ok",
+     "autres_noms": "Îlots des Canadells",
+     "gemini_id": "fr-pyrenees-ori-ilots-des-canadells",
+     "houle_de": [
+      "NE",
+      "E",
+      "SE"
+     ],
+     "svc_gazole": "absent",
+     "abri_de": [
+      "N",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ],
+     "capacite": "petite",
+     "amarrage": [
+      "bouee"
+     ],
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Anse de Peyrefite",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Occitanie",
+     "archipel": "",
+     "lat": 42.4605,
+     "lon": 3.16,
+     "coord_status": "ok",
+     "autres_noms": "Anse de Peyrefite",
+     "gemini_id": "fr-pyrenees-ori-anse-de-peyrefite",
+     "houle_de": [
+      "NE",
+      "E",
+      "SE"
+     ],
+     "svc_gazole": "absent",
+     "abri_de": [
+      "N",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ],
+     "profondeur": "6–9",
+     "capacite": "moyenne",
+     "amarrage": [
+      "bouee"
+     ],
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Cap l'Abeille",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Occitanie",
+     "archipel": "",
+     "lat": 42.477,
+     "lon": 3.1562,
+     "coord_status": "ok",
+     "autres_noms": "Cap l'Abeille",
+     "gemini_id": "fr-pyrenees-ori-cap-l-abeille",
+     "houle_de": [
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ],
+     "svc_gazole": "absent",
+     "abri_de": [
+      "S",
+      "SO",
+      "O"
+     ],
+     "profondeur": "2–7",
+     "capacite": "grande",
+     "amarrage": [
+      "bouee"
+     ],
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Baie de Banyuls",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Occitanie",
+     "archipel": "",
+     "lat": 42.48245,
+     "lon": 3.13121,
+     "coord_status": "approx",
+     "autres_noms": "Baie de Banyuls",
+     "gemini_id": "fr-pyrenees-ori-baie-de-banyuls",
+     "houle_de": [
+      "NE",
+      "E"
+     ],
+     "svc_gazole": "absent",
+     "abri_de": [
+      "N",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ],
+     "profondeur": "2–7",
+     "capacite": "moyenne",
+     "amarrage": [
+      "bouee"
+     ],
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Anse de Paulilles",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Occitanie",
+     "archipel": "",
+     "lat": 42.50255,
+     "lon": 3.12551,
+     "coord_status": "ok",
+     "autres_noms": "Anse de Paulilles",
+     "gemini_id": "fr-pyrenees-ori-anse-de-paulilles",
+     "houle_de": [
+      "NE",
+      "E"
+     ],
+     "svc_gazole": "absent",
+     "abri_de": [
+      "N",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ],
+     "profondeur": "2–7",
+     "capacite": "grande",
+     "amarrage": [
+      "bouee"
+     ],
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Anse Sainte-Catherine",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Occitanie",
+     "archipel": "",
+     "lat": 42.513,
+     "lon": 3.135,
+     "coord_status": "ok",
+     "autres_noms": "Anse Sainte-Catherine",
+     "gemini_id": "fr-pyrenees-ori-anse-sainte-catherine",
+     "houle_de": [
+      "NE",
+      "E",
+      "SE"
+     ],
+     "svc_gazole": "absent",
+     "abri_de": [
+      "N",
+      "SO",
+      "O",
+      "NO"
+     ],
+     "profondeur": "5–5",
+     "capacite": "grande",
+     "amarrage": [
+      "bouee"
+     ],
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Anse d'En Baux",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Occitanie",
+     "archipel": "",
+     "lat": 42.5258,
+     "lon": 3.1022,
+     "coord_status": "ok",
+     "autres_noms": "Anse d'En Baux (Cap Gros)",
+     "gemini_id": "fr-pyrenees-ori-anse-d-en-baux-cap-gros",
+     "houle_de": [
+      "N",
+      "NE",
+      "E",
+      "NO"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "sur_place",
+     "abri_de": [
+      "SE",
+      "S",
+      "SO"
+     ],
+     "profondeur": "5–5",
+     "capacite": "grande",
+     "amarrage": [
+      "bouee"
+     ],
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Baie de Collioure",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Occitanie",
+     "archipel": "",
+     "lat": 42.5253,
+     "lon": 3.0942,
+     "coord_status": "ok",
+     "autres_noms": "Baie de Collioure",
+     "gemini_id": "fr-pyrenees-ori-baie-de-collioure",
+     "houle_de": [
+      "N",
+      "NE",
+      "E",
+      "NO"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "sur_place",
+     "abri_de": [
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ],
+     "profondeur": "6–6",
+     "capacite": "grande",
+     "amarrage": [
+      "bouee"
+     ],
+     "svc_eau_bidons": "sur_place"
+    },
+    {
+     "nom": "Anse de La Franqui",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Occitanie",
+     "archipel": "",
+     "lat": 42.93,
+     "lon": 3.045,
+     "coord_status": "approx",
+     "autres_noms": "Anse de La Franqui",
+     "gemini_id": "fr-aude-anse-de-la-franqui",
+     "houle_de": [
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ],
+     "abri_de": [
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Roc de Brescou",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Occitanie",
+     "archipel": "",
+     "lat": 43.2653,
+     "lon": 3.5005,
+     "coord_status": "ok",
+     "autres_noms": "Roc de Brescou",
+     "gemini_id": "fr-herault-roc-de-brescou",
+     "houle_de": [
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ],
+     "abri_de": [
+      "N"
+     ],
+     "profondeur": "2–4",
+     "capacite": "grande",
+     "amarrage": [
+      "bouee"
+     ],
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Les Tables",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Occitanie",
+     "archipel": "",
+     "lat": 43.2708,
+     "lon": 3.515,
+     "coord_status": "ok",
+     "autres_noms": "Les Tables",
+     "gemini_id": "fr-herault-les-tables",
+     "houle_de": [
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO"
+     ],
+     "abri_de": [
+      "N",
+      "O",
+      "NO"
+     ],
+     "profondeur": "2–4",
+     "capacite": "moyenne",
+     "amarrage": [
+      "bouee"
+     ],
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Étang de Thau",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Occitanie",
+     "archipel": "",
+     "lat": 43.39226,
+     "lon": 3.61912,
+     "coord_status": "approx",
+     "autres_noms": "Étang de Thau",
+     "gemini_id": "fr-herault-etang-de-thau",
+     "amarrage": [
+      "ancre"
+     ]
+    },
+    {
+     "nom": "Pointe de l'Espiguette",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Occitanie",
+     "archipel": "",
+     "lat": 43.505,
+     "lon": 4.128,
+     "coord_status": "approx",
+     "autres_noms": "Pointe de l'Espiguette",
+     "gemini_id": "fr-gard-pointe-de-l-espiguette",
+     "houle_de": [
+      "N",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ],
+     "abri_de": [
+      "NE",
+      "E"
+     ],
+     "amarrage": [
+      "ancre"
+     ]
+    }
+   ]
+  }
+ ],
+ "_note": "Converti des fichiers GeoJSON Gemini du fondateur par etl/gemini_geojson.py : croatie.geojson, occitanie.geojson."
+}
