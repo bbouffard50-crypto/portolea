@@ -33,6 +33,26 @@
    "titre": "Furna ilha Brava "
   }
  ],
+ "atlantique-guides/cap-vert/Mindelo": [
+  {
+   "chaine": "NEIZINHO GOMES",
+   "date": "2026-09-19",
+   "duree": 224,
+   "format": "video",
+   "id": "fvZuBYlPMXo",
+   "langue": "pt",
+   "titre": "Mindelo, ILHA DE SAO VICENTE, CABO VERDE, a cidade da música, da cultura  ❤️🇨🇻"
+  },
+  {
+   "chaine": "Elzo Rodrigues",
+   "date": "2026-07-30",
+   "duree": 917,
+   "format": "video",
+   "id": "mTnz-aJM86A",
+   "langue": "pt",
+   "titre": "Mindelo, Cabo Verde: Viste este paraíso na Africa - Parte 2"
+  }
+ ],
  "atlantique-guides/cap-vert/Palmeira": [
   {
    "chaine": "Roman 4K Walks",
@@ -53,6 +73,28 @@
    "titre": "Port of Palmeira, Sal Island — Cape Verde's Authentic Fishing Port 🇨🇻"
   }
  ],
+ "atlantique-guides/cap-vert/Porto Novo": [
+  {
+   "chaine": "Busel Trotters",
+   "date": "2026-06-07",
+   "duree": 135,
+   "format": "video",
+   "id": "YuP9gOom7BE",
+   "langue": "en",
+   "titre": "Porto Novo, Santo Antão: The Volcanic Gateway to Cape Verde’s Most Dramatic Island"
+  }
+ ],
+ "atlantique-guides/cap-vert/Praia": [
+  {
+   "chaine": "Atleta Michele Daniele",
+   "date": "2026-04-12",
+   "duree": 368,
+   "format": "video",
+   "id": "ZZgj3Erp2gc",
+   "langue": "pt",
+   "titre": "Praia de Santiago - São Sebastião-SP "
+  }
+ ],
  "atlantique-guides/cap-vert/Sal Rei": [
   {
    "chaine": "Bel Vento",
@@ -64,7 +106,92 @@
    "titre": "CABO VERDE - BOA VISTA - SAL REI - Main Beach Drone Flight & Travel Tips"
   }
  ],
+ "atlantique-guides/cap-vert/Tarrafal": [
+  {
+   "chaine": "Travelling The World",
+   "date": "2026-11-28",
+   "duree": 1084,
+   "format": "video",
+   "id": "60zlWUwmizo",
+   "langue": "en",
+   "titre": "🌴 **TARRAFAL, SANTIAGO ISLAND, CAPE VERDE 🇨🇻 | A HIDDEN PARADISE YOU NEED TO SEE! | V4 VLOG**"
+  },
+  {
+   "chaine": "Arnie Travel",
+   "date": "2026-08-29",
+   "duree": 360,
+   "format": "video",
+   "id": "fJSzZ4vntDg",
+   "langue": "pt",
+   "titre": "2026 cabo verde 🇨🇻 #3 (tarrafal)"
+  },
+  {
+   "chaine": "DaJonesFPV",
+   "date": "2026-08-04",
+   "duree": 147,
+   "format": "video",
+   "id": "y39wnUicMmA",
+   "langue": "en",
+   "titre": "Tarrafal, Santiago | One of Cabo Verde's Most Beautiful Beaches | FPV 4K"
+  }
+ ],
+ "atlantique-guides/cap-vert/Tarrafal SN": [
+  {
+   "chaine": "NEIZINHO GOMES",
+   "date": "2026-11-03",
+   "duree": 107,
+   "format": "video",
+   "id": "Qjb3-q8oJjE",
+   "langue": "pt",
+   "titre": "TARRAFAL SAO NICOLAU"
+  }
+ ],
  "atlantique-guides/cap-vert/Vale de Cavaleiros": [],
+ "atlantique-guides/osm-es/Marina Isla Canela": [
+  {
+   "chaine": "Milordey Almeida",
+   "date": "2025-10-07",
+   "duree": 419,
+   "format": "video",
+   "id": "OkR9Cb76khw",
+   "langue": "pt",
+   "titre": "Isla Canela, o paraíso escondido  🌊☀"
+  }
+ ],
+ "atlantique-guides/osm-es/Marina del Odiel": [],
+ "atlantique-guides/osm-es/Puerto Deportivo de Gijón": [
+  {
+   "chaine": "María José Rubiera Álvarez",
+   "date": "2026-10-18",
+   "duree": 62,
+   "format": "video",
+   "id": "HYrMcZJuN_U",
+   "langue": "es",
+   "titre": "Puerto Deportivo de Gijón, Asturias"
+  }
+ ],
+ "atlantique-guides/osm-es/Puerto Deportivo de San Vicente de la Barquera": [
+  {
+   "chaine": "Mar Viviendo",
+   "date": "2024-08-01",
+   "duree": 516,
+   "format": "video",
+   "id": "UYuGKLSzSGg",
+   "langue": "es",
+   "titre": "Marviviendo live #482 Puerto Deportivo de San Vicente de la Barquera"
+  }
+ ],
+ "atlantique-guides/osm-es/Puerto de Tarifa": [
+  {
+   "chaine": "Maximiliano Cera",
+   "date": "2025-02-08",
+   "duree": 50,
+   "format": "short",
+   "id": "9giHT2eJEDQ",
+   "langue": "es",
+   "titre": "Puerto de Tarifa Andalucia"
+  }
+ ],
  "caraibes-gps/1.01/Dinner Key Marina": [
   {
    "chaine": "1776 Drone Airlines ",
@@ -5705,6 +5832,72 @@
    "id": "ZMQV_o1KPMg",
    "langue": "fr",
    "titre": "Martinique, Cap-Est, Le Francois, Ilet Chancel, Ilet Bouchard, Les Anses-d'Arlet #martinique"
+  }
+ ],
+ "mediterranee-guides/baleares/Cabrera": [],
+ "mediterranee-guides/espagne-mediterraneenne/Almerimar": [],
+ "mediterranee-guides/espagne-mediterraneenne/Barcelone": [],
+ "mediterranee-guides/espagne-mediterraneenne/Málaga": [
+  {
+   "chaine": "Cecilia on the Road",
+   "date": "2025-08-16",
+   "duree": 876,
+   "format": "video",
+   "id": "f0mGSAnatp4",
+   "langue": "fr",
+   "titre": "Malaga, Espagne: quoi faire, guide, conseils"
+  }
+ ],
+ "mediterranee-guides/osm-es/Puerto Deportivo de Garrucha": [
+  {
+   "chaine": "España Bretaña Tele 🇪🇸",
+   "date": "2025-07-11",
+   "duree": 23,
+   "format": "short",
+   "id": "LNj8oT8sb8E",
+   "langue": "es",
+   "titre": "GARRUCHA 🇪🇸 Puerto Deportivo"
+  }
+ ],
+ "mediterranee-guides/osm-hr/ACI Marina Rab": [
+  {
+   "chaine": "ACI Marinas",
+   "date": "2024-03-13",
+   "duree": 64,
+   "format": "video",
+   "id": "Xi8Wk_PEmEg",
+   "langue": "en",
+   "titre": "ACI MARINAS SUPETARSKA DRAGA I RAB"
+  }
+ ],
+ "mediterranee-guides/osm-hr/Marina Punat": [],
+ "mediterranee-guides/osm-hr/Marina Zadar": [
+  {
+   "chaine": "Big Game Al",
+   "date": "2026-05-30",
+   "duree": 906,
+   "format": "video",
+   "id": "yFT-YI-rSr4",
+   "langue": "en",
+   "titre": "A Day in Zadar Croatia from the Cruise Port"
+  },
+  {
+   "chaine": "Gems From Tours",
+   "date": "2025-11-26",
+   "duree": 22,
+   "format": "short",
+   "id": "lVofHAhZNRk",
+   "langue": "en",
+   "titre": "Zadar #marina #pier #walk around the #oldtown #Croatia #pov #Zara #Jadera #Dalmatia #riva"
+  },
+  {
+   "chaine": "Travelling Monkey",
+   "date": "2025-09-04",
+   "duree": 541,
+   "format": "video",
+   "id": "UldtAp-JZ3Q",
+   "langue": "en",
+   "titre": "Morning Drive Through Zadar Bay, Croatia 🇭🇷 | Scenic Waterfront Views (4K)"
   }
  ],
  "nootic/33c9ac7b": [

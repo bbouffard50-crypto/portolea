@@ -8213,6 +8213,105 @@
    }
   ]
  },
+ "pacifique-guides/osm-us/Haleiwa Boat Harbor": {
+  "fiche": "etats-unis-hawai-haleiwa-boat-harbor",
+  "nom": "Haleiwa Boat Harbor",
+  "videos": [
+   {
+    "id": "Q23057pqO9g",
+    "format": "video",
+    "titre": "Owner pulled his boat from Haleiwa Harbor",
+    "langue": "en",
+    "chaine": "KHON2 News",
+    "date": "2025-07-30",
+    "duree": 153
+   },
+   {
+    "id": "kSXoJQY1c5A",
+    "format": "video",
+    "titre": "Tsunami floods Haleiwa Boat Harbor on Oahu’s North Shore",
+    "langue": "en",
+    "chaine": "Hawaii News Now",
+    "date": "2025-07-30",
+    "duree": 62
+   },
+   {
+    "id": "8QFBvwVygiY",
+    "format": "video",
+    "titre": "Lance \"Bo\" Chavez- Haleiwa Boat Harbor (North Shore)",
+    "langue": "en",
+    "chaine": "FeelGood Studios",
+    "date": "2024-04-06",
+    "duree": 545
+   }
+  ]
+ },
+ "pacifique-guides/osm-us/Hawaii Kai Marina": {
+  "fiche": "etats-unis-hawai-hawaii-kai-marina",
+  "nom": "Hawaii Kai Marina",
+  "videos": [
+   {
+    "id": "2RvaeWyn-nU",
+    "format": "video",
+    "titre": "How to play SUP Polo without specialized equipment- Tom's rules and paying in the Hawaii Kai marina",
+    "langue": "en",
+    "chaine": "blueplanetsurf",
+    "date": "2026-07-11",
+    "duree": 467
+   },
+   {
+    "id": "4V1IiyZjdU0",
+    "format": "video",
+    "titre": "The Ultimate Guide to Hawaii Kai Townhomes & Marina Condos 🏝️",
+    "langue": "en",
+    "chaine": "David E. Buck, Realtor-Broker",
+    "date": "2025-06-25",
+    "duree": 2008
+   },
+   {
+    "id": "XopenH_iMTI",
+    "format": "video",
+    "titre": "Marina Front Living in Hawaii Kai | Kuapa Isle",
+    "langue": "en",
+    "chaine": "Dwell Hawaii",
+    "date": "2025-04-09",
+    "duree": 235
+   }
+  ]
+ },
+ "pacifique-guides/osm-us/Hickam Harbor": {
+  "fiche": "etats-unis-hawai-hickam-harbor",
+  "nom": "Hickam Harbor",
+  "videos": [
+   {
+    "id": "1IRr1_tFFG0",
+    "format": "video",
+    "titre": "USS Arizona Disinterment Ceremony held at Joint Base Pearl Harbor Hickam",
+    "langue": "en",
+    "chaine": "Hawaii News Now",
+    "date": "2026-12-08",
+    "duree": 174
+   },
+   {
+    "id": "2yT4ORy0Pb0",
+    "format": "video",
+    "titre": "Flying Space-A to Hawaii? Here’s the Hickam Rental Car Option",
+    "langue": "en",
+    "chaine": "Cliff Wagner",
+    "date": "2026-09-14",
+    "duree": 448
+   },
+   {
+    "id": "010UoBAXEBc",
+    "format": "video",
+    "titre": "Team Hickam hosts Wings of Aloha 2026 at Joint Base Pearl Harbor-Hickam",
+    "langue": "en",
+    "chaine": "Media Magik Entertainment",
+    "date": "2026-09-13",
+    "duree": 1224
+   }
+  ]
+ },
  "caraibes-gps/1.03/Crandon Marina": {
   "fiche": "etats-unis-key-biscayne-crandon-marina",
   "nom": "Crandon Marina",
