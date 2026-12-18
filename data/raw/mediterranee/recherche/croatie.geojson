@@ -1,0 +1,4782 @@
+{
+ "type": "FeatureCollection",
+ "name": "portolea_croatie",
+ "metadata": {
+  "basin": "mediterranee",
+  "schema_version": "1.2.0",
+  "coordinate_system": "WGS84",
+  "generated_at": "2026-12-18",
+  "data_license_note": "Coordinates and coastline from OpenStreetMap contributors (ODbL).",
+  "method": "wind_protection / swell_protection: computed from the land drawn on the site basemaps (Protomaps, OpenStreetMap ODbL, zoom 13) at the marker placed on water — for each sector, the longest open-water distance over a ±20° fan of rays, up to 5 km (protected < 1.5 km, tolerable < 5 km, exposed beyond). depth_range_m, bottom_types, anchoring_method, services and rules only where an official or open source states them; services not sourced are 'unreliable'. Coordinates: OSM object of the same name (verified_area) or approximate position (approx).",
+  "excluded_duplicates": [],
+  "region": "Croatia (HR): Istria, Kvarner, Zadar, Kornati, Šibenik, central and southern Dalmatia — anchorages"
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "hr-istria-uvala-portic",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.9164,
+     44.7767
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Istria",
+    "island": "Istria",
+    "spot_id": "hr-istria-uvala-portic",
+    "name": "Uvala Portić",
+    "local_name": "Uvala Portić",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [
+     "posidonia"
+    ],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 239,
+     "NE": 5000,
+     "E": 5000,
+     "SE": 191,
+     "S": 191,
+     "SW": 343,
+     "W": 334,
+     "NW": 182
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Donji Kamenjak protected landscape: do not anchor in Posidonia meadows; moor to the coast or designated spots where possible",
+     "Speedboats and jet skis must keep at least 300 m from shore"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://kamenjak.hr/en/plan-a-visit/code-of-conduct-for-visitors",
+     "https://kamenjak.hr/download/372f3edf-a79d-429f-a5eb-a102017fb59a/21-12-2019/studija_nosivog_kapaciteta_znacajnog_krajobraza_dkima.pdf",
+     "https://www.openstreetmap.org/node/497549321"
+    ],
+    "local_name_native": "Uvala Portić"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-istria-uvala-polje",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.904,
+     44.7854
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Istria",
+    "island": "Istria",
+    "spot_id": "hr-istria-uvala-polje",
+    "name": "Uvala Polje",
+    "local_name": "Uvala Polje",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [
+     "posidonia"
+    ],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 77,
+     "NE": 258,
+     "E": 258,
+     "SE": 125,
+     "S": 5000,
+     "SW": 5000,
+     "W": 5000,
+     "NW": 96
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Donji Kamenjak protected landscape: do not anchor in Posidonia meadows; moor to the coast or designated spots where possible",
+     "Speedboats and jet skis must keep at least 300 m from shore"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://kamenjak.hr/en/plan-a-visit/code-of-conduct-for-visitors",
+     "https://kamenjak.hr/download/372f3edf-a79d-429f-a5eb-a102017fb59a/21-12-2019/studija_nosivog_kapaciteta_znacajnog_krajobraza_dkima.pdf",
+     "https://www.openstreetmap.org/node/497549329"
+    ],
+    "local_name_native": "Uvala Polje"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-istria-luka-budava",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.9928,
+     44.8948
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Istria",
+    "island": "Istria",
+    "spot_id": "hr-istria-luka-budava",
+    "name": "Luka Budava",
+    "local_name": "Luka Budava",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 77,
+     "NE": 49,
+     "E": 68,
+     "SE": 930,
+     "S": 845,
+     "SW": 447,
+     "W": 892,
+     "NW": 892
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.5,
+    "sources": [
+     "https://www.openstreetmap.org/relation/10224895"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-primorje-gor-luka-sveta-fuska",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.4751,
+     45.0384
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Primorje-Gorski Kotar",
+    "island": "Krk",
+    "spot_id": "hr-primorje-gor-luka-sveta-fuska",
+    "name": "Luka Sveta Fuska",
+    "local_name": "Luka Sveta Fuska",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 153,
+     "NE": 266,
+     "E": 125,
+     "SE": 115,
+     "S": 5000,
+     "SW": 5000,
+     "W": 5000,
+     "NW": 125
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.5,
+    "sources": [
+     "https://www.openstreetmap.org/node/5625389800"
+    ],
+    "local_name_native": "Luka Sveta Fuska"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-primorje-gor-uvala-kruscica",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.465,
+     44.9487
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Primorje-Gorski Kotar",
+    "island": "Cres",
+    "spot_id": "hr-primorje-gor-uvala-kruscica",
+    "name": "Uvala Krušćica",
+    "local_name": "Uvala Krušćica",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 286,
+     "NE": 163,
+     "E": 5000,
+     "SE": 5000,
+     "S": 5000,
+     "SW": 210,
+     "W": 229,
+     "NW": 541
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.5,
+    "sources": [
+     "https://www.openstreetmap.org/node/928498976"
+    ],
+    "local_name_native": "Uvala Krušćica"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-primorje-gor-uvala-cikat",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.451,
+     44.5285
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Primorje-Gorski Kotar",
+    "island": "Lošinj",
+    "spot_id": "hr-primorje-gor-uvala-cikat",
+    "name": "Uvala Čikat",
+    "local_name": "Uvala Čikat",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 554,
+     "NE": 526,
+     "E": 669,
+     "SE": 240,
+     "S": 173,
+     "SW": 5000,
+     "W": 5000,
+     "NW": 183
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://arhiva.mali-losinj.hr/wp-content/uploads/2023/07/009-TOCKA-6.-DNEVNOG-REDA-Izvjesce-o-stanju-u-prostoru-GML-za-razdoblje-od-2019.-2022.-godine.pdf",
+     "https://www.openstreetmap.org/node/3197925821"
+    ],
+    "local_name_native": "Uvala Čikat"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-primorje-gor-uvala-krivica",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.4939,
+     44.4986
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Primorje-Gorski Kotar",
+    "island": "Lošinj",
+    "spot_id": "hr-primorje-gor-uvala-krivica",
+    "name": "Uvala Krivica",
+    "local_name": "Uvala Krivica",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": "mooring_buoy",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 297,
+     "NE": 97,
+     "E": 116,
+     "SE": 249,
+     "S": 5000,
+     "SW": 5000,
+     "W": 68,
+     "NW": 135
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Anchorage operated under a county concession (sidrište Krivica, Jadranka turizam, 2022-2032)"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://arhiva.mali-losinj.hr/wp-content/uploads/2023/07/009-TOCKA-6.-DNEVNOG-REDA-Izvjesce-o-stanju-u-prostoru-GML-za-razdoblje-od-2019.-2022.-godine.pdf",
+     "https://www.openstreetmap.org/node/406543011"
+    ],
+    "local_name_native": "Uvala Krivica"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-primorje-gor-uvala-balvanida",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.5005,
+     44.4915
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Primorje-Gorski Kotar",
+    "island": "Lošinj",
+    "spot_id": "hr-primorje-gor-uvala-balvanida",
+    "name": "Uvala Balvanida",
+    "local_name": "Uvala Balvanida",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 145,
+     "NE": 154,
+     "E": 316,
+     "SE": 202,
+     "S": 125,
+     "SW": 5000,
+     "W": 5000,
+     "NW": 173
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://arhiva.mali-losinj.hr/wp-content/uploads/2023/07/009-TOCKA-6.-DNEVNOG-REDA-Izvjesce-o-stanju-u-prostoru-GML-za-razdoblje-od-2019.-2022.-godine.pdf",
+     "https://www.openstreetmap.org/node/406543015"
+    ],
+    "local_name_native": "Uvala Balvanida"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-primorje-gor-ilovik-sveti-petar-ilovicki-kanal",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.5495,
+     44.4653
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Primorje-Gorski Kotar",
+    "island": "Ilovik",
+    "spot_id": "hr-primorje-gor-ilovik-sveti-petar-ilovicki-kanal",
+    "name": "Ilovik – Sveti Petar (Ilovički kanal)",
+    "local_name": "Ilovik – Sveti Petar (Ilovički kanal)",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": "mooring_buoy",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 59,
+     "NE": 87,
+     "E": 116,
+     "SE": 1166,
+     "S": 641,
+     "SW": 345,
+     "W": 5000,
+     "NW": 87
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Anchorage under a county concession (sidrište Ilovik, 2016-2026)",
+     "Strait 2.5 km long, 300 m wide; sheltered from most winds, only partly from jugo and bora"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://arhiva.mali-losinj.hr/wp-content/uploads/2023/07/009-TOCKA-6.-DNEVNOG-REDA-Izvjesce-o-stanju-u-prostoru-GML-za-razdoblje-od-2019.-2022.-godine.pdf",
+     "https://en.wikipedia.org/wiki/Ilovik",
+     "https://www.openstreetmap.org/node/5422558046"
+    ],
+    "local_name_native": "Uvala Sveti Petar"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-primorje-gor-uvala-bok-susak",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.3173,
+     44.5088
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Primorje-Gorski Kotar",
+    "island": "Susak",
+    "spot_id": "hr-primorje-gor-uvala-bok-susak",
+    "name": "Uvala Bok (Susak)",
+    "local_name": "Uvala Bok (Susak)",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 5000,
+     "NE": 5000,
+     "E": 497,
+     "SE": 183,
+     "S": 116,
+     "SW": 125,
+     "W": 125,
+     "NW": 5000
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Anchorage under a county concession (sidrište Bok 1, Susak)"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://arhiva.mali-losinj.hr/wp-content/uploads/2023/07/009-TOCKA-6.-DNEVNOG-REDA-Izvjesce-o-stanju-u-prostoru-GML-za-razdoblje-od-2019.-2022.-godine.pdf",
+     "https://www.openstreetmap.org/node/5448521712"
+    ],
+    "local_name_native": "Bok"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-primorje-gor-uvala-maracol",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.2545,
+     44.6447
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Primorje-Gorski Kotar",
+    "island": "Unije",
+    "spot_id": "hr-primorje-gor-uvala-maracol",
+    "name": "Uvala Maračol",
+    "local_name": "Uvala Maračol",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 401,
+     "NE": 220,
+     "E": 287,
+     "SE": 5000,
+     "S": 449,
+     "SW": 87,
+     "W": 97,
+     "NW": 544
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Anchorage under a county concession (sidrište Maračol)"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://arhiva.mali-losinj.hr/wp-content/uploads/2023/07/009-TOCKA-6.-DNEVNOG-REDA-Izvjesce-o-stanju-u-prostoru-GML-za-razdoblje-od-2019.-2022.-godine.pdf",
+     "https://www.openstreetmap.org/node/1390458356"
+    ],
+    "local_name_native": "Uvala Maracol"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-primorje-gor-kamporska-draga",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.6869,
+     44.7988
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Primorje-Gorski Kotar",
+    "island": "Rab",
+    "spot_id": "hr-primorje-gor-kamporska-draga",
+    "name": "Kamporska draga",
+    "local_name": "Kamporska draga",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 5000,
+     "NE": 1539,
+     "E": 1416,
+     "SE": 2204,
+     "S": 400,
+     "SW": 305,
+     "W": 5000,
+     "NW": 5000
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.5,
+    "sources": [
+     "https://www.openstreetmap.org/relation/10246089"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-zadar-uvala-vela-sabusa",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.2425,
+     44.0237
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Zadar",
+    "island": "Ugljan",
+    "spot_id": "hr-zadar-uvala-vela-sabusa",
+    "name": "Uvala Vela Sabuša",
+    "local_name": "Uvala Vela Sabuša",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 107,
+     "NE": 117,
+     "E": 97,
+     "SE": 107,
+     "S": 790,
+     "SW": 5000,
+     "W": 5000,
+     "NW": 126
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.5,
+    "sources": [
+     "https://www.openstreetmap.org/node/1396400190"
+    ],
+    "local_name_native": "Uvala Vela Sabuša"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-zadar-uvala-sakarun",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.8743,
+     44.1324
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Zadar",
+    "island": "Dugi Otok",
+    "spot_id": "hr-zadar-uvala-sakarun",
+    "name": "Uvala Sakarun",
+    "local_name": "Uvala Sakarun",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 241,
+     "NE": 212,
+     "E": 731,
+     "SE": 5000,
+     "S": 5000,
+     "SW": 270,
+     "W": 280,
+     "NW": 260
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://www.zadar.hr/datastore/filestore/10/Zadar-Region-Nautic_en.pdf",
+     "https://www.openstreetmap.org/node/1377905912"
+    ],
+    "local_name_native": "Uvala Sakarun"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-zadar-zaljev-pantera",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.8438,
+     44.1487
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Zadar",
+    "island": "Dugi Otok",
+    "spot_id": "hr-zadar-zaljev-pantera",
+    "name": "Zaljev Pantera",
+    "local_name": "Zaljev Pantera",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "fetch_m": {
+     "N": 5000,
+     "NE": 184,
+     "E": 155,
+     "SE": 1959,
+     "S": 673,
+     "SW": 491,
+     "W": 913,
+     "NW": 1902
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Connected to Čuna bay through a narrow channel; Čuna described as a safe anchorage"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://www.dugiotok.hr/en/activities-nautics",
+     "https://www.zadar.hr/datastore/filestore/10/Zadar-Region-Nautic_en.pdf",
+     "https://www.openstreetmap.org/relation/10132302"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-zadar-uvala-brbiscica",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.9905,
+     44.0542
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Zadar",
+    "island": "Dugi Otok",
+    "spot_id": "hr-zadar-uvala-brbiscica",
+    "name": "Uvala Brbišćica",
+    "local_name": "Uvala Brbišćica",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 222,
+     "NE": 290,
+     "E": 126,
+     "SE": 107,
+     "S": 5000,
+     "SW": 5000,
+     "W": 5000,
+     "NW": 97
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Described by the island tourist board as one of the safest anchorages of Dugi Otok"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://www.dugiotok.hr/en/activities-nautics",
+     "https://www.openstreetmap.org/node/6984966128"
+    ],
+    "local_name_native": "Uvala Brbišćica"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-zadar-luka-telascica",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.1733,
+     43.9012
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Zadar",
+    "island": "Dugi Otok",
+    "spot_id": "hr-zadar-luka-telascica",
+    "name": "Luka Telašćica",
+    "local_name": "Luka Telašćica",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 271,
+     "NE": 493,
+     "E": 1264,
+     "SE": 4454,
+     "S": 2121,
+     "SW": 743,
+     "W": 1890,
+     "NW": 473
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Inside Telašćica Nature Park: daily park ticket required",
+     "Anchoring allowed only exceptionally, per the park spatial plan and sea zoning",
+     "In the no-fishing sub-zone mooring is allowed only on buoys",
+     "Discharge of oily or sanitary water and waste prohibited",
+     "Fee: Telašćica Nature Park daily ticket required for every visitor (price list: pp-telascica.hr/pricelist)"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://narodne-novine.nn.hr/clanci/sluzbeni/2014_02_22_402.html",
+     "https://pp-telascica.hr/rules-of-conduct-in-the-nature-park/?lang=en",
+     "https://en.wikipedia.org/wiki/Tela%C5%A1%C4%87ica",
+     "https://www.openstreetmap.org/relation/10344297"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-zadar-uvala-mir",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.1589,
+     43.8924
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Zadar",
+    "island": "Dugi Otok",
+    "spot_id": "hr-zadar-uvala-mir",
+    "name": "Uvala Mir",
+    "local_name": "Uvala Mir",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": "mooring_buoy",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "fetch_m": {
+     "N": 2797,
+     "NE": 1331,
+     "E": 126,
+     "SE": 136,
+     "S": 165,
+     "SW": 88,
+     "W": 155,
+     "NW": 1862
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Designated buoy site in the Telašćica park spatial plan (NN 2014, art. 73)",
+     "Local port open to public traffic (art. 69)",
+     "Fee: Telašćica Nature Park daily ticket required for every visitor (price list: pp-telascica.hr/pricelist)"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://narodne-novine.nn.hr/clanci/sluzbeni/2014_02_22_402.html",
+     "https://www.openstreetmap.org/node/1293150298"
+    ],
+    "local_name_native": "Uvala Mir"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-zadar-uvala-tripuljak",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.151,
+     43.8984
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Zadar",
+    "island": "Dugi Otok",
+    "spot_id": "hr-zadar-uvala-tripuljak",
+    "name": "Uvala Tripuljak",
+    "local_name": "Uvala Tripuljak",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": "mooring_buoy",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 107,
+     "NE": 1302,
+     "E": 3375,
+     "SE": 1071,
+     "S": 271,
+     "SW": 97,
+     "W": 107,
+     "NW": 194
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Designated buoy site in the Telašćica park spatial plan (NN 2014, art. 73)",
+     "Fee: Telašćica Nature Park daily ticket required for every visitor (price list: pp-telascica.hr/pricelist)"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://narodne-novine.nn.hr/clanci/sluzbeni/2014_02_22_402.html",
+     "https://www.openstreetmap.org/node/2494949364"
+    ],
+    "local_name_native": "Uvala Tripuljak"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-zadar-brguljski-zaljev",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.8359,
+     44.218
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Zadar",
+    "island": "Molat",
+    "spot_id": "hr-zadar-brguljski-zaljev",
+    "name": "Brguljski zaljev",
+    "local_name": "Brguljski zaljev",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "fetch_m": {
+     "N": 989,
+     "NE": 672,
+     "E": 2772,
+     "SE": 5000,
+     "S": 3941,
+     "SW": 941,
+     "W": 1219,
+     "NW": 2283
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Brgulje is a port of local significance open to public traffic"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://narodne-novine.nn.hr/clanci/sluzbeni/2004_11_156_2724.html",
+     "https://www.openstreetmap.org/relation/10131779"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-zadar-siroka-uvala-ist",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.7758,
+     44.2643
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Zadar",
+    "island": "Ist",
+    "spot_id": "hr-zadar-siroka-uvala-ist",
+    "name": "Široka uvala (Ist)",
+    "local_name": "Široka uvala (Ist)",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 289,
+     "NE": 289,
+     "E": 1151,
+     "SE": 5000,
+     "S": 5000,
+     "SW": 5000,
+     "W": 930,
+     "NW": 1294
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Ist/Široka listed as a port of local significance open to public traffic"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://narodne-novine.nn.hr/clanci/sluzbeni/2004_11_156_2724.html",
+     "https://www.openstreetmap.org/relation/10131423"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-zadar-luka-krijal",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.5954,
+     44.3359
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Zadar",
+    "island": "Premuda",
+    "spot_id": "hr-zadar-luka-krijal",
+    "name": "Luka Krijal",
+    "local_name": "Luka Krijal",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "protected",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "protected",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 87,
+     "NE": 87,
+     "E": 231,
+     "SE": 5000,
+     "S": 5000,
+     "SW": 307,
+     "W": 5000,
+     "NW": 97
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Premuda/Krijal listed as a port of local significance open to public traffic"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://narodne-novine.nn.hr/clanci/sluzbeni/2004_11_156_2724.html",
+     "https://www.openstreetmap.org/node/5458500615"
+    ],
+    "local_name_native": "Luka Krijal"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-zadar-sidriste-sveti-ante-silba",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.7004,
+     44.3583
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Zadar",
+    "island": "Silba",
+    "spot_id": "hr-zadar-sidriste-sveti-ante-silba",
+    "name": "Sidrište Sveti Ante (Silba)",
+    "local_name": "Sidrište Sveti Ante (Silba)",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 126,
+     "NE": 202,
+     "E": 154,
+     "SE": 5000,
+     "S": 5000,
+     "SW": 5000,
+     "W": 145,
+     "NW": 116
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.5,
+    "sources": [
+     "https://www.openstreetmap.org/node/2410077464"
+    ],
+    "local_name_native": "Sveti Ante"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-sibenik-knin-uvala-lavsa",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.3694,
+     43.756
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Šibenik-Knin",
+    "island": "Lavsa",
+    "spot_id": "hr-sibenik-knin-uvala-lavsa",
+    "name": "Uvala Lavsa",
+    "local_name": "Uvala Lavsa",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "depth_range_m": null,
+    "bottom_types": [
+     "posidonia"
+    ],
+    "holding_quality": null,
+    "anchoring_method": "mooring_buoy",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 1904,
+     "NE": 2407,
+     "E": 542,
+     "SE": 146,
+     "S": 156,
+     "SW": 648,
+     "W": 165,
+     "NW": 223
+    },
+    "capacity_estimate": 10,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Kornati National Park: anchoring and overnight stays only in designated bays",
+     "Entry forbidden in the four strict protection zones of the park",
+     "Park aims to replace free anchoring by eco-moorings in all anchoring bays",
+     "10 eco-moorings installed (BIOPRESSADRIA) to protect Posidonia meadows",
+     "Fee: NP Kornati entry ticket per vessel (2026, 7-10.99 m, Jun-Sep: 65 EUR/day bought outside the park, 130 EUR bought inside); park buoys free with a valid ticket"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://np-kornati.hr/index.php?option=com_content&view=article&id=80&Itemid=282&lang=hr",
+     "https://np-kornati.hr/index.php?option=com_content&view=article&id=515:projekt-biopressadria-postavljeno-10-novih-ekoloskih-sidrista-u-uvali-lavsa&catid=44:projekti&Itemid=275&lang=hr",
+     "https://np-kornati.hr/images/uvodne/cjenik_2026_hr_novi.pdf",
+     "https://www.openstreetmap.org/node/7326053538"
+    ],
+    "local_name_native": "Uvala Lavsa"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-sibenik-knin-uvala-lojena-levrnaka",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.2475,
+     43.8193
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Šibenik-Knin",
+    "island": "Levrnaka",
+    "spot_id": "hr-sibenik-knin-uvala-lojena-levrnaka",
+    "name": "Uvala Lojena (Levrnaka)",
+    "local_name": "Uvala Lojena (Levrnaka)",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": "mooring_buoy",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 155,
+     "NE": 291,
+     "E": 252,
+     "SE": 706,
+     "S": 5000,
+     "SW": 5000,
+     "W": 5000,
+     "NW": 194
+    },
+    "capacity_estimate": 13,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Kornati National Park: anchoring and overnight stays only in designated bays",
+     "Entry forbidden in the four strict protection zones of the park",
+     "Park aims to replace free anchoring by eco-moorings in all anchoring bays",
+     "Fee: NP Kornati entry ticket per vessel (2026, 7-10.99 m, Jun-Sep: 65 EUR/day bought outside the park, 130 EUR bought inside); park buoys free with a valid ticket"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://np-kornati.hr/index.php?option=com_content&view=article&id=432&Itemid=414&lang=hr",
+     "https://np-kornati.hr/index.php?option=com_content&view=article&id=80&Itemid=282&lang=hr",
+     "https://np-kornati.hr/images/uvodne/cjenik_2026_hr_novi.pdf",
+     "https://www.openstreetmap.org/node/928137253"
+    ],
+    "local_name_native": "Uvala Lojena"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-sibenik-knin-ravni-zakan-kameni-zakan",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.4203,
+     43.72
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Šibenik-Knin",
+    "island": "Ravni Žakan",
+    "spot_id": "hr-sibenik-knin-ravni-zakan-kameni-zakan",
+    "name": "Ravni Žakan / Kameni Žakan",
+    "local_name": "Ravni Žakan / Kameni Žakan",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": "mooring_buoy",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "tolerable"
+    },
+    "fetch_m": {
+     "N": 919,
+     "NE": 2872,
+     "E": 2321,
+     "SE": 5000,
+     "S": 5000,
+     "SW": 5000,
+     "W": 5000,
+     "NW": 3133
+    },
+    "capacity_estimate": 23,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Kornati National Park: anchoring and overnight stays only in designated bays",
+     "Entry forbidden in the four strict protection zones of the park",
+     "Park aims to replace free anchoring by eco-moorings in all anchoring bays",
+     "Fee: NP Kornati entry ticket per vessel (2026, 7-10.99 m, Jun-Sep: 65 EUR/day bought outside the park, 130 EUR bought inside); park buoys free with a valid ticket"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://np-kornati.hr/index.php?option=com_content&view=article&id=432&Itemid=414&lang=hr",
+     "https://np-kornati.hr/index.php?option=com_content&view=article&id=80&Itemid=282&lang=hr",
+     "https://np-kornati.hr/images/uvodne/cjenik_2026_hr_novi.pdf",
+     "https://www.openstreetmap.org/way/754577950"
+    ],
+    "local_name_native": "Luka Žakan"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-sibenik-knin-uvala-vrulje-kornat",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.3,
+     43.8106
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Šibenik-Knin",
+    "island": "Kornat",
+    "spot_id": "hr-sibenik-knin-uvala-vrulje-kornat",
+    "name": "Uvala Vrulje (Kornat)",
+    "local_name": "Uvala Vrulje (Kornat)",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": "mooring_buoy",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 184,
+     "NE": 175,
+     "E": 445,
+     "SE": 262,
+     "S": 1314,
+     "SW": 5000,
+     "W": 1468,
+     "NW": 291
+    },
+    "capacity_estimate": 18,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Kornati National Park: anchoring and overnight stays only in designated bays",
+     "Entry forbidden in the four strict protection zones of the park",
+     "Park aims to replace free anchoring by eco-moorings in all anchoring bays",
+     "Fee: NP Kornati entry ticket per vessel (2026, 7-10.99 m, Jun-Sep: 65 EUR/day bought outside the park, 130 EUR bought inside); park buoys free with a valid ticket"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://np-kornati.hr/index.php?option=com_content&view=article&id=432&Itemid=414&lang=hr",
+     "https://np-kornati.hr/index.php?option=com_content&view=article&id=80&Itemid=282&lang=hr",
+     "https://np-kornati.hr/images/uvodne/cjenik_2026_hr_novi.pdf",
+     "https://www.openstreetmap.org/node/7041689809"
+    ],
+    "local_name_native": "Uvala Vrulje"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-sibenik-knin-stupica-vela",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.6906,
+     43.6337
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Šibenik-Knin",
+    "island": "Žirje",
+    "spot_id": "hr-sibenik-knin-stupica-vela",
+    "name": "Stupica Vela",
+    "local_name": "Stupica Vela",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 446,
+     "NE": 417,
+     "E": 5000,
+     "SE": 5000,
+     "S": 388,
+     "SW": 204,
+     "W": 805,
+     "NW": 698
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.5,
+    "sources": [
+     "https://www.openstreetmap.org/node/928137191"
+    ],
+    "local_name_native": "Stupica Vela"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-sibenik-knin-uvala-kosirina",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.6092,
+     43.7949
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Šibenik-Knin",
+    "island": "Murter",
+    "spot_id": "hr-sibenik-knin-uvala-kosirina",
+    "name": "Uvala Kosirina",
+    "local_name": "Uvala Kosirina",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 242,
+     "NE": 204,
+     "E": 281,
+     "SE": 2260,
+     "S": 5000,
+     "SW": 5000,
+     "W": 300,
+     "NW": 223
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Anchorage (sidrište) concession granted by Šibenik-Knin County on 23 Jan 2025 to Kosirina d.o.o."
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://pdf.dkom.hr/dokumentit/202503211349584127.pdf",
+     "https://www.openstreetmap.org/node/7052898896"
+    ],
+    "local_name_native": "Uvala Kosirina"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-sibenik-knin-luka-tijascica",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.7694,
+     43.7175
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Šibenik-Knin",
+    "island": "Tijat",
+    "spot_id": "hr-sibenik-knin-luka-tijascica",
+    "name": "Luka Tijašćica",
+    "local_name": "Luka Tijašćica",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 127,
+     "NE": 88,
+     "E": 252,
+     "SE": 5000,
+     "S": 475,
+     "SW": 136,
+     "W": 49,
+     "NW": 136
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.5,
+    "sources": [
+     "https://www.openstreetmap.org/node/5895101310"
+    ],
+    "local_name_native": "Luka Tijašćica"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-split-dalmat-uvala-necujam",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.32133,
+     43.38756
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Split-Dalmatia",
+    "island": "Šolta",
+    "spot_id": "hr-split-dalmat-uvala-necujam",
+    "name": "Uvala Nečujam",
+    "local_name": "Uvala Nečujam",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 5000,
+     "NE": 808,
+     "E": 545,
+     "SE": 497,
+     "S": 477,
+     "SW": 992,
+     "W": 769,
+     "NW": 788
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://croatia.hr/fr-fr/plages/plage-de-necujam",
+     "https://www.openstreetmap.org/relation/10954167"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-split-dalmat-uvala-sesula",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.21007,
+     43.39247
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Split-Dalmatia",
+    "island": "Šolta",
+    "spot_id": "hr-split-dalmat-uvala-sesula",
+    "name": "Uvala Šešula",
+    "local_name": "Uvala Šešula",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": "mooring_buoy",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 205,
+     "NE": 283,
+     "E": 205,
+     "SE": 166,
+     "S": 273,
+     "SW": 5000,
+     "W": 176,
+     "NW": 108
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "confirmed",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://www.dalmatia.hr/hidden-bays-in-the-adriatic-every-sailor-should-visit/",
+     "https://www.dalmatia.hr/activities/sesula-bay/",
+     "https://www.openstreetmap.org/node/5095255359"
+    ],
+    "local_name_native": "Uvala Šešula"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-split-dalmat-uvala-lucice",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.45005,
+     43.3041
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Split-Dalmatia",
+    "island": "Brač",
+    "spot_id": "hr-split-dalmat-uvala-lucice",
+    "name": "Uvala Lučice",
+    "local_name": "Uvala Lučice",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": "anchor_only",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 935,
+     "NE": 741,
+     "E": 536,
+     "SE": 5000,
+     "S": 5000,
+     "SW": 5000,
+     "W": 5000,
+     "NW": 926
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://www.dalmatia.hr/hidden-bays-in-the-adriatic-every-sailor-should-visit/",
+     "https://www.openstreetmap.org/node/1415078940"
+    ],
+    "local_name_native": "Lučice"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-split-dalmat-uvala-osibova",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.4331,
+     43.30982
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Split-Dalmatia",
+    "island": "Brač",
+    "spot_id": "hr-split-dalmat-uvala-osibova",
+    "name": "Uvala Osibova",
+    "local_name": "Uvala Osibova",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": "anchor_only",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 624,
+     "NE": 546,
+     "E": 157,
+     "SE": 273,
+     "S": 5000,
+     "SW": 5000,
+     "W": 5000,
+     "NW": 244
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://www.dalmatia.hr/hidden-bays-in-the-adriatic-every-sailor-should-visit/",
+     "https://www.openstreetmap.org/node/1947937893"
+    ],
+    "local_name_native": "Uvala Osibova"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-split-dalmat-uvala-vinogradisce-palmizana",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.3894,
+     43.15724
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Split-Dalmatia",
+    "island": "Sveti Klement (Pakleni otoci)",
+    "spot_id": "hr-split-dalmat-uvala-vinogradisce-palmizana",
+    "name": "Uvala Vinogradišće (Palmižana)",
+    "local_name": "Uvala Vinogradišće (Palmižana)",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "exposed",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "exposed",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 215,
+     "NE": 235,
+     "E": 196,
+     "SE": 147,
+     "S": 5000,
+     "SW": 1464,
+     "W": 157,
+     "NW": 128
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Part of the protected landscape 'Pakleni otoci' (značajni krajobraz) and Natura 2000 site"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://hr.wikipedia.org/wiki/Palmi%C5%BEana",
+     "https://visithvar.hr/see-and-do/vinogradisce-palmizana/",
+     "https://gospodarstvo.gov.hr/UserDocsImages//UPRAVA%20ZA%20ZA%C5%A0TITU%20PRIRODE/NATURA%202000//PU%206105%20Hvar.pdf",
+     "https://www.openstreetmap.org/node/5684514736"
+    ],
+    "local_name_native": "Uvala Vinogradišće"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-split-dalmat-zdrilca",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.41665,
+     43.15715
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Split-Dalmatia",
+    "island": "Marinkovac (Pakleni otoci)",
+    "spot_id": "hr-split-dalmat-zdrilca",
+    "name": "Ždrilca",
+    "local_name": "Ždrilca",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 2128,
+     "NE": 1894,
+     "E": 89,
+     "SE": 40,
+     "S": 40,
+     "SW": 50,
+     "W": 69,
+     "NW": 518
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "confirmed",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Part of the protected landscape 'Pakleni otoci' (značajni krajobraz) and Natura 2000 site"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://visithvar.hr/see-and-do/zdrilca/",
+     "https://gospodarstvo.gov.hr/UserDocsImages//UPRAVA%20ZA%20ZA%C5%A0TITU%20PRIRODE/NATURA%202000//PU%206105%20Hvar.pdf",
+     "https://www.openstreetmap.org/way/1211658104"
+    ],
+    "local_name_native": "Ždrilca"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-split-dalmat-stipanska-uvala",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.4228,
+     43.15909
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Split-Dalmatia",
+    "island": "Marinkovac (Pakleni otoci)",
+    "spot_id": "hr-split-dalmat-stipanska-uvala",
+    "name": "Stipanska uvala",
+    "local_name": "Stipanska uvala",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 128,
+     "NE": 108,
+     "E": 157,
+     "SE": 5000,
+     "S": 5000,
+     "SW": 176,
+     "W": 167,
+     "NW": 176
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Part of the protected landscape 'Pakleni otoci' (značajni krajobraz) and Natura 2000 site"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://gospodarstvo.gov.hr/UserDocsImages//UPRAVA%20ZA%20ZA%C5%A0TITU%20PRIRODE/NATURA%202000//PU%206105%20Hvar.pdf",
+     "https://www.openstreetmap.org/node/6933076698"
+    ],
+    "local_name_native": "Stipanska uvala"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-split-dalmat-uvala-pokonji-dol",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.45504,
+     43.16289
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Split-Dalmatia",
+    "island": "Hvar",
+    "spot_id": "hr-split-dalmat-uvala-pokonji-dol",
+    "name": "Uvala Pokonji dol",
+    "local_name": "Uvala Pokonji dol",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 89,
+     "NE": 98,
+     "E": 59,
+     "SE": 5000,
+     "S": 5000,
+     "SW": 5000,
+     "W": 50,
+     "NW": 50
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://hr.wikipedia.org/wiki/Pokonji_dol",
+     "https://www.openstreetmap.org/node/1423828336"
+    ],
+    "local_name_native": "Uvala Pokonji dol"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-split-dalmat-uvala-dubovica",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.53362,
+     43.144
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Split-Dalmatia",
+    "island": "Hvar",
+    "spot_id": "hr-split-dalmat-uvala-dubovica",
+    "name": "Uvala Dubovica",
+    "local_name": "Uvala Dubovica",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 235,
+     "NE": 235,
+     "E": 118,
+     "SE": 5000,
+     "S": 5000,
+     "SW": 5000,
+     "W": 5000,
+     "NW": 137
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.5,
+    "sources": [
+     "https://www.openstreetmap.org/node/1102170248"
+    ],
+    "local_name_native": "Uvala Dubovica"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-split-dalmat-uvala-veliki-pokrivenik",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.88558,
+     43.14951
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Split-Dalmatia",
+    "island": "Hvar",
+    "spot_id": "hr-split-dalmat-uvala-veliki-pokrivenik",
+    "name": "Uvala Veliki Pokrivenik",
+    "local_name": "Uvala Veliki Pokrivenik",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": "anchor_only",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 5000,
+     "NE": 5000,
+     "E": 108,
+     "SE": 98,
+     "S": 186,
+     "SW": 186,
+     "W": 98,
+     "NW": 98
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://www.dalmatia.hr/hidden-bays-in-the-adriatic-every-sailor-should-visit/",
+     "https://www.openstreetmap.org/node/3004866241"
+    ],
+    "local_name_native": "Uvala Veliki Pokrivenik"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-split-dalmat-uvala-stoncica",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.24355,
+     43.06858
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Split-Dalmatia",
+    "island": "Vis",
+    "spot_id": "hr-split-dalmat-uvala-stoncica",
+    "name": "Uvala Stončica",
+    "local_name": "Uvala Stončica",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 5000,
+     "NE": 5000,
+     "E": 79,
+     "SE": 128,
+     "S": 460,
+     "SW": 372,
+     "W": 128,
+     "NW": 343
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "http://www.tz-vis.hr/Default.aspx?sifraStranica=150",
+     "https://www.gradvis.hr/wp-content/uploads/2021/02/RAZVOJNA-STRATEGIJA-GRADA-VISA-2021_2027-6.pdf",
+     "https://www.openstreetmap.org/relation/10128794"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-split-dalmat-budikovac-laguna",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.24255,
+     43.02595
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Split-Dalmatia",
+    "island": "Veli Budikovac",
+    "spot_id": "hr-split-dalmat-budikovac-laguna",
+    "name": "Budikovac (laguna)",
+    "local_name": "Budikovac (laguna)",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 79,
+     "NE": 284,
+     "E": 5000,
+     "SE": 5000,
+     "S": 5000,
+     "SW": 128,
+     "W": 40,
+     "NW": 50
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "approx",
+    "confidence_score": 0.3,
+    "sources": [
+     "https://hr.wikipedia.org/wiki/Veli_Budikovac",
+     "https://www.openstreetmap.org/relation/11153285"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-split-dalmat-ravnik",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.22552,
+     43.01797
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Split-Dalmatia",
+    "island": "Ravnik",
+    "spot_id": "hr-split-dalmat-ravnik",
+    "name": "Ravnik",
+    "local_name": "Ravnik",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 1125,
+     "NE": 5000,
+     "E": 167,
+     "SE": 59,
+     "S": 50,
+     "SW": 5000,
+     "W": 1135,
+     "NW": 822
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "approx",
+    "confidence_score": 0.3,
+    "sources": [
+     "https://www.openstreetmap.org/relation/12154689"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-split-dalmat-luka-rukavac",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.21526,
+     43.02087
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Split-Dalmatia",
+    "island": "Vis",
+    "spot_id": "hr-split-dalmat-luka-rukavac",
+    "name": "Luka Rukavac",
+    "local_name": "Luka Rukavac",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 235,
+     "NE": 421,
+     "E": 2093,
+     "SE": 5000,
+     "S": 5000,
+     "SW": 294,
+     "W": 304,
+     "NW": 441
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.5,
+    "sources": [
+     "https://www.openstreetmap.org/node/6760603199"
+    ],
+    "local_name_native": "Luka Rukavac"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-split-dalmat-uvala-mezuporat",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.02005,
+     42.98227
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Split-Dalmatia",
+    "island": "Biševo",
+    "spot_id": "hr-split-dalmat-uvala-mezuporat",
+    "name": "Uvala Mezuporat",
+    "local_name": "Uvala Mezuporat",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 5000,
+     "NE": 5000,
+     "E": 5000,
+     "SE": 128,
+     "S": 157,
+     "SW": 128,
+     "W": 89,
+     "NW": 108
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://hr.wikipedia.org/wiki/Mezuporat",
+     "https://www.openstreetmap.org/node/5829824769"
+    ],
+    "local_name_native": "Uvala Mezuporat"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-dubrovnik-ne-skrivena-luka",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.88864,
+     42.73298
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Dubrovnik-Neretva",
+    "island": "Lastovo",
+    "spot_id": "hr-dubrovnik-ne-skrivena-luka",
+    "name": "Skrivena Luka",
+    "local_name": "Skrivena Luka",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": "mooring_buoy",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 472,
+     "NE": 246,
+     "E": 305,
+     "SE": 325,
+     "S": 541,
+     "SW": 767,
+     "W": 276,
+     "NW": 443
+    },
+    "capacity_estimate": 15,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "confirmed",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Anchoring not permitted at the park mooring sites (only with an authorised park officer's assistance)",
+     "Boats must leave the moorings when forecast wind exceeds 20 m/s",
+     "Buoys installed to protect Posidonia meadows from anchors",
+     "Lastovo Islands Nature Park ticket (vignette) required for vessels; mooring fee not included",
+     "Buoys: 13 for boats up to 20 m, 2 up to 30 m",
+     "Fee: Nature park mooring: 40 EUR/day for 10.01–20 m (price list from 1 Apr 2024) + park ticket"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://pp-lastovo.hr/moorings/?lang=en",
+     "https://pp-lastovo.hr/tickets-price-list/?lang=en",
+     "https://www.htz.hr/sites/default/files/2023-09/Lastovo%20-%20ENG%2C%20HRV.pdf",
+     "https://hr.wikipedia.org/wiki/Skrivena_Luka",
+     "https://www.openstreetmap.org/relation/10312405"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-dubrovnik-ne-uvala-zaklopatica",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.87608,
+     42.77362
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Dubrovnik-Neretva",
+    "island": "Lastovo",
+    "spot_id": "hr-dubrovnik-ne-uvala-zaklopatica",
+    "name": "Uvala Zaklopatica",
+    "local_name": "Uvala Zaklopatica",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": "mooring_buoy",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 128,
+     "NE": 5000,
+     "E": 207,
+     "SE": 109,
+     "S": 217,
+     "SW": 246,
+     "W": 226,
+     "NW": 167
+    },
+    "capacity_estimate": 15,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "confirmed",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Anchoring not permitted at the park mooring sites (only with an authorised park officer's assistance)",
+     "Boats must leave the moorings when forecast wind exceeds 20 m/s",
+     "Buoys installed to protect Posidonia meadows from anchors",
+     "Lastovo Islands Nature Park ticket (vignette) required for vessels; mooring fee not included",
+     "Park buoys along the south coast of the islet Zaklopatica, boats up to 20 m",
+     "Fee: Nature park mooring: 40 EUR/day for 10.01–20 m (price list from 1 Apr 2024) + park ticket"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://pp-lastovo.hr/moorings/?lang=en",
+     "https://pp-lastovo.hr/tickets-price-list/?lang=en",
+     "https://www.htz.hr/sites/default/files/2023-09/Lastovo%20-%20ENG%2C%20HRV.pdf",
+     "https://www.openstreetmap.org/node/6988142665"
+    ],
+    "local_name_native": "Uvala Zaklopatica"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-dubrovnik-ne-uvala-saplun",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.98566,
+     42.78022
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Dubrovnik-Neretva",
+    "island": "Mladine (Lastovnjaci)",
+    "spot_id": "hr-dubrovnik-ne-uvala-saplun",
+    "name": "Uvala Saplun",
+    "local_name": "Uvala Saplun",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": "mooring_buoy",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "protected",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "protected",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 5000,
+     "NE": 89,
+     "E": 5000,
+     "SE": 128,
+     "S": 99,
+     "SW": 89,
+     "W": 5000,
+     "NW": 5000
+    },
+    "capacity_estimate": 12,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Anchoring not permitted at the park mooring sites (only with an authorised park officer's assistance)",
+     "Boats must leave the moorings when forecast wind exceeds 20 m/s",
+     "Buoys installed to protect Posidonia meadows from anchors",
+     "Lastovo Islands Nature Park ticket (vignette) required for vessels; mooring fee not included",
+     "Boats up to 20 m",
+     "Fee: Nature park mooring: 40 EUR/day for 10.01–20 m (price list from 1 Apr 2024) + park ticket"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://pp-lastovo.hr/moorings/?lang=en",
+     "https://pp-lastovo.hr/tickets-price-list/?lang=en",
+     "https://www.openstreetmap.org/node/6943421761"
+    ],
+    "local_name_native": "Uvala Saplun"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-dubrovnik-ne-luka-velji-lago",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.81901,
+     42.75712
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Dubrovnik-Neretva",
+    "island": "Lastovo",
+    "spot_id": "hr-dubrovnik-ne-luka-velji-lago",
+    "name": "Luka Velji Lago",
+    "local_name": "Luka Velji Lago",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": "mooring_buoy",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 806,
+     "NE": 659,
+     "E": 393,
+     "SE": 1228,
+     "S": 1326,
+     "SW": 5000,
+     "W": 747,
+     "NW": 826
+    },
+    "capacity_estimate": 15,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Anchoring not permitted at the park mooring sites (only with an authorised park officer's assistance)",
+     "Boats must leave the moorings when forecast wind exceeds 20 m/s",
+     "Buoys installed to protect Posidonia meadows from anchors",
+     "Lastovo Islands Nature Park ticket (vignette) required for vessels; mooring fee not included",
+     "Buoys: 13 for boats up to 20 m, 2 up to 30 m",
+     "Fee: Nature park mooring: 40 EUR/day for 10.01–20 m (price list from 1 Apr 2024) + park ticket"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://pp-lastovo.hr/moorings/?lang=en",
+     "https://pp-lastovo.hr/tickets-price-list/?lang=en",
+     "https://www.openstreetmap.org/node/6988142666"
+    ],
+    "local_name_native": "Luka Velji Lago"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-dubrovnik-ne-luka-polace",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     17.37844,
+     42.78731
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Dubrovnik-Neretva",
+    "island": "Mljet",
+    "spot_id": "hr-dubrovnik-ne-luka-polace",
+    "name": "Luka Polače",
+    "local_name": "Luka Polače",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 560,
+     "NE": 2003,
+     "E": 1807,
+     "SE": 158,
+     "S": 158,
+     "SW": 158,
+     "W": 207,
+     "NW": 688
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Mljet National Park: vessel entrance ticket required",
+     "Speed limit 5 kn within 150 m of the coast",
+     "Anchoring prohibited in park zone IIc outside the designated anchoring areas (Polače, Pomena)",
+     "Avoid Posidonia meadows; anchor on sand",
+     "Anchoring allowed in Luka Polače from Lunđina (Rogač bay) to Rt Lenga and the area toward Kobrava"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://np-mljet.hr/information-for-yachtmen/?lang=en",
+     "https://www.openstreetmap.org/node/935602299"
+    ],
+    "local_name_native": "Luka Polače"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-dubrovnik-ne-uvala-pomena-lokva",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     17.34352,
+     42.78864
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Dubrovnik-Neretva",
+    "island": "Mljet",
+    "spot_id": "hr-dubrovnik-ne-uvala-pomena-lokva",
+    "name": "Uvala Pomena (Lokva)",
+    "local_name": "Uvala Pomena (Lokva)",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 305,
+     "NE": 2249,
+     "E": 79,
+     "SE": 128,
+     "S": 138,
+     "SW": 79,
+     "W": 79,
+     "NW": 658
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Mljet National Park: vessel entrance ticket required",
+     "Speed limit 5 kn within 150 m of the coast",
+     "Anchoring prohibited in park zone IIc outside the designated anchoring areas (Polače, Pomena)",
+     "Avoid Posidonia meadows; anchor on sand",
+     "Anchoring allowed in Lokva bay through Kulijer and Konštar toward Pomeštak (avoiding Galicija)"
+    ],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://np-mljet.hr/information-for-yachtmen/?lang=en",
+     "https://www.openstreetmap.org/node/6985692117"
+    ],
+    "local_name_native": "Uvala Pomena"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-dubrovnik-ne-luka-okuklje",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     17.67068,
+     42.72629
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Dubrovnik-Neretva",
+    "island": "Mljet",
+    "spot_id": "hr-dubrovnik-ne-luka-okuklje",
+    "name": "Luka Okuklje",
+    "local_name": "Luka Okuklje",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 246,
+     "NE": 118,
+     "E": 433,
+     "SE": 315,
+     "S": 109,
+     "SW": 158,
+     "W": 197,
+     "NW": 168
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://mljet.hr/?u=coast-and-beaches%2Fen%2Fst%2F130",
+     "https://www.mljet.hr/dokumenti/MLJET-ENGL_biciklisticka_karta.pdf",
+     "https://www.openstreetmap.org/node/6974780687"
+    ],
+    "local_name_native": "Luka Okuklje"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-dubrovnik-ne-prozurska-luka",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     17.64871,
+     42.73067
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Dubrovnik-Neretva",
+    "island": "Mljet",
+    "spot_id": "hr-dubrovnik-ne-prozurska-luka",
+    "name": "Prožurska Luka",
+    "local_name": "Prožurska Luka",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 5000,
+     "NE": 335,
+     "E": 148,
+     "SE": 138,
+     "S": 118,
+     "SW": 128,
+     "W": 138,
+     "NW": 138
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://mljet.hr/?u=coast-and-beaches%2Fen%2Fst%2F130",
+     "https://www.mljet.hr/dokumenti/MLJET-ENGL_biciklisticka_karta.pdf",
+     "https://www.openstreetmap.org/node/6977931819"
+    ],
+    "local_name_native": "Luka Prožura"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-dubrovnik-ne-luka-saplunara",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     17.73637,
+     42.69704
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Dubrovnik-Neretva",
+    "island": "Mljet",
+    "spot_id": "hr-dubrovnik-ne-luka-saplunara",
+    "name": "Luka Saplunara",
+    "local_name": "Luka Saplunara",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 423,
+     "NE": 433,
+     "E": 404,
+     "SE": 256,
+     "S": 5000,
+     "SW": 5000,
+     "W": 315,
+     "NW": 227
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://mljet.hr/?u=coast-and-beaches%2Fen%2Fst%2F130",
+     "https://www.openstreetmap.org/node/3073170409"
+    ],
+    "local_name_native": "Luka Saplunara"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-dubrovnik-ne-badija-south-shore",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     17.162,
+     42.948
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Dubrovnik-Neretva",
+    "island": "Badija",
+    "spot_id": "hr-dubrovnik-ne-badija-south-shore",
+    "name": "Badija (south shore)",
+    "local_name": "Badija (south shore)",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": "anchor_only",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 382,
+     "NE": 2566,
+     "E": 5000,
+     "SE": 1264,
+     "S": 1401,
+     "SW": 911,
+     "W": 1048,
+     "NW": 1479
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "approx",
+    "confidence_score": 0.3,
+    "sources": [
+     "https://visitkorcula.eu/en/mjesta-na-otoku-korcula/"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-dubrovnik-ne-uvala-pupnatska-luka",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     17.00212,
+     42.92652
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Dubrovnik-Neretva",
+    "island": "Korčula",
+    "spot_id": "hr-dubrovnik-ne-uvala-pupnatska-luka",
+    "name": "Uvala Pupnatska Luka",
+    "local_name": "Uvala Pupnatska Luka",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 187,
+     "NE": 187,
+     "E": 99,
+     "SE": 108,
+     "S": 5000,
+     "SW": 5000,
+     "W": 148,
+     "NW": 99
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "confirmed",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://croatia.hr/en-gb/beaches/pupnatska-luka-pupnat-harbor",
+     "https://visitkorcula.eu/en/beaches/beach-pupnatska-luka/",
+     "https://www.openstreetmap.org/node/3762409086"
+    ],
+    "local_name_native": "Uvala Pupnatska Luka"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-dubrovnik-ne-uvala-zuljana",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     17.45309,
+     42.89173
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Dubrovnik-Neretva",
+    "island": "Pelješac",
+    "spot_id": "hr-dubrovnik-ne-uvala-zuljana",
+    "name": "Uvala Žuljana",
+    "local_name": "Uvala Žuljana",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 216,
+     "NE": 148,
+     "E": 128,
+     "SE": 148,
+     "S": 177,
+     "SW": 5000,
+     "W": 5000,
+     "NW": 5000
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://www.ston.hr/?u=zuljana%2Feng%2Fst%2F44",
+     "https://www.openstreetmap.org/node/913201531"
+    ],
+    "local_name_native": "Uvala Žuljana"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-dubrovnik-ne-uvala-prapratna",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     17.67382,
+     42.81026
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Dubrovnik-Neretva",
+    "island": "Pelješac",
+    "spot_id": "hr-dubrovnik-ne-uvala-prapratna",
+    "name": "Uvala Prapratna",
+    "local_name": "Uvala Prapratna",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 786,
+     "NE": 697,
+     "E": 403,
+     "SE": 5000,
+     "S": 5000,
+     "SW": 5000,
+     "W": 5000,
+     "NW": 423
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.5,
+    "sources": [
+     "https://www.openstreetmap.org/node/6943986194"
+    ],
+    "local_name_native": "Uvala Prapratna"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-dubrovnik-ne-sipanska-luka",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     17.8663,
+     42.7297
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Dubrovnik-Neretva",
+    "island": "Šipan",
+    "spot_id": "hr-dubrovnik-ne-sipanska-luka",
+    "name": "Šipanska Luka",
+    "local_name": "Šipanska Luka",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "fetch_m": {
+     "N": 69,
+     "NE": 50,
+     "E": 89,
+     "SE": 187,
+     "S": 197,
+     "SW": 197,
+     "W": 1072,
+     "NW": 1917
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "approx",
+    "confidence_score": 0.3,
+    "sources": [
+     "https://hr.wikipedia.org/wiki/%C5%A0ipanska_Luka",
+     "https://croatia.hr/en-gb/nautical/the-island-of-sipan-the-prince-of-the-elaphites"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-dubrovnik-ne-uvala-sunj",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     17.95449,
+     42.679
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Dubrovnik-Neretva",
+    "island": "Lopud",
+    "spot_id": "hr-dubrovnik-ne-uvala-sunj",
+    "name": "Uvala Šunj",
+    "local_name": "Uvala Šunj",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 266,
+     "NE": 276,
+     "E": 5000,
+     "SE": 5000,
+     "S": 364,
+     "SW": 207,
+     "W": 256,
+     "NW": 276
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://visitdubrovnik.hr/destinations/dubrovnik-and-surroundings/",
+     "https://www.openstreetmap.org/node/2394830874"
+    ],
+    "local_name_native": "Uvala Šunj"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-dubrovnik-ne-uvala-donje-celo",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.00377,
+     42.67898
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Dubrovnik-Neretva",
+    "island": "Koločep",
+    "spot_id": "hr-dubrovnik-ne-uvala-donje-celo",
+    "name": "Uvala Donje Čelo",
+    "local_name": "Uvala Donje Čelo",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 453,
+     "NE": 276,
+     "E": 187,
+     "SE": 207,
+     "S": 217,
+     "SW": 187,
+     "W": 4141,
+     "NW": 5000
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://tzdubrovnik.hr/lang/en/get/prirodne_znamenitosti/53059/elafite_islands.html",
+     "https://www.openstreetmap.org/node/6943947351"
+    ],
+    "local_name_native": "Uvala Donje Čelo"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "hr-dubrovnik-ne-uvala-tiha",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.22083,
+     42.58327
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "Dubrovnik-Neretva",
+    "island": "Mainland (Cavtat)",
+    "spot_id": "hr-dubrovnik-ne-uvala-tiha",
+    "name": "Uvala Tiha",
+    "local_name": "Uvala Tiha",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 4708,
+     "NE": 1044,
+     "E": 109,
+     "SE": 266,
+     "S": 217,
+     "SW": 266,
+     "W": 109,
+     "NW": 5000
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://visit.cavtat-konavle.com/downloads/Cavtat_map.pdf",
+     "https://www.openstreetmap.org/node/6943961109"
+    ],
+    "local_name_native": "Uvala Tiha"
+   }
+  }
+ ]
+}
