@@ -405,14 +405,13 @@
     });
   }
   var retourPasseport = racine.querySelector('[data-retour-passeport]');
-  choisiPhoto(racine.querySelector('[data-photo-passeport]'), function (f, erreur) {
-    var dit = function (x, g) { retour(retourPasseport, x, g); };
-    if (!f) { dit(erreur, 'attention'); return; }
+  // Bande MRZ d'une photo, lue ici : {meilleur: {mrz, lu} ou null, textes}. Aussi pour la bourse aux équipiers (D120 lot 3).
+  function lirePhotoMrz(f, dit) {
     var meilleur = null, textes = [], bmp = null, pentes = {};
     // Du plus probable au moins probable ; on s'arrête dès que les trois clés de contrôle tombent juste.
     var ESSAIS = [{ rot: 0, bas: 0.4, seuil: true }, { rot: 0, bas: 0.4 }, { rot: 0, bas: 0, seuil: true }, { rot: 0, bas: 0, psm: '11' },
       { rot: 270, bas: 0.4, seuil: true }, { rot: 90, bas: 0.4, seuil: true }, { rot: 180, bas: 0.4, seuil: true }];
-    bitmapDe(f).catch(function () { throw new Error('format'); }).then(function (b) { bmp = b; return ocr(dit); }).then(function (w) {
+    return bitmapDe(f).catch(function () { throw new Error('format'); }).then(function (b) { bmp = b; return ocr(dit); }).then(function (w) {
       return ESSAIS.reduce(function (suite, o, n) {
         return suite.then(function (fini) {
           if (fini) return true;
@@ -428,7 +427,13 @@
             });
         });
       }, Promise.resolve(false));
-    }).then(function () {
+    }).then(function () { return { meilleur: meilleur, textes: textes }; });
+  }
+  choisiPhoto(racine.querySelector('[data-photo-passeport]'), function (f, erreur) {
+    var dit = function (x, g) { retour(retourPasseport, x, g); };
+    if (!f) { dit(erreur, 'attention'); return; }
+    lirePhotoMrz(f, dit).then(function (r) {
+      var meilleur = r.meilleur, textes = r.textes;
       var detail = racine.querySelector('[data-texte-lu-passeport]');
       detail.hidden = !textes.join('').trim(); detail.querySelector('pre').textContent = textes.map(function (x, n) { return T('— essai {n} —', { n: n + 1 }) + '\n' + x.trim(); }).join('\n\n');
       if (!meilleur) { dit(T('Bande du passeport introuvable sur la photo. Reprenez-la à plat, sans reflet, les deux lignes du bas bien nettes, ou saisissez à la main.'), 'attention'); return; }
@@ -441,6 +446,15 @@
   var retourBateau = racine.querySelector('[data-retour-bateau]'), texteLu = racine.querySelector('[data-texte-lu-bateau]');
   var NOMS_CHAMPS = { nom: T('nom'), immatriculation: T('immatriculation'), port_attache: T('port d’attache'), hin: T('numéro de coque'), mmsi: 'MMSI',
     indicatif: T('indicatif'), longueur: T('longueur'), largeur: T('largeur'), tirant: T('tirant d’eau'), jauge: T('jauge'), annee: T('année'), proprietaire: T('propriétaire') };
+  // Tout le texte d'une photo (acte de francisation, diplôme), lu ici.
+  function lirePhotoTexte(f, dit) {
+    return ocr(dit).then(function (w) {
+      dit(T('Lecture de la photo…'));
+      return w.setParameters({ tessedit_char_whitelist: '', tessedit_pageseg_mode: '3' })
+        .then(function () { return imageDe(f, false); }).then(function (c) { return w.recognize(c); });
+    }).then(function (r) { return r.data.text; });
+  }
+  window.portolea.lecture = { mrz: lirePhotoMrz, texte: lirePhotoTexte, illisible: illisible };
   choisiPhoto(racine.querySelector('[data-photo-bateau]'), function (f, erreur) {
     var dit = function (x, g) { retour(retourBateau, x, g); };
     if (!f) { dit(erreur, 'attention'); return; }

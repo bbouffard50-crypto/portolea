@@ -1567,6 +1567,20 @@ def colonne_principale(sections, ordre):
     return "".join(sections[k] for k in avant if sections[k]) + (f'<div class="l-fin">{fin}</div>' if fin else "")
 
 
+def bloc_embarquer(lieu):
+    """D120 lot 8 (maquette G1) : « Embarquer ici », le panneau de la capitainerie en ligne. Texte identique sur toutes les
+    fiches (une seule traduction) ; la clé et le nom vont en attributs, lieu.js ajoute les annonces ouvertes au départ."""
+    if lieu.get("type") not in ("mouillage", "port_marina"):
+        return ""
+    return (f'<section class="l-section l-embarquer" aria-labelledby="t-embarquer" data-embarquer="{e(lieu["ext_key"])}" '
+            f'data-embarquer-nom="{e(donnees.nom_court(lieu["nom"]))}">'
+            f'<h2 class="t-etiquette" id="t-embarquer">{icones.svg("users")} Embarquer ici</h2>'
+            '<ol class="l-embarquer__liste" data-embarquer-liste hidden></ol>'
+            '<p>Un bateau qui part d’ici cherche peut-être des équipiers&nbsp;; ou publiez vos dates et vos places libres.</p>'
+            '<p class="k-actions"><a class="n-btn n-btn--secondaire" href="/fr/equipiers/" data-embarquer-chercher>Chercher un bateau ou des équipiers</a>'
+            '<a class="n-btn n-btn--discret" href="/fr/equipiers/publier/">Publier une annonce</a></p></section>')
+
+
 def bloc_meteo(relatif, apercu, abri=(), houle_de=()):
     """Météo marine (etl/meteo.py) : meteo.js lit la prévision et remplit la section, cachée sans elle, et croise
     le vent prévu avec les secteurs abrités (`abri`) et la houle prévue avec les secteurs rouleurs (`houle_de`).
@@ -1834,7 +1848,7 @@ def construire(d, nom, fiche=None, apercu=True, classement_=None):
             "en_bref": bloc_en_bref(fiche, lieu, badges, bandeau_bref, relatif,
                                     contacts_guide.contacts(fiche.get("guide_source") or fiche.get("guide"))),  # D052 : les services sont dans les pictos
             "visuel": bloc_galerie(fiche["nom"], photos, dims, apercu) if photos and not media else "",
-            "s_videos": "" if media else videos, "s_meteo": meteo, "pub_colonne": bloc_pub("colonne", apercu),
+            "s_videos": "" if media else videos, "s_meteo": meteo + bloc_embarquer(lieu), "pub_colonne": bloc_pub("colonne", apercu),
             "media_lieu": media,
             # D031, étendu aux ports le 25/11 : ni onglets ni rappel ; le titre ouvre la colonne de gauche, le texte suit sans intertitre visible
             "titre_lieu": bloc_titre(fiche, zone_nom, rang, avis_officiels.encadre(lieu["zone_key"])),

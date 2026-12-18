@@ -37,7 +37,7 @@ DEFAUTS = i18n.DEFAUTS
 VERROU = RACINE / "data/review/traduction-auto.verrou"  # une seule traduction automatique à la fois
 ECHECS_MAX = 3  # appels ratés d'affilée : Claude ne répond pas (bac à sable, hors ligne), inutile d'insister
 ECRITES = 0  # traductions écrites par ce processus (la traduction automatique reconstruit le site s'il y en a)
-LANGUE = {"en": "anglais", "de": "allemand", "es": "espagnol", "pl": "polonais"}
+LANGUE = {"en": "anglais", "de": "allemand", "es": "espagnol", "pl": "polonais", "it": "italien"}
 TAILLE_LOT, MOTS_LOT, DELAI = 80, 1500, 600  # blocs et mots par lot, délai d'un appel (s)
 SCHEMA = {"type": "object", "required": ["traductions"],
           "properties": {"traductions": {"type": "array", "items": {
@@ -69,7 +69,7 @@ def glossaire(lg):
 
 
 def consigne(lg):
-    exemple = {"en": "Grenada", "de": "Grenada", "es": "Granada", "pl": "Grenada"}[lg]
+    exemple = {"en": "Grenada", "de": "Grenada", "es": "Granada", "pl": "Grenada", "it": "Grenada"}[lg]
     return SYSTEME.format(langue=LANGUE[lg], exemple=exemple, glossaire=glossaire(lg))
 
 

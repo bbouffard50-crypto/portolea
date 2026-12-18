@@ -38,7 +38,13 @@ import panneau_avis  # noqa: E402
 import page_proposer  # noqa: E402
 import page_itineraire  # noqa: E402  (D040 : générateur d'itinéraire)
 import page_carte  # noqa: E402  (D060 lot B : carte du bassin)
+import page_calendrier  # noqa: E402  (D127 : calendrier des événements)
 import page_partage  # noqa: E402  (D048 : itinéraire partagé, /fr/i/{jeton}/)
+import page_equipiers  # noqa: E402  (D120 : bourse aux équipiers)
+import page_regates  # noqa: E402  (D120 lot 6 : une page par régate)
+import page_missions  # noqa: E402  (D120 lot 7 : missions et emplois en mer)
+import page_trajets  # noqa: E402  (D120 lot 8 : pages par trajet et par port de départ)
+import page_bourse_seo  # noqa: E402  (D120 : pages par zone, guides bateau-stop et convoyage, maillage)
 import page_preparer  # noqa: E402  (D125 : préparer sa croisière, par bassin)
 import classement  # noqa: E402
 import page_lieu  # noqa: E402
@@ -57,7 +63,7 @@ ESBUILD = RACINE / "outils/minification/node_modules/.bin/esbuild"  # D105 : min
 # Polices (woff2, OFL) hébergées avec le site : déclarées dans design-system/project/tokens.json, préchargées par les pages.
 POLICES = "\n".join(f'<link rel="preload" href="{e(p)}" as="font" type="font/woff2" crossorigin>' for p in tokens.preloads())
 SCRIPTS = ["site.js", "recherche.js", "carte.js", "carte-zones.js", "accueil.js", "lieu.js", "meteo.js", "maree.js", "frequentation.js", "zone.js", "compte.js", "papiers.js", "avis.js", "proposer.js",
-           "itineraire.js", "itineraire-page.js", "itineraire-envoi.js", "partage.js", "mesure.js"]  # D040 : le moteur de calcul, puis sa page ; D048 : envoi, partage ; D078 : mesure d'audience
+           "itineraire.js", "itineraire-page.js", "itineraire-envoi.js", "partage.js", "mesure.js", "equipiers.js", "bourse-compte.js", "missions.js"]  # D040 : le moteur de calcul, puis sa page ; D048 : envoi, partage ; D078 : mesure d'audience
 SYMBOLES_RECHERCHE = ("anchor", "sailboat", "hammer", "map-pin")  # dessinées par recherche.js
 # Champ de recherche de l'en-tête (D031), avec les icônes que recherche.js dessine dans ses suggestions.
 RECHERCHE_ENTETE = (
@@ -290,7 +296,7 @@ def polices_integrees(styles):
     return re.sub(r'url\("/assets/polices/([^"]+)"\)', donnees_police, styles)
 
 
-RUBRIQUES = ("carte", "antilles", "itineraires", "preparer-sa-croisiere", "qui-sommes-nous")
+RUBRIQUES = ("carte", "antilles", "itineraires", "preparer-sa-croisiere", "equipiers", "qui-sommes-nous")
 
 
 def rubrique_active(html, chemin, cartes):
@@ -400,6 +406,8 @@ def assembler():
                 # Générateur d'itinéraire (D040) : sa feuille, les données du moteur et le contenu des étapes, lus par sa seule page
                 "assets/itineraire.css": (ICI / "assets/itineraire.css").read_text(encoding="utf-8"),
                 "assets/partage.css": (ICI / "assets/partage.css").read_text(encoding="utf-8"),  # D048 : itinéraire partagé
+                "assets/equipiers.css": (ICI / "assets/equipiers.css").read_text(encoding="utf-8"),  # D120 : bourse aux équipiers
+                "assets/canaux-bourse.json": page_equipiers.canaux(),  # D120 lot 5 : groupes du bassin, partage fait par le membre
                 "assets/modeles-bateaux.json": modeles_bateaux(),  # D055 : catalogue lu par « Ma flotte »
                 "assets/itineraire.json": json.dumps(itineraire_moteur, ensure_ascii=False, separators=(",", ":")),
                 "assets/itineraire-fiches.json": json.dumps(itineraire_fiches, ensure_ascii=False, separators=(",", ":")),
@@ -456,11 +464,20 @@ def assembler():
         page_fixe("mentions-legales", "Mentions légales", "Éditeur, directeur de la publication et hébergeur du site Portolea.",
                   graphe=lambda c, u: [ariane("Mentions légales", u)])]
     itineraire = page_itineraire.construire()  # D040 : visible par tous, dans le plan du site
+    bourse = page_equipiers.construire()  # D120 : la recherche dans le plan du site, l'annonce et la publication hors moteurs
+    bourse += page_regates.construire(d["chemins_lieux"], {k: donnees.nom_court(x["nom"]) for k, x in d["lieux_par_cle"].items()})  # lot 6
+    bourse += page_missions.construire()  # lot 7 : la liste dans le plan du site, la mission et la publication hors moteurs
+    annonces = page_trajets.instantane()
+    trajets = page_trajets.construire(annonces, d["lieux_par_cle"], d["chemins_lieux"])  # lot 8 : trajets et ports de départ
+    bourse += trajets + page_bourse_seo.construire(d, annonces, trajets)  # SEO : guides (bateau-stop, convoyage) et pages par zone
+    hub = next(p for p in bourse if p["contenu"].count(page_equipiers.MAILLAGE))  # D126 : le hub lie les zones, guides, ports et trajets
+    hub["contenu"] = hub["contenu"].replace(page_equipiers.MAILLAGE, page_bourse_seo.maillage(bourse))
+    fixes.append(page_calendrier.construire(d, publies, {p["relatif"] for p in pages_zones}, {p["relatif"] for p in pages_lieux}, ariane))  # D127
     carte = [page_carte.construire(par_bassin[b["cle"]][0], [par_bassin[x["cle"]][0] for x in publies]) for b in publies]  # D060 lot B, D109 : la carte du monde, et la même ouverte sur chaque autre bassin
     # D084 : une page sans image de partage prend celle de l'accueil
     image_defaut = next(iter(re.findall(r'<meta property="og:image"[^>]*>', pages[0].get("meta_image", ""))), "")
     cartes = {id(p) for p in pages_lieux + pages_zones + carte}  # rubrique « Cartes » de l'en-tête : carte, pays et fiches
-    for page in pages + fixes + carte + itineraire + [page_introuvable(), recherche] + page_compte.construire() + page_proposer.construire() + page_partage.construire():  # compte, proposer : hors plan du site
+    for page in pages + fixes + carte + itineraire + [page_introuvable(), recherche] + page_compte.construire() + page_proposer.construire() + page_partage.construire() + bourse:  # compte, proposer : hors plan du site
         # D031 : recherche.js partout, et un champ de recherche dans l'en-tête (D060 : sur l'accueil aussi, montré par accueil.js
         # quand le héros est passé ; la page de résultats a le sien) ; D078 : mesure.js partout, juste après site.js
         page["scripts"] = [s for nom in page["scripts"] for s in ((nom, "mesure.js", "recherche.js") if nom == "site.js" else (nom,))]
@@ -500,11 +517,14 @@ def assembler():
     fichiers.update(hebergeur())
     fichiers["robots.txt"] = robots()
     fichiers[f"{indexnow.CLE}.txt"] = indexnow.CLE  # D084 : clé IndexNow, publiée à la racine comme le veut le protocole
-    fichiers["sitemap.xml"] = plan_du_site(pages + fixes + carte + itineraire)
+    fichiers["sitemap.xml"] = plan_du_site(pages + fixes + carte + itineraire + [b for b in bourse if not b.get("noindex")])
     fichiers["llms.txt"] = resume_pour_ia(d, donnees.totaux(d), pages_lieux)
     fichiers, i18n.RAPPORT = i18n.multilingue(fichiers, d, SITE_URL, scripts)  # D043 : /en/, /de/… + hreflang, sitemaps
     i18n.enregistrer_adresses()  # D124 : adresses publiées, pour rediriger celles qui changeront
     redirections, entetes = page_partage.regles_hebergeur(fichiers)  # D048 : un jeton → la page de partage de sa langue
+    r_bourse, e_bourse = page_equipiers.regles_hebergeur(fichiers)  # D120 : une annonce → la page d'annonce de sa langue
+    r_missions, e_missions = page_missions.regles_hebergeur(fichiers)  # lot 7 : une mission → la page de mission de sa langue
+    redirections, entetes = redirections + r_bourse + r_missions, entetes + e_bourse + e_missions
     fichiers["_redirects"] = redirections + fichiers["_redirects"]
     # Le noindex d'hebergeur() rejoint le bloc `/*` de securite() : Pages n'applique que le dernier de deux blocs `/*` (D087).
     fichiers["_headers"] = entetes + securite(fichiers) + fichiers.pop("_headers", "").replace("/*\n", "", 1)

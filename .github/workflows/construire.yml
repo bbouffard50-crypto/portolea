@@ -98,6 +98,7 @@ jobs:
           PORTOLEA_FOURNISSEURS: ${{ vars.PORTOLEA_FOURNISSEURS }}   # boutons de connexion : seulement les fournisseurs prêts
           PORTOLEA_SUPABASE_URL: ${{ secrets.PORTOLEA_SUPABASE_URL }}   # sans elles, le site se croit « site de test » (03/12)
           PORTOLEA_SUPABASE_CLE: ${{ secrets.PORTOLEA_SUPABASE_CLE }}   # clé publique, écrite dans les pages de toute façon
+          PORTOLEA_BOURSE_INSTANTANE: "1"   # D120 lot 8 : pages par trajet et par port, lues dans la base à l'assemblage, jamais écrites dans le dépôt
           PORTOLEA_COURRIELS: "1"   # Resend vérifié : le site promet l'e-mail de fin d'analyse
         run: python3 site/build.py > /tmp/build.log && tail -3 /tmp/build.log
       - name: Garder les pages traduites (cache, D105)

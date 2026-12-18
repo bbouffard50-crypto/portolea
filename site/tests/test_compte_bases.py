@@ -100,7 +100,8 @@ class MonEntreprise(unittest.TestCase):
         ports = [x for x in tout if x["t"] == "port"]
         self.assertGreater(len(ports), 300)
         self.assertTrue(all(d["chemins_lieux"][x["k"]] == x["u"] for x in ports))  # la clé du générateur, celle de entreprise_bases
-        self.assertFalse([x for x in tout if x["t"] != "port" and "k" in x])
+        self.assertFalse([x for x in tout if x["t"] not in ("port", "mouillage") and "k" in x])  # D120 : départ d'une annonce
+        self.assertIn("x.t === 'port' && x.f && x.k", (ASSETS / "compte.js").read_text(encoding="utf-8"))  # les bases : ports seuls
         self.assertFalse([x for x in donnees.index_recherche(d) if "k" in x])  # port sans page : pas de base possible
 
 

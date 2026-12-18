@@ -38,6 +38,17 @@ _LANGUES = bassin.langues()  # data/ref/langues.json (D101) : la même liste que
 LANGUES = tuple(_LANGUES["site"])
 PIVOT = _LANGUES["pivot"]
 AUTRES = tuple(lg for lg in LANGUES if lg != PIVOT)
+# D120 lot 9 : une langue partielle n'a que quelques rubriques (préfixes /fr/<rubrique>/) ; le reste du site, son index de
+# recherche et ses adresses de zones restent en français, et elle ne paraît au sélecteur que sur ses pages.
+PARTIELLES = {lg: tuple(r) for lg, r in _LANGUES.get("partielles", {}).items()}
+COMPLETES = tuple(lg for lg in LANGUES if lg not in PARTIELLES)
+
+
+def couvre(chemin, lg):
+    """La page française `chemin` a-t-elle une version dans la langue `lg` (toujours vrai pour une langue complète) ?"""
+    return lg not in PARTIELLES or chemin == "/404.html" or any(chemin.startswith(f"/{PIVOT}/{r}/") for r in PARTIELLES[lg])
+
+
 X_DEFAULT = _LANGUES["x_default"]
 SITEMAP_MAX = 40_000  # URL par fichier de sitemap (limite des moteurs : 50 000)
 NOMS = _LANGUES["noms"]
@@ -45,7 +56,7 @@ LOCALES = _LANGUES["locales"]
 # Segments d'URL traduits (D003, D058) : chaque bassin (son slug par langue, D101) et ses pages mouillages / ports.
 # Les autres segments fixes restent en français.
 SEGMENTS = {
-    **{b["slug"][PIVOT]: {lg: b["slug"][lg] for lg in AUTRES} for b in bassin.tous()},
+    **{b["slug"][PIVOT]: {lg: b["slug"][lg] for lg in AUTRES if lg not in PARTIELLES} for b in bassin.tous()},
     "mouillages": {"en": "anchorages", "de": "ankerplaetze", "es": "fondeaderos", "pl": "kotwicowiska"},
     "ports": {"en": "ports", "de": "haefen", "es": "puertos", "pl": "porty"},
 }
@@ -58,7 +69,26 @@ PAGES_TRADUITES = {
     "itineraires/nouveau": {"en": "itineraries/new", "de": "toernrouten/neu", "es": "itinerarios/nuevo", "pl": "trasy/nowa"},
     "carte": {"en": "map", "de": "karte", "es": "mapa", "pl": "mapa"},
     "qui-sommes-nous": {"en": "about-us", "de": "ueber-uns", "es": "quienes-somos", "pl": "o-nas"},
+    "calendrier": {"en": "events-calendar", "de": "veranstaltungskalender", "es": "calendario-de-eventos", "pl": "kalendarz-wydarzen"},
 }
+# D120 lot 8 : les rubriques de la bourse, traduites avec tout ce qui est dessous (annonces, régates, missions) ; l'ancien
+# segment français de chaque langue redirige en 301. Les sous-segments (annonce, publier, trajets…) et les slugs restent.
+PREFIXES_TRADUITS = {
+    "equipiers": {"en": "crew", "de": "mitsegeln", "es": "tripulacion", "pl": "zaloga", "it": "equipaggi"},
+    "regates": {"en": "regattas", "de": "regatten", "es": "regatas", "pl": "regaty", "it": "regate"},
+    "emplois-en-mer": {"en": "yacht-crew-jobs", "de": "jobs-auf-see", "es": "trabajo-en-barco", "pl": "praca-na-jachcie", "it": "lavoro-in-barca"},
+    # guides de la bourse (page_bourse_seo) : slugs des requêtes réelles (docs/bourse-equipiers/mots-cles-2026-12-16.md)
+    "bateau-stop": {"en": "boat-hitchhiking", "de": "hand-gegen-koje", "es": "barco-stop", "pl": "autostop-jachtowy", "it": "imbarco-in-barca"},
+    "convoyage-bateau": {"en": "yacht-delivery", "de": "ueberfuehrungstoern", "es": "traslado-de-barcos", "pl": "przeprowadzanie-jachtow",
+                         "it": "trasferimento-barche"},
+}
+
+
+def prefixe(fr, lg):
+    """« /{lg}/{segment}/ » d'une rubrique de la bourse dans la langue (le français tel quel)."""
+    return f"/{lg}/{fr if lg == PIVOT else PREFIXES_TRADUITS[fr].get(lg, fr)}/"
+
+
 NOMS_ZONES = RACINE / "data/raw/wikidata/noms-zones.json"
 NAVIGATION = json.loads((RACINE / "data/ref/noms-zones-navigation.json").read_text(encoding="utf-8"))["zones"]  # D128
 ADRESSES_A_JOUR = {}  # registre D124 après la dernière construction
@@ -520,7 +550,7 @@ def chemins_zones(d, lg):
 def correspondances(d, lg):
     """{chemin français : chemin dans la langue} des zones, hubs, lieux et du bassin."""
     import donnees
-    if lg == PIVOT:
+    if lg == PIVOT or lg in PARTIELLES:  # une langue partielle n'a pas de pages de zones ni de lieux
         return {}
     zones = chemins_zones(d, lg)
     corr = {d["chemins"][k]: v for k, v in zones.items()}
@@ -549,7 +579,12 @@ def traduire_chemin(chemin, lg, corr):
     """Un chemin français -> le même dans la langue : par la table, sinon le préfixe seul change (pages fixes)."""
     if lg == PIVOT or not chemin.startswith("/fr/"):
         return chemin
-    return corr.get(chemin) or f"/{lg}/" + chemin[len("/fr/"):]
+    if chemin in corr:
+        return corr[chemin]
+    for fr in PREFIXES_TRADUITS:
+        if chemin.startswith(f"/fr/{fr}/"):
+            return prefixe(fr, lg) + chemin[len(f"/fr/{fr}/"):]
+    return f"/{lg}/" + chemin[len("/fr/"):]
 
 
 def traduire_chemins(texte, lg, corr):
@@ -671,7 +706,8 @@ def multilingue(fichiers, d, site, scripts):
     for lg in AUTRES:
         corr = corrs[lg] = correspondances(d, lg)
         tr, omises, partielles = Traducteur(lg), [], []
-        tr.page, sources = "assets/textes.json", {nom: textes_js(script) for nom, script in scripts.items()}
+        utiles = None if lg not in PARTIELLES else {n for c in pages_fr if couvre(chemin_de(c), lg) for n in re.findall(r'src="/assets/([a-z0-9_-]+\.js)', fichiers[c])}
+        tr.page, sources = "assets/textes.json", {nom: textes_js(script) for nom, script in scripts.items() if utiles is None or nom in utiles}
         if "zone.js" in sources:  # D115 : le genre des escales dans la bulle de la carte (x.s), libellés fixes traduits une fois
             sources["zone.js"] += [t for t in libelles_escales() if t not in sources["zone.js"]]
         if "itineraire-page.js" in sources:
@@ -679,6 +715,9 @@ def multilingue(fichiers, d, site, scripts):
         textes = {x: t for x in dict.fromkeys(y for v in sources.values() for y in v) for t in [tr.bloc(x)] if t is not None}
         fichiers[f"assets/textes.{lg}.json"] = json.dumps(textes, ensure_ascii=False, separators=(",", ":"))
         for c in pages_fr:
+            if not couvre(chemin_de(c), lg):  # langue partielle : la page reste en français, ses liens y mènent
+                omises.append(chemin_de(c))
+                continue
             tr.page = c
             t = cache.traduire(tr, fichiers[c])
             if t is None:
@@ -691,15 +730,18 @@ def multilingue(fichiers, d, site, scripts):
             # D102 : le catalogue des textes des scripts de la page (un seul jeu de scripts, la langue vient de la page)
             noms = re.findall(r'src="/assets/([a-z0-9_-]+\.js)', t)
             t = t.replace(BLOC_TEXTES, bloc_textes({x: textes[x] for n in noms for x in sources.get(n, ()) if x in textes}), 1)
-            t = t.replace('data-index="/assets/recherche.json', f'data-index="/assets/recherche.{lg}.json')
-            t = t.replace('data-evenements="/assets/evenements.json', f'data-evenements="/assets/evenements.{lg}.json')
-            t = re.sub(r'data-zones="/assets/(zones(?:-[a-z0-9-]+)?)\.json', rf'data-zones="/assets/\1.{lg}.json', t)  # carte d'un bassin (D060 lot B, D109)
+            if lg not in PARTIELLES:  # une langue partielle garde l'index français (noms de lieux, adresses de fiches)
+                t = t.replace('data-index="/assets/recherche.json', f'data-index="/assets/recherche.{lg}.json')
+                t = t.replace('data-evenements="/assets/evenements.json', f'data-evenements="/assets/evenements.{lg}.json')
+                t = re.sub(r'data-zones="/assets/(zones(?:-[a-z0-9-]+)?)\.json', rf'data-zones="/assets/\1.{lg}.json', t)  # carte d'un bassin (D060 lot B, D109)
             versions[chemin_de(c)][lg] = cible
             traduites[(lg, c)] = cible
             brouillons[f"{lg}/{c}"] = t
         cache.valider()
         rapport[lg] = {"publiees": len(pages_fr) - len(omises), "omises": omises, "partielles": partielles,
                        "manquants": tr.manquants}
+        if lg in PARTIELLES:  # ni index de recherche, ni agenda, ni cartes, ni llms.txt dans la langue
+            continue
         cartes = sorted(n[len("assets/"):-len(".json")] for n in fichiers if re.fullmatch(r"assets/zones(-[a-z0-9-]+)?\.json", n))  # une par bassin (D109)
         for nom, cles in (("recherche", {"s"}), ("evenements", {"n", "q", "v"}), *((n, set()) for n in cartes)):  # zones : noms de zones et chemins seulement
             if f"assets/{nom}.json" in fichiers:
@@ -776,7 +818,10 @@ def multilingue(fichiers, d, site, scripts):
             if not cible:  # page omise dans la langue : vers le français, comme les autres pages omises
                 cible, code = f"/{PIVOT}/{fr}/", 302
             redirections += [f"/{lg}/{fr}/ {cible} {code}", f"/{lg}/{fr} {cible} {code}"]
-        for o in rapport[lg]["omises"][:1900 // len(AUTRES)]:
+        for fr in PREFIXES_TRADUITS:  # D120 lot 8 : /en/equipiers/… → /en/crew/…
+            if f"/{PIVOT}/{fr}/" in versions and prefixe(fr, lg) != f"/{lg}/{fr}/":
+                redirections.append(f"/{lg}/{fr}/* {prefixe(fr, lg)}:splat 301")
+        for o in ([] if lg in PARTIELLES else rapport[lg]["omises"][:1900 // len(COMPLETES[1:] or AUTRES)]):
             redirections.append(f"{traduire_chemin(o, lg, corrs[lg])} {o} 302")
     global ADRESSES_A_JOUR
     connues = json.loads(ADRESSES.read_text()) if ADRESSES.exists() else {}

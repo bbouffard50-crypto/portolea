@@ -291,7 +291,7 @@ class Accueil(unittest.TestCase):
         connus |= {"/" + c[:-len("index.html")] for c in FICHIERS if c.endswith("index.html")}  # D043 : accueils des autres langues
         liens = re.findall(r'<a [^>]*href="([^"]+)"', PAGE)
         internes = [l.split("#")[0] for l in liens if not l.startswith(("#", "http"))]
-        self.assertTrue(60 < len(internes) < 230, len(internes))  # D114 : cinq bassins au menu et au pied (133) ; 17/12 : index des destinations de tous les bassins (206) ; + vivier des mieux notés du monde et classement de chaque bassin
+        self.assertTrue(60 < len(internes) < 270, len(internes))  # 17/12 : + vivier des mieux notés du monde et classement de chaque bassin ; D114 : cinq bassins au menu et au pied (133) ; 17/12 : index des destinations de tous les bassins (206), section « Embarquer » D126
         self.assertEqual([l for l in internes if l not in connus], [])
         self.assertEqual([l for l in liens if l.startswith("http") and l not in RESEAUX
                           and not l.startswith(("https://commons.wikimedia.org/", "https://creativecommons.org/", "https://www.flickr.com/"))], [])
@@ -397,11 +397,13 @@ class Accueil(unittest.TestCase):
         self.assertNotIn("Sans réseau au mouillage", PAGE)  # promesse retirée tant que le hors ligne n'existe pas
 
     def test_entete(self):
-        """D039, D060 : quatre liens de navigation (icône seule de 900 à 1 279 px, libellé gardé), un menu <details> pour le téléphone."""
+        """D039, D060 : cinq liens de navigation depuis D120 (icône seule de 900 à 1 279 px, libellé court, intitulé complet en title, fondateur 17/12), un menu <details> pour le téléphone."""
         entete = re.search(r'<header class="s-entete">(.*?)</header>', PAGE, re.S).group(1)
         nav = re.search(r'<nav class="s-entete__nav" aria-label="Portolea">(.*?)</nav>', entete, re.S).group(1)
-        self.assertEqual(re.findall(r'href="([^"]+)"', nav), ["/fr/carte/", "/fr/itineraires/nouveau/", "/fr/preparer-sa-croisiere/", "/fr/qui-sommes-nous/"])
-        self.assertEqual(re.findall(r'<span>([^<]+)</span></a>', nav), ["Cartes", "Créer mon itinéraire", "Préparer ma croisière", "Qui sommes-nous"])
+        self.assertEqual(re.findall(r'href="([^"]+)"', nav), ["/fr/carte/", "/fr/itineraires/nouveau/", "/fr/preparer-sa-croisiere/", "/fr/equipiers/", "/fr/qui-sommes-nous/"])
+        self.assertEqual(re.findall(r'<span>([^<]+)</span></a>', nav), ["Cartes", "Itinéraire", "Préparer", "Bourse aux équipiers", "Qui sommes-nous"])
+        self.assertIn('title="Bourse aux équipiers"><svg', nav)
+        self.assertEqual(len(set(re.findall(r"<svg.*?</svg>", nav, re.S))), 5)  # une icône différente par lien
         self.assertNotIn("aria-current", nav)  # l'accueil n'est dans aucune rubrique
         for chemin, lien in (("fr/carte/index.html", "/fr/carte/"), ("fr/antilles/index.html", "/fr/carte/"), ("fr/grenade/carriacou/tyrrel-bay/index.html", "/fr/carte/"),
                              ("fr/itineraires/nouveau/index.html", "/fr/itineraires/nouveau/"),
@@ -411,7 +413,7 @@ class Accueil(unittest.TestCase):
         menu = re.search(r'<details class="s-menu">(.*?)</details>', entete, re.S).group(1)
         bassins = [donnees.bassin.chemin(b, "fr") for b in donnees.bassins_publies(D)]  # D114 : cinq bassins
         self.assertEqual(re.findall(r'href="([^"]+)"', menu), bassins + ["/fr/carte/", "/fr/itineraires/nouveau/", "/fr/preparer-sa-croisiere/",
-                                                                         "/fr/qui-sommes-nous/", "/fr/contact/", "/fr/compte/inscription/"])
+                                                                         "/fr/equipiers/", "/fr/calendrier/", "/fr/qui-sommes-nous/", "/fr/contact/", "/fr/compte/inscription/"])
         liens = [h for h in re.findall(r'href="([^"]+)"', entete.split("<nav")[0]) if h != "/en/"]  # D043 : lien EN dès que l'accueil anglais est publié
         self.assertEqual(liens, ["/fr/"])
         self.assertIn('href="/fr/compte/connexion/">Se connecter</a>', entete)
@@ -444,12 +446,12 @@ class Accueil(unittest.TestCase):
 
     def test_poids(self):
         # La fiche porte les repères de sa carte, icônes comprises : une fois compressée, elle reste légère.
-        for chemin, maximum in (("fr/index.html", 88),  # 17/12 : vivier de 15 mouillages du monde, 5 visibles par jour ≈ 9 Ko
-                                ("fr/grenade/carriacou/tyrrel-bay/index.html", 155),  # D114 + D115 : cinq bassins au menu du téléphone et au pied, repère marina voisin (154,2 Ko)  # D099 : + module « Faire sa clearance ici » ≈ 4,5 Ko (151,5 Ko)  # D092 : vidéos en <bdi>, libellé du lien par aria-labelledby ≈ +60 o par vidéo (147,0 Ko)  # 28/11 : + prochaines éditions datées par la veille D073 (145,2 Ko)  # 27/11 : + agenda daté (Event) et date de mise à jour ≈ 1 Ko (143,9 Ko)  # 26/11 : + sélecteur de langue et menus ≈ 0,7 Ko (142,7 Ko ; 30,5 Ko compressée, sous 31)  # D060 lot B : + « Carte des Antilles » au menu du téléphone et au pied ≈ 0,4 Ko  # D060 : + menu du téléphone dans l'en-tête (7 icônes) ≈ 3 Ko  # D042 : + panneau d’avis et de suggestion ≈ 9,5 Ko (fiche à 123,3 Ko avant)
-                                ("assets/site.css", 113),  # D125 : « préparer » par bassin, tableau des vents et cartes de bassin ≈ 1,6 Ko (112,5 Ko)  # recette 16/12 : signalement (D121) et image du globe sur téléphone (B7) ≈ 1,1 Ko (110,3 Ko)  # D109 : carte du monde, bouton « Me localiser » et point de position ≈ 1,4 Ko (109,2 Ko)  # D099 : + module « Faire sa clearance ici » ≈ 2,9 Ko (107,2 Ko)  # D088 : + invitation à créer un compte ≈ 1,3 Ko (104,3 Ko)  # 03/12 : en-tête du téléphone sur une ligne et hauteurs de la carte dès le premier affichage (103,03 Ko)  # 26/11 : + illustration du fondateur en héros de l’accueil (100,7 Ko), héros plein cadre (102,0 Ko)  # D045 : + liste classée ≈ 1 Ko, + lecteur vidéo en fenêtre ≈ 1,6 Ko, + qui sommes-nous en modules pleine largeur ≈ 2,9 Ko ; D060 : accueil en cartes-photo, menu du téléphone, pages guide ≈ +5 Ko (≈ 1 Ko compressé) ; D060 lot B : + carte des Antilles ≈ 1,5 Ko
+        for chemin, maximum in (("fr/index.html", 94),  # 17/12 : vivier de 15 mouillages du monde, 5 visibles par jour ≈ 9 Ko (91,6 Ko avec la bourse)
+                                ("fr/grenade/carriacou/tyrrel-bay/index.html", 156),  # D126 : « Bourse aux équipiers » au menu, à l’en-tête et en titre (155,3 Ko)  # D114 + D115 : cinq bassins au menu du téléphone et au pied, repère marina voisin (154,2 Ko)  # D099 : + module « Faire sa clearance ici » ≈ 4,5 Ko (151,5 Ko)  # D092 : vidéos en <bdi>, libellé du lien par aria-labelledby ≈ +60 o par vidéo (147,0 Ko)  # 28/11 : + prochaines éditions datées par la veille D073 (145,2 Ko)  # 27/11 : + agenda daté (Event) et date de mise à jour ≈ 1 Ko (143,9 Ko)  # 26/11 : + sélecteur de langue et menus ≈ 0,7 Ko (142,7 Ko ; 30,5 Ko compressée, sous 31)  # D060 lot B : + « Carte des Antilles » au menu du téléphone et au pied ≈ 0,4 Ko  # D060 : + menu du téléphone dans l'en-tête (7 icônes) ≈ 3 Ko  # D042 : + panneau d’avis et de suggestion ≈ 9,5 Ko (fiche à 123,3 Ko avant)
+                                ("assets/site.css", 114),  # D125 + D126 : « préparer » par bassin (≈ 1,6 Ko) et bourse (en-tête, formulaire), 113,0 Ko  # recette 16/12 : signalement (D121) et image du globe sur téléphone (B7) ≈ 1,1 Ko (110,3 Ko)  # D109 : carte du monde, bouton « Me localiser » et point de position ≈ 1,4 Ko (109,2 Ko)  # D099 : + module « Faire sa clearance ici » ≈ 2,9 Ko (107,2 Ko)  # D088 : + invitation à créer un compte ≈ 1,3 Ko (104,3 Ko)  # 03/12 : en-tête du téléphone sur une ligne et hauteurs de la carte dès le premier affichage (103,03 Ko)  # 26/11 : + illustration du fondateur en héros de l’accueil (100,7 Ko), héros plein cadre (102,0 Ko)  # D045 : + liste classée ≈ 1 Ko, + lecteur vidéo en fenêtre ≈ 1,6 Ko, + qui sommes-nous en modules pleine largeur ≈ 2,9 Ko ; D060 : accueil en cartes-photo, menu du téléphone, pages guide ≈ +5 Ko (≈ 1 Ko compressé) ; D060 lot B : + carte des Antilles ≈ 1,5 Ko
                                 ("assets/accueil.js", 4),  # D060 : plus que la recherche
-                                ("assets/site.js", 13),  # D102 : le noyau (textes, client Supabase, modale)
-                                ("assets/lieu.js", 18),  # D088 : + invitation à créer un compte ≈ 1,9 Ko (17,1 Ko)  # + lecteur vidéo en fenêtre ≈ 0,9 Ko
+                                ("assets/site.js", 14),  # D102 : le noyau (textes, client Supabase, modale) ; D120 lot 8 : chemins traduits de la bourse
+                                ("assets/lieu.js", 19),  # D120 lot 8 : annonces de « Embarquer ici » ≈ 0,6 Ko ; D088 : + invitation à créer un compte ≈ 1,9 Ko (17,1 Ko)  # + lecteur vidéo en fenêtre ≈ 0,9 Ko
                                 ("assets/carte.js", 7),  # 27/11 : + lecture du fond par plages d'octets ≈ 0,9 Ko (6,4 Ko)
                                 ("assets/zone.js", 6)):
             self.assertLess(len(FICHIERS[chemin].encode("utf-8")) / 1024, maximum, chemin)
@@ -556,16 +558,18 @@ class Fiche(unittest.TestCase):
     def test_aucune_source_citee(self):
         """D036 : aucune page ne nomme une source (site, guide, avis), hors crédits exigés par les licences : fond de carte
         © OpenStreetMap (légende de la carte, pied de page) et crédits photo ; les titres de vidéos restent ceux de leur auteur."""
+        # D120 : la bourse nomme les groupes où le membre partage son annonce et le post qu'il colle, pas une source de données
+        BOURSE = r"\w\w/(?:" + "|".join({"equipiers", *i18n.PREFIXES_TRADUITS["equipiers"].values()}) + ")/"
         import referentiel
         motif = re.compile(referentiel.SOURCES_CITEES + r"|d[’']après les guides|selon (?:un|des|les) (?:avis|témoignages?|guides?)"
                            r"|Passage «", re.I)
         fautes = []
         for chemin, texte in FICHIERS.items():
-            if not chemin.endswith(".html") or chemin.startswith("apercu/") or re.match(r"\w\w/(?:credits|compte|conditions|confidentialite|mentions-legales)/", chemin):  # compte et pages légales : fournisseurs de connexion et sous-traitants, à nommer (RGPD)
+            if not chemin.endswith(".html") or chemin.startswith("apercu/") or re.match(r"\w\w/(?:credits|compte|conditions|confidentialite|mentions-legales)/", chemin) or re.match(BOURSE, chemin):  # compte et pages légales : fournisseurs de connexion et sous-traitants, à nommer (RGPD)
                 continue
             t = re.sub(r"<script.*?</script>|<head>.*?</head>|<figcaption class=\"l-carte__legende\">.*?</figcaption>"
                        r"|<p class=\"l-corriger n-avis-officiel\">.*?</p>|<div class=\"n-alerte[^\"]*n-avis-officiel\".*?avant de partir\.</p></div></div>"  # D064 : avis officiels datés, organisme cité
-                       r"|<div class=\"s-pied__bas\">.*?</div>|<ul class=\"s-pied__reseaux[^\"]*\"[^>]*>.*?</ul>|<section [^>]*id=\"videos\".*?</section>|data-titre=\"[^\"]*\"|data-lieu=\"[^\"]*\"|data-enregistrer=\"[^\"]*\"", "", texte, flags=re.S)
+                       r"|<div class=\"s-pied__bas\">.*?</div>|<ul class=\"s-pied__reseaux[^\"]*\"[^>]*>.*?</ul>|<section [^>]*id=\"videos\".*?</section>|data-titre=\"[^\"]*\"|data-lieu=\"[^\"]*\"|data-enregistrer=\"[^\"]*\"|data-embarquer=\"[^\"]*\"", "", texte, flags=re.S)
             fautes += [(chemin, m.group(0)) for m in motif.finditer(t)]  # « Doyle » seul est la voilerie : seul le guide est visé
         self.assertEqual(fautes[:10], [])
 
@@ -746,7 +750,7 @@ class Fiche(unittest.TestCase):
                                                   "var d = function () { function e() {} }; try { function f() {} } catch (e) {} })();"), ["a", "c", "d", "f"])
 
     TRAITES = ["site.js", "avis.js", "compte.js", "proposer.js", "itineraire-envoi.js", "partage.js", "frequentation.js", "recherche.js", "zone.js", "lieu.js",
-               "meteo.js", "carte.js", "carte-zones.js", "mesure.js", "papiers.js", "itineraire-page.js"]
+               "meteo.js", "carte.js", "carte-zones.js", "mesure.js", "papiers.js", "itineraire-page.js", "equipiers.js", "bourse-compte.js", "missions.js"]
     HORS_T = {"Itinéraire partagé", "«", "»"}  # mesure.js : page_title envoyé à la mesure d'audience, jamais affiché ; papiers.js : regex MRZ
 
     def test_noyau_unique(self):
@@ -1225,7 +1229,7 @@ class Carte(unittest.TestCase):
         mediterranee = json.loads(FICHIERS["assets/zones-mediterranee.json"])
         self.assertEqual({z["n"] for z in mediterranee if z["nv"] in ("pays", "seul")},
                          {"Corse", "Provence-Alpes-Côte d’Azur", "Espagne méditerranéenne", "Îles Baléares", "Italie tyrrhénienne", "Turquie", "Côte méditerranéenne du Maroc",
-                          "Sardaigne et Sicile", "Monaco", "Gibraltar", "Malte", "Slovénie", "Croatie", "Monténégro", "Albanie", "Grèce"})  # D122
+                          "Sardaigne et Sicile", "Monaco", "Gibraltar", "Malte", "Slovénie", "Croatie", "Monténégro", "Albanie", "Grèce", "Chypre", "Tunisie"})  # D122 ; Chypre et Tunisie (recherche du 17/12)
         en = json.loads(FICHIERS["assets/zones.en.json"])
         self.assertEqual([z["u"] for z in en if z["n"] == "Grenada"], ["/en/grenada/", "/en/grenada/"])
         self.assertNotIn("/fr/", FICHIERS["assets/zones.en.json"])
@@ -1237,6 +1241,7 @@ class Carte(unittest.TestCase):
         autorises |= {re.match(r"https://([^/]+)", u).group(1) for u in RESEAUX}
         autorises.add("www.exemple.com")  # exemple de saisie dans un message d'erreur de compte.js, jamais chargé
         autorises.add("www.googletagmanager.com")  # D078 : gtag.js, chargé par mesure.js après « Accepter » seulement
+        autorises.add("schema.org")  # D120 lot 7 : « @context » du JobPosting écrit par missions.js, jamais chargé
         scripts = {nom: texte for nom, texte in FICHIERS.items() if nom.startswith("assets/") and nom.endswith(".js")}
         self.assertIn("assets/carte-zones.js", scripts)
         self.assertEqual([n for n in scripts if re.match(r"assets/[a-z]{2}/", n)], [])  # D102 : plus de copie par langue
@@ -1631,7 +1636,7 @@ class FichesAuto(unittest.TestCase):
         return FICHIERS[D["chemins_lieux"][lieu["ext_key"]].strip("/") + "/index.html"]
 
     def test_une_page_par_escale(self):
-        self.assertEqual(len(self.ESCALES), 1643)  # 585 escales OpenStreetMap validées par le fondateur (D122, 16/12, Caen et La Roche-Bernard écartées le 17/12), 68 de Bretagne nord, du Cotentin et des îles Anglo-Normandes (17/12) ; 184 escales de l'Atlantique, de la Méditerranée élargie, de l'océan Indien et du Pacifique (D112, 15/12) ; 13 escales de San Blas, Panama (D110, 15/12) ; Clifton – Bougainvilla Dock (Union Island) ajouté (15/12) ; 39 escales de Corse et de la Côte d'Azur (D109, 15/12) ; doublon OSM de Marina Casa de Campo archivé, Tyrell Bay Marina placée (13/12) ; 48 îles sans escale pourvues (D084, 03/12) ; The Baths (Virgin Gorda) ajoutée (D084, 03/12) ; osm/w375459494 archivé par le fondateur dans l'admin en ligne (28/11) ; lieux archivés par le fondateur dans l'admin (27/11, Guadeloupe surtout, Sainte-Luce) ; Privateer Bay (Norman Island) ajoutée par le fondateur (26/11) ; D047 (25/11) ; Anse Mabouyas retirée (interdit), Tobago Cays, Palm Island et PSV en mouillages (25/11) : repères de baie requalifiés, escales OpenStreetMap ; 292 la veille ; Salt Whistle Bay et Petite Martinique placées (D040)
+        self.assertEqual(len(self.ESCALES), 1867)  # 224 escales de Crète, Grèce, Chypre, Malte, Tunisie, Slovénie, Monténégro et Albanie (recherche du 17/12, 31 doublons de D122 écartés) ; 585 escales OpenStreetMap validées par le fondateur (D122, 16/12, Caen et La Roche-Bernard écartées le 17/12), 68 de Bretagne nord, du Cotentin et des îles Anglo-Normandes (17/12) ; 184 escales de l'Atlantique, de la Méditerranée élargie, de l'océan Indien et du Pacifique (D112, 15/12) ; 13 escales de San Blas, Panama (D110, 15/12) ; Clifton – Bougainvilla Dock (Union Island) ajouté (15/12) ; 39 escales de Corse et de la Côte d'Azur (D109, 15/12) ; doublon OSM de Marina Casa de Campo archivé, Tyrell Bay Marina placée (13/12) ; 48 îles sans escale pourvues (D084, 03/12) ; The Baths (Virgin Gorda) ajoutée (D084, 03/12) ; osm/w375459494 archivé par le fondateur dans l'admin en ligne (28/11) ; lieux archivés par le fondateur dans l'admin (27/11, Guadeloupe surtout, Sainte-Luce) ; Privateer Bay (Norman Island) ajoutée par le fondateur (26/11) ; D047 (25/11) ; Anse Mabouyas retirée (interdit), Tobago Cays, Palm Island et PSV en mouillages (25/11) : repères de baie requalifiés, escales OpenStreetMap ; 292 la veille ; Salt Whistle Bay et Petite Martinique placées (D040)
         for lieu in self.ESCALES:
             self.assertIn(D["chemins_lieux"][lieu["ext_key"]].strip("/") + "/index.html", FICHIERS)
 

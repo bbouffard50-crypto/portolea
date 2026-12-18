@@ -11,6 +11,7 @@ import reperes  # noqa: E402
 import classement  # noqa: E402
 import donnees  # noqa: E402
 import fiche_auto  # noqa: E402
+import page_bourse_seo  # noqa: E402  (D120 : destinations du bloc « Embarquer comme équipier »)
 import page_lieu  # noqa: E402
 from page_lieu import b64  # noqa: E402
 from composants import SITE_URL, e, icones, icones_du_modele, json_ld, noeuds_site, remplir, rose  # noqa: E402
@@ -341,6 +342,7 @@ def construire(d, url_exemple, c=None, bassins=(), meilleurs=None):
         valeurs = {"bassins_ou": ou(vues), "n_mouillages": monde["mouillages"], "n_ports": monde["ports"],
                    "mosaique": mosaique, "destinations": destinations, "bassins": bloc_bassins(bassins), "index_regions": bloc_index(vues), "tops": tops, "classements": bloc_classements(vues),
                    "photo_fiche": bloc_fiche(d, P, apercu), "portrait": portrait(apercu), "url_exemple": url_exemple,
+                   "bourse_zones": page_bourse_seo.bloc_accueil(d),  # D120 : bloc « Embarquer comme équipier »
                    "rose": rose(set(donnees.B["textes"]["rose_exemple"]["secteurs"]), donnees.B["textes"]["rose_exemple"]["texte"])}
         return remplir(modele, valeurs), premiere, largeurs, taille, liste
 

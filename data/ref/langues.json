@@ -1,9 +1,43 @@
 {
-  "_source": "Langues du site (D043, D101). `site` : langues publiées, dans l'ordre du sélecteur ; `pivot` : langue de rédaction ; `x_default` : langue de la page racine ; `zones_en_plus` : langues demandées à Wikidata pour les noms de zones sans être publiées (néerlandais, italien, papiamento des îles ABC).",
-  "site": ["fr", "en", "de", "es", "pl"],
+  "_source": "Langues du site (D043, D101). `site` : langues publiées, dans l'ordre du sélecteur ; `pivot` : langue de rédaction ; `x_default` : langue de la page racine ; `zones_en_plus` : langues demandées à Wikidata pour les noms de zones sans être publiées (néerlandais, italien, papiamento des îles ABC). `partielles` : langues publiées pour quelques rubriques seulement (D120 lot 9 : l'italien pour la bourse aux équipiers) ; leurs autres pages restent en français.",
+  "site": [
+    "fr",
+    "en",
+    "de",
+    "es",
+    "pl",
+    "it"
+  ],
   "pivot": "fr",
   "x_default": "en",
-  "noms": {"fr": "Français", "en": "English", "de": "Deutsch", "es": "Español", "pl": "Polski"},
-  "locales": {"fr": "fr_FR", "en": "en_US", "de": "de_DE", "es": "es_ES", "pl": "pl_PL"},
-  "zones_en_plus": ["nl", "it", "pap"]
+  "noms": {
+    "fr": "Français",
+    "en": "English",
+    "de": "Deutsch",
+    "es": "Español",
+    "pl": "Polski",
+    "it": "Italiano"
+  },
+  "locales": {
+    "fr": "fr_FR",
+    "en": "en_US",
+    "de": "de_DE",
+    "es": "es_ES",
+    "pl": "pl_PL",
+    "it": "it_IT"
+  },
+  "zones_en_plus": [
+    "nl",
+    "it",
+    "pap"
+  ],
+  "partielles": {
+    "it": [
+      "equipiers",
+      "regates",
+      "emplois-en-mer",
+      "bateau-stop",
+      "convoyage-bateau"
+    ]
+  }
 }

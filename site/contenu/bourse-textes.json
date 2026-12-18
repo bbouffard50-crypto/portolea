@@ -1,0 +1,20 @@
+{
+ "zones": {
+  "MQ": "Le Marin, au sud de l’île, est l’une des plus grandes bases de plaisance et de location des Antilles&nbsp;: beaucoup de bateaux y arrivent après la traversée de l’Atlantique, y préparent leur saison ou y changent d’équipage. Fort-de-France et Saint-Pierre sont d’autres points d’embarquement. De là, les trajets les plus courants descendent vers Sainte-Lucie et les Grenadines, ou remontent vers la Dominique et la Guadeloupe.",
+  "GP": "Pointe-à-Pitre, où arrive la Route du Rhum, et sa marina du Bas-du-Fort concentrent la plupart des départs. Deshaies, au nord-ouest de la Basse-Terre, est l’escale habituelle avant de remonter vers Antigua&nbsp;; les Saintes et Marie-Galante sont à une courte navigation au sud.",
+  "LC": "Rodney Bay, au nord-ouest de l’île, accueille chaque année en décembre l’arrivée d’un grand rallye transatlantique parti des Canaries&nbsp;: c’est l’un des endroits des Antilles où l’on croise le plus de bateaux qui viennent de traverser et qui changent d’équipage. Marigot Bay et Soufrière sont plus au sud.",
+  "AG": "English Harbour et Falmouth Harbour, au sud d’Antigua, servent de port d’attache à de grands voiliers et à des yachts de charter&nbsp;: on y cherche des équipages professionnels, surtout en début de saison. La semaine de régates d’Antigua, fin avril ou début mai, attire chaque année des bateaux qui complètent leur équipage.",
+  "MF": "Le lagon de Simpson Bay, partagé entre Saint-Martin et Sint Maarten, est un carrefour de la plaisance du nord des Antilles&nbsp;: bateaux qui arrivent des États-Unis ou d’Europe, trajets vers les îles Vierges et Saint-Barthélemy, et une grande régate chaque année en mars.",
+  "GD": "Le sud de l’île, autour de Saint George’s et de Prickly Bay, accueille beaucoup de bateaux pendant la saison des cyclones. À l’automne, ils repartent vers le nord et cherchent des équipiers pour remonter les Grenadines et les îles du Vent."
+ },
+ "phrases": {
+  "bateau_stop_1": "<strong>Vers les Antilles</strong>&nbsp;: les alizés portent les voiliers d’est en ouest. La plupart quittent les Canaries, parfois après une escale au Cap-Vert, entre fin novembre et janvier. Les bateaux descendent d’Europe vers Gibraltar et les Canaries en septembre et octobre&nbsp;: c’est là que beaucoup d’équipiers les rejoignent.",
+  "bateau_stop_2": "<strong>Aux Antilles</strong>&nbsp;: la saison de navigation va de décembre à mai. Les bateaux qui viennent de traverser changent souvent d’équipage en décembre et janvier, et les régates de la saison cherchent des équipiers de janvier à mai.",
+  "bateau_stop_3": "Souvent deux à trois semaines des Canaries aux Antilles pour un voilier de croisière, selon le bateau et le vent, davantage avec une escale au Cap-Vert.",
+  "bateau_stop_4": "Oui&nbsp;: les retours partent des Antilles d’avril à juin, souvent par les Açores. Les bateaux sont moins nombreux qu’à l’aller, et les places partent vite.",
+  "bateau_stop_5": "Bateau-stop&nbsp;: traverser l’Atlantique et naviguer aux Antilles comme équipier",
+  "bateau_stop_6": "Le bateau-stop pas à pas : où trouver un bateau, quand partir pour la transat et les Antilles, partage des frais, sécurité et formalités.",
+  "convoyage_1": "Convoyer, c’est amener un bateau d’un port à un autre, sans croisière à bord&nbsp;: après un achat, pour rejoindre un chantier, pour mettre le bateau à l’abri pendant la saison des cyclones, pour le ramener en Europe après une saison aux Antilles, ou pour déplacer les bateaux d’un loueur entre deux bases. Le trajet suit la route la plus directe que permet la météo.",
+  "convoyage_2": "Quand convoyer un bateau des Antilles vers l’Europe&nbsp;?"
+ }
+}

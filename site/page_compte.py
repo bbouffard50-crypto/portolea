@@ -11,6 +11,7 @@ from pathlib import Path
 
 import donnees
 import page_papiers
+import page_bourse_compte  # D120 lot 3 : profil d'équipier, messages
 import i18n
 from composants import SITE_URL, e, icones, json_ld, noeuds_site, typo
 
@@ -72,7 +73,7 @@ def boutons(config, verbe, lier=False):
 def _page(nom, chemin, titre, description, contenu, etat, config):
     return {"nom": nom, "chemin": chemin, "url": f"{SITE_URL}/{chemin.rsplit('/', 1)[0]}/", "titre": f"{titre} | Portolea",
             "description": description, "json_ld": json_ld(noeuds_site()), "contenu": typo(racine(config, etat, contenu)),
-            "contenu_apercu": None, "symboles": "", "scripts": ["site.js", "compte.js"] + (["papiers.js"] if nom == "compte" else []), "index": False, "noindex": True}
+            "contenu_apercu": None, "symboles": "", "scripts": ["site.js", "compte.js"] + (["papiers.js", "bourse-compte.js"] if nom == "compte" else []), "index": False, "noindex": True}
 
 
 def confidentialite():
@@ -117,7 +118,7 @@ def page_inscription(config):
 
 def options_langues():
     """Les langues du site (D043), chacune dans sa propre langue : elle reste lisible quelle que soit la page."""
-    return "".join(f'<option value="{lg}" translate="no">{i18n.NOMS[lg]}</option>' for lg in i18n.LANGUES)
+    return "".join(f'<option value="{lg}" translate="no">{i18n.NOMS[lg]}</option>' for lg in i18n.COMPLETES)  # D120 lot 9 : l'italien partiel n'est pas une langue du compte
 
 
 def champ(id_, label, saisie, aide=""):
@@ -360,7 +361,7 @@ def espace():
     """L'espace membre : navigation + un panneau par onglet, remplis par compte.js."""
     lg = donnees.LANGUE
     onglets = [("apercu", "layout-dashboard", "Vue d’ensemble"), ("avis", "message-circle", "Mes avis"), ("photos", "image", "Mes photos"),
-               ("lieux", "bookmark", "Lieux sauvegardés"), ("itineraires", "route", "Mes itinéraires"), ("bateaux", "sailboat", "Mes bateaux"), ("papiers", "ship-wheel", "Bateau et équipage"), ("entreprise", "users", "Mon entreprise"), ("suggestions", "map-pin-plus", "Mes suggestions"),
+               ("lieux", "bookmark", "Lieux sauvegardés"), ("itineraires", "route", "Mes itinéraires"), ("bateaux", "sailboat", "Mes bateaux"), ("annonces", "users", "Mes annonces"), ("equipier", "badge-check", "Profil d’équipier"), ("messages", "message-circle", "Messages"), ("papiers", "ship-wheel", "Bateau et équipage"), ("entreprise", "users", "Mon entreprise"), ("suggestions", "map-pin-plus", "Mes suggestions"),
                ("profil", "user", "Profil"), ("connexions", "link", "Connexions"), ("donnees", "shield-check", "Données et confidentialité")]
     nav = ('<nav class="k-nav" aria-label="Espace membre"><ul>'
            + "".join(f'<li><a href="#{i}" data-onglet="{i}">{icones.svg(ic)}<span>{e(n)}</span></a></li>' for i, ic, n in onglets)
@@ -389,6 +390,17 @@ def espace():
                        + '<p class="t-petit k-legal">' + icones.svg("link") + 'Un lien envoyé s’ouvre sans compte ; « Révoquer » le coupe aussitôt.</p>',
         "entreprise": panneau_entreprise(),
         "bateaux": panneau_bateaux(),  # D120 : fiche publique du bateau, papiers sur l’appareil
+        "annonces": '<h1 class="t-h1">Mes annonces</h1>'  # D120 lot 2 : la bourse aux équipiers
+                    + f'<p class="k-actions"><a class="n-btn n-btn--primaire" href="/{lg}/equipiers/publier/">{icones.svg("plus")}Publier une annonce</a>'
+                    + f'<a class="n-btn n-btn--secondaire" href="/{lg}/equipiers/">Voir toutes les annonces</a></p><div data-liste="annonces">'
+                    + vide("users", "Un trajet, des dates, des places : publiez une annonce pour trouver un équipage, ou vos disponibilités pour embarquer.")
+                    + "</div>" + '<section class="k-groupe" data-alertes hidden><h2 class="t-h3">Mes alertes de trajet</h2>'  # D120 lot 4
+                    + '<p class="t-petit">Un e-mail dès qu’une annonce correspond. Créez-en depuis une recherche de la bourse.</p><ul class="k-itin" data-alertes-liste></ul></section>'
+                    + '<section class="k-groupe" data-mes-missions hidden><h2 class="t-h3">Mes missions</h2>'  # D120 lot 7
+                    + '<p class="t-petit">Les candidatures reçues&nbsp;: retenez-en une, puis écrivez au marin par la messagerie.</p><ul class="k-itin" data-missions-liste></ul></section>'
+                    + '<section class="k-groupe" data-mes-candidatures hidden><h2 class="t-h3">Mes candidatures</h2><ul class="k-itin" data-candidatures-liste></ul></section>',
+        "equipier": '<link rel="stylesheet" href="/assets/equipiers.css">' + page_bourse_compte.panneau_equipier(),  # D120 lot 3
+        "messages": page_bourse_compte.panneau_messages(),
         "papiers": page_papiers.panneau(),  # D099 : papiers gardés sur l’appareil seulement
         "suggestions": '<h1 class="t-h1">Mes suggestions</h1>'  # D077 : le bouton reste quand la liste se remplit
                        + f'<p><a class="n-btn n-btn--primaire" href="/{lg}/proposer-un-lieu/">{icones.svg("map-pin-plus")}Proposer un lieu</a></p>'
@@ -405,6 +417,7 @@ def espace():
             case("avatar", "Afficher ma photo de profil (reprise de mon compte de connexion) à côté de mon pseudo."),
             case("alertes", "Me prévenir par e-mail quand mon avis est publié ou refusé."),
             case("voyages", "M’écrire après mes voyages pour me proposer de noter mes escales."),  # D083 : cochée par défaut
+            case("messages_courriel", "Me prévenir par e-mail quand un membre m’écrit (sans recopier le message)."),  # D120 lot 3
             "</fieldset>",
             '<p class="n-alerte n-alerte--danger k-erreur" role="alert" hidden></p>',
             '<div class="k-actions"><button class="n-btn n-btn--primaire" type="submit">Enregistrer</button></div>', "</form>"]),

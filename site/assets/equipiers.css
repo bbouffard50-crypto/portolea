@@ -1,0 +1,182 @@
+/* Portolea — bourse aux équipiers (D120 lot 2), feuille des pages /{lg}/equipiers/ (site/page_equipiers.py, equipiers.js). */
+.q-bourse { --p-principale: var(--large); display: flex; flex-direction: column; gap: var(--espace-5); padding-block: var(--espace-5) var(--espace-7); }
+.q-bourse .t-h1, .q-bourse .t-lead { margin: 0; }
+.q-tete { display: flex; flex-direction: column; gap: var(--espace-3); max-width: var(--mesure); }
+.q-tete .k-actions { margin: 0; }
+.q-retour { margin: 0; }
+.q-retour a { display: inline-flex; gap: 6px; align-items: center; }
+
+/* Recherche : départ, arrivée, dates, sur une ligne quand la place le permet */
+.q-recherche { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--espace-3); align-items: end;
+  padding: var(--espace-4); border: 1px solid var(--trait); border-radius: var(--rayon-l); background: var(--surface); }
+.q-recherche .n-champ { margin: 0; }
+.q-filtres { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--espace-2) var(--espace-4); margin: 0; padding: 0; border: 0; }
+.q-filtres legend { float: left; margin-right: var(--espace-3); color: var(--encre-douce); }
+.q-filtre { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.q-compte { margin: 0; color: var(--encre-douce); }
+
+.q-resultats { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--espace-4); align-items: start; }
+.q-annonces { display: grid; gap: var(--espace-3); margin: 0; padding: 0; list-style: none; }
+.q-annonce-ligne { display: flex; flex-direction: column; gap: 4px; padding: var(--espace-4); border: 1px solid var(--trait); border-radius: var(--rayon-m); background: var(--surface); }
+.q-annonce-ligne p, .q-annonce-ligne h2 { margin: 0; }
+.q-annonce-ligne__tete { display: flex; flex-wrap: wrap; gap: var(--espace-2); align-items: center; }
+.q-annonce-ligne__auteur { color: var(--encre-douce); }
+.q-sens { font-weight: 600; }
+.q-sens--embarquement { background: var(--haut-fond); color: var(--encre); }
+.q-carte { position: relative; height: 480px; border: 1px solid var(--trait); border-radius: var(--rayon-l); overflow: hidden; position: sticky; top: var(--espace-4); }
+.q-carte--annonce { position: relative; top: auto; height: 340px; margin-top: var(--espace-3); }
+.q-note, .q-vide { margin: 0; color: var(--encre-douce); max-width: var(--mesure); }
+
+.q-bloc { display: flex; flex-direction: column; gap: var(--espace-2); max-width: var(--mesure); }
+.q-bloc .t-h2, .q-bloc p, .q-bloc ul, .q-bloc ol { margin: 0; }
+.q-etapes { display: grid; gap: var(--espace-2); padding-left: 1.2em; }
+.q-conseils { padding: var(--espace-4); border-radius: var(--rayon-m); background: var(--surface-creux); max-width: var(--mesure); }
+.q-conseils .t-h3 { display: flex; gap: 8px; align-items: center; margin: 0 0 var(--espace-2); }
+.q-conseils ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+
+/* Une annonce */
+.q-annonce { display: flex; flex-direction: column; gap: var(--espace-5); }
+.q-annonce__tete { display: flex; flex-direction: column; gap: var(--espace-2); }
+.q-annonce__tete p { margin: 0; }
+.q-annonce__corps { display: grid; grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); gap: var(--espace-5); align-items: start; }
+.q-annonce__principal { display: flex; flex-direction: column; gap: var(--espace-5); }
+.q-annonce__cote { display: flex; flex-direction: column; gap: var(--espace-4); position: sticky; top: var(--espace-4); }
+.q-texte { white-space: pre-line; overflow-wrap: anywhere; }
+.q-trajet { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-left: 3px solid var(--p-principale); }
+.q-escale { display: grid; grid-template-columns: 110px 1fr; gap: var(--espace-3); padding: var(--espace-2) var(--espace-3); position: relative; }
+.q-escale::before { content: ""; position: absolute; left: -8px; top: 14px; width: 13px; height: 13px; border-radius: 50%; background: var(--surface); border: 3px solid var(--p-principale); }
+.q-escale:last-child::before { background: var(--p-principale); }
+.q-escale__date { color: var(--encre-douce); font-size: 14px; }
+.q-caisse { width: 100%; border-collapse: collapse; }
+.q-caisse th, .q-caisse td { padding: 6px 8px; border-bottom: 1px solid var(--trait); text-align: left; }
+.q-caisse td:last-child, .q-caisse thead th:last-child { text-align: right; }
+.q-caisse tfoot th, .q-caisse tfoot td { font-weight: 700; border-bottom: 0; }
+.q-fiche { display: grid; grid-template-columns: max-content 1fr; gap: var(--espace-2) var(--espace-4); margin: 0; }
+.q-fiche dt { color: var(--encre-douce); }
+.q-fiche dd { margin: 0; }
+.q-auteur { display: flex; flex-direction: column; gap: var(--espace-2); padding: var(--espace-4); border: 1px solid var(--trait); border-radius: var(--rayon-l); background: var(--surface); }
+.q-auteur p { margin: 0; }
+.q-auteur__nom { font-size: 20px; font-weight: 700; }
+.q-annonce__actions { margin: 0; }
+.q-avertissement { display: flex; gap: 8px; color: var(--encre-douce); max-width: var(--mesure); }
+.q-dialogue { max-width: 520px; width: calc(100% - 32px); border: 0; border-radius: var(--rayon-l); padding: var(--espace-5); }
+.q-dialogue::backdrop { background: rgb(0 0 0 / .4); }
+
+/* Publier */
+.q-form { max-width: 760px; }
+.q-sens-choix { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.q-escales ol { display: grid; gap: 6px; margin: 0 0 var(--espace-2); padding-left: 1.4em; }
+.q-escale-saisie { display: flex; justify-content: space-between; align-items: center; gap: var(--espace-2); }
+.q-escale-ajout, .q-poste { display: flex; gap: var(--espace-2); align-items: center; }
+.q-escale-ajout .n-champ__saisie { flex: 1; }
+.q-postes { display: grid; gap: var(--espace-2); margin: 0; padding: 0; list-style: none; }
+.q-poste [name="poste_l"] { flex: 1; }
+.q-poste [name="poste_m"] { width: 110px; }
+.q-devise { display: inline-flex; gap: 8px; align-items: center; margin-left: auto; }
+.q-devise select { width: auto; }
+.q-total { margin: 0; font-weight: 700; }
+.q-langues { display: flex; flex-wrap: wrap; gap: var(--espace-2) var(--espace-4); margin: var(--espace-3) 0 0; padding: 0; border: 0; }
+.q-regles { margin: var(--espace-2) 0 0; padding-left: 1.2em; color: var(--encre-douce); }
+
+@media (max-width: 860px) {
+  .q-resultats, .q-annonce__corps { grid-template-columns: 1fr; }
+  .q-carte { position: relative; top: auto; height: 340px; order: -1; }
+  .q-annonce__cote { position: static; }
+  .q-escale { grid-template-columns: 1fr; gap: 0; }
+}
+
+/* Lot 3 : papiers lus sur l'appareil, avis croisés, profil d'équipier, messagerie (espace membre) */
+.q-badges { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.q-badge strong { font-weight: 600; }
+.q-avis { display: grid; gap: var(--espace-3); margin: 0; padding: 0; list-style: none; }
+.q-avis__ligne { padding: var(--espace-3) 0; border-bottom: 1px solid var(--trait); }
+.q-avis__ligne p { margin: 0 0 4px; }
+.q-equipiers__liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--espace-3); margin: 0; padding: 0; list-style: none; }
+.q-equipiers__liste h3 { margin: 0; }
+.b-papiers { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.b-fichier { cursor: pointer; }
+.b-diplome { align-items: end; }
+.b-retour { margin: var(--espace-2) 0 0; }
+.b-lien { padding: 0; border: 0; background: none; color: var(--large); text-decoration: underline; cursor: pointer; font: inherit; }
+.b-messagerie { display: grid; gap: var(--espace-3); }
+.b-conversations { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.b-conversation button { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; width: 100%; padding: var(--espace-3); text-align: left;
+  border: 1px solid var(--trait); border-radius: var(--rayon-m); background: var(--surface); color: var(--encre); font: inherit; cursor: pointer; }
+.b-conversation button .t-petit { flex-basis: 100%; color: var(--encre-douce); }
+.b-conversation--non-lue button { border-left: 4px solid var(--large); }
+.b-fil { display: flex; flex-direction: column; gap: var(--espace-3); }
+.b-fil__tete { display: flex; flex-wrap: wrap; gap: var(--espace-2); align-items: center; justify-content: space-between; }
+.b-fil__titre { margin: 0; font-weight: 700; }
+.b-messages { display: flex; flex-direction: column; gap: var(--espace-2); max-height: 60vh; overflow-y: auto; margin: 0; padding: 0; list-style: none; }
+.b-message { align-self: flex-start; max-width: 80%; padding: var(--espace-2) var(--espace-3); border-radius: var(--rayon-m); background: var(--surface-creux); }
+.b-message p { margin: 0 0 2px; white-space: pre-line; overflow-wrap: anywhere; }
+.b-message--moi { align-self: flex-end; background: var(--haut-fond); }
+.b-ecrire { display: flex; gap: var(--espace-2); align-items: flex-end; }
+.b-ecrire textarea { flex: 1; }
+
+/* Lot 5 : partager dans les groupes de la zone (le membre colle lui-même) */
+.q-partage { display: flex; flex-direction: column; gap: var(--espace-2); padding: var(--espace-4); border: 1px solid var(--trait); border-radius: var(--rayon-l); }
+.q-partage .t-h3, .q-partage p { margin: 0; }
+.q-groupes { display: grid; gap: var(--espace-2); margin: 0; padding: 0; list-style: none; }
+.q-groupe { display: flex; flex-wrap: wrap; gap: var(--espace-2); align-items: center; justify-content: space-between; }
+
+/* Lot 6 : régates */
+.q-regate__quand, .q-lien-regates { display: flex; gap: var(--espace-2); align-items: center; }
+.q-ports, .q-regates { display: grid; gap: var(--espace-1); padding-left: var(--espace-4); }
+.q-postes-regate { display: flex; flex-wrap: wrap; gap: var(--espace-2) var(--espace-4); border: 0; padding: 0; margin: 0; }
+
+/* Lot 7 : missions, candidatures */
+.q-filtres { max-width: 20rem; }
+.q-candidatures { display: grid; gap: var(--espace-3); margin: var(--espace-2) 0 0; padding: 0; list-style: none; }
+.q-candidature { padding: var(--espace-3); border: 1px solid var(--trait); border-radius: var(--rayon-m); }
+.q-candidature p { margin: 0 0 var(--espace-1); }
+
+/* D126 — « Que cherchez-vous ? » : deux colonnes illustrées, trois cartes chacune ; une colonne sur téléphone */
+.q-choix { display: flex; flex-direction: column; gap: var(--espace-4); }
+.q-choix .t-lead { margin: 0; font-weight: 600; }
+.q-choix__colonnes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--espace-4); }
+.q-choix__colonne { display: flex; flex-direction: column; gap: var(--espace-3); padding: var(--espace-4); border: 1px solid var(--trait); border-radius: var(--rayon-l); background: var(--surface); }
+.q-choix__colonne .t-h3 { margin: 0; }
+.q-choix__illus { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--haut-fond); color: var(--p-principale); }
+.q-choix__illus svg { width: 32px; height: 32px; }
+.q-choix__cartes { display: grid; gap: var(--espace-2); margin: 0; padding: 0; list-style: none; }
+.q-choix__carte { display: flex; align-items: center; gap: var(--espace-3); min-height: 64px; padding: var(--espace-3); border: 1px solid var(--trait); border-radius: var(--rayon-m); color: var(--encre); text-decoration: none; }
+.q-choix__carte:hover, .q-choix__carte:focus-visible { border-color: var(--p-principale); background: var(--haut-fond); }
+.q-choix__carte > svg { flex: none; margin-left: auto; color: var(--encre-douce); }
+.q-choix__icone { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: var(--rayon-m); background: var(--surface-creux); color: var(--p-principale); }
+.q-choix__texte { display: flex; flex-direction: column; gap: 2px; }
+.q-choix__texte span { color: var(--encre-douce); font-size: 14px; }
+
+/* La demande de connexion (publier une annonce, une mission) : un encadré, les boutons des fournisseurs l'un sous l'autre */
+.q-connexion { max-width: 460px; padding: var(--espace-5); border: 1px solid var(--trait); border-radius: var(--rayon-l); background: var(--surface); gap: var(--espace-3); }
+.q-connexion .t-h3 { display: flex; gap: 8px; align-items: center; margin: 0; }
+.q-bourse .v-etat { display: flex; flex-direction: column; gap: var(--espace-3); }
+.q-bourse .v-etat p { margin: 0; }
+.q-bourse .k-fournisseurs { display: flex; flex-direction: column; gap: var(--espace-2); margin: 0; padding: 0; list-style: none; }
+.n-scope .q-bourse .k-tiers { width: 100%; justify-content: flex-start; gap: 12px; }
+.n-scope .q-bourse .k-tiers[data-bientot] { color: var(--encre-douce); }
+.q-bourse .k-tiers__logo { width: 22px; height: 22px; flex: none; }
+.q-bourse .k-tiers > span { white-space: normal; text-align: left; }
+.q-bourse .k-bientot { flex: none; margin-left: auto; }
+
+/* Le formulaire selon le choix : son nom, l'import d'un post, les parties facultatives repliées, les photos du bateau */
+.q-pour { display: flex; gap: var(--espace-2); align-items: center; margin: 0 0 var(--espace-3); }
+.q-import { display: flex; flex-wrap: wrap; gap: var(--espace-2) var(--espace-3); align-items: center; margin-bottom: var(--espace-4);
+  padding: var(--espace-3) var(--espace-4); border: 1px dashed var(--trait); border-radius: var(--rayon-m); background: var(--surface-creux); }
+.q-import > p { margin: 0; flex: 1 1 260px; }
+.q-import__corps { flex: 1 1 100%; display: flex; flex-direction: column; gap: var(--espace-2); }
+.q-import__corps p { margin: 0; }
+.q-plus > summary { cursor: pointer; font-weight: 600; padding: var(--espace-2) 0; }
+.q-plus[open] > summary { margin-bottom: var(--espace-2); }
+.q-quand { margin: var(--espace-3) 0 0; padding: 0; border: 0; }
+.q-quand__choix { display: flex; flex-wrap: wrap; gap: var(--espace-2) var(--espace-4); margin-bottom: var(--espace-2); }
+.q-photos { display: flex; flex-wrap: wrap; gap: var(--espace-2); margin: var(--espace-2) 0; padding: 0; list-style: none; }
+.q-photo { position: relative; }
+.q-photo img, .q-photos--annonce img { display: block; width: 112px; height: 84px; object-fit: cover; border-radius: var(--rayon-m); }
+.q-photo .n-btn { position: absolute; top: 2px; right: 2px; min-height: 28px; padding: 0 8px; background: var(--surface); }
+.q-photos--annonce { margin: 0 0 var(--espace-3); }
+.q-photos--annonce img { width: 160px; height: 120px; }
+/* D126 : les groupes du formulaire (compte.css n'est pas chargé sur la bourse). */
+.q-bourse .k-groupe { display: flex; flex-direction: column; gap: var(--espace-3); margin: 0 0 var(--espace-4); padding: var(--espace-4); border: 1px solid var(--trait); border-radius: var(--rayon-m); }
+.q-bourse .k-groupe legend { padding: 0 6px; }
+.q-bourse .k-groupe .t-h3, .q-bourse .k-groupe p { margin: 0; }

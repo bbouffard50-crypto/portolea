@@ -1,0 +1,1626 @@
+{
+ "type": "FeatureCollection",
+ "name": "portolea_adriatique_sud",
+ "metadata": {
+  "basin": "mediterranee",
+  "region": "Slovénie, Monténégro, Albanie",
+  "schema_version": "1.2.0",
+  "coordinate_system": "WGS84",
+  "generated_at": "2026-12-17",
+  "coordinates_source": "OpenStreetMap (ODbL) via Nominatim et API OSM ; approx = position approchée"
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "si-pir-piran",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.56774,
+     45.52678
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "gulf_of_trieste",
+    "island": "Slovenian Istria",
+    "spot_id": "si-pir-piran",
+    "name": "Port de Piran",
+    "local_name": "Piran harbour",
+    "local_name_native": "Pristanišče Piran",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "tolerable",
+     "E": "tolerable",
+     "SE": "tolerable",
+     "S": "tolerable",
+     "SW": "tolerable",
+     "W": "tolerable",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "tolerable",
+     "SW": "tolerable",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "groceries": "confirmed",
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Bora gusts can be violent",
+     "Small harbour, mostly local boats"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.35,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Piran",
+     "https://www.openstreetmap.org/#map=16/45.529/13.568",
+     "https://www.openstreetmap.org/way/536175577"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "si-por-portoroz",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.59722,
+     45.50455
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "gulf_of_trieste",
+    "island": "Slovenian Istria",
+    "spot_id": "si-por-portoroz",
+    "name": "Marina Portorož",
+    "local_name": "Marina Portorož",
+    "local_name_native": "Marina Portorož",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": {
+     "max": 3.8
+    },
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "capacity_estimate": 650,
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "pontoon"
+    },
+    "services": {
+     "fuel": "confirmed",
+     "repair": "confirmed",
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Bora gusts across the marina"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.65,
+    "sources": [
+     "https://www.marinap.si/en/",
+     "https://marinap.si/en",
+     "https://en.wikipedia.org/wiki/Portorož",
+     "https://www.openstreetmap.org/way/149474482"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "si-izo-izola",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.65298,
+     45.5351
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "gulf_of_trieste",
+    "island": "Slovenian Istria",
+    "spot_id": "si-izo-izola",
+    "name": "Marina Izola",
+    "local_name": "Marina Izola",
+    "local_name_native": "Marina Izola",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": {
+     "max": 4.5
+    },
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "capacity_estimate": 620,
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "pontoon"
+    },
+    "services": {
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Bora gusts"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.55,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Marina_Izola",
+     "https://english.sta.si/3139234/izola-marina-expanding-to-claim-leading-spot-in-slovenian-istria",
+     "https://www.openstreetmap.org/way/536531514"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "si-kop-koper",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.72782,
+     45.55022
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "gulf_of_trieste",
+    "island": "Slovenian Istria",
+    "spot_id": "si-kop-koper",
+    "name": "Marina Koper",
+    "local_name": "Marina Koper",
+    "local_name_native": "Marina Koper",
+    "entity_level": "spot",
+    "type": "marina",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "moderate",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "pontoon"
+    },
+    "services": {
+     "groceries": "confirmed",
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Commercial port traffic nearby",
+     "Bora gusts"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.3,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Koper",
+     "https://www.openstreetmap.org/#map=16/45.552/13.729",
+     "https://www.openstreetmap.org/way/205988640"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "me-tiv-porto-montenegro",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.69015,
+     42.43357
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "bay_of_kotor",
+    "island": "Bay of Kotor",
+    "spot_id": "me-tiv-porto",
+    "name": "Porto Montenegro (Tivat)",
+    "local_name": "Porto Montenegro",
+    "local_name_native": "Porto Montenegro",
+    "entity_level": "spot",
+    "type": "marina",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "capacity_estimate": 500,
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "pontoon"
+    },
+    "services": {
+     "fuel": "confirmed",
+     "repair": "confirmed",
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Jugo raises a chop in Tivat Bay"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.65,
+    "sources": [
+     "https://www.portomontenegro.com/marina/",
+     "https://www.openstreetmap.org/way/319152740"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "me-kot-kotor",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.76677,
+     42.4261
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "bay_of_kotor",
+    "island": "Bay of Kotor",
+    "spot_id": "me-kot-kotor",
+    "name": "Kotor — marina de la vieille ville",
+    "local_name": "Kotor marina",
+    "local_name_native": "Marina Kotor",
+    "entity_level": "spot",
+    "type": "marina",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "very_high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "pontoon"
+    },
+    "services": {
+     "water": "confirmed",
+     "electricity": "confirmed",
+     "fuel": "unreliable",
+     "groceries": "confirmed",
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Cruise ships occupy the port and limit fuelling",
+     "Strong downslope gusts in bora"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.6,
+    "sources": [
+     "https://www.portofkotor.com/marina-kotor/polozaj-i-kapacitet/",
+     "https://www.portofkotor.com/marina-kotor/sadrzaji-i-usluge/",
+     "https://en.wikipedia.org/wiki/Kotor",
+     "https://www.openstreetmap.org/node/9076429501"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "me-hn-skver",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.53303,
+     42.45047
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "bay_of_kotor",
+    "island": "Bay of Kotor",
+    "spot_id": "me-hn-skver",
+    "name": "Herceg Novi — port de Škver",
+    "local_name": "Škver harbour (Herceg Novi)",
+    "local_name_native": "Luka Škver",
+    "entity_level": "spot",
+    "type": "marina",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "tolerable",
+     "S": "tolerable",
+     "SW": "tolerable",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "tolerable",
+     "SW": "tolerable",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "groceries": "confirmed",
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Outer berths affected by jugo"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.35,
+    "sources": [
+     "https://www.novosti.rs/crna-gora/vesti/1061132/modernizacija-hercegnovske-luke-skver-instaliran-video-nadzor-meteoroloska-stanica",
+     "https://www.openstreetmap.org/#map=16/42.451/18.531",
+     "https://www.openstreetmap.org/node/1752277580"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "me-hn-portonovi",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.60387,
+     42.43404
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "bay_of_kotor",
+    "island": "Bay of Kotor",
+    "spot_id": "me-hn-portonovi",
+    "name": "Marina Portonovi (Kumbor)",
+    "local_name": "Portonovi Marina",
+    "local_name_native": "Portonovi",
+    "entity_level": "spot",
+    "type": "marina",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "tolerable",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "capacity_estimate": 238,
+    "crowding_profile": "moderate",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "pontoon"
+    },
+    "services": {
+     "water": "confirmed",
+     "electricity": "confirmed",
+     "fuel": "confirmed",
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Narrow Kumbor strait traffic nearby"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.65,
+    "sources": [
+     "https://www.portonovi.com/marina",
+     "https://www.openstreetmap.org/way/684425503"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "me-hn-lazure",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.55946,
+     42.45354
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "bay_of_kotor",
+    "island": "Bay of Kotor",
+    "spot_id": "me-hn-lazure",
+    "name": "Lazure Marina (Meljine)",
+    "local_name": "Lazure Marina",
+    "local_name_native": "Lazure Marina",
+    "entity_level": "spot",
+    "type": "marina",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "tolerable",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "capacity_estimate": 156,
+    "crowding_profile": "moderate",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "pontoon"
+    },
+    "services": {
+     "groceries": "confirmed",
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Southerly winds send chop into Herceg Novi bay"
+    ],
+    "coordinate_precision": "approx",
+    "confidence_score": 0.55,
+    "sources": [
+     "https://lazure.me/marina-rates",
+     "https://www.openstreetmap.org/way/855949548"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "me-kot-perast",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.69668,
+     42.48752
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "bay_of_kotor",
+    "island": "Bay of Kotor",
+    "spot_id": "me-kot-perast",
+    "name": "Perast",
+    "local_name": "Perast",
+    "local_name_native": "Perast",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "anchoring_method": "anchor_only",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "tolerable",
+     "S": "tolerable",
+     "SW": "tolerable",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Steep-to shore: deep water close in, poor room to anchor",
+     "Heavy excursion-boat traffic to the islets"
+    ],
+    "coordinate_precision": "approx",
+    "confidence_score": 0.35,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Perast",
+     "https://www.openstreetmap.org/#map=16/42.486/18.699",
+     "https://www.openstreetmap.org/way/724771866"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "me-hn-rose",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.5554,
+     42.4276
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "bay_of_kotor",
+    "island": "Bay of Kotor",
+    "spot_id": "me-hn-rose",
+    "name": "Rose (Luštica)",
+    "local_name": "Rose bay",
+    "local_name_native": "Rose",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "anchoring_method": "anchor_only",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "taverna": "seasonal"
+    },
+    "hazards": [
+     "Exposed to bora from N-NE"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.25,
+    "sources": [
+     "https://www.openstreetmap.org/#map=16/42.428/18.564",
+     "https://www.openstreetmap.org/node/6943930106"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "me-lus-lustica-bay",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.66486,
+     42.3855
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "montenegro_coast",
+    "island": "Mainland Montenegro",
+    "spot_id": "me-lus-lustica",
+    "name": "Marina de Luštica Bay",
+    "local_name": "Luštica Bay Marina",
+    "local_name_native": "Luštica Bay",
+    "entity_level": "spot",
+    "type": "marina",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "moderate",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "pontoon"
+    },
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.35,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Luštica",
+     "https://www.openstreetmap.org/#map=16/42.394/18.657",
+     "https://www.openstreetmap.org/node/14111864408"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "me-lus-bigova",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.70517,
+     42.35557
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "montenegro_coast",
+    "island": "Mainland Montenegro",
+    "spot_id": "me-lus-bigova",
+    "name": "Bigova",
+    "local_name": "Bigova bay",
+    "local_name_native": "Bigova",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "anchoring_method": "anchor_only",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "tolerable"
+    },
+    "crowding_profile": "moderate",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "taverna": "seasonal"
+    },
+    "hazards": [
+     "Open to southerly and westerly swell"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.25,
+    "sources": [
+     "https://www.openstreetmap.org/#map=16/42.357/18.702",
+     "https://www.openstreetmap.org/way/322135398"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "me-bud-budva",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.83963,
+     42.27973
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "montenegro_coast",
+    "island": "Mainland Montenegro",
+    "spot_id": "me-bud-budva",
+    "name": "Port de Budva",
+    "local_name": "Budva port",
+    "local_name_native": "Luka Budva",
+    "entity_level": "spot",
+    "type": "marina",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "tolerable",
+     "SW": "tolerable",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "tolerable",
+     "SW": "tolerable",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "pontoon"
+    },
+    "services": {
+     "groceries": "confirmed",
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Southerly swell can surge into the harbour"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.35,
+    "sources": [
+     "https://www.gov.me/en/article/port-of-budva-returned-to-citizens",
+     "https://www.openstreetmap.org/#map=16/42.278/18.836",
+     "https://www.openstreetmap.org/way/449972279"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "me-bud-sveti-stefan",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.89573,
+     42.25458
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "montenegro_coast",
+    "island": "Mainland Montenegro",
+    "spot_id": "me-bud-sveti",
+    "name": "Sveti Stefan",
+    "local_name": "Sveti Stefan",
+    "local_name_native": "Sveti Stefan",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "bottom_types": [
+     "sand"
+    ],
+    "anchoring_method": "anchor_only",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "tolerable"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "sandy_beach"
+    },
+    "services": {
+     "taverna": "seasonal"
+    },
+    "hazards": [
+     "Open to the south-west; daytime stop only",
+     "Hotel islet is private, landing restricted"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.3,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Sveti_Stefan",
+     "https://www.openstreetmap.org/#map=16/42.256/18.891",
+     "https://www.openstreetmap.org/relation/15619249"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "me-bar-marina",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     19.08768,
+     42.09822
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "montenegro_coast",
+    "island": "Mainland Montenegro",
+    "spot_id": "me-bar-marina",
+    "name": "Marina de Bar",
+    "local_name": "Marina Bar",
+    "local_name_native": "Marina Bar",
+    "entity_level": "spot",
+    "type": "marina",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "tolerable",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "capacity_estimate": 600,
+    "crowding_profile": "moderate",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "pontoon"
+    },
+    "services": {
+     "water": "confirmed",
+     "electricity": "confirmed",
+     "repair": "confirmed"
+    },
+    "hazards": [
+     "Shares the approach with the commercial Port of Bar"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.6,
+    "sources": [
+     "https://www.marinabar.me/",
+     "https://en.wikipedia.org/wiki/Port_of_Bar",
+     "https://www.openstreetmap.org/way/449972277"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "al-shengjin",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     19.58914,
+     41.81362
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "albania_adriatic",
+    "island": "Mainland Albania",
+    "spot_id": "al-shengjin",
+    "name": "Port de Shëngjin",
+    "local_name": "Shëngjin port",
+    "local_name_native": "Porti i Shëngjinit",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "alongside",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "tolerable",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "tolerable",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "tolerable"
+    },
+    "crowding_profile": "low",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "fuel": "unreliable",
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Commercial and fishing port; yacht berths not guaranteed",
+     "Agent usually required for clearance"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.4,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Shëngjin",
+     "https://www.rya.org.uk/boating-abroad/country-specific-advice/albania/",
+     "https://www.openstreetmap.org/way/481555324"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "al-durres",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     19.45663,
+     41.31041
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "albania_adriatic",
+    "island": "Mainland Albania",
+    "spot_id": "al-durres",
+    "name": "Port de Durrës",
+    "local_name": "Durrës port",
+    "local_name_native": "Porti i Durrësit",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "alongside",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "tolerable",
+     "SW": "tolerable",
+     "W": "tolerable",
+     "NW": "tolerable"
+    },
+    "crowding_profile": "low",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "fuel": "unreliable",
+     "groceries": "confirmed",
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Wrecks near the entrance channel",
+     "Large ship and ferry traffic",
+     "Agent required for clearance"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.45,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Port_of_Durrës",
+     "https://www.rya.org.uk/boating-abroad/country-specific-advice/albania/",
+     "https://www.openstreetmap.org/way/256294603"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "al-vlore",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     19.48166,
+     40.45082
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "albania_adriatic",
+    "island": "Mainland Albania",
+    "spot_id": "al-vlore",
+    "name": "Port de Vlorë",
+    "local_name": "Vlorë port",
+    "local_name_native": "Porti i Vlorës",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "alongside",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "tolerable",
+     "SE": "tolerable",
+     "S": "tolerable",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "tolerable",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "tolerable"
+    },
+    "crowding_profile": "low",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "fuel": "unreliable",
+     "groceries": "confirmed",
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Port area under redevelopment (marina construction)",
+     "Agent required for clearance"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.4,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Port_of_Vlorë",
+     "https://www.rya.org.uk/boating-abroad/country-specific-advice/albania/",
+     "https://www.openstreetmap.org/way/255779433"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "al-orikum",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     19.47394,
+     40.34046
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "albania_adriatic",
+    "island": "Mainland Albania",
+    "spot_id": "al-orikum",
+    "name": "Marina d'Orikum",
+    "local_name": "Orikum Marina",
+    "local_name_native": "Marina Orikum",
+    "entity_level": "spot",
+    "type": "marina",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "tolerable",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "moderate",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "pontoon"
+    },
+    "services": {
+     "water": "confirmed",
+     "electricity": "confirmed",
+     "fuel": "confirmed",
+     "repair": "confirmed"
+    },
+    "hazards": [
+     "Naval base (Pashaliman) nearby: restricted waters"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.5,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Orikum_Marina",
+     "https://www.openstreetmap.org/way/255780519"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "al-grama",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     19.47355,
+     40.21575
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "albania_ionian",
+    "island": "Mainland Albania",
+    "spot_id": "al-grama",
+    "name": "Baie de Grama (Karaburun)",
+    "local_name": "Grama Bay",
+    "local_name_native": "Gjiri i Gramës",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": {
+     "min": 20,
+     "max": 20
+    },
+    "bottom_types": [
+     "sand",
+     "posidonia"
+    ],
+    "anchoring_method": "mooring_buoy",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "tolerable",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "crowding_profile": "moderate",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "rocky"
+    },
+    "services": {
+     "water": "none",
+     "fuel": "none",
+     "electricity": "none",
+     "groceries": "none",
+     "taverna": "none",
+     "repair": "none"
+    },
+    "hazards": [
+     "Protected Posidonia meadows: use buoys, avoid anchoring",
+     "Open to westerly swell, no road access"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.55,
+    "sources": [
+     "https://rac-spa.org/sites/default/files/doc_msp/buoys_study_napa/anchoring_buoys_study_spa_rac_rev_final.pdf",
+     "https://en.wikipedia.org/wiki/Karaburun-Sazan_Marine_Park",
+     "https://www.openstreetmap.org/node/4068188773"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "al-himare",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     19.7439,
+     40.10109
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "albania_ionian",
+    "island": "Mainland Albania",
+    "spot_id": "al-himare",
+    "name": "Port de Himarë",
+    "local_name": "Himarë port",
+    "local_name_native": "Porti i Himarës",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "tolerable"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Open to southerly and westerly swell"
+    ],
+    "coordinate_precision": "approx",
+    "confidence_score": 0.35,
+    "sources": [
+     "https://www.rya.org.uk/boating-abroad/country-specific-advice/albania/",
+     "https://www.openstreetmap.org/#map=16/40.101/19.746",
+     "https://www.openstreetmap.org/way/852192827"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "al-porto-palermo",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     19.77657,
+     40.07359
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "albania_ionian",
+    "island": "Mainland Albania",
+    "spot_id": "al-porto-palermo",
+    "name": "Porto Palermo",
+    "local_name": "Porto Palermo",
+    "local_name_native": "Porto Palermo",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": {
+     "min": 20,
+     "max": 20
+    },
+    "bottom_types": [
+     "sand",
+     "posidonia"
+    ],
+    "anchoring_method": "anchor_only",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "tolerable",
+     "W": "tolerable",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "tolerable",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "crowding_profile": "moderate",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "sandy_beach"
+    },
+    "services": {
+     "water": "none",
+     "fuel": "none",
+     "groceries": "none"
+    },
+    "hazards": [
+     "Northern part is a restricted military zone (navy base)",
+     "Posidonia meadows: anchor on sand"
+    ],
+    "coordinate_precision": "approx",
+    "confidence_score": 0.5,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Bay_of_Porto_Palermo",
+     "https://rac-spa.org/sites/default/files/doc_msp/buoys_study_napa/anchoring_buoys_study_spa_rac_rev_final.pdf",
+     "https://www.openstreetmap.org/way/362452031"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "al-sarande",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.00306,
+     39.87129
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "albania_ionian",
+    "island": "Mainland Albania",
+    "spot_id": "al-sarande",
+    "name": "Port de Sarandë",
+    "local_name": "Sarandë port",
+    "local_name_native": "Porti i Sarandës",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": 15,
+     "max": 15
+    },
+    "bottom_types": [
+     "mud"
+    ],
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "fuel": "unreliable",
+     "groceries": "confirmed",
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Exposed to southerly winds",
+     "Avoid manoeuvring when a cruise ship is in",
+     "Agent required for clearance"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.5,
+    "sources": [
+     "https://www.rya.org.uk/boating-abroad/country-specific-advice/albania/",
+     "https://en.wikipedia.org/wiki/Port_of_Sarandë",
+     "https://rac-spa.org/sites/default/files/doc_msp/buoys_study_napa/anchoring_buoys_study_spa_rac_rev_final.pdf",
+     "https://www.openstreetmap.org/way/1029253787"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "al-ksamil",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     19.99799,
+     39.77127
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "albania_ionian",
+    "island": "Mainland Albania",
+    "spot_id": "al-ksamil",
+    "name": "Ksamil",
+    "local_name": "Ksamil",
+    "local_name_native": "Ksamil",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": {
+     "min": 10,
+     "max": 10
+    },
+    "bottom_types": [
+     "mud"
+    ],
+    "anchoring_method": "anchor_only",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "tolerable",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "tolerable"
+    },
+    "crowding_profile": "very_high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "sandy_beach"
+    },
+    "services": {
+     "taverna": "confirmed",
+     "groceries": "confirmed"
+    },
+    "hazards": [
+     "Sunken navy vessels form an underwater park",
+     "Shallow channels between the islets",
+     "Dense swimmer and tour-boat traffic"
+    ],
+    "coordinate_precision": "approx",
+    "confidence_score": 0.45,
+    "sources": [
+     "https://rac-spa.org/sites/default/files/doc_msp/buoys_study_napa/anchoring_buoys_study_spa_rac_rev_final.pdf",
+     "https://en.wikipedia.org/wiki/Ksamil",
+     "https://www.openstreetmap.org/way/1393871581"
+    ]
+   }
+  }
+ ]
+}

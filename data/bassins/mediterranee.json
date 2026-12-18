@@ -4,7 +4,7 @@
   "nom": {"fr": "Méditerranée", "en": "Mediterranean", "de": "Mittelmeer", "es": "Mediterráneo", "pl": "Morze Śródziemne"},
   "etendue": {"fr": "de l’Espagne à la Turquie", "en": "from Spain to Turkey"},
   "complement": {"fr": {"de": "de Méditerranée", "a": "en Méditerranée"}, "en": {"de": "to the Mediterranean"}},
-  "pays": ["FR", "ES", "IT", "TR", "MA", "MC", "GI", "MT", "SI", "HR", "ME", "AL", "GR"],
+  "pays": ["FR", "ES", "IT", "TR", "MA", "MC", "GI", "MT", "SI", "HR", "ME", "AL", "GR", "CY", "TN"],
   "hors_accueil": [],
   "pays_court": {},
   "emprise": {"lat": [30.0, 46.5], "lon": [-6.0, 37.0]},
@@ -27,7 +27,9 @@
     {"nom": "Adriatique orientale", "texte": "De Portorož à Saranda : l’Istrie, le Kvarner, la Dalmatie, les bouches de Kotor et la côte albanaise.", "zones": ["SI", "HR", "ME", "AL"]},
     {"nom": "Grèce", "texte": "Îles Ioniennes, golfe Saronique, Cyclades, Dodécanèse, Sporades et Crète : les marinas et les ports de la mer Ionienne et de la mer Égée.", "zones": ["GR"]},
     {"nom": "Turquie carienne et lycienne", "texte": "De Bodrum à Kekova par Marmaris et Göcek : golfes profonds, criques à l’aussière à terre, meltem d’été.", "zones": ["TR"]},
-    {"nom": "Maroc méditerranéen", "texte": "Du détroit de Gibraltar à Saïdia : Tanger, Smir, Al Hoceïma, le levante et le poniente du détroit.", "zones": ["MA/region:Tanger-Tétouan-Al Hoceïma", "MA/region:Oriental"]}
+    {"nom": "Maroc méditerranéen", "texte": "Du détroit de Gibraltar à Saïdia : Tanger, Smir, Al Hoceïma, le levante et le poniente du détroit.", "zones": ["MA/region:Tanger-Tétouan-Al Hoceïma", "MA/region:Oriental"]},
+    {"nom": "Chypre", "texte": "Marinas de Limassol, Larnaca et Ayia Napa, abris de pêche le long de la côte, baies d’Akamas à l’ouest. L’entrée se fait par les ports officiels de la République ; entrer par les ports du nord est illégal pour elle.", "zones": ["CY"]},
+    {"nom": "Tunisie", "texte": "De Tabarka à Zarzis : marinas de Bizerte, Sidi Bou Saïd, Hammamet, El Kantaoui et Monastir, hauts-fonds des Kerkennah, Djerba au sud. Premier accostage dans un port doté d’un bureau de douane.", "zones": ["TN"]}
   ],
   "exemples": [],
   "destinations_accueil": ["IT", "TR"],

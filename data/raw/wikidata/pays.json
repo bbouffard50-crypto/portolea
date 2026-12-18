@@ -311,6 +311,28 @@
   "superficie_km2": 444,
   "wikidata": "Q25279"
  },
+ "CY": {
+  "capitale": "Nicosie",
+  "fuseaux": [
+   "UTC+02:00"
+  ],
+  "indicatif": "+357",
+  "langues": [
+   "grec moderne",
+   "turc"
+  ],
+  "monnaies": [
+   "euro (EUR)"
+  ],
+  "population": 1344976,
+  "population_annee": 2023,
+  "sommet": {
+   "altitude_m": 1952,
+   "nom": "mont Olympe"
+  },
+  "superficie_km2": 9242,
+  "wikidata": "Q229"
+ },
  "DM": {
   "capitale": "Roseau",
   "fuseaux": [
@@ -1366,6 +1388,30 @@
   },
   "superficie_km2": 513120,
   "wikidata": "Q869"
+ },
+ "TN": {
+  "capitale": "Tunis",
+  "fuseaux": [
+   "UTC+01:00",
+   "heure normale d'Europe centrale",
+   "UTC+02:00",
+   "Afrique/Tunis"
+  ],
+  "indicatif": "+216",
+  "langues": [
+   "arabe"
+  ],
+  "monnaies": [
+   "dinar tunisien (TND)"
+  ],
+  "population": 37100000,
+  "population_annee": 2026,
+  "sommet": {
+   "altitude_m": 1544,
+   "nom": "djebel Chambi"
+  },
+  "superficie_km2": 163610,
+  "wikidata": "Q948"
  },
  "TO": {
   "capitale": "Nukuʻalofa",

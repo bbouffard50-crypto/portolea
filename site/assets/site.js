@@ -173,8 +173,16 @@
     if (inscription) inscription.remove();
   }
 
+  // chemin('equipiers' | 'regates' | 'missions') : la base de la bourse dans la langue de la page (D120 lot 8 : segments
+  // traduits) ; la balise portolea-chemins du gabarit est réécrite par i18n comme tout lien /fr/.
+  var BASES = ['equipiers', 'regates', 'missions'];
+  function chemin(cle) {
+    var m = document.querySelector('meta[name="portolea-chemins"]'), c = m ? m.getAttribute('content').split(' ') : [];
+    return c[BASES.indexOf(cle)] || '/' + LANGUE + '/' + { equipiers: 'equipiers', regates: 'regates', missions: 'emplois-en-mer' }[cle] + '/';
+  }
+
   // suivre(nom, params) : un événement de mesure d’audience (D078), remplacé par mesure.js ; sans lui, rien ne part.
-  window.portolea = { LANGUE: LANGUE, T: T, esc: esc, creer: creer, date: date, mois: mois, modale: modale, sb: sb,
+  window.portolea = { chemin: chemin, LANGUE: LANGUE, T: T, esc: esc, creer: creer, date: date, mois: mois, modale: modale, sb: sb,
     apercu: apercu, dire: dire, aller: aller, enteteMembre: enteteMembre, suivre: function () {} };
   if (!page) return;
   page.classList.add('js');

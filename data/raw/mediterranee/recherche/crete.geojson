@@ -1,0 +1,3786 @@
+{
+ "type": "FeatureCollection",
+ "name": "portolea_crete",
+ "metadata": {
+  "basin": "mediterranee",
+  "region": "Crete, Gavdos, Kasos, Karpathos (GR)",
+  "schema_version": "1.2.0",
+  "coordinate_system": "WGS84",
+  "dominant_wind_regime": "Meltemi N–NW in summer; S winds and swell on the Libyan Sea coast",
+  "generated_at": "2026-12-17",
+  "notes": "Coordinates from OSM objects (verified_area) or approximate water positions (approx). Protection tables are derived from entrance orientation, not from a published source."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "gr-cre-kissamos-kavonisi",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.638,
+     35.5159
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_north_west",
+    "island": "Crete",
+    "spot_id": "gr-cre-kissamos-kavonisi",
+    "name": "Kissamos — Kavonisi port",
+    "local_name": "Kissamos — Kavonisi port",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "E",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Ferry traffic (Kythira, Peloponnese)",
+     "Kissamos Gulf open to N–NE winds"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Kissamos",
+     "https://www.openstreetmap.org/way/1107770018",
+     "https://www.openstreetmap.org/way/505873946"
+    ],
+    "local_name_native": "Κίσσαμος (Καβονήσι)"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-imeri-gramvousa",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.5786,
+     35.6066
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_north_west",
+    "island": "Crete",
+    "spot_id": "gr-cre-imeri-gramvousa",
+    "name": "Imeri Gramvousa",
+    "local_name": "Imeri Gramvousa",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "S",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "none",
+     "fuel": "none",
+     "electricity": "none",
+     "groceries": "none",
+     "taverna": "unknown",
+     "repair": "none"
+    },
+    "hazards": [
+     "Excursion-boat traffic at the landing pier",
+     "Uninhabited islet, no facilities"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Gramvousa",
+     "https://www.openstreetmap.org/way/977914623",
+     "https://www.openstreetmap.org/node/255408500"
+    ],
+    "local_name_native": "Ήμερη Γραμβούσα"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-balos",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.5865,
+     35.5874
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_north_west",
+    "island": "Crete",
+    "spot_id": "gr-cre-balos",
+    "name": "Balos lagoon",
+    "local_name": "Balos lagoon",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "W",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "none",
+     "fuel": "none",
+     "electricity": "none",
+     "groceries": "none",
+     "taverna": "unknown",
+     "repair": "none"
+    },
+    "hazards": [
+     "Excursion-boat traffic at the pier",
+     "Shallow lagoon",
+     "Mooring may be under a seasonal permit regime (unverified)"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Balos",
+     "https://www.openstreetmap.org/relation/11342455",
+     "https://www.openstreetmap.org/way/1315019030"
+    ],
+    "local_name_native": "Μπάλος"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-kolymvari",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.7799,
+     35.5458
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_north_west",
+    "island": "Crete",
+    "spot_id": "gr-cre-kolymvari",
+    "name": "Kolymvari harbour",
+    "local_name": "Kolymvari harbour",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "E",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Chania Gulf open to N–NE winds"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Kolymvari",
+     "https://www.openstreetmap.org/way/373794598",
+     "https://www.openstreetmap.org/way/505872983"
+    ],
+    "local_name_native": "Κολυμβάρι"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-platanias",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.912,
+     35.5199
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_north_west",
+    "island": "Crete",
+    "spot_id": "gr-cre-platanias",
+    "name": "Platanias harbour",
+    "local_name": "Platanias harbour",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "N",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Chania Gulf open to N winds"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/373794595",
+     "https://www.openstreetmap.org/way/324040643"
+    ],
+    "local_name_native": "Πλατανιάς"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-chania-nea-chora",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.0082,
+     35.516
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_north_west",
+    "island": "Crete",
+    "spot_id": "gr-cre-chania-nea-chora",
+    "name": "Chania — Nea Chora fishing harbour",
+    "local_name": "Chania — Nea Chora fishing harbour",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "N",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Exposed to N winds",
+     "Fishing harbour, small craft"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Chania",
+     "https://www.openstreetmap.org/way/373794596"
+    ],
+    "local_name_native": "Νέα Χώρα (Χανιά)"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-chania-venetian-harbour",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.0209,
+     35.5192
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_north_west",
+    "island": "Crete",
+    "spot_id": "gr-cre-chania-venetian-harbour",
+    "name": "Chania — Venetian harbour marina",
+    "local_name": "Chania — Venetian harbour marina",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "N",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "confirmed",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Entrance exposed to N wind and swell",
+     "Busy waterfront, tourist boats"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Chania",
+     "https://en.wikipedia.org/wiki/Chania_Lighthouse",
+     "https://www.openstreetmap.org/way/370266524"
+    ],
+    "local_name_native": "Ενετικό λιμάνι Χανίων"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-souda",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.0632,
+     35.4921
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_north_west",
+    "island": "Crete",
+    "spot_id": "gr-cre-souda",
+    "name": "Souda port",
+    "local_name": "Souda port",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "E",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Ferry traffic (daily Piraeus ferries)",
+     "Naval base and restricted military zones in Souda Bay"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Souda_Bay",
+     "https://www.openstreetmap.org/way/373794591",
+     "https://www.openstreetmap.org/way/505863582"
+    ],
+    "local_name_native": "Σούδα"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-marathi",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.1739,
+     35.5039
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_north_west",
+    "island": "Crete",
+    "spot_id": "gr-cre-marathi",
+    "name": "Marathi harbour (Souda Bay)",
+    "local_name": "Marathi harbour (Souda Bay)",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "S",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Restricted military zones in Souda Bay"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Souda_Bay",
+     "https://www.openstreetmap.org/way/376814524"
+    ],
+    "local_name_native": "Μαράθι"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-kalyves",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.1786,
+     35.4525
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_north_west",
+    "island": "Crete",
+    "spot_id": "gr-cre-kalyves",
+    "name": "Kalyves harbour",
+    "local_name": "Kalyves harbour",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "N",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Exposed to N winds at the mouth of Souda Bay"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Souda_Bay",
+     "https://www.openstreetmap.org/way/373794590"
+    ],
+    "local_name_native": "Καλύβες"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-stavros-akrotiri",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.0967,
+     35.5916
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_north_west",
+    "island": "Crete",
+    "spot_id": "gr-cre-stavros-akrotiri",
+    "name": "Stavros cove (Akrotiri)",
+    "local_name": "Stavros cove (Akrotiri)",
+    "entity_level": "spot",
+    "type": "shelter_cove",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "N",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Small enclosed cove, small craft only"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/relation/12451871",
+     "https://www.openstreetmap.org/way/703026813"
+    ],
+    "local_name_native": "Σταυρός"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-georgioupoli",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.2604,
+     35.3646
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_north_west",
+    "island": "Crete",
+    "spot_id": "gr-cre-georgioupoli",
+    "name": "Georgioupoli — Almyros river mouth",
+    "local_name": "Georgioupoli — Almyros river mouth",
+    "entity_level": "spot",
+    "type": "shelter_cove",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "NE",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "River mouth, small craft only",
+     "Almyros Bay open to N–NE swell"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Georgioupolis",
+     "https://www.openstreetmap.org/way/373794600"
+    ],
+    "local_name_native": "Γεωργιούπολη"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-falasarna",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.5676,
+     35.4777
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_north_west",
+    "island": "Crete",
+    "spot_id": "gr-cre-falasarna",
+    "name": "Falasarna harbour",
+    "local_name": "Falasarna harbour",
+    "entity_level": "spot",
+    "type": "shelter_cove",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "W",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "West coast, open to W–NW swell"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/node/3651211481"
+    ],
+    "local_name_native": "Φαλάσαρνα"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-elafonisi",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.5455,
+     35.269
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_south_west",
+    "island": "Crete",
+    "spot_id": "gr-cre-elafonisi",
+    "name": "Elafonisi",
+    "local_name": "Elafonisi",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "W",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "none",
+     "fuel": "none",
+     "electricity": "none",
+     "groceries": "none",
+     "taverna": "unknown",
+     "repair": "none"
+    },
+    "hazards": [
+     "Very shallow water",
+     "Exposed to strong NW winds",
+     "Wreck of the steamer Imperatrix off the islet",
+     "Protected nature reserve"
+    ],
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Elafonissi",
+     "https://www.openstreetmap.org/node/305694064"
+    ],
+    "local_name_native": "Ελαφονήσι"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-paleochora",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.6766,
+     35.224
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_south_west",
+    "island": "Crete",
+    "spot_id": "gr-cre-paleochora",
+    "name": "Paleochora harbour",
+    "local_name": "Paleochora harbour",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "SW",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "tolerable"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Ferry traffic (pier on the E side of the peninsula)",
+     "Open to S swell from the Libyan Sea"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Paleochora",
+     "https://el.wikipedia.org/wiki/Παλαιόχωρα",
+     "https://www.openstreetmap.org/way/370266573"
+    ],
+    "local_name_native": "Παλαιόχωρα"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-sougia",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.8051,
+     35.246
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_south_west",
+    "island": "Crete",
+    "spot_id": "gr-cre-sougia",
+    "name": "Sougia harbour",
+    "local_name": "Sougia harbour",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "S",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "confirmed",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Ferry traffic",
+     "Open to S swell"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Sougia",
+     "https://www.openstreetmap.org/way/371862383",
+     "https://www.openstreetmap.org/node/2528411546"
+    ],
+    "local_name_native": "Σούγια"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-agia-roumeli",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.9604,
+     35.2283
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_south_west",
+    "island": "Crete",
+    "spot_id": "gr-cre-agia-roumeli",
+    "name": "Agia Roumeli ferry pier",
+    "local_name": "Agia Roumeli ferry pier",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "S",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "confirmed",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Ferry traffic",
+     "Open to S swell, no harbour shelter"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Agia_Roumeli",
+     "https://www.openstreetmap.org/way/972071985",
+     "https://www.openstreetmap.org/node/298742444"
+    ],
+    "local_name_native": "Αγία Ρουμέλη"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-finikas",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.0719,
+     35.199
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_south_west",
+    "island": "Crete",
+    "spot_id": "gr-cre-finikas",
+    "name": "Finikas Bay",
+    "local_name": "Finikas Bay",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "S",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Open to S swell"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Loutro,_Chania",
+     "https://www.openstreetmap.org/node/1366387519"
+    ],
+    "local_name_native": "Φοίνικας"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-loutro",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.0817,
+     35.1992
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_south_west",
+    "island": "Crete",
+    "spot_id": "gr-cre-loutro",
+    "name": "Loutro",
+    "local_name": "Loutro",
+    "entity_level": "spot",
+    "type": "shelter_cove",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "S",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "confirmed",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Ferry and taxi-boat traffic",
+     "Small rocky islet at the cove entrance"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Loutro,_Chania",
+     "https://el.wikipedia.org/wiki/Λουτρό_Χανίων",
+     "https://www.openstreetmap.org/node/1366387518"
+    ],
+    "local_name_native": "Λουτρό"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-chora-sfakion",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.1375,
+     35.1987
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_south_west",
+    "island": "Crete",
+    "spot_id": "gr-cre-chora-sfakion",
+    "name": "Chora Sfakion harbour",
+    "local_name": "Chora Sfakion harbour",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "S",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Ferry traffic",
+     "Old harbour not safe for mooring in bad weather (Port Fund)",
+     "Displaced armour blocks off the old harbour breakwater head (2018 survey)"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Chora_Sfakion",
+     "https://www.crete.gov.gr/wp-content/uploads/2022/09/ΤΕΧΝΙΚΗ-ΕΚΘΕΣΗ-signed.pdf",
+     "https://www.openstreetmap.org/way/371864647"
+    ],
+    "local_name_native": "Χώρα Σφακίων"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-frangokastello",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.2311,
+     35.1803
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_south_west",
+    "island": "Crete",
+    "spot_id": "gr-cre-frangokastello",
+    "name": "Frangokastello harbour",
+    "local_name": "Frangokastello harbour",
+    "entity_level": "spot",
+    "type": "shelter_cove",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "S",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Open to S swell",
+     "Small craft only"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/371864648",
+     "https://www.openstreetmap.org/way/506095872"
+    ],
+    "local_name_native": "Φραγκοκάστελλο"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-gav-karave",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.1187,
+     34.8477
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "gavdos",
+    "island": "Gavdos",
+    "spot_id": "gr-gav-karave",
+    "name": "Gavdos — Karave port",
+    "local_name": "Gavdos — Karave port",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "E",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Ferry traffic",
+     "Isolated: 26 nmi from Chora Sfakion"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Gavdos",
+     "https://el.wikipedia.org/wiki/Γαύδος",
+     "https://www.openstreetmap.org/node/1450692305",
+     "https://www.openstreetmap.org/way/972069574"
+    ],
+    "local_name_native": "Καραβέ"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-gav-sarakiniko",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.112,
+     34.8605
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "gavdos",
+    "island": "Gavdos",
+    "spot_id": "gr-gav-sarakiniko",
+    "name": "Gavdos — Sarakiniko bay",
+    "local_name": "Gavdos — Sarakiniko bay",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "NE",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "none",
+     "electricity": "none",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "none"
+    },
+    "hazards": [
+     "Open to N–NE winds"
+    ],
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Gavdos",
+     "https://www.openstreetmap.org/way/184266404"
+    ],
+    "local_name_native": "Σαρακήνικο"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-rethymno-marina",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.4813,
+     35.3683
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_north_central",
+    "island": "Crete",
+    "spot_id": "gr-cre-rethymno-marina",
+    "name": "Rethymno marina",
+    "local_name": "Rethymno marina",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": {
+     "min": 3.5,
+     "max": 4.5
+    },
+    "entrance_opens_to": "E",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "confirmed",
+     "fuel": "unknown",
+     "electricity": "confirmed",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "confirmed"
+    },
+    "hazards": [
+     "Inside the commercial/ferry port",
+     "Max draft 3.5 m (municipality)"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://web.archive.org/web/2018/https://www.rethymno.gr/en/city/marine",
+     "https://web.archive.org/web/2018/https://www.rethymno.gr/en/city/port",
+     "https://www.openstreetmap.org/way/373794601"
+    ],
+    "capacity_estimate": 174,
+    "local_name_native": "Μαρίνα Ρεθύμνου"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-rethymno-old-harbour",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.4769,
+     35.3705
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_north_central",
+    "island": "Crete",
+    "spot_id": "gr-cre-rethymno-old-harbour",
+    "name": "Rethymno — Venetian (old) harbour",
+    "local_name": "Rethymno — Venetian (old) harbour",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": 2.5
+    },
+    "entrance_opens_to": "E",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Sailing depth 2.5 m",
+     "Mostly occupied by fishing boats"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://web.archive.org/web/2018/https://www.rethymno.gr/en/city/venetian-harbour",
+     "https://en.wikipedia.org/wiki/Rethymno",
+     "https://www.openstreetmap.org/way/437344750"
+    ],
+    "local_name_native": "Παλιό λιμάνι Ρεθύμνου"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-panormo",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.6915,
+     35.4193
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_north_central",
+    "island": "Crete",
+    "spot_id": "gr-cre-panormo",
+    "name": "Panormo harbour",
+    "local_name": "Panormo harbour",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "N",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Small harbour, no official depth data"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/377010620",
+     "https://www.openstreetmap.org/node/1576219719"
+    ],
+    "local_name_native": "Πάνορμο"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-bali",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.784,
+     35.4136
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_north_central",
+    "island": "Crete",
+    "spot_id": "gr-cre-bali",
+    "name": "Bali harbour",
+    "local_name": "Bali harbour",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "N",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Small harbour, no official depth data"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://el.wikipedia.org/wiki/Μπαλί_Ρεθύμνου",
+     "https://www.openstreetmap.org/way/371780985",
+     "https://www.openstreetmap.org/node/1433413719"
+    ],
+    "local_name_native": "Μπαλί"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-dia",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1896,
+     35.4403
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_north_central",
+    "island": "Crete",
+    "spot_id": "gr-cre-dia",
+    "name": "Dia island — south coves",
+    "local_name": "Dia island — south coves",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "S",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "none",
+     "fuel": "none",
+     "electricity": "none",
+     "groceries": "none",
+     "taverna": "none",
+     "repair": "none"
+    },
+    "hazards": [
+     "Uninhabited island, no facilities",
+     "Natura 2000 site and Important Bird Area"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Dia_(island)",
+     "https://www.openstreetmap.org/way/712363764"
+    ],
+    "local_name_native": "Ντία"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-heraklion-venetian-harbour",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1359,
+     35.3434
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_north_central",
+    "island": "Crete",
+    "spot_id": "gr-cre-heraklion-venetian-harbour",
+    "name": "Heraklion — Venetian harbour",
+    "local_name": "Heraklion — Venetian harbour",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "NE",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Approach through the busy ferry, cruise and cargo port"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Port_of_Heraklion",
+     "https://portheraklion.gr/index.php/en/",
+     "https://www.openstreetmap.org/way/377197118"
+    ],
+    "local_name_native": "Ενετικό λιμάνι Ηρακλείου"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-hersonissos",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.3927,
+     35.3218
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_north_central",
+    "island": "Crete",
+    "spot_id": "gr-cre-hersonissos",
+    "name": "Hersonissos harbour",
+    "local_name": "Hersonissos harbour",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "N",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Submerged remains of the Roman harbour"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Hersonissos",
+     "https://www.openstreetmap.org/way/377197113",
+     "https://www.openstreetmap.org/node/1576209838"
+    ],
+    "local_name_native": "Χερσόνησος"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-malia",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.4722,
+     35.295
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_north_central",
+    "island": "Crete",
+    "spot_id": "gr-cre-malia",
+    "name": "Malia harbour",
+    "local_name": "Malia harbour",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "N",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "confirmed",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Very small harbour, no depth data"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/376084789"
+    ],
+    "local_name_native": "Μάλια"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-plakias",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.38,
+     35.1938
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_south_central",
+    "island": "Crete",
+    "spot_id": "gr-cre-plakias",
+    "name": "Plakias new harbour",
+    "local_name": "Plakias new harbour",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "SE",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "confirmed",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "No depth data"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/relation/9706171",
+     "https://www.openstreetmap.org/way/371864651"
+    ],
+    "local_name_native": "Πλακιάς"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-agia-galini",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.69,
+     35.0954
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_south_central",
+    "island": "Crete",
+    "spot_id": "gr-cre-agia-galini",
+    "name": "Agia Galini harbour",
+    "local_name": "Agia Galini harbour",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "SW",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "tolerable"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "No official depth data"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Agia_Galini",
+     "https://www.openstreetmap.org/way/371864646",
+     "https://www.openstreetmap.org/node/1576208975"
+    ],
+    "local_name_native": "Αγία Γαλήνη"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-kokkinos-pyrgos",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.7368,
+     35.0826
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_south_central",
+    "island": "Crete",
+    "spot_id": "gr-cre-kokkinos-pyrgos",
+    "name": "Kokkinos Pyrgos harbour",
+    "local_name": "Kokkinos Pyrgos harbour",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "W",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "No depth data"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/371864649",
+     "https://www.openstreetmap.org/node/1576209029"
+    ],
+    "local_name_native": "Κόκκινος Πύργος"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-matala",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.744,
+     34.993
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_south_central",
+    "island": "Crete",
+    "spot_id": "gr-cre-matala",
+    "name": "Matala bay",
+    "local_name": "Matala bay",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "W",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "none",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Open bay, no harbour structure"
+    ],
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Matala,_Crete",
+     "https://www.openstreetmap.org/node/267274669"
+    ],
+    "local_name_native": "Μάταλα"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-kali-limenes",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.8013,
+     34.9285
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_south_central",
+    "island": "Crete",
+    "spot_id": "gr-cre-kali-limenes",
+    "name": "Kali Limenes",
+    "local_name": "Kali Limenes",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "S",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "confirmed",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Ship bunkering station on Agios Pavlos islet at the entrance",
+     "Tanker traffic (ships up to ~200,000 dwt)"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Kaloi_Limenes",
+     "https://www.openstreetmap.org/way/371862382",
+     "https://www.openstreetmap.org/node/1576209161"
+    ],
+    "local_name_native": "Καλοί Λιμένες"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-lentas",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.923,
+     34.927
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_south_central",
+    "island": "Crete",
+    "spot_id": "gr-cre-lentas",
+    "name": "Lentas bay",
+    "local_name": "Lentas bay",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "S",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "none",
+     "groceries": "unknown",
+     "taverna": "confirmed",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "No harbour structure, slipway only"
+    ],
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Lentas",
+     "https://www.openstreetmap.org/node/1283255603",
+     "https://www.openstreetmap.org/node/302490598"
+    ],
+    "local_name_native": "Λέντας"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-tsoutsouros",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2865,
+     34.9847
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_south_central",
+    "island": "Crete",
+    "spot_id": "gr-cre-tsoutsouros",
+    "name": "Tsoutsouros harbour",
+    "local_name": "Tsoutsouros harbour",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "S",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "No depth data"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/374569453",
+     "https://www.openstreetmap.org/way/713273303"
+    ],
+    "local_name_native": "Τσούτσουρας"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-arvi",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.4543,
+     34.9909
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_south_central",
+    "island": "Crete",
+    "spot_id": "gr-cre-arvi",
+    "name": "Arvi harbour",
+    "local_name": "Arvi harbour",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "S",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "confirmed",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Very small harbour, no depth data"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/374979935"
+    ],
+    "local_name_native": "Άρβη"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-sisi",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.5191,
+     35.3082
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_north_east",
+    "island": "Crete",
+    "spot_id": "gr-cre-sisi",
+    "name": "Sisi harbour",
+    "local_name": "Sisi harbour",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "N",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Small natural harbour, no depth data"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://el.wikipedia.org/wiki/Σίσι_Λασιθίου",
+     "https://www.openstreetmap.org/way/373789408"
+    ],
+    "local_name_native": "Σίσι"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-milatos",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.5617,
+     35.3198
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_north_east",
+    "island": "Crete",
+    "spot_id": "gr-cre-milatos",
+    "name": "Milatos harbour",
+    "local_name": "Milatos harbour",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "N",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Small harbour, no depth data"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/376084865"
+    ],
+    "local_name_native": "Μίλατος"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-agios-nikolaos-marina",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.7184,
+     35.1865
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_north_east",
+    "island": "Crete",
+    "spot_id": "gr-cre-agios-nikolaos-marina",
+    "name": "Agios Nikolaos marina",
+    "local_name": "Agios Nikolaos marina",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "E",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "confirmed"
+    },
+    "hazards": [
+     "Fuel by mini-tanker only, no fuel dock"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://marinaofagiosnikolaos.gr/facilities/",
+     "https://marinaofagiosnikolaos.gr/location/",
+     "https://www.openstreetmap.org/way/835294352"
+    ],
+    "capacity_estimate": 255,
+    "local_name_native": "Μαρίνα Αγίου Νικολάου"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-agios-nikolaos-old-port",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.7222,
+     35.1925
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_north_east",
+    "island": "Crete",
+    "spot_id": "gr-cre-agios-nikolaos-old-port",
+    "name": "Agios Nikolaos — old port",
+    "local_name": "Agios Nikolaos — old port",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "E",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Excursion-boat traffic (Spinalonga trips)"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Agios_Nikolaos,_Crete",
+     "https://www.openstreetmap.org/way/830894607"
+    ],
+    "local_name_native": "Λιμάνι Αγίου Νικολάου"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-elounda",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.7226,
+     35.2627
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_north_east",
+    "island": "Crete",
+    "spot_id": "gr-cre-elounda",
+    "name": "Elounda harbour",
+    "local_name": "Elounda harbour",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "E",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Submerged ruins of ancient Olous in the bay",
+     "Excursion-boat traffic"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Elounda",
+     "https://www.openstreetmap.org/way/375824113"
+    ],
+    "local_name_native": "Ελούντα"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-kolokytha",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.7545,
+     35.2605
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_north_east",
+    "island": "Crete",
+    "spot_id": "gr-cre-kolokytha",
+    "name": "Kolokytha bay (Spinalonga peninsula)",
+    "local_name": "Kolokytha bay (Spinalonga peninsula)",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "NE",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "none",
+     "fuel": "none",
+     "electricity": "none",
+     "groceries": "none",
+     "taverna": "unknown",
+     "repair": "none"
+    },
+    "hazards": [
+     "Kolokytha islet just off the bay",
+     "Excursion-boat traffic to Spinalonga"
+    ],
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Spinalonga",
+     "https://en.wikipedia.org/wiki/Elounda",
+     "https://www.openstreetmap.org/way/132324825",
+     "https://www.openstreetmap.org/relation/536597"
+    ],
+    "local_name_native": "Κολοκύθα"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-plaka",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.738,
+     35.2959
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_north_east",
+    "island": "Crete",
+    "spot_id": "gr-cre-plaka",
+    "name": "Plaka harbour (facing Spinalonga)",
+    "local_name": "Plaka harbour (facing Spinalonga)",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "E",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Excursion-boat traffic to Spinalonga"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Spinalonga",
+     "https://www.openstreetmap.org/node/1457668354"
+    ],
+    "local_name_native": "Πλάκα"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-mochlos",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.8998,
+     35.1833
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_north_east",
+    "island": "Crete",
+    "spot_id": "gr-cre-mochlos",
+    "name": "Mochlos harbour",
+    "local_name": "Mochlos harbour",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "N",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Agios Nikolaos islet just offshore"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://el.wikipedia.org/wiki/Μόχλος_Λασιθίου",
+     "https://www.openstreetmap.org/way/377012652"
+    ],
+    "local_name_native": "Μόχλος"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-sitia-port",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.11164,
+     35.21219
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_north_east",
+    "island": "Crete",
+    "spot_id": "gr-cre-sitia-port",
+    "name": "Sitia ferry port",
+    "local_name": "Sitia ferry port",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "NE",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Ferry traffic"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Sitia",
+     "https://el.wikipedia.org/wiki/Σητεία",
+     "https://www.openstreetmap.org/node/1101843815",
+     "https://www.openstreetmap.org/way/971722548"
+    ],
+    "local_name_native": "Λιμάνι Σητείας"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-sitia-marina",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.1085,
+     35.2078
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_north_east",
+    "island": "Crete",
+    "spot_id": "gr-cre-sitia-marina",
+    "name": "Sitia marina",
+    "local_name": "Sitia marina",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "N",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "No official depth or capacity data"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Sitia",
+     "https://www.openstreetmap.org/way/353478331"
+    ],
+    "local_name_native": "Μαρίνα Σητείας"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-kato-zakros",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.2665,
+     35.0975
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_north_east",
+    "island": "Crete",
+    "spot_id": "gr-cre-kato-zakros",
+    "name": "Kato Zakros bay",
+    "local_name": "Kato Zakros bay",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "E",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "none",
+     "fuel": "none",
+     "electricity": "none",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "none"
+    },
+    "hazards": [
+     "Submerged Minoan harbour remains in the bay"
+    ],
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Zakros",
+     "https://www.openstreetmap.org/node/272292088"
+    ],
+    "local_name_native": "Κάτω Ζάκρος"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-makrygialos",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.9736,
+     35.0369
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_south_east",
+    "island": "Crete",
+    "spot_id": "gr-cre-makrygialos",
+    "name": "Makrygialos harbour",
+    "local_name": "Makrygialos harbour",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "S",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Small harbour, no depth data"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/371864652"
+    ],
+    "local_name_native": "Μακρύς Γιαλός"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-ierapetra",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.7366,
+     35.0032
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_south_east",
+    "island": "Crete",
+    "spot_id": "gr-cre-ierapetra",
+    "name": "Ierapetra harbour",
+    "local_name": "Ierapetra harbour",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "S",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "confirmed",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Roman harbour remains in the shallow bay",
+     "Excursion boats to Chrysi"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Ierapetra",
+     "https://el.wikipedia.org/wiki/Ιεράπετρα",
+     "https://www.openstreetmap.org/way/369872347"
+    ],
+    "local_name_native": "Ιεράπετρα"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-myrtos",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.5877,
+     35.0034
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_south_east",
+    "island": "Crete",
+    "spot_id": "gr-cre-myrtos",
+    "name": "Myrtos harbour",
+    "local_name": "Myrtos harbour",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "S",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Small harbour, no depth data"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Chrysi_(island)",
+     "https://www.openstreetmap.org/way/371864650"
+    ],
+    "local_name_native": "Μύρτος"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cre-chrysi",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.7214,
+     34.8705
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "crete_south_east",
+    "island": "Crete",
+    "spot_id": "gr-cre-chrysi",
+    "name": "Chrysi island — boat landing",
+    "local_name": "Chrysi island — boat landing",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "S",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "none",
+     "fuel": "none",
+     "electricity": "none",
+     "groceries": "none",
+     "taverna": "unknown",
+     "repair": "none"
+    },
+    "hazards": [
+     "Natura 2000 site GR4320003, day visits only",
+     "Excursion-boat traffic from Ierapetra"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Chrysi_(island)",
+     "https://www.openstreetmap.org/way/363595000"
+    ],
+    "local_name_native": "Χρυσή"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-kas-fry",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.9265,
+     35.419
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "kasos_karpathos",
+    "island": "Kasos",
+    "spot_id": "gr-kas-fry",
+    "name": "Kasos — Fry harbour",
+    "local_name": "Kasos — Fry harbour",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "N",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Ferry traffic"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Kasos",
+     "https://el.wikipedia.org/wiki/Κάσος",
+     "https://www.openstreetmap.org/node/8178728256",
+     "https://www.openstreetmap.org/way/505296745"
+    ],
+    "local_name_native": "Φρυ"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-kar-pigadia",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     27.2133,
+     35.5093
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "kasos_karpathos",
+    "island": "Karpathos",
+    "spot_id": "gr-kar-pigadia",
+    "name": "Karpathos — Pigadia port",
+    "local_name": "Karpathos — Pigadia port",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "E",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Ferry traffic"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Karpathos",
+     "https://el.wikipedia.org/wiki/Κάρπαθος",
+     "https://www.openstreetmap.org/node/667587295",
+     "https://www.openstreetmap.org/way/505326301"
+    ],
+    "local_name_native": "Πηγάδια"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-kar-diafani",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     27.21371,
+     35.75558
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "kasos_karpathos",
+    "island": "Karpathos",
+    "spot_id": "gr-kar-diafani",
+    "name": "Karpathos — Diafani harbour",
+    "local_name": "Karpathos — Diafani harbour",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "E",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Ferry and day-boat traffic"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Karpathos",
+     "https://el.wikipedia.org/wiki/Κάρπαθος",
+     "https://www.openstreetmap.org/node/1969828170",
+     "https://www.openstreetmap.org/way/1414916607"
+    ],
+    "local_name_native": "Διαφάνι"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-kar-tristomo",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     27.216,
+     35.8225
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "kasos_karpathos",
+    "island": "Karpathos",
+    "spot_id": "gr-kar-tristomo",
+    "name": "Karpathos — Tristomo bay",
+    "local_name": "Karpathos — Tristomo bay",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "entrance_opens_to": "W",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "protection_basis": "derived_from_entrance_orientation",
+    "services": {
+     "water": "none",
+     "fuel": "none",
+     "electricity": "none",
+     "groceries": "none",
+     "taverna": "unknown",
+     "repair": "none"
+    },
+    "hazards": [
+     "Islets Megalo and Mikro Tristomo at the entrance",
+     "Saria strait nearby about 100 m wide"
+    ],
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://el.wikipedia.org/wiki/Κάρπαθος",
+     "https://www.openstreetmap.org/node/1841457669",
+     "https://www.openstreetmap.org/relation/1121376"
+    ],
+    "local_name_native": "Τρίστομο"
+   }
+  }
+ ]
+}
