@@ -1455,7 +1455,8 @@ def bloc_voisins(d, lieu, proches, notes=None):
 
 def bloc_renvois(d, lieu):
     zone = d["par_cle"][lieu["zone_key"]]
-    return f'<p class="l-renvois"><a href="{d["chemins"][zone["ext_key"]]}">Toute l’île de {e(zone["nom"])}</a></p>'
+    texte = f"Toute l’île de {zone['nom']}" if zone["niveau"] == "ile" else f"Tout le secteur {donnees.nom_zone(zone)}"  # 18/12 : Cannes n'est pas sur une île
+    return f'<p class="l-renvois"><a href="{d["chemins"][zone["ext_key"]]}">{e(texte)}</a></p>'
 
 
 def bloc_faq(faq):
