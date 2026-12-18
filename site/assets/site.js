@@ -185,6 +185,15 @@
     var lien = apercu && e.target.closest('a[href^="/"]');
     if (lien) { e.preventDefault(); dire(expliquer(lien.getAttribute('href'))); return; }
 
+    // Mises en relation (D119) : clic vers une clearance ou une réservation de place, compté sans cookie, pour tous les visiteurs.
+    var sortie = !apercu && navigator.sendBeacon && e.target.closest('a[data-sortie]');
+    if (sortie) {
+      var fr = document.querySelector('link[rel="alternate"][hreflang="fr"]');  // l'adresse française, la même dans toutes les langues
+      var chemin = (fr ? new URL(fr.href).pathname : location.pathname).split('/').filter(Boolean);
+      navigator.sendBeacon('/api/sortie', new Blob([JSON.stringify({ t: sortie.getAttribute('data-sortie'), u: sortie.href,
+        l: chemin.slice(1).join('/') })], { type: 'application/json' }));  // sans /fr/ : 47 fiches finissent par « mouillage »
+    }
+
     var bouton = e.target.closest('[data-copier]');
     if (bouton) { copier(bouton.getAttribute('data-copier'), T('Copié : {texte}', { texte: bouton.getAttribute('data-copier') })); return; }
 

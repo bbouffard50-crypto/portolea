@@ -97,7 +97,7 @@ construction de prod, publiés à chaque enregistrement par `contenu.yml` (liste
 
 ## Liaisons et secrets du projet Pages (03/12/2026)
 KV `RECHERCHES` (465e42e4…) et `CONTACTS` (c422ddc1…), service `COURRIER` → Worker `portolea-courrier`, variable `GITHUB_DEPOT` :
-posés sur production et dev par l'API Cloudflare. Secrets des fonctions : workflow `configurer-pages.yml` (Actions → Run workflow),
+posés sur production et dev par l'API Cloudflare. KV `SORTIES` (3a88c5d7…, D119) : production seulement, et Worker de l'admin (`wrangler.toml`). Secrets des fonctions : workflow `configurer-pages.yml` (Actions → Run workflow),
 qui les recopie depuis les secrets du dépôt (`PORTOLEA_SUPABASE_URL`, `PORTOLEA_SUPABASE_SERVICE`, `RESEND_CLE`, `VERIFICATION_EXPEDITEUR`,
 `FLOTTE_JETON` → `GITHUB_JETON`, `VIDEOS_JETON`, et depuis l'audit D100 `PORTOLEA_SUPABASE_CLE` → `SUPABASE_CLE` (clé anon : session du
 membre et RPC en son nom) et `TURNSTILE_SECRET` (formulaire de contact, `docs/EXPLOITATION.md`)). Une liaison ou un secret ne vaut qu'à partir du déploiement suivant.

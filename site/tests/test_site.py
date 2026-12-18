@@ -1743,7 +1743,7 @@ class FichesAuto(unittest.TestCase):
             page = page_lieu.construire(D, nom, fiche, apercu=False)["contenu"]
         ligne = re.search(r'<div class="n-attributs__avec-action"><dt>Réservation</dt><dd>(.*?)</dd></div>', section(page, "t-mouillage"), re.S).group(1)
         self.assertTrue(ligne.startswith('En ligne<a class="n-btn n-btn--primaire n-attributs__action" '  # le référentiel disait téléphone
-                                         f'href="{url}" rel="noopener nofollow" target="_blank"><svg'), ligne)
+                                         f'href="{url}" rel="noopener nofollow" target="_blank" data-sortie="reservation"><svg'), ligne)  # D119
         self.assertIn("Réserver une place</a>", ligne)
         self.assertNotIn("Réserver une place", section(page, "t-bref"))
         with mock.patch.object(page_lieu, "reservations_ports", return_value={}):
