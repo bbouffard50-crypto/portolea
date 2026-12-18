@@ -92,6 +92,7 @@ jobs:
         env:
           PORTOLEA_TRADUCTION_AUTO: "0"
           PORTOLEA_REGISTRE_MAJ: "1"
+          PORTOLEA_CIBLE: ${{ inputs.cible }}   # D130 : en production, seules les fiches de site/contenu/fiches-production.json
           PORTOLEA_URL: ${{ vars.PORTOLEA_URL }}
           PORTOLEA_METEO: ${{ vars.PORTOLEA_METEO }}
           PORTOLEA_FREQUENTATION: ${{ vars.PORTOLEA_FREQUENTATION }}

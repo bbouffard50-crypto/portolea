@@ -454,6 +454,10 @@ def attributs(lieu, passage, fondateur=None, redige=None, faits_web=None, rubriq
     if "nature" not in res["_fondateur"] and nature_auto(res.get("amarrage")):  # suit le type de mouillage, sauf choix du fondateur
         res["nature"] = nature_auto(res.get("amarrage"))
         res["_web"].discard("nature")
+    # D130 (relecture du 18/12) : « Aucune restriction connue » ne peut pas précéder une interdiction dans le détail
+    if (res.get("statut") == "autorise" and "statut" not in res["_fondateur"]
+            and re.search(r"\binterdit|\bprohib|\bforbidden", res.get("statut_detail", ""), re.I)):
+        res["statut"] = "restreint"
     for k in referentiel.TEXTES:  # aucune source citée sur les pages (25/11)
         if res.get(k):
             res[k] = referentiel.sans_source(res[k])

@@ -7,6 +7,9 @@ Historique complet des lots : `docs/STATUS-historique.md` (chercher par date ou 
 - Pas en prod : globe D109 (attend les points mondiaux du fondateur), D114 (4 bassins par océan), D116 (itinéraire monde), D118 (marées), D119, D120 lot 1.
 
 ## Sur dev, en attente de validation
+- D130 (18/12, critères validés par le fondateur ; code sur main, textes complétés après le lot « fiches étoffées ») : seuil Point Bay
+  (`site/completude.py`, `etl/admission_production.py`), verrou prod `site/contenu/fiches-production.json`, agent `etl/completer_fiches.py`.
+  Croatie + Occitanie : 37/77 au seuil après 2 passages ; fiches en prod sous le seuil : lot 1 (120) lancé le 18/12, ~1 465 au total.
 - D128 (18/12, validé par le fondateur, sur dev ; prod sur son oui) : noms de navigation des zones (`data/ref/noms-zones-navigation.json`),
   54 zones dont la Croatie en 5 régions nautiques (choix B), Maroc, Grèce, Irlande, Portugal… ; clés inchangées, fusions, 301 par le registre D124 ;
   textes-zones refera les textes riches de ces zones aux nouveaux chemins.
