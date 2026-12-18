@@ -63,6 +63,11 @@ class Mesure(unittest.TestCase):
         self.assertGreaterEqual(m["score"], 8)
         self.assertTrue(m["faits_ok"] and m["source_ok"] and m["score_ok"])
         self.assertFalse(completude.mesurer(d, lieu, fiche, score, 0)["complete"])  # sans site source propre : sous le seuil
+        maigre = dict(score, criteres=[dict(c, valeur=None) for c in score["criteres"]])
+        m = completude.mesurer(d, lieu, fiche, maigre, 1)  # aucun critère du score : la fiche n'est pas retenue pour autant
+        self.assertFalse(m["score_ok"])
+        self.assertEqual(m["complete"], all(m[f"{c}_ok"] for c in completude.BLOQUANTS))
+        self.assertNotIn("score", completude.BLOQUANTS)
 
 
 if __name__ == "__main__":

@@ -50,7 +50,7 @@ def mesures(d, cles=None):
         _, score = page_lieu.score_du_lieu(d, nom, fiche)
         m = completude.mesurer(d, lieu, fiche, score, sources.get(k, 0))
         yield {"lieu": k, "nom": fiche["nom"], "type": lieu["type"], "url": d["chemins_lieux"][k],
-               "manque": " ".join(c for c in completude.BLOQUANTS if not m[f"{c}_ok"]), **m}
+               "manque": " ".join(c for c in completude.CRITERES if not m[f"{c}_ok"]), **m}
 
 
 def run(amorcer=False, admettre=True):
