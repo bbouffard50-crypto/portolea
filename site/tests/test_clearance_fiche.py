@@ -96,6 +96,24 @@ class ClearanceFiche(unittest.TestCase):
         self.assertIn("Pas de clearance sur place", h)
         self.assertNotIn("#clearance", h)
 
+    def test_port_d_entree_des_mouillages_francais(self):
+        """Retour du fondateur 18/12 : « Pas de clearance sur place : Cannes » laissait croire au Vieux-Port. Le port
+        d'entrée nommé par une fiche française est un port de la liste douane (mai 2026), avec la réserve hors Schengen."""
+        import csv
+        eligibles = ("Calvi", "Ajaccio", "Propriano", "Bonifacio", "Porto-Vecchio", "Sanary-sur-Mer", "Corbières",
+                     "Hyères, port Saint-Pierre", "Saint-Tropez", "Saint-Raphaël", "Port Vauban", "Pierre Canto", "Cap-d'Ail")
+        hors_liste = ("Saint-Florent", "Macinaggio", "Bastia", "Cassis", "Porquerolles", "Lavandou", "Villefranche", "Nice")
+        with open(ICI.parent.parent / "data/review/attributs-ia.csv", encoding="utf-8", newline="") as f:
+            lignes = [r for r in csv.DictReader(f) if r["champ"] == "clearance_detail" and r["valeur"]
+                      and r["lieu"].startswith(("mediterranee-guides/corse/", "mediterranee-guides/provence-cote-d-azur/"))]
+        self.assertGreaterEqual(len(lignes), 19)
+        for r in lignes:
+            self.assertTrue(any(p in r["valeur"] for p in eligibles), r["lieu"])
+            self.assertFalse(any(p in r["valeur"] for p in hors_liste), r["lieu"])
+            self.assertTrue(r["valeur"].endswith("seulement hors Schengen"), r["lieu"])
+        plateau = next(r for r in lignes if r["lieu"].endswith("/Plateau du Milieu"))
+        self.assertEqual(plateau["valeur"], "Cannes, port Pierre Canto, seulement hors Schengen")
+
 
 if __name__ == "__main__":
     unittest.main()
