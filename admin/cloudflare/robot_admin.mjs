@@ -425,4 +425,6 @@ try {
 if (fonds.size) console.log(`Note (sans effet sur l'admin) : ${[...fonds].join(", ")}`);
 const rouges = resultats.filter((r) => !r[1]).length;
 console.log(`${rouges ? "ROUGE" : "VERT"} : ${resultats.length - rouges}/${resultats.length} contrôles, captures dans ${SORTIE}`);
-process.exitCode = rouges ? 1 : 0;
+// Chrome sans fenêtre ignore parfois l'arrêt (18/12 : le robot attendait encore dix minutes après son résultat)
+chrome.kill("SIGKILL");
+process.exit(rouges ? 1 : 0);
