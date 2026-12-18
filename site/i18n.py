@@ -780,12 +780,14 @@ def multilingue(fichiers, d, site, scripts):
     connues = json.loads(ADRESSES.read_text()) if ADRESSES.exists() else {}
     anciennes, ADRESSES_A_JOUR = anciennes_adresses(versions, d, publiees, connues)
     redirections += anciennes  # D124 : les 301 des adresses déjà publiées passent avant les 302 des pages omises
-    reste = max(0, 2000 - len(redirections)) // len(AUTRES)  # les pages omises prennent la place laissée sous la limite
+    statiques = sum(1 for r in redirections if "*" not in r.split()[0])  # Cloudflare : 2 000 fixes, 100 avec « * » à part
+    reste = max(0, 2000 - statiques) // len(AUTRES)  # les pages omises prennent la place laissée sous la limite
     for lg in AUTRES:
         if rapport[lg]["publiees"]:
             redirections += [f"{traduire_chemin(o, lg, corrs[lg])} {o} 302" for o in rapport[lg]["omises"][:min(reste, 1900 // len(AUTRES))]]
-    if len(redirections) > 2000:  # limite de Cloudflare Pages pour les redirections fixes
-        print(f"_redirects : {len(redirections)} lignes, au-delà de 2 000 Cloudflare ignore la suite", file=sys.stderr)
+    statiques = sum(1 for r in redirections if "*" not in r.split()[0])
+    if statiques > 2000:  # limite de Cloudflare Pages pour les redirections fixes
+        print(f"_redirects : {statiques} lignes fixes, au-delà de 2 000 Cloudflare ignore la suite", file=sys.stderr)
     fichiers["_redirects"] = "\n".join(redirections) + "\n"
     if "llms.txt" in fichiers:
         fichiers["fr/llms.txt"] = fichiers["llms.txt"]
