@@ -1434,6 +1434,10 @@ class Robots(unittest.TestCase):
 
     def test_fichiers_de_l_hebergeur(self):
         self.assertFalse([l for l in FICHIERS["_redirects"].splitlines() if l.startswith("/ ")])  # D043 : la racine est la page x-default
+        lignes = FICHIERS["_redirects"].splitlines()
+        self.assertLessEqual(len(lignes), 2000)  # limite de Cloudflare Pages : les 301 D124 passent avant les 302 des pages omises
+        self.assertIn("/fr/croatie/comitat-de-zadar/ /fr/croatie/dalmatie-du-nord/ 301", lignes)  # D128
+        self.assertIn("/fr/croatie/comitat-de-sibenik-knin/ /fr/croatie/dalmatie-du-nord/ 301", lignes)  # D128, zone fusionnée
         self.assertIn("Choose your language", FICHIERS["index.html"])
         self.assertIn("X-Robots-Tag: noindex", FICHIERS["_headers"])  # domaine pas encore choisi
         self.assertEqual(re.findall(r"(?m)^/\*$", FICHIERS["_headers"]), ["/*"])  # un seul bloc `/*` : Pages ne garde que le dernier
