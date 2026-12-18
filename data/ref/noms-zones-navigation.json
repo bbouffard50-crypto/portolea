@@ -54,6 +54,8 @@
     "VU/region:Taféa": {"fr": "Tanna et Erromango", "en": "Tanna and Erromango", "de": "Tanna und Erromango", "es": "Tanna y Erromango", "pl": "Tanna i Erromango"},
     "GB/region:Bournemouth, Christchurch et Poole": {"fr": "Dorset", "en": "Dorset", "de": "Dorset", "es": "Dorset", "pl": "Dorset"},
     "GB/region:East Sussex": {"fr": "Sussex", "en": "Sussex", "de": "Sussex", "es": "Sussex", "pl": "Sussex"},
-    "GB/region:Brighton and Hove": {"fusion": "GB/region:East Sussex"}
+    "GB/region:Brighton and Hove": {"fusion": "GB/region:East Sussex"},
+    "GR/region:Péloponnèse": {"en": "Peloponnese", "es": "Peloponeso", "pl": "Peloponez"},
+    "GR/region:Îles Ioniennes/ile:Méganissi": {"en": "Meganisi"}
   }
 }

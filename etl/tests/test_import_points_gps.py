@@ -172,7 +172,7 @@ class VraisFichiers(unittest.TestCase):
         sys.path.insert(0, str(m.ROOT / "site"))
         import i18n
         admin = re.compile(r"comitat|comté|county|condado|gespanschaft|żupania|province|provinz|provincia|prowincj|"
-                           r"municipio|gmina|district|région (nord|centre)|region$", re.I)
+                           r"municipio|municipality|gmina|district|région (nord|centre)|region$", re.I)
         zones, _ = m.load()
         for z in zones:
             if z["niveau"] != "pays":
