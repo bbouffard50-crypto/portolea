@@ -178,7 +178,7 @@
     if (n) n.focus();
   }
 
-  function carte(genre, x) {
+  function carteModeration(genre, x) { // pas « carte » : ce nom est la carte MapLibre d'admin.js
     const c = el('li', { class: 'a-carte', tabindex: '0' });
     const tete = el('div', { class: 'a-carte__tete' }, el('span', { class: 'a-carte__genre' }, genre === 'suggestion' ? SUGGESTION[x.genre] || GENRES[genre] : GENRES[genre]),
       el('strong', {}, lienLieu(x.ext_key || x.place_ext_key || (x.objet === 'lieu' ? x.objet_id : null))), auteur(x));
@@ -253,7 +253,7 @@
     resume();
     const tout = [...F.signalements.map(x => ['signalement', x]), ...F.avis.map(x => ['avis', x]), ...F.photos.map(x => ['photo', x]),
       ...F.suggestions.map(x => ['suggestion', x])];
-    $('m-liste').replaceChildren(...tout.map(([g, x]) => carte(g, x)));
+    $('m-liste').replaceChildren(...tout.map(([g, x]) => carteModeration(g, x)));
     charge = true;
     if (carte && carte.isStyleLoaded && carte.isStyleLoaded()) propositionsCarte(); else if (carte) carte.on('load', propositionsCarte);
   }
@@ -319,7 +319,7 @@
     const q = norm($('av-q').value.trim());
     const liste = A.avis.filter(x => !q || norm(`${x.ext_key} ${(lieu(x.ext_key) || {}).nom || ''} ${x.pseudo} ${x.texte || ''}`).includes(q));
     const ancien = F; F = A;  // les cartes lisent les libellés dans F.libelles
-    $('av-liste').replaceChildren(...(liste.length ? liste.map(x => carte('avis', x)) : [el('li', { class: 'a-aide' }, 'Aucun avis.')]));
+    $('av-liste').replaceChildren(...(liste.length ? liste.map(x => carteModeration('avis', x)) : [el('li', { class: 'a-aide' }, 'Aucun avis.')]));
     F = ancien;
   }
   document.addEventListener('avis', () => { if (!A) chargerAvis(); });
