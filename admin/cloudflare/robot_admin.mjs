@@ -334,9 +334,10 @@ async function compteRecette(marque) {
     await geste("À valider : refuser l'avis", `(() => { const c = ${carteDe("avis")}; const m = c.querySelector('select[aria-label="Motif du refus"]');
       m.value = m.options[1].value; [...c.querySelectorAll('button')].find(b => b.textContent === 'Refuser').click(); })()`, "m-message");
     verifier("avis refusé dans la base", (await sb(`/rest/v1/avis?select=statut&id=eq.${crees.avis}`))[0].statut === "refuse");
-    await geste("À valider : « Créer la fiche » du lieu proposé", `(() => { const c = [...document.querySelectorAll('#vue-moderation li.a-carte')]
-      .find(c => !c.classList.contains('a-carte--fait') && c.textContent.includes(${JSON.stringify(marque)}));
-      [...c.querySelectorAll('button')].find(b => b.textContent === 'Créer la fiche').click(); })()`, "m-message", "data/admin/corrections.json", `Robot ${BRANCHE.slice(-6)}`);
+    const creer = `[...document.querySelectorAll('#vue-moderation li.a-carte')].filter(c => c.textContent.includes(${JSON.stringify(marque)}))
+      .flatMap(c => [...c.querySelectorAll('button')]).find(b => b.textContent === 'Créer la fiche' && !b.disabled)`;
+    await attendre(creer, 30000); // la file se redessine après la décision sur l'avis
+    await geste("À valider : « Créer la fiche » du lieu proposé", `${creer}.click()`, "m-message", "data/admin/corrections.json", `Robot ${BRANCHE.slice(-6)}`);
     const [sug] = await sb(`/rest/v1/suggestions?select=statut,place_ext_key&id=eq.${crees.suggestions}`);
     verifier("lieu proposé accepté dans la base, relié à la fiche créée", sug.statut === "publie" && Boolean(sug.place_ext_key), JSON.stringify(sug));
 
@@ -347,10 +348,14 @@ async function compteRecette(marque) {
     const ligne = `[...document.querySelectorAll('#vue-membres tr')].find(t => t.textContent.includes(${JSON.stringify(EMAIL)}))`;
     verifier("Membres : compte « recette » affiché", await attendre(ligne, 30000));
     const membre = async (nom, bouton, attendu) => {
-      await evaluer("document.getElementById('u-message').textContent = ''");
-      await evaluer(`[...${ligne}.querySelectorAll('button')].find(b => b.textContent === '${bouton}').click()`);
-      await attendre("!['', '…'].includes(document.getElementById('u-message').textContent)", 30000);
-      const m = await evaluer("document.getElementById('u-message').textContent");
+      // la liste se recharge juste après et peut effacer le message : chaque texte affiché est noté au passage
+      await evaluer(`(() => { const u = document.getElementById('u-message'); u.textContent = ''; window.vus = [];
+        new MutationObserver(() => window.vus.push(u.textContent)).observe(u, { childList: true, characterData: true, subtree: true }); })()`);
+      const bt = `[...(${ligne})?.querySelectorAll('button') || []].find(b => b.textContent === '${bouton}')`;
+      await attendre(bt, 30000); // la liste rechargée après le geste précédent
+      await evaluer(`${bt}.click()`);
+      await attendre("window.vus.some(t => !['', '…'].includes(t))", 30000);
+      const m = await evaluer("window.vus.filter(t => !['', '…'].includes(t)).join(' / ')");
       verifier(nom, m.includes(attendu), m);
       await attendre(`${ligne} || ${JSON.stringify(bouton)} === 'Supprimer'`, 30000);
     };
