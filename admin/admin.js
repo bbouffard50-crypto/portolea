@@ -222,6 +222,82 @@ async function servicesPort(x) {
   }
 }
 
+// Sources de la fiche (D106, D107) : la sienne, puis celles de ses zones et de son pays (data/review/sources-reference.csv)
+const GENRES_SOURCE = { port: 'Port, marina', tourisme: 'Tourisme', evenements: 'Événements', administration: 'Administration',
+  commune: 'Commune', parc: 'Parc, réserve', plongee: 'Plongée', mer: 'Affaires maritimes', meteo: 'Météo', douane: 'Douane',
+  document: 'Document officiel', zmel: 'ZMEL, mouillages', sante: 'Santé, baignade', prefecture: 'Préfecture', ile: 'Île', web: 'Site' };
+const STATUTS_SOURCE = { verifie: ['Vérifiée', 'modifie'], valide: ['Ajoutée ou validée par vous', 'modifie'], actif: ['En ligne', ''],
+  a_verifier: ['À vérifier : ne cite pas le lieu', 'approx'], bloque: ['Bloquée : refuse les robots', 'approx'],
+  mort: ['Morte : ne répond plus', 'archive'], ecarte: ['Plus suivie', 'brouillon'] };
+
+function clesSources(x) { // la fiche, puis ses zones de la plus petite au pays
+  const cles = [[x.k, 'Cette fiche']];
+  for (let z = zones[x.zone]; z; z = zones[z.parent]) cles.push([z.k, `${NIVEAU[z.niveau] || 'Zone'} : ${z.nom}`]);
+  return cles;
+}
+
+function ligneSource(s) {
+  const [statut, classe] = STATUTS_SOURCE[s.statut] || [s.statut, ''];
+  const suivi = s.statut === 'ecarte' ? 'Plus relue par la surveillance.'
+    : ['mort', 'bloque'].includes(s.statut) && !s.vu ? 'Pas relue par la surveillance.'
+      : s.vu ? `Relue le ${dateFr(s.vu)}${s.code && s.code !== 200 ? ` (réponse ${s.code === 999 ? 'refusée par robots.txt' : s.code})` : ''}`
+        + (s.prochain ? `, prochaine fois le ${dateFr(s.prochain)}.` : '.') : 'Pas encore relue : elle le sera au prochain passage (chaque matin).';
+  const change = s.changement ? `Changement repéré le ${dateFr(s.changement.date)} : « ${s.changement.extrait} »`
+    : s.change ? `Dernier changement repéré le ${dateFr(s.change)}.` : s.vu ? 'Aucun changement repéré.' : '';
+  const actions = el('div', { class: 'a-sources-lieu__actions' });
+  const bouton = (action, texte) => el('button', { type: 'button', class: 'a-bouton', 'data-action': action, 'data-cle': s.cle, 'data-url': s.url }, texte);
+  if (s.statut === 'ecarte') actions.append(bouton('suivre', 'Suivre de nouveau'));
+  else actions.append(bouton('ne_plus_suivre', 'Ne plus suivre'));
+  if (s.origine === 'recherche') actions.append(bouton('retirer', 'Retirer'));
+  return el('div', { class: 'a-sources-lieu__ligne' },
+    el('span', { class: 'a-liste__sous' }, GENRES_SOURCE[s.genre] || s.genre, el('span', { class: `a-badge${classe ? ` a-badge--${classe}` : ''}` }, statut)),
+    el('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer' }, s.url.replace(/^https?:\/\/(www\.)?/, '')),
+    el('span', { class: 'a-aide' }, suivi), change ? el('span', { class: 'a-aide' }, change) : null, actions);
+}
+
+function afficherSources(x, sources) {
+  const cles = clesSources(x), liste = $('l-sources-liste'), ecartees = $('l-sources-ecartees');
+  liste.replaceChildren();
+  ecartees.lastElementChild.replaceChildren();
+  for (const [k, titre] of cles) {
+    const siennes = sources.filter(s => s.cle === k && s.statut !== 'ecarte');
+    liste.append(el('h3', { class: 'a-sources-lieu__titre' }, `${titre} (${siennes.length})`), ...siennes.map(ligneSource));
+  }
+  const plus = sources.filter(s => s.statut === 'ecarte');
+  ecartees.hidden = !plus.length;
+  ecartees.firstElementChild.textContent = `Plus suivies (${plus.length})`;
+  ecartees.lastElementChild.append(...plus.map(ligneSource));
+}
+
+async function sourcesLieu(x) {
+  $('l-sources').hidden = !x.k;
+  $('l-sources-liste').replaceChildren();
+  $('l-sources-ecartees').hidden = true;
+  $('l-sources-message').textContent = '';
+  if (!x.k) return;
+  const cles = clesSources(x);
+  remplir($('l-source-pour'), cles);
+  if (!$('l-source-genre').options.length) remplir($('l-source-genre'), Object.entries(GENRES_SOURCE));
+  try {
+    const r = await api(`api/sources-lieu?${cles.map(([k]) => `cle=${encodeURIComponent(k)}`).join('&')}`);
+    if (ouvert?.x === x) afficherSources(x, r.sources);
+  } catch (err) { if (ouvert?.x === x) message('l-sources', err.message, true); }
+}
+
+async function agirSource(corps) {
+  const x = ouvert.x;
+  corps.cles = clesSources(x).map(([k]) => k);
+  message('l-sources', 'Enregistrement…');
+  try {
+    const r = await api('api/source-lieu', corps);
+    if (ouvert?.x !== x) return;
+    afficherSources(x, r.sources);
+    message('l-sources', { ajouter: 'Adresse ajoutée : la surveillance la relira à son prochain passage.', retirer: 'Adresse retirée.',
+      ne_plus_suivre: 'Adresse plus suivie.', suivre: 'Adresse de nouveau suivie.' }[corps.action]);
+    if (corps.action === 'ajouter') $('l-source-url').value = '';
+  } catch (err) { message('l-sources', err.message, true); }
+}
+
 async function ouvrirLieu(x, centrer) {
   if (!abandonner()) return;
   arreterAjout();
@@ -253,7 +329,7 @@ async function ouvrirLieu(x, centrer) {
   if (x.url) $('l-voir').href = E.site + x.url;
   aidePosition();
   placerRepere(centrer);
-  await servicesPort(x);
+  await Promise.all([servicesPort(x), sourcesLieu(x)]);
 }
 
 function lePlusProche(lat, lon) {
@@ -494,6 +570,16 @@ $('liste-zones').addEventListener('click', e => { const b = e.target.closest('[d
 for (const b of document.querySelectorAll('[data-retour]')) {
   b.addEventListener('click', () => { if (abandonner()) { sale = false; fermer(); } });
 }
+$('l-sources').addEventListener('input', e => e.stopPropagation()); // une source s'enregistre seule, pas avec la fiche
+$('l-sources').addEventListener('click', e => {
+  const b = e.target.closest('[data-action]');
+  if (!b) return;
+  if (b.dataset.action === 'retirer' && !confirm(`Retirer ${b.dataset.url} de la liste ?`)) return;
+  agirSource({ action: b.dataset.action, cle: b.dataset.cle, url: b.dataset.url });
+});
+$('l-source-ajouter').addEventListener('click', () => agirSource({ action: 'ajouter', cle: $('l-source-pour').value,
+  url: $('l-source-url').value, genre: $('l-source-genre').value }));
+$('l-source-url').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('l-source-ajouter').click(); } });
 for (const f of ['form-lieu', 'form-zone']) $(f).addEventListener('input', () => { sale = true; });
 $('form-lieu').addEventListener('submit', enregistrerLieu);
 $('form-zone').addEventListener('submit', enregistrerZone);

@@ -18,6 +18,7 @@ import { media } from "./medias.js";
 import { construire, mesurer, promouvoir } from "./publier.js";
 import { importerKML, reporter, trace } from "./traces.js";
 import { exporter, importer } from "./echange.js";
+import { agir as agirSource, lire as lireSourcesLieu } from "./sources_lieu.js";
 import { ErreurGitHub, etatTexte, prechauffer, lire, modifier, enregistrerLieu, enregistrerZone, enregistrerLignes } from "./fiches.js";
 
 prechauffer(INSTANTANE); // au démarrage de l'instance, hors du temps de calcul des requêtes
@@ -78,6 +79,9 @@ export const ROUTES = {
     const { res, corr } = await modifier(env, "lignes", (c) => enregistrerLignes(inst, c, e, aujourdhui()));
     return json(`{"n":${res},"etat":${etatTexte(inst, corr)},"tableau":${await tableau(env)}}`);
   },
+  // sources d'une fiche (D106, D107) : la sienne, puis celles de ses zones et de son pays ; ajouter, retirer, ne plus suivre
+  "GET /api/sources-lieu": (env, inst, q) => lireSourcesLieu(env, q.getAll("cle")),
+  "POST /api/source-lieu": (env, inst, e) => agirSource(env, inst, e, aujourdhui()),
 };
 
 const DUREE_SESSION = 12 * 3600;
