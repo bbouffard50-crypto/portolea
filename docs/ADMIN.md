@@ -162,3 +162,4 @@ L'admin a besoin de la base en ligne : c'est le moment où le compte Supabase de
 
 Sources de la fiche (18/12) : bloc de la fiche, `admin/sources_lieu.py` = `admin/cloudflare/sources_lieu.js` (test croisé `sources_lieu.test.mjs`).
 Essai réel en ligne, sans toucher main : `node admin/cloudflare/essai_sources_en_ligne.mjs` (routes du Worker contre GitHub, sur une branche jetable supprimée à la fin).
+Robot de vérification (18/12) : `node admin/cloudflare/robot_admin.mjs` après chaque déploiement du Worker (vert obligatoire avant de dire « c'est en ligne »). Jeton de service Access « portolea-recette » (`.env.recette`) ; le Worker le reconnaît par son Client ID (secret ROBOT_ID) et le laisse entrer sans mot de passe, en GET seulement. Il faut une règle « Service Auth » pour ce jeton sur l'application Access « Admin Portolea (D096) » (ajoutée par le fondateur). Captures de chaque vue dans le dossier donné en 2e argument.
