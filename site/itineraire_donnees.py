@@ -180,6 +180,30 @@ def escales_possibles(d, textes=None, fiches=None):
 COURANTS = ICI.parent / "data" / "courants" / "zones.json"
 
 
+def ports_commerce(fondateur=None, ia=None):
+    """{clé : visiteurs ("non", "oui", "reservation"… ou "" inconnu)} des ports de commerce (nature « commerce »). Chaque champ :
+    colonne du fondateur (« - » efface), sinon ligne de l'agent non écartée (relu ≠ non, attributs-ports-ia.csv), sinon valeur
+    automatique. Le moteur ne fait dormir que dans ceux qui acceptent les plaisanciers (D129) : `visiteurs` « non » seul exclut."""
+    import attributs_port
+    import csv
+    faits = {}
+    if attributs_port.CORRECTIONS.exists():
+        with attributs_port.CORRECTIONS.open(encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                faits[r["lieu"]] = {c: (r.get(c + "_auto") or "").strip() for c in ("nature", "visiteurs")}
+    if ia is None and attributs_port.IA.exists():
+        with attributs_port.IA.open(encoding="utf-8") as f:
+            ia = [r for r in csv.DictReader(f) if r["champ"] in ("nature", "visiteurs") and (r.get("relu") or "").strip() != "non"]
+    for r in ia or []:
+        if r["valeur"].strip():
+            faits.setdefault(r["lieu"], {})[r["champ"]] = r["valeur"].strip()
+    for cle, champs in (attributs_port.corrections() if fondateur is None else fondateur).items():
+        for c in ("nature", "visiteurs"):
+            if c in champs:
+                faits.setdefault(cle, {})[c] = "" if champs[c] == "-" else champs[c]
+    return {cle: v.get("visiteurs", "") for cle, v in faits.items() if v.get("nature") == "commerce"}
+
+
 def courants(toutes=False):
     """Zones de courant validées par le fondateur (D123) : [id, vers, nœuds, lon min, lat min, lon max, lat max, nom, type, max,
     mois de début, mois de fin], dans l'ordre du fichier (la première qui contient le point ce mois-là l'emporte). Type g : courant
@@ -473,6 +497,7 @@ def construire(d, a_construire=None, rangs=None):
     classiques, deux_nuits, lieux, gardes = passages.classiques(), passages.classiques_deux_nuits(), [], []
     import attributs_port
     ports_fondateur, marees = attributs_port.corrections(), page_lieu.constantes_marees()  # D118 : faits validés des ports, constantes
+    commerce = ports_commerce(ports_fondateur)
     for x, a in possibles:
         cle = x["ext_key"]
         if cle not in fiches or cle not in d["chemins_lieux"]:
@@ -491,6 +516,8 @@ def construire(d, a_construire=None, rangs=None):
         cy = next((m for z, m in CYCLONES.items() if x["zone_key"] == z or x["zone_key"].startswith(z + "/")), None)
         if b["cle"] != donnees_site.bassin.DEFAUT:
             e["cy"] = cy or []  # mois de la saison cyclonique ([] : aucune) ; sans `cy`, celle des Antilles
+        if commerce.get(cle) == "non":
+            e["cm"] = 1  # port de commerce fermé aux plaisanciers (D129) : clearance, repère, jamais une nuit (moteur : refusNuit)
         e.update(maree_escale(a if a is not None else ports_fondateur.get(cle)))
         if e.get("ac", [0, 0])[1] and cle in marees:  # fenêtre d'accès : le moteur calcule les pleines mers (maree.js)
             e["mc"] = {k: marees[cle][k] for k in ("c", "z0")}

@@ -140,6 +140,11 @@ console.log(JSON.stringify({
     prickly: M.programme({...marin, depart: k('Clifton Harbour'), debut: '2027-02-08', fin: '2027-02-15', heureDepart: '07:00', imposes: {0: k('Prickly Bay et chantiers')}}).erreur || '',
     clifton: M.programme({...marin, depart: k('Tyrrel Bay'), debut: '2027-02-08', fin: '2027-02-15', heureDepart: '08:00', imposes: {0: k('Clifton Harbour')}}).erreur || '',
   },
+  // D129 : un port de commerce fermé aux plaisanciers reste un port d'entrée ou un repère, jamais une nuit, même imposé ; la marina d'à côté, si.
+  commerce: (b => ({basseTerre: b && M.programme({...marin, depart: k('Pain de Sucre'), debut: '2027-02-08', fin: '2027-02-15', heureDepart: '08:00',
+                                               imposes: {0: b.k}}).erreur || '',
+    riviereSens: leger(M.programme({...marin, depart: k('Pain de Sucre'), debut: '2027-02-08', fin: '2027-02-15', heureDepart: '08:00',
+                                    imposes: {0: k('Rivière-Sens')}}))}))(D.lieux.find(l => l.cm && l.n === 'Port de Basse-Terre')),
   libelles: (lib => ({
     saisies: ['Grenadines', '  grenadines ', 'grenadines (grenade)', 'sainte lucie', 'Grenade', 'mayreau', 'nulle part', 'Saint-Vincent-et-les-Grenadines'].map(s => I.trouver(s, lib.table, lib.poids)),
     noms: ['VC/archipel:Grenadines', 'GD/archipel:Grenadines', 'GD', 'GD/ile:Grenade', 'AI', 'AI/ile:Anguilla'].map(z => lib.noms[z]),
@@ -325,6 +330,26 @@ class Itineraire(unittest.TestCase):
         voisine = next(e for e in self.D["lieux"] if "Petite Anse d’Arlet" in e["k"])
         self.assertTrue(0 < self.D["clearance"][voisine["k"]]["a"] <= 1.5)
         self.assertIn("erreur", self.R["anseNoire"])
+
+    def test_pas_de_nuit_dans_un_port_de_commerce(self):
+        commerce = {k for k, e in self.lieux.items() if e.get("cm")}
+        visiteurs = itineraire_donnees.ports_commerce()
+        self.assertEqual(commerce, {k for k, v in visiteurs.items() if v == "non"} & set(self.lieux))
+        grand_bourg = next(k for k in self.lieux if "Grand-Bourg : bassin plaisance" in k)  # commerce, mais visiteurs sur réservation
+        self.assertEqual(visiteurs[grand_bourg], "reservation")
+        self.assertNotIn(grand_bourg, commerce)
+        self.assertIn("Port de Basse-Terre", {self.lieux[k]["n"] for k in commerce})
+        self.assertTrue(self.R["commerce"]["basseTerre"])  # imposé à côté de la route : refusé
+        rs = self.R["commerce"]["riviereSens"]  # la marina voisine : acceptée
+        self.assertNotIn("erreur", rs)
+        self.assertIn("Rivière-Sens", rs["jours"][0]["nuit"])
+        for nom, p in self.R.items():  # aucun programme du harnais ne dort dans un port de commerce, hors départ et retour choisis
+            for q in p if isinstance(p, list) else [p]:
+                nav = [f for f in (q.get("jours", []) if isinstance(q, dict) else []) if f.get("de")]
+                libres = {nav[0]["de"], nav[-1]["vers"]} if nav else set()
+                for f in q["jours"] if nav else []:
+                    if f.get("nuit") not in libres:
+                        self.assertNotIn(f.get("nuit"), commerce, nom)
 
     def test_entree_par_un_port_d_entree(self):
         # Hors des îles françaises, on va droit au port d'entrée : la baie du bureau, pas l'anse voisine ni l'autre versant.
