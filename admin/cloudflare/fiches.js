@@ -2,6 +2,7 @@
 // poser, ecrire) et etat(), enregistrer_lieu/zone/lignes d'admin/serveur.py, refaits en JS. Les sources (lieux et zones sans
 // corrections) viennent de l'instantané du déploiement ; data/admin/corrections.json se lit et s'écrit sur GitHub (main), comme
 // le codespace le pousse : chaque enregistrement est un commit, que contenu.yml met en ligne.
+import { AsyncLocalStorage } from "node:async_hooks";
 
 import { arrondi } from "./evaluation.js";
 
@@ -354,8 +355,19 @@ export class ErreurGitHub extends Error {}
 
 const BRUT = { absent: true, brut: true, headers: { Accept: "application/vnd.github.raw+json" } }; // le texte, sans base64 ni JSON
 
+/** Branche d'essai du robot de vérification (worker.js) : toute lecture et toute écriture de main y sont redirigées. */
+export const ESSAI = new AsyncLocalStorage();
+export function versEssai(branche, chemin, options) {
+  chemin = chemin.replace(/([?&]ref=)main\b/, `$1${branche}`).replace(/^\/git\/(refs?)\/heads\/main$/, `/git/$1/heads/${branche}`);
+  const body = typeof options.body === "string" ? options.body.replace(/"branch":"main"/g, `"branch":${JSON.stringify(branche)}`) : options.body;
+  if ((options.method || "GET") !== "GET" && /heads\/main|"branch":"main"/.test(chemin + (body || ""))) throw new ErreurGitHub("Robot : écriture sur main refusée.");
+  return [chemin, { ...options, body }];
+}
+
 export async function github(env, chemin, options = {}) {
   if (!env.GITHUB_JETON) throw new ErreurGitHub("Jeton GitHub manquant (secret GITHUB_JETON).");
+  const essai = ESSAI.getStore();
+  if (essai) [chemin, options] = versEssai(essai, chemin, options);
   const r = await fetch(`https://api.github.com/repos/${DEPOT}${chemin}`, { ...options, headers: { Authorization: `Bearer ${env.GITHUB_JETON}`,
     Accept: "application/vnd.github+json", "User-Agent": "portolea-admin", "X-GitHub-Api-Version": "2022-11-28", ...(options.headers || {}) } });
   if (r.status === 409 || r.status === 422) return { conflit: true };

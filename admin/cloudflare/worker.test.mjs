@@ -127,6 +127,30 @@ test("robot de vérification : jeton de service Access, sans mot de passe, lectu
   assert.equal(await (await worker.fetch(new Request(ORIGINE + "/", h("GET")), envR)).text(), "ADMIN");
   assert.equal((await worker.fetch(new Request(ORIGINE + "/api/lieu", { ...h("POST"), body: "{}" }), envR)).status, 403);
   assert.equal((await worker.fetch(new Request(ORIGINE + "/api/connexion", { ...h("POST"), body: "{}" }), envR)).status, 403);
+  // avec une branche d'essai : les routes GitHub seulement, jamais Supabase, les photos ni la publication
+  const e = (m, b) => ({ ...h(m), headers: { ...h(m).headers, "X-Portolea-Essai": b } });
+  for (const [chemin, b, code] of [["/api/moderation", "essai-robot-1", 403], ["/api/construire", "essai-robot-1", 403],
+    ["/api/media", "essai-robot-1", 403], ["/api/lieu", "main", 403], ["/api/lieu", "essai-robot-../main", 403]]) {
+    assert.equal((await worker.fetch(new Request(ORIGINE + chemin, { ...e("POST", b), body: "{}" }), envR)).status, code, `${chemin} ${b}`);
+  }
+  assert.notEqual((await worker.fetch(new Request(ORIGINE + "/api/lieu", { ...e("POST", "essai-robot-1"), body: "{}" }), envR)).status, 403);
+});
+
+test("branche d'essai : lectures et écritures de main redirigées, écriture sur main impossible", async () => {
+  const { versEssai, ESSAI, github } = await import("./fiches.js");
+  const b = "essai-robot-7";
+  assert.deepEqual(versEssai(b, "/contents/x.json?ref=main", {})[0], `/contents/x.json?ref=${b}`);
+  assert.deepEqual(versEssai(b, "/git/ref/heads/main", {})[0], `/git/ref/heads/${b}`);
+  assert.deepEqual(versEssai(b, "/git/refs/heads/main", { method: "PATCH", body: "{}" })[0], `/git/refs/heads/${b}`);
+  assert.match(versEssai(b, "/contents/x", { method: "PUT", body: '{"content":"x","branch":"main"}' })[1].body, /"branch":"essai-robot-7"/);
+  assert.throws(() => versEssai(b, "/git/refs/heads/mainline", { method: "PATCH", body: "{}" }), /main refusée/);
+  const vus = [], avant = globalThis.fetch;
+  globalThis.fetch = async (u, o) => { vus.push([String(u), o.method || "GET"]); return new Response("{}"); };
+  try {
+    await ESSAI.run(b, () => github({ GITHUB_JETON: "x" }, "/contents/a?ref=main"));
+    await github({ GITHUB_JETON: "x" }, "/contents/a?ref=main"); // hors robot : main, comme avant
+  } finally { globalThis.fetch = avant; }
+  assert.deepEqual(vus.map(([u]) => u.split("/contents/")[1]), [`a?ref=${b}`, "a?ref=main"]);
 });
 
 // ---- Lot 1 : À valider, Avis, Membres, croisés avec admin/moderation.py et admin/membres.py ----

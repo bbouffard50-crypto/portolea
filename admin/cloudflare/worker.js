@@ -19,7 +19,7 @@ import { construire, mesurer, promouvoir } from "./publier.js";
 import { importerKML, reporter, trace } from "./traces.js";
 import { exporter, importer } from "./echange.js";
 import { agir as agirSource, lire as lireSourcesLieu } from "./sources_lieu.js";
-import { ErreurGitHub, etatTexte, prechauffer, lire, modifier, enregistrerLieu, enregistrerZone, enregistrerLignes } from "./fiches.js";
+import { ESSAI, ErreurGitHub, etatTexte, prechauffer, lire, modifier, enregistrerLieu, enregistrerZone, enregistrerLignes } from "./fiches.js";
 
 prechauffer(INSTANTANE); // au démarrage de l'instance, hors du temps de calcul des requêtes
 
@@ -86,6 +86,11 @@ export const ROUTES = {
 
 const DUREE_SESSION = 12 * 3600;
 export const ROBOT = "robot"; // identité du jeton de service : pas un courriel, jamais dans ADMIN_COURRIEL
+// Le robot écrit seulement sur une branche d'essai (en-tête X-Portolea-Essai) et seulement par ces routes, qui n'écrivent
+// que sur GitHub : jamais Supabase (avis, membres), R2 (photos) ni la publication du site.
+export const ROBOT_ECRIT = new Set(["/api/lieu", "/api/zone", "/api/bref", "/api/source-lieu", "/api/lignes", "/api/ecart", "/api/trace",
+  "/api/import", "/api/export"]);
+const BRANCHE_ESSAI = /^essai-robot-[a-z0-9-]{1,40}$/;
 const COOKIE = "__Host-portolea_admin";
 const PUBLICS = new Set(["/tokens.css"]); // la page de connexion en a besoin
 const STATIQUES = new Set(["/campagnes.js", "/admin.js", "/tableaux.js", "/traces.js", "/moderation.js", "/sources.js", "/membres.js",
@@ -207,7 +212,17 @@ export default {
     const url = new URL(requete.url);
     const courriel = await verifierAccess(requete.headers.get("Cf-Access-Jwt-Assertion"), env).catch(() => null);
     if (!courriel) return repondre(403, { erreur: "Refusé : passez par https://admin.portolea.com (Cloudflare Access)." });
-    if (courriel === ROBOT && requete.method !== "GET") return repondre(403, { erreur: "Robot : lecture seule." });
+    const essai = courriel === ROBOT ? requete.headers.get("X-Portolea-Essai") || "" : "";
+    if (courriel === ROBOT && requete.method !== "GET" && !(BRANCHE_ESSAI.test(essai) && ROBOT_ECRIT.has(url.pathname))) {
+      return repondre(403, { erreur: "Robot : écriture refusée (branche d'essai et routes GitHub seulement)." });
+    }
+    if (BRANCHE_ESSAI.test(essai)) return ESSAI.run(essai, () => servir(requete, env, url, courriel));
+    return servir(requete, env, url, courriel);
+  },
+};
+
+async function servir(requete, env, url, courriel) {
+  {
 
     if (requete.method === "POST") {
       // même garde que admin/serveur.py : une page d'un autre site n'envoie ni notre Origin ni du JSON sans requête préalable
@@ -258,5 +273,5 @@ export default {
       return repondre(503, { erreur: "Pas encore disponible dans l'admin en ligne : utilisez l'admin du codespace en attendant (D096)." });
     }
     return repondre(404, { erreur: "Introuvable" });
-  },
-};
+  }
+}

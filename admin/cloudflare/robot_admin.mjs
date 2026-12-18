@@ -2,15 +2,24 @@
 //   node admin/cloudflare/robot_admin.mjs [https://admin.portolea.com] [dossier des captures]
 // Chrome sans fenêtre ouvre l'admin avec le jeton de service Access « portolea-recette » (CF_ACCESS_CLIENT_ID et
 // CF_ACCESS_CLIENT_SECRET, pris dans l'environnement ou dans .env.recette) ; le Worker le reconnaît (ROBOT_ID) et le laisse
-// entrer sans mot de passe, en lecture seule (GET). Le robot ouvre chaque vue et une fiche avec ses sources, capture chaque
-// écran, et échoue (code 1) sur une erreur de la page, une réponse /api/ en erreur ou une vue vide.
-import { spawn } from "node:child_process";
+// entrer sans mot de passe. Le robot ouvre chaque vue et une fiche avec ses sources, capture chaque écran ; puis il
+// enregistre pour de vrai par les boutons de la page (note d'une fiche, sources : ajouter / ne plus suivre / suivre / retirer,
+// texte d'une zone, « En bref » d'un mouillage) sur une branche d'essai copiée de main : le Worker y redirige toutes ses
+// lectures et écritures GitHub (en-tête X-Portolea-Essai), main n'est jamais écrit. Le robot vérifie chaque fichier sur
+// la branche, puis la supprime. Échec (code 1) sur une erreur de la page, une réponse /api/ en erreur, une vue vide ou un
+// enregistrement absent du fichier attendu. --lecture : sans les enregistrements. Jeton GitHub : gh auth token.
+import { execFileSync, spawn } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const BASE = (process.argv[2] || "https://admin.portolea.com").replace(/\/$/, "");
-const SORTIE = process.argv[3] || mkdtempSync(join(tmpdir(), "robot-admin-"));
+const ARGS = process.argv.slice(2).filter((a) => !a.startsWith("--"));
+const LECTURE = process.argv.includes("--lecture");
+const BASE = (ARGS[0] || "https://admin.portolea.com").replace(/\/$/, "");
+const SORTIE = ARGS[1] || mkdtempSync(join(tmpdir(), "robot-admin-"));
+const DEPOT = "bbouffard50-crypto/portolea";
+const gh = (...a) => execFileSync("gh", ["api", ...a], { maxBuffer: 64e6 }).toString();
+const brut = (chemin, ref) => gh("-H", "Accept: application/vnd.github.raw+json", `repos/${DEPOT}/contents/${chemin}?ref=${ref}`);
 const RACINE = new URL("../../", import.meta.url).pathname;
 const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const VUES = ["tableaux", "carte", "avis", "moderation", "sources", "membres", "publications", "campagnes", "sorties"];
@@ -81,6 +90,74 @@ async function capture(nom) {
   writeFileSync(join(SORTIE, `${nom}.png`), Buffer.from(data, "base64"));
 }
 
+let BRANCHE = null;
+const CSV_SOURCES = ["data/review/sources-reference.csv", "data/review/sources-reference-recherche.csv"];
+async function message(id, ms = 30000) { // texte final d'un message de la page (ok ou erreur), après « Enregistrement… »
+  let t = "";
+  for (const fin = Date.now() + ms; Date.now() < fin; await pause(300)) {
+    t = await evaluer(`(() => { const m = document.getElementById(${JSON.stringify(id)}); return m.className + '|' + m.textContent; })()`);
+    if (/a-message--(ok|erreur)/.test(t) && !/…$/.test(t)) return t;
+  }
+  return t;
+}
+async function geste(nom, script, id, fichier, contient, attendu = true) {
+  const avant = erreurs.length;
+  await evaluer(`(() => { const m = document.getElementById(${JSON.stringify(id)}); m.textContent = ''; m.className = 'a-message'; })()`);
+  await evaluer(script);
+  const m = await message(id);
+  const ok = /a-message--ok/.test(m) && erreurs.length === avant;
+  let dansFichier = null;
+  if (fichier) dansFichier = brut(fichier, BRANCHE).includes(contient);
+  verifier(nom, ok && (fichier ? dansFichier === attendu : true),
+    [m.split("|")[1], erreurs.slice(avant).join(" ; "), fichier && dansFichier !== attendu ? `${fichier} ${attendu ? "sans" : "avec encore"} « ${contient} »` : ""].filter(Boolean).join(" ; "));
+}
+
+async function enregistrements() {
+  const main = JSON.parse(gh(`repos/${DEPOT}/git/ref/heads/main`)).object.sha;
+  BRANCHE = `essai-robot-${Date.now()}`;
+  gh("-X", "POST", `repos/${DEPOT}/git/refs`, "-f", `ref=refs/heads/${BRANCHE}`, "-f", `sha=${main}`);
+  const sourcesAvant = CSV_SOURCES.map((c) => brut(c, BRANCHE));
+  await cdp("Network.setExtraHTTPHeaders", { headers: { ...jeton(), "X-Portolea-Essai": BRANCHE } });
+  await cdp("Page.navigate", { url: `${BASE}/` });
+  await attendre("typeof E !== 'undefined' && E !== null && E.lieux.length > 0", 60000);
+  erreurs.length = 0;
+  await evaluer("window.confirm = () => true; document.getElementById('voir-carte').click()");
+  const marque = `[robot ${BRANCHE}]`, url = `https://essai-robot.example/${BRANCHE}`;
+  const k = await evaluer(`(async () => { const x = E.lieux.find(l => l.pub === 'publie' && l.type === 'port_marina'); await ouvrirLieu(parCle[x.k], true); return x.k; })()`);
+  await geste("fiche : note interne enregistrée", `$('l-note').value += ' ${marque}'; $('form-lieu').requestSubmit()`, "l-message",
+    "data/admin/corrections.json", marque);
+  await evaluer(`(async () => { await ouvrirLieu(parCle[${JSON.stringify(k)}], false); })()`);
+  await attendre("document.querySelectorAll('#l-sources-liste .a-sources-lieu__ligne').length > 0", 20000);
+  const bouton = (action) => `document.querySelector('[data-action="${action}"][data-url="${url}"]').click()`;
+  await geste("sources : ajouter", `$('l-source-url').value = '${url}'; $('l-source-genre').value = 'port'; $('l-source-ajouter').click()`,
+    "l-sources-message", CSV_SOURCES[0], url);
+  await geste("sources : ne plus suivre", bouton("ne_plus_suivre"), "l-sources-message", CSV_SOURCES[0], `${url},recherche,ecarte`);
+  await geste("sources : suivre de nouveau", bouton("suivre"), "l-sources-message", CSV_SOURCES[0], `${url},recherche,valide`);
+  await geste("sources : retirer", bouton("retirer"), "l-sources-message", CSV_SOURCES[1], url, false);
+  verifier("sources : fichiers revenus à l'identique", CSV_SOURCES.every((c, i) => brut(c, BRANCHE) === sourcesAvant[i]));
+  await capture("fiche-enregistree");
+  await evaluer("document.getElementById('onglet-zones').click()");
+  await evaluer(`(() => { const z = E.zones.find(z => z.niveau === 'ile' && z.texte); ouvrirZone(zones[z.k]); })()`);
+  await geste("zone : texte enregistré", `$('z-texte').value += '\\n\\n${marque}'; $('form-zone').requestSubmit()`, "z-message",
+    "data/admin/corrections.json", marque);
+  // « En bref » d'un mouillage (vue Tableaux) : une remarque ajoutée dans le premier champ de texte libre
+  await evaluer("document.getElementById('voir-tableaux').click()");
+  const champ = await evaluer(`(async () => {
+    const x = E.lieux.find(l => l.pub === 'publie' && l.type === 'mouillage');
+    await ouvrirBref(x.k);
+    for (let i = 0; i < 60 && !document.querySelector('#db-corps article'); i++) await new Promise(r => setTimeout(r, 300));
+    const c = [...document.querySelectorAll('#db-corps textarea[data-c], #db-corps input[type=text][data-c]')][0];
+    if (!c) return null;
+    c.value = (c.value ? c.value + ' ' : '') + ${JSON.stringify(marque)};
+    return c.dataset.c; })()`);
+  if (!champ) verifier("En bref : champ de texte trouvé", false);
+  else await geste(`En bref : champ « ${champ} » enregistré`, "document.getElementById('db-enregistrer').click()", "db-message",
+    "data/review/attributs-mouillages.csv", marque);
+  await capture("en-bref-enregistre");
+  const surMain = ["data/admin/corrections.json", "data/review/attributs-mouillages.csv", ...CSV_SOURCES].filter((c) => brut(c, "main").includes(BRANCHE));
+  verifier("main n'a pas été touché", !surMain.length, surMain.join(", "));
+}
+
 const resultats = [];
 const verifier = (nom, ok, detail = "") => { resultats.push([nom, ok, detail]); console.log(`${ok ? "OK    " : "ÉCHEC "} ${nom}${detail ? ` : ${detail}` : ""}`); };
 try {
@@ -114,9 +191,11 @@ try {
   await capture("fiche-sources");
   const nb = await evaluer("document.querySelectorAll('#l-sources-liste .a-sources-lieu__ligne').length");
   verifier(`fiche « ${fiche} » et ses sources`, sources && erreurs.length === avant, erreurs.slice(avant).join(" ; ") || `${nb} sources`);
+  if (!LECTURE) await enregistrements();
 } catch (err) {
   verifier("robot", false, err.message);
 } finally {
+  if (BRANCHE) { try { gh("-X", "DELETE", `repos/${DEPOT}/git/refs/heads/${BRANCHE}`); console.log(`Branche ${BRANCHE} supprimée.`); } catch { console.log(`ÉCHEC : supprimer la branche ${BRANCHE} à la main`); } }
   sock.close();
   chrome.kill();
 }
