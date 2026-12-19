@@ -1,0 +1,167 @@
+{
+ "empreinte": "1bec6a088625c25ff5418b7d36c30db162cf9778",
+ "date": "2026-12-18",
+ "dossier": {
+  "zone": "Côte méditerranéenne du Maroc",
+  "niveau": "région",
+  "pays": "Maroc",
+  "dans": "Maroc",
+  "escales": [
+   "Tanger (port ou marina)",
+   "Smir (port ou marina)",
+   "Saïdia (port ou marina)",
+   "Al Hoceïma (port ou marina)"
+  ],
+  "guide": [],
+  "faits_ports": {
+   "Tanger": {
+    "houle_de": "SE;S;SO",
+    "svc_gazole": "sur_place",
+    "svc_supermarche": "sur_place",
+    "svc_restaurant": "sur_place",
+    "svc_mecanique": "sur_place",
+    "nature": "commerce",
+    "places": "1400",
+    "svc_eau_quai": "sur_place",
+    "svc_electricite_quai": "sur_place",
+    "visiteurs": "oui"
+   },
+   "Smir": {
+    "houle_de": "SE;S",
+    "svc_gazole": "sur_place",
+    "svc_supermarche": "sur_place",
+    "svc_restaurant": "sur_place",
+    "svc_mecanique": "sur_place",
+    "nature": "marina",
+    "places": "400",
+    "svc_eau_quai": "sur_place",
+    "svc_electricite_quai": "sur_place"
+   },
+   "Saïdia": {
+    "houle_de": "SE;S",
+    "svc_gazole": "sur_place",
+    "svc_supermarche": "sur_place",
+    "svc_restaurant": "sur_place",
+    "svc_mecanique": "sur_place",
+    "nature": "marina",
+    "places": "300",
+    "svc_eau_quai": "sur_place",
+    "svc_electricite_quai": "sur_place"
+   },
+   "Al Hoceïma": {
+    "houle_de": "N;NO",
+    "svc_gazole": "sur_place",
+    "svc_supermarche": "sur_place",
+    "svc_restaurant": "sur_place",
+    "nature": "quai",
+    "places": "60",
+    "svc_eau_quai": "sur_place",
+    "svc_electricite_quai": "sur_place"
+   }
+  }
+ },
+ "reponse": {
+  "nom_article": "la côte méditerranéenne du Maroc",
+  "description": [
+   "La côte méditerranéenne du Maroc s’étend sur près de 500 km. Elle part du détroit de Gibraltar, à Tanger, et va jusqu’à la frontière algérienne, à Saïdia. À l’ouest, elle fait face à l’Espagne, visible par temps clair. Au centre, le Rif tombe dans la mer en falaises, coupées de criques et de petits ports de pêche. À l’est, le relief s’abaisse vers la plaine de la Moulouya et de longues plages de sable. Ceuta et Melilla sont des villes espagnoles sur cette côte, et plusieurs îlots fortifiés appartiennent aussi à l’Espagne. On y parle arabe, rifain et espagnol, souvent français. Le Maroc n’est pas dans l’espace Schengen : chaque arrivée est une entrée dans un pays étranger.",
+   "Les marinas sont peu nombreuses et très espacées, surtout aux deux extrémités de la côte. À Tanger, la marina neuve du port de la ville est en plein centre, au pied de la médina : c’est une escale de grande ville, bruyante et animée. Plus à l’est, après Ceuta, Smir et son voisin M’diq offrent une escale plus calme de station balnéaire, à portée de bus de Tétouan. Au milieu de la côte, Al Hoceïma est la seule vraie escale du Rif, dans une baie bordée de falaises et d’un parc national. Tout à l’est, Saïdia est une grande marina de station, utile avant de remonter vers l’Espagne. Entre ces ports, on fait de longues étapes de jour sans s’arrêter.",
+   "Le vent souffle presque toujours d’est ou d’ouest, canalisé par le détroit. Le levante, vent d’est, est fréquent en été et peut monter en coup de vent près de Tanger, où le courant du détroit porte en général vers l’est. Le poniente, vent d’ouest, domine plutôt en hiver avec les dépressions de l’Atlantique. Après plusieurs jours de vent, la houle rend les entrées de port délicates, surtout sur la côte du Rif, où il n’y a pas d’abri entre les ports. Le mouillage hors des ports n’est pas libre : il faut une autorisation. Le mieux est d’attendre une fenêtre météo de deux ou trois jours, d’aller d’un port à l’autre et de garder du temps à terre pour Tanger, Tétouan et Chefchaouen."
+  ],
+  "arriver": [
+   [
+    "Formalités",
+    "Entrez au Maroc dans un port ouvert au trafic international. Vous y passez devant la police aux frontières, la douane et la capitainerie, présentes à Tanger, Smir, Al Hoceïma et Saïdia. Préparez les passeports, l’acte de francisation ou de pavillon, l’assurance et la liste d’équipage. La douane enregistre l’admission temporaire du bateau. Personne ne descend à terre avant que les passeports soient tamponnés. Entre deux ports marocains, il faut aussi faire le départ et l’arrivée auprès des mêmes services. Comptez plusieurs heures à chaque fois, et ne quittez jamais un port sans votre clearance de sortie."
+   ],
+   [
+    "Tanger",
+    "Tanja Marina Bay, la marina du port de la ville, a ouvert en 2018 en plein centre. Elle avait 800 anneaux à l’ouverture et doit en compter 1 400 à terme. Elle a une station de carburant et un club nautique, et l’esplanade a des restaurants et des commerces. Demandez à la marina avant de venir si elle a de la place, puis appelez-la à la VHF à l’approche. Le grand trafic commercial est parti à Tanger Med, mais le détroit reste très chargé : coupez le dispositif de séparation du trafic à angle droit."
+   ],
+   [
+    "Smir et M’diq",
+    "Smir est une marina de station balnéaire, entre Ceuta et M’diq, avec carburant, eau et électricité à quai. Réservez votre place à l’avance sur la plateforme Smart Marina (PortNet), puis appelez la capitainerie à l’approche. La police et la douane sont sur place. Des équipages y passent l’hiver. M’diq, tout proche, est un port de pêche avec un bassin de plaisance. Tétouan et sa médina sont à peu de distance en bus ou en taxi."
+   ],
+   [
+    "Al Hoceïma et Saïdia",
+    "Al Hoceïma : la marina, ouverte en 2016 dans le port, compte 205 places dans un bassin d’environ un hectare. Les passeports peuvent être tamponnés à la gare maritime voisine, et le gazole arrive parfois par camion. Les postes devant la douane sont réservés aux bateaux saisis. Saïdia, près de l’embouchure de la Moulouya, reçoit des unités jusqu’à 50 m. La capitainerie, la police aux frontières et la douane y sont présentes. Contactez la marina à l’approche."
+   ],
+   [
+    "Enclaves et zones sensibles",
+    "Ceuta et Melilla sont des villes espagnoles dont les ports sont ouverts aux plaisanciers. Y aller, c’est quitter le Maroc : faites d’abord votre sortie. Le rocher de Vélez de la Gomera, les îlots d’Al Hoceïma et les îles Chafarinas sont espagnols et tenus par l’armée : on n’y débarque pas, et on reste à distance. À l’est de Saïdia, la frontière avec l’Algérie est fermée : restez loin des eaux algériennes. Les patrouilles marocaines contrôlent souvent les bateaux près des côtes : gardez les papiers à portée de main et restez à l’écoute de la VHF 16."
+   ]
+  ],
+  "histoire": [
+   [
+    "IXe siècle av. J.-C.",
+    "Des Phéniciens s’installent à Tingis, la future Tanger, qui devient plus tard la capitale romaine de la Maurétanie tingitane."
+   ],
+   [
+    "1471",
+    "Les Portugais prennent Tanger et la gardent près de deux siècles."
+   ],
+   [
+    "1661–1684",
+    "Tanger entre dans la dot de Catherine de Bragance, épouse du roi d’Angleterre ; les Anglais font sauter les fortifications avant de rendre la ville au sultan Moulay Ismaïl."
+   ],
+   [
+    "1925",
+    "Le 8 septembre, les troupes espagnoles et françaises débarquent dans la baie d’Al Hoceïma pour écraser la révolte du Rif."
+   ],
+   [
+    "1923–1956",
+    "Tanger est une zone internationale jusqu’à l’indépendance du Maroc, qui récupère aussi le nord, jusque-là protectorat espagnol."
+   ],
+   [
+    "2007",
+    "Le port de Tanger Med entre en service sur le détroit ; le port de la ville se tourne alors vers la plaisance, et sa marina ouvre en 2018."
+   ]
+  ],
+  "evenements": [],
+  "saisons": [
+   {
+    "mois": [
+     5,
+     6,
+     9,
+     10
+    ],
+    "nom": "Meilleure saison",
+    "texte": "Journées longues, ports peu encombrés et coups de vent plus rares : c’est le bon moment pour longer la côte du Rif d’un port à l’autre."
+   },
+   {
+    "mois": [
+     7,
+     8
+    ],
+    "nom": "Été et levante",
+    "texte": "Marinas et plages sont pleines de vacanciers et de Marocains de l’étranger rentrés pour l’été. Le levante peut souffler fort plusieurs jours de suite dans le détroit et vers Tanger."
+   },
+   {
+    "mois": [
+     11,
+     12,
+     1,
+     2,
+     3
+    ],
+    "nom": "Hiver",
+    "texte": "Les dépressions de l’Atlantique amènent le poniente, des coups de vent et de la houle, et l’accès aux ports du Rif peut devenir difficile. Pour l’hivernage, on choisit plutôt Smir ou Tanger.",
+    "risque": true
+   }
+  ],
+  "sources": [
+   "https://maroc.ma/fr/actualites/la-marina-dal-hoceima-seduit-sous-le-soleil-de-lete",
+   "https://fr.le360.ma/tourisme/saidia-joyau-balneaire-de-la-mediterranee_5AMVAOYJ4VBNXFPH7Z4YTORMKQ/",
+   "https://en.wikipedia.org/wiki/Al_Hoceima_National_Park",
+   "https://fr.wikipedia.org/wiki/Tanger",
+   "https://www.actunautique.com/2018/06/maroc-mohammed-vi-inaugure-le-nouveau-port-de-plaisance-de-tanger.html",
+   "https://www.noonsite.com/place/morocco/mediterranean-morocco/al-hoceima/",
+   "https://www.CruisersWiki.org/wiki/Marina_Smir",
+   "https://www.eldebate.com/espana/defensa/armada/20250327/buque-armada-respalda-destacamentos-penones-velez-alhucemas_282676_amp.html",
+   "https://www.medias24.com/2013/06/13/a-saidia-la-marina-est-enfin-operationnelle/"
+  ],
+  "_tours": 2,
+  "_cout_usd": 0.11562120000000001,
+  "_faux": []
+ },
+ "verifie": true
+}

@@ -1,25 +1,100 @@
 {
-  "_note": "Rédigé par l'agent (D059, 2026-12-17, sonnet) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/County_Kerry, https://areq.net/lang/fr/Comt%C3%A9_de_Kerry.html. Vérifié par un second agent, publié sans relecture (D057). Faits vérifiés sur le web le 2026-12-18 (etl/verifier_faits.py).",
-  "nom_article": "le comté de Kerry",
-  "description": [
-    "Le Kerry occupe l’extrême sud-ouest de l’Irlande, face à l’Atlantique. Surnommé « le Royaume », il se découpe en longues péninsules montagneuses, dont celles de Dingle et de l’Iveragh, la seconde portant le célèbre Anneau du Kerry. Falaises, baies profondes, îles du large et villages gaéliques en font l’une des côtes les plus spectaculaires du pays. Le chef-lieu est Tralee.",
-    "Pour un voilier, la côte est exposée aux houles de l’Atlantique, et la navigation y demande de la prudence et une bonne météo. Le port de Dingle dispose d’une marina ; renseignez-vous à la capitainerie avant l’escale.",
-    "À terre, Dingle est une petite ville vivante, avec de nombreux restaurants de poisson et des pubs où l’on joue de la musique traditionnelle. La région est aussi un bastion de la langue irlandaise."
+ "_note": "Rédigé par l'agent (D059, page complète, 2026-12-18, opus, vérifié par sonnet) d'après les fiches des escales et le web : https://www.discoverireland.ie/kerry/dingle-marina, https://www.discoverireland.ie/kerry/cahersiveen-marina, https://www.discoverireland.ie/kerry/portmagee-seasonal-visitors-pontoons, http://www.revenue.ie/en/customs/businesses/rules-reporting-aviation-marine/customs-reporting/index.aspx, https://www.revenue.ie/en/customs/individuals/boats-aircraft/index.aspx, https://www.irishstatutebook.ie/1997/en/si/0527.html, https://dingle-peninsula.ie/what-s-happening/item/dingle-regatta-regatta-an-daingin.html, https://www.gov.ie/en/office-of-public-works/press-releases/opw-announces-launch-of-permit-competition-for-boats-to-skellig-michael/. Publié sans relecture (D057).",
+ "nom_article": "le Kerry",
+ "arriver": [
+  [
+   "Formalités",
+   "L’Irlande est dans l’Union européenne mais hors de l’espace Schengen : tout équipage arrivant de l’étranger, y compris du Royaume-Uni ou de France, doit prévoir le contrôle des passeports par les services d’immigration. Pour la douane, le capitaine d’un navire venant de l’extérieur de l’UE ou transportant des marchandises soumises à restriction doit faire une déclaration d’entrée et de départ auprès de Revenue, l’administration fiscale et douanière. Un voilier immatriculé hors UE peut entrer en admission temporaire sans droits ni TVA, sous conditions de résidence. Prenez contact avec les autorités avant l’arrivée pour connaître le port le plus proche où les formalités se font."
   ],
-  "arriver": [
-    [
-      "Dingle",
-      "Le port de Dingle dispose d’une marina ; renseignez-vous à la capitainerie."
-    ],
-    [
-      "Approche",
-      "La côte ouest est battue par les houles atlantiques. Attendez une fenêtre météo favorable avant de longer les péninsules et de doubler les caps du comté."
-    ]
+  [
+   "Dingle",
+   "Marina au fond d’une rade abritée, au cœur de la ville. Le chenal d’accès est balisé et dragué à 2,6 m, praticable à toute heure de marée. Gazole, eau et douches à la marina ; supermarchés, restaurants et pubs en ville. La marina se joint par téléphone au +353 66 915 1629 ; le bureau n’étant pas toujours occupé, appelez avant d’entrer plutôt que de compter sur la VHF. Les droits de port sont compris dans le tarif de la marina, qui s’applique aussi au mouillage à l’intérieur des brise-lames."
   ],
-  "histoire": [
-    [
-      "Antiquité",
-      "Le nom irlandais du comté, Ciarraí, rappelle les Ciar, un peuple qui y vivait."
-    ]
+  [
+   "Baie de Tralee et Fenit",
+   "Fenit, sur la rive nord de la baie de Tralee, est un port en eau profonde avec une marina. Le club de voile de la baie de Tralee y est installé. C’est l’escale naturelle entre l’estuaire du Shannon et Dingle, mais la baie est ouverte à l’ouest et la houle y entre largement par fort vent de ce secteur."
+  ],
+  [
+   "Port de Valentia",
+   "Cahersiveen a une marina dont toutes les places ont eau et électricité, avec un accès aux pontons par badge, au +353 66 947 2777. Portmagee dispose de pontons saisonniers pour les visiteurs, au bord d’un chenal étroit où le courant est fort. Approchez le port de Valentia par l’entrée nord, plus large, par mauvais temps."
+  ],
+  [
+   "Skellig et Blasket",
+   "Skellig Michael, site classé au patrimoine mondial, est géré par l’Office of Public Works : le débarquement n’est autorisé qu’aux opérateurs titulaires d’un permis, de mai à septembre, et pas depuis un voilier de passage. On peut longer l’île sans débarquer. Le Blasket Sound, entre la Grande Blasket et le continent, est parsemé de roches et traversé de courants forts : passez-le de jour, avec du temps maniable et à l’étale si possible."
   ]
+ ],
+ "description": [
+  "Le Kerry occupe l’extrême sud-ouest de l’Irlande. Ses péninsules, Dingle, Iveragh et Beara pour sa moitié nord, s’avancent dans l’Atlantique comme des doigts, séparées par de longues baies profondes. Les montagnes y tombent directement dans la mer, avec les plus hauts sommets du pays autour des Macgillycuddy’s Reeks. Au large se dressent les Blasket et les Skellig, îles rocheuses chargées d’histoire monastique et de colonies d’oiseaux de mer. L’ouest de la péninsule de Dingle est une Gaeltacht où l’irlandais reste langue courante, et les panneaux portent souvent les noms gaéliques, comme An Daingean pour Dingle. On paie en euros, et la côte est bien plus sauvage et moins équipée que celle de Cork, sa voisine au sud-est.",
+  "Dingle est le port le plus pratique de la région : une marina au fond d’une rade fermée, en pleine ville, avec pubs, restaurants et ravitaillement à quelques pas. Au nord, la baie de Tralee et Fenit offrent un port en eau profonde, utile en venant de l’estuaire du Shannon. Au sud, le port de Valentia, entre l’île et le continent, réunit trois points de chute proches : Knightstown, Cahersiveen au fond de sa rivière et Portmagee sur son chenal étroit, départ des bateaux pour les Skellig. Plus au sud encore, la Kenmare River est un long bras de mer abrité, bordé de criques et de petits mouillages, plus calme et plus boisé que le reste de la côte.",
+  "Le vent dominant vient du sud-ouest, porté par les dépressions atlantiques qui se succèdent, même en été. Les coups de vent sont fréquents de l’automne au printemps, et une longue houle d’ouest arrive souvent sans vent local pour l’annoncer. Entre les caps, le courant de marée accélère, et le Blasket Sound demande de la précision, avec ses roches et un fort courant. Le brouillard est possible et la pluie fréquente. Naviguez de baie en baie avec une solution de repli, écoutez les bulletins côtiers diffusés par les garde-côtes, et réservez les traversées vers les îles du large à une journée calme : il n’y a nulle part où s’abriter là-bas par mauvais temps."
+ ],
+ "histoire": [
+  [
+   "VIe siècle",
+   "Saint Brendan, né selon la tradition près de Fenit, entreprend ses voyages légendaires vers l’ouest dans un bateau de cuir."
+  ],
+  [
+   "VIe–XIIe siècles",
+   "Des moines vivent sur Skellig Michael, dans des cellules de pierre sèche accrochées au sommet de l’île."
+  ],
+  [
+   "1588",
+   "Plusieurs navires de l’Invincible Armada se réfugient dans le Blasket Sound ; la Santa María de la Rosa y fait naufrage."
+  ],
+  [
+   "1866",
+   "Le câble télégraphique transatlantique, posé depuis Valentia jusqu’à Terre-Neuve, entre durablement en service."
+  ],
+  [
+   "1953",
+   "Les derniers habitants de la Grande Blasket sont évacués vers le continent."
+  ],
+  [
+   "1996",
+   "Skellig Michael est inscrit au patrimoine mondial de l’UNESCO."
+  ]
+ ],
+ "evenements": [
+  {
+   "mois": [
+    8
+   ],
+   "nom": "Regatta an Daingin",
+   "texte": "Deux jours de courses d’aviron dans la rade de Dingle, où les équipages de la péninsule affrontent des équipes venues d’autres comtés."
+  }
+ ],
+ "evenements_note": "Dates fixées chaque année par les organisateurs : vérifiez-les avant de prévoir votre escale.",
+ "saisons": [
+  {
+   "mois": [
+    6,
+    7,
+    8
+   ],
+   "nom": "Été",
+   "texte": "La meilleure période : jours très longs, dépressions moins creuses, mer plus maniable pour aller vers les îles. Le temps reste changeant et un coup de vent d’ouest reste possible."
+  },
+  {
+   "mois": [
+    4,
+    5,
+    9
+   ],
+   "nom": "Intersaisons",
+   "texte": "Navigables avec une bonne fenêtre météo ; mai est souvent plus sec, septembre plus venté. Les ports sont moins fréquentés."
+  },
+  {
+   "mois": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "nom": "Coups de vent d’hiver",
+   "texte": "Dépressions atlantiques en série, coups de vent fréquents et forte houle d’ouest : la croisière côtière est à éviter.",
+   "risque": true
+  }
+ ]
 }

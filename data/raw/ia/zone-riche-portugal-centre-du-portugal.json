@@ -1,0 +1,173 @@
+{
+ "empreinte": "d2714addab557dd18562add7bd523d72aa82285e",
+ "date": "2026-12-18",
+ "dossier": {
+  "zone": "Centre du Portugal",
+  "niveau": "région",
+  "pays": "Portugal",
+  "dans": "Portugal",
+  "escales": [
+   "Figueira da Foz (port ou marina)",
+   "Ancoradouro do Jardim Oudinot (port ou marina)",
+   "Associação Náutica da Gafanha da Encarnação (port ou marina)",
+   "Cais do Bico (port ou marina)",
+   "Marina Clube da Gafanha (port ou marina)",
+   "Marina do Clube de Vela Costa Nova (port ou marina)",
+   "Porto de Abrigo da Torreira (port ou marina)"
+  ],
+  "guide": [],
+  "faits_ports": {
+   "Figueira da Foz": {
+    "houle_de": "O;NO",
+    "svc_gazole": "sur_place",
+    "svc_supermarche": "sur_place",
+    "svc_restaurant": "sur_place",
+    "svc_mecanique": "sur_place",
+    "nature": "commerce",
+    "places": "350",
+    "svc_eau_quai": "sur_place",
+    "svc_electricite_quai": "sur_place",
+    "assechement": "non",
+    "acces_maree": "non",
+    "acces_detail": "Entrée draguée à 7 m mais barre fermée par forte houle ; arrivée conseillée en fin de flot, marina 3 m maxi.",
+    "visiteurs": "oui"
+   }
+  }
+ },
+ "reponse": {
+  "nom_article": "le Centre du Portugal",
+  "description": [
+   "Le Centre du Portugal, sur la façade atlantique, couvre la côte basse et rectiligne entre le sud de Porto et la région de Leiria. Pas de calanques ni d'îles ici : une longue plage de sable, des dunes et des pinèdes, coupées par deux ouvertures navigables. Au sud, l'embouchure du Mondego abrite Figueira da Foz, ville balnéaire et port de commerce. Au nord, la ria de Aveiro est une lagune d'environ 45 km de long, reliée à la mer par une seule passe. Ses chenaux, ses salines et ses barques peintes, les moliceiros, lui donnent un caractère à part sur une côte autrement sans abri.",
+   "On ne cabote pas ici de crique en crique : on saute d'un abri à l'autre, et l'étape entre les deux entrées dépasse une trentaine de milles le long d'un rivage sans refuge. Figueira da Foz est l'escale technique, avec sa marina sur le fleuve, le carburant et les ateliers en ville. La ria de Aveiro est plus intime et plus calme : une fois la passe franchie, on remonte des chenaux peu profonds vers Torreira au nord ou la Costa Nova au sud, entre pontons de clubs, petits quais municipaux et villages de pêcheurs. On y navigue au rythme de la marée, à la sonde, loin de la houle du large.",
+   "Tout se joue aux barres. La houle d'ouest et de nord-ouest arrive sans obstacle sur cette côte et peut, en quelques heures, rendre l'entrée de Figueira ou d'Aveiro dangereuse, voire la faire fermer par la Capitania. L'été, le vent de nord, la nortada, se lève souvent l'après-midi et forcit le long de la côte ; il pousse vers le sud et rend pénible la remontée vers Porto. Partez tôt le matin, gardez une bonne distance de la ligne de déferlement et présentez-vous aux passes pendant le flot, avec un port de repli en tête et l'état des barres vérifié le jour même."
+  ],
+  "arriver": [
+   [
+    "Formalités",
+    "Le Portugal est dans l'Union européenne et l'espace Schengen. Un bateau de l'UE venant d'un autre pays de l'UE, avec un équipage uniquement européen, n'a pas de clearance à faire ; signalez tout de même votre arrivée à la marina et les changements d'équipage. En venant de hors UE, ou avec des équipiers non européens, entrez par un port d'entrée et présentez passeports, papiers du bateau et assurance : la GNR tamponne les passeports et la douane surveille la durée de séjour des bateaux hors UE. Les bateaux étrangers paient la taxe de phares et balises (TFB). Gardez à bord la preuve du statut douanier UE du bateau."
+   ],
+   [
+    "Figueira da Foz",
+    "Marina sur la rive nord du Mondego, à 0,8 mille de l'embouchure : environ 200 places pour bateaux de 6 à 15 m, tirant d'eau maximal 3 m, quai d'accueil de 120 m. VHF 16 ou 62 ; avant de franchir la barre, les bateaux dispensés de pilotage appellent le pilotage sur VHF 14. Station de carburant, eau, électricité, réparations moteur, coque et voiles. Le port est port d'abri toute l'année pour la plaisance, mais la barre peut être fermée ou limitée par la Capitania selon la houle."
+   ],
+   [
+    "Barres et houle",
+    "Par mer agitée, l'Autorité maritime ferme les barres ou les limite par la longueur des bateaux : celle de Figueira da Foz est souvent réservée aux unités de plus de 11 m, celle d'Aveiro aux unités de plus de 15 m, voire de plus de 35 m. Les bateaux plus courts doivent alors attendre. L'état des barres est publié chaque jour par l'Autorité maritime nationale et la Capitania du port : consultez-le avant de quitter le port précédent. Présentez-vous de jour, pendant le flot, jamais par fort jusant contre la houle."
+   ],
+   [
+    "Ria de Aveiro",
+    "Une seule passe, entre Barra et São Jacinto, ouvre la lagune ; la Capitania est au Forte da Barra, à Gafanha da Nazaré. À l'intérieur, Torreira dispose d'un port d'abri avec une marina de plaisance de 147 places dans son bassin nord. Gafanha da Nazaré a une darse de plaisance municipale au Jardim Oudinot, et la Costa Nova une marina de club sur le canal de Mira. Les chenaux sont étroits et peu profonds hors du chenal portuaire : naviguez avec la marée montante et à la sonde."
+   ],
+   [
+    "Espaces protégés et secours",
+    "La ria de Aveiro est un site Natura 2000. Sur la rive nord de la passe, la Réserve naturelle des Dunes de São Jacinto protège le cordon dunaire entre l'océan et la lagune : pas de débarquement hors des accès prévus. Secours en mer : MRCC Lisboa, VHF 16, ou le 112."
+   ]
+  ],
+  "histoire": [
+   [
+    "XIe–XIIe siècles",
+    "Buarcos, au pied du cap Mondego, est déjà un village de pêcheurs, longtemps plus important que Figueira."
+   ],
+   [
+    "XVIe siècle",
+    "Des cordons de sable se forment le long de la côte et isolent peu à peu la lagune qui deviendra la ria de Aveiro."
+   ],
+   [
+    "1629",
+    "Des corsaires hollandais attaquent Buarcos."
+   ],
+   [
+    "XVIIIe siècle",
+    "Figueira da Foz se développe grâce à son port et à la navigation sur le Mondego."
+   ],
+   [
+    "1808",
+    "Le 3 avril, la barre artificielle d'Aveiro est ouverte à son emplacement actuel, après des années où l'ensablement transformait la lagune en marais."
+   ],
+   [
+    "2025",
+    "En décembre, l'UNESCO inscrit le savoir-faire de la construction des moliceiros de la région d'Aveiro au patrimoine culturel immatériel."
+   ]
+  ],
+  "evenements": [
+   {
+    "mois": [
+     6
+    ],
+    "nom": "Regata da Região de Aveiro",
+    "texte": "Fin juin, une vingtaine de moliceiros courent de Torreira à Aveiro, après un concours de panneaux peints le matin."
+   },
+   {
+    "mois": [
+     8
+    ],
+    "nom": "Regatas da Festa do Emigrante",
+    "texte": "Début août, courses de moliceiros sur la ria entre Torreira et la Murtosa."
+   },
+   {
+    "mois": [
+     9
+    ],
+    "nom": "Regata de São Paio",
+    "texte": "Début septembre, la régate de la fête de São Paio, à Torreira, clôt la saison des moliceiros."
+   }
+  ],
+  "saisons": [
+   {
+    "mois": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "nom": "Été et nortada",
+    "texte": "Meilleure période : houle plus faible et barres le plus souvent ouvertes. Le vent de nord forcit l'après-midi le long de la côte ; naviguez le matin, surtout vers le nord."
+   },
+   {
+    "mois": [
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ],
+    "nom": "Dépressions atlantiques",
+    "texte": "Les dépressions amènent vent de sud-ouest et grosse houle d'ouest ou de nord-ouest ; les barres de Figueira da Foz et d'Aveiro sont alors souvent fermées ou restreintes pendant plusieurs jours.",
+    "risque": true
+   },
+   {
+    "mois": [
+     4,
+     5
+    ],
+    "nom": "Printemps",
+    "texte": "Temps changeant, houle encore fréquente ; des fenêtres de beau temps permettent les premiers convoyages vers le nord ou le sud."
+   }
+  ],
+  "sources": [
+   "https://www.visitportugal.com/pt-pt/NR/exeres/7E0C36D3-CD99-48FA-8D23-6230F46538F0",
+   "https://diariodarepublica.pt/dr/detalhe/regulamento/276-2018-115333160",
+   "https://diariodarepublica.pt/dr/detalhe/edital/312-2023-207863521",
+   "https://diariodarepublica.pt/dr/detalhe/edital/102-2016-73399556",
+   "https://estacoesnauticas.turismodocentro.pt/estacoesnauticasdocentro/uploads/writer_file/document/74/rnormas_seguranca_naveg_1_.pdf",
+   "https://www.dgrm.pt/documents/20143/58652/Lista+dos+portos+de+abrigo+para+a+n%C3%A1utica+de+recreio_11_10_2019.pdf/b0498cef-e443-e832-c4ef-ac9f31afd69a",
+   "https://transparencia.gov.pt/en/fundos-europeus/pt2020/beneficiarios-projetos/projeto/MAR20-04-80S3-FEAMP-000194/",
+   "https://diariodarepublica.pt/dr/detalhe/regulamento/135-2018-114765989",
+   "https://diariodarepublica.pt/dr/detalhe/decreto-lei/41-1979-383646",
+   "https://pt.wikipedia.org/wiki/Ria_de_Aveiro",
+   "https://en.wikipedia.org/wiki/Reinaldo_Oudinot",
+   "https://portusonline.org/portugal-o-porto-de-aveiro-e-a-sua-identidade-2/?pdf=21178",
+   "https://www.infopedia.pt/$figueira-da-foz",
+   "https://www.sabado.pt/comunicados-imprensa/detalhe/primeira-regata-de-moliceiros-apos-distincao-da-unesco",
+   "https://www.rya.org.uk/boating-abroad/country-specific-advice/portugal/",
+   "https://www.noonsite.com/place/portugal/formalities/",
+   "https://www.noticiasaominuto.com/pais/2126059/agitacao-maritima-duas-barras-maritimas-fechadas-e-tres-condicionadas",
+   "https://www.dn.pt/lusa/interior/seis-barras-fechadas-e-duas-condicionadas-devido-a-agitacao-maritima-10020150.html"
+  ],
+  "_tours": 2,
+  "_cout_usd": 0.1197538,
+  "_faux": []
+ },
+ "verifie": true
+}

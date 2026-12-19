@@ -1,0 +1,179 @@
+{
+ "empreinte": "889086dd0c09ca1525903f5f54567cb6f4a2e434",
+ "date": "2026-12-18",
+ "dossier": {
+  "zone": "Cork",
+  "niveau": "région",
+  "pays": "Irlande",
+  "dans": "Irlande",
+  "escales": [
+   "Crosshaven (port ou marina)",
+   "Kinsale (port ou marina)",
+   "Baltimore (mouillage)",
+   "Kilmacsimon (port ou marina)"
+  ],
+  "guide": [],
+  "faits_ports": {
+   "Crosshaven": {
+    "svc_gazole": "sur_place",
+    "svc_supermarche": "sur_place",
+    "svc_restaurant": "sur_place",
+    "svc_mecanique": "sur_place",
+    "nature": "marina",
+    "places": "600",
+    "svc_eau_quai": "sur_place",
+    "svc_electricite_quai": "sur_place",
+    "assechement": "non",
+    "acces_maree": "non",
+    "acces_detail": "Marinas de Crosshaven (Boatyard, Salve) accessibles 24 h/24 pour des tirants d'eau jusqu'à 4 m."
+   },
+   "Kinsale": {
+    "houle_de": "S;SO",
+    "svc_gazole": "sur_place",
+    "svc_supermarche": "sur_place",
+    "svc_restaurant": "sur_place",
+    "svc_mecanique": "sur_place",
+    "nature": "marina",
+    "places": "200",
+    "svc_eau_quai": "sur_place",
+    "svc_electricite_quai": "sur_place",
+    "assechement": "non",
+    "acces_maree": "non",
+    "acces_detail": "Marina du yacht-club avec 3 m d'eau à l'approche à basse mer de vives-eaux, accès 24 h/24 ; envasement signalé."
+   },
+   "Kilmacsimon": {
+    "places": "2"
+   }
+  }
+ },
+ "reponse": {
+  "nom_article": "la région de Cork",
+  "description": [
+   "Le comté de Cork occupe l’angle sud-ouest de l’Irlande, face à l’Atlantique et à la mer Celtique. C’est le plus grand comté du pays. À l’est, la côte est faite de collines vertes et de falaises basses. Elle s’ouvre sur Cork Harbour, une des grandes rades naturelles d’Europe, avec la ville de Cork au fond et Cobh sur son île. À l’ouest, dans le West Cork, la côte se découpe en baies, presqu’îles et îlots jusqu’au phare du Fastnet. Les villages de pêcheurs y vivent au rythme de la voile en été. On y parle anglais, l’irlandais survit dans quelques secteurs, on paie en euros, et la navigation suit les règles irlandaises.",
+   "Le bassin de Cork Harbour réunit les services : Crosshaven, sur la rivière Owenboy, rassemble trois marinas, des chantiers et le plus vieux yacht-club du monde. Kinsale, à une quinzaine de milles à l’ouest, est une rade profonde et bien abritée au pied d’une petite ville animée, avec ses forts et ses restaurants. Depuis Kinsale, la Bandon s’enfonce dans les terres jusqu’à Kilmacsimon. Plus loin, le West Cork est plus sauvage et plus beau. Baltimore et l’île de Sherkin ferment la baie de Roaringwater, semée d’îles où l’on mouille souvent seul. Les services y sont rares en dehors de Baltimore, Schull et Castletownshend.",
+   "Les vents dominants soufflent du sud-ouest à l’ouest et amènent la houle de l’Atlantique, qui entre droit dans les baies ouvertes au sud. Les dépressions se succèdent vite, même en été : suivez chaque jour les bulletins côtiers de Met Éireann. Le brouillard peut tomber sans prévenir, et le courant de marée forcit autour des caps, surtout à l’Old Head of Kinsale et au large de Mizen Head. Le West Cork est truffé de roches non balisées : naviguez avec des cartes à jour et par bonne visibilité. Le mieux est de partir de Cork Harbour ou de Kinsale et de descendre vers l’ouest par étapes courtes, en gardant toujours un abri sous le vent."
+  ],
+  "arriver": [
+   [
+    "Formalités d’entrée",
+    "L’Irlande est dans l’UE mais hors de l’espace Schengen. En arrivant du Royaume-Uni ou d’un pays hors UE avec des marchandises qui ne sont pas en libre pratique dans l’UE, le chef de bord déclare l’arrivée du navire aux douanes (Revenue), en ligne ou par courriel. Un bateau immatriculé hors UE et détenu par un résident hors UE peut rester 18 mois en admission temporaire, sans droits ni TVA, s’il n’est ni loué ni prêté. Les équipiers ni irlandais ni européens qui débarquent ailleurs qu’à un port agréé demandent l’autorisation à l’officier d’immigration du commissariat de district de la Garda."
+   ],
+   [
+    "Cork Harbour et Crosshaven",
+    "Cork Harbour Radio veille 24 h/24 sur les canaux 16, 14 et 12. Le 12 est le canal de travail : gardez-le en veille tant que vous naviguez dans la rade. La rade reçoit des cargos, des ferries et des paquebots : restez hors du chenal principal autant que possible. Crosshaven, sur la rive sud de l’entrée, réunit trois marinas : celle du Royal Cork Yacht Club, Crosshaven Boatyard et Salve Marine. On y trouve un travel-lift, de la mécanique et de l’accastillage. Réservez en été et pendant les régates du club. Plus haut, Cobh et la ville de Cork ont des pontons."
+   ],
+   [
+    "Kinsale",
+    "Le port dépend du conseil du comté de Cork. La capitainerie, sur le quai principal, répond au VHF 14 aux heures de bureau ; prévenez-la si vous arrivez de nuit. On a le choix entre la marina du Kinsale Yacht Club, devant la ville, et celle de Castlepark, sur l’autre rive."
+   ],
+   [
+    "Baltimore et le West Cork",
+    "Le capitaine de port de Baltimore répond au VHF 09. En été, un ponton de visiteurs est installé près du quai sud : appelez avant de venir. L’est de la rade est plein de corps-morts : mouillez en dehors. Pas de mouillage dans le chenal entre les quais de Baltimore et de Sherkin, ni dans celui de Church Strand. À l’entrée, passez près de la bouée de Loo Rock en la laissant sur tribord : il n’y a pas de passage entre elle et la côte. Gascanane Sound, entre Sherkin et Cape Clear, est étroit et semé de roches : ne le prenez qu’avec des instructions nautiques détaillées. Gazole à Baltimore, pas d’essence."
+   ],
+   [
+    "Secours en mer",
+    "Les Irish Coast Guard veillent sur le VHF 16 ; à terre, appelez le 112 ou le 999. Tout incident en mer passe par eux, y compris une pollution. Des canots de sauvetage de la RNLI sont basés à Crosshaven, Kinsale, Courtmacsherry, Union Hall et Baltimore."
+   ]
+  ],
+  "histoire": [
+   [
+    "1601–1602",
+    "Une flotte espagnole débarque à Kinsale pour soutenir les chefs irlandais ; leur défaite devant les Anglais ouvre la fin de l’Irlande gaélique."
+   ],
+   [
+    "1631",
+    "Des corsaires barbaresques mettent Baltimore à sac et emmènent plus d’une centaine d’habitants en captivité en Afrique du Nord."
+   ],
+   [
+    "1720",
+    "La Water Club of the Harbour of Cork est fondée sur l’île de Haulbowline ; devenue le Royal Cork Yacht Club, elle se dit le plus ancien yacht-club du monde."
+   ],
+   [
+    "1912",
+    "Le Titanic fait sa dernière escale à Queenstown, l’actuelle Cobh, avant de traverser l’Atlantique."
+   ],
+   [
+    "1915",
+    "Le paquebot Lusitania est torpillé au large de l’Old Head of Kinsale ; près de 1 200 personnes périssent."
+   ],
+   [
+    "1938",
+    "Les forts de Cork Harbour, restés britanniques après l’indépendance, sont rendus à l’Irlande avec les autres « ports du traité »."
+   ]
+  ],
+  "evenements": [
+   {
+    "mois": [
+     8
+    ],
+    "nom": "Régate de Baltimore",
+    "texte": "Le lundi férié du début août, courses et fête sur l’eau à Baltimore, qui ouvrent la semaine de voile du West Cork."
+   },
+   {
+    "mois": [
+     8
+    ],
+    "nom": "Calves Week",
+    "texte": "Quatre jours de régates au départ de Schull, autour des îles Calf, juste après la régate de Baltimore, avec plusieurs dizaines de voiliers habitables."
+   },
+   {
+    "mois": [
+     10
+    ],
+    "nom": "Festival de jazz de Cork",
+    "texte": "Concerts dans les pubs et salles de la ville pendant le long week-end férié de la fin octobre."
+   }
+  ],
+  "saisons": [
+   {
+    "mois": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "nom": "Saison de croisière",
+    "texte": "Des journées longues et des dépressions moins creuses. Les régates et les visiteurs remplissent Crosshaven, Kinsale et Baltimore, surtout en juillet et en août."
+   },
+   {
+    "mois": [
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ],
+    "nom": "Dépressions atlantiques",
+    "texte": "Les coups de vent de sud-ouest à nord-ouest se succèdent et la grosse houle de l’Atlantique ferme les entrées exposées. Les pontons saisonniers du West Cork sont retirés.",
+    "risque": true
+   },
+   {
+    "mois": [
+     4,
+     5
+    ],
+    "nom": "Avant-saison",
+    "texte": "Les vents sont plus variables, avec parfois des périodes d’est sèches et ensoleillées. Il fait encore frais, l’eau est froide et peu de services sont ouverts dans l’ouest."
+   }
+  ],
+  "sources": [
+   "https://www.revenue.ie/en/customs/individuals/boats-aircraft/index.aspx",
+   "https://www.revenue.ie/en/customs/businesses/rules-reporting-aviation-marine/customs-reporting/index.aspx",
+   "https://www.portofcork.ie/wp-content/uploads/2025/12/Notice-1-of-2026-REPORTING-PROCEDURES-PILOTAGE-INFORMATION-AND-PORT-INFORMATION-FOR-ALL-VESSELS.pdf",
+   "https://www.portofcork.ie/wp-content/uploads/2025/05/Notice-4-OF-2025-Marine-Leisure-and-events.pdf",
+   "https://corkcoco.ie/ga/node/8586",
+   "https://www.irishimmigration.ie/at-the-border/arriving-at-an-unapproved-port/",
+   "https://www.visitmyharbour.com/harbour/baltimore/",
+   "https://en.wikipedia.org/wiki/Royal_Cork_Yacht_Club",
+   "https://www.sailing.ie/News/id/15617",
+   "https://www.baltimore.ie/event/baltimore-regatta/"
+  ],
+  "remarque": "Rubrique « Formalités d’entrée » raccourcie (environ 570 caractères), toutes rubriques sous 700. Retirés car non vérifiés : « seul port à proposer du gazole marin » à Kinsale, les détails sur la Bandon (mi-marée, pont, ponton de Kilmacsimon), l’entrée de Kinsale « praticable par tous les temps », et la mention de l’essence à Skibbereen. Restent à confirmer et non écrits : places à Crosshaven (600) et Kinsale (200), tirants d’eau et canaux VHF des marinas, ponton de Sherkin, tarif du ponton de Baltimore. Les stations RNLI et les faits historiques viennent de connaissances générales : à relire avant publication.",
+  "_tours": 2,
+  "_cout_usd": 0.1496456,
+  "_faux": []
+ },
+ "verifie": true
+}

@@ -1,0 +1,82 @@
+{
+ "_note": "Rédigé par l'agent (D059, page complète, 2026-12-18, opus, vérifié par sonnet) d'après les fiches des escales et le web : https://en.wikipedia.org/wiki/Misima_Island, https://customs.gov.pg/border/small_crafts, https://www.cruisingtheedge.com/louisiades-cruising-september-2016/, https://nmsa.gov.pg/search-and-rescue/national-sar-coordination, https://www.bom.gov.au/cyclone/history/Maila2026.shtml, https://www.bom.gov.au/cyclone/history/21U_2012.shtml, https://reliefweb.int/report/papua-new-guinea/papua-new-guinea-severe-tropical-cyclone-maila-disaster-management-team-situation-report-no-02-18-april-2026. Publié sans relecture (D057).",
+ "nom_article": "Misima",
+ "arriver": [
+  [
+   "Formalités",
+   "Bwagaoia est un port d’entrée déclaré de la douane, comme Alotau : on peut y faire l’entrée dans le pays. Les agents de l’immigration n’y sont pas toujours présents, donc obtenez les visas avant le départ. La douane demande un avis d’arrivée au moins 48 heures à l’avance et le pavillon Q hissé dès les eaux territoriales. Personne ne descend à terre avant le passage de la douane et de la quarantaine. Le permis de croisière est valable aussi longtemps que le visa du chef de bord. Déclarez les vivres frais, les médicaments et les armes. Une clearance de sortie est obligatoire avant de quitter le pays."
+  ],
+  [
+   "Bwagaoia",
+   "C’est le chef-lieu de l’île, à sa pointe sud-est, et le seul centre de ravitaillement des Louisiades. On y entre en suivant des balises, et on mouille devant le quai en béton. La place est comptée quand plusieurs bateaux sont là, et le quai est réservé en priorité aux cargos d’Alotau quand ils déchargent. À terre, on trouve des épiceries, une boulangerie, un marché, une banque, un hôpital et un aérodrome. Le gasoil est disponible en petite quantité et coûte cher. Faites le plein d’eau et de vivres ici avant de repartir vers les lagons."
+  ],
+  [
+   "Navigation et sécurité",
+   "Autour des Louisiades, les cartes ne correspondent pas toujours à la position réelle des récifs. Entrez dans les passes et les mouillages de jour, avec une bonne lumière, et gardez une marge. Les petits vols sont fréquents au quai de Bwagaoia : ne laissez rien dans l’annexe et faites-la garder. Les secours en mer sont coordonnés par le MRCC de Port Moresby, qui dépend de l’autorité de sécurité maritime nationale, au +675 305 4631 ; à la VHF, appelez sur le canal 16."
+  ]
+ ],
+ "description": [
+  "Misima est une île d’environ 40 km sur 10, au nord-ouest de l’archipel des Louisiades, dans la province de Milne Bay, à l’extrémité orientale de la Papouasie-Nouvelle-Guinée. Contrairement à ses voisines, ce n’est pas un chapelet d’îlots dans un lagon, mais une seule île montagneuse couverte de forêt. Le mont Oia Tau y culmine à 1 036 m, le point le plus haut des Louisiades. Avec un peu moins de 20 000 habitants répartis en 78 villages, c’est l’île la plus peuplée de l’archipel. On y parle le misima, et beaucoup d’habitants parlent aussi l’anglais et le tok pisin. L’or a marqué son histoire, de la ruée de 1888 à la grande mine fermée en 2004. Aujourd’hui, des orpailleurs exploitent encore les rivières, et la côte nord vit du coprah et du cacao.",
+  "Pour un équipage, Misima est d’abord une escale technique entre les lagons. À Bwagaoia, le chef-lieu, à la pointe sud-est, on trouve ce qui manque partout ailleurs dans les Louisiades : un hôpital, un aérodrome, une banque, des épiceries, une boulangerie et un marché. On y trouve aussi les cargos qui font la liaison avec Alotau, à 17 à 19 heures de traversée. Le mouillage, devant le quai en béton, est petit et sans charme. La plupart des bateaux font les pleins, passent la nuit et repartent vers les îles basses et les lagons de l’archipel, plus abrités et plus sauvages, où l’on ne trouve presque rien à acheter.",
+  "D’environ mai à novembre, l’alizé de sud-est domine. Il est souvent soutenu, ce qui rend dure la remontée depuis Alotau et facile la descente vers l’ouest. Septembre et octobre donnent en général le temps le plus stable. Les cartes des Louisiades sont parfois décalées par rapport à la réalité : naviguez de jour, avec le soleil haut, et veillez à l’avant dans les zones de récifs. À Bwagaoia, le carburant est limité et cher, et les petits vols dans les annexes laissées au quai sont fréquents : payez quelqu’un pour les garder. De novembre à avril, la région est exposée aux cyclones, et Misima figurait dans les alertes du cyclone Maila en avril 2026."
+ ],
+ "histoire": [
+  [
+   "Vers 1500 av. J.-C.",
+   "Des navigateurs austronésiens peuplent l’île."
+  ],
+  [
+   "1768",
+   "Bougainville aperçoit l’île, qu’il nomme Saint-Aignan, en longeant les Louisiades."
+  ],
+  [
+   "1793",
+   "D’Entrecasteaux explore l’île, dont le nom actuel vient de son officier Élisabeth-Paul-Édouard de Rossel."
+  ],
+  [
+   "1888",
+   "La Grande-Bretagne annexe l’île, et on y découvre de l’or ; quelques mois plus tard, quatre-vingts chercheurs y creusent déjà."
+  ],
+  [
+   "1975",
+   "Misima entre dans la Papouasie-Nouvelle-Guinée indépendante."
+  ],
+  [
+   "1990–2004",
+   "Une grande mine d’or et d’argent fonctionne sur l’île. Après sa fermeture, une partie de la population part chercher du travail à Alotau."
+  ]
+ ],
+ "saisons": [
+  {
+   "mois": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "nom": "Alizé soutenu",
+   "texte": "L’alizé de sud-est s’installe et souffle souvent fort. La remontée depuis Alotau se fait au près et demande de la patience."
+  },
+  {
+   "mois": [
+    9,
+    10
+   ],
+   "nom": "Meilleure saison",
+   "texte": "L’alizé faiblit souvent et le temps est plus stable. C’est la période la plus agréable pour aller et venir entre les îles."
+  },
+  {
+   "mois": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "nom": "Saison cyclonique",
+   "texte": "Les cyclones de la mer de Corail et de la mer des Salomon peuvent toucher la province ; en avril 2026, le cyclone Maila a ravagé Milne Bay. Des tempêtes tropicales se forment parfois aussi en mai ou en juin.",
+   "risque": true
+  }
+ ]
+}
