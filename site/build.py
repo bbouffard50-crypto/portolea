@@ -505,7 +505,10 @@ def assembler():
     fichiers, i18n.RAPPORT = i18n.multilingue(fichiers, d, SITE_URL, scripts)  # D043 : /en/, /de/… + hreflang, sitemaps
     i18n.enregistrer_adresses()  # D124 : adresses publiées, pour rediriger celles qui changeront
     redirections, entetes = page_partage.regles_hebergeur(fichiers)  # D048 : un jeton → la page de partage de sa langue
-    fichiers["_redirects"] = redirections + fichiers["_redirects"]
+    regles = [r for r in (redirections + fichiers["_redirects"]).split("\n") if r]
+    fixe = lambda r: not re.search(r"[*:]", r.split()[0])
+    # Cloudflare : les règles fixes avant celles à « * », sinon elles comptent dans la limite de 100 des dynamiques (19/12)
+    fichiers["_redirects"] = "\n".join([r for r in regles if fixe(r)] + [r for r in regles if not fixe(r)]) + "\n"
     # Le noindex d'hebergeur() rejoint le bloc `/*` de securite() : Pages n'applique que le dernier de deux blocs `/*` (D087).
     fichiers["_headers"] = entetes + securite(fichiers) + fichiers.pop("_headers", "").replace("/*\n", "", 1)
     return fichiers
