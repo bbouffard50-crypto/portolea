@@ -525,7 +525,10 @@ def assembler():
     r_bourse, e_bourse = page_equipiers.regles_hebergeur(fichiers)  # D120 : une annonce → la page d'annonce de sa langue
     r_missions, e_missions = page_missions.regles_hebergeur(fichiers)  # lot 7 : une mission → la page de mission de sa langue
     redirections, entetes = redirections + r_bourse + r_missions, entetes + e_bourse + e_missions
-    fichiers["_redirects"] = redirections + fichiers["_redirects"]
+    regles = [r for r in (redirections + fichiers["_redirects"]).split("\n") if r]
+    fixe = lambda r: not re.search(r"[*:]", r.split()[0])
+    # Cloudflare : les règles fixes avant celles à « * », sinon elles comptent dans la limite de 100 des dynamiques (19/12)
+    fichiers["_redirects"] = "\n".join([r for r in regles if fixe(r)] + [r for r in regles if not fixe(r)]) + "\n"
     # Le noindex d'hebergeur() rejoint le bloc `/*` de securite() : Pages n'applique que le dernier de deux blocs `/*` (D087).
     fichiers["_headers"] = entetes + securite(fichiers) + fichiers.pop("_headers", "").replace("/*\n", "", 1)
     return fichiers
