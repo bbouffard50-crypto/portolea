@@ -5825,8 +5825,51 @@
   }
  ],
  "mediterranee-guides/baleares/Cabrera": [],
+ "mediterranee-guides/baleares/La Savina": [
+  {
+   "chaine": "Hostal la Savina Formentera",
+   "date": "2026-03-19",
+   "duree": 151,
+   "format": "video",
+   "id": "FknQBAsXaXU",
+   "langue": "es",
+   "titre": "Hostal La Savina 2026"
+  }
+ ],
+ "mediterranee-guides/baleares/S'Espalmador": [
+  {
+   "chaine": "TOURIST CLABERO9",
+   "date": "2026-09-16",
+   "duree": 206,
+   "format": "video",
+   "id": "mns8xu7FrEA",
+   "langue": "en",
+   "titre": "Catamaran Escape from Ibiza ⛵ S’Espalmador & Formentera 🌊☀️ 4K"
+  },
+  {
+   "chaine": "Where Are We?",
+   "date": "2023-07-23",
+   "duree": 141,
+   "format": "video",
+   "id": "QkU7gGsjWEY",
+   "langue": "es",
+   "titre": "🏝️ Playa s'Espalmador - Formentera   🏖️  Increíble desembarque de lujo en la orilla de la playa 🏝️"
+  }
+ ],
  "mediterranee-guides/espagne-mediterraneenne/Almerimar": [],
  "mediterranee-guides/espagne-mediterraneenne/Barcelone": [],
+ "mediterranee-guides/espagne-mediterraneenne/Dénia": [],
+ "mediterranee-guides/espagne-mediterraneenne/Llançà": [
+  {
+   "chaine": "Calas y Playas de Catalunya",
+   "date": "2026-11-20",
+   "duree": 122,
+   "format": "video",
+   "id": "vOv_hR8wKaM",
+   "langue": "es",
+   "titre": "Playa del Fotener | Llançà | Cap Ras | Alt Empordà | Costa Brava | Agosto 2026 | [ 4k ]"
+  }
+ ],
  "mediterranee-guides/espagne-mediterraneenne/Málaga": [
   {
    "chaine": "Cecilia on the Road",
@@ -5836,6 +5879,104 @@
    "id": "f0mGSAnatp4",
    "langue": "fr",
    "titre": "Malaga, Espagne: quoi faire, guide, conseils"
+  }
+ ],
+ "mediterranee-guides/espagne-mediterraneenne/Valence": [],
+ "mediterranee-guides/osm-es/Port Olímpic": [
+  {
+   "chaine": "There And-Back",
+   "date": "2024-03-23",
+   "duree": 41,
+   "format": "short",
+   "id": "mINNMD-Kspc",
+   "langue": "en",
+   "titre": "Port Olimpic de Barcelona Catalonia Spain, boats entering"
+  }
+ ],
+ "mediterranee-guides/osm-es/Port Saplaya": [
+  {
+   "chaine": "Variety Yachts & Vessels",
+   "date": "2026-05-08",
+   "duree": 61,
+   "format": "video",
+   "id": "Lo0Oo0_V9fQ",
+   "langue": "en",
+   "titre": "Port Saplaya Valencia On 5/8/2026. Enjoyed This Video? Please LIKE. Thanks."
+  },
+  {
+   "chaine": "Valencia Mítica",
+   "date": "2025-10-06",
+   "duree": 34,
+   "format": "short",
+   "id": "j2n6IoiU5rU",
+   "langue": "es",
+   "titre": "📍 Port Saplaya (Alboraya – València)🌊 Zona residencial #valencia"
+  }
+ ],
+ "mediterranee-guides/osm-es/Port de Badalona": [
+  {
+   "chaine": "Barcelona Street",
+   "date": "2025-08-09",
+   "duree": 551,
+   "format": "video",
+   "id": "8NUde1Wv7Nk",
+   "langue": "es",
+   "titre": "Puerto Deportivo Badalona 2025 | Recorrido por el Rompeolas de Badalona, Barcelona, España [4K]"
+  }
+ ],
+ "mediterranee-guides/osm-es/Port de Llafranc": [
+  {
+   "chaine": "VILÀ FILMS",
+   "date": "2023-03-17",
+   "duree": 1072,
+   "format": "video",
+   "id": "GikdybefjN8",
+   "langue": "ca",
+   "titre": "Llafranc, un pequeño paraíso del mediterráneo"
+  }
+ ],
+ "mediterranee-guides/osm-es/Port de Premià": [],
+ "mediterranee-guides/osm-es/Port de Sant Feliu de Guíxols": [],
+ "mediterranee-guides/osm-es/Port de l'Estartit": [
+  {
+   "chaine": "Joy en mer",
+   "date": "2026-10-22",
+   "duree": 710,
+   "format": "video",
+   "id": "-wufN0QRMYc",
+   "langue": "fr",
+   "titre": "De port de l’Escala au port de l’Estartit"
+  },
+  {
+   "chaine": "estartittv",
+   "date": "2026-07-18",
+   "duree": 289,
+   "format": "video",
+   "id": "NsYhdmKXetI",
+   "langue": "es",
+   "titre": "L'ESTARTIT y las Islas Medas 🌊 El paraíso natural más sorprendente de la Costa Brava"
+  }
+ ],
+ "mediterranee-guides/osm-es/Port de la Ginesta": [
+  {
+   "chaine": "Multihulls World",
+   "date": "2024-05-17",
+   "duree": 226,
+   "format": "video",
+   "id": "npA2k6jKQi4",
+   "langue": "fr",
+   "titre": "Multihull Fest - Port Ginesta | Espagne - Multicoques Mag"
+  }
+ ],
+ "mediterranee-guides/osm-es/Port del Port de la Selva": [
+  {
+   "chaine": "Sissi SMA",
+   "date": "2023-09-08",
+   "duree": 469,
+   "format": "video",
+   "id": "muGiJCVP_Co",
+   "langue": "ca",
+   "titre": "LLANCA Plage Del  Cau Del Llop -Port de la Selva au Far de Punta Sarnella"
   }
  ],
  "mediterranee-guides/osm-es/Puerto Deportivo de Garrucha": [
@@ -5849,6 +5990,17 @@
    "titre": "GARRUCHA 🇪🇸 Puerto Deportivo"
   }
  ],
+ "mediterranee-guides/osm-hr/ACI Marina Pula": [
+  {
+   "chaine": "Travel, travel, travel",
+   "date": "2026-04-12",
+   "duree": 21,
+   "format": "short",
+   "id": "UhRxbwT8uII",
+   "langue": "hr",
+   "titre": "ACI Marina - Pula - Istria - Croatia"
+  }
+ ],
  "mediterranee-guides/osm-hr/ACI Marina Rab": [
   {
    "chaine": "ACI Marinas",
@@ -5860,7 +6012,58 @@
    "titre": "ACI MARINAS SUPETARSKA DRAGA I RAB"
   }
  ],
+ "mediterranee-guides/osm-hr/ACI Marina Umag": [
+  {
+   "chaine": "SV LIMA",
+   "date": "2023-05-02",
+   "duree": 456,
+   "format": "video",
+   "id": "EpKa_H-ass4",
+   "langue": "en",
+   "titre": "Real time full 3D (Insta360 X3) dinghy ride from ACI Marina Umag through bay to Umag centre"
+  }
+ ],
+ "mediterranee-guides/osm-hr/ACI marina Pomer": [
+  {
+   "chaine": "VitoNautika",
+   "date": "2026-09-02",
+   "duree": 36,
+   "format": "short",
+   "id": "SZZzTqmUSss",
+   "langue": "en",
+   "titre": "ACI Marina Pomer Advantages | The Perfect Base for Your Sailing Holiday"
+  }
+ ],
  "mediterranee-guides/osm-hr/Marina Punat": [],
+ "mediterranee-guides/osm-hr/Marina Vrsar": [
+  {
+   "chaine": "MBX Video",
+   "date": "2026-07-04",
+   "duree": 343,
+   "format": "video",
+   "id": "rmfEowa6O-E",
+   "langue": "en",
+   "titre": "Vrsar 🏖️ 2026 🇭🇷 Croatia ☀️"
+  },
+  {
+   "chaine": "Trippo",
+   "date": "2026-05-21",
+   "duree": 494,
+   "format": "video",
+   "id": "oYVKtMOAAA8",
+   "langue": "en",
+   "titre": "Vrsar , Croatia 2026 🇭🇷  Discover a great summer destination"
+  },
+  {
+   "chaine": "Hrisi&Sami walking tour videos EN",
+   "date": "2026-04-14",
+   "duree": 1089,
+   "format": "video",
+   "id": "PIKpa0IGdbM",
+   "langue": "en",
+   "titre": "🌊 Vrsar Walking Tour | Hidden Gem of Istria’s Coast 🇭🇷✨"
+  }
+ ],
  "mediterranee-guides/osm-hr/Marina Zadar": [
   {
    "chaine": "Big Game Al",
@@ -5888,6 +6091,17 @@
    "id": "UldtAp-JZ3Q",
    "langue": "en",
    "titre": "Morning Drive Through Zadar Bay, Croatia 🇭🇷 | Scenic Waterfront Views (4K)"
+  }
+ ],
+ "mediterranee-guides/osm-hr/Rovinj - Južna luka": [
+  {
+   "chaine": "eNavtika Si",
+   "date": "2024-06-19",
+   "duree": 236,
+   "format": "video",
+   "id": "ql5wwquqrM0",
+   "langue": "en",
+   "titre": "Rovinj-južna luka, Istra (Hrvaška iz zraka)"
   }
  ],
  "nootic/33c9ac7b": [
