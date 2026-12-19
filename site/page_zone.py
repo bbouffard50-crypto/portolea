@@ -256,10 +256,11 @@ def proposer():
             f'<a class="n-btn n-btn--secondaire" href="/{donnees.LANGUE}/proposer-un-lieu/">{icones.svg("map-pin-plus")}Proposer un lieu</a></p>')
 
 
-def blocs_zone(d, z, nom, relatif, lieux, escales, publiees, sources, c=None, iles="", ouvert=""):
+def blocs_zone(d, z, nom, relatif, lieux, escales, publiees, sources, c=None, iles="", ouvert="", n_liste=None):
     """Les parties d'une page de destination, dans l'ordre d'un équipage qui prépare son escale :
     où s'arrêter, comment arriver, quand venir, puis l'île elle-même. Renvoie (drapeau, puces, chapô, parties).
-    `iles` : les cartes des sous-zones d'un groupement (D053) ; `ouvert` : ses escales hors sous-zone, toujours visibles."""
+    `iles` : les cartes des sous-zones d'un groupement (D053) ; `ouvert` : ses escales hors sous-zone, toujours visibles ;
+    `n_liste` : les escales de la liste repliée, quand `iles` contient déjà des escales visibles (pays à plusieurs bassins)."""
     faits, dr, formalite = sources
     cl = c
     c = contenu_zone(relatif)
@@ -272,7 +273,7 @@ def blocs_zone(d, z, nom, relatif, lieux, escales, publiees, sources, c=None, il
     chapo = compte(lieux, publiees, d)
     carte = bloc_carte(d, nom, lieux, publiees, cl["notes"] if cl else None)
     if escales and (len(lieux) > LISTE_OUVERTE or iles):  # la carte (et les cartes d'îles) les montrent déjà : la liste ne repousse pas la suite
-        n = len(lieux) - ouvert.count("<li>")
+        n = n_liste if n_liste is not None else len(lieux) - ouvert.count("<li>")
         escales = f'<details class="z-liste"><summary class="n-btn n-btn--secondaire">Voir la liste des {n} escales</summary>{escales}</details>'
     escales = carte + iles + ouvert + escales + proposer()
     paragraphes = "".join(f"<p>{e(x)}</p>" for x in c.get("description", []))
@@ -575,9 +576,27 @@ def description_zone(nom, lieux):
     return f"{nom} : {compte}, avec abri, services et formalités, fiche par fiche."[:155]
 
 
-def construire(d, publiees, c=None):
+def fusion_page(classements):
+    """Le classement d'une page de pays à plusieurs bassins (D114) : notes et rangs de chaque bassin, ses escales classées
+    puis estimées du mieux noté au moins bien, tous bassins confondus."""
+    res = {**classements[0], "notes": {}, "rangs": {}, "fiches": {}}
+    for c in classements:
+        for cle in ("notes", "rangs", "fiches"):
+            res[cle].update(c.get(cle, {}))
+
+    def par_note(cles):
+        return sorted(cles, key=lambda k: -res["notes"].get(k, 0))
+    palmares_ = [k for c in classements for k in c.get("palmares", [])]
+    res["palmares"] = par_note([k for k in palmares_ if k in res["rangs"]]) + par_note([k for k in palmares_ if k not in res["rangs"]])
+    res["par_zone"] = {**res["par_zone"], None: par_note([k for c in classements for k in c["par_zone"].get(None, [])])}
+    return res
+
+
+def construire(d, publiees, c=None, par_bassin=None):
     """Les pages de destination d'un bassin (`d` : donnees.vue, D109). `publiees` : chemins des fiches construites ;
-    `c` : classement.calculer de ce bassin (D045)."""
+    `c` : classement.calculer de ce bassin (D045). `par_bassin` : {clé : (vue, classement)} de tous les bassins ; un pays
+    présent dans plusieurs (D114 : la France, l'Espagne, le Maroc) a une seule page, faite avec le premier, qui montre
+    les zones de chaque bassin sous son nom."""
     c = c or classement.VIDE
     mots = donnees.libelles(d["bassin"])
     ici = (mots["nom"], mots["url"])
@@ -595,21 +614,30 @@ def construire(d, publiees, c=None):
     for z in d["zones"]:
         chemins_par_nom[(donnees.nom_zone(z), z["pays"])].add(d["chemins"][z["ext_key"]])
     titres = titres_zones(d)
+    ordre = list(par_bassin or {})
+    zones_de = {k: {x["ext_key"] for x in v["zones"]} for k, (v, _) in (par_bassin or {}).items()}
 
     for z in d["zones"]:  # les parents précèdent leurs enfants
         cle, relatif = z["ext_key"], d["chemins"][z["ext_key"]]
         if relatif in faites or z["pays"] in donnees.HORS_ACCUEIL:
             continue
         faites.add(relatif)
+        autres = [k for k in ordre if k != d["bassin"]["cle"] and cle in zones_de[k]]
+        if any(ordre.index(k) < ordre.index(d["bassin"]["cle"]) for k in autres):
+            continue  # D114 : déjà faite avec un bassin précédent
         nom = donnees.nom_zone(z)
-        etapes, vus = [("Portolea", f"/{donnees.LANGUE}/"), ici], set()
+        etapes, vus = [("Portolea", f"/{donnees.LANGUE}/")] + ([] if autres else [ici]), set()
         for a in ancetres(d, cle):
             if d["chemins"][a["ext_key"]] not in vus:
                 vus.add(d["chemins"][a["ext_key"]])
                 etapes.append((donnees.nom_zone(a), d["chemins"][a["ext_key"]]))
         fil = etapes[:-1] + [(nom, None)]
         # Les escales groupées par sous-zone directe (celle qui mène à l'escale), les escales de la zone même à part.
-        enfants = {x["ext_key"]: x for x in d["zones"] if x["parent"] == cle and d["chemins"][x["ext_key"]] != relatif}
+        vues = [(d, c, dans[cle])] + [(par_bassin[k][0], par_bassin[k][1],
+                                       [x for x in par_bassin[k][0]["lieux"] if x["type"] in ESCALES
+                                        and cle in {a["ext_key"] for a in ancetres(d, x["zone_key"])}]) for k in autres]
+        enfants = {x["ext_key"]: x for v, _, _ in vues for x in v["zones"]
+                   if x["parent"] == cle and d["chemins"][x["ext_key"]] != relatif}
 
         def enfant(lieu, enfants=enfants):
             return next((a["ext_key"] for a in ancetres(d, lieu["zone_key"]) if a["ext_key"] in enfants), None)
@@ -620,17 +648,24 @@ def construire(d, publiees, c=None):
         def url_groupe(k, enfants=enfants):
             return d["chemins"][k] if k else None
 
-        lieux = dans[cle]
+        lieux = [x for _, _, ls in vues for x in ls]
+        cz = fusion_page([r for _, r, _ in vues]) if autres else c
         # Un groupement (D053) : une carte par sous-zone, ses escales hors sous-zone toujours visibles, la liste par sous-zone repliée.
-        iles = bloc_iles(d, enfants, lieux, enfant, c, publiees)
-        ouvert, par_sous_zone = "", lieux
-        if iles:
-            directs = [x for x in lieux if enfant(x) is None]
+        # Un pays à plusieurs bassins (D114) : les cartes et escales visibles de chaque bassin, sous son nom.
+        sections = [(v, r, ls, bloc_iles(v, enfants, ls, enfant, r, publiees)) for v, r, ls in vues]
+        iles, ouvert, par_sous_zone, n_liste = "", "", lieux, None
+        if any(s[3] for s in sections):
             par_sous_zone = [x for x in lieux if enfant(x) is not None]
-            if directs:
-                ouvert = (f'<h3 class="t-h3">{e(nom_groupe(None))}</h3>'
-                          + groupes(d, directs, lambda x: None, nom_groupe, url_groupe, publiees, c["notes"]))
-        corps = groupes(d, par_sous_zone, enfant, nom_groupe, url_groupe, publiees, c["notes"]) if par_sous_zone else ""  # D046 : sans lien vers les hubs
+            for v, r, ls, iles_ in sections:
+                directs = [x for x in ls if enfant(x) is None]
+                o = (f'<h3 class="t-h3">{e(nom_groupe(None))}</h3>'
+                     + groupes(v, directs, lambda x: None, nom_groupe, url_groupe, publiees, r["notes"])) if directs else ""
+                if autres:
+                    iles += f'<h3 class="t-h3 z-bassin">{e(v["bassin"]["nom"][donnees.LANGUE])}</h3>{iles_}{o}' if iles_ or o else ""
+                else:
+                    iles, ouvert = iles_, o
+            n_liste = len(par_sous_zone) if autres else None
+        corps = groupes(d, par_sous_zone, enfant, nom_groupe, url_groupe, publiees, cz["notes"]) if par_sous_zone else ""  # D046 : sans lien vers les hubs
         if not lieux and enfants:
             corps += '<ul class="h-liens">' + "".join(
                 f'<li><a class="h-lien" href="{d["chemins"][k]}">{e(x["nom"])}</a></li>' for k, x in enfants.items()) + "</ul>"
@@ -640,12 +675,14 @@ def construire(d, publiees, c=None):
             parent = donnees.nom_zone(d["par_cle"][z["parent"]]) if z.get("parent") in d["par_cle"] else None
             ou = f'{parent if parent not in (None, nom, ou) else donnees.NIVEAU[z["niveau"]].lower()}, {ou}'
             precis = f" ({ou})"
-        drapeau_, puces, chapo, parties, carte = blocs_zone(d, z, nom, relatif, lieux, corps, publiees, sources, c, iles, ouvert)
+        dz = ({**d, "bassin": {**d["bassin"], "fond": "monde"}, "lieux": [x for v, _, _ in vues for x in v["lieux"]]}
+              if autres else d)  # deux bassins : le fond de carte mondial, les lieux des deux
+        drapeau_, puces, chapo, parties, carte = blocs_zone(dz, z, nom, relatif, lieux, corps, publiees, sources, cz, iles, ouvert, n_liste)
         h1 = titres[z["ext_key"]][0]
         pages.append(page(fil, donnees.NIVEAU[z["niveau"]], h1, chapo, "", relatif,
                           f"{h1} | Portolea",
                           description_zone(nom + precis, lieux),
-                          presentation(z, nom, medias, lieux, c), ["carte.js", "zone.js"] if carte else [], drapeau_, puces, parties))
+                          presentation(z, nom, medias, lieux, cz), ["carte.js", "zone.js"] if carte else [], drapeau_, puces, parties))
         # D084 : sans escale ni texte, la page n'est que du gabarit ; hors moteurs et hors plan du site jusqu'à sa première escale
         pages[-1]["noindex"] = not lieux and not (z.get("texte") or "").strip()
 
