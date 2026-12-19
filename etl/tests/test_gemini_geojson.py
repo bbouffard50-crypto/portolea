@@ -45,6 +45,12 @@ class Conversion(unittest.TestCase):
         self.assertEqual([z["nom"] for z, _ in g.convertir([vigo, almerimar], g.bassin.charger("atlantique"))], ["Galice"])
         self.assertEqual([z["nom"] for z, _ in g.convertir([vigo, almerimar], g.bassin.charger("mediterranee"))], ["Espagne méditerranéenne"])
 
+    def test_le_bassin_nomme_par_le_lieu_l_emporte(self):
+        # La Rochelle (46,15° N) tombe dans le cadre de la Méditerranée : le fichier de recherche nomme son bassin
+        la_rochelle = feature("fr-lr-x", -1.17, 46.15, "Charente-Maritime", basin="atlantique")
+        self.assertEqual(len(g.convertir([la_rochelle], g.bassin.charger("atlantique"))), 1)
+        self.assertEqual(g.convertir([la_rochelle], g.bassin.charger("mediterranee")), [])
+
     def test_ile_inconnue_refusee(self):
         with self.assertRaises(ValueError):
             g.convertir([feature("fr-bzh-x", -3.0, 47.3, "Atlantide")], g.bassin.charger("atlantique"))

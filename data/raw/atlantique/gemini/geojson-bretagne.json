@@ -1,0 +1,2408 @@
+{
+ "bassin": "atlantique",
+ "zones": [
+  {
+   "zone": {
+    "nom": "Bretagne",
+    "pays": "FR"
+   },
+   "places": [
+    {
+     "nom": "Cancale",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.6745,
+     "lon": -1.852,
+     "coord_status": "approx",
+     "autres_noms": "Port de la Houle (Cancale)",
+     "gemini_id": "fr-bzh-cancale",
+     "nature": "quai"
+    },
+    {
+     "nom": "Dinard",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.6355,
+     "lon": -2.0535,
+     "coord_status": "approx",
+     "autres_noms": "Port de plaisance de Dinard",
+     "gemini_id": "fr-bzh-dinard",
+     "nature": "marina"
+    },
+    {
+     "nom": "Saint-Briac-sur-Mer",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.625,
+     "lon": -2.138,
+     "coord_status": "approx",
+     "autres_noms": "Mouillages de Saint-Briac-sur-Mer",
+     "gemini_id": "fr-bzh-saint-briac",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Saint-Suliac",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.56847,
+     "lon": -1.97787,
+     "coord_status": "ok",
+     "autres_noms": "Port de Saint-Suliac",
+     "gemini_id": "fr-bzh-saint-suliac",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    {
+     "nom": "Plouër-sur-Rance",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.52506,
+     "lon": -1.98603,
+     "coord_status": "ok",
+     "autres_noms": "Port de Plouër-sur-Rance",
+     "gemini_id": "fr-bzh-plouer",
+     "nature": "marina"
+    },
+    {
+     "nom": "Dinan",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.4555,
+     "lon": -2.045,
+     "coord_status": "approx",
+     "autres_noms": "Port de Dinan",
+     "gemini_id": "fr-bzh-dinan",
+     "nature": "quai"
+    },
+    {
+     "nom": "Saint-Cast-le-Guildo",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.64083,
+     "lon": -2.24642,
+     "coord_status": "ok",
+     "autres_noms": "Port d'Armor (Saint-Cast-le-Guildo)",
+     "gemini_id": "fr-bzh-saint-cast",
+     "nature": "marina"
+    },
+    {
+     "nom": "Erquy",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.6354,
+     "lon": -2.47802,
+     "coord_status": "ok",
+     "autres_noms": "Port d'Erquy",
+     "gemini_id": "fr-bzh-erquy",
+     "nature": "quai"
+    },
+    {
+     "nom": "Dahouët",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.57766,
+     "lon": -2.56593,
+     "coord_status": "ok",
+     "autres_noms": "Port de Dahouët (Pléneuf-Val-André)",
+     "gemini_id": "fr-bzh-dahouet",
+     "nature": "marina"
+    },
+    {
+     "nom": "Le Légué",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.52563,
+     "lon": -2.74348,
+     "coord_status": "ok",
+     "autres_noms": "Port du Légué (Saint-Brieuc)",
+     "gemini_id": "fr-bzh-legue",
+     "nature": "marina"
+    },
+    {
+     "nom": "Binic",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.60114,
+     "lon": -2.82045,
+     "coord_status": "ok",
+     "autres_noms": "Port de Binic",
+     "gemini_id": "fr-bzh-binic",
+     "nature": "marina"
+    },
+    {
+     "nom": "Saint-Quay-Portrieux",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.64775,
+     "lon": -2.81934,
+     "coord_status": "ok",
+     "autres_noms": "Port d'Armor (Saint-Quay-Portrieux)",
+     "gemini_id": "fr-bzh-saint-quay",
+     "nature": "marina"
+    },
+    {
+     "nom": "Paimpol",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.7845,
+     "lon": -3.042,
+     "coord_status": "approx",
+     "autres_noms": "Port de Paimpol",
+     "gemini_id": "fr-bzh-paimpol",
+     "nature": "marina"
+    },
+    {
+     "nom": "Loguivy-de-la-Mer",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.82,
+     "lon": -3.064,
+     "coord_status": "approx",
+     "autres_noms": "Port de Loguivy-de-la-Mer",
+     "gemini_id": "fr-bzh-loguivy",
+     "abri_de": [
+      "N",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Pontrieux",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.704,
+     "lon": -3.1585,
+     "coord_status": "approx",
+     "autres_noms": "Port de Pontrieux",
+     "gemini_id": "fr-bzh-pontrieux",
+     "nature": "quai"
+    },
+    {
+     "nom": "Tréguier",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.7863,
+     "lon": -3.22185,
+     "coord_status": "approx",
+     "autres_noms": "Port de plaisance de Tréguier",
+     "gemini_id": "fr-bzh-treguier",
+     "nature": "marina"
+    },
+    {
+     "nom": "Port-Blanc",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.83914,
+     "lon": -3.31804,
+     "coord_status": "approx",
+     "autres_noms": "Port-Blanc (Penvénan)",
+     "gemini_id": "fr-bzh-port-blanc",
+     "houle_de": [
+      "N",
+      "NE",
+      "SO",
+      "O",
+      "NO"
+     ],
+     "abri_de": [
+      "SE",
+      "S"
+     ]
+    },
+    {
+     "nom": "Ploumanac'h",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.82812,
+     "lon": -3.48889,
+     "coord_status": "approx",
+     "autres_noms": "Port de Ploumanac'h",
+     "gemini_id": "fr-bzh-ploumanach",
+     "nature": "marina"
+    },
+    {
+     "nom": "Trébeurden",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.76955,
+     "lon": -3.58643,
+     "coord_status": "approx",
+     "autres_noms": "Port de Trébeurden",
+     "gemini_id": "fr-bzh-trebeurden",
+     "nature": "marina"
+    },
+    {
+     "nom": "Locquirec",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.69,
+     "lon": -3.64711,
+     "coord_status": "ok",
+     "autres_noms": "Port de Locquirec",
+     "gemini_id": "fr-bzh-locquirec",
+     "nature": "quai"
+    },
+    {
+     "nom": "Primel - Le Diben",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.7125,
+     "lon": -3.824,
+     "coord_status": "approx",
+     "autres_noms": "Port de Primel - Le Diben",
+     "gemini_id": "fr-bzh-primel",
+     "houle_de": [
+      "N",
+      "NO"
+     ],
+     "abri_de": [
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ]
+    },
+    {
+     "nom": "Morlaix",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.58553,
+     "lon": -3.83673,
+     "coord_status": "approx",
+     "autres_noms": "Port de Morlaix",
+     "gemini_id": "fr-bzh-morlaix",
+     "nature": "marina"
+    },
+    {
+     "nom": "Carantec",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.67077,
+     "lon": -3.90917,
+     "coord_status": "approx",
+     "autres_noms": "Port de Carantec",
+     "gemini_id": "fr-bzh-carantec",
+     "houle_de": [
+      "N",
+      "NE"
+     ],
+     "abri_de": [
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ]
+    },
+    {
+     "nom": "Roscoff - Bloscon",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.71612,
+     "lon": -3.96586,
+     "coord_status": "ok",
+     "autres_noms": "Port de plaisance de Roscoff - Bloscon",
+     "gemini_id": "fr-bzh-roscoff",
+     "nature": "marina"
+    },
+    {
+     "nom": "Île de Batz",
+     "type": "mouillage",
+     "ile": "Île de Batz",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.7465,
+     "lon": -4.011,
+     "coord_status": "approx",
+     "autres_noms": "Porz Kernok (Île de Batz)",
+     "gemini_id": "fr-bzh-batz",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Brignogan",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.6745,
+     "lon": -4.321,
+     "coord_status": "approx",
+     "autres_noms": "Port de Pontusval (Brignogan)",
+     "gemini_id": "fr-bzh-brignogan",
+     "houle_de": [
+      "N",
+      "NE",
+      "E",
+      "NO"
+     ],
+     "abri_de": [
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ]
+    },
+    {
+     "nom": "Aber Benoît",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.576,
+     "lon": -4.6,
+     "coord_status": "approx",
+     "autres_noms": "Aber Benoît",
+     "gemini_id": "fr-bzh-aber-benoit",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Portsall",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.564,
+     "lon": -4.701,
+     "coord_status": "approx",
+     "autres_noms": "Port de Portsall",
+     "gemini_id": "fr-bzh-portsall",
+     "nature": "quai"
+    },
+    {
+     "nom": "Argenton",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.52215,
+     "lon": -4.76292,
+     "coord_status": "ok",
+     "autres_noms": "Port d'Argenton",
+     "gemini_id": "fr-bzh-argenton",
+     "houle_de": [
+      "N",
+      "NO"
+     ],
+     "abri_de": [
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ]
+    },
+    {
+     "nom": "Lanildut",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.47212,
+     "lon": -4.75391,
+     "coord_status": "approx",
+     "autres_noms": "Aber Ildut (Lanildut)",
+     "gemini_id": "fr-bzh-lanildut",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Le Conquet",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.35994,
+     "lon": -4.77965,
+     "coord_status": "ok",
+     "autres_noms": "Port du Conquet",
+     "gemini_id": "fr-bzh-le-conquet",
+     "nature": "quai"
+    },
+    {
+     "nom": "Lampaul",
+     "type": "mouillage",
+     "ile": "Ouessant",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.45473,
+     "lon": -5.09626,
+     "coord_status": "ok",
+     "autres_noms": "Baie de Lampaul (Ouessant)",
+     "gemini_id": "fr-bzh-ouessant-lampaul",
+     "houle_de": [
+      "SO",
+      "O"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Le Stiff",
+     "type": "mouillage",
+     "ile": "Ouessant",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.46904,
+     "lon": -5.05504,
+     "coord_status": "ok",
+     "autres_noms": "Baie du Stiff (Ouessant)",
+     "gemini_id": "fr-bzh-ouessant-stiff",
+     "houle_de": [
+      "NE",
+      "E"
+     ],
+     "abri_de": [
+      "N",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Molène",
+     "type": "mouillage",
+     "ile": "Molène",
+     "region": "Bretagne",
+     "archipel": "Archipel de Molène",
+     "lat": 48.39774,
+     "lon": -4.95485,
+     "coord_status": "ok",
+     "autres_noms": "Port de Molène",
+     "gemini_id": "fr-bzh-molene",
+     "houle_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S"
+     ],
+     "abri_de": [
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Brest - Marina du Château",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.37897,
+     "lon": -4.48938,
+     "coord_status": "ok",
+     "autres_noms": "Marina du Château (Brest)",
+     "gemini_id": "fr-bzh-brest-chateau",
+     "nature": "marina"
+    },
+    {
+     "nom": "Le Fret",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.28639,
+     "lon": -4.50423,
+     "coord_status": "ok",
+     "autres_noms": "Port du Fret (Crozon)",
+     "gemini_id": "fr-bzh-le-fret",
+     "houle_de": [
+      "N",
+      "NE",
+      "E"
+     ],
+     "abri_de": [
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Morgat",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.22454,
+     "lon": -4.49484,
+     "coord_status": "approx",
+     "autres_noms": "Port de Morgat (Crozon)",
+     "gemini_id": "fr-bzh-morgat",
+     "nature": "marina"
+    },
+    {
+     "nom": "Île de Sein",
+     "type": "mouillage",
+     "ile": "Île de Sein",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.0385,
+     "lon": -4.8505,
+     "coord_status": "approx",
+     "autres_noms": "Port de l'Île de Sein",
+     "gemini_id": "fr-bzh-sein",
+     "houle_de": [
+      "NE",
+      "E"
+     ],
+     "abri_de": [
+      "N",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Audierne",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.02323,
+     "lon": -4.53775,
+     "coord_status": "approx",
+     "autres_noms": "Port de plaisance d'Audierne",
+     "gemini_id": "fr-bzh-audierne",
+     "nature": "marina"
+    },
+    {
+     "nom": "Loctudy",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.8355,
+     "lon": -4.169,
+     "coord_status": "approx",
+     "autres_noms": "Port de plaisance de Loctudy",
+     "gemini_id": "fr-bzh-loctudy",
+     "nature": "marina"
+    },
+    {
+     "nom": "Sainte-Marine",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.88136,
+     "lon": -4.11644,
+     "coord_status": "approx",
+     "autres_noms": "Port de Sainte-Marine (Combrit)",
+     "gemini_id": "fr-bzh-sainte-marine",
+     "nature": "marina"
+    },
+    {
+     "nom": "Bénodet",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.8745,
+     "lon": -4.1065,
+     "coord_status": "approx",
+     "autres_noms": "Port de Penfoul (Bénodet)",
+     "gemini_id": "fr-bzh-benodet",
+     "nature": "marina"
+    },
+    {
+     "nom": "Port-la-Forêt",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.89777,
+     "lon": -3.97259,
+     "coord_status": "ok",
+     "autres_noms": "Port-la-Forêt (La Forêt-Fouesnant)",
+     "gemini_id": "fr-bzh-port-la-foret",
+     "nature": "marina"
+    },
+    {
+     "nom": "Port-Manec'h",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.801,
+     "lon": -3.74,
+     "coord_status": "approx",
+     "autres_noms": "Port-Manec'h (Névez)",
+     "gemini_id": "fr-bzh-port-manech",
+     "houle_de": [
+      "SE"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Belon",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.813,
+     "lon": -3.713,
+     "coord_status": "approx",
+     "autres_noms": "Rivière de Belon",
+     "gemini_id": "fr-bzh-belon",
+     "houle_de": [
+      "SO"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Merrien",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.78239,
+     "lon": -3.64805,
+     "coord_status": "ok",
+     "autres_noms": "Port de Merrien (Moëlan-sur-Mer)",
+     "gemini_id": "fr-bzh-merrien",
+     "houle_de": [
+      "S"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Doëlan",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.77373,
+     "lon": -3.60768,
+     "coord_status": "ok",
+     "autres_noms": "Port de Doëlan (Clohars-Carnoët)",
+     "gemini_id": "fr-bzh-doelan",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Le Pouldu",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.77246,
+     "lon": -3.52951,
+     "coord_status": "ok",
+     "autres_noms": "Port du Pouldu (Clohars-Carnoët)",
+     "gemini_id": "fr-bzh-le-pouldu"
+    },
+    {
+     "nom": "Lorient - Kernével",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.72065,
+     "lon": -3.36854,
+     "coord_status": "ok",
+     "autres_noms": "Port de Kernével (Larmor-Plage)",
+     "gemini_id": "fr-bzh-kernevel",
+     "nature": "marina"
+    },
+    {
+     "nom": "Lorient",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.74513,
+     "lon": -3.36,
+     "coord_status": "approx",
+     "autres_noms": "Port de Lorient centre",
+     "gemini_id": "fr-bzh-lorient-centre",
+     "nature": "marina"
+    },
+    {
+     "nom": "Port-Louis",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.71012,
+     "lon": -3.35434,
+     "coord_status": "ok",
+     "autres_noms": "Port de Port-Louis (La Pointe)",
+     "gemini_id": "fr-bzh-port-louis",
+     "nature": "marina"
+    },
+    {
+     "nom": "Sainte-Catherine",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.72533,
+     "lon": -3.35019,
+     "coord_status": "ok",
+     "autres_noms": "Port Sainte-Catherine (Locmiquélic)",
+     "gemini_id": "fr-bzh-sainte-catherine",
+     "nature": "marina"
+    },
+    {
+     "nom": "Locmaria",
+     "type": "mouillage",
+     "ile": "Île de Groix",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.62471,
+     "lon": -3.44055,
+     "coord_status": "approx",
+     "autres_noms": "Port de Locmaria (Île de Groix)",
+     "gemini_id": "fr-bzh-groix-locmaria",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Étel",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.65415,
+     "lon": -3.20661,
+     "coord_status": "approx",
+     "autres_noms": "Port d'Étel",
+     "gemini_id": "fr-bzh-etel",
+     "nature": "marina"
+    },
+    {
+     "nom": "Ster-Wenn",
+     "type": "mouillage",
+     "ile": "Belle-Île-en-Mer",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.37163,
+     "lon": -3.25363,
+     "coord_status": "ok",
+     "autres_noms": "Ster-Wenn (Belle-Île-en-Mer)",
+     "gemini_id": "fr-bzh-ster-wenn",
+     "houle_de": [
+      "N",
+      "O",
+      "NO"
+     ],
+     "abri_de": [
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO"
+     ]
+    },
+    {
+     "nom": "Port Haliguen",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.48743,
+     "lon": -3.10165,
+     "coord_status": "ok",
+     "autres_noms": "Port Haliguen (Quiberon)",
+     "gemini_id": "fr-bzh-haliguen",
+     "nature": "marina"
+    },
+    {
+     "nom": "La Trinité-sur-Mer",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.58824,
+     "lon": -3.02635,
+     "coord_status": "ok",
+     "autres_noms": "Port de La Trinité-sur-Mer",
+     "gemini_id": "fr-bzh-trinite",
+     "nature": "marina"
+    },
+    {
+     "nom": "Saint-Goustan",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.66279,
+     "lon": -2.9782,
+     "coord_status": "ok",
+     "autres_noms": "Port de Saint-Goustan (Auray)",
+     "gemini_id": "fr-bzh-saint-goustan",
+     "nature": "quai"
+    },
+    {
+     "nom": "Le Bono",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.6405,
+     "lon": -2.95232,
+     "coord_status": "ok",
+     "autres_noms": "Port du Bono",
+     "gemini_id": "fr-bzh-le-bono",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Locmariaquer",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.57079,
+     "lon": -2.94283,
+     "coord_status": "approx",
+     "autres_noms": "Port de Locmariaquer",
+     "gemini_id": "fr-bzh-locmariaquer",
+     "abri_de": [
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Le Crouesty",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.54326,
+     "lon": -2.89487,
+     "coord_status": "ok",
+     "autres_noms": "Port du Crouesty (Arzon)",
+     "gemini_id": "fr-bzh-crouesty",
+     "nature": "marina"
+    },
+    {
+     "nom": "Île-aux-Moines",
+     "type": "mouillage",
+     "ile": "Île-aux-Moines",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.599,
+     "lon": -2.846,
+     "coord_status": "approx",
+     "autres_noms": "Port du Lério (Île-aux-Moines)",
+     "gemini_id": "fr-bzh-ile-aux-moines",
+     "abri_de": [
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ]
+    },
+    {
+     "nom": "Île d'Arz",
+     "type": "mouillage",
+     "ile": "Île-d'Arz",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.596,
+     "lon": -2.801,
+     "coord_status": "approx",
+     "autres_noms": "Mouillages de l'Île d'Arz",
+     "gemini_id": "fr-bzh-ile-d-arz",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Vannes",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.65071,
+     "lon": -2.75803,
+     "coord_status": "ok",
+     "autres_noms": "Port de Vannes",
+     "gemini_id": "fr-bzh-vannes",
+     "nature": "marina"
+    },
+    {
+     "nom": "Houat",
+     "type": "port_marina",
+     "ile": "Houat",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.39257,
+     "lon": -2.95709,
+     "coord_status": "ok",
+     "autres_noms": "Port Saint-Gildas (Houat)",
+     "gemini_id": "fr-bzh-houat",
+     "nature": "quai"
+    },
+    {
+     "nom": "Tréac'h er Goured",
+     "type": "mouillage",
+     "ile": "Houat",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.383,
+     "lon": -2.94,
+     "coord_status": "approx",
+     "autres_noms": "Tréac'h er Goured (Houat)",
+     "gemini_id": "fr-bzh-houat-treac-h",
+     "houle_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S"
+     ],
+     "abri_de": [
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Hoëdic",
+     "type": "port_marina",
+     "ile": "Hoëdic",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.34367,
+     "lon": -2.87421,
+     "coord_status": "ok",
+     "autres_noms": "Port de l'Argol (Hoëdic)",
+     "gemini_id": "fr-bzh-hoedic",
+     "nature": "quai"
+    },
+    {
+     "nom": "Port Saint-Jacques",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.48755,
+     "lon": -2.791,
+     "coord_status": "ok",
+     "autres_noms": "Port Saint-Jacques (Sarzeau)",
+     "gemini_id": "fr-bzh-saint-jacques",
+     "nature": "quai"
+    },
+    {
+     "nom": "Penerf",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.51485,
+     "lon": -2.62138,
+     "coord_status": "approx",
+     "autres_noms": "Rivière de Penerf (Damgan)",
+     "gemini_id": "fr-bzh-penerf",
+     "abri_de": [
+      "E",
+      "SE",
+      "S",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Arzal-Camoël",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.49803,
+     "lon": -2.37733,
+     "coord_status": "ok",
+     "autres_noms": "Port d'Arzal-Camoël",
+     "gemini_id": "fr-bzh-arzal",
+     "nature": "marina"
+    },
+    {
+     "nom": "La Roche-Bernard",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.51782,
+     "lon": -2.30539,
+     "coord_status": "approx",
+     "autres_noms": "Port de La Roche-Bernard",
+     "gemini_id": "fr-bzh-la-roche-bernard",
+     "nature": "marina"
+    },
+    {
+     "nom": "Redon",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.64685,
+     "lon": -2.08823,
+     "coord_status": "ok",
+     "autres_noms": "Port de plaisance de Redon",
+     "gemini_id": "fr-bzh-redon",
+     "nature": "marina"
+    },
+    {
+     "nom": "Port-Mer",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.702,
+     "lon": -1.847,
+     "coord_status": "approx",
+     "autres_noms": "Mouillages de Port-Mer (Cancale)",
+     "gemini_id": "fr-bzh-port-mer",
+     "houle_de": [
+      "E",
+      "SE"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Rothéneuf",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.6851,
+     "lon": -1.9551,
+     "coord_status": "approx",
+     "autres_noms": "Havre de Rothéneuf (Saint-Malo)",
+     "gemini_id": "fr-bzh-rotheneuf",
+     "houle_de": [
+      "NO"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ]
+    },
+    {
+     "nom": "Lancieux",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.6198,
+     "lon": -2.15013,
+     "coord_status": "ok",
+     "autres_noms": "Port de l'Islet (Lancieux)",
+     "gemini_id": "fr-bzh-lancieux",
+     "houle_de": [
+      "N",
+      "NO"
+     ],
+     "abri_de": [
+      "NE",
+      "E",
+      "SE",
+      "S"
+     ]
+    },
+    {
+     "nom": "Les Ebihens",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.6255,
+     "lon": -2.1845,
+     "coord_status": "approx",
+     "autres_noms": "Mouillage des Ebihens (Saint-Jacut-de-la-Mer)",
+     "gemini_id": "fr-bzh-ebihens",
+     "houle_de": [
+      "N",
+      "NE",
+      "S",
+      "NO"
+     ],
+     "abri_de": [
+      "O"
+     ]
+    },
+    {
+     "nom": "Lyvet",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.48939,
+     "lon": -2.00262,
+     "coord_status": "ok",
+     "autres_noms": "Port de Lyvet (La Vicomté-sur-Rance)",
+     "gemini_id": "fr-bzh-lyvet",
+     "nature": "marina"
+    },
+    {
+     "nom": "Anse des Sévignés",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.669,
+     "lon": -2.285,
+     "coord_status": "approx",
+     "autres_noms": "Anse des Sévignés (Fort La Latte)",
+     "gemini_id": "fr-bzh-la-latte",
+     "houle_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "NO"
+     ],
+     "abri_de": [
+      "S",
+      "SO"
+     ]
+    },
+    {
+     "nom": "Gwin Zégal",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.70139,
+     "lon": -2.89626,
+     "coord_status": "ok",
+     "autres_noms": "Port de Gwin Zégal (Plouha)",
+     "gemini_id": "fr-bzh-gwin-zegal",
+     "houle_de": [
+      "N",
+      "E",
+      "NO"
+     ],
+     "abri_de": [
+      "NE",
+      "SE",
+      "S",
+      "SO"
+     ]
+    },
+    {
+     "nom": "Pors-Even",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.8015,
+     "lon": -3.006,
+     "coord_status": "approx",
+     "autres_noms": "Port de Pors-Even (Ploubazlanec)",
+     "gemini_id": "fr-bzh-pors-even",
+     "houle_de": [
+      "NE",
+      "E",
+      "SE"
+     ],
+     "abri_de": [
+      "N",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "La Corderie",
+     "type": "mouillage",
+     "ile": "Île de Bréhat",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.85318,
+     "lon": -3.00209,
+     "coord_status": "ok",
+     "autres_noms": "Port de la Corderie (Bréhat)",
+     "gemini_id": "fr-bzh-corderie",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Les Sept-Îles",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.877,
+     "lon": -3.488,
+     "coord_status": "approx",
+     "autres_noms": "Mouillage des Sept-Îles (Île aux Moines)",
+     "gemini_id": "fr-bzh-sept-iles",
+     "houle_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ],
+     "abri_de": [
+      "NO"
+     ]
+    },
+    {
+     "nom": "Trégastel",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.83309,
+     "lon": -3.51958,
+     "coord_status": "ok",
+     "autres_noms": "Port de Trégastel (Coz-Pors)",
+     "gemini_id": "fr-bzh-tregastel",
+     "houle_de": [
+      "NO"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ]
+    },
+    {
+     "nom": "Île Milliau",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.769,
+     "lon": -3.594,
+     "coord_status": "approx",
+     "autres_noms": "Mouillage de l'île Milliau (Trébeurden)",
+     "gemini_id": "fr-bzh-milliau",
+     "houle_de": [
+      "N",
+      "NO"
+     ],
+     "abri_de": [
+      "E",
+      "S",
+      "SO",
+      "O"
+     ]
+    },
+    {
+     "nom": "Le Yaudet",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.7315,
+     "lon": -3.5335,
+     "coord_status": "approx",
+     "autres_noms": "Mouillages du Yaudet (rivière du Léguer)",
+     "gemini_id": "fr-bzh-le-yaudet",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Térénez",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.6782,
+     "lon": -3.8465,
+     "coord_status": "approx",
+     "autres_noms": "Port de Térénez (Plougasnou)",
+     "gemini_id": "fr-bzh-terenez",
+     "houle_de": [
+      "O",
+      "NO"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S"
+     ]
+    },
+    {
+     "nom": "Île Callot",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.686,
+     "lon": -3.923,
+     "coord_status": "approx",
+     "autres_noms": "Mouillage de l'île Callot (Carantec)",
+     "gemini_id": "fr-bzh-callot",
+     "houle_de": [
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ],
+     "abri_de": [
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Penpoull",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.6835,
+     "lon": -3.967,
+     "coord_status": "approx",
+     "autres_noms": "Port de Penpoull (Saint-Pol-de-Léon)",
+     "gemini_id": "fr-bzh-penpoull",
+     "houle_de": [
+      "E"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Moguériec",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.68908,
+     "lon": -4.07648,
+     "coord_status": "ok",
+     "autres_noms": "Port de Moguériec (Sibiril)",
+     "gemini_id": "fr-bzh-mogueriec",
+     "houle_de": [
+      "N",
+      "NO"
+     ],
+     "abri_de": [
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ]
+    },
+    {
+     "nom": "Paluden",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.58858,
+     "lon": -4.52138,
+     "coord_status": "ok",
+     "autres_noms": "Port de Paluden (Lannilis)",
+     "gemini_id": "fr-bzh-paluden",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Porspaul",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.44367,
+     "lon": -4.77741,
+     "coord_status": "ok",
+     "autres_noms": "Port de Porspaul (Lampaul-Plouarzel)",
+     "gemini_id": "fr-bzh-porspaul",
+     "houle_de": [
+      "SO",
+      "O"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Bertheaume",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.34028,
+     "lon": -4.6979,
+     "coord_status": "approx",
+     "autres_noms": "Anse de Bertheaume (Plougonvelin)",
+     "gemini_id": "fr-bzh-bertheaume",
+     "houle_de": [
+      "E",
+      "SE",
+      "S"
+     ],
+     "abri_de": [
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Le Tinduff",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.33741,
+     "lon": -4.36804,
+     "coord_status": "ok",
+     "autres_noms": "Port du Tinduff (Plougastel-Daoulas)",
+     "gemini_id": "fr-bzh-tinduff",
+     "abri_de": [
+      "N",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Landerneau",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.44495,
+     "lon": -4.27236,
+     "coord_status": "ok",
+     "autres_noms": "Port de Landerneau",
+     "gemini_id": "fr-bzh-landerneau",
+     "nature": "quai"
+    },
+    {
+     "nom": "Port-Launay",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.2152,
+     "lon": -4.0731,
+     "coord_status": "approx",
+     "autres_noms": "Port-Launay (Aulne)",
+     "gemini_id": "fr-bzh-port-launay",
+     "nature": "quai"
+    },
+    {
+     "nom": "Roscanvel",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.31406,
+     "lon": -4.54511,
+     "coord_status": "ok",
+     "autres_noms": "Mouillages de Roscanvel",
+     "gemini_id": "fr-bzh-roscanvel",
+     "houle_de": [
+      "N",
+      "NE",
+      "E"
+     ],
+     "abri_de": [
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Lanvéoc",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.29368,
+     "lon": -4.45785,
+     "coord_status": "ok",
+     "autres_noms": "Mouillages de Lanvéoc",
+     "gemini_id": "fr-bzh-lanveoc",
+     "houle_de": [
+      "N",
+      "NE",
+      "E",
+      "NO"
+     ],
+     "abri_de": [
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ]
+    },
+    {
+     "nom": "Rosmeur",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.09879,
+     "lon": -4.32211,
+     "coord_status": "ok",
+     "autres_noms": "Port du Rosmeur (Douarnenez)",
+     "gemini_id": "fr-bzh-rosmeur",
+     "abri_de": [
+      "N",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Port-Rhu",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.08851,
+     "lon": -4.33268,
+     "coord_status": "ok",
+     "autres_noms": "Port-Rhu (Douarnenez)",
+     "gemini_id": "fr-bzh-port-rhu",
+     "nature": "quai"
+    },
+    {
+     "nom": "Saint-Guénolé",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.81489,
+     "lon": -4.37837,
+     "coord_status": "ok",
+     "autres_noms": "Port de Saint-Guénolé (Penmarc'h)",
+     "gemini_id": "fr-bzh-saint-guenole",
+     "nature": "quai"
+    },
+    {
+     "nom": "Le Guilvinec",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.79652,
+     "lon": -4.27325,
+     "coord_status": "approx",
+     "autres_noms": "Port du Guilvinec",
+     "gemini_id": "fr-bzh-guilvinec",
+     "nature": "quai"
+    },
+    {
+     "nom": "Lesconil",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.79623,
+     "lon": -4.21353,
+     "coord_status": "ok",
+     "autres_noms": "Port de Lesconil (Plobannalec-Lesconil)",
+     "gemini_id": "fr-bzh-lesconil",
+     "nature": "quai"
+    },
+    {
+     "nom": "Île-Tudy",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.8427,
+     "lon": -4.168,
+     "coord_status": "approx",
+     "autres_noms": "Mouillages de l'Île-Tudy",
+     "gemini_id": "fr-bzh-ile-tudy",
+     "houle_de": [
+      "NE",
+      "E",
+      "SE"
+     ],
+     "abri_de": [
+      "N",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Beg-Meil",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.86,
+     "lon": -3.9815,
+     "coord_status": "approx",
+     "autres_noms": "Mouillage de Beg-Meil (Fouesnant)",
+     "gemini_id": "fr-bzh-beg-meil",
+     "houle_de": [
+      "E",
+      "SE"
+     ],
+     "abri_de": [
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Pont-Aven",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.854,
+     "lon": -3.747,
+     "coord_status": "approx",
+     "autres_noms": "Port de Pont-Aven",
+     "gemini_id": "fr-bzh-pont-aven",
+     "nature": "quai"
+    },
+    {
+     "nom": "Penfret",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "Archipel des Glénan",
+     "lat": 47.7195,
+     "lon": -3.959,
+     "coord_status": "approx",
+     "autres_noms": "Mouillage de Penfret (Glénan)",
+     "gemini_id": "fr-bzh-penfret",
+     "houle_de": [
+      "N",
+      "NE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ],
+     "abri_de": [
+      "E",
+      "SE"
+     ]
+    },
+    {
+     "nom": "Guidel",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.7665,
+     "lon": -3.5205,
+     "coord_status": "approx",
+     "autres_noms": "Port de Guidel-Plages (Laïta)",
+     "gemini_id": "fr-bzh-guidel",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Kerroch",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.701,
+     "lon": -3.459,
+     "coord_status": "approx",
+     "autres_noms": "Port de Kerroch (Ploemeur)",
+     "gemini_id": "fr-bzh-kerroch",
+     "houle_de": [
+      "O",
+      "NO"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO"
+     ]
+    },
+    {
+     "nom": "Lomener",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.702,
+     "lon": -3.432,
+     "coord_status": "approx",
+     "autres_noms": "Port de Lomener (Ploemeur)",
+     "gemini_id": "fr-bzh-lomener",
+     "nature": "quai"
+    },
+    {
+     "nom": "Gâvres",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.69077,
+     "lon": -3.35014,
+     "coord_status": "approx",
+     "autres_noms": "Port de Gâvres",
+     "gemini_id": "fr-bzh-gavres",
+     "houle_de": [
+      "E",
+      "SE",
+      "S",
+      "SO"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Hennebont",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.804,
+     "lon": -3.276,
+     "coord_status": "approx",
+     "autres_noms": "Port d'Hennebont (Blavet)",
+     "gemini_id": "fr-bzh-hennebont",
+     "nature": "quai"
+    },
+    {
+     "nom": "Port-Lay",
+     "type": "mouillage",
+     "ile": "Île de Groix",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.64773,
+     "lon": -3.46014,
+     "coord_status": "approx",
+     "autres_noms": "Port-Lay (Groix)",
+     "gemini_id": "fr-bzh-port-lay",
+     "houle_de": [
+      "N",
+      "NE",
+      "E",
+      "NO"
+     ],
+     "abri_de": [
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ]
+    },
+    {
+     "nom": "Portivy",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.5319,
+     "lon": -3.14966,
+     "coord_status": "ok",
+     "autres_noms": "Port de Portivy (Saint-Pierre-Quiberon)",
+     "gemini_id": "fr-bzh-portivy",
+     "houle_de": [
+      "N",
+      "O",
+      "NO"
+     ],
+     "abri_de": [
+      "E",
+      "SE",
+      "S",
+      "SO"
+     ]
+    },
+    {
+     "nom": "Port-Andro",
+     "type": "mouillage",
+     "ile": "Belle-Île-en-Mer",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.3079,
+     "lon": -3.0643,
+     "coord_status": "approx",
+     "autres_noms": "Port-Andro (Belle-Île, Locmaria)",
+     "gemini_id": "fr-bzh-port-andro",
+     "houle_de": [
+      "E",
+      "SE",
+      "S"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Port de la Croix",
+     "type": "mouillage",
+     "ile": "Hoëdic",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.3344,
+     "lon": -2.8761,
+     "coord_status": "approx",
+     "autres_noms": "Port de la Croix (Hoëdic)",
+     "gemini_id": "fr-bzh-hoedic-croix",
+     "houle_de": [
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO"
+     ],
+     "abri_de": [
+      "N",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Port-Anna",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.62396,
+     "lon": -2.77889,
+     "coord_status": "ok",
+     "autres_noms": "Port-Anna (Séné)",
+     "gemini_id": "fr-bzh-port-anna",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Port-Navalo",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.55017,
+     "lon": -2.91318,
+     "coord_status": "approx",
+     "autres_noms": "Port-Navalo (Arzon)",
+     "gemini_id": "fr-bzh-port-navalo",
+     "houle_de": [
+      "O",
+      "NO"
+     ],
+     "abri_de": [
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO"
+     ]
+    },
+    {
+     "nom": "Larmor-Baden",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.586,
+     "lon": -2.895,
+     "coord_status": "approx",
+     "autres_noms": "Port de Larmor-Baden",
+     "gemini_id": "fr-bzh-larmor-baden",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Arradon",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.61555,
+     "lon": -2.82897,
+     "coord_status": "approx",
+     "autres_noms": "Port d'Arradon",
+     "gemini_id": "fr-bzh-arradon",
+     "abri_de": [
+      "N",
+      "NE",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Le Logeo",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.54723,
+     "lon": -2.846,
+     "coord_status": "ok",
+     "autres_noms": "Port du Logeo (Sarzeau)",
+     "gemini_id": "fr-bzh-logeo",
+     "houle_de": [
+      "NE"
+     ],
+     "abri_de": [
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ]
+    },
+    {
+     "nom": "Kerners",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.56801,
+     "lon": -2.88549,
+     "coord_status": "approx",
+     "autres_noms": "Anse de Kerners (Arzon)",
+     "gemini_id": "fr-bzh-kerners",
+     "houle_de": [
+      "NE"
+     ],
+     "abri_de": [
+      "S",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Port-aux-Moines",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.49216,
+     "lon": -2.83298,
+     "coord_status": "ok",
+     "autres_noms": "Port-aux-Moines (Saint-Gildas-de-Rhuys)",
+     "gemini_id": "fr-bzh-port-aux-moines",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Tréhiguier",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.49755,
+     "lon": -2.43546,
+     "coord_status": "approx",
+     "autres_noms": "Port de Tréhiguier (Pénestin)",
+     "gemini_id": "fr-bzh-trehiguier",
+     "houle_de": [
+      "O"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "SE",
+      "S",
+      "SO",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Foleux",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.57624,
+     "lon": -2.28421,
+     "coord_status": "ok",
+     "autres_noms": "Port de Foleux (Vilaine)",
+     "gemini_id": "fr-bzh-foleux",
+     "nature": "marina"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Pays de la Loire",
+    "pays": "FR"
+   },
+   "places": [
+    {
+     "nom": "Mesquer",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Pays de la Loire",
+     "archipel": "",
+     "lat": 47.41828,
+     "lon": -2.46512,
+     "coord_status": "ok",
+     "autres_noms": "Port de Merquel (Mesquer)",
+     "gemini_id": "fr-bzh-mesquer",
+     "abri_de": [
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Piriac-sur-Mer",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Pays de la Loire",
+     "archipel": "",
+     "lat": 47.38241,
+     "lon": -2.54397,
+     "coord_status": "ok",
+     "autres_noms": "Port de Piriac-sur-Mer",
+     "gemini_id": "fr-bzh-piriac",
+     "nature": "marina"
+    },
+    {
+     "nom": "La Turballe",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Pays de la Loire",
+     "archipel": "",
+     "lat": 47.34555,
+     "lon": -2.51228,
+     "coord_status": "ok",
+     "autres_noms": "Port de La Turballe",
+     "gemini_id": "fr-bzh-la-turballe",
+     "nature": "marina"
+    },
+    {
+     "nom": "Le Croisic",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Pays de la Loire",
+     "archipel": "",
+     "lat": 47.29293,
+     "lon": -2.50818,
+     "coord_status": "approx",
+     "autres_noms": "Port du Croisic",
+     "gemini_id": "fr-bzh-le-croisic",
+     "nature": "quai"
+    },
+    {
+     "nom": "La Baule - Le Pouliguen",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Pays de la Loire",
+     "archipel": "",
+     "lat": 47.27606,
+     "lon": -2.4268,
+     "coord_status": "approx",
+     "autres_noms": "Port de La Baule - Le Pouliguen",
+     "gemini_id": "fr-bzh-la-baule",
+     "nature": "marina"
+    },
+    {
+     "nom": "Pornichet",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Pays de la Loire",
+     "archipel": "",
+     "lat": 47.25748,
+     "lon": -2.3489,
+     "coord_status": "ok",
+     "autres_noms": "Port de Pornichet",
+     "gemini_id": "fr-bzh-pornichet",
+     "nature": "marina"
+    },
+    {
+     "nom": "Saint-Nazaire",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Pays de la Loire",
+     "archipel": "",
+     "lat": 47.27079,
+     "lon": -2.20304,
+     "coord_status": "approx",
+     "autres_noms": "Port de Saint-Nazaire",
+     "gemini_id": "fr-bzh-saint-nazaire",
+     "nature": "quai"
+    },
+    {
+     "nom": "Toul-Ru",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Pays de la Loire",
+     "archipel": "",
+     "lat": 47.41384,
+     "lon": -2.48148,
+     "coord_status": "ok",
+     "autres_noms": "Mouillage du Toul-Ru (Quimiac, Mesquer)",
+     "gemini_id": "fr-bzh-toul-ru",
+     "houle_de": [
+      "N",
+      "O",
+      "NO"
+     ],
+     "abri_de": [
+      "E",
+      "SE",
+      "S",
+      "SO"
+     ]
+    }
+   ]
+  }
+ ],
+ "_note": "Converti des fichiers GeoJSON Gemini du fondateur par etl/gemini_geojson.py : bretagne.geojson."
+}
