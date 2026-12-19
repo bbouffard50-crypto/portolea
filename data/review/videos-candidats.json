@@ -4469,66 +4469,171 @@
    }
   ]
  },
- "mediterranee-guides/osm-hr/ACI Marina Rab": {
-  "fiche": "croatie-comitat-de-primorje-gorski-kotar-aci-marina-rab",
-  "nom": "ACI Marina Rab",
+ "mediterranee-guides/osm-hr/Marina Zadar": {
+  "fiche": "croatie-dalmatie-du-nord-marina-zadar",
+  "nom": "Marina Zadar",
   "videos": [
    {
-    "id": "Xi8Wk_PEmEg",
+    "id": "eNIYeNhaOp4",
     "format": "video",
-    "titre": "ACI MARINAS SUPETARSKA DRAGA I RAB",
+    "titre": "24 Hours in Zadar, Croatia: The Ultimate Walking Tour (4K)",
     "langue": "en",
-    "chaine": "ACI Marinas",
-    "date": "2024-03-13",
-    "duree": 64
+    "chaine": "Autour du monde (Voyages)",
+    "date": "2026-12-17",
+    "duree": 1246
+   },
+   {
+    "id": "36I4cQh0qzI",
+    "format": "video",
+    "titre": "Oubliez Dubrovnik : ZADAR est le vrai joyau de la Croatie !",
+    "langue": "fr",
+    "chaine": "Autour du monde (Voyages)",
+    "date": "2026-12-13",
+    "duree": 1259
+   },
+   {
+    "id": "DOFJSn80wC4",
+    "format": "short",
+    "titre": "TOP Strände in Kroatien  #InsightsKroatien #istrien #travel #Zadar #kroatienreisen #dalmatien #KRK",
+    "langue": "de",
+    "chaine": "KroatienJuwelen ",
+    "date": "2024-08-29",
+    "duree": 60
+   }
+  ]
+ },
+ "mediterranee-guides/osm-hr/ACI marina Pomer": {
+  "fiche": "croatie-istrie-aci-marina-pomer",
+  "nom": "ACI marina Pomer",
+  "videos": [
+   {
+    "id": "SZZzTqmUSss",
+    "format": "short",
+    "titre": "ACI Marina Pomer Advantages | The Perfect Base for Your Sailing Holiday",
+    "langue": "en",
+    "chaine": "VitoNautika",
+    "date": "2026-09-02",
+    "duree": 36
+   }
+  ]
+ },
+ "mediterranee-guides/osm-hr/ACI Marina Pula": {
+  "fiche": "croatie-istrie-aci-marina-pula",
+  "nom": "ACI Marina Pula",
+  "videos": [
+   {
+    "id": "UhRxbwT8uII",
+    "format": "short",
+    "titre": "ACI Marina - Pula - Istria - Croatia",
+    "langue": "hr",
+    "chaine": "Travel, travel, travel",
+    "date": "2026-04-12",
+    "duree": 21
+   },
+   {
+    "id": "Fdc19DYmLrs",
+    "format": "video",
+    "titre": "ACI Marina Pula Dockside Tour ⚓️ | Roman Arena Views, Facilities & Slip Prices",
+    "langue": "en",
+    "chaine": "Petar Stipanovic",
+    "date": "2025-06-10",
+    "duree": 134
+   }
+  ]
+ },
+ "mediterranee-guides/osm-hr/ACI Marina Umag": {
+  "fiche": "croatie-istrie-aci-marina-umag",
+  "nom": "ACI Marina Umag",
+  "videos": [
+   {
+    "id": "EpKa_H-ass4",
+    "format": "video",
+    "titre": "Real time full 3D (Insta360 X3) dinghy ride from ACI Marina Umag through bay to Umag centre",
+    "langue": "en",
+    "chaine": "SV LIMA",
+    "date": "2023-05-02",
+    "duree": 456
+   }
+  ]
+ },
+ "mediterranee-guides/osm-hr/Marina Vrsar": {
+  "fiche": "croatie-istrie-marina-vrsar",
+  "nom": "Marina Vrsar",
+  "videos": [
+   {
+    "id": "rmfEowa6O-E",
+    "format": "video",
+    "titre": "Vrsar 🏖️ 2026 🇭🇷 Croatia ☀️",
+    "langue": "en",
+    "chaine": "MBX Video",
+    "date": "2026-07-04",
+    "duree": 343
+   },
+   {
+    "id": "oYVKtMOAAA8",
+    "format": "video",
+    "titre": "Vrsar , Croatia 2026 🇭🇷  Discover a great summer destination",
+    "langue": "en",
+    "chaine": "Trippo",
+    "date": "2026-05-21",
+    "duree": 494
+   },
+   {
+    "id": "PIKpa0IGdbM",
+    "format": "video",
+    "titre": "🌊 Vrsar Walking Tour | Hidden Gem of Istria’s Coast 🇭🇷✨",
+    "langue": "en",
+    "chaine": "Hrisi&Sami walking tour videos EN",
+    "date": "2026-04-14",
+    "duree": 1089
+   }
+  ]
+ },
+ "mediterranee-guides/osm-hr/Rovinj - Južna luka": {
+  "fiche": "croatie-istrie-rovinj-juzna-luka",
+  "nom": "Rovinj - Južna luka",
+  "videos": [
+   {
+    "id": "ql5wwquqrM0",
+    "format": "video",
+    "titre": "Rovinj-južna luka, Istra (Hrvaška iz zraka)",
+    "langue": "en",
+    "chaine": "eNavtika Si",
+    "date": "2024-06-19",
+    "duree": 236
    }
   ]
  },
  "mediterranee-guides/osm-hr/Marina Punat": {
-  "fiche": "croatie-comitat-de-primorje-gorski-kotar-marina-punat",
+  "fiche": "croatie-kvarner-marina-punat",
   "nom": "Marina Punat",
   "videos": [
    {
-    "id": "9I91u1Dz7l8",
-    "format": "short",
-    "titre": "Punat, otok Krk Primorsko-goranska Hrvatska",
+    "id": "qendPYD_PFs",
+    "format": "video",
+    "titre": "Segeltörn Kroatien Kvarner Bucht 7 Tage segeln ab/an Krk (Punat) mit Kanal/Brücke Osor",
+    "langue": "de",
+    "chaine": "Haus und Raus",
+    "date": "2026-09-06",
+    "duree": 931
+   },
+   {
+    "id": "X676XA_oyMs",
+    "format": "video",
+    "titre": "Punat beach KRK Croatia 4k ",
     "langue": "hr",
-    "chaine": "robert89HR",
-    "date": "2023-09-23",
-    "duree": 32
-   }
-  ]
- },
- "mediterranee-guides/osm-hr/Marina Zadar": {
-  "fiche": "croatie-comitat-de-zadar-marina-zadar",
-  "nom": "Marina Zadar",
-  "videos": [
-   {
-    "id": "yFT-YI-rSr4",
-    "format": "video",
-    "titre": "A Day in Zadar Croatia from the Cruise Port",
-    "langue": "en",
-    "chaine": "Big Game Al",
-    "date": "2026-05-30",
-    "duree": 906
+    "chaine": "The Adventurous Lion",
+    "date": "2026-07-08",
+    "duree": 297
    },
    {
-    "id": "lVofHAhZNRk",
-    "format": "short",
-    "titre": "Zadar #marina #pier #walk around the #oldtown #Croatia #pov #Zara #Jadera #Dalmatia #riva",
-    "langue": "en",
-    "chaine": "Gems From Tours",
-    "date": "2025-11-26",
-    "duree": 22
-   },
-   {
-    "id": "UldtAp-JZ3Q",
+    "id": "ax6cumlTzVM",
     "format": "video",
-    "titre": "Morning Drive Through Zadar Bay, Croatia 🇭🇷 | Scenic Waterfront Views (4K)",
-    "langue": "en",
-    "chaine": "Travelling Monkey",
-    "date": "2025-09-04",
-    "duree": 541
+    "titre": "Peaceful coastal walk in Punat Krk island before tourist season ",
+    "langue": "hr",
+    "chaine": "Walk with me Adriatic",
+    "date": "2026-04-15",
+    "duree": 636
    }
   ]
  },
@@ -8312,6 +8417,252 @@
    }
   ]
  },
+ "pacifique-guides/osm-us/Honokōhau Small Boat Harbor": {
+  "fiche": "etats-unis-hawai-honokohau-small-boat-harbor",
+  "nom": "Honokōhau Small Boat Harbor",
+  "videos": [
+   {
+    "id": "4sVjV20Fiig",
+    "format": "video",
+    "titre": "Honokohau Small Boat Harbor #harbor #hawaii  #boat #short",
+    "langue": "fi",
+    "chaine": "jovz🌺",
+    "date": "2026-10-06",
+    "duree": 63
+   },
+   {
+    "id": "cfxTzY4id0o",
+    "format": "short",
+    "titre": "DLNR advises ocean users to keep distance from Honokohau Small Boat Harbor monk seal",
+    "langue": "en",
+    "chaine": "Island News",
+    "date": "2024-11-26",
+    "duree": 30
+   },
+   {
+    "id": "2OfF6OTjGT4",
+    "format": "short",
+    "titre": "Divers complete massive coral recovery project in Honokohau Small Boat Harbor",
+    "langue": "en",
+    "chaine": "KHON2 News",
+    "date": "2024-11-19",
+    "duree": 44
+   }
+  ]
+ },
+ "pacifique-guides/osm-us/Lahaina Harbor": {
+  "fiche": "etats-unis-hawai-lahaina-harbor",
+  "nom": "Lahaina Harbor",
+  "videos": [
+   {
+    "id": "R2oAyH9N1lM",
+    "format": "video",
+    "titre": "Lahaina Maui: Front Street, Fleetwood's, & the new ʻUlu o Lele Marketplace in #lahaina",
+    "langue": "en",
+    "chaine": "Hawaii Walking Tours",
+    "date": "2026-12-10",
+    "duree": 133
+   },
+   {
+    "id": "ynvn7A7f-48",
+    "format": "video",
+    "titre": "Lahaina Maui Update: What's Open and What Visitors Should Know Before Visiting",
+    "langue": "en",
+    "chaine": "Hawaii Walking Tours",
+    "date": "2026-12-05",
+    "duree": 486
+   },
+   {
+    "id": "g2fUDU0cIj8",
+    "format": "video",
+    "titre": "Drone Video: Front Street and Lahaina Harbor  - September  2026 -  4K",
+    "langue": "en",
+    "chaine": "Living in Paradise",
+    "date": "2026-09-06",
+    "duree": 203
+   }
+  ]
+ },
+ "pacifique-guides/osm-us/Maalaea Harbor": {
+  "fiche": "etats-unis-hawai-maalaea-harbor",
+  "nom": "Maalaea Harbor",
+  "videos": [
+   {
+    "id": "719hjh-zarA",
+    "format": "video",
+    "titre": "Maui boaters call for more security after Maalaea Harbor burglaries",
+    "langue": "en",
+    "chaine": "Hawaii News Now",
+    "date": "2026-08-26",
+    "duree": 140
+   },
+   {
+    "id": "kpXr565gu_k",
+    "format": "video",
+    "titre": "Maui Harbor Shops Update, Maalaea Harbor Update, Stores Mostly Open March 21 Maui Wailuku Flooding",
+    "langue": "en",
+    "chaine": "Malihini on Maui - TheTravelBugBite",
+    "date": "2026-03-22",
+    "duree": 198
+   },
+   {
+    "id": "laXEm-SuYoc",
+    "format": "video",
+    "titre": "Maalaea Harbor | Maui-Hawaii: 3/4/26",
+    "langue": "en",
+    "chaine": "Jermer's  SaltH²O",
+    "date": "2026-03-06",
+    "duree": 187
+   }
+  ]
+ },
+ "pacifique-guides/osm-us/Makani Kai": {
+  "fiche": "etats-unis-hawai-makani-kai",
+  "nom": "Makani Kai",
+  "videos": [
+   {
+    "id": "9s1FBuf0D7E",
+    "format": "short",
+    "titre": "Kai Makani Kihei Hawaii",
+    "langue": "en",
+    "chaine": "Co-Ownership with Cohana Homes",
+    "date": "2026-06-05",
+    "duree": 36
+   },
+   {
+    "id": "Sa9feVVxBtE",
+    "format": "video",
+    "titre": "Makani Kai Marina #65",
+    "langue": "en",
+    "chaine": "Aloha Hawaii",
+    "date": "2026-05-05",
+    "duree": 172
+   },
+   {
+    "id": "WWj_dBrzmQw",
+    "format": "video",
+    "titre": "Makani A Kai A6 | Ma'alaea | Maui | Hawai'i",
+    "langue": "en",
+    "chaine": "I Go Maui Vacation Rentals",
+    "date": "2026-03-20",
+    "duree": 275
+   }
+  ]
+ },
+ "pacifique-guides/osm-us/Manele Harbor": {
+  "fiche": "etats-unis-hawai-manele-harbor",
+  "nom": "Manele Harbor",
+  "videos": [
+   {
+    "id": "CN96pZiDPoQ",
+    "format": "short",
+    "titre": "Arrived to Maalaia(Maui) from Manele (Lanai)",
+    "langue": "en",
+    "chaine": "Felicia Constantinescu",
+    "date": "2026-12-14",
+    "duree": 40
+   },
+   {
+    "id": "_7hr3E3ECWY",
+    "format": "video",
+    "titre": "LANAI HARBOR Hawaii Manele Travel Tour Review ",
+    "langue": "en",
+    "chaine": "Destination Awaits ",
+    "date": "2026-05-31",
+    "duree": 127
+   },
+   {
+    "id": "b-3GUp_HvYI",
+    "format": "short",
+    "titre": "Manele Harbor Lanai Hawaii",
+    "langue": "en",
+    "chaine": "Destination Awaits ",
+    "date": "2026-05-31",
+    "duree": 30
+   }
+  ]
+ },
+ "pacifique-guides/osm-us/Nawiliwili Small Boat Harbor": {
+  "fiche": "etats-unis-hawai-nawiliwili-small-boat-harbor",
+  "nom": "Nawiliwili Small Boat Harbor",
+  "videos": [
+   {
+    "id": "YM17wGezqbw",
+    "format": "video",
+    "titre": "Kauai Sea Scouts: New Boat Open House, April 25th from 4PM to 6PM at Nawiliwili Small Boat Harbor.",
+    "langue": "en",
+    "chaine": "Cruising with Decisive",
+    "date": "2026-04-16",
+    "duree": 81
+   }
+  ]
+ },
+ "pacifique-guides/osm-us/Wailua Marina": {
+  "fiche": "etats-unis-hawai-wailua-marina",
+  "nom": "Wailua Marina",
+  "videos": [
+   {
+    "id": "L0ytRx5T5_c",
+    "format": "short",
+    "titre": "Hilton Garden inn #kauai #hawaii #wailua good rate, great location, easy access to #lydgatebeach",
+    "langue": "th",
+    "chaine": "Enchanted Tales By Jane",
+    "date": "2026-08-11",
+    "duree": 15
+   },
+   {
+    "id": "0k-1Art2veI",
+    "format": "short",
+    "titre": "6/18/26 Kitchens To Marine Camp Walk #hawaii #kauai #wailua",
+    "langue": "en",
+    "chaine": "Mango RC",
+    "date": "2026-06-19",
+    "duree": 37
+   },
+   {
+    "id": "drtuJYUV_O4",
+    "format": "video",
+    "titre": "Famed Wailua river barge partially sunken at slip",
+    "langue": "en",
+    "chaine": "Hawaii News Now",
+    "date": "2025-08-27",
+    "duree": 137
+   }
+  ]
+ },
+ "pacifique-guides/hawai/Hanalei Bay": {
+  "fiche": "etats-unis-kauai-hanalei-bay",
+  "nom": "Hanalei Bay",
+  "videos": [
+   {
+    "id": "7psIXdPnY1w",
+    "format": "video",
+    "titre": "A Peek at 1 Hotel Hanalei Bay | Our Kauai Honeymoon",
+    "langue": "en",
+    "chaine": "Bella Camerino",
+    "date": "2026-08-12",
+    "duree": 153
+   },
+   {
+    "id": "3Pymz1eZor4",
+    "format": "video",
+    "titre": "Hanalei, Hawaii 🌺 Paradise on Kauai's North Shore | Relaxing Travel Video",
+    "langue": "en",
+    "chaine": "Herr Translator: Explore and Inspire",
+    "date": "2026-07-09",
+    "duree": 303
+   },
+   {
+    "id": "nwZmQT1sAP8",
+    "format": "video",
+    "titre": "KAUAI HAWAII vlog | napali coast, hanalei bay, waterfalls, hiking & more!",
+    "langue": "en",
+    "chaine": "Travel With Z",
+    "date": "2026-06-07",
+    "duree": 1848
+   }
+  ]
+ },
  "caraibes-gps/1.03/Crandon Marina": {
   "fiche": "etats-unis-key-biscayne-crandon-marina",
   "nom": "Crandon Marina",
@@ -8957,6 +9308,39 @@
    }
   ]
  },
+ "pacifique-guides/hawai/Ala Wai Boat Harbor": {
+  "fiche": "etats-unis-oahu-ala-wai-boat-harbor",
+  "nom": "Ala Wai Boat Harbor",
+  "videos": [
+   {
+    "id": "Z9wbzPC5pB0",
+    "format": "short",
+    "titre": "State works to contain fuel leak, remove sunken boat at Ala Wai harbor",
+    "langue": "en",
+    "chaine": "Hawaii News Now",
+    "date": "2026-12-16",
+    "duree": 24
+   },
+   {
+    "id": "C5JdGG_1dGk",
+    "format": "video",
+    "titre": "Ala Wai Boat Harbor users challenge parking rules, towing, signage",
+    "langue": "en",
+    "chaine": "Hawaii News Now",
+    "date": "2026-07-11",
+    "duree": 142
+   },
+   {
+    "id": "HiKPNkNbGFw",
+    "format": "short",
+    "titre": "Ala Wai Boat Harbor | Oahu, Hawaii",
+    "langue": "en",
+    "chaine": "ALOHAWALKS",
+    "date": "2026-05-01",
+    "duree": 39
+   }
+  ]
+ },
  "caraibes-gps/1.05/Marine Stadium Basin": {
   "fiche": "etats-unis-virginia-key-marine-stadium-basin",
   "nom": "Marine Stadium Basin",
@@ -9077,6 +9461,1422 @@
     "chaine": "KANDYMANBK",
     "date": "2026-07-24",
     "duree": 59
+   }
+  ]
+ },
+ "pacifique-guides/osm-fj/Blue Lagoon": {
+  "fiche": "fidji-blue-lagoon",
+  "nom": "Blue Lagoon",
+  "videos": [
+   {
+    "id": "QKTV_YzK_Lc",
+    "format": "short",
+    "titre": "PART 37 | Staying at Blue Lagoon🥥🐠🪸",
+    "langue": "en",
+    "chaine": "Olivia Dexter",
+    "date": "2026-10-28",
+    "duree": 28
+   },
+   {
+    "id": "3LR9bqze7zw",
+    "format": "video",
+    "titre": "7 Night Fiji Islands Cruise with Blue Lagoon Cruises",
+    "langue": "en",
+    "chaine": "We Like To Cruise and Travel",
+    "date": "2026-04-13",
+    "duree": 2346
+   },
+   {
+    "id": "aqCsPrX61-E",
+    "format": "video",
+    "titre": "Fiji Like You've Never Seen: 4 days at Blue Lagoon Resort",
+    "langue": "en",
+    "chaine": "Shabs ",
+    "date": "2026-03-22",
+    "duree": 1501
+   }
+  ]
+ },
+ "pacifique-guides/osm-fj/Koro Sun Marina": {
+  "fiche": "fidji-koro-sun-marina",
+  "nom": "Koro Sun Marina",
+  "videos": [
+   {
+    "id": "aiCeNzWIhxE",
+    "format": "video",
+    "titre": "Koro Sun Resort | Full Review",
+    "langue": "en",
+    "chaine": "The Adventure Buddies",
+    "date": "2026-01-07",
+    "duree": 434
+   },
+   {
+    "id": "9D93dxSYTdQ",
+    "format": "video",
+    "titre": "Koro Sun Resort and Rainforest Spa, Savusavu, Fiji | Travel With Yogeshwari",
+    "langue": "en",
+    "chaine": "Travel With Yogeshwari",
+    "date": "2025-09-10",
+    "duree": 232
+   },
+   {
+    "id": "MXSDMDsotpc",
+    "format": "video",
+    "titre": "Koro Sun Resort, Savusavu, Fiji | Travel With Yogeshwari",
+    "langue": "en",
+    "chaine": "Travel With Yogeshwari",
+    "date": "2025-08-29",
+    "duree": 152
+   }
+  ]
+ },
+ "pacifique-guides/fidji/Musket Cove": {
+  "fiche": "fidji-malolo-lailai-musket-cove",
+  "nom": "Musket Cove",
+  "videos": [
+   {
+    "id": "Io-CbvNYH6E",
+    "format": "video",
+    "titre": "Musket Cove Island Resort Fiji Review: Honest Guide to Rooms, Beach, Island Bar & Family Stays 2026",
+    "langue": "en",
+    "chaine": "TripTalesToday",
+    "date": "2026-08-15",
+    "duree": 901
+   },
+   {
+    "id": "1wGtBj0ZZ8M",
+    "format": "short",
+    "titre": "Underway from Vuda Marina, Viti Levu/ Fiji to Musket Cove , Malolo-LaiLai Islands",
+    "langue": "en",
+    "chaine": "Captain Andrea",
+    "date": "2026-07-22",
+    "duree": 59
+   },
+   {
+    "id": "1-4fzeROH5w",
+    "format": "video",
+    "titre": "Day 2753 USA Diary – Musket Cove Island Resort & Marina auf Malolo Lailai ein wenig erkundet",
+    "langue": "de",
+    "chaine": "Ben German USA",
+    "date": "2026-07-13",
+    "duree": 1947
+   }
+  ]
+ },
+ "pacifique-guides/osm-fj/Natewa Bay Marina": {
+  "fiche": "fidji-natewa-bay-marina",
+  "nom": "Natewa Bay Marina",
+  "videos": [
+   {
+    "id": "7rLS2VGn1Ys",
+    "format": "video",
+    "titre": "Savusavu Back Roads and Natewa Bay",
+    "langue": "en",
+    "chaine": "Paris2Tokyo",
+    "date": "2026-09-27",
+    "duree": 580
+   },
+   {
+    "id": "X8QUtoC6dLQ",
+    "format": "video",
+    "titre": "Natewa Bay Resort, Natewa Bay, Vanua Levu, Fiji",
+    "langue": "en",
+    "chaine": "New Zealand Sotheby's International Realty",
+    "date": "2024-10-14",
+    "duree": 91
+   },
+   {
+    "id": "n9AIjEeL4sw",
+    "format": "video",
+    "titre": "Diving \"The Zoo\" Natewa Bay with Ocean Ventures Fiji    4K",
+    "langue": "en",
+    "chaine": "Jared Firestone",
+    "date": "2024-02-05",
+    "duree": 1343
+   }
+  ]
+ },
+ "pacifique-guides/osm-fj/Suva Yacht Club": {
+  "fiche": "fidji-suva-yacht-club",
+  "nom": "Suva Yacht Club",
+  "videos": [
+   {
+    "id": "sZLgMgoSKKw",
+    "format": "video",
+    "titre": "85) Our first week in Fiji, Suva and beyond ",
+    "langue": "en",
+    "chaine": "Sailing adventures of Rosita",
+    "date": "2026-09-27",
+    "duree": 134
+   },
+   {
+    "id": "Lf2cBCv60Qs",
+    "format": "video",
+    "titre": "FIJI MUSEUM Walk Through Tour -- Thurston Gardens Suva, Fiji 🇫🇯",
+    "langue": "en",
+    "chaine": "MayandJC",
+    "date": "2026-08-03",
+    "duree": 431
+   },
+   {
+    "id": "aONlUGiGKnc",
+    "format": "video",
+    "titre": "ROYAL SUVA YACHT CLUB #diversidades #velejar #sailing #pacific #fiji",
+    "langue": "pt",
+    "chaine": "François Starita Tupinui ",
+    "date": "2025-08-26",
+    "duree": 61
+   }
+  ]
+ },
+ "pacifique-guides/osm-fj/The Marina Naisoso": {
+  "fiche": "fidji-the-marina-naisoso",
+  "nom": "The Marina Naisoso",
+  "videos": [
+   {
+    "id": "Yobq1oK_nJM",
+    "format": "video",
+    "titre": "What's on Naisoso Island (Fiji)",
+    "langue": "id",
+    "chaine": "small step walking tour",
+    "date": "2025-05-24",
+    "duree": 773
+   },
+   {
+    "id": "fwqVbTf2mzU",
+    "format": "video",
+    "titre": "TOES IN THE SAND, COLD DRINK IN HAND: BEACHFRONT LAND AVAILABLE ON NAISOSO ISLAND (FIJI)",
+    "langue": "en",
+    "chaine": "Professionals FIJI Real Estate agency",
+    "date": "2023-04-29",
+    "duree": 309
+   }
+  ]
+ },
+ "pacifique-guides/fidji/Savusavu": {
+  "fiche": "fidji-vanua-levu-savusavu",
+  "nom": "Savusavu",
+  "videos": [
+   {
+    "id": "kqiRgM0aQHo",
+    "format": "video",
+    "titre": "Labasa to Savusavu Road Trip: Hot Springs & Town Tour",
+    "langue": "hi",
+    "chaine": "Moments2MilesRR",
+    "date": "2026-10-06",
+    "duree": 1512
+   },
+   {
+    "id": "S8bwJbb5qJw",
+    "format": "video",
+    "titre": "Savusavu Market Seafood Haul With Talei | Fresh Feeds",
+    "langue": "en",
+    "chaine": "TheCoconetTV",
+    "date": "2026-10-04",
+    "duree": 164
+   },
+   {
+    "id": "H1OOBTU3paw",
+    "format": "video",
+    "titre": "Vanua Levu Fiji Travel Guide 2026 | Savusavu, Labasa & Remote Fiji",
+    "langue": "en",
+    "chaine": "Fiji Journal",
+    "date": "2026-10-01",
+    "duree": 330
+   }
+  ]
+ },
+ "pacifique-guides/fidji/Port Denarau": {
+  "fiche": "fidji-viti-levu-port-denarau",
+  "nom": "Port Denarau",
+  "videos": [
+   {
+    "id": "PmwpLq0w4xo",
+    "format": "video",
+    "titre": "Denarau Island Fiji Travel Guide: Where to Stay & What to Expect",
+    "langue": "en",
+    "chaine": "Fiji Journal",
+    "date": "2026-09-15",
+    "duree": 329
+   },
+   {
+    "id": "DdtMNDyc9uM",
+    "format": "video",
+    "titre": "Getting Around Denarau Island 2026–27 | Airport, Bula Bus, Taxis & Port Denarau",
+    "langue": "en",
+    "chaine": "Fiji Journal",
+    "date": "2026-09-09",
+    "duree": 249
+   },
+   {
+    "id": "B9pnhfK68q8",
+    "format": "video",
+    "titre": "Fiji's Hidden Gem: Port Denarau Marina Walking Tour",
+    "langue": "en",
+    "chaine": "Aeros Explores",
+    "date": "2026-06-27",
+    "duree": 1212
+   }
+  ]
+ },
+ "pacifique-guides/osm-fj/Vuda Marina": {
+  "fiche": "fidji-vuda-marina",
+  "nom": "Vuda Marina",
+  "videos": [
+   {
+    "id": "jOExqXGsOoI",
+    "format": "short",
+    "titre": "Discover Denarau & Vuda, Fiji 🇫🇯 | Resorts, Marinas & Coastal Beauty",
+    "langue": "en",
+    "chaine": "Road Trip Horizon",
+    "date": "2026-12-03",
+    "duree": 33
+   },
+   {
+    "id": "iz_FUo5T4Hg",
+    "format": "video",
+    "titre": "Vuda Marina Fiji 2026",
+    "langue": "en",
+    "chaine": "The Pirates Journey",
+    "date": "2026-06-05",
+    "duree": 443
+   },
+   {
+    "id": "AMHObazv2Mw",
+    "format": "video",
+    "titre": "Vuda Marina, Fiji #fiji  #island #travel  #travelvlog  #tour #youtubeshorts #shorts",
+    "langue": "bn",
+    "chaine": "FLY_First Love Yourself",
+    "date": "2026-04-20",
+    "duree": 61
+   }
+  ]
+ },
+ "atlantique-guides/bretagne/Glénan": {
+  "fiche": "france-archipel-des-glenan-glenan",
+  "nom": "Glénan",
+  "videos": [
+   {
+    "id": "aZXe21p6228",
+    "format": "short",
+    "titre": "La sable blanc des Glénan",
+    "langue": "fr",
+    "chaine": "Esprit Découverte",
+    "date": "2026-10-24",
+    "duree": 20
+   },
+   {
+    "id": "1Fa9uKFw_po",
+    "format": "video",
+    "titre": "Pêche au bar en Bretagne : reportage dans l'archipel mythique des Glénan",
+    "langue": "fr",
+    "chaine": "Actu",
+    "date": "2026-05-20",
+    "duree": 66
+   },
+   {
+    "id": "NgSzQg4pVeM",
+    "format": "video",
+    "titre": "Archipel des Glénan, Île Saint Nicolas, merveille de Bretagne",
+    "langue": "fr",
+    "chaine": "Claudine Le Barbier, la nature et moi 🍄",
+    "date": "2025-11-07",
+    "duree": 565
+   }
+  ]
+ },
+ "atlantique-guides/bretagne/Penfret": {
+  "fiche": "france-archipel-des-glenan-penfret",
+  "nom": "Penfret",
+  "videos": [
+   {
+    "id": "oyCkdacYmHs",
+    "format": "video",
+    "titre": "Iles: Archipel des Glénan Penfret et Cigogne",
+    "langue": "fr",
+    "chaine": "andré- ESPERN vidéo et film de Bretagne",
+    "date": "2026-09-11",
+    "duree": 114
+   },
+   {
+    "id": "8vfavkPxtV8",
+    "format": "video",
+    "titre": "006 - Arrivée sur les Glénans à la voile depuis Lorient - Découverte de l'Ile de Penfret",
+    "langue": "fr",
+    "chaine": "Ardoukoba_Ovni400",
+    "date": "2024-05-13",
+    "duree": 455
+   },
+   {
+    "id": "J_Iejkjpc_U",
+    "format": "video",
+    "titre": "Trek kayak et bivouac dans l'Archipel des Glénan (Ile Penfret)",
+    "langue": "fr",
+    "chaine": "SKR |Kayak&Drone",
+    "date": "2023-04-03",
+    "duree": 1702
+   }
+  ]
+ },
+ "atlantique-guides/bretagne/Le Palais": {
+  "fiche": "france-belle-ile-en-mer-le-palais",
+  "nom": "Le Palais",
+  "videos": [
+   {
+    "id": "nahxsl31074",
+    "format": "video",
+    "titre": "Belle-Île-en-Mer 2025 - La traversée de Quiberon à Le Palais",
+    "langue": "fr",
+    "chaine": "L’embastillé",
+    "date": "2026-11-11",
+    "duree": 101
+   },
+   {
+    "id": "NF6vedm7j98",
+    "format": "video",
+    "titre": "BELLE-ÎLE-EN-MER 🇫🇷 | Les secrets des remparts de Le Palais | Belle-Île Télévision TVBI",
+    "langue": "fr",
+    "chaine": "BELLE-ÎLE Télévision TVBI",
+    "date": "2026-04-25",
+    "duree": 270
+   },
+   {
+    "id": "-cO2Gs3j1-w",
+    "format": "video",
+    "titre": "BELLE-ÎLE-EN-MER 🇫🇷 | Les secrets de l'Église Saint-Géran de Le Palais | Belle-Île Télévision TVBI",
+    "langue": "fr",
+    "chaine": "BELLE-ÎLE Télévision TVBI",
+    "date": "2026-04-22",
+    "duree": 187
+   }
+  ]
+ },
+ "atlantique-guides/bretagne/Sauzon": {
+  "fiche": "france-belle-ile-en-mer-sauzon",
+  "nom": "Sauzon",
+  "videos": [
+   {
+    "id": "wGPCyw4Cpqs",
+    "format": "video",
+    "titre": "BELLE-ÎLE-EN-MER 🇫🇷 | Seuls au monde à Sauzon (Incroyable !) | Belle-Île Télévision TVBI",
+    "langue": "fr",
+    "chaine": "BELLE-ÎLE Télévision TVBI",
+    "date": "2026-09-06",
+    "duree": 360
+   },
+   {
+    "id": "jfMGOjr82o0",
+    "format": "video",
+    "titre": "BELLE-ÎLE-EN-MER 🇫🇷 | Les Secrets de l'Église de Sauzon | Belle-Île Télévision TVBI",
+    "langue": "fr",
+    "chaine": "BELLE-ÎLE Télévision TVBI",
+    "date": "2026-09-06",
+    "duree": 77
+   },
+   {
+    "id": "c2j5hRMboiA",
+    "format": "video",
+    "titre": "France Brittany Beautiful Secret Seaside Village🇫🇷 Sauzon Belle-île-en-Mer ➜Cliffside Walking Tour",
+    "langue": "en",
+    "chaine": "French Globetrotter",
+    "date": "2026-06-29",
+    "duree": 1548
+   }
+  ]
+ },
+ "atlantique-guides/bretagne/Aber Benoît": {
+  "fiche": "france-bretagne-aber-benoit",
+  "nom": "Aber Benoît",
+  "videos": [
+   {
+    "id": "em-hrdjSKZ0",
+    "format": "video",
+    "titre": "Brittany | Saint Malo to Roscoff | Enjoy Driving The Abers With Us | Aber Ildut | Benoît | Wrac'h",
+    "langue": "en",
+    "chaine": "benivanadventures",
+    "date": "2026-08-09",
+    "duree": 702
+   },
+   {
+    "id": "UOaZT32XQKI",
+    "format": "video",
+    "titre": "L'alouette Bretagne Aber Benoit",
+    "langue": "fr",
+    "chaine": "christophe de vos",
+    "date": "2025-08-04",
+    "duree": 195
+   },
+   {
+    "id": "wI2-TaHj7hY",
+    "format": "video",
+    "titre": "ABER BENOIT | Cinematic FPV",
+    "langue": "en",
+    "chaine": "AshlerFPV",
+    "date": "2025-01-28",
+    "duree": 143
+   }
+  ]
+ },
+ "atlantique-guides/bretagne/Aber Wrac'h": {
+  "fiche": "france-bretagne-aber-wrac-h",
+  "nom": "Aber Wrac'h",
+  "videos": [
+   {
+    "id": "kgDB8130sVQ",
+    "format": "video",
+    "titre": "La Roche  aux moines Aber Wrac'h Bretagne  29.07.26",
+    "langue": "fr",
+    "chaine": "christophe de vos",
+    "date": "2026-07-30",
+    "duree": 312
+   },
+   {
+    "id": "ykHUcUOLxSQ",
+    "format": "video",
+    "titre": "CVL ABER WRAC'H - LE SPOT",
+    "langue": "fr",
+    "chaine": "Centre de Voile et de Kayak Landéda",
+    "date": "2026-06-26",
+    "duree": 73
+   },
+   {
+    "id": "WHs2EZ0oQ84",
+    "format": "video",
+    "titre": "Aber Wrac'h - #travel #bretagne #finistere #drone #dji ",
+    "langue": "fr",
+    "chaine": "Cyril Durand",
+    "date": "2025-08-11",
+    "duree": 117
+   }
+  ]
+ },
+ "atlantique-guides/bretagne/Argenton": {
+  "fiche": "france-bretagne-argenton",
+  "nom": "Argenton",
+  "videos": [
+   {
+    "id": "kwqt0ak0Obs",
+    "format": "short",
+    "titre": "Argenton #bretagne #finistere #bateau #balade",
+    "langue": "fr",
+    "chaine": "MaVieEnBretagne",
+    "date": "2026-08-16",
+    "duree": 58
+   },
+   {
+    "id": "2RHz0XH1pPU",
+    "format": "short",
+    "titre": "Argenton #bretagne #plage #finistere #beach #holiday",
+    "langue": "fr",
+    "chaine": "MaVieEnBretagne",
+    "date": "2026-08-03",
+    "duree": 58
+   },
+   {
+    "id": "lDK6UazJta8",
+    "format": "video",
+    "titre": "Argenton #bretagne #plage #finistere #beach #soleil",
+    "langue": "fr",
+    "chaine": "MaVieEnBretagne",
+    "date": "2026-07-28",
+    "duree": 64
+   }
+  ]
+ },
+ "atlantique-guides/bretagne/Arradon": {
+  "fiche": "france-bretagne-arradon",
+  "nom": "Arradon",
+  "videos": [
+   {
+    "id": "9H6tlnRSp3U",
+    "format": "short",
+    "titre": "#bretagne #morbihan #arradon",
+    "langue": "fr",
+    "chaine": "Pierre Quélard",
+    "date": "2026-08-24",
+    "duree": 32
+   },
+   {
+    "id": "qJTnKYOMP1I",
+    "format": "short",
+    "titre": "#arradon #golfe du #morbihan #bretagne",
+    "langue": "fr",
+    "chaine": "Pierre Quélard",
+    "date": "2026-08-24",
+    "duree": 24
+   },
+   {
+    "id": "95PfVnpQxUQ",
+    "format": "video",
+    "titre": "Voyage Bretagne 2025 ARRADON",
+    "langue": "fr",
+    "chaine": "VOYAGES de POPPY",
+    "date": "2025-12-21",
+    "duree": 1560
+   }
+  ]
+ },
+ "atlantique-guides/bretagne/Arzal-Camoël": {
+  "fiche": "france-bretagne-arzal-camoel",
+  "nom": "Arzal-Camoël",
+  "videos": [
+   {
+    "id": "PYYBdS67-hc",
+    "format": "short",
+    "titre": "Calm Morning Beyond the Arzal Dam 🌤️ Vilaine Estuary & Camoël | GR34 Brittany 4K",
+    "langue": "fr",
+    "chaine": "Walking in Brittany",
+    "date": "2026-10-22",
+    "duree": 16
+   },
+   {
+    "id": "H57nU1rcIc4",
+    "format": "video",
+    "titre": "N°70 BRETAGNE MORBIHAN ARZAL CAMOEL LE 27 FÉVRIER 2024",
+    "langue": "fr",
+    "chaine": "ESPÉRANCE ",
+    "date": "2024-03-05",
+    "duree": 456
+   }
+  ]
+ },
+ "atlantique-guides/bretagne/Audierne": {
+  "fiche": "france-bretagne-audierne",
+  "nom": "Audierne",
+  "videos": [
+   {
+    "id": "KuA6XQKSLGM",
+    "format": "video",
+    "titre": "Audierne, début du XXe siècle",
+    "langue": "fr",
+    "chaine": "Bretagne Disparue ",
+    "date": "2026-06-28",
+    "duree": 61
+   },
+   {
+    "id": "MnODdoHELQw",
+    "format": "video",
+    "titre": "Audierne | Finistère",
+    "langue": "fr",
+    "chaine": "Balades en Bretagne",
+    "date": "2026-03-15",
+    "duree": 273
+   },
+   {
+    "id": "VifCotk1Ang",
+    "format": "short",
+    "titre": "Audierne Surf in Autumn - Shot on Canon R6iii #bretagne  #surf  #canon #canonr6",
+    "langue": "fr",
+    "chaine": "Clint H Visuals",
+    "date": "2025-11-09",
+    "duree": 54
+   }
+  ]
+ },
+ "atlantique-guides/bretagne/Beg-Meil": {
+  "fiche": "france-bretagne-beg-meil",
+  "nom": "Beg-Meil",
+  "videos": [
+   {
+    "id": "YQyHIBt-lBQ",
+    "format": "video",
+    "titre": "Snorkeling a Beg Meil (Bretagne)",
+    "langue": "fr",
+    "chaine": "Fathoming the Global Ocean",
+    "date": "2026-08-17",
+    "duree": 62
+   },
+   {
+    "id": "sL_Hhdh9ONc",
+    "format": "video",
+    "titre": "La desserte par le bus, de la cale de Beg-Meil, à Fouesnant dans le Finistère est suspendue",
+    "langue": "fr",
+    "chaine": "France TV - ICI Bretagne",
+    "date": "2026-07-28",
+    "duree": 126
+   },
+   {
+    "id": "tr0y9lGHobo",
+    "format": "video",
+    "titre": "Fouesnant, pointe de Beg Meil, Finistère Sud",
+    "langue": "fr",
+    "chaine": "Claudine Le Barbier, la nature et moi 🍄",
+    "date": "2025-08-22",
+    "duree": 250
+   }
+  ]
+ },
+ "atlantique-guides/bretagne/Belon": {
+  "fiche": "france-bretagne-belon",
+  "nom": "Belon",
+  "videos": [
+   {
+    "id": "GJwosmtiVf0",
+    "format": "short",
+    "titre": "Flying Over Pont-Aven & Bélon Ria 🧭 VA-NOMAD 3,064 KM Logged on Google Earth",
+    "langue": "en",
+    "chaine": "VirtualAirship",
+    "date": "2026-12-08",
+    "duree": 21
+   },
+   {
+    "id": "4iwisEa5EF8",
+    "format": "video",
+    "titre": "Riec-sur-belon (Finistère) : une extension de porcherie fait polémique",
+    "langue": "fr",
+    "chaine": "France TV - ICI Bretagne",
+    "date": "2026-02-04",
+    "duree": 102
+   },
+   {
+    "id": "Hv3fk9m2LEw",
+    "format": "video",
+    "titre": "Après 18 ans en tant que maire de Riec sur Belon, il ne se représentera pas en 2026",
+    "langue": "fr",
+    "chaine": "Le Télégramme",
+    "date": "2025-12-19",
+    "duree": 152
+   }
+  ]
+ },
+ "atlantique-guides/bretagne/Bénodet": {
+  "fiche": "france-bretagne-benodet",
+  "nom": "Bénodet",
+  "videos": [
+   {
+    "id": "NJ9_-EQKQVM",
+    "format": "video",
+    "titre": "Bénodet vu du ciel 🇫🇷 | La perle du Sud Finistère en 4K – Bretagne par droneBénodet",
+    "langue": "fr",
+    "chaine": "johann Drone",
+    "date": "2026-08-28",
+    "duree": 159
+   },
+   {
+    "id": "k_qxkPsP8Ek",
+    "format": "video",
+    "titre": "Benodet (29) [4k] 804eme video - Village de la Rivière Bretonne",
+    "langue": "fr",
+    "chaine": "Walk Around All The France",
+    "date": "2026-06-30",
+    "duree": 489
+   },
+   {
+    "id": "V2WLv3zFQbM",
+    "format": "video",
+    "titre": "Bénodet | Finistère",
+    "langue": "fr",
+    "chaine": "Balades en Bretagne",
+    "date": "2026-03-16",
+    "duree": 226
+   }
+  ]
+ },
+ "atlantique-guides/bretagne/Bertheaume": {
+  "fiche": "france-bretagne-bertheaume",
+  "nom": "Bertheaume",
+  "videos": [
+   {
+    "id": "us3Si-tEOe4",
+    "format": "short",
+    "titre": "Le fort de Bertheaume et le phare du Minou #bretagne #finistere #pourtoi #breizh #vauban",
+    "langue": "fr",
+    "chaine": "MaVieEnBretagne",
+    "date": "2026-04-03",
+    "duree": 59
+   },
+   {
+    "id": "xZZPiJSKwfg",
+    "format": "short",
+    "titre": "Le fort de Bertheaume,  Plougonvelin #bretagne #finistere #paysagemagnifique #pourtoi #chateaux",
+    "langue": "fr",
+    "chaine": "MaVieEnBretagne",
+    "date": "2026-02-06",
+    "duree": 59
+   },
+   {
+    "id": "oZDi0clN3y4",
+    "format": "short",
+    "titre": "Fort de Bertheaume, Plougonvelin, Finistère",
+    "langue": "fr",
+    "chaine": "Hermès Njord",
+    "date": "2025-11-24",
+    "duree": 38
+   }
+  ]
+ },
+ "atlantique-guides/bretagne/Binic": {
+  "fiche": "france-bretagne-binic",
+  "nom": "Binic",
+  "videos": [
+   {
+    "id": "GCMWNnUWVS0",
+    "format": "video",
+    "titre": "Bretagne - BINIC - station balnéaire,Très belle maison quatre chambres",
+    "langue": "fr",
+    "chaine": "Berthelot Bruno IMMOBILIER",
+    "date": "2026-07-24",
+    "duree": 70
+   },
+   {
+    "id": "5TfS2OKPOYk",
+    "format": "short",
+    "titre": "Binic-Étables sur Mer - 2026",
+    "langue": "fr",
+    "chaine": "SensationBretagne",
+    "date": "2026-07-09",
+    "duree": 51
+   },
+   {
+    "id": "pGA15gj-tGg",
+    "format": "video",
+    "titre": "Binic marina 2026",
+    "langue": "zx",
+    "chaine": "Brittany & Normandy marinas",
+    "date": "2026-06-28",
+    "duree": 861
+   }
+  ]
+ },
+ "atlantique-guides/bretagne/Brest - Marina du Château": {
+  "fiche": "france-bretagne-brest-marina-du-chateau",
+  "nom": "Brest - Marina du Château",
+  "videos": [
+   {
+    "id": "A_XCojlURfA",
+    "format": "short",
+    "titre": "BREST  🇲🇫  Marina Château",
+    "langue": "fr",
+    "chaine": "BREST Bretagne Télé",
+    "date": "2026-03-25",
+    "duree": 16
+   },
+   {
+    "id": "4FkgwIAcXWI",
+    "format": "video",
+    "titre": "Brest Chateau marina",
+    "langue": "en",
+    "chaine": "Brittany & Normandy marinas",
+    "date": "2025-06-25",
+    "duree": 474
+   },
+   {
+    "id": "IBr4zI7FdA8",
+    "format": "video",
+    "titre": "Le Navire trois-mâts Le français ( Saint-Malo ) quitte la marina du château Brest",
+    "langue": "id",
+    "chaine": "ibu nina di perancis",
+    "date": "2023-04-16",
+    "duree": 616
+   }
+  ]
+ },
+ "atlantique-guides/bretagne/Brest / Moulin Blanc": {
+  "fiche": "france-bretagne-brest-moulin-blanc",
+  "nom": "Brest",
+  "videos": [
+   {
+    "id": "yHiJFHGdFuc",
+    "format": "video",
+    "titre": "CSM Bucuresti vs Brest Bretagne Handball | Highlights | EHF Champions League Women 2026/27",
+    "langue": "en",
+    "chaine": "EHF Home of Handball",
+    "date": "2026-11-15",
+    "duree": 188
+   },
+   {
+    "id": "JUlLvdGx1rw",
+    "format": "video",
+    "titre": "Un transfert XXL pour le Brest Bretagne Handball avec l'arrivée d'Henny Reistad",
+    "langue": "fr",
+    "chaine": "France TV - ICI Bretagne",
+    "date": "2026-10-07",
+    "duree": 114
+   },
+   {
+    "id": "MaV7ILDHt8M",
+    "format": "video",
+    "titre": "Brest Bretagne HB vs RK Krim OTP Group Mercator | Highlights | EHF Champions League Women 2026/27",
+    "langue": "en",
+    "chaine": "EHF Home of Handball",
+    "date": "2026-10-04",
+    "duree": 188
+   }
+  ]
+ },
+ "atlantique-guides/bretagne/Brignogan": {
+  "fiche": "france-bretagne-brignogan",
+  "nom": "Brignogan",
+  "videos": [
+   {
+    "id": "N5U39j3nHMg",
+    "format": "video",
+    "titre": "Brignogan, début du XXe siècle",
+    "langue": "fr",
+    "chaine": "Bretagne Disparue ",
+    "date": "2026-07-16",
+    "duree": 61
+   },
+   {
+    "id": "hbohMlKdnC0",
+    "format": "short",
+    "titre": "EP5 - A glimpse of : Brignogan, Bretagne, France",
+    "langue": "fr",
+    "chaine": "Vinicius Crespo - Indautxu",
+    "date": "2026-06-24",
+    "duree": 25
+   },
+   {
+    "id": "eEejn5twwoU",
+    "format": "video",
+    "titre": "BREIZHZENITUDE, le phare de Ponstuval, plage de Brignogan La Bretagne vue du ciel",
+    "langue": "fr",
+    "chaine": "BREIZHZENITUDE",
+    "date": "2026-06-23",
+    "duree": 165
+   }
+  ]
+ },
+ "atlantique-guides/bretagne/Camaret": {
+  "fiche": "france-bretagne-camaret",
+  "nom": "Camaret",
+  "videos": [
+   {
+    "id": "urjAHhtKRV8",
+    "format": "video",
+    "titre": "Le tour de Camaret-sur-Mer (Bretagne)",
+    "langue": "fr",
+    "chaine": "Free Walk",
+    "date": "2026-12-09",
+    "duree": 1059
+   },
+   {
+    "id": "vABbAbmEDvw",
+    "format": "video",
+    "titre": "Une semaine à Camaret sur Mer....",
+    "langue": "fr",
+    "chaine": "Let's take some photos",
+    "date": "2026-11-01",
+    "duree": 404
+   },
+   {
+    "id": "y7qOEn7rWIw",
+    "format": "video",
+    "titre": "Segeln entlang der Bretagne | Von Roscoff nach Camaret-sur-Mer",
+    "langue": "de",
+    "chaine": "sailing into the blues",
+    "date": "2026-09-27",
+    "duree": 695
+   }
+  ]
+ },
+ "atlantique-guides/bretagne/Cancale": {
+  "fiche": "france-bretagne-cancale",
+  "nom": "Cancale",
+  "videos": [
+   {
+    "id": "2M_u-7cFJWA",
+    "format": "video",
+    "titre": "Roadtrip Bretagne #1 | Von Cancale nach Saint-Malo",
+    "langue": "de",
+    "chaine": "van2gether",
+    "date": "2026-10-25",
+    "duree": 2083
+   },
+   {
+    "id": "9LuHo75QUlw",
+    "format": "video",
+    "titre": "Pourquoi Cancale est la capitale des huîtres",
+    "langue": "fr",
+    "chaine": "Les communes de Bretagne",
+    "date": "2026-04-03",
+    "duree": 188
+   },
+   {
+    "id": "GeAs10y-kMg",
+    "format": "video",
+    "titre": "A Perfect Day in Cancale: Oysters, Coastlines & French Charm",
+    "langue": "en",
+    "chaine": "Madame LeVoyage",
+    "date": "2025-10-23",
+    "duree": 841
+   }
+  ]
+ },
+ "atlantique-guides/bretagne/Carantec": {
+  "fiche": "france-bretagne-carantec",
+  "nom": "Carantec",
+  "videos": [
+   {
+    "id": "IdVhHF6BysY",
+    "format": "video",
+    "titre": "Baie de la Penzé entre Carantec et St-Pol, Bretagne, FR, 08.10.26, by #habarisalam Finistère Nord",
+    "langue": "fr",
+    "chaine": "Marc Jonckheere",
+    "date": "2026-10-10",
+    "duree": 177
+   },
+   {
+    "id": "2OhemHgso6Y",
+    "format": "video",
+    "titre": "Voyage : Carantec (Finistère, Bretagne, France, 2021)",
+    "langue": "fr",
+    "chaine": "FLPLOUZANE TV Travel",
+    "date": "2026-09-25",
+    "duree": 194
+   },
+   {
+    "id": "tY61QL4Qap4",
+    "format": "video",
+    "titre": "BRETAGNE  Carantec : un paradis entre mer et îlots ! 😍 #Bretagne #Carantec #CampingCar",
+    "langue": "fr",
+    "chaine": "Aslinn et Joel - Baroudeurs2 CAMPING-CAR !",
+    "date": "2026-08-27",
+    "duree": 742
+   }
+  ]
+ },
+ "atlantique-guides/bretagne/Concarneau": {
+  "fiche": "france-bretagne-concarneau",
+  "nom": "Concarneau",
+  "videos": [
+   {
+    "id": "Okhtgo592dE",
+    "format": "video",
+    "titre": "Concarneau, Carnac & Quiberon: Ein Rundgang auf Kommissar Dupins Spuren in der Bretagne",
+    "langue": "de",
+    "chaine": "NANUQ ON TOUR – Reisen, Wohnmobil und mehr",
+    "date": "2026-10-06",
+    "duree": 1822
+   },
+   {
+    "id": "K-mXG3-ms50",
+    "format": "video",
+    "titre": "Maire de Concarneau mis en examen pour viol : un conseil municipal tendu",
+    "langue": "fr",
+    "chaine": "France TV - ICI Bretagne",
+    "date": "2026-09-30",
+    "duree": 107
+   },
+   {
+    "id": "JIOFinF3FkU",
+    "format": "video",
+    "titre": "Concarneau : les secrets de la ville close",
+    "langue": "fr",
+    "chaine": "France TV - ICI Bretagne",
+    "date": "2026-08-26",
+    "duree": 333
+   }
+  ]
+ },
+ "atlantique-guides/bretagne/Dahouët": {
+  "fiche": "france-bretagne-dahouet",
+  "nom": "Dahouët",
+  "videos": [
+   {
+    "id": "cjpVbXBfwQE",
+    "format": "video",
+    "titre": "Dahouët, entre mémoire et vent",
+    "langue": "fr",
+    "chaine": "Breizh KAM - Les yeux du vent.",
+    "date": "2026-09-10",
+    "duree": 482
+   },
+   {
+    "id": "NTanYCIrQu4",
+    "format": "video",
+    "titre": "Port de Dahouet, dans la série Bol d'air ACCES IMAGE vous propose une carte postale visuelle",
+    "langue": "fr",
+    "chaine": "ACCES IMAGE",
+    "date": "2026-09-01",
+    "duree": 133
+   },
+   {
+    "id": "Akan1rmV4iM",
+    "format": "video",
+    "titre": "LES VENDEENS NAVIGUENT DANS LE PORT DE DAHOUËT",
+    "langue": "fr",
+    "chaine": "Modélisme Naval Hermanville",
+    "date": "2026-08-17",
+    "duree": 320
+   }
+  ]
+ },
+ "atlantique-guides/bretagne/Dinan": {
+  "fiche": "france-bretagne-dinan",
+  "nom": "Dinan",
+  "videos": [
+   {
+    "id": "4BesrexHToQ",
+    "format": "video",
+    "titre": "Is Dinan France's most Beautiful Medieval Town? Hidden Gem in Brittany. Part 4",
+    "langue": "en",
+    "chaine": "Moores on Tour",
+    "date": "2026-08-25",
+    "duree": 1613
+   },
+   {
+    "id": "5CyM7_uT7-U",
+    "format": "video",
+    "titre": "Die Côtes d'Armor: Historisches Dinan & die wilde Küste am Cap Fréhel",
+    "langue": "de",
+    "chaine": "NANUQ ON TOUR – Reisen, Wohnmobil und mehr",
+    "date": "2026-07-15",
+    "duree": 1347
+   },
+   {
+    "id": "Ba2Xy5sBg38",
+    "format": "video",
+    "titre": "Visit Dinan (Bretagne, France) with us ! | Travel Vlog",
+    "langue": "en",
+    "chaine": "Breton Pandas",
+    "date": "2026-05-03",
+    "duree": 526
+   }
+  ]
+ },
+ "atlantique-guides/bretagne/Dinard": {
+  "fiche": "france-bretagne-dinard",
+  "nom": "Dinard",
+  "videos": [
+   {
+    "id": "dvEVJky7i4Y",
+    "format": "video",
+    "titre": "Let's visit Dinard together !",
+    "langue": "fr",
+    "chaine": "Souffle_français ",
+    "date": "2026-08-02",
+    "duree": 347
+   },
+   {
+    "id": "mbFdEL7ypVg",
+    "format": "short",
+    "titre": "Take a Walk in Dinard, France #brittany #dinard #francetravelguide",
+    "langue": "en",
+    "chaine": "Travel on the Reg",
+    "date": "2025-08-15",
+    "duree": 25
+   },
+   {
+    "id": "49I7z4prBus",
+    "format": "video",
+    "titre": "Bretagne 2024 #2, Altstadt Saint-Malo + Dinard, so schöne Städte und  tolle Landschaft",
+    "langue": "de",
+    "chaine": "Duckmobil on Tour",
+    "date": "2024-06-14",
+    "duree": 1673
+   }
+  ]
+ },
+ "atlantique-guides/bretagne/Doëlan": {
+  "fiche": "france-bretagne-doelan",
+  "nom": "Doëlan",
+  "videos": [
+   {
+    "id": "j35VNcbOWxQ",
+    "format": "video",
+    "titre": "Bretagne : Doëlan 4K UHD . 29 Août 2026",
+    "langue": "fr",
+    "chaine": "Christian Lannurien",
+    "date": "2026-09-02",
+    "duree": 158
+   },
+   {
+    "id": "EWFnMpaLX78",
+    "format": "video",
+    "titre": "BRETAGNE   🇲🇫 |  Doëlan, het Discrete Juweel van Finistère  |  Nederland Bretagne TV  🇳🇱",
+    "langue": "nl",
+    "chaine": "NEDERLAND Bretagne TV 🇳🇱",
+    "date": "2025-12-14",
+    "duree": 120
+   },
+   {
+    "id": "pFplI9ORGaY",
+    "format": "short",
+    "titre": "Port de Doëlan, Bretagne",
+    "langue": "fr",
+    "chaine": "Wangawa",
+    "date": "2025-08-18",
+    "duree": 16
+   }
+  ]
+ },
+ "atlantique-guides/bretagne/Erquy": {
+  "fiche": "france-bretagne-erquy",
+  "nom": "Erquy",
+  "videos": [
+   {
+    "id": "bhCudg3u99Q",
+    "format": "video",
+    "titre": "BRETAGNE ERQUY 2026",
+    "langue": "fr",
+    "chaine": "LayK",
+    "date": "2026-08-11",
+    "duree": 551
+   },
+   {
+    "id": "-k7nZOP2MDw",
+    "format": "video",
+    "titre": "Camping Hautes Grees Erquy Brittany 🇫🇷 ",
+    "langue": "en",
+    "chaine": "Ramblin Man ",
+    "date": "2026-05-22",
+    "duree": 630
+   },
+   {
+    "id": "3e_P3IyFNio",
+    "format": "video",
+    "titre": "Vivre à Erquy en 2026",
+    "langue": "fr",
+    "chaine": "Ville d'Erquy",
+    "date": "2026-01-13",
+    "duree": 640
+   }
+  ]
+ },
+ "atlantique-guides/bretagne/Étel": {
+  "fiche": "france-bretagne-etel",
+  "nom": "Étel",
+  "videos": [
+   {
+    "id": "i12AtMBtXzo",
+    "format": "video",
+    "titre": "MORBIHAN - QUIBERON & ÉTEL - La Bretagne côté mer",
+    "langue": "fr",
+    "chaine": "JCL’s Vidéos",
+    "date": "2026-08-19",
+    "duree": 455
+   },
+   {
+    "id": "hrHmIECX8Gk",
+    "format": "video",
+    "titre": "ÉTEL |  Une Perle du Morbihan |  Étel TV 🇲🇫",
+    "langue": "fr",
+    "chaine": "Étel TV",
+    "date": "2025-03-28",
+    "duree": 132
+   },
+   {
+    "id": "TE6fB7GCad8",
+    "format": "video",
+    "titre": "Etel Les belles villes de France Morbihan",
+    "langue": "fr",
+    "chaine": "Jean-Jacques et Annie",
+    "date": "2025-01-14",
+    "duree": 330
+   }
+  ]
+ },
+ "atlantique-guides/bretagne/Foleux": {
+  "fiche": "france-bretagne-foleux",
+  "nom": "Foleux",
+  "videos": [
+   {
+    "id": "mMdN898XCzo",
+    "format": "video",
+    "titre": "2025 -  HD 3D  - Paysages de Bretagne -  Le Foleux un port à la campagne -  14 aout",
+    "langue": "fr",
+    "chaine": "Jacques 3D",
+    "date": "2025-08-15",
+    "duree": 272
+   }
+  ]
+ },
+ "atlantique-guides/bretagne/Gâvres": {
+  "fiche": "france-bretagne-gavres",
+  "nom": "Gâvres",
+  "videos": [
+   {
+    "id": "JwxcqvPKOXY",
+    "format": "video",
+    "titre": "Pourquoi les dunes de Gâvres cachent encore des obus sous le sable",
+    "langue": "fr",
+    "chaine": "France Oubliée",
+    "date": "2026-10-26",
+    "duree": 935
+   },
+   {
+    "id": "QuDPjICiDK0",
+    "format": "video",
+    "titre": "Gâvres | Morbihan",
+    "langue": "fr",
+    "chaine": "Balades en Bretagne",
+    "date": "2026-03-16",
+    "duree": 205
+   },
+   {
+    "id": "duCLfylOhLA",
+    "format": "video",
+    "titre": "Gâvres : 300 ans de défense secrète face à Lorient",
+    "langue": "fr",
+    "chaine": "Marco gandalfo Xplorer",
+    "date": "2026-02-25",
+    "duree": 319
+   }
+  ]
+ },
+ "atlantique-guides/bretagne/Guidel": {
+  "fiche": "france-bretagne-guidel",
+  "nom": "Guidel",
+  "videos": [
+   {
+    "id": "a5sAxb9UtOo",
+    "format": "video",
+    "titre": "Guidel – Entre Terre et Océan",
+    "langue": "fr",
+    "chaine": "L'hermine",
+    "date": "2026-12-08",
+    "duree": 413
+   },
+   {
+    "id": "y_NQZv1Jjdc",
+    "format": "video",
+    "titre": "Guidel Plages - Bretagne August 2026",
+    "langue": "de",
+    "chaine": "trashpoptERROR",
+    "date": "2026-11-03",
+    "duree": 278
+   },
+   {
+    "id": "YH0bAlimP6M",
+    "format": "video",
+    "titre": "Guidel ; Vue de Haut ; Panorama ; Littoral ; Pouldu ; Morbihan ; Bretagne ; France",
+    "langue": "fr",
+    "chaine": "criss deuxfois",
+    "date": "2026-05-12",
+    "duree": 284
+   }
+  ]
+ },
+ "atlantique-guides/bretagne/Gwin Zégal": {
+  "fiche": "france-bretagne-gwin-zegal",
+  "nom": "Gwin Zégal",
+  "videos": [
+   {
+    "id": "ucV3iGn4oEI",
+    "format": "video",
+    "titre": "Gwin Zégal – Une carte postale de Bretagne !!!",
+    "langue": "fr",
+    "chaine": "BZH - Breizh Zorn Hent",
+    "date": "2026-12-05",
+    "duree": 366
+   },
+   {
+    "id": "WqXCquXyuxo",
+    "format": "video",
+    "titre": "Gwin zégal c'est un régal ",
+    "langue": "fr",
+    "chaine": "JR BZH",
+    "date": "2026-11-22",
+    "duree": 361
+   },
+   {
+    "id": "adDuSQaCMzU",
+    "format": "video",
+    "titre": "Gwin Zegal :  Photographie de paysage sous adrénaline",
+    "langue": "fr",
+    "chaine": "Belloeil Photographie",
+    "date": "2026-10-21",
+    "duree": 399
+   }
+  ]
+ },
+ "atlantique-guides/bretagne/Hennebont": {
+  "fiche": "france-bretagne-hennebont",
+  "nom": "Hennebont",
+  "videos": [
+   {
+    "id": "35WrpCeYZ2c",
+    "format": "short",
+    "titre": "Sprunki OC Hennebont (from la bretagne in france) Phase 2 #viral #fyp #sprunki #sprunkiincredibox",
+    "langue": "fr",
+    "chaine": "Joujou Lopez (DO NOT HATE)",
+    "date": "2026-12-13",
+    "duree": 21
+   },
+   {
+    "id": "4Yu0h8FpSiM",
+    "format": "video",
+    "titre": "HENNEBONT — DANS NOS CŒURS POUR TOUJOURS | Chanson Hommage à la Bretagne & Morbihan",
+    "langue": "sq",
+    "chaine": "Elton Vata",
+    "date": "2026-12-06",
+    "duree": 456
+   },
+   {
+    "id": "Ya7MAbP0b7g",
+    "format": "short",
+    "titre": "Le Blavet - Lorient - Hennebont (Morbihan)",
+    "langue": "fr",
+    "chaine": "Le grenadier kabyle ",
+    "date": "2026-09-26",
+    "duree": 59
+   }
+  ]
+ },
+ "atlantique-guides/bretagne/Île Callot": {
+  "fiche": "france-bretagne-ile-callot",
+  "nom": "Île Callot",
+  "videos": [
+   {
+    "id": "Weshx-ErZFs",
+    "format": "short",
+    "titre": "Ile Callot résidence de vacances  | Vue du salon  | Finistère Nord | Bretagne | Ker Douara",
+    "langue": "fr",
+    "chaine": "Ker Douara Callot",
+    "date": "2026-10-25",
+    "duree": 31
+   },
+   {
+    "id": "08cNxfSZAFM",
+    "format": "video",
+    "titre": "Ile Callot résidence de vacances  | Vue du jardin  | Finistère Nord | Bretagne | Ker Douara",
+    "langue": "fr",
+    "chaine": "Ker Douara Callot",
+    "date": "2026-10-25",
+    "duree": 80
+   },
+   {
+    "id": "56ykC2dQKlU",
+    "format": "video",
+    "titre": "Ile Callot en Bretagne . magnifique 😍 #ilecallot #bretagne ",
+    "langue": "fr",
+    "chaine": "Domy Riri ouka  974 nomades ",
+    "date": "2026-09-11",
+    "duree": 113
+   }
+  ]
+ },
+ "atlantique-guides/bretagne/Île Milliau": {
+  "fiche": "france-bretagne-ile-milliau",
+  "nom": "Île Milliau",
+  "videos": [
+   {
+    "id": "oQtF5cVFz20",
+    "format": "video",
+    "titre": "Randonnée du douanier à Trebeurden ile milliau",
+    "langue": "fr",
+    "chaine": "Norrland Husky",
+    "date": "2026-05-11",
+    "duree": 135
+   },
+   {
+    "id": "36H4Frt25vI",
+    "format": "video",
+    "titre": "Trébeurden , île Milliau , Île Môlène",
+    "langue": "fr",
+    "chaine": "Christophe Serge",
+    "date": "2023-09-30",
+    "duree": 205
+   },
+   {
+    "id": "2AuPhkBxJeI",
+    "format": "video",
+    "titre": "Ile Milliau Trebeurden 22560",
+    "langue": "fr",
+    "chaine": " Le drone breton d'Olivier Smolar",
+    "date": "2023-09-02",
+    "duree": 144
    }
   ]
  },
