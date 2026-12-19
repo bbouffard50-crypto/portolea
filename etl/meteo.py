@@ -60,7 +60,7 @@ FUSEAUX = {
     "FJ": "Pacific/Fiji", "TO": "Pacific/Tongatapu", "WS": "Pacific/Apia", "AS": "Pacific/Pago_Pago", "NU": "Pacific/Niue", "CK": "Pacific/Rarotonga",
     # D122 : pays des 600 escales OpenStreetMap
     "GR": "Europe/Athens", "HR": "Europe/Zagreb", "SI": "Europe/Ljubljana", "ME": "Europe/Podgorica", "AL": "Europe/Tirane",
-    "MT": "Europe/Malta", "MC": "Europe/Monaco", "GI": "Europe/Gibraltar", "GG": "Europe/Guernsey", "JE": "Europe/Jersey",
+    "CY": "Asia/Nicosia", "TN": "Africa/Tunis", "MT": "Europe/Malta", "MC": "Europe/Monaco", "GI": "Europe/Gibraltar", "GG": "Europe/Guernsey", "JE": "Europe/Jersey",
     "TZ": "Africa/Dar_es_Salaam", "MG": "Indian/Antananarivo", "TH": "Asia/Bangkok", "MY": "Asia/Kuala_Lumpur",
     "NZ": "Pacific/Auckland", "PF": "Pacific/Tahiti",
 }

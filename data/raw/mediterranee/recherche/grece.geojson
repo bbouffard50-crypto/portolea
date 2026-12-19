@@ -1,0 +1,5879 @@
+{
+ "type": "FeatureCollection",
+ "name": "portolea_grece",
+ "metadata": {
+  "basin": "mediterranee",
+  "region": "Grèce (hors Crète) : Ioniennes, Saronique, Péloponnèse, Cyclades, Dodécanèse, Sporades",
+  "schema_version": "1.2.0",
+  "coordinate_system": "WGS84",
+  "generated_at": "2026-12-17",
+  "coordinates_source": "OpenStreetMap (ODbL) via Nominatim et API OSM ; approx = position approchée"
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "gr-cor-gouvia-marina",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     19.85657,
+     39.64863
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ionian_islands",
+    "island": "Corfu",
+    "spot_id": "gr-cor-gouvia",
+    "name": "Marina de Gouvia",
+    "local_name": "Gouvia Marina",
+    "local_name_native": "Μαρίνα Γουβιών",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": {
+     "max": 5.5
+    },
+    "bottom_types": [
+     "mud"
+    ],
+    "anchoring_method": "alongside",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "capacity_estimate": 1200,
+    "crowding_profile": "moderate",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "pontoon"
+    },
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "confirmed"
+    },
+    "hazards": [
+     "Charted obstruction with about 6.8 m over it in the outer bay north-west of the marina"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.d-marin.com/en/marinas/gouvia/",
+     "https://www.openstreetmap.org/way/88695941",
+     "https://www.openstreetmap.org/node/1339597384",
+     "https://en.wikipedia.org/wiki/Gouvia"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cor-mandraki",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     19.92844,
+     39.62474
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ionian_islands",
+    "island": "Corfu",
+    "spot_id": "gr-cor-mandraki",
+    "name": "Corfou — Mandraki (club IOK)",
+    "local_name": "Mandraki Harbour (Corfu)",
+    "local_name_native": "Μανδράκι Κέρκυρας",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": {
+     "max": 2.3
+    },
+    "anchoring_method": "mooring_buoy",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "water": "confirmed",
+     "electricity": "confirmed",
+     "fuel": "none",
+     "groceries": "confirmed",
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Club harbour: visitors get berths last and must give at least 3 days notice",
+     "Draft above 2.3 m not accepted"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.6,
+    "sources": [
+     "https://www.corfusailing.gr/el/omilos-istioploias-kerkyra/limani-mandrakiou-iok/plirofories-limaniou-mandrakiou.html",
+     "https://www.openstreetmap.org/way/1151563574",
+     "https://www.openstreetmap.org/node/11071237713"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cor-kassiopi",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     19.9228,
+     39.7906
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ionian_islands",
+    "island": "Corfu",
+    "spot_id": "gr-cor-kassiopi",
+    "name": "Port de Kassiopi",
+    "local_name": "Kassiopi harbour",
+    "local_name_native": "Κασσιόπη",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "groceries": "confirmed",
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Small harbour heavily used by local excursion and hire boats"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.45,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Kassiopi",
+     "https://www.openstreetmap.org/way/1054661035"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cor-agios-stefanos",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     19.94997,
+     39.76617
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ionian_islands",
+    "island": "Corfu",
+    "spot_id": "gr-cor-agios",
+    "name": "Baie d'Agios Stefanos (Corfou)",
+    "local_name": "Agios Stefanos bay (Corfu)",
+    "local_name_native": "Άγιος Στέφανος Συνιώτικα",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "anchoring_method": "anchor_only",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "sandy_beach"
+    },
+    "services": {
+     "groceries": "confirmed",
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Wreck showing above water near the south side of the bay entrance (OSM, ~39.7601,19.9506)",
+     "Lit yellow mooring buoy near the wreck",
+     "Serpa Bank, marked by a cardinal beacon, lies north-east of the bay"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.4,
+    "sources": [
+     "https://www.openstreetmap.org/node/11901706617",
+     "https://www.openstreetmap.org/node/7108824731",
+     "https://www.openstreetmap.org/node/1426497761"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-cor-kalami",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     19.93589,
+     39.74186
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ionian_islands",
+    "island": "Corfu",
+    "spot_id": "gr-cor-kalami",
+    "name": "Baie de Kalami",
+    "local_name": "Kalami bay",
+    "local_name_native": "Καλάμι",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "anchoring_method": "anchor_only",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "sandy_beach"
+    },
+    "services": {
+     "groceries": "confirmed",
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Heavy summer traffic of small hire boats and swimmers close to the beach"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.35,
+    "sources": [
+     "https://www.openstreetmap.org/node/11901706620",
+     "https://www.openstreetmap.org/node/534589718"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-pax-gaios",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.18992,
+     39.20329
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ionian_islands",
+    "island": "Paxos",
+    "spot_id": "gr-pax-gaios",
+    "name": "Port de Gaios",
+    "local_name": "Gaios harbour",
+    "local_name_native": "Γάιος",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "very_high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "fuel": "unreliable",
+     "groceries": "confirmed",
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Rock awash off the north-east end of Panagia islet (OSM)",
+     "Quay sections are kept clear for ferries and excursion boats",
+     "Narrow channel between the town and Agios Nikolaos islet with constant boat traffic"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.45,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Gaios",
+     "https://www.openstreetmap.org/way/223040447",
+     "https://www.openstreetmap.org/node/3141399813",
+     "https://www.openstreetmap.org/node/2082543616",
+     "https://www.openstreetmap.org/node/1821216067"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-pax-lakka",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.1357,
+     39.23581
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ionian_islands",
+    "island": "Paxos",
+    "spot_id": "gr-pax-lakka",
+    "name": "Baie de Lakka",
+    "local_name": "Lakka bay",
+    "local_name_native": "Λάκκα",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "anchoring_method": "anchor_only",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "crowding_profile": "very_high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "groceries": "confirmed",
+     "taverna": "confirmed"
+    },
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.4,
+    "sources": [
+     "https://www.openstreetmap.org/node/1339733008",
+     "https://www.openstreetmap.org/node/12707716978"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-pax-longos",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.16324,
+     39.22909
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ionian_islands",
+    "island": "Paxos",
+    "spot_id": "gr-pax-longos",
+    "name": "Port de Longos",
+    "local_name": "Loggos harbour",
+    "local_name_native": "Λόγγος",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "groceries": "confirmed",
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Very small harbour with a short breakwater; little room to manoeuvre"
+    ],
+    "coordinate_precision": "approx",
+    "confidence_score": 0.35,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Longos",
+     "https://www.openstreetmap.org/way/549753843"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-apx-voutoumi",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.22747,
+     39.15773
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ionian_islands",
+    "island": "Antipaxos",
+    "spot_id": "gr-apx-voutoumi",
+    "name": "Baie de Voutoumi",
+    "local_name": "Voutoumi bay",
+    "local_name_native": "Βουτούμι",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "anchoring_method": "anchor_only",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "very_high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "sandy_beach"
+    },
+    "hazards": [
+     "Several rocks that cover at high water close inshore around 39.138-39.140 N (OSM)",
+     "Open to any easterly wind and swell"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.3,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Antipaxos",
+     "https://www.openstreetmap.org/node/3140211432",
+     "https://www.openstreetmap.org/node/3140211574",
+     "https://www.openstreetmap.org/way/97594998"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-epi-syvota",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.2389,
+     39.40823
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ionian_islands",
+    "island": "Mainland Greece (Epirus)",
+    "spot_id": "gr-epi-syvota",
+    "name": "Port de Syvota (Thesprotie)",
+    "local_name": "Syvota harbour (Thesprotia)",
+    "local_name_native": "Σύβοτα",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "tolerable",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "tolerable",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "unreliable",
+     "fuel": "unreliable"
+    },
+    "hazards": [
+     "Many islets and narrow passages in the approaches",
+     "Busy with day-trip boats in summer"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.4,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Syvota",
+     "https://www.openstreetmap.org/node/9204303578",
+     "https://www.openstreetmap.org/node/2872112197",
+     "https://www.openstreetmap.org/node/13151673437"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-epi-parga",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.38824,
+     39.28364
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ionian_islands",
+    "island": "Mainland Greece (Epirus)",
+    "spot_id": "gr-epi-parga",
+    "name": "Parga — baie de Valtos",
+    "local_name": "Valtos bay (Parga)",
+    "local_name_native": "Βάλτος Πάργας",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "anchoring_method": "anchor_only",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "sandy_beach"
+    },
+    "services": {
+     "groceries": "confirmed",
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Cluster of rocks and drying reefs off the headland between Valtos and Parga town (OSM)",
+     "Swimming zones and water-taxi traffic along the beach"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.4,
+    "sources": [
+     "https://www.openstreetmap.org/way/433820707",
+     "https://www.openstreetmap.org/node/4323140783",
+     "https://en.wikipedia.org/wiki/Parga",
+     "https://www.openstreetmap.org/relation/554433"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-epi-preveza",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.75743,
+     38.96115
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ionian_islands",
+    "island": "Mainland Greece (Epirus)",
+    "spot_id": "gr-epi-preveza",
+    "name": "Marina de Preveza",
+    "local_name": "Preveza Marina",
+    "local_name_native": "Μαρίνα Πρέβεζας",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": {
+     "max": 4
+    },
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "capacity_estimate": 300,
+    "crowding_profile": "moderate",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "confirmed"
+    },
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.65,
+    "sources": [
+     "https://www.prevezamarina.com/",
+     "https://interregaismart.regione.puglia.it/en/-/preveza-marina",
+     "https://www.openstreetmap.org/node/5586095036"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-aca-cleopatra",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.76335,
+     38.9492
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ionian_islands",
+    "island": "Mainland Greece (Aetolia-Acarnania)",
+    "spot_id": "gr-aca-cleopatra",
+    "name": "Cleopatra Marina (Aktio)",
+    "local_name": "Cleopatra Marina",
+    "local_name_native": "Cleopatra Marina",
+    "entity_level": "spot",
+    "type": "marina",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "capacity_estimate": 100,
+    "crowding_profile": "low",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "repair": "confirmed",
+     "groceries": "unreliable"
+    },
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.55,
+    "sources": [
+     "https://interregaismart.regione.puglia.it/en/-/aktio-marina-cleopatra",
+     "https://www.openstreetmap.org/way/1279732518",
+     "https://www.prevezamarina.com/"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-lef-lefkas-marina",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.71136,
+     38.8304
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ionian_islands",
+    "island": "Lefkada",
+    "spot_id": "gr-lef-lefkas",
+    "name": "Marina de Lefkas",
+    "local_name": "Lefkas Marina",
+    "local_name_native": "Μαρίνα Λευκάδας",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": {
+     "max": 3.3
+    },
+    "anchoring_method": "alongside",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "capacity_estimate": 620,
+    "crowding_profile": "moderate",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "pontoon"
+    },
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "confirmed"
+    },
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.75,
+    "sources": [
+     "https://www.d-marin.com/en/marinas/lefkas/",
+     "https://www.openstreetmap.org/node/1339643491",
+     "https://www.openstreetmap.org/way/119160915"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-lef-nidri",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.71063,
+     38.70667
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ionian_islands",
+    "island": "Lefkada",
+    "spot_id": "gr-lef-nidri",
+    "name": "Port de Nidri",
+    "local_name": "Nidri harbour",
+    "local_name_native": "Νυδρί",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "very_high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "fuel": "unreliable"
+    },
+    "hazards": [
+     "Very busy quay with excursion boats and ferries",
+     "Frequent motorboat traffic in the channel off the town"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.4,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Nydri",
+     "https://www.openstreetmap.org/node/6236216875",
+     "https://www.openstreetmap.org/node/3236271790"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-lef-vliho",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.70199,
+     38.6838
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ionian_islands",
+    "island": "Lefkada",
+    "spot_id": "gr-lef-vliho",
+    "name": "Baie de Vliho",
+    "local_name": "Vliho bay",
+    "local_name_native": "Βλυχό",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "anchoring_method": "anchor_only",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "moderate",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "repair": "confirmed",
+     "groceries": "confirmed",
+     "taverna": "confirmed"
+    },
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.4,
+    "sources": [
+     "https://www.openstreetmap.org/node/5914454875",
+     "https://www.openstreetmap.org/node/3236269937",
+     "https://www.openstreetmap.org/node/3236271507"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-lef-syvota",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.68372,
+     38.62196
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ionian_islands",
+    "island": "Lefkada",
+    "spot_id": "gr-lef-syvota",
+    "name": "Port de Syvota (Lefkada)",
+    "local_name": "Syvota harbour (Lefkada)",
+    "local_name_native": "Σύβοτα Λευκάδας",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "very_high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "groceries": "confirmed",
+     "taverna": "confirmed"
+    },
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.35,
+    "sources": [
+     "https://www.openstreetmap.org/node/1426268633",
+     "https://www.openstreetmap.org/way/129221591",
+     "https://www.openstreetmap.org/way/1213372270"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-lef-vasiliki",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.60656,
+     38.62706
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ionian_islands",
+    "island": "Lefkada",
+    "spot_id": "gr-lef-vasiliki",
+    "name": "Port de Vasiliki",
+    "local_name": "Vasiliki harbour",
+    "local_name_native": "Βασιλική",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "capacity_estimate": 100,
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "water": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "fuel": "unreliable"
+    },
+    "hazards": [
+     "Strong afternoon thermal wind in summer; the bay is a major windsurfing area",
+     "Many windsurfers and small sailing craft in the bay"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.5,
+    "sources": [
+     "https://lefkada.gov.gr/wp-content/uploads/2021/09/agkyrovolio-toyristikon-skafon-vasilikis-1-1.pdf",
+     "https://en.wikipedia.org/wiki/Vasiliki,_Lefkada",
+     "https://www.openstreetmap.org/way/1422961649",
+     "https://www.openstreetmap.org/node/10926962423"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-meg-vathy",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.78113,
+     38.66424
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ionian_islands",
+    "island": "Meganisi",
+    "spot_id": "gr-meg-vathy",
+    "name": "Port de Vathy (Meganisi)",
+    "local_name": "Vathy harbour (Meganisi)",
+    "local_name_native": "Βαθύ Μεγανησίου",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "capacity_estimate": 80,
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "electricity": "confirmed",
+     "groceries": "confirmed",
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Rocks that cover near the east side of the entrance (OSM, ~38.6675,20.800)"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.4,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Vathy,_Meganisi",
+     "https://en.wikipedia.org/wiki/Meganisi",
+     "https://www.openstreetmap.org/node/11258255848",
+     "https://www.openstreetmap.org/way/223055391",
+     "https://www.openstreetmap.org/node/8897250618"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-meg-spilia",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.75949,
+     38.66254
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ionian_islands",
+    "island": "Meganisi",
+    "spot_id": "gr-meg-spilia",
+    "name": "Spilia (Spartochori)",
+    "local_name": "Spilia harbour (Meganisi)",
+    "local_name_native": "Σπήλια",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "water": "confirmed",
+     "electricity": "confirmed",
+     "taverna": "confirmed",
+     "groceries": "unreliable"
+    },
+    "hazards": [
+     "Car ferry berths at the public pier; keep it clear"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.4,
+    "sources": [
+     "https://www.openstreetmap.org/node/3236473937",
+     "https://www.openstreetmap.org/way/120317535",
+     "https://www.openstreetmap.org/node/2427081664",
+     "https://en.wikipedia.org/wiki/Meganisi"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-meg-abelike",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.7914,
+     38.6647
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ionian_islands",
+    "island": "Meganisi",
+    "spot_id": "gr-meg-abelike",
+    "name": "Baie d'Abelike",
+    "local_name": "Abelike bay",
+    "local_name_native": "Αμπελάκι",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "anchoring_method": "anchor_only",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "sandy_beach"
+    },
+    "services": {
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Rocks that cover near the west side of the bay entrance (OSM)"
+    ],
+    "coordinate_precision": "approx",
+    "confidence_score": 0.3,
+    "sources": [
+     "https://www.openstreetmap.org/node/11895211015",
+     "https://www.openstreetmap.org/node/3236474126"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-kal-kalamos",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.9319,
+     38.62251
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ionian_islands",
+    "island": "Kalamos",
+    "spot_id": "gr-kal-kalamos",
+    "name": "Port de Kalamos",
+    "local_name": "Kalamos harbour",
+    "local_name_native": "Κάλαμος",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "tolerable",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "tolerable",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "water": "confirmed",
+     "electricity": "none",
+     "taverna": "confirmed",
+     "groceries": "confirmed"
+    },
+    "hazards": [
+     "Shoal mapped inside the harbour near the north breakwater (OSM)"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.45,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Kalamos_(island)",
+     "https://www.openstreetmap.org/node/1561014877",
+     "https://www.openstreetmap.org/way/1550320046",
+     "https://www.openstreetmap.org/node/1561014846"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-kas-kastos",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.91093,
+     38.56749
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ionian_islands",
+    "island": "Kastos",
+    "spot_id": "gr-kas-kastos",
+    "name": "Port de Kastos",
+    "local_name": "Kastos harbour",
+    "local_name_native": "Καστός",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "exposed",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "exposed",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "taverna": "confirmed"
+    },
+    "coordinate_precision": "approx",
+    "confidence_score": 0.35,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Kastos",
+     "https://www.openstreetmap.org/way/948788451",
+     "https://www.openstreetmap.org/way/948765569"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-ith-vathy",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.71503,
+     38.36591
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ionian_islands",
+    "island": "Ithaca",
+    "spot_id": "gr-ith-vathy",
+    "name": "Port de Vathy (Ithaque)",
+    "local_name": "Vathy harbour (Ithaca)",
+    "local_name_native": "Βαθύ Ιθάκης",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "water": "unreliable",
+     "electricity": "none",
+     "fuel": "confirmed",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Gusty north-westerlies blow into the harbour; anchored boats need good ground tackle"
+    ],
+    "coordinate_precision": "approx",
+    "confidence_score": 0.6,
+    "sources": [
+     "https://www.ithaca.gr/?p=7499",
+     "https://www.openstreetmap.org/node/940077867",
+     "https://www.openstreetmap.org/node/12018262941",
+     "https://www.openstreetmap.org/way/974131354"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-ith-kioni",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.69011,
+     38.44969
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ionian_islands",
+    "island": "Ithaca",
+    "spot_id": "gr-ith-kioni",
+    "name": "Port de Kioni",
+    "local_name": "Kioni harbour",
+    "local_name_native": "Κιόνι",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": 10,
+     "max": 20
+    },
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "very_high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Open to east and north-east winds",
+     "Downdraught gusts off the hills in west to north-west winds",
+     "Deep anchoring depths; a second anchor may be needed"
+    ],
+    "coordinate_precision": "approx",
+    "confidence_score": 0.6,
+    "sources": [
+     "https://www.ithaca.gr/?p=7499",
+     "https://www.openstreetmap.org/node/14167568054",
+     "https://www.openstreetmap.org/way/544579865",
+     "https://www.openstreetmap.org/way/544579866"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-ith-frikes",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.66498,
+     38.45904
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ionian_islands",
+    "island": "Ithaca",
+    "spot_id": "gr-ith-frikes",
+    "name": "Port de Frikes",
+    "local_name": "Frikes harbour",
+    "local_name_native": "Φρίκες",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "alongside",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Unsafe in east and north-east winds",
+     "Ferry uses the harbour; keep its berth clear"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.55,
+    "sources": [
+     "https://www.ithaca.gr/?p=7499",
+     "https://www.openstreetmap.org/node/14167568053",
+     "https://www.openstreetmap.org/node/3783043422"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-kef-argostoli",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.49537,
+     38.18122
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ionian_islands",
+    "island": "Kefalonia",
+    "spot_id": "gr-kef-argostoli",
+    "name": "Port d'Argostoli",
+    "local_name": "Argostoli port",
+    "local_name_native": "Λιμάνι Αργοστολίου",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "capacity_estimate": 174,
+    "crowding_profile": "moderate",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "fuel": "unreliable"
+    },
+    "hazards": [
+     "Marina not fully completed; facilities may be missing"
+    ],
+    "coordinate_precision": "approx",
+    "confidence_score": 0.45,
+    "sources": [
+     "https://growthfund.gr/en/project/marina-of-argostoli/",
+     "https://en.wikipedia.org/wiki/Argostoli",
+     "https://www.openstreetmap.org/way/521049345",
+     "https://www.openstreetmap.org/way/521049697"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-kef-sami",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.64822,
+     38.25346
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ionian_islands",
+    "island": "Kefalonia",
+    "spot_id": "gr-kef-sami",
+    "name": "Port de Sami",
+    "local_name": "Sami port",
+    "local_name_native": "Σάμη",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "fuel": "unreliable"
+    },
+    "hazards": [
+     "Ferry port: keep clear of the ferry berths and turning area"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.35,
+    "sources": [
+     "https://www.openstreetmap.org/node/11292664583",
+     "https://www.openstreetmap.org/node/940164019",
+     "https://www.openstreetmap.org/way/948333148"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-kef-agia-efimia",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.60058,
+     38.3025
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ionian_islands",
+    "island": "Kefalonia",
+    "spot_id": "gr-kef-agia",
+    "name": "Port d'Agia Efimia",
+    "local_name": "Agia Efimia harbour",
+    "local_name_native": "Αγία Ευφημία",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "tolerable",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "tolerable",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "very_high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "electricity": "confirmed",
+     "groceries": "confirmed",
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Often full of flotilla yachts in summer"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.45,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Agia_Effimia",
+     "https://www.openstreetmap.org/node/3466420960"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-kef-poros",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.78309,
+     38.14795
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ionian_islands",
+    "island": "Kefalonia",
+    "spot_id": "gr-kef-poros",
+    "name": "Port de Poros (Céphalonie)",
+    "local_name": "Poros harbour (Kefalonia)",
+    "local_name_native": "Πόρος Κεφαλονιάς",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "moderate",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "water": "confirmed",
+     "groceries": "confirmed",
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Year-round car ferry to Kyllini uses the harbour",
+     "Shared with the local fishing fleet"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.4,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Poros,_Cephalonia",
+     "https://www.openstreetmap.org/way/544559453",
+     "https://www.openstreetmap.org/node/13593320054",
+     "https://www.openstreetmap.org/node/2797928841"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-zak-zakynthos",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.90245,
+     37.77955
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ionian_islands",
+    "island": "Zakynthos",
+    "spot_id": "gr-zak-zakynthos",
+    "name": "Port de Zante",
+    "local_name": "Zakynthos port",
+    "local_name_native": "Λιμάνι Ζακύνθου",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "tolerable",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "moderate",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "fuel": "unreliable"
+    },
+    "hazards": [
+     "Commercial and ferry port: keep clear of ferries and cruise ships"
+    ],
+    "coordinate_precision": "approx",
+    "confidence_score": 0.4,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Zakynthos_(city)",
+     "https://www.openstreetmap.org/way/1006656962",
+     "https://growthfund.gr/wp-content/uploads/2025/10/zaky-nthoy-basike-s-plhrofori-es-5.pdf",
+     "https://www.openstreetmap.org/way/976724901"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-zak-agios-nikolaos",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.70568,
+     37.90698
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ionian_islands",
+    "island": "Zakynthos",
+    "spot_id": "gr-zak-agios",
+    "name": "Agios Nikolaos (Zante)",
+    "local_name": "Agios Nikolaos harbour (Zakynthos)",
+    "local_name_native": "Άγιος Νικόλαος Ζακύνθου",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "taverna": "confirmed",
+     "groceries": "confirmed"
+    },
+    "hazards": [
+     "Excursion boats to the Blue Caves and the summer ferry to Pessada use the quay"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.4,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Agios_Nikolaos,_Zakynthos",
+     "https://www.openstreetmap.org/way/77669808"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-att-alimos",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.69997,
+     37.91401
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "saronic_gulf",
+    "island": "Mainland Greece (Attica)",
+    "spot_id": "gr-att-alimos",
+    "name": "Marina d'Alimos",
+    "local_name": "Alimos Marina",
+    "local_name_native": "Μαρίνα Αλίμου",
+    "entity_level": "spot",
+    "type": "marina",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "capacity_estimate": 1100,
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "pontoon"
+    },
+    "services": {
+     "water": "confirmed",
+     "electricity": "confirmed",
+     "fuel": "confirmed",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "confirmed"
+    },
+    "hazards": [
+     "Very busy charter base: heavy traffic of departing yachts on Fridays and Saturdays",
+     "Southerly blows push a short sea against the entrance"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://www.alimos-marina.gr/",
+     "https://www.openstreetmap.org/#map=16/37.911/23.709",
+     "https://www.openstreetmap.org/way/885601435"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-att-flisvos",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.68111,
+     37.93205
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "saronic_gulf",
+    "island": "Mainland Greece (Attica)",
+    "spot_id": "gr-att-flisvos",
+    "name": "Flisvos Marina",
+    "local_name": "Flisvos Marina",
+    "local_name_native": "Μαρίνα Φλοίσβου",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": {
+     "min": 4.5,
+     "max": 16
+    },
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "capacity_estimate": 310,
+    "crowding_profile": "moderate",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "pontoon"
+    },
+    "services": {
+     "water": "confirmed",
+     "electricity": "confirmed",
+     "fuel": "confirmed",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "confirmed"
+    },
+    "hazards": [
+     "Superyacht-oriented marina: limited space for small transient yachts",
+     "Ship traffic towards Piraeus close to the entrance"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://www.flisvosmarina.com/",
+     "https://www.openstreetmap.org/#map=16/37.931/23.68",
+     "https://www.openstreetmap.org/way/452862736"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-att-lavrio",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.06208,
+     37.69597
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "south_euboean_gulf",
+    "island": "Mainland Greece (Attica)",
+    "spot_id": "gr-att-lavrio",
+    "name": "Olympic Marine (Lavrio)",
+    "local_name": "Olympic Marine Lavrio",
+    "local_name_native": "Olympic Marine",
+    "entity_level": "spot",
+    "type": "marina",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "pontoon"
+    },
+    "services": {
+     "water": "confirmed",
+     "electricity": "confirmed",
+     "fuel": "confirmed",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "confirmed"
+    },
+    "hazards": [
+     "Strong gusts in the harbour during meltemi days",
+     "Ferry and commercial traffic in Lavrio port next door"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.65,
+    "sources": [
+     "https://www.olympicmarine.gr/",
+     "https://www.openstreetmap.org/#map=16/37.71/24.056",
+     "https://www.openstreetmap.org/node/5480799656"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-aeg-aegina",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.42647,
+     37.74539
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "saronic_gulf",
+    "island": "Aegina",
+    "spot_id": "gr-aeg-aegina",
+    "name": "Port d'Égine",
+    "local_name": "Aegina port",
+    "local_name_native": "Λιμάνι Αίγινας",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "bottom_types": [
+     "mud"
+    ],
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "tolerable",
+     "W": "exposed",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "tolerable",
+     "W": "exposed",
+     "NW": "tolerable"
+    },
+    "crowding_profile": "very_high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "water": "confirmed",
+     "electricity": "unreliable",
+     "fuel": "confirmed",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "confirmed"
+    },
+    "hazards": [
+     "Frequent ferry and hydrofoil wash in the harbour",
+     "Crossed anchors common on the crowded town quay",
+     "Westerly winds send a surge into the basin"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.5,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Aegina",
+     "https://www.openstreetmap.org/#map=16/37.747/23.427",
+     "https://www.openstreetmap.org/way/614791984"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-aeg-perdika",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.45241,
+     37.69073
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "saronic_gulf",
+    "island": "Aegina",
+    "spot_id": "gr-aeg-perdika",
+    "name": "Perdika (Égine)",
+    "local_name": "Perdika harbour",
+    "local_name_native": "Πέρδικα",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "tolerable",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "tolerable",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "water": "unreliable",
+     "electricity": "none",
+     "fuel": "none",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "none"
+    },
+    "hazards": [
+     "Shallow water near the inner end of the quay",
+     "Small harbour fills quickly on summer weekends"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.35,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Aegina",
+     "https://www.openstreetmap.org/#map=16/37.689/23.452",
+     "https://www.openstreetmap.org/node/8170743635"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-aeg-moni",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.43582,
+     37.6959
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "saronic_gulf",
+    "island": "Moni",
+    "spot_id": "gr-aeg-moni",
+    "name": "Île de Moni",
+    "local_name": "Moni island",
+    "local_name_native": "Μονή",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "anchoring_method": "anchor_only",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "sandy_beach"
+    },
+    "services": {
+     "water": "none",
+     "electricity": "none",
+     "fuel": "none",
+     "groceries": "none",
+     "taverna": "seasonal",
+     "repair": "none"
+    },
+    "hazards": [
+     "Steep-to bottom: anchor in deep water close to shore",
+     "Day-tripper boats from Aegina crowd the cove"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.3,
+    "sources": [
+     "https://www.openstreetmap.org/#map=16/37.69/23.438",
+     "https://www.openstreetmap.org/node/5676350299"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-por-poros",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.45313,
+     37.50128
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "saronic_gulf",
+    "island": "Poros",
+    "spot_id": "gr-por-poros",
+    "name": "Port de Poros",
+    "local_name": "Poros harbour",
+    "local_name_native": "Πόρος",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "bottom_types": [
+     "mud"
+    ],
+    "holding_quality": "moderate",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "very_high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "water": "confirmed",
+     "electricity": "confirmed",
+     "fuel": "confirmed",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "confirmed"
+    },
+    "hazards": [
+     "Current and ferry wash along the narrow channel",
+     "Crossed anchors on the busy quay",
+     "Gusts funnel along the channel in strong winds"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.5,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Poros",
+     "https://www.openstreetmap.org/#map=16/37.499/23.454",
+     "https://www.openstreetmap.org/way/403503778"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-por-russian-bay",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.4333,
+     37.51814
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "saronic_gulf",
+    "island": "Poros",
+    "spot_id": "gr-por-russian",
+    "name": "Baie des Russes (Poros)",
+    "local_name": "Russian Bay (Poros)",
+    "local_name_native": "Ρώσικος Ναύσταθμος",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "anchoring_method": "anchor_only",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "sandy_beach"
+    },
+    "services": {
+     "water": "none",
+     "electricity": "none",
+     "fuel": "none",
+     "groceries": "none",
+     "taverna": "seasonal",
+     "repair": "none"
+    },
+    "hazards": [
+     "Ruins of the old Russian naval station are protected monuments: land with care",
+     "Afternoon sea breeze can make the bay choppy"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.4,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Poros",
+     "https://www.openstreetmap.org/#map=16/37.504/23.413",
+     "https://www.openstreetmap.org/node/2063100934"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-pel-ermioni",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.24974,
+     37.38578
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "saronic_gulf",
+    "island": "Mainland Greece (Peloponnese)",
+    "spot_id": "gr-pel-ermioni",
+    "name": "Port d'Ermioni",
+    "local_name": "Ermioni harbour",
+    "local_name_native": "Ερμιόνη",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "moderate",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "water": "confirmed",
+     "electricity": "unreliable",
+     "fuel": "unreliable",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Easterly winds send swell onto the main quay",
+     "Ferry and hydrofoil berth at the quay end"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.4,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Ermioni",
+     "https://www.openstreetmap.org/#map=16/37.386/23.248",
+     "https://www.openstreetmap.org/node/10771869339"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-pel-porto-heli",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.14516,
+     37.32716
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "argolic_gulf",
+    "island": "Mainland Greece (Peloponnese)",
+    "spot_id": "gr-pel-porto",
+    "name": "Porto Heli",
+    "local_name": "Porto Heli",
+    "local_name_native": "Πόρτο Χέλι",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "bottom_types": [
+     "mud"
+    ],
+    "holding_quality": "good",
+    "anchoring_method": "anchor_only",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "capacity_estimate": 80,
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "water": "confirmed",
+     "electricity": "unreliable",
+     "fuel": "confirmed",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "confirmed"
+    },
+    "hazards": [
+     "Shallow patches near the edges of the bay",
+     "Many moored local boats and buoys limit swinging room"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.5,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Porto_Cheli",
+     "https://www.openstreetmap.org/#map=16/37.32/23.145",
+     "https://www.openstreetmap.org/way/839678933"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-spe-spetses",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.16303,
+     37.26347
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "argolic_gulf",
+    "island": "Spetses",
+    "spot_id": "gr-spe-spetses",
+    "name": "Spetses — Vieux port (Baltiza)",
+    "local_name": "Spetses Old Harbour",
+    "local_name_native": "Παλιό Λιμάνι Σπετσών",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "bottom_types": [
+     "mud"
+    ],
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "very_high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "water": "unreliable",
+     "electricity": "unreliable",
+     "fuel": "confirmed",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "confirmed"
+    },
+    "hazards": [
+     "Very crowded inlet: anchors laid across each other",
+     "Traditional boatyards and slipways line the shore",
+     "Water-taxi wash"
+    ],
+    "coordinate_precision": "approx",
+    "confidence_score": 0.4,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Spetses",
+     "https://www.openstreetmap.org/#map=16/37.26/23.162",
+     "https://www.openstreetmap.org/way/319265406"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-dok-dokos",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.30718,
+     37.3354
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "saronic_gulf",
+    "island": "Dokos",
+    "spot_id": "gr-dok-dokos",
+    "name": "Baie de Skindos (Dokos)",
+    "local_name": "Skindos bay (Dokos)",
+    "local_name_native": "Δοκός",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "bottom_types": [
+     "sand",
+     "weed"
+    ],
+    "anchoring_method": "anchor_only",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "moderate",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "rocky"
+    },
+    "services": {
+     "water": "none",
+     "electricity": "none",
+     "fuel": "none",
+     "groceries": "none",
+     "taverna": "none",
+     "repair": "none"
+    },
+    "hazards": [
+     "Protected underwater archaeological zone around the island (Early Bronze Age wreck)",
+     "No supplies ashore"
+    ],
+    "coordinate_precision": "approx",
+    "confidence_score": 0.4,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Dokos",
+     "https://www.openstreetmap.org/#map=16/37.348/23.333",
+     "https://www.openstreetmap.org/relation/543213"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-pel-nafplio",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.79576,
+     37.56829
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "argolic_gulf",
+    "island": "Mainland Greece (Peloponnese)",
+    "spot_id": "gr-pel-nafplio",
+    "name": "Port de Nauplie",
+    "local_name": "Nafplio port",
+    "local_name_native": "Λιμάνι Ναυπλίου",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "crowding_profile": "moderate",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "water": "unreliable",
+     "electricity": "unreliable",
+     "fuel": "unreliable",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Afternoon southerly sea breeze makes the quay uncomfortable",
+     "Shallow harbour: limited depth for deep keels"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.5,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Nafplio",
+     "https://www.openstreetmap.org/#map=16/37.568/22.798",
+     "https://www.openstreetmap.org/way/495500892"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-pel-plaka",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.8933,
+     37.14597
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "argolic_gulf",
+    "island": "Mainland Greece (Peloponnese)",
+    "spot_id": "gr-pel-plaka",
+    "name": "Plaka (Léonidio)",
+    "local_name": "Plaka harbour (Leonidio)",
+    "local_name_native": "Πλάκα Λεωνιδίου",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "moderate",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "water": "unreliable",
+     "electricity": "none",
+     "fuel": "none",
+     "groceries": "unreliable",
+     "taverna": "confirmed",
+     "repair": "none"
+    },
+    "hazards": [
+     "Small harbour shared with the fishing fleet",
+     "Easterly swell enters the basin"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.35,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Leonidio",
+     "https://www.openstreetmap.org/#map=16/37.152/22.893",
+     "https://www.openstreetmap.org/node/5685240079"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-pel-kyparissi",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.99386,
+     36.97121
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "myrtoan_sea",
+    "island": "Mainland Greece (Peloponnese)",
+    "spot_id": "gr-pel-kyparissi",
+    "name": "Kyparissi",
+    "local_name": "Kyparissi harbour",
+    "local_name_native": "Κυπαρίσσι",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "moderate",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "water": "unreliable",
+     "electricity": "none",
+     "fuel": "none",
+     "groceries": "unreliable",
+     "taverna": "confirmed",
+     "repair": "none"
+    },
+    "hazards": [
+     "Bay open to the east: untenable in easterly winds",
+     "Steep mountains can produce strong downslope gusts"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.3,
+    "sources": [
+     "https://www.openstreetmap.org/#map=16/36.98/22.993",
+     "https://www.openstreetmap.org/way/503150945"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-pel-gerakas",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.084,
+     36.786
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "myrtoan_sea",
+    "island": "Mainland Greece (Peloponnese)",
+    "spot_id": "gr-pel-gerakas",
+    "name": "Gerakas",
+    "local_name": "Gerakas",
+    "local_name_native": "Γέρακας",
+    "entity_level": "spot",
+    "type": "shelter_cove",
+    "anchoring_method": "alongside",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "low",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "water": "unreliable",
+     "electricity": "none",
+     "fuel": "none",
+     "groceries": "none",
+     "taverna": "seasonal",
+     "repair": "none"
+    },
+    "hazards": [
+     "Narrow entrance hard to identify from offshore",
+     "Entrance dangerous in strong easterly swell",
+     "Shallow lagoon at the head of the inlet"
+    ],
+    "coordinate_precision": "approx",
+    "confidence_score": 0.35,
+    "sources": [
+     "https://www.openstreetmap.org/#map=16/36.786/23.084"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-pel-monemvasia",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.03905,
+     36.68316
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "myrtoan_sea",
+    "island": "Mainland Greece (Peloponnese)",
+    "spot_id": "gr-pel-monemvasia",
+    "name": "Port de Monemvasia (Gefyra)",
+    "local_name": "Monemvasia harbour",
+    "local_name_native": "Γέφυρα Μονεμβασιάς",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "moderate",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "water": "unreliable",
+     "electricity": "unreliable",
+     "fuel": "unreliable",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "none"
+    },
+    "hazards": [
+     "Harbour open to northerly winds",
+     "Shallow areas near the causeway"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.4,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Monemvasia",
+     "https://www.openstreetmap.org/#map=16/36.687/23.04",
+     "https://www.openstreetmap.org/node/835715401"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-pel-kalamata",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.10572,
+     37.024
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "messenian_gulf",
+    "island": "Mainland Greece (Peloponnese)",
+    "spot_id": "gr-pel-kalamata",
+    "name": "Marina de Kalamata",
+    "local_name": "Kalamata Marina",
+    "local_name_native": "Μαρίνα Καλαμάτας",
+    "entity_level": "spot",
+    "type": "marina",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "tolerable",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "tolerable",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "moderate",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "pontoon"
+    },
+    "services": {
+     "water": "confirmed",
+     "electricity": "confirmed",
+     "fuel": "unreliable",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "confirmed"
+    },
+    "hazards": [
+     "Max draught around 3 m reported",
+     "Southerly gales send swell towards the entrance"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.35,
+    "sources": [
+     "https://www.openstreetmap.org/#map=16/37.023/22.111",
+     "https://www.openstreetmap.org/way/684472510"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-pel-pylos",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.69481,
+     36.91495
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ionian_sea",
+    "island": "Mainland Greece (Peloponnese)",
+    "spot_id": "gr-pel-pylos",
+    "name": "Port de Pylos",
+    "local_name": "Pylos harbour",
+    "local_name_native": "Πύλος",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "tolerable"
+    },
+    "crowding_profile": "moderate",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "water": "unreliable",
+     "electricity": "unreliable",
+     "fuel": "unreliable",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Cruise ships use the modern pier in summer",
+     "Fetch across Navarino Bay raises a chop in strong NW winds",
+     "Marina east of the port under modernisation"
+    ],
+    "coordinate_precision": "approx",
+    "confidence_score": 0.5,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Pylos",
+     "https://www.openstreetmap.org/#map=16/36.913/21.695",
+     "https://www.openstreetmap.org/way/627912851"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-kea-vourkari",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.32432,
+     37.66596
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "cyclades",
+    "island": "Kea",
+    "spot_id": "gr-kea-vourkari",
+    "name": "Vourkari (Kéa)",
+    "local_name": "Vourkari (Kea)",
+    "local_name_native": "Βουρκάρι",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": 2,
+     "max": 3
+    },
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "crowding_profile": "very_high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "water": "unreliable",
+     "electricity": "unreliable",
+     "fuel": "none",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "none"
+    },
+    "hazards": [
+     "Full on summer weekends (close to Athens)",
+     "Shallower water close to the quay; average depth about 3 m"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.7,
+    "sources": [
+     "https://www.portofsyros.gr/wp-content/uploads/2022/10/ΚΕΦ-3-ΠΛΗΡΟΦΟΡΙΕΣ-ΛΙΜΕΝΩΝ.pdf",
+     "https://en.wikipedia.org/wiki/Vourkari",
+     "https://www.openstreetmap.org/#map=16/37.669/24.324",
+     "https://www.openstreetmap.org/way/560499028"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-kyt-loutra",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.42602,
+     37.44253
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "cyclades",
+    "island": "Kythnos",
+    "spot_id": "gr-kyt-loutra",
+    "name": "Loutra (Kythnos)",
+    "local_name": "Loutra harbour (Kythnos)",
+    "local_name_native": "Λουτρά Κύθνου",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": 3,
+     "max": 4
+    },
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "water": "unreliable",
+     "electricity": "unreliable",
+     "fuel": "none",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "none"
+    },
+    "hazards": [
+     "Warm thermal spring flows into the sea at the shore",
+     "Harbour shared with fishing boats and crowded in summer"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.6,
+    "sources": [
+     "https://www.portofsyros.gr/wp-content/uploads/2022/10/ΚΕΦ-3-ΠΛΗΡΟΦΟΡΙΕΣ-ΛΙΜΕΝΩΝ.pdf",
+     "https://en.wikipedia.org/wiki/Loutra,_Kythnos",
+     "https://www.openstreetmap.org/#map=16/37.444/24.428",
+     "https://www.openstreetmap.org/node/4419689726"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-ser-livadi",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.51582,
+     37.14226
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "cyclades",
+    "island": "Serifos",
+    "spot_id": "gr-ser-livadi",
+    "name": "Livadi (Sérifos)",
+    "local_name": "Livadi port (Serifos)",
+    "local_name_native": "Λιβάδι Σερίφου",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "water": "confirmed",
+     "electricity": "confirmed",
+     "fuel": "unreliable",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "none"
+    },
+    "hazards": [
+     "Bay open to the south-east: uncomfortable in southerly winds",
+     "Ferry manoeuvres near the main pier"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.65,
+    "sources": [
+     "https://www.portofsyros.gr/wp-content/uploads/2022/10/ΚΕΦ-3-ΠΛΗΡΟΦΟΡΙΕΣ-ΛΙΜΕΝΩΝ.pdf",
+     "https://www.openstreetmap.org/#map=16/37.142/24.515",
+     "https://www.openstreetmap.org/way/548969015"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-sif-kamares",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.67416,
+     36.99031
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "cyclades",
+    "island": "Sifnos",
+    "spot_id": "gr-sif-kamares",
+    "name": "Kamares (Siphnos)",
+    "local_name": "Kamares port (Sifnos)",
+    "local_name_native": "Καμάρες",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "bottom_types": [
+     "sand"
+    ],
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "tolerable"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "sandy_beach"
+    },
+    "services": {
+     "water": "unreliable",
+     "electricity": "unreliable",
+     "fuel": "unreliable",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "none"
+    },
+    "hazards": [
+     "Meltemi gusts funnel down the valley into the bay",
+     "Bay open to the west: swell with W-SW winds",
+     "Ferry wash at the quay"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.45,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Kamares,_Sifnos",
+     "https://www.openstreetmap.org/#map=16/36.994/24.668",
+     "https://www.openstreetmap.org/node/248396867"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-mil-adamas",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.44488,
+     36.72346
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "cyclades",
+    "island": "Milos",
+    "spot_id": "gr-mil-adamas",
+    "name": "Adamas (Milos)",
+    "local_name": "Adamas port (Milos)",
+    "local_name_native": "Αδάμαντας",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "very_high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "pontoon"
+    },
+    "services": {
+     "water": "unreliable",
+     "electricity": "unreliable",
+     "fuel": "unreliable",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Visitor berths exposed when the wind turns south",
+     "Ferry and excursion boat traffic in the port"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.45,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Adamantas",
+     "https://www.openstreetmap.org/#map=16/36.726/24.446",
+     "https://www.openstreetmap.org/node/678193994"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-syr-ermoupoli",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.93678,
+     37.43546
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "cyclades",
+    "island": "Syros",
+    "spot_id": "gr-syr-ermoupoli",
+    "name": "Ermoupoli (Syros)",
+    "local_name": "Ermoupoli port",
+    "local_name_native": "Ερμούπολη",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": 4.5,
+     "max": 8
+    },
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "capacity_estimate": 100,
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "water": "confirmed",
+     "electricity": "confirmed",
+     "fuel": "unreliable",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "confirmed"
+    },
+    "hazards": [
+     "Commercial, ferry and cruise traffic in the harbour",
+     "South-easterly winds make the yacht quay uncomfortable"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.75,
+    "sources": [
+     "https://www.portofsyros.gr/en/facilities/tourist/hermoupolis/",
+     "https://www.portofsyros.gr/wp-content/uploads/2022/10/ΚΕΦ-3-ΠΛΗΡΟΦΟΡΙΕΣ-ΛΙΜΕΝΩΝ.pdf",
+     "https://www.openstreetmap.org/#map=16/37.442/24.944",
+     "https://www.openstreetmap.org/way/335361123"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-tin-tinos",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.16159,
+     37.53701
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "cyclades",
+    "island": "Tinos",
+    "spot_id": "gr-tin-tinos",
+    "name": "Port de Tinos",
+    "local_name": "Tinos port",
+    "local_name_native": "Λιμάνι Τήνου",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "water": "unreliable",
+     "electricity": "unreliable",
+     "fuel": "unreliable",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Meltemi (N-NW in summer) gusts strongly over the island into the harbour",
+     "Heavy ferry traffic and wash",
+     "Southerly winds send swell into the basin"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.35,
+    "sources": [
+     "https://www.openstreetmap.org/#map=16/37.537/25.161",
+     "https://www.openstreetmap.org/node/659997430"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-and-batsi",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.78531,
+     37.85682
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "cyclades",
+    "island": "Andros",
+    "spot_id": "gr-and-batsi",
+    "name": "Batsi (Andros)",
+    "local_name": "Batsi harbour (Andros)",
+    "local_name_native": "Μπατσί",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "tolerable"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "water": "unreliable",
+     "electricity": "unreliable",
+     "fuel": "none",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "none"
+    },
+    "hazards": [
+     "Meltemi (N-NW in summer) gusts down the hills into the bay",
+     "Small harbour with limited visitor space",
+     "Swell enters with W-SW winds"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.3,
+    "sources": [
+     "https://www.openstreetmap.org/#map=16/37.856/24.782",
+     "https://www.openstreetmap.org/way/410093157"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-myk-tourlos",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.32634,
+     37.46494
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "cyclades",
+    "island": "Mykonos",
+    "spot_id": "gr-myk-tourlos",
+    "name": "Marina de Mykonos (Tourlos)",
+    "local_name": "Mykonos Marina (Tourlos)",
+    "local_name_native": "Μαρίνα Μυκόνου",
+    "entity_level": "spot",
+    "type": "marina",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "tolerable"
+    },
+    "crowding_profile": "very_high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "pontoon"
+    },
+    "services": {
+     "water": "unreliable",
+     "electricity": "unreliable",
+     "fuel": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "confirmed",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Meltemi (N-NW in summer) can blow very hard with surge inside the basin",
+     "Ferries and cruise ships use the adjacent new port",
+     "Few visitor berths in high season"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.45,
+    "sources": [
+     "https://growthfund.gr/en/project/port-of-mykonos/",
+     "https://www.openstreetmap.org/#map=16/37.461/25.326",
+     "https://www.openstreetmap.org/node/3701704798"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-par-parikia",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.14954,
+     37.08659
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "cyclades",
+    "island": "Paros",
+    "spot_id": "gr-par-parikia",
+    "name": "Parikia (Paros)",
+    "local_name": "Parikia port",
+    "local_name_native": "Παροικιά",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "tolerable",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "tolerable",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "crowding_profile": "very_high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "water": "unreliable",
+     "electricity": "unreliable",
+     "fuel": "unreliable",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Meltemi (N-NW in summer) sends a swell into the bay",
+     "Constant ferry traffic and wash",
+     "Shallow water in parts of the yacht basin"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.3,
+    "sources": [
+     "https://www.openstreetmap.org/#map=16/37.087/25.15",
+     "https://www.openstreetmap.org/way/310422565"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-ant-antiparos",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.08454,
+     37.04038
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "cyclades",
+    "island": "Antiparos",
+    "spot_id": "gr-ant-antiparos",
+    "name": "Port d'Antiparos",
+    "local_name": "Antiparos port",
+    "local_name_native": "Λιμάνι Αντιπάρου",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "water": "unreliable",
+     "electricity": "unreliable",
+     "fuel": "none",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "none"
+    },
+    "hazards": [
+     "Shallow channel between Paros and Antiparos: watch depths",
+     "Car-ferry shuttle to Pounta at the quay"
+    ],
+    "coordinate_precision": "approx",
+    "confidence_score": 0.3,
+    "sources": [
+     "https://www.openstreetmap.org/#map=16/37.04/25.082",
+     "https://www.openstreetmap.org/way/977079757"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-dsp-despotiko",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.00275,
+     36.96309
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "cyclades",
+    "island": "Despotiko",
+    "spot_id": "gr-dsp-despotiko",
+    "name": "Despotiko",
+    "local_name": "Despotiko",
+    "local_name_native": "Δεσποτικό",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "bottom_types": [
+     "sand"
+    ],
+    "anchoring_method": "anchor_only",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "sandy_beach"
+    },
+    "services": {
+     "water": "none",
+     "electricity": "none",
+     "fuel": "none",
+     "groceries": "none",
+     "taverna": "none",
+     "repair": "none"
+    },
+    "hazards": [
+     "Passage to the north between Despotiko and Antiparos only about 1 m deep",
+     "Natura 2000 area with monk seals: anchor on sand",
+     "Archaeological site ashore (sanctuary of Apollo)"
+    ],
+    "coordinate_precision": "approx",
+    "confidence_score": 0.55,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Despotiko",
+     "https://www.openstreetmap.org/#map=16/36.964/25.0",
+     "https://www.openstreetmap.org/relation/530737"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-nax-naxos",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.37479,
+     37.10466
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "cyclades",
+    "island": "Naxos",
+    "spot_id": "gr-nax-naxos",
+    "name": "Port de Naxos",
+    "local_name": "Naxos port",
+    "local_name_native": "Λιμάνι Νάξου",
+    "entity_level": "spot",
+    "type": "marina",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "tolerable"
+    },
+    "crowding_profile": "very_high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "pontoon"
+    },
+    "services": {
+     "water": "confirmed",
+     "electricity": "confirmed",
+     "fuel": "unreliable",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Meltemi (N-NW in summer) gusts across the basin",
+     "Shallow marina: check depth for deep keels",
+     "Ferry wash from the adjacent pier"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.4,
+    "sources": [
+     "https://www.openstreetmap.org/#map=16/37.107/25.373",
+     "https://www.openstreetmap.org/way/384671017"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-kou-koufonisia",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.58049,
+     36.9284
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "cyclades",
+    "island": "Koufonisia",
+    "spot_id": "gr-kou-koufonisia",
+    "name": "Koufonissia",
+    "local_name": "Koufonisia port",
+    "local_name_native": "Κουφονήσια",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "very_high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "water": "unreliable",
+     "electricity": "none",
+     "fuel": "none",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "none"
+    },
+    "hazards": [
+     "Limited quay space shared with a large fishing fleet",
+     "Shallow reefs and rocks around the channel with Kato Koufonisi"
+    ],
+    "coordinate_precision": "approx",
+    "confidence_score": 0.4,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Koufonisia",
+     "https://www.openstreetmap.org/#map=16/36.933/25.6",
+     "https://www.openstreetmap.org/node/2534957470"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-amo-katapola",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.86273,
+     36.82745
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "cyclades",
+    "island": "Amorgos",
+    "spot_id": "gr-amo-katapola",
+    "name": "Katapola (Amorgos)",
+    "local_name": "Katapola port (Amorgos)",
+    "local_name_native": "Κατάπολα",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "tolerable",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "tolerable",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "water": "unreliable",
+     "electricity": "unreliable",
+     "fuel": "unreliable",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "none"
+    },
+    "hazards": [
+     "Meltemi (N-NW in summer) gusts down the slopes into the bay",
+     "Ferry wash at the quay",
+     "Swell enters with westerly winds"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.35,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Katapola",
+     "https://www.openstreetmap.org/#map=16/36.83/25.862",
+     "https://www.openstreetmap.org/node/300307859"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-ios-ios",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.27253,
+     36.7235
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "cyclades",
+    "island": "Ios",
+    "spot_id": "gr-ios-ios",
+    "name": "Port d'Ios",
+    "local_name": "Ios port",
+    "local_name_native": "Λιμάνι Ίου",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "water": "unreliable",
+     "electricity": "unreliable",
+     "fuel": "unreliable",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "none"
+    },
+    "hazards": [
+     "Meltemi (N-NW in summer) gusts into the harbour",
+     "Anchors often foul laid lines or other anchors",
+     "Ferry traffic at the main pier"
+    ],
+    "coordinate_precision": "approx",
+    "confidence_score": 0.3,
+    "sources": [
+     "https://www.openstreetmap.org/#map=16/36.723/25.279",
+     "https://www.openstreetmap.org/way/977945592"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-fol-karavostasis",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.95005,
+     36.6151
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "cyclades",
+    "island": "Folegandros",
+    "spot_id": "gr-fol-karavostasis",
+    "name": "Karavostasis (Folégandros)",
+    "local_name": "Karavostasis port (Folegandros)",
+    "local_name_native": "Καραβοστάσης",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "moderate",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "water": "unreliable",
+     "electricity": "none",
+     "fuel": "none",
+     "groceries": "unreliable",
+     "taverna": "confirmed",
+     "repair": "none"
+    },
+    "hazards": [
+     "Many charted rocks off the coast near the harbour (OSM seamarks)",
+     "Easterly swell enters the bay",
+     "Ferries berth at the same mole"
+    ],
+    "coordinate_precision": "approx",
+    "confidence_score": 0.3,
+    "sources": [
+     "https://www.openstreetmap.org/#map=16/36.615/24.947",
+     "https://www.openstreetmap.org/way/504544298"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-san-vlychada",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.43517,
+     36.33657
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "cyclades",
+    "island": "Santorini",
+    "spot_id": "gr-san-vlychada",
+    "name": "Marina de Vlychada (Santorin)",
+    "local_name": "Vlychada Marina (Santorini)",
+    "local_name_native": "Μαρίνα Βλυχάδας",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": {
+     "min": 2,
+     "max": 2.5
+    },
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "tolerable",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "tolerable",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "water": "confirmed",
+     "electricity": "confirmed",
+     "fuel": "unreliable",
+     "groceries": "none",
+     "taverna": "confirmed",
+     "repair": "confirmed"
+    },
+    "hazards": [
+     "Shallow entrance prone to silting: check depth before entering",
+     "Maximum boat length 15 m in the shelter",
+     "Entrance faces the open south: dangerous in strong southerlies"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.6,
+    "sources": [
+     "https://www.santoriniports.gov.gr/en/fishery-shelter",
+     "https://www.openstreetmap.org/#map=16/36.337/25.432",
+     "https://www.openstreetmap.org/way/377120202"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-rho-mandraki",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.22659,
+     36.44913
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "dodecanese",
+    "island": "Rhodes",
+    "spot_id": "gr-rho-mandraki",
+    "name": "Rhodes — Mandraki",
+    "local_name": "Mandraki Harbour (Rhodes)",
+    "local_name_native": "Μανδράκι Ρόδου",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "very_high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "groceries": "confirmed",
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Gusty meltemi blows across the harbour",
+     "Busy with excursion boats in summer"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.5,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Rhodes_(city)",
+     "https://www.openstreetmap.org/#map=16/36.45/28.227",
+     "https://www.openstreetmap.org/way/844205995"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-rho-marina",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.23863,
+     36.43423
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "dodecanese",
+    "island": "Rhodes",
+    "spot_id": "gr-rho-marina",
+    "name": "Marina de Rhodes",
+    "local_name": "Rhodes Marina",
+    "local_name_native": "Μαρίνα Ρόδου",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": {
+     "min": 5,
+     "max": 6.5
+    },
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "capacity_estimate": 382,
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "pontoon"
+    },
+    "services": {
+     "electricity": "confirmed",
+     "repair": "confirmed",
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Entrance next to the busy commercial and ferry port"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.65,
+    "sources": [
+     "https://www.rodosmarina.com/",
+     "https://news.gtp.gr/2015/08/25/new-marina-on-rhodes-starts-trial-operation/",
+     "https://en.wikipedia.org/wiki/Rhodes_(city)",
+     "https://www.openstreetmap.org/node/4192306889"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-rho-lindos",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.08779,
+     36.09615
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "dodecanese",
+    "island": "Rhodes",
+    "spot_id": "gr-rho-lindos",
+    "name": "Baie de Lindos",
+    "local_name": "Lindos bay",
+    "local_name_native": "Όρμος Λίνδου",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "bottom_types": [
+     "sand"
+    ],
+    "anchoring_method": "anchor_only",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "very_high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "sandy_beach"
+    },
+    "services": {
+     "taverna": "confirmed",
+     "groceries": "confirmed"
+    },
+    "hazards": [
+     "Buoyed swimming zones off the beaches",
+     "Open to easterly and southerly swell"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.45,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Lindos",
+     "https://www.openstreetmap.org/#map=16/36.093/28.088",
+     "https://www.openstreetmap.org/node/1806389023"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-sym-gialos",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     27.83681,
+     36.61601
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "dodecanese",
+    "island": "Symi",
+    "spot_id": "gr-sym-gialos",
+    "name": "Symi — Gialos",
+    "local_name": "Gialos harbour (Symi)",
+    "local_name_native": "Γιαλός Σύμης",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "bottom_types": [
+     "mud"
+    ],
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "crowding_profile": "very_high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "groceries": "confirmed",
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Ferry and excursion boat wash in the narrow harbour",
+     "Crossed anchors common on the crowded quay",
+     "Gusts down the valleys in strong winds"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.5,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Symi",
+     "https://www.openstreetmap.org/#map=16/36.616/27.838",
+     "https://www.openstreetmap.org/node/4219292365"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-sym-panormitis",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     27.8447,
+     36.55024
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "dodecanese",
+    "island": "Symi",
+    "spot_id": "gr-sym-panormitis",
+    "name": "Panormitis (Symi)",
+    "local_name": "Panormitis bay",
+    "local_name_native": "Πανορμίτης",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "anchoring_method": "anchor_only",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "tolerable",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Ferries and excursion boats use the monastery quay",
+     "Gusts funnel into the bay in strong winds"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.45,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Panormitis_Monastery",
+     "https://www.openstreetmap.org/#map=16/36.55/27.855",
+     "https://www.openstreetmap.org/node/11488885632"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-kos-marina",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     27.30246,
+     36.89165
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "dodecanese",
+    "island": "Kos",
+    "spot_id": "gr-kos-marina",
+    "name": "Marina de Kos",
+    "local_name": "Kos Marina",
+    "local_name_native": "Μαρίνα Κω",
+    "entity_level": "spot",
+    "type": "marina",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "capacity_estimate": 250,
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "pontoon"
+    },
+    "services": {
+     "groceries": "confirmed",
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Meltemi gusts make berthing harder"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.6,
+    "sources": [
+     "https://kos.gr/kos-island/kos-marina",
+     "https://www.openstreetmap.org/#map=16/36.889/27.302",
+     "https://www.openstreetmap.org/way/439886578"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-ler-lakki",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.84885,
+     37.12981
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "dodecanese",
+    "island": "Leros",
+    "spot_id": "gr-ler-lakki",
+    "name": "Lakki (Leros)",
+    "local_name": "Lakki harbour (Leros)",
+    "local_name_native": "Λακκί",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "bottom_types": [
+     "mud"
+    ],
+    "holding_quality": "good",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "tolerable",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "tolerable",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "crowding_profile": "moderate",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "confirmed"
+    },
+    "hazards": [
+     "Military/naval zones in parts of the bay",
+     "Westerly gusts can raise a chop at the quay"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.55,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Lakki,_Leros",
+     "https://en.wikipedia.org/wiki/Leros",
+     "https://www.openstreetmap.org/#map=16/37.128/26.85",
+     "https://www.openstreetmap.org/node/497589265"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-pat-skala",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.54458,
+     37.32346
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "dodecanese",
+    "island": "Patmos",
+    "spot_id": "gr-pat-skala",
+    "name": "Skala (Patmos)",
+    "local_name": "Skala port (Patmos)",
+    "local_name_native": "Σκάλα Πάτμου",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "bottom_types": [
+     "mud",
+     "sand"
+    ],
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "tolerable",
+     "E": "exposed",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "very_high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "groceries": "confirmed",
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Ferries and cruise tenders manoeuvre at the quay",
+     "Meltemi gusts across the bay"
+    ],
+    "coordinate_precision": "approx",
+    "confidence_score": 0.45,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Patmos",
+     "https://www.openstreetmap.org/#map=16/37.322/26.546",
+     "https://www.openstreetmap.org/way/970733383"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-lip-lipsi",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.76581,
+     37.29431
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "dodecanese",
+    "island": "Lipsi",
+    "spot_id": "gr-lip-lipsi",
+    "name": "Port de Lipsi",
+    "local_name": "Lipsi port",
+    "local_name_native": "Λειψοί",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "groceries": "confirmed",
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Southerly winds push swell into the harbour"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.4,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Lipsi",
+     "https://www.openstreetmap.org/#map=16/37.297/26.765",
+     "https://www.openstreetmap.org/way/1353164576"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-kal-pothia",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.98642,
+     36.94942
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "dodecanese",
+    "island": "Kalymnos",
+    "spot_id": "gr-kal-pothia",
+    "name": "Pothia (Kalymnos)",
+    "local_name": "Pothia port (Kalymnos)",
+    "local_name_native": "Πόθια",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "groceries": "confirmed",
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Ferry traffic in the harbour",
+     "Strong gusts off the hills in meltemi"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.45,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Kalymnos",
+     "https://www.openstreetmap.org/#map=16/36.95/26.985",
+     "https://www.openstreetmap.org/node/550020387"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-nis-pali",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     27.17071,
+     36.61931
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "dodecanese",
+    "island": "Nisyros",
+    "spot_id": "gr-nis-pali",
+    "name": "Pali (Nisyros)",
+    "local_name": "Pali harbour (Nisyros)",
+    "local_name_native": "Πάλοι",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "tolerable"
+    },
+    "crowding_profile": "moderate",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Entrance may silt; check depth on approach",
+     "Northerly swell can enter in meltemi"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.35,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Nisyros",
+     "https://www.openstreetmap.org/#map=16/36.615/27.172",
+     "https://www.openstreetmap.org/node/497588058"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-til-livadia",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     27.38591,
+     36.41675
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "dodecanese",
+    "island": "Tilos",
+    "spot_id": "gr-til-livadia",
+    "name": "Livadia (Tilos)",
+    "local_name": "Livadia port (Tilos)",
+    "local_name_native": "Λιβάδια Τήλου",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "tolerable",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "tolerable",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "moderate",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "taverna": "confirmed",
+     "groceries": "confirmed"
+    },
+    "hazards": [
+     "Easterly swell enters the bay"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.4,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Tilos",
+     "https://www.openstreetmap.org/#map=16/36.418/27.387",
+     "https://www.openstreetmap.org/way/412972267"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-kst-kastellorizo",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.5912,
+     36.15024
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "dodecanese",
+    "island": "Kastellorizo",
+    "spot_id": "gr-kst-kastellorizo",
+    "name": "Kastellorizo",
+    "local_name": "Kastellorizo harbour",
+    "local_name_native": "Μεγίστη",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "taverna": "confirmed",
+     "groceries": "confirmed"
+    },
+    "hazards": [
+     "Harbour open to the north and north-east",
+     "Turkish territorial waters very close (Kas)"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.5,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Kastellorizo",
+     "https://www.openstreetmap.org/#map=16/36.149/29.593",
+     "https://www.openstreetmap.org/way/876548332"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-ast-skala",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.35528,
+     36.54778
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "dodecanese",
+    "island": "Astypalaia",
+    "spot_id": "gr-ast-skala",
+    "name": "Skala (Astypalée)",
+    "local_name": "Skala port (Astypalaia)",
+    "local_name_native": "Σκάλα Αστυπάλαιας",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "tolerable",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "crowding_profile": "moderate",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "taverna": "confirmed",
+     "groceries": "confirmed"
+    },
+    "hazards": [
+     "Southerly swell enters the old harbour"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.4,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Astypalaia",
+     "https://www.openstreetmap.org/#map=16/36.548/26.353",
+     "https://www.openstreetmap.org/node/555982450"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-ski-skiathos",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.49178,
+     39.16207
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "sporades",
+    "island": "Skiathos",
+    "spot_id": "gr-ski-skiathos",
+    "name": "Port de Skiathos",
+    "local_name": "Skiathos port",
+    "local_name_native": "Λιμάνι Σκιάθου",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "tolerable",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "very_high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "groceries": "confirmed",
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Many quay berths taken by charter fleets",
+     "Ferry and excursion traffic",
+     "Islets and shoals off the harbour entrance"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.45,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Skiathos_(town)",
+     "https://www.openstreetmap.org/#map=16/39.162/23.49",
+     "https://www.openstreetmap.org/node/12096824934"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-sko-skopelos",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.72973,
+     39.12356
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "sporades",
+    "island": "Skopelos",
+    "spot_id": "gr-sko-skopelos",
+    "name": "Port de Skopelos",
+    "local_name": "Skopelos port",
+    "local_name_native": "Λιμάνι Σκοπέλου",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "exposed"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "groceries": "confirmed",
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Port can become untenable in northerly gales",
+     "Ferry wash at the quay"
+    ],
+    "coordinate_precision": "approx",
+    "confidence_score": 0.55,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Skopelos",
+     "https://www.openstreetmap.org/#map=16/39.123/23.726",
+     "https://www.openstreetmap.org/way/1082116515"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-sko-panormos",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.66359,
+     39.11063
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "sporades",
+    "island": "Skopelos",
+    "spot_id": "gr-sko-panormos",
+    "name": "Baie de Panormos (Skopelos)",
+    "local_name": "Panormos bay (Skopelos)",
+    "local_name_native": "Πάνορμος Σκοπέλου",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "bottom_types": [
+     "sand",
+     "weed"
+    ],
+    "anchoring_method": "anchor_only",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "tolerable"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "sandy_beach"
+    },
+    "services": {
+     "taverna": "seasonal"
+    },
+    "hazards": [
+     "Open to westerly and south-westerly swell"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.35,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Skopelos",
+     "https://www.openstreetmap.org/#map=16/39.117/23.651",
+     "https://www.openstreetmap.org/way/293081016"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-alo-patitiri",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.86484,
+     39.14416
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "sporades",
+    "island": "Alonissos",
+    "spot_id": "gr-alo-patitiri",
+    "name": "Patitiri (Alonissos)",
+    "local_name": "Patitiri port (Alonissos)",
+    "local_name_native": "Πατητήρι",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "tolerable",
+     "E": "tolerable",
+     "SE": "tolerable",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "tolerable",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "groceries": "confirmed",
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Southerly swell enters the small harbour",
+     "Marine park rules apply around Alonissos"
+    ],
+    "coordinate_precision": "approx",
+    "confidence_score": 0.45,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Alonnisos",
+     "https://www.openstreetmap.org/#map=16/39.144/23.865",
+     "https://www.openstreetmap.org/way/972336846"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-alo-steni-vala",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.92548,
+     39.1928
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "sporades",
+    "island": "Alonissos",
+    "spot_id": "gr-alo-steni",
+    "name": "Steni Vala (Alonissos)",
+    "local_name": "Steni Vala harbour",
+    "local_name_native": "Στενή Βάλα",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "tolerable",
+     "SE": "tolerable",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "tolerable",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "crowding_profile": "high_summer",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Small, quickly full in season",
+     "Marine park rules apply"
+    ],
+    "coordinate_precision": "approx",
+    "confidence_score": 0.35,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Steni_Vala",
+     "https://www.openstreetmap.org/#map=16/39.188/23.917",
+     "https://www.openstreetmap.org/node/1794773267"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gr-sky-linaria",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.53673,
+     38.84226
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "sporades",
+    "island": "Skyros",
+    "spot_id": "gr-sky-linaria",
+    "name": "Linaria (Skyros)",
+    "local_name": "Linaria port (Skyros)",
+    "local_name_native": "Λιναριά",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "anchoring_method": "med_moor",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "tolerable",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "tolerable",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "tolerable"
+    },
+    "crowding_profile": "moderate",
+    "dinghy_landing": {
+     "possible": true,
+     "type": "direct_quay"
+    },
+    "services": {
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Ferry berths have priority",
+     "Westerly swell enters the bay"
+    ],
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.4,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Skyros",
+     "https://www.openstreetmap.org/#map=16/38.841/24.537",
+     "https://www.openstreetmap.org/node/1207705900"
+    ]
+   }
+  }
+ ]
+}

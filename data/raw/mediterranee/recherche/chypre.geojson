@@ -1,0 +1,2040 @@
+{
+ "type": "FeatureCollection",
+ "name": "portolea_cyprus",
+ "metadata": {
+  "basin": "mediterranee",
+  "region": "Republic of Cyprus",
+  "schema_version": "1.2.0",
+  "coordinate_system": "WGS84",
+  "generated_at": "2026-12-17",
+  "coordinates": "OpenStreetMap objects of the same name (ODbL) when coordinate_precision = verified_area; approx otherwise. Landmarks, not approach waypoints.",
+  "ports_of_entry": {
+   "sea": [
+    "Larnaca port",
+    "Limassol port",
+    "Paphos port",
+    "Latsi (Latchi) port"
+   ],
+   "marinas_with_customs_immigration": [
+    "Limassol Marina (24 h)",
+    "Larnaca Marina (24 h)",
+    "St Raphael Marina (for a charge)"
+   ],
+   "unverified": [
+    "Ayia Napa Marina (customs act KDP 31/2021 reportedly designates it)"
+   ],
+   "sources": [
+    "https://www.visitcyprus.com/useful-info/entry-requirements/",
+    "https://www.visitcyprus.com/?p=470881",
+    "https://www.cpa.gov.cy/en/open-ports"
+   ]
+  },
+  "customs": {
+   "url": "https://www.mof.gov.cy/mof/Customs/customs.nsf/index_en/index_en",
+   "offices_url": "https://www.mof.gov.cy/mof/customs/customs.nsf/All/57CEE4E88B6C8AC74225779D00415EF2",
+   "note": "No dedicated pleasure-craft page found on the Customs site"
+  },
+  "north_entry_illegal": {
+   "fact": "The Republic of Cyprus recognises only Larnaca and Paphos airports and the ports of Limassol, Larnaca, Paphos and Latsi as legal entry points; entering through ports or airports in the occupied north is illegal and may bring legal consequences.",
+   "source": "https://www.visitcyprus.com/useful-info/entry-requirements/",
+   "supporting": [
+    {
+     "url": "https://www.cpa.gov.cy/en/closed-ports",
+     "paraphrase": "Cyprus Ports Authority lists Famagusta, Kyrenia and Karavostasi as closed ports."
+    },
+    {
+     "url": "https://www.mof.gov.cy/mof/Customs/customs.nsf/All/DE6AD4D38E44955DC22575DD00229C58",
+     "paraphrase": "Customs: after the 1974 invasion the Council of Ministers declared Famagusta, Karavostasi and Kyrenia closed to all ships."
+    }
+   ]
+  },
+  "general_rules": [
+   {
+    "fact": "Bathing (swimmers') areas on most beaches are marked by RED buoys along the coast; speed boats and any floating craft may not enter them.",
+    "source": [
+     "https://publications.gov.cy/assets/user/publications/2017/2017_053/HTML/3/",
+     "https://www.visitcyprus.com/wp-content/uploads/files/PracticalInfo/travellers_handbook/Travellers_Handbook_1900115_EN.pdf"
+    ]
+   },
+   {
+    "fact": "Anchoring inside swimmers' areas is strictly prohibited in all circumstances; offending vessels are towed away and owners prosecuted.",
+    "source": [
+     "https://publications.gov.cy/assets/user/publications/2017/2017_053/HTML/3/"
+    ]
+   },
+   {
+    "fact": "High-speed small craft must leave and approach the shore ONLY through designated (buoyed) channels, at less than 5 km/h (3 kn).",
+    "source": [
+     "https://publications.gov.cy/assets/user/publications/2017/2017_053/HTML/3/"
+    ]
+   },
+   {
+    "fact": "Jet skis / water-ski: 1 May-30 Sep, 10:00-13:00 and 16:00-19:00 only 200-700 m from the coast; 13:00-16:00 only 500-700 m; not when wind >16 kn or visibility <1 NM.",
+    "source": [
+     "https://publications.gov.cy/assets/user/publications/2017/2017_053/HTML/3/"
+    ]
+   },
+   {
+    "fact": "No general statutory nearshore speed limit or fixed minimum distance from the coast for yachts was found (the 300 m rules commonly quoted are Croatian). Only the channel rule (<3 kn) and the no-entry/no-anchoring rule for swimmers' areas were found.",
+    "source": [
+     "https://publications.gov.cy/assets/user/publications/2017/2017_053/HTML/3/"
+    ]
+   },
+   {
+    "fact": "Cyprus has 16 national Marine Protected Areas under Art. 5A of the Fisheries Law (6 with artificial reefs) where permanent or seasonal restrictions apply to fishing, vessel passage and anchoring, plus public access; legal references listed per MPA (e.g. Lara-Toxeftra R.A.A. 234/2018, Cape Greco R.A.A. 115/2018, Zenobia wreck - Larnaca desalination R.A.A. 379/2021, Peyia sea caves R.A.A. 28/2019, 490/2021, 98/2025, Ayia Napa sea caves R.A.A. 46/2023).",
+    "source": [
+     "https://www.gov.cy/moa-dfmr/en/documents/marine-protected-areas-network/"
+    ]
+   },
+   {
+    "fact": "Fisheries (Amendment) Regulations 139/2026, published 20 March 2026: in the Polis-Gialia marine area motorised vessels may not pass or anchor in waters up to 10 m deep (exception: small-scale coastal professional fishers); violations are criminal offences, fines up to EUR 20,000 or up to 1 year prison; entering sea caves in monk-seal protected areas requires a special permit from the DFMR Director.",
+    "source": [
+     "https://leap.unep.org/en/countries/cy/national-legislation/fisheries-amendment-regulations-no-139-2026",
+     "https://cyprus-mail.com/2026/03/31/fines-up-to-e20000-introduced-for-harassing-protected-marine-species"
+    ]
+   },
+   {
+    "fact": "Cyprus Natura 2000 marine sites: Thalassia Periochi Nisia (CY3000006), Kavo Gkreko (CY3000005), Akrotirio Aspro - Petra Romiou (CY5000005), Thalassia Periochi Moulia, Chersonisos Akama (CY4000010), Polis-Gialia, Oceanid.",
+    "source": [
+     "https://www.gov.cy/moa-dfmr/en/documents/marine-protected-areas-network/",
+     "https://eunis.eea.europa.eu/sites/CY4000010",
+     "https://eunis.eea.europa.eu/sites/CY5000005",
+     "https://eunis.eea.europa.eu/sites/CY3000005"
+    ]
+   }
+  ],
+  "fishing_shelter_rules": {
+   "facts": [
+    "16 fishing shelters operate in Cyprus: 13 managed by DFMR; Old Limassol Port, part of Paphos Port and part of Latsi Port are used as fishing shelters but managed by the Cyprus Ports Authority (DFMR 2017 brochure).",
+    "The Fishing Shelters Law and its Regulations apply in the shelters and within 100 m around them (DFMR 2017); per DFMR guide, Xylotymbou is excepted [snippet].",
+    "Most shelters have a slipway usable free of charge by anyone (DFMR 2017), provided shelter operations are not disturbed (visitcyprus/secondary). data.gov.cy (CC BY 4.0) gives a per-shelter slipway YES/NO field and coordinates.",
+    "Shelters exist primarily for professional fishing vessels; recreational boats may use berths when free (visitcyprus.com).",
+    "Vessels with a current-year professional fishing licence moor free (except category C coastal licence) (DFMR guide, snippet).",
+    "Other users (amateur fishers, other professional groups, private boats) apply in advance to the relevant shelter; when >10 berths are free DFMR publishes a call and ranks applications by criteria (DFMR guide, snippet).",
+    "Daily mooring is granted where space is limited, on prior application to the DFMR District Office (DFMR guide, snippet).",
+    "DFMR guide (undated, now offline) said all DFMR shelters were full except Pyrgos Tyllirias.",
+    "Fees: set by Fishing Shelters (Rights of Use) Regulations 1994 (KDP 160/1994), amended 2003 (KDP 855/2003), annual and daily per-metre rates by length band (<=9 m, <=12 m, <=15 m, >15 m) - amounts originally in CY pounds; current euro amounts NOT verified (cylaw/FAOLEX returned 403).",
+    "Mooring payments to DFMR can be made online via JCC (DFMR notice 2021, via PIO).",
+    "CPA ports (Paphos, Latchi, Limassol old port): online berthing application, temporary berth for set dates, extension only with prior approval, fees payable, documents: registration certificate, owner passport/ID, third-party insurance, vessel photo.",
+    "DFMR contact: +357 22 807 807."
+   ],
+   "sources": [
+    "https://publications.gov.cy/assets/user/publications/2017/2017_135/GEORG_ALIEIAS_Ta%20alieutika%20katafygia%20tis%20Kiprou_GR_EN.pdf",
+    "https://www.data.gov.cy/el/dataset/katalogos-kai-syntetagmenes-alieytikon-katafygion-tis-kyproy",
+    "https://www.visitcyprus.com/discover-cyprus/sun-sea/marinas-fishing-harbors/",
+    "https://www.visitcyprus.com/?p=470875",
+    "https://www.moa.gov.cy/moa/dfmr/dfmr.nsf/0/4505149B8BDDC23F422582E400414F76/$file/ (DFMR 'Τι πρέπει να γνωρίζετε για τον ελλιμενισμό σκαφών στα αλιευτικά καταφύγια' - now HTTP 404, facts read from search-index snippets only)",
+    "https://moa.gov.cy/moa/dfmr/dfmr.nsf/page09_gr/pag09_gr?OpenDocument=",
+    "https://www.cylaw.org/KDP/data/1994_1_160.pdf",
+    "https://www.cylaw.org/KDP/data/2003_1_855.pdf",
+    "https://pio.gov.cy/en/press-releases-article.html?id=21635",
+    "https://www.cpa.gov.cy/en/application-for-berthing"
+   ]
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "cy-lim-limassol-marina",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.03901,
+     34.66756
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "limassol",
+    "island": "Cyprus",
+    "name": "Limassol Marina",
+    "local_name": "Limassol Marina",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": {
+     "min": 3.5,
+     "max": 9
+    },
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "confirmed"
+    },
+    "hazards": [],
+    "capacity_estimate": 650,
+    "wind_protection_basis": "enclosed_basin",
+    "port_of_entry": true,
+    "max_loa_m": 115,
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.visitcyprus.com/?p=470881",
+     "https://www.limassolmarina.com/",
+     "https://www.limassolmarina.com/marina",
+     "https://www.openstreetmap.org/relation/3263733"
+    ],
+    "local_name_native": "Μαρίνα Λεμεσού"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "cy-fam-ayia-napa-marina",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.94549,
+     34.9779
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ayia_napa_protaras",
+    "island": "Cyprus",
+    "name": "Ayia Napa Marina",
+    "local_name": "Ayia Napa Marina",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": {
+     "min": 3.5,
+     "max": 7
+    },
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "confirmed"
+    },
+    "hazards": [],
+    "capacity_estimate": 360,
+    "wind_protection_basis": "enclosed_basin",
+    "port_of_entry": null,
+    "max_loa_m": 110,
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://marinaayianapa.com/the-marina/",
+     "https://marinaayianapa.com/the-marina/berthing/",
+     "https://www.visitcyprus.com/?p=470881",
+     "https://www.openstreetmap.org/node/9467256657"
+    ],
+    "local_name_native": "Μαρίνα Αγίας Νάπας"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "cy-lar-larnaca-marina",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.64067,
+     34.91769
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "larnaca",
+    "island": "Cyprus",
+    "name": "Larnaca Marina",
+    "local_name": "Larnaca Marina",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": {
+     "min": 1.5,
+     "max": 3
+    },
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "confirmed",
+     "taverna": "unknown",
+     "repair": "confirmed"
+    },
+    "hazards": [
+     "usable depth only ~1.5-3 m; boats drawing >2 m enter with caution using sounder",
+     "marina usually full; visitor stays limited to ~7 days; contact well before arrival",
+     "Zenobia wreck marine protected area ~1.5 km offshore south of the marina (R.A.A. 379/2021)"
+    ],
+    "capacity_estimate": 450,
+    "wind_protection_basis": "enclosed_basin",
+    "port_of_entry": true,
+    "bottom_types": [
+     "mud",
+     "sand"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.visitcyprus.com/?p=470881",
+     "https://www.cpa.gov.cy/en/larnaka-port",
+     "https://cyprus-mail.com/2026/03/16/957685",
+     "https://cyprus-mail.com/2024/11/28/new-tender-to-be-opened-for-larnaca-marina/",
+     "https://www.gov.cy/moa-dfmr/en/documents/marine-protected-areas-network/",
+     "https://www.openstreetmap.org/relation/2443917"
+    ],
+    "local_name_native": "Μαρίνα Λάρνακας"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "cy-lim-saint-raphael-marina",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.16641,
+     34.70978
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "limassol",
+    "island": "Cyprus",
+    "name": "Saint Raphael Marina",
+    "local_name": "Saint Raphael Marina",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": {
+     "min": null,
+     "max": 4
+    },
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "unknown",
+     "taverna": "confirmed",
+     "repair": "confirmed"
+    },
+    "hazards": [],
+    "capacity_estimate": 237,
+    "wind_protection_basis": "enclosed_basin",
+    "port_of_entry": true,
+    "max_loa_m": 30,
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.visitcyprus.com/?p=470881",
+     "https://www.cbn.com.cy/article/2025/2/7/819967/st-raphael-resort-to-reopen-in-march-after-renovation/",
+     "https://www.openstreetmap.org/node/219565877"
+    ],
+    "local_name_native": "Μαρίνα Αγίου Ραφαήλ"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "cy-pap-paphos-harbour",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     32.4082,
+     34.75454
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "paphos_akamas",
+    "island": "Cyprus",
+    "name": "Paphos Harbour",
+    "local_name": "Paphos Harbour",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": 2,
+     "max": 4
+    },
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "ancient harbour remains underwater on same site",
+     "cruise ships anchor <=1 nm offshore"
+    ],
+    "wind_protection_basis": "enclosed_basin",
+    "port_of_entry": true,
+    "visiting_yachts": "CPA online berthing application, fixed dates, fees",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.cpa.gov.cy/en/pafos-port",
+     "https://www.visitcyprus.com/useful-info/entry-requirements/",
+     "https://cyprus-mail.com/2026/01/08/paphos-marina-bids-due-as-project-enters-decisive-phase",
+     "https://www.cpa.gov.cy/en/application-for-berthing",
+     "https://publications.gov.cy/assets/user/publications/2017/2017_135/GEORG_ALIEIAS_Ta%20alieutika%20katafygia%20tis%20Kiprou_GR_EN.pdf",
+     "https://www.data.gov.cy/el/dataset/katalogos-kai-syntetagmenes-alieytikon-katafygion-tis-kyproy",
+     "https://www.openstreetmap.org/way/431673641"
+    ],
+    "local_name_native": "Λιμάνι Πάφου"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "cy-pap-latchi-harbour",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     32.39489,
+     35.04182
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "paphos_akamas",
+    "island": "Cyprus",
+    "name": "Latchi Harbour",
+    "local_name": "Latchi Harbour",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": 2,
+     "max": 4
+    },
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "70 m jetty outside east breakwater used for summer mooring only",
+     "Polis–Gialia marine area to the east: no passage or anchoring of motor vessels in < 10 m depth (Regulations 139/2026)"
+    ],
+    "capacity_estimate": 220,
+    "wind_protection_basis": "enclosed_basin",
+    "port_of_entry": true,
+    "visiting_yachts": "outer basin reserved for leisure craft; CPA online berthing application",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.cpa.gov.cy/en/latchi-port",
+     "https://en.wikipedia.org/wiki/Latchi",
+     "https://www.visitcyprus.com/useful-info/entry-requirements/",
+     "https://cyprus-mail.com/2026/01/27/ports-authority-unveils-e41-5m-plan-to-expand-latchi-port",
+     "https://www.cpa.gov.cy/en/application-for-berthing",
+     "https://publications.gov.cy/assets/user/publications/2017/2017_135/GEORG_ALIEIAS_Ta%20alieutika%20katafygia%20tis%20Kiprou_GR_EN.pdf",
+     "https://www.openstreetmap.org/node/9391516855"
+    ],
+    "local_name_native": "Λιμάνι Λατσιού"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "cy-lim-limassol-old-port",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.04306,
+     34.66974
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "limassol",
+    "island": "Cyprus",
+    "name": "Limassol Old Port",
+    "local_name": "Limassol Old Port",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": 2.5,
+     "max": 4.5
+    },
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "unknown"
+    },
+    "hazards": [],
+    "wind_protection_basis": "enclosed_basin",
+    "port_of_entry": false,
+    "visiting_yachts": "unverified",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.cpa.gov.cy/en/old-lemesos-port",
+     "https://www.cpa.gov.cy/en/open-ports",
+     "https://www.visitcyprus.com/discover-cyprus/sun-sea/marinas-fishing-harbors/",
+     "https://www.openstreetmap.org/node/9451291547"
+    ],
+    "local_name_native": "Παλιό Λιμάνι Λεμεσού"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "cy-fam-agia-triada",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.02366,
+     35.05105
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ayia_napa_protaras",
+    "island": "Cyprus",
+    "name": "Agia Triada fishing shelter",
+    "local_name": "Agia Triada fishing shelter",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "confirmed",
+     "repair": "unknown"
+    },
+    "hazards": [],
+    "capacity_estimate": 60,
+    "wind_protection_basis": "enclosed_basin",
+    "manager": "DFMR",
+    "slipway": "none",
+    "visiting_yachts": "fishing boats first; leisure craft only if a berth is free, on application to the DFMR district office",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://publications.gov.cy/assets/user/publications/2017/2017_135/GEORG_ALIEIAS_Ta%20alieutika%20katafygia%20tis%20Kiprou_GR_EN.pdf",
+     "https://www.data.gov.cy/el/dataset/katalogos-kai-syntetagmenes-alieytikon-katafygion-tis-kyproy",
+     "https://www.visitcyprus.com/discover-cyprus/sun-sea/marinas-fishing-harbors/",
+     "https://www.openstreetmap.org/node/5228310009"
+    ],
+    "local_name_native": "Αλιευτικό καταφύγιο Αγίας Τριάδας"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "cy-fam-paralimni",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.03715,
+     35.03838
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ayia_napa_protaras",
+    "island": "Cyprus",
+    "name": "Paralimni fishing shelter",
+    "local_name": "Paralimni fishing shelter",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "unknown"
+    },
+    "hazards": [],
+    "capacity_estimate": 80,
+    "wind_protection_basis": "enclosed_basin",
+    "manager": "DFMR",
+    "slipway": "confirmed",
+    "visiting_yachts": "fishing boats first; leisure craft only if a berth is free, on application to the DFMR district office",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://publications.gov.cy/assets/user/publications/2017/2017_135/GEORG_ALIEIAS_Ta%20alieutika%20katafygia%20tis%20Kiprou_GR_EN.pdf",
+     "https://www.data.gov.cy/el/dataset/katalogos-kai-syntetagmenes-alieytikon-katafygion-tis-kyproy",
+     "https://www.openstreetmap.org/node/1986069850"
+    ],
+    "local_name_native": "Αλιευτικό καταφύγιο Παραλιμνίου"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "cy-fam-ayia-napa-fishing",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.00332,
+     34.98176
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ayia_napa_protaras",
+    "island": "Cyprus",
+    "name": "Ayia Napa fishing shelter",
+    "local_name": "Ayia Napa fishing shelter",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "unknown"
+    },
+    "hazards": [],
+    "capacity_estimate": 135,
+    "wind_protection_basis": "enclosed_basin",
+    "manager": "DFMR",
+    "slipway": "confirmed",
+    "visiting_yachts": "fishing boats first; leisure craft only if a berth is free, on application to the DFMR district office",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://publications.gov.cy/assets/user/publications/2017/2017_135/GEORG_ALIEIAS_Ta%20alieutika%20katafygia%20tis%20Kiprou_GR_EN.pdf",
+     "https://www.data.gov.cy/el/dataset/katalogos-kai-syntetagmenes-alieytikon-katafygion-tis-kyproy",
+     "https://www.openstreetmap.org/way/81969952"
+    ],
+    "local_name_native": "Αλιευτικό καταφύγιο Αγίας Νάπας"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "cy-fam-potamos-liopetriou",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.89988,
+     34.97065
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ayia_napa_protaras",
+    "island": "Cyprus",
+    "name": "Potamos Liopetriou fishing shelter",
+    "local_name": "Potamos Liopetriou fishing shelter",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "confirmed",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "River-mouth shelter; redevelopment works 2024–2026 (completion date unconfirmed)"
+    ],
+    "capacity_estimate": 140,
+    "wind_protection_basis": "enclosed_basin",
+    "manager": "DFMR",
+    "slipway": "confirmed",
+    "visiting_yachts": "fishing boats first; leisure craft only if a berth is free, on application to the DFMR district office",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://publications.gov.cy/assets/user/publications/2017/2017_135/GEORG_ALIEIAS_Ta%20alieutika%20katafygia%20tis%20Kiprou_GR_EN.pdf",
+     "https://www.data.gov.cy/el/dataset/katalogos-kai-syntetagmenes-alieytikon-katafygion-tis-kyproy",
+     "https://www.gov.cy/esoterika-themata/anakoinosi-tou-ypourgeiou-esoterikon-gia-to-ergo-diamorfosis-tou-alieftikou-katafygiou-kai-tou-potamou-liopetriou/",
+     "https://www.gov.cy/esoterika-themata/paradothike-stin-kykloforia-to-odiko-diktyo-tou-ergou-diamorfosi-tou-alieftikou-katafygiou-kai-tou-potamou-sto-liopetri/",
+     "https://www.visitcyprus.com/el/el-anakalypste-ten-kypro/el-gastronomy/psarotaverna-potamos/",
+     "https://www.openstreetmap.org/node/9279845979"
+    ],
+    "local_name_native": "Αλιευτικό καταφύγιο Ποταμού Λιοπετρίου"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "cy-lar-xylofagou",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.81858,
+     34.96775
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "larnaca",
+    "island": "Cyprus",
+    "name": "Xylofagou fishing shelter",
+    "local_name": "Xylofagou fishing shelter",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "confirmed",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Inside the Dhekelia Sovereign Base Area (UK)"
+    ],
+    "capacity_estimate": 35,
+    "wind_protection_basis": "enclosed_basin",
+    "manager": "DFMR (inside Dhekelia SBA)",
+    "slipway": "confirmed",
+    "visiting_yachts": "fishing boats first; leisure craft only if a berth is free, on application to the DFMR district office",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://publications.gov.cy/assets/user/publications/2017/2017_135/GEORG_ALIEIAS_Ta%20alieutika%20katafygia%20tis%20Kiprou_GR_EN.pdf",
+     "https://www.data.gov.cy/el/dataset/katalogos-kai-syntetagmenes-alieytikon-katafygion-tis-kyproy",
+     "https://www.openstreetmap.org/node/2545209175"
+    ],
+    "local_name_native": "Αλιευτικό καταφύγιο Ξυλοφάγου"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "cy-lar-ormideia",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.76912,
+     34.97989
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "larnaca",
+    "island": "Cyprus",
+    "name": "Ormideia fishing shelter",
+    "local_name": "Ormideia fishing shelter",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "confirmed",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Inside the Dhekelia Sovereign Base Area (UK)"
+    ],
+    "capacity_estimate": 35,
+    "wind_protection_basis": "enclosed_basin",
+    "manager": "DFMR (inside Dhekelia SBA)",
+    "slipway": "confirmed",
+    "visiting_yachts": "fishing boats first; leisure craft only if a berth is free, on application to the DFMR district office",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://publications.gov.cy/assets/user/publications/2017/2017_135/GEORG_ALIEIAS_Ta%20alieutika%20katafygia%20tis%20Kiprou_GR_EN.pdf",
+     "https://www.data.gov.cy/el/dataset/katalogos-kai-syntetagmenes-alieytikon-katafygion-tis-kyproy",
+     "https://www.openstreetmap.org/node/9454287408"
+    ],
+    "local_name_native": "Αλιευτικό καταφύγιο Ορμήδειας"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "cy-lar-larnaca-fishing",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.63972,
+     34.8996
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "larnaca",
+    "island": "Cyprus",
+    "name": "Larnaca fishing shelter",
+    "local_name": "Larnaca fishing shelter",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "unknown"
+    },
+    "hazards": [],
+    "capacity_estimate": 140,
+    "wind_protection_basis": "enclosed_basin",
+    "manager": "DFMR",
+    "slipway": "confirmed",
+    "visiting_yachts": "fishing boats first; leisure craft only if a berth is free, on application to the DFMR district office",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://publications.gov.cy/assets/user/publications/2017/2017_135/GEORG_ALIEIAS_Ta%20alieutika%20katafygia%20tis%20Kiprou_GR_EN.pdf",
+     "https://www.data.gov.cy/el/dataset/katalogos-kai-syntetagmenes-alieytikon-katafygion-tis-kyproy",
+     "https://www.openstreetmap.org/node/9416559534"
+    ],
+    "local_name_native": "Αλιευτικό καταφύγιο Λάρνακας"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "cy-lar-zygi",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.33931,
+     34.72685
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "larnaca",
+    "island": "Cyprus",
+    "name": "Zygi fishing shelter",
+    "local_name": "Zygi fishing shelter",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "unknown"
+    },
+    "hazards": [],
+    "capacity_estimate": 220,
+    "wind_protection_basis": "enclosed_basin",
+    "manager": "DFMR",
+    "slipway": "confirmed",
+    "visiting_yachts": "fishing boats first; leisure craft only if a berth is free, on application to the DFMR district office",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://publications.gov.cy/assets/user/publications/2017/2017_135/GEORG_ALIEIAS_Ta%20alieutika%20katafygia%20tis%20Kiprou_GR_EN.pdf",
+     "https://www.data.gov.cy/el/dataset/katalogos-kai-syntetagmenes-alieytikon-katafygion-tis-kyproy",
+     "https://en.wikipedia.org/wiki/Zygi",
+     "https://www.openstreetmap.org/node/9106282779"
+    ],
+    "local_name_native": "Αλιευτικό καταφύγιο Ζυγίου"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "cy-lim-akrotiri-fishing",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     32.93698,
+     34.58713
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "limassol",
+    "island": "Cyprus",
+    "name": "Akrotiri fishing shelter",
+    "local_name": "Akrotiri fishing shelter",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Inside the Akrotiri Sovereign Base Area (UK)",
+     "Poor protection from weather (OpenStreetMap description)"
+    ],
+    "wind_protection_basis": "enclosed_basin",
+    "manager": "DFMR (inside Akrotiri SBA)",
+    "slipway": "none",
+    "visiting_yachts": "fishing boats first; leisure craft only if a berth is free, on application to the DFMR district office",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://publications.gov.cy/assets/user/publications/2017/2017_135/GEORG_ALIEIAS_Ta%20alieutika%20katafygia%20tis%20Kiprou_GR_EN.pdf",
+     "https://www.data.gov.cy/el/dataset/katalogos-kai-syntetagmenes-alieytikon-katafygion-tis-kyproy",
+     "https://www.openstreetmap.org/node/9461360682"
+    ],
+    "local_name_native": "Αλιευτικό καταφύγιο Ακρωτηρίου"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "cy-pap-agios-georgios-pegeias",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     32.31805,
+     34.90378
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "paphos_akamas",
+    "island": "Cyprus",
+    "name": "Agios Georgios Pegeias fishing shelter",
+    "local_name": "Agios Georgios Pegeias fishing shelter",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "confirmed",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Yeronisos islet ~280 m offshore",
+     "Peyia sea caves marine protected area to the south (passage and anchoring restricted)"
+    ],
+    "capacity_estimate": 20,
+    "wind_protection_basis": "enclosed_basin",
+    "manager": "DFMR",
+    "slipway": "confirmed",
+    "visiting_yachts": "fishing boats first; leisure craft only if a berth is free, on application to the DFMR district office",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://publications.gov.cy/assets/user/publications/2017/2017_135/GEORG_ALIEIAS_Ta%20alieutika%20katafygia%20tis%20Kiprou_GR_EN.pdf",
+     "https://www.data.gov.cy/el/dataset/katalogos-kai-syntetagmenes-alieytikon-katafygion-tis-kyproy",
+     "https://www.openstreetmap.org/node/9461360673"
+    ],
+    "local_name_native": "Αλιευτικό καταφύγιο Αγίου Γεωργίου Πέγειας"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "cy-tyl-pomos",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     32.5556,
+     35.17505
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "tylliria",
+    "island": "Cyprus",
+    "name": "Pomos fishing shelter",
+    "local_name": "Pomos fishing shelter",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "confirmed",
+     "repair": "unknown"
+    },
+    "hazards": [],
+    "capacity_estimate": 25,
+    "wind_protection_basis": "enclosed_basin",
+    "manager": "DFMR",
+    "slipway": "confirmed",
+    "visiting_yachts": "fishing boats first; leisure craft only if a berth is free, on application to the DFMR district office",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://publications.gov.cy/assets/user/publications/2017/2017_135/GEORG_ALIEIAS_Ta%20alieutika%20katafygia%20tis%20Kiprou_GR_EN.pdf",
+     "https://www.data.gov.cy/el/dataset/katalogos-kai-syntetagmenes-alieytikon-katafygion-tis-kyproy",
+     "https://www.openstreetmap.org/node/2124801637"
+    ],
+    "local_name_native": "Αλιευτικό καταφύγιο Πωμού"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "cy-tyl-kato-pyrgos",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     32.6713,
+     35.1902
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "tylliria",
+    "island": "Cyprus",
+    "name": "Kato Pyrgos fishing shelter",
+    "local_name": "Kato Pyrgos fishing shelter",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Basin needs dredging: 2026 Public Works tender KPS/9/2026/E(A) (EUR 6.12 M, 24 months) includes dredging basin to minimum required depth, removing ~225 m of windward breakwater, water-exchange channels and pumping of sea water into basin corners -> silting/water-quality problem; expect construction works 2026-2028",
+     "Basin silting: 2026 Public Works tender includes dredging and breakwater works (24 months)"
+    ],
+    "capacity_estimate": 100,
+    "wind_protection_basis": "enclosed_basin",
+    "manager": "DFMR",
+    "slipway": "confirmed",
+    "visiting_yachts": "fishing boats first; leisure craft only if a berth is free, on application to the DFMR district office",
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://publications.gov.cy/assets/user/publications/2017/2017_135/GEORG_ALIEIAS_Ta%20alieutika%20katafygia%20tis%20Kiprou_GR_EN.pdf",
+     "https://www.data.gov.cy/el/dataset/katalogos-kai-syntetagmenes-alieytikon-katafygion-tis-kyproy",
+     "https://ted.europa.eu/en/notice/386289-2026/pdf",
+     "https://ted.europa.eu/en/notice/462744-2026/pdf"
+    ],
+    "local_name_native": "Αλιευτικό καταφύγιο Κάτω Πύργου"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "cy-pap-blue-lagoon-akamas",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     32.30558,
+     35.0839
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "paphos_akamas",
+    "island": "Cyprus",
+    "name": "Blue Lagoon (Akamas)",
+    "local_name": "Blue Lagoon (Akamas)",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Red-buoyed swimmers' areas: no entry, no anchoring"
+    ],
+    "wind_protection_basis": "inferred_from_coast_orientation",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.visitcyprus.com/discover-cyprus/regions-cities/pafos-regions-cities/",
+     "https://www.gov.cy/moa-dfmr/en/documents/marine-protected-areas-network/",
+     "https://eunis.eea.europa.eu/sites/CY4000010",
+     "https://publications.gov.cy/assets/user/publications/2017/2017_053/HTML/3/",
+     "https://www.openstreetmap.org/node/3025618116"
+    ],
+    "local_name_native": "Γαλάζια Λίμνη"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "cy-pap-lara-bay",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     32.305,
+     34.957
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "paphos_akamas",
+    "island": "Cyprus",
+    "name": "Lara Bay",
+    "local_name": "Lara Bay",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "1 May–31 October: passage and anchoring of any vessel prohibited out to the 20 m depth line (~1 km offshore), Lara–Toxeftra marine protected area (R.A.A. 234/2018)",
+     "Seasonal no-go zone to 20 m depth: anchor outside the 20 m contour, i.e. in deep water, in season",
+     "Red-buoyed swimmers' areas: no entry, no anchoring"
+    ],
+    "wind_protection_basis": "inferred_from_coast_orientation",
+    "bottom_types": [
+     "sand"
+    ],
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://www.gov.cy/moa-dfmr/en/documents/marine-protected-areas-network/",
+     "https://cyprus-mail.com/2023/05/19/turtle-nesting-season-begins-in-cyprus",
+     "https://archive.cyprus-mail.com/?p=323638",
+     "https://www.visitcyprus.com/discover-cyprus/regions-cities/pafos-regions-cities/",
+     "https://publications.gov.cy/assets/user/publications/2017/2017_053/HTML/3/"
+    ],
+    "local_name_native": "Λάρα"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "cy-pap-coral-bay",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     32.3614,
+     34.85629
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "paphos_akamas",
+    "island": "Cyprus",
+    "name": "Coral Bay",
+    "local_name": "Coral Bay",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "tolerable",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Peyia sea caves marine protected area to the north (passage and anchoring restricted)",
+     "Rocky headlands and sea caves on both sides of the bay",
+     "Red-buoyed swimmers' areas: no entry, no anchoring"
+    ],
+    "wind_protection_basis": "inferred_from_coast_orientation",
+    "bottom_types": [
+     "sand"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.visitcyprus.com/de/de-zypern-entdecken/de-sonne-meer-de-zypern-entdecken/de-strande-de-sonne-meer-de-zypern-entdecken/coral-bay-beach-blue-flag-2/",
+     "https://faolex.fao.org/en/documents/LEX-FAOC240312/decree-no-263-of-2025-on-the-protection-and-management-of-na-cyp-2025",
+     "https://www.gov.cy/moa-dfmr/en/documents/marine-protected-areas-network/",
+     "https://publications.gov.cy/assets/user/publications/2017/2017_053/HTML/3/",
+     "https://www.openstreetmap.org/way/431672610"
+    ],
+    "local_name_native": "Κόραλ Μπέι"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "cy-pap-petra-tou-romiou",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     32.62707,
+     34.66409
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "paphos_akamas",
+    "island": "Cyprus",
+    "name": "Petra tou Romiou",
+    "local_name": "Petra tou Romiou",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "wind_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "tolerable"
+    },
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Sea stacks off the beach (Wikipedia)",
+     "Red-buoyed swimmers' areas: no entry, no anchoring"
+    ],
+    "wind_protection_basis": "inferred_from_coast_orientation",
+    "bottom_types": [
+     "pebble",
+     "rock"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Petra_tou_Romiou",
+     "https://www.visitcyprus.com/discover-cyprus/regions-cities/pafos-regions-cities/",
+     "https://eunis.eea.europa.eu/sites/CY5000005",
+     "https://publications.gov.cy/assets/user/publications/2017/2017_053/HTML/3/",
+     "https://www.openstreetmap.org/node/46576389"
+    ],
+    "local_name_native": "Πέτρα του Ρωμιού"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "cy-lim-pissouri-bay",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     32.718,
+     34.65
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "limassol",
+    "island": "Cyprus",
+    "name": "Pissouri Bay",
+    "local_name": "Pissouri Bay",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "wind_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Red-buoyed swimmers' areas: no entry, no anchoring"
+    ],
+    "wind_protection_basis": "inferred_from_coast_orientation",
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://www.visitcyprus.com/discover-cyprus/sun-sea/beaches/",
+     "https://eunis.eea.europa.eu/sites/CY5000005",
+     "https://publications.gov.cy/assets/user/publications/2017/2017_053/HTML/3/"
+    ],
+    "local_name_native": "Κόλπος Πισσουρίου"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "cy-lim-governors-beach",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.27196,
+     34.71225
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "limassol",
+    "island": "Cyprus",
+    "name": "Governor's Beach",
+    "local_name": "Governor's Beach",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "wind_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "tolerable"
+    },
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "White chalk rocks / reefs along the shore (Visit Cyprus)",
+     "Red-buoyed swimmers' areas: no entry, no anchoring"
+    ],
+    "wind_protection_basis": "inferred_from_coast_orientation",
+    "bottom_types": [
+     "rock",
+     "sand"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.visitcyprus.com/discover-cyprus/sun-sea/beaches/kalymnos-beach-blue-flag/",
+     "https://www.cylaw.org/KDP/data/2022_1_499.pdf",
+     "https://publications.gov.cy/assets/user/publications/2017/2017_053/HTML/3/",
+     "https://www.openstreetmap.org/way/1015426657"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "cy-fam-nissi-bay",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.06671,
+     34.99962
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ayia_napa_protaras",
+    "island": "Cyprus",
+    "name": "Nissi Bay",
+    "local_name": "Nissi Bay",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "wind_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Shallow water to the islet (wadeable)",
+     "Heavy swimmer and watersports density",
+     "Red-buoyed swimmers' areas: no entry, no anchoring"
+    ],
+    "wind_protection_basis": "inferred_from_coast_orientation",
+    "bottom_types": [
+     "sand"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Nissi_Beach",
+     "https://faolex.fao.org/en/documents/LEX-FAOC240312/decree-no-263-of-2025-on-the-protection-and-management-of-na-cyp-2025",
+     "https://www.cylaw.org/KDP/data/2021_1_322.pdf",
+     "https://publications.gov.cy/assets/user/publications/2017/2017_053/HTML/3/",
+     "https://www.openstreetmap.org/way/82305392"
+    ],
+    "local_name_native": "Νησί"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "cy-fam-cape-greco-blue-lagoon",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.0824,
+     34.96527
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ayia_napa_protaras",
+    "island": "Cyprus",
+    "name": "Cape Greco — Blue Lagoon",
+    "local_name": "Cape Greco — Blue Lagoon",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Cape Greco marine protected area (R.A.A. 115/2018): fishing restricted; Posidonia meadows",
+     "Ayia Napa sea caves to the west: passage and anchoring prohibited from shore to the 5 m depth line (R.A.A. 46/2023)",
+     "Cliffs and sea caves",
+     "Swimmers/cliff jumpers near caves",
+     "Red-buoyed swimmers' areas: no entry, no anchoring"
+    ],
+    "wind_protection_basis": "inferred_from_coast_orientation",
+    "bottom_types": [
+     "rock",
+     "sand"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.gov.cy/moa-dfmr/en/documents/marine-protected-areas-network/",
+     "https://www.openstreetmap.org/relation/13708952",
+     "https://www.openstreetmap.org/relation/13708953",
+     "https://en.wikipedia.org/wiki/Cape_Greco",
+     "https://www.mdpi.com/2073-4441/17/14/2092",
+     "https://en.politis.com.cy/news/1007183/cape-greco-cliff-diving-banned",
+     "https://publications.gov.cy/assets/user/publications/2017/2017_053/HTML/3/",
+     "https://www.openstreetmap.org/node/5796862235"
+    ],
+    "local_name_native": "Κάβο Γκρέκο"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "cy-fam-konnos-bay",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.07002,
+     34.984
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ayia_napa_protaras",
+    "island": "Cyprus",
+    "name": "Konnos Bay",
+    "local_name": "Konnos Bay",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Red-buoyed swimmers' areas: no entry, no anchoring"
+    ],
+    "wind_protection_basis": "inferred_from_coast_orientation",
+    "bottom_types": [
+     "sand"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.visitcyprus.com/de/de-zypern-entdecken/de-sonne-meer-de-zypern-entdecken/de-strande-de-sonne-meer-de-zypern-entdecken/konnos-bay-blue-flag-2/",
+     "https://publications.gov.cy/assets/user/publications/2017/2017_053/HTML/3/",
+     "https://www.openstreetmap.org/way/974127539"
+    ],
+    "local_name_native": "Κόννος"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "cy-fam-fig-tree-bay",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.05871,
+     35.01283
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "ayia_napa_protaras",
+    "island": "Cyprus",
+    "name": "Fig Tree Bay",
+    "local_name": "Fig Tree Bay",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Islet a short swim offshore, shallow water between islet and beach",
+     "Watersports traffic (water-ski, parasailing)",
+     "Red-buoyed swimmers' areas: no entry, no anchoring"
+    ],
+    "wind_protection_basis": "inferred_from_coast_orientation",
+    "bottom_types": [
+     "sand"
+    ],
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Fig_Tree_Bay",
+     "https://publications.gov.cy/assets/user/publications/2017/2017_053/HTML/3/",
+     "https://www.openstreetmap.org/way/228699864"
+    ],
+    "local_name_native": "Κόλπος της Συκιάς"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "cy-nord-kyrenia-old-harbour",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.3202,
+     35.3421
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "north_coast",
+    "island": "Cyprus",
+    "name": "Kyrenia old harbour",
+    "local_name": "Kyrenia old harbour",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "wind_protection": null,
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "confirmed",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Entry into the Republic of Cyprus through this port is illegal under Republic of Cyprus law; ports declared closed by the Republic since 1974",
+     "historically exposed to northern gales (1885 works)"
+    ],
+    "zone": "north (not under Republic of Cyprus control)",
+    "entry_warning": "The Republic of Cyprus recognises only Larnaca and Paphos airports and the ports of Limassol, Larnaca, Paphos and Latsi as legal entry points; entering through ports or airports in the occupied north is illegal and may bring legal consequences.",
+    "entry_warning_source": "https://www.visitcyprus.com/useful-info/entry-requirements/",
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Kyrenia",
+     "https://www.cpa.gov.cy/en/closed-ports",
+     "https://www.visitcyprus.com/useful-info/entry-requirements/"
+    ],
+    "local_name_native": "Κερύνεια / Girne Antik Liman"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "cy-nord-kyrenia-tourism-port",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.33289,
+     35.34216
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "north_coast",
+    "island": "Cyprus",
+    "name": "Kyrenia Tourism Port (Delta Marina)",
+    "local_name": "Kyrenia Tourism Port (Delta Marina)",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "wind_protection": null,
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Entry into the Republic of Cyprus through this port is illegal under Republic of Cyprus law; ports declared closed by the Republic since 1974"
+    ],
+    "zone": "north (not under Republic of Cyprus control)",
+    "entry_warning": "The Republic of Cyprus recognises only Larnaca and Paphos airports and the ports of Limassol, Larnaca, Paphos and Latsi as legal entry points; entering through ports or airports in the occupied north is illegal and may bring legal consequences.",
+    "entry_warning_source": "https://www.visitcyprus.com/useful-info/entry-requirements/",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Kyrenia",
+     "https://en.wikipedia.org/wiki/List_of_marinas",
+     "https://www.cpa.gov.cy/en/closed-ports",
+     "https://www.visitcyprus.com/useful-info/entry-requirements/",
+     "https://www.openstreetmap.org/node/12145812692"
+    ],
+    "local_name_native": "Girne Turizm Limanı"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "cy-nord-karpaz-gate-marina",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.23076,
+     35.55885
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "karpas_famagusta",
+    "island": "Cyprus",
+    "name": "Karpaz Gate Marina",
+    "local_name": "Karpaz Gate Marina",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "wind_protection": null,
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Entry into the Republic of Cyprus through this port is illegal under Republic of Cyprus law; ports declared closed by the Republic since 1974"
+    ],
+    "capacity_estimate": 300,
+    "zone": "north (not under Republic of Cyprus control)",
+    "entry_warning": "The Republic of Cyprus recognises only Larnaca and Paphos airports and the ports of Limassol, Larnaca, Paphos and Latsi as legal entry points; entering through ports or airports in the occupied north is illegal and may bring legal consequences.",
+    "entry_warning_source": "https://www.visitcyprus.com/useful-info/entry-requirements/",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Tourism_in_Northern_Cyprus",
+     "https://www.mynewsdesk.com/uk/saltwater/pressreleases/karpaz-gate-marina-announces-2024-berthing-packages-and-rates-3313272?site=uk",
+     "https://www.visitcyprus.com/useful-info/entry-requirements/",
+     "https://www.openstreetmap.org/node/2080553181"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "cy-nord-famagusta-port",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.945,
+     35.125
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "karpas_famagusta",
+    "island": "Cyprus",
+    "name": "Famagusta port",
+    "local_name": "Famagusta port",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "wind_protection": null,
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Entry into the Republic of Cyprus through this port is illegal under Republic of Cyprus law; ports declared closed by the Republic since 1974"
+    ],
+    "zone": "north (not under Republic of Cyprus control)",
+    "entry_warning": "The Republic of Cyprus recognises only Larnaca and Paphos airports and the ports of Limassol, Larnaca, Paphos and Latsi as legal entry points; entering through ports or airports in the occupied north is illegal and may bring legal consequences.",
+    "entry_warning_source": "https://www.visitcyprus.com/useful-info/entry-requirements/",
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Port_of_Famagusta",
+     "https://www.cpa.gov.cy/en/closed-ports",
+     "https://www.mof.gov.cy/mof/Customs/customs.nsf/All/DE6AD4D38E44955DC22575DD00229C58",
+     "https://www.visitcyprus.com/useful-info/entry-requirements/"
+    ],
+    "local_name_native": "Αμμόχωστος / Gazimağusa Limanı"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "cy-nord-bogaz",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.95342,
+     35.31308
+    ]
+   },
+   "properties": {
+    "basin": "mediterranee",
+    "sub_basin": "karpas_famagusta",
+    "island": "Cyprus",
+    "name": "Bogaz fishing harbour",
+    "local_name": "Bogaz fishing harbour",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": {
+     "min": null,
+     "max": null
+    },
+    "wind_protection": null,
+    "services": {
+     "water": "unknown",
+     "fuel": "unknown",
+     "electricity": "unknown",
+     "groceries": "unknown",
+     "taverna": "unknown",
+     "repair": "unknown"
+    },
+    "hazards": [
+     "Entry into the Republic of Cyprus through this port is illegal under Republic of Cyprus law; ports declared closed by the Republic since 1974"
+    ],
+    "zone": "north (not under Republic of Cyprus control)",
+    "entry_warning": "The Republic of Cyprus recognises only Larnaca and Paphos airports and the ports of Limassol, Larnaca, Paphos and Latsi as legal entry points; entering through ports or airports in the occupied north is illegal and may bring legal consequences.",
+    "entry_warning_source": "https://www.visitcyprus.com/useful-info/entry-requirements/",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.visitcyprus.com/useful-info/entry-requirements/",
+     "https://www.openstreetmap.org/node/1958641103"
+    ],
+    "local_name_native": "Boğaz / Μπογάζι"
+   }
+  }
+ ]
+}

@@ -1682,6 +1682,27 @@
   },
   "wikidata": "Q1366804"
  },
+ "CY": {
+  "alias": [
+   "Chypre-Sud",
+   "République de Chypre",
+   "Chypriotes",
+   "Greek Cypriot State",
+   "Republic of Cyprus",
+   "Greek Administration of Southern Cyprus"
+  ],
+  "libelles": {
+   "de": "Zypern",
+   "en": "Cyprus",
+   "es": "Chipre",
+   "fr": "Chypre",
+   "it": "Cipro",
+   "nl": "Cyprus",
+   "pap": "Chipre",
+   "pl": "Cypr"
+  },
+  "wikidata": "Q229"
+ },
  "DM": {
   "alias": [
    "le Commonwealth de Dominique",
@@ -3116,6 +3137,63 @@
   },
   "wikidata": "Q122443"
  },
+ "GR/region:Attique/ile:Dokos": {
+  "alias": [],
+  "libelles": {
+   "de": "Dokos",
+   "en": "Dokos",
+   "es": "Dokós",
+   "fr": "Dokós",
+   "it": "Dokos",
+   "nl": "Dokos",
+   "pl": "Dokos"
+  },
+  "wikidata": "Q1140015"
+ },
+ "GR/region:Attique/ile:Poros": {
+  "alias": [
+   "Calaurie"
+  ],
+  "libelles": {
+   "de": "Poros",
+   "en": "Poros",
+   "es": "Poros",
+   "fr": "Póros",
+   "it": "Poros",
+   "nl": "Poros",
+   "pl": "Poros"
+  },
+  "wikidata": "Q724394"
+ },
+ "GR/region:Attique/ile:Spetses": {
+  "alias": [],
+  "libelles": {
+   "de": "Spetses",
+   "en": "Spetses",
+   "es": "Spetses",
+   "fr": "Spetsès",
+   "it": "Spetses",
+   "nl": "Spetses",
+   "pl": "Spetses"
+  },
+  "wikidata": "Q368275"
+ },
+ "GR/region:Attique/ile:Égine": {
+  "alias": [
+   "Aigina",
+   "Ægina"
+  ],
+  "libelles": {
+   "de": "Ägina",
+   "en": "Aegina",
+   "es": "Isla de Egina",
+   "fr": "Égine",
+   "it": "Egina",
+   "nl": "Egina",
+   "pl": "Egina"
+  },
+  "wikidata": "Q191082"
+ },
  "GR/region:Crète": {
   "alias": [
    "île de Crète",
@@ -3131,6 +3209,52 @@
    "pl": "Kreta"
   },
   "wikidata": "Q34374"
+ },
+ "GR/region:Crète/ile:Crète": {
+  "alias": [
+   "île de Crète",
+   "Candia"
+  ],
+  "libelles": {
+   "de": "Kreta",
+   "en": "Crete",
+   "es": "Creta",
+   "fr": "Crète",
+   "it": "Creta",
+   "nl": "Kreta",
+   "pl": "Kreta"
+  },
+  "wikidata": "Q34374"
+ },
+ "GR/region:Crète/ile:Gavdos": {
+  "alias": [
+   "Gavdos island"
+  ],
+  "libelles": {
+   "de": "Gavdos",
+   "en": "Gavdos",
+   "es": "Gavdos",
+   "fr": "Gávdos",
+   "it": "Gavdos",
+   "nl": "Gavdos",
+   "pl": "Gawdos"
+  },
+  "wikidata": "Q213895"
+ },
+ "GR/region:Grèce-Centrale/ile:Skyros": {
+  "alias": [
+   "Mint of Scyros"
+  ],
+  "libelles": {
+   "de": "Skyros",
+   "en": "Scyros",
+   "es": "Esciros",
+   "fr": "Skyros",
+   "it": "Sciro",
+   "nl": "Skyros",
+   "pl": "Skyros"
+  },
+  "wikidata": "Q208566"
  },
  "GR/region:Grèce-Occidentale": {
   "alias": [
@@ -3149,6 +3273,603 @@
   },
   "wikidata": "Q170291"
  },
+ "GR/region:Péloponnèse": {
+  "alias": [
+   "Peloponnese Periphery"
+  ],
+  "libelles": {
+   "de": "Peloponnes",
+   "en": "Peloponnese Region",
+   "es": "periferia del Peloponeso",
+   "fr": "Péloponnèse",
+   "it": "Peloponneso",
+   "nl": "Peloponnesos",
+   "pl": "Region Peloponez"
+  },
+  "wikidata": "Q202484"
+ },
+ "GR/region:Thessalie/archipel:Sporades": {
+  "alias": [
+   "Îles Sporades",
+   "Sporades du Nord",
+   "Sporades thessaliennes",
+   "Northern Sporades",
+   "Thessalian Sporades",
+   "Sporades Islands"
+  ],
+  "libelles": {
+   "de": "Sporaden",
+   "en": "Sporades",
+   "es": "islas Espóradas",
+   "fr": "Sporades",
+   "it": "Sporadi settentrionali",
+   "nl": "Noordelijke Sporaden",
+   "pl": "Sporady"
+  },
+  "wikidata": "Q203447"
+ },
+ "GR/region:Thessalie/archipel:Sporades/ile:Alonissos": {
+  "alias": [
+   "Liadromia"
+  ],
+  "libelles": {
+   "de": "Alonnisos",
+   "en": "Alonnisos",
+   "es": "Alónnisos",
+   "fr": "Alónnissos",
+   "it": "Alonneso",
+   "nl": "Alonissos",
+   "pl": "Alonnisos"
+  },
+  "wikidata": "Q647941"
+ },
+ "GR/region:Thessalie/archipel:Sporades/ile:Skiathos": {
+  "alias": [],
+  "libelles": {
+   "de": "Skiathos",
+   "en": "Skiathos",
+   "es": "Scíathos",
+   "fr": "Skiathos",
+   "it": "Sciato",
+   "nl": "Skiathos",
+   "pl": "Skiathos"
+  },
+  "wikidata": "Q515085"
+ },
+ "GR/region:Thessalie/archipel:Sporades/ile:Skopélos": {
+  "alias": [
+   "Scopelos"
+  ],
+  "libelles": {
+   "de": "Skopelos",
+   "en": "Skopelos",
+   "es": "Escopelo",
+   "fr": "Skópelos",
+   "it": "Scopelo",
+   "nl": "Skopelos",
+   "pl": "Skopelos"
+  },
+  "wikidata": "Q212027"
+ },
+ "GR/region:Égée-Méridionale": {
+  "alias": [
+   "Égée-du-Sud",
+   "Égée-Méridional",
+   "Sud de l'Égée",
+   "South Aegean Periphery",
+   "South Aegean"
+  ],
+  "libelles": {
+   "de": "Südliche Ägäis",
+   "en": "South Aegean Region",
+   "es": "periferia del Egeo Meridional",
+   "fr": "Égée-Méridionale",
+   "it": "Egeo Meridionale",
+   "nl": "Zuid-Egeïsche Eilanden",
+   "pl": "Region Wyspy Egejskie Południowe"
+  },
+  "wikidata": "Q173616"
+ },
+ "GR/region:Égée-Méridionale/archipel:Cyclades": {
+  "alias": [
+   "Kykládes",
+   "Kykládhes"
+  ],
+  "libelles": {
+   "de": "Kykladen",
+   "en": "Cyclades",
+   "es": "Cícladas",
+   "fr": "Cyclades",
+   "it": "Cicladi",
+   "nl": "Cycladen",
+   "pl": "Cyklady"
+  },
+  "wikidata": "Q171132"
+ },
+ "GR/region:Égée-Méridionale/archipel:Cyclades/ile:Amorgos": {
+  "alias": [],
+  "libelles": {
+   "de": "Amorgos",
+   "en": "Amorgos",
+   "es": "Amorgós",
+   "fr": "Amorgós",
+   "it": "Amorgos",
+   "nl": "Amorgos",
+   "pl": "Amorgos"
+  },
+  "wikidata": "Q208587"
+ },
+ "GR/region:Égée-Méridionale/archipel:Cyclades/ile:Andros": {
+  "alias": [],
+  "libelles": {
+   "de": "Andros",
+   "en": "Andros",
+   "es": "Andros",
+   "fr": "Ándros",
+   "it": "Andro",
+   "nl": "Andros",
+   "pl": "Andros"
+  },
+  "wikidata": "Q175741"
+ },
+ "GR/region:Égée-Méridionale/archipel:Cyclades/ile:Antiparos": {
+  "alias": [
+   "Nisos Andiparos"
+  ],
+  "libelles": {
+   "de": "Andiparos",
+   "en": "Antiparos",
+   "es": "Antíparos",
+   "fr": "Antiparos",
+   "it": "Antiparo",
+   "nl": "Antiparos",
+   "pl": "Antiparos"
+  },
+  "wikidata": "Q216985"
+ },
+ "GR/region:Égée-Méridionale/archipel:Cyclades/ile:Despotiko": {
+  "alias": [
+   "Prepesinthos"
+  ],
+  "libelles": {
+   "de": "Despotiko",
+   "en": "Despotiko",
+   "es": "Despotikó",
+   "fr": "Despotikó",
+   "it": "Despotiko",
+   "nl": "Despotiko"
+  },
+  "wikidata": "Q614741"
+ },
+ "GR/region:Égée-Méridionale/archipel:Cyclades/ile:Folégandros": {
+  "alias": [
+   "Pholegandros",
+   "Mint of Pholegandros"
+  ],
+  "libelles": {
+   "de": "Folegandros",
+   "en": "Folegandros",
+   "es": "Folégandros",
+   "fr": "Folégandros",
+   "it": "Policandro",
+   "nl": "Folegandros",
+   "pl": "Folegandros"
+  },
+  "wikidata": "Q213902"
+ },
+ "GR/region:Égée-Méridionale/archipel:Cyclades/ile:Ios": {
+  "alias": [
+   "île d'Ios",
+   "Nios",
+   "Little Malta",
+   "Anza",
+   "Aina",
+   "Phiniki",
+   "Phoeniki"
+  ],
+  "libelles": {
+   "de": "Ios",
+   "en": "Ios",
+   "es": "Ios",
+   "fr": "Ios",
+   "it": "Io",
+   "nl": "Ios",
+   "pap": "Ios",
+   "pl": "Ios"
+  },
+  "wikidata": "Q216993"
+ },
+ "GR/region:Égée-Méridionale/archipel:Cyclades/ile:Koufonissia": {
+  "alias": [],
+  "libelles": {
+   "de": "Pano Koufonisi",
+   "en": "Ano Koufonisi",
+   "es": "Koufonisia",
+   "fr": "Koufonissia",
+   "it": "Koufonissa",
+   "nl": "Koefonisia"
+  },
+  "wikidata": "Q1247000"
+ },
+ "GR/region:Égée-Méridionale/archipel:Cyclades/ile:Kythnos": {
+  "alias": [
+   "Cythnos",
+   "Mint of Cythnos"
+  ],
+  "libelles": {
+   "de": "Kythnos",
+   "en": "Kythnos",
+   "es": "Citnos",
+   "fr": "Kythnos",
+   "it": "Citno",
+   "nl": "Kithnos",
+   "pl": "Kythnos"
+  },
+  "wikidata": "Q739779"
+ },
+ "GR/region:Égée-Méridionale/archipel:Cyclades/ile:Kéa": {
+  "alias": [
+   "Kéa île de l'Égée",
+   "Tzia"
+  ],
+  "libelles": {
+   "de": "Kea",
+   "en": "Kea",
+   "es": "Ceos",
+   "fr": "Kéa",
+   "it": "Ceo",
+   "nl": "Kea",
+   "pl": "Keos"
+  },
+  "wikidata": "Q214109"
+ },
+ "GR/region:Égée-Méridionale/archipel:Cyclades/ile:Milos": {
+  "alias": [
+   "Melus",
+   "Mint of Melos"
+  ],
+  "libelles": {
+   "de": "Milos",
+   "en": "Milos",
+   "es": "Milo",
+   "fr": "Milos",
+   "it": "Milo",
+   "nl": "Milos",
+   "pl": "Melos"
+  },
+  "wikidata": "Q203979"
+ },
+ "GR/region:Égée-Méridionale/archipel:Cyclades/ile:Mykonos": {
+  "alias": [
+   "Myconos",
+   "Mint of Myconos"
+  ],
+  "libelles": {
+   "de": "Mykonos",
+   "en": "Mykonos",
+   "es": "Miconos",
+   "fr": "Mykonos",
+   "it": "Mykonos",
+   "nl": "Mikonos",
+   "pl": "Mykonos"
+  },
+  "wikidata": "Q190210"
+ },
+ "GR/region:Égée-Méridionale/archipel:Cyclades/ile:Naxos": {
+  "alias": [],
+  "libelles": {
+   "de": "Naxos",
+   "en": "Naxos Island",
+   "es": "Naxos",
+   "fr": "Naxos",
+   "it": "Nasso",
+   "nl": "Naxos",
+   "pl": "Naksos"
+  },
+  "wikidata": "Q188527"
+ },
+ "GR/region:Égée-Méridionale/archipel:Cyclades/ile:Paros": {
+  "alias": [
+   "Île de Páros"
+  ],
+  "libelles": {
+   "de": "Paros",
+   "en": "Paros",
+   "es": "Paros",
+   "fr": "Páros",
+   "it": "Paro",
+   "nl": "Paros",
+   "pl": "Paros"
+  },
+  "wikidata": "Q201272"
+ },
+ "GR/region:Égée-Méridionale/archipel:Cyclades/ile:Santorin": {
+  "alias": [
+   "Thira",
+   "Santorini Greece"
+  ],
+  "libelles": {
+   "de": "Santorin",
+   "en": "Santorini",
+   "es": "Santorini",
+   "fr": "Santorin",
+   "it": "Santorini",
+   "nl": "Thera",
+   "pl": "Santoryn"
+  },
+  "wikidata": "Q129296"
+ },
+ "GR/region:Égée-Méridionale/archipel:Cyclades/ile:Siphnos": {
+  "alias": [
+   "Syphante"
+  ],
+  "libelles": {
+   "de": "Sifnos",
+   "en": "Sifnos",
+   "es": "Sifnos",
+   "fr": "Sifnos",
+   "it": "Sifanto",
+   "nl": "Sifnos",
+   "pl": "Sifnos"
+  },
+  "wikidata": "Q212029"
+ },
+ "GR/region:Égée-Méridionale/archipel:Cyclades/ile:Syros": {
+  "alias": [
+   "Syros-Ermoupoli",
+   "Syra"
+  ],
+  "libelles": {
+   "de": "Syros",
+   "en": "Syros",
+   "es": "Siros",
+   "fr": "Syros",
+   "it": "Siro",
+   "nl": "Syros",
+   "pl": "Síros"
+  },
+  "wikidata": "Q211230"
+ },
+ "GR/region:Égée-Méridionale/archipel:Cyclades/ile:Sérifos": {
+  "alias": [
+   "Sériphos",
+   "Sériphe",
+   "Serfo",
+   "Seriphus",
+   "Mint of Seriphos"
+  ],
+  "libelles": {
+   "de": "Serifos",
+   "en": "Serifos",
+   "es": "Serifos",
+   "fr": "Sérifos",
+   "it": "Serifo",
+   "nl": "Serifos",
+   "pl": "Serifos"
+  },
+  "wikidata": "Q217214"
+ },
+ "GR/region:Égée-Méridionale/archipel:Cyclades/ile:Tinos": {
+  "alias": [
+   "Ténos",
+   "Mint of Tenos"
+  ],
+  "libelles": {
+   "de": "Tinos",
+   "en": "Tinos",
+   "es": "Tinos",
+   "fr": "Tinos",
+   "it": "Tino",
+   "nl": "Tinos",
+   "pl": "Tinos"
+  },
+  "wikidata": "Q211285"
+ },
+ "GR/region:Égée-Méridionale/archipel:Dodécanèse": {
+  "alias": [],
+  "libelles": {
+   "de": "Dodekanes",
+   "en": "Dodecanese",
+   "es": "Archipiélago del Dodecaneso",
+   "fr": "Dodécanèse",
+   "it": "Dodecaneso",
+   "nl": "Dodekanesos",
+   "pl": "Dodekanez"
+  },
+  "wikidata": "Q131555"
+ },
+ "GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Astypalée": {
+  "alias": [
+   "Astypalaea",
+   "Mint of Astypalaea"
+  ],
+  "libelles": {
+   "de": "Astypalea",
+   "en": "Astypalaia",
+   "es": "Astipalea",
+   "fr": "Astypalée",
+   "it": "Stampalia",
+   "nl": "Astipalaia",
+   "pl": "Astipalea"
+  },
+  "wikidata": "Q216768"
+ },
+ "GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Kalymnos": {
+  "alias": [
+   "Calymna",
+   "Calydna"
+  ],
+  "libelles": {
+   "de": "Kalymnos",
+   "en": "Kalymnos",
+   "es": "Kálimnos",
+   "fr": "Kalymnos",
+   "it": "Calimno",
+   "nl": "Kalymnos",
+   "pl": "Kalimnos"
+  },
+  "wikidata": "Q527809"
+ },
+ "GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Karpathos": {
+  "alias": [
+   "Carpathos"
+  ],
+  "libelles": {
+   "de": "Karpathos",
+   "en": "Karpathos",
+   "es": "Kárpatos",
+   "fr": "Karpathos",
+   "it": "Scarpanto",
+   "nl": "Karpathos",
+   "pl": "Karpathos"
+  },
+  "wikidata": "Q204757"
+ },
+ "GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Kassos": {
+  "alias": [],
+  "libelles": {
+   "de": "Kasos",
+   "en": "Kasos",
+   "es": "Kasos",
+   "fr": "Kassos",
+   "it": "Caso",
+   "nl": "Kassos",
+   "pl": "Kasos"
+  },
+  "wikidata": "Q533410"
+ },
+ "GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Kastellorizo": {
+  "alias": [
+   "Castellorosso",
+   "Megísti",
+   "Strogili",
+   "Meyisti",
+   "Megiste"
+  ],
+  "libelles": {
+   "de": "Kastelorizo",
+   "en": "Kastellorizo",
+   "es": "Kastelorizo",
+   "fr": "Kastellórizo",
+   "it": "Castelrosso",
+   "nl": "Kastelorizo",
+   "pl": "Mejisti"
+  },
+  "wikidata": "Q212096"
+ },
+ "GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Kos": {
+  "alias": [
+   "Île de Cos"
+  ],
+  "libelles": {
+   "de": "Kos",
+   "en": "Kos",
+   "es": "Cos",
+   "fr": "Kos",
+   "it": "Coo",
+   "nl": "Kos",
+   "pl": "Kos"
+  },
+  "wikidata": "Q187027"
+ },
+ "GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Leros": {
+  "alias": [],
+  "libelles": {
+   "de": "Leros",
+   "en": "Leros",
+   "es": "Leros",
+   "fr": "Leros",
+   "it": "Lero",
+   "nl": "Leros",
+   "pl": "Leros"
+  },
+  "wikidata": "Q426893"
+ },
+ "GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Lipsi": {
+  "alias": [
+   "Lepsia"
+  ],
+  "libelles": {
+   "de": "Lipsi",
+   "en": "Leipsoi",
+   "es": "Leipsoi",
+   "fr": "Lipsí",
+   "it": "Lipsi",
+   "nl": "Lipsi",
+   "pl": "Lipsi"
+  },
+  "wikidata": "Q548524"
+ },
+ "GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Nisyros": {
+  "alias": [
+   "Nissiros"
+  ],
+  "libelles": {
+   "de": "Nisyros",
+   "en": "Nisyros",
+   "es": "Nísiros",
+   "fr": "Nísyros",
+   "it": "Nisiro",
+   "nl": "Nisyros",
+   "pl": "Nisyros"
+  },
+  "wikidata": "Q767528"
+ },
+ "GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Patmos": {
+  "alias": [],
+  "libelles": {
+   "de": "Patmos",
+   "en": "Patmos",
+   "es": "Patmos",
+   "fr": "Pátmos",
+   "it": "Patmo",
+   "nl": "Patmos",
+   "pl": "Patmos"
+  },
+  "wikidata": "Q190053"
+ },
+ "GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Rhodes": {
+  "alias": [],
+  "libelles": {
+   "de": "Rhodos",
+   "en": "Rhodes",
+   "es": "Rodas",
+   "fr": "Rhodes",
+   "it": "Rodi",
+   "nl": "Rodos",
+   "pl": "Rodos"
+  },
+  "wikidata": "Q188731"
+ },
+ "GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Symi": {
+  "alias": [],
+  "libelles": {
+   "de": "Symi",
+   "en": "Symi",
+   "es": "Symi",
+   "fr": "Sými",
+   "it": "Simi",
+   "nl": "Simi",
+   "pl": "Simi"
+  },
+  "wikidata": "Q429430"
+ },
+ "GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Tilos": {
+  "alias": [
+   "Telos",
+   "Mint of Telos"
+  ],
+  "libelles": {
+   "de": "Tilos",
+   "en": "Tilos",
+   "es": "Tilos",
+   "fr": "Tílos",
+   "it": "Piscopi",
+   "nl": "Tilos",
+   "pl": "Tilos"
+  },
+  "wikidata": "Q898718"
+ },
  "GR/region:Épire": {
   "alias": [
    "Epirus Periphery",
@@ -3164,6 +3885,157 @@
    "pl": "Epir"
   },
   "wikidata": "Q180484"
+ },
+ "GR/region:Îles Ioniennes/ile:Antipaxos": {
+  "alias": [],
+  "libelles": {
+   "de": "Andipaxos",
+   "en": "Antipaxos",
+   "es": "Antípaxos",
+   "fr": "Antípaxos",
+   "it": "Antipasso",
+   "nl": "Antipaxi",
+   "pl": "Antipaksos"
+  },
+  "wikidata": "Q492133"
+ },
+ "GR/region:Îles Ioniennes/ile:Corfou": {
+  "alias": [
+   "Île de Corfou",
+   "Corcyre",
+   "Kerkira",
+   "Corcyra",
+   "Kerkyra",
+   "Corfu, Korfu, Kerkira"
+  ],
+  "libelles": {
+   "de": "Korfu",
+   "en": "Corfu",
+   "es": "Corfú",
+   "fr": "Corfou",
+   "it": "Corfù",
+   "nl": "Korfoe",
+   "pl": "Korfu"
+  },
+  "wikidata": "Q121378"
+ },
+ "GR/region:Îles Ioniennes/ile:Céphalonie": {
+  "alias": [
+   "Kephallenia",
+   "Kefalonia Island"
+  ],
+  "libelles": {
+   "de": "Kefalonia",
+   "en": "Cephalonia",
+   "es": "Cefalonia",
+   "fr": "Céphalonie",
+   "it": "Cefalonia",
+   "nl": "Kefalonia",
+   "pl": "Kefalinia"
+  },
+  "wikidata": "Q178488"
+ },
+ "GR/region:Îles Ioniennes/ile:Ithaque": {
+  "alias": [
+   "Théaki",
+   "Ithaki"
+  ],
+  "libelles": {
+   "de": "Ithaka",
+   "en": "Ithaca",
+   "es": "Ítaca",
+   "fr": "Ithaque",
+   "it": "Itaca",
+   "nl": "Ithaka",
+   "pl": "Itaka"
+  },
+  "wikidata": "Q187471"
+ },
+ "GR/region:Îles Ioniennes/ile:Kalamos": {
+  "alias": [
+   "Calamo",
+   "Karnos",
+   "Kalamos island"
+  ],
+  "libelles": {
+   "de": "Kalamos",
+   "en": "Kalamos",
+   "es": "Kalamos",
+   "fr": "Kalamos",
+   "it": "Kalamos",
+   "nl": "Kalamos",
+   "pl": "Kalamos"
+  },
+  "wikidata": "Q991274"
+ },
+ "GR/region:Îles Ioniennes/ile:Kastos": {
+  "alias": [],
+  "libelles": {
+   "de": "Kastos",
+   "en": "Kastos",
+   "es": "Kastos",
+   "fr": "Kastós",
+   "it": "Kastos",
+   "nl": "Kastos",
+   "pl": "Kastos"
+  },
+  "wikidata": "Q1026387"
+ },
+ "GR/region:Îles Ioniennes/ile:Lefkada": {
+  "alias": [
+   "Lefkas",
+   "Levkas",
+   "Leucas",
+   "Mint of Leucas"
+  ],
+  "libelles": {
+   "de": "Lefkada",
+   "en": "Lefkada",
+   "es": "Léucade",
+   "fr": "Leucade",
+   "it": "Leucade",
+   "nl": "Lefkada",
+   "pl": "Leukada"
+  },
+  "wikidata": "Q190138"
+ },
+ "GR/region:Îles Ioniennes/ile:Méganissi": {
+  "alias": [],
+  "libelles": {
+   "en": "Meganisi Municipality",
+   "fr": "dème de Meganísi",
+   "pl": "Meganisi"
+  },
+  "wikidata": "Q18215267"
+ },
+ "GR/region:Îles Ioniennes/ile:Paxos": {
+  "alias": [],
+  "libelles": {
+   "de": "Paxos",
+   "en": "Paxos",
+   "es": "Paxoí",
+   "fr": "Paxos",
+   "it": "Isola di Passo",
+   "nl": "Paxi",
+   "pl": "Paksos"
+  },
+  "wikidata": "Q719518"
+ },
+ "GR/region:Îles Ioniennes/ile:Zante": {
+  "alias": [
+   "Zacynthus",
+   "Mint of Zacynthus"
+  ],
+  "libelles": {
+   "de": "Zakynthos",
+   "en": "Zakynthos",
+   "es": "Zacinto",
+   "fr": "Zante",
+   "it": "Zante",
+   "nl": "Zakynthos",
+   "pl": "Zakintos"
+  },
+  "wikidata": "Q144880"
  },
  "HR": {
   "alias": [
@@ -4487,6 +5359,54 @@
   "wikidata": "Q13353"
  },
  "MT": {
+  "alias": [
+   "la République de Malte",
+   "Republic of Malta"
+  ],
+  "libelles": {
+   "de": "Malta",
+   "en": "Malta",
+   "es": "Malta",
+   "fr": "Malte",
+   "it": "Malta",
+   "nl": "Malta",
+   "pap": "Malta",
+   "pl": "Malta"
+  },
+  "wikidata": "Q233"
+ },
+ "MT/ile:Comino": {
+  "alias": [
+   "Kemmuna"
+  ],
+  "libelles": {
+   "de": "Comino",
+   "en": "Comino",
+   "es": "Comino",
+   "fr": "Comino",
+   "it": "Comino",
+   "nl": "Comino",
+   "pl": "Comino"
+  },
+  "wikidata": "Q191098"
+ },
+ "MT/ile:Gozo": {
+  "alias": [
+   "Île de Goso",
+   "Île de Gozo"
+  ],
+  "libelles": {
+   "de": "Gozo",
+   "en": "Gozo",
+   "es": "Gozo",
+   "fr": "Gozo",
+   "it": "Gozo",
+   "nl": "Gozo",
+   "pl": "Gozo"
+  },
+  "wikidata": "Q170488"
+ },
+ "MT/ile:Malte": {
   "alias": [
    "la République de Malte",
    "Republic of Malta"
@@ -5875,6 +6795,71 @@
    "pl": "Prowincja Phuket"
   },
   "wikidata": "Q182565"
+ },
+ "TN": {
+  "alias": [
+   "République tunisienne",
+   "Republic of Tunisia",
+   "Tunisian Republic"
+  ],
+  "libelles": {
+   "de": "Tunesien",
+   "en": "Tunisia",
+   "es": "Túnez",
+   "fr": "Tunisie",
+   "it": "Tunisia",
+   "nl": "Tunesië",
+   "pap": "Tunesia",
+   "pl": "Tunezja"
+  },
+  "wikidata": "Q948"
+ },
+ "TN/archipel:Îles Kerkennah": {
+  "alias": [
+   "Kerkennah Islands"
+  ],
+  "libelles": {
+   "de": "Kerkenna",
+   "en": "Kerkennah",
+   "es": "Querquenes",
+   "fr": "Kerkennah",
+   "it": "Isole Kerkenna",
+   "nl": "Kerkenna-eilanden",
+   "pl": "Wyspy Karkanna"
+  },
+  "wikidata": "Q761460"
+ },
+ "TN/ile:Djerba": {
+  "alias": [
+   "Jerba",
+   "Djerba‎ Island",
+   "Jarbah"
+  ],
+  "libelles": {
+   "de": "Djerba",
+   "en": "Djerba",
+   "es": "Yerba",
+   "fr": "Djerba",
+   "it": "Gerba",
+   "nl": "Djerba",
+   "pl": "Dżerba"
+  },
+  "wikidata": "Q188938"
+ },
+ "TN/ile:La Galite": {
+  "alias": [
+   "Archipel De La Galite"
+  ],
+  "libelles": {
+   "de": "Galite-Inseln",
+   "en": "Galite Islands",
+   "es": "Islas La Galite",
+   "fr": "La Galite",
+   "it": "La Galite",
+   "nl": "Galita",
+   "pl": "Galite"
+  },
+  "wikidata": "Q513565"
  },
  "TO": {
   "alias": [
