@@ -9,7 +9,8 @@ Historique complet des lots : `docs/STATUS-historique.md` (chercher par date ou 
 ## Sur dev, en attente de validation
 - D130 (18/12, critères validés par le fondateur ; code sur main, textes complétés après le lot « fiches étoffées ») : seuil Point Bay
   (`site/completude.py`, `etl/admission_production.py`), verrou prod `site/contenu/fiches-production.json`, agent `etl/completer_fiches.py`.
-  Croatie + Occitanie : 37/77 au seuil après 2 passages ; fiches en prod sous le seuil : lot 1 (120) lancé le 18/12, ~1 465 au total.
+  Croatie + Occitanie : 37/77 au seuil (textes du lot « fiches étoffées », pas encore commité). Lots 1-2 de fiches en prod : 165/320 au seuil
+  (manque surtout site source, prix). Liste admise complétée le 19/12 des 378 lieux du build prod absents du registre (îlots sans fiche).
 - D128 (18/12, validé par le fondateur, sur dev ; prod sur son oui) : noms de navigation des zones (`data/ref/noms-zones-navigation.json`),
   54 zones dont la Croatie en 5 régions nautiques (choix B), Maroc, Grèce, Irlande, Portugal… ; clés inchangées, fusions, 301 par le registre D124 ;
   textes-zones refera les textes riches de ces zones aux nouveaux chemins.
