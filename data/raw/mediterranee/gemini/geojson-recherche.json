@@ -1,0 +1,5147 @@
+{
+ "bassin": "mediterranee",
+ "zones": [
+  {
+   "zone": {
+    "nom": "Crète",
+    "pays": "GR"
+   },
+   "places": [
+    {
+     "nom": "Kissamos — Kavonisi port",
+     "type": "port_marina",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.5159,
+     "lon": 23.638,
+     "coord_status": "ok",
+     "autres_noms": "Kissamos — Kavonisi port",
+     "gemini_id": "gr-cre-kissamos-kavonisi",
+     "houle_de": [
+      "NE",
+      "E",
+      "SE"
+     ],
+     "nature": "quai"
+    },
+    {
+     "nom": "Imeri Gramvousa",
+     "type": "mouillage",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.6066,
+     "lon": 23.5786,
+     "coord_status": "ok",
+     "autres_noms": "Imeri Gramvousa",
+     "gemini_id": "gr-cre-imeri-gramvousa",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "absent",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "N",
+      "NE",
+      "NO"
+     ],
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Balos lagoon",
+     "type": "mouillage",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.5874,
+     "lon": 23.5865,
+     "coord_status": "ok",
+     "autres_noms": "Balos lagoon",
+     "gemini_id": "gr-cre-balos",
+     "houle_de": [
+      "SO",
+      "O",
+      "NO"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "absent",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "NE",
+      "E",
+      "SE"
+     ],
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Kolymvari harbour",
+     "type": "port_marina",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.5458,
+     "lon": 23.7799,
+     "coord_status": "ok",
+     "autres_noms": "Kolymvari harbour",
+     "gemini_id": "gr-cre-kolymvari",
+     "houle_de": [
+      "NE",
+      "E",
+      "SE"
+     ],
+     "nature": "quai"
+    },
+    {
+     "nom": "Platanias harbour",
+     "type": "port_marina",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.5199,
+     "lon": 23.912,
+     "coord_status": "ok",
+     "autres_noms": "Platanias harbour",
+     "gemini_id": "gr-cre-platanias",
+     "houle_de": [
+      "N",
+      "NE",
+      "NO"
+     ],
+     "nature": "quai"
+    },
+    {
+     "nom": "Chania — Nea Chora fishing harbour",
+     "type": "port_marina",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.516,
+     "lon": 24.0082,
+     "coord_status": "ok",
+     "autres_noms": "Chania — Nea Chora fishing harbour",
+     "gemini_id": "gr-cre-chania-nea-chora",
+     "houle_de": [
+      "N",
+      "NE",
+      "NO"
+     ],
+     "nature": "quai"
+    },
+    {
+     "nom": "Chania — Venetian harbour marina",
+     "type": "port_marina",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.5192,
+     "lon": 24.0209,
+     "coord_status": "ok",
+     "autres_noms": "Chania — Venetian harbour marina",
+     "gemini_id": "gr-cre-chania-venetian-harbour",
+     "houle_de": [
+      "N",
+      "NE",
+      "NO"
+     ],
+     "svc_restaurant": "sur_place",
+     "nature": "marina"
+    },
+    {
+     "nom": "Souda port",
+     "type": "port_marina",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.4921,
+     "lon": 24.0632,
+     "coord_status": "ok",
+     "autres_noms": "Souda port",
+     "gemini_id": "gr-cre-souda",
+     "houle_de": [
+      "NE",
+      "E",
+      "SE"
+     ],
+     "nature": "quai"
+    },
+    {
+     "nom": "Marathi harbour",
+     "type": "port_marina",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.5039,
+     "lon": 24.1739,
+     "coord_status": "ok",
+     "autres_noms": "Marathi harbour (Souda Bay)",
+     "gemini_id": "gr-cre-marathi",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO"
+     ],
+     "nature": "quai"
+    },
+    {
+     "nom": "Kalyves harbour",
+     "type": "port_marina",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.4525,
+     "lon": 24.1786,
+     "coord_status": "ok",
+     "autres_noms": "Kalyves harbour",
+     "gemini_id": "gr-cre-kalyves",
+     "houle_de": [
+      "N",
+      "NE",
+      "NO"
+     ],
+     "nature": "quai"
+    },
+    {
+     "nom": "Stavros cove",
+     "type": "mouillage",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.5916,
+     "lon": 24.0967,
+     "coord_status": "ok",
+     "autres_noms": "Stavros cove (Akrotiri)",
+     "gemini_id": "gr-cre-stavros-akrotiri",
+     "houle_de": [
+      "N",
+      "NE",
+      "NO"
+     ],
+     "abri_de": [
+      "SE",
+      "S",
+      "SO"
+     ]
+    },
+    {
+     "nom": "Georgioupoli — Almyros river mouth",
+     "type": "mouillage",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.3646,
+     "lon": 24.2604,
+     "coord_status": "ok",
+     "autres_noms": "Georgioupoli — Almyros river mouth",
+     "gemini_id": "gr-cre-georgioupoli",
+     "houle_de": [
+      "N",
+      "NE",
+      "E"
+     ],
+     "abri_de": [
+      "S",
+      "SO",
+      "O"
+     ]
+    },
+    {
+     "nom": "Falasarna harbour",
+     "type": "mouillage",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.4777,
+     "lon": 23.5676,
+     "coord_status": "ok",
+     "autres_noms": "Falasarna harbour",
+     "gemini_id": "gr-cre-falasarna",
+     "houle_de": [
+      "SO",
+      "O",
+      "NO"
+     ],
+     "abri_de": [
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    {
+     "nom": "Elafonisi",
+     "type": "mouillage",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.269,
+     "lon": 23.5455,
+     "coord_status": "approx",
+     "autres_noms": "Elafonisi",
+     "gemini_id": "gr-cre-elafonisi",
+     "houle_de": [
+      "SO",
+      "O",
+      "NO"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "absent",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "NE",
+      "E",
+      "SE"
+     ],
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Paleochora harbour",
+     "type": "port_marina",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.224,
+     "lon": 23.6766,
+     "coord_status": "ok",
+     "autres_noms": "Paleochora harbour",
+     "gemini_id": "gr-cre-paleochora",
+     "houle_de": [
+      "S",
+      "SO",
+      "O"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Sougia harbour",
+     "type": "port_marina",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.246,
+     "lon": 23.8051,
+     "coord_status": "ok",
+     "autres_noms": "Sougia harbour",
+     "gemini_id": "gr-cre-sougia",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO"
+     ],
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Agia Roumeli ferry pier",
+     "type": "port_marina",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.2283,
+     "lon": 23.9604,
+     "coord_status": "ok",
+     "autres_noms": "Agia Roumeli ferry pier",
+     "gemini_id": "gr-cre-agia-roumeli",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO"
+     ],
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Finikas Bay",
+     "type": "mouillage",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.199,
+     "lon": 24.0719,
+     "coord_status": "ok",
+     "autres_noms": "Finikas Bay",
+     "gemini_id": "gr-cre-finikas",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Loutro",
+     "type": "mouillage",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.1992,
+     "lon": 24.0817,
+     "coord_status": "ok",
+     "autres_noms": "Loutro",
+     "gemini_id": "gr-cre-loutro",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO"
+     ],
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "N",
+      "NE",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Chora Sfakion harbour",
+     "type": "port_marina",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.1987,
+     "lon": 24.1375,
+     "coord_status": "ok",
+     "autres_noms": "Chora Sfakion harbour",
+     "gemini_id": "gr-cre-chora-sfakion",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Frangokastello harbour",
+     "type": "mouillage",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.1803,
+     "lon": 24.2311,
+     "coord_status": "ok",
+     "autres_noms": "Frangokastello harbour",
+     "gemini_id": "gr-cre-frangokastello",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Gavdos — Karave port",
+     "type": "port_marina",
+     "ile": "Gavdos",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 34.8477,
+     "lon": 24.1187,
+     "coord_status": "ok",
+     "autres_noms": "Gavdos — Karave port",
+     "gemini_id": "gr-gav-karave",
+     "houle_de": [
+      "NE",
+      "E",
+      "SE"
+     ],
+     "nature": "quai"
+    },
+    {
+     "nom": "Gavdos — Sarakiniko bay",
+     "type": "mouillage",
+     "ile": "Gavdos",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 34.8605,
+     "lon": 24.112,
+     "coord_status": "approx",
+     "autres_noms": "Gavdos — Sarakiniko bay",
+     "gemini_id": "gr-gav-sarakiniko",
+     "houle_de": [
+      "N",
+      "NE",
+      "E"
+     ],
+     "svc_gazole": "absent",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "S",
+      "SO",
+      "O"
+     ]
+    },
+    {
+     "nom": "Rethymno marina",
+     "type": "port_marina",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.3683,
+     "lon": 24.4813,
+     "coord_status": "ok",
+     "autres_noms": "Rethymno marina",
+     "gemini_id": "gr-cre-rethymno-marina",
+     "houle_de": [
+      "NE",
+      "E",
+      "SE"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "174",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Rethymno — Venetian (old) harbour",
+     "type": "port_marina",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.3705,
+     "lon": 24.4769,
+     "coord_status": "ok",
+     "autres_noms": "Rethymno — Venetian (old) harbour",
+     "gemini_id": "gr-cre-rethymno-old-harbour",
+     "houle_de": [
+      "NE",
+      "E",
+      "SE"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Panormo harbour",
+     "type": "port_marina",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.4193,
+     "lon": 24.6915,
+     "coord_status": "ok",
+     "autres_noms": "Panormo harbour",
+     "gemini_id": "gr-cre-panormo",
+     "houle_de": [
+      "N",
+      "NE",
+      "NO"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Bali harbour",
+     "type": "port_marina",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.4136,
+     "lon": 24.784,
+     "coord_status": "ok",
+     "autres_noms": "Bali harbour",
+     "gemini_id": "gr-cre-bali",
+     "houle_de": [
+      "N",
+      "NE",
+      "NO"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Dia island — south coves",
+     "type": "mouillage",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.4403,
+     "lon": 25.1896,
+     "coord_status": "ok",
+     "autres_noms": "Dia island — south coves",
+     "gemini_id": "gr-cre-dia",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "absent",
+     "svc_restaurant": "absent",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "N",
+      "NE",
+      "NO"
+     ],
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Heraklion — Venetian harbour",
+     "type": "port_marina",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.3434,
+     "lon": 25.1359,
+     "coord_status": "ok",
+     "autres_noms": "Heraklion — Venetian harbour",
+     "gemini_id": "gr-cre-heraklion-venetian-harbour",
+     "houle_de": [
+      "N",
+      "NE",
+      "E"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "marina"
+    },
+    {
+     "nom": "Hersonissos harbour",
+     "type": "port_marina",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.3218,
+     "lon": 25.3927,
+     "coord_status": "ok",
+     "autres_noms": "Hersonissos harbour",
+     "gemini_id": "gr-cre-hersonissos",
+     "houle_de": [
+      "N",
+      "NE",
+      "NO"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Malia harbour",
+     "type": "port_marina",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.295,
+     "lon": 25.4722,
+     "coord_status": "ok",
+     "autres_noms": "Malia harbour",
+     "gemini_id": "gr-cre-malia",
+     "houle_de": [
+      "N",
+      "NE",
+      "NO"
+     ],
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Plakias new harbour",
+     "type": "port_marina",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.1938,
+     "lon": 24.38,
+     "coord_status": "ok",
+     "autres_noms": "Plakias new harbour",
+     "gemini_id": "gr-cre-plakias",
+     "houle_de": [
+      "E",
+      "SE",
+      "S"
+     ],
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Agia Galini harbour",
+     "type": "port_marina",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.0954,
+     "lon": 24.69,
+     "coord_status": "ok",
+     "autres_noms": "Agia Galini harbour",
+     "gemini_id": "gr-cre-agia-galini",
+     "houle_de": [
+      "S",
+      "SO",
+      "O"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Kokkinos Pyrgos harbour",
+     "type": "port_marina",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.0826,
+     "lon": 24.7368,
+     "coord_status": "ok",
+     "autres_noms": "Kokkinos Pyrgos harbour",
+     "gemini_id": "gr-cre-kokkinos-pyrgos",
+     "houle_de": [
+      "SO",
+      "O",
+      "NO"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Matala bay",
+     "type": "mouillage",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 34.993,
+     "lon": 24.744,
+     "coord_status": "approx",
+     "autres_noms": "Matala bay",
+     "gemini_id": "gr-cre-matala",
+     "houle_de": [
+      "SO",
+      "O",
+      "NO"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    {
+     "nom": "Kali Limenes",
+     "type": "mouillage",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 34.9285,
+     "lon": 24.8013,
+     "coord_status": "ok",
+     "autres_noms": "Kali Limenes",
+     "gemini_id": "gr-cre-kali-limenes",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO"
+     ],
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "N",
+      "NE",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Lentas bay",
+     "type": "mouillage",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 34.927,
+     "lon": 24.923,
+     "coord_status": "approx",
+     "autres_noms": "Lentas bay",
+     "gemini_id": "gr-cre-lentas",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO"
+     ],
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "N",
+      "NE",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Tsoutsouros harbour",
+     "type": "port_marina",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 34.9847,
+     "lon": 25.2865,
+     "coord_status": "ok",
+     "autres_noms": "Tsoutsouros harbour",
+     "gemini_id": "gr-cre-tsoutsouros",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Arvi harbour",
+     "type": "port_marina",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 34.9909,
+     "lon": 25.4543,
+     "coord_status": "ok",
+     "autres_noms": "Arvi harbour",
+     "gemini_id": "gr-cre-arvi",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO"
+     ],
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Sisi harbour",
+     "type": "port_marina",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.3082,
+     "lon": 25.5191,
+     "coord_status": "ok",
+     "autres_noms": "Sisi harbour",
+     "gemini_id": "gr-cre-sisi",
+     "houle_de": [
+      "N",
+      "NE",
+      "NO"
+     ],
+     "nature": "quai"
+    },
+    {
+     "nom": "Milatos harbour",
+     "type": "port_marina",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.3198,
+     "lon": 25.5617,
+     "coord_status": "ok",
+     "autres_noms": "Milatos harbour",
+     "gemini_id": "gr-cre-milatos",
+     "houle_de": [
+      "N",
+      "NE",
+      "NO"
+     ],
+     "nature": "quai"
+    },
+    {
+     "nom": "Agios Nikolaos marina",
+     "type": "port_marina",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.1865,
+     "lon": 25.7184,
+     "coord_status": "ok",
+     "autres_noms": "Agios Nikolaos marina",
+     "gemini_id": "gr-cre-agios-nikolaos-marina",
+     "houle_de": [
+      "NE",
+      "E",
+      "SE"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "255",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Agios Nikolaos — old port",
+     "type": "port_marina",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.1925,
+     "lon": 25.7222,
+     "coord_status": "ok",
+     "autres_noms": "Agios Nikolaos — old port",
+     "gemini_id": "gr-cre-agios-nikolaos-old-port",
+     "houle_de": [
+      "NE",
+      "E",
+      "SE"
+     ],
+     "nature": "quai"
+    },
+    {
+     "nom": "Elounda harbour",
+     "type": "port_marina",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.2627,
+     "lon": 25.7226,
+     "coord_status": "ok",
+     "autres_noms": "Elounda harbour",
+     "gemini_id": "gr-cre-elounda",
+     "houle_de": [
+      "NE",
+      "E",
+      "SE"
+     ],
+     "nature": "quai"
+    },
+    {
+     "nom": "Kolokytha bay",
+     "type": "mouillage",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.2605,
+     "lon": 25.7545,
+     "coord_status": "approx",
+     "autres_noms": "Kolokytha bay (Spinalonga peninsula)",
+     "gemini_id": "gr-cre-kolokytha",
+     "houle_de": [
+      "N",
+      "NE",
+      "E"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "absent",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "S",
+      "SO",
+      "O"
+     ],
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Plaka harbour",
+     "type": "port_marina",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.2959,
+     "lon": 25.738,
+     "coord_status": "ok",
+     "autres_noms": "Plaka harbour (facing Spinalonga)",
+     "gemini_id": "gr-cre-plaka",
+     "houle_de": [
+      "NE",
+      "E",
+      "SE"
+     ],
+     "nature": "quai"
+    },
+    {
+     "nom": "Mochlos harbour",
+     "type": "port_marina",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.1833,
+     "lon": 25.8998,
+     "coord_status": "ok",
+     "autres_noms": "Mochlos harbour",
+     "gemini_id": "gr-cre-mochlos",
+     "houle_de": [
+      "N",
+      "NE",
+      "NO"
+     ],
+     "nature": "quai"
+    },
+    {
+     "nom": "Sitia ferry port",
+     "type": "port_marina",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.21219,
+     "lon": 26.11164,
+     "coord_status": "ok",
+     "autres_noms": "Sitia ferry port",
+     "gemini_id": "gr-cre-sitia-port",
+     "houle_de": [
+      "N",
+      "NE",
+      "E"
+     ],
+     "nature": "quai"
+    },
+    {
+     "nom": "Sitia marina",
+     "type": "port_marina",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.2078,
+     "lon": 26.1085,
+     "coord_status": "ok",
+     "autres_noms": "Sitia marina",
+     "gemini_id": "gr-cre-sitia-marina",
+     "houle_de": [
+      "N",
+      "NE",
+      "NO"
+     ],
+     "nature": "marina"
+    },
+    {
+     "nom": "Kato Zakros bay",
+     "type": "mouillage",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.0975,
+     "lon": 26.2665,
+     "coord_status": "approx",
+     "autres_noms": "Kato Zakros bay",
+     "gemini_id": "gr-cre-kato-zakros",
+     "houle_de": [
+      "NE",
+      "E",
+      "SE"
+     ],
+     "svc_gazole": "absent",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "SO",
+      "O",
+      "NO"
+     ],
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Makrygialos harbour",
+     "type": "port_marina",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.0369,
+     "lon": 25.9736,
+     "coord_status": "ok",
+     "autres_noms": "Makrygialos harbour",
+     "gemini_id": "gr-cre-makrygialos",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO"
+     ],
+     "nature": "quai"
+    },
+    {
+     "nom": "Ierapetra harbour",
+     "type": "port_marina",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.0032,
+     "lon": 25.7366,
+     "coord_status": "ok",
+     "autres_noms": "Ierapetra harbour",
+     "gemini_id": "gr-cre-ierapetra",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO"
+     ],
+     "nature": "quai",
+     "svc_eau_quai": "sur_place"
+    },
+    {
+     "nom": "Myrtos harbour",
+     "type": "port_marina",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 35.0034,
+     "lon": 25.5877,
+     "coord_status": "ok",
+     "autres_noms": "Myrtos harbour",
+     "gemini_id": "gr-cre-myrtos",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO"
+     ],
+     "nature": "quai"
+    },
+    {
+     "nom": "Chrysi island — boat landing",
+     "type": "mouillage",
+     "ile": "Crète",
+     "region": "Crète",
+     "archipel": "",
+     "lat": 34.8705,
+     "lon": 25.7214,
+     "coord_status": "ok",
+     "autres_noms": "Chrysi island — boat landing",
+     "gemini_id": "gr-cre-chrysi",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "absent",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "N",
+      "NE",
+      "NO"
+     ],
+     "svc_eau_bidons": "absent"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Dodécanèse",
+    "pays": "GR"
+   },
+   "places": [
+    {
+     "nom": "Kasos — Fry harbour",
+     "type": "port_marina",
+     "ile": "Kassos",
+     "region": "Égée-Méridionale",
+     "archipel": "Dodécanèse",
+     "lat": 35.419,
+     "lon": 26.9265,
+     "coord_status": "ok",
+     "autres_noms": "Kasos — Fry harbour",
+     "gemini_id": "gr-kas-fry",
+     "houle_de": [
+      "N",
+      "NE",
+      "NO"
+     ],
+     "nature": "quai"
+    },
+    {
+     "nom": "Karpathos — Pigadia port",
+     "type": "port_marina",
+     "ile": "Karpathos",
+     "region": "Égée-Méridionale",
+     "archipel": "Dodécanèse",
+     "lat": 35.5093,
+     "lon": 27.2133,
+     "coord_status": "ok",
+     "autres_noms": "Karpathos — Pigadia port",
+     "gemini_id": "gr-kar-pigadia",
+     "houle_de": [
+      "NE",
+      "E",
+      "SE"
+     ],
+     "nature": "marina"
+    },
+    {
+     "nom": "Karpathos — Diafani harbour",
+     "type": "port_marina",
+     "ile": "Karpathos",
+     "region": "Égée-Méridionale",
+     "archipel": "Dodécanèse",
+     "lat": 35.75558,
+     "lon": 27.21371,
+     "coord_status": "ok",
+     "autres_noms": "Karpathos — Diafani harbour",
+     "gemini_id": "gr-kar-diafani",
+     "houle_de": [
+      "NE",
+      "E",
+      "SE"
+     ],
+     "nature": "quai"
+    },
+    {
+     "nom": "Karpathos — Tristomo bay",
+     "type": "mouillage",
+     "ile": "Karpathos",
+     "region": "Égée-Méridionale",
+     "archipel": "Dodécanèse",
+     "lat": 35.8225,
+     "lon": 27.216,
+     "coord_status": "approx",
+     "autres_noms": "Karpathos — Tristomo bay",
+     "gemini_id": "gr-kar-tristomo",
+     "houle_de": [
+      "SO",
+      "O",
+      "NO"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "absent",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "NE",
+      "E",
+      "SE"
+     ],
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Mandraki Harbour",
+     "type": "port_marina",
+     "ile": "Rhodes",
+     "region": "Égée-Méridionale",
+     "archipel": "Dodécanèse",
+     "lat": 36.44913,
+     "lon": 28.22659,
+     "coord_status": "ok",
+     "autres_noms": "Rhodes — Mandraki",
+     "gemini_id": "gr-rho-mandraki",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Rhodes Marina",
+     "type": "port_marina",
+     "ile": "Rhodes",
+     "region": "Égée-Méridionale",
+     "archipel": "Dodécanèse",
+     "lat": 36.43423,
+     "lon": 28.23863,
+     "coord_status": "ok",
+     "autres_noms": "Marina de Rhodes",
+     "gemini_id": "gr-rho-marina",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "382",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Lindos bay",
+     "type": "mouillage",
+     "ile": "Rhodes",
+     "region": "Égée-Méridionale",
+     "archipel": "Dodécanèse",
+     "lat": 36.09615,
+     "lon": 28.08779,
+     "coord_status": "ok",
+     "autres_noms": "Baie de Lindos",
+     "gemini_id": "gr-rho-lindos",
+     "houle_de": [
+      "E",
+      "SE",
+      "S"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "N",
+      "NE",
+      "O",
+      "NO"
+     ],
+     "fond": [
+      "sable"
+     ],
+     "affluence": "bonde",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui"
+    },
+    {
+     "nom": "Gialos harbour",
+     "type": "port_marina",
+     "ile": "Symi",
+     "region": "Égée-Méridionale",
+     "archipel": "Dodécanèse",
+     "lat": 36.61601,
+     "lon": 27.83681,
+     "coord_status": "ok",
+     "autres_noms": "Symi — Gialos",
+     "gemini_id": "gr-sym-gialos",
+     "houle_de": [
+      "N",
+      "NE"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Panormitis bay",
+     "type": "mouillage",
+     "ile": "Symi",
+     "region": "Égée-Méridionale",
+     "archipel": "Dodécanèse",
+     "lat": 36.55024,
+     "lon": 27.8447,
+     "coord_status": "ok",
+     "autres_noms": "Panormitis (Symi)",
+     "gemini_id": "gr-sym-panormitis",
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "NO"
+     ],
+     "affluence": "plein",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "non"
+    },
+    {
+     "nom": "Kos Marina",
+     "type": "port_marina",
+     "ile": "Kos",
+     "region": "Égée-Méridionale",
+     "archipel": "Dodécanèse",
+     "lat": 36.89165,
+     "lon": 27.30246,
+     "coord_status": "ok",
+     "autres_noms": "Marina de Kos",
+     "gemini_id": "gr-kos-marina",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "marina",
+     "places": "250"
+    },
+    {
+     "nom": "Lakki harbour",
+     "type": "port_marina",
+     "ile": "Leros",
+     "region": "Égée-Méridionale",
+     "archipel": "Dodécanèse",
+     "lat": 37.12981,
+     "lon": 26.84885,
+     "coord_status": "ok",
+     "autres_noms": "Lakki (Leros)",
+     "gemini_id": "gr-ler-lakki",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Skala port",
+     "type": "port_marina",
+     "ile": "Patmos",
+     "region": "Égée-Méridionale",
+     "archipel": "Dodécanèse",
+     "lat": 37.32346,
+     "lon": 26.54458,
+     "coord_status": "approx",
+     "autres_noms": "Skala (Patmos)",
+     "gemini_id": "gr-pat-skala",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Lipsi port",
+     "type": "port_marina",
+     "ile": "Lipsi",
+     "region": "Égée-Méridionale",
+     "archipel": "Dodécanèse",
+     "lat": 37.29431,
+     "lon": 26.76581,
+     "coord_status": "ok",
+     "autres_noms": "Port de Lipsi",
+     "gemini_id": "gr-lip-lipsi",
+     "houle_de": [
+      "S",
+      "SO"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Pothia port",
+     "type": "port_marina",
+     "ile": "Kalymnos",
+     "region": "Égée-Méridionale",
+     "archipel": "Dodécanèse",
+     "lat": 36.94942,
+     "lon": 26.98642,
+     "coord_status": "ok",
+     "autres_noms": "Pothia (Kalymnos)",
+     "gemini_id": "gr-kal-pothia",
+     "houle_de": [
+      "S",
+      "SO"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Pali harbour",
+     "type": "port_marina",
+     "ile": "Nisyros",
+     "region": "Égée-Méridionale",
+     "archipel": "Dodécanèse",
+     "lat": 36.61931,
+     "lon": 27.17071,
+     "coord_status": "ok",
+     "autres_noms": "Pali (Nisyros)",
+     "gemini_id": "gr-nis-pali",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Livadia port",
+     "type": "port_marina",
+     "ile": "Tilos",
+     "region": "Égée-Méridionale",
+     "archipel": "Dodécanèse",
+     "lat": 36.41675,
+     "lon": 27.38591,
+     "coord_status": "ok",
+     "autres_noms": "Livadia (Tilos)",
+     "gemini_id": "gr-til-livadia",
+     "houle_de": [
+      "E",
+      "SE"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Kastellorizo harbour",
+     "type": "port_marina",
+     "ile": "Kastellorizo",
+     "region": "Égée-Méridionale",
+     "archipel": "Dodécanèse",
+     "lat": 36.15024,
+     "lon": 29.5912,
+     "coord_status": "ok",
+     "autres_noms": "Kastellorizo",
+     "gemini_id": "gr-kst-kastellorizo",
+     "houle_de": [
+      "N",
+      "NE"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Skala port (Astypalaia)",
+     "type": "port_marina",
+     "ile": "Astypalée",
+     "region": "Égée-Méridionale",
+     "archipel": "Dodécanèse",
+     "lat": 36.54778,
+     "lon": 26.35528,
+     "coord_status": "ok",
+     "autres_noms": "Skala (Astypalée)",
+     "gemini_id": "gr-ast-skala",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Îles Ioniennes",
+    "pays": "GR"
+   },
+   "places": [
+    {
+     "nom": "Gouvia Marina",
+     "type": "port_marina",
+     "ile": "Corfou",
+     "region": "Îles Ioniennes",
+     "archipel": "",
+     "lat": 39.64863,
+     "lon": 19.85657,
+     "coord_status": "ok",
+     "autres_noms": "Marina de Gouvia",
+     "gemini_id": "gr-cor-gouvia-marina",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "1200",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Mandraki Harbour",
+     "type": "port_marina",
+     "ile": "Corfou",
+     "region": "Îles Ioniennes",
+     "archipel": "",
+     "lat": 39.62474,
+     "lon": 19.92844,
+     "coord_status": "ok",
+     "autres_noms": "Corfou — Mandraki (club IOK)",
+     "gemini_id": "gr-cor-mandraki",
+     "svc_gazole": "absent",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "marina",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Kassiopi harbour",
+     "type": "port_marina",
+     "ile": "Corfou",
+     "region": "Îles Ioniennes",
+     "archipel": "",
+     "lat": 39.7906,
+     "lon": 19.9228,
+     "coord_status": "ok",
+     "autres_noms": "Port de Kassiopi",
+     "gemini_id": "gr-cor-kassiopi",
+     "houle_de": [
+      "N"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Agios Stefanos bay",
+     "type": "mouillage",
+     "ile": "Corfou",
+     "region": "Îles Ioniennes",
+     "archipel": "",
+     "lat": 39.76617,
+     "lon": 19.94997,
+     "coord_status": "ok",
+     "autres_noms": "Baie d'Agios Stefanos (Corfou)",
+     "gemini_id": "gr-cor-agios-stefanos",
+     "houle_de": [
+      "NE",
+      "E"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ],
+     "affluence": "plein",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui"
+    },
+    {
+     "nom": "Kalami bay",
+     "type": "mouillage",
+     "ile": "Corfou",
+     "region": "Îles Ioniennes",
+     "archipel": "",
+     "lat": 39.74186,
+     "lon": 19.93589,
+     "coord_status": "ok",
+     "autres_noms": "Baie de Kalami",
+     "gemini_id": "gr-cor-kalami",
+     "houle_de": [
+      "E",
+      "SE"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "N",
+      "SO",
+      "O",
+      "NO"
+     ],
+     "affluence": "plein",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui"
+    },
+    {
+     "nom": "Gaios harbour",
+     "type": "port_marina",
+     "ile": "Paxos",
+     "region": "Îles Ioniennes",
+     "archipel": "",
+     "lat": 39.20329,
+     "lon": 20.18992,
+     "coord_status": "ok",
+     "autres_noms": "Port de Gaios",
+     "gemini_id": "gr-pax-gaios",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Lakka bay",
+     "type": "mouillage",
+     "ile": "Paxos",
+     "region": "Îles Ioniennes",
+     "archipel": "",
+     "lat": 39.23581,
+     "lon": 20.1357,
+     "coord_status": "ok",
+     "autres_noms": "Baie de Lakka",
+     "gemini_id": "gr-pax-lakka",
+     "houle_de": [
+      "N",
+      "NE"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ],
+     "affluence": "bonde",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "non"
+    },
+    {
+     "nom": "Loggos harbour",
+     "type": "port_marina",
+     "ile": "Paxos",
+     "region": "Îles Ioniennes",
+     "archipel": "",
+     "lat": 39.22909,
+     "lon": 20.16324,
+     "coord_status": "approx",
+     "autres_noms": "Port de Longos",
+     "gemini_id": "gr-pax-longos",
+     "houle_de": [
+      "NE",
+      "E"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Voutoumi bay",
+     "type": "mouillage",
+     "ile": "Antipaxos",
+     "region": "Îles Ioniennes",
+     "archipel": "",
+     "lat": 39.15773,
+     "lon": 20.22747,
+     "coord_status": "ok",
+     "autres_noms": "Baie de Voutoumi",
+     "gemini_id": "gr-apx-voutoumi",
+     "houle_de": [
+      "NE",
+      "E",
+      "SE"
+     ],
+     "abri_de": [
+      "SO",
+      "O",
+      "NO"
+     ],
+     "affluence": "bonde",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui"
+    },
+    {
+     "nom": "Syvota harbour",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Épire",
+     "archipel": "",
+     "lat": 39.40823,
+     "lon": 20.2389,
+     "coord_status": "ok",
+     "autres_noms": "Port de Syvota (Thesprotie)",
+     "gemini_id": "gr-epi-syvota",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Valtos bay",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Épire",
+     "archipel": "",
+     "lat": 39.28364,
+     "lon": 20.38824,
+     "coord_status": "ok",
+     "autres_noms": "Parga — baie de Valtos",
+     "gemini_id": "gr-epi-parga",
+     "houle_de": [
+      "S",
+      "SO"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "NO"
+     ],
+     "affluence": "plein",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui"
+    },
+    {
+     "nom": "Preveza Marina",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Épire",
+     "archipel": "",
+     "lat": 38.96115,
+     "lon": 20.75743,
+     "coord_status": "ok",
+     "autres_noms": "Marina de Preveza",
+     "gemini_id": "gr-epi-preveza",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "300",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Cleopatra Marina",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Grèce-Occidentale",
+     "archipel": "",
+     "lat": 38.9492,
+     "lon": 20.76335,
+     "coord_status": "ok",
+     "autres_noms": "Cleopatra Marina (Aktio)",
+     "gemini_id": "gr-aca-cleopatra",
+     "svc_gazole": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "100",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Lefkas Marina",
+     "type": "port_marina",
+     "ile": "Lefkada",
+     "region": "Îles Ioniennes",
+     "archipel": "",
+     "lat": 38.8304,
+     "lon": 20.71136,
+     "coord_status": "ok",
+     "autres_noms": "Marina de Lefkas",
+     "gemini_id": "gr-lef-lefkas-marina",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "620",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Nidri harbour",
+     "type": "port_marina",
+     "ile": "Lefkada",
+     "region": "Îles Ioniennes",
+     "archipel": "",
+     "lat": 38.70667,
+     "lon": 20.71063,
+     "coord_status": "ok",
+     "autres_noms": "Port de Nidri",
+     "gemini_id": "gr-lef-nidri",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Vliho bay",
+     "type": "mouillage",
+     "ile": "Lefkada",
+     "region": "Îles Ioniennes",
+     "archipel": "",
+     "lat": 38.6838,
+     "lon": 20.70199,
+     "coord_status": "ok",
+     "autres_noms": "Baie de Vliho",
+     "gemini_id": "gr-lef-vliho",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ],
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "non"
+    },
+    {
+     "nom": "Syvota harbour (Lefkada)",
+     "type": "port_marina",
+     "ile": "Lefkada",
+     "region": "Îles Ioniennes",
+     "archipel": "",
+     "lat": 38.62196,
+     "lon": 20.68372,
+     "coord_status": "ok",
+     "autres_noms": "Port de Syvota (Lefkada)",
+     "gemini_id": "gr-lef-syvota",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Vasiliki harbour",
+     "type": "port_marina",
+     "ile": "Lefkada",
+     "region": "Îles Ioniennes",
+     "archipel": "",
+     "lat": 38.62706,
+     "lon": 20.60656,
+     "coord_status": "ok",
+     "autres_noms": "Port de Vasiliki",
+     "gemini_id": "gr-lef-vasiliki",
+     "houle_de": [
+      "SE",
+      "S"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai",
+     "places": "100",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Vathy harbour",
+     "type": "port_marina",
+     "ile": "Méganissi",
+     "region": "Îles Ioniennes",
+     "archipel": "",
+     "lat": 38.66424,
+     "lon": 20.78113,
+     "coord_status": "ok",
+     "autres_noms": "Port de Vathy (Meganisi)",
+     "gemini_id": "gr-meg-vathy",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai",
+     "places": "80",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Spilia harbour",
+     "type": "port_marina",
+     "ile": "Méganissi",
+     "region": "Îles Ioniennes",
+     "archipel": "",
+     "lat": 38.66254,
+     "lon": 20.75949,
+     "coord_status": "ok",
+     "autres_noms": "Spilia (Spartochori)",
+     "gemini_id": "gr-meg-spilia",
+     "houle_de": [
+      "NO"
+     ],
+     "svc_restaurant": "sur_place",
+     "nature": "quai",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Abelike bay",
+     "type": "mouillage",
+     "ile": "Méganissi",
+     "region": "Îles Ioniennes",
+     "archipel": "",
+     "lat": 38.6647,
+     "lon": 20.7914,
+     "coord_status": "approx",
+     "autres_noms": "Baie d'Abelike",
+     "gemini_id": "gr-meg-abelike",
+     "houle_de": [
+      "N",
+      "NE"
+     ],
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ],
+     "affluence": "plein",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui"
+    },
+    {
+     "nom": "Kalamos harbour",
+     "type": "port_marina",
+     "ile": "Kalamos",
+     "region": "Îles Ioniennes",
+     "archipel": "",
+     "lat": 38.62251,
+     "lon": 20.9319,
+     "coord_status": "ok",
+     "autres_noms": "Port de Kalamos",
+     "gemini_id": "gr-kal-kalamos",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "absent"
+    },
+    {
+     "nom": "Kastos harbour",
+     "type": "port_marina",
+     "ile": "Kastos",
+     "region": "Îles Ioniennes",
+     "archipel": "",
+     "lat": 38.56749,
+     "lon": 20.91093,
+     "coord_status": "approx",
+     "autres_noms": "Port de Kastos",
+     "gemini_id": "gr-kas-kastos",
+     "houle_de": [
+      "E"
+     ],
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Vathy harbour (Ithaca)",
+     "type": "port_marina",
+     "ile": "Ithaque",
+     "region": "Îles Ioniennes",
+     "archipel": "",
+     "lat": 38.36591,
+     "lon": 20.71503,
+     "coord_status": "approx",
+     "autres_noms": "Port de Vathy (Ithaque)",
+     "gemini_id": "gr-ith-vathy",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai",
+     "svc_electricite_quai": "absent"
+    },
+    {
+     "nom": "Kioni harbour",
+     "type": "port_marina",
+     "ile": "Ithaque",
+     "region": "Îles Ioniennes",
+     "archipel": "",
+     "lat": 38.44969,
+     "lon": 20.69011,
+     "coord_status": "approx",
+     "autres_noms": "Port de Kioni",
+     "gemini_id": "gr-ith-kioni",
+     "houle_de": [
+      "NE",
+      "E"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Frikes harbour",
+     "type": "port_marina",
+     "ile": "Ithaque",
+     "region": "Îles Ioniennes",
+     "archipel": "",
+     "lat": 38.45904,
+     "lon": 20.66498,
+     "coord_status": "ok",
+     "autres_noms": "Port de Frikes",
+     "gemini_id": "gr-ith-frikes",
+     "houle_de": [
+      "NE",
+      "E"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Argostoli port",
+     "type": "port_marina",
+     "ile": "Céphalonie",
+     "region": "Îles Ioniennes",
+     "archipel": "",
+     "lat": 38.18122,
+     "lon": 20.49537,
+     "coord_status": "approx",
+     "autres_noms": "Port d'Argostoli",
+     "gemini_id": "gr-kef-argostoli",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai",
+     "places": "174"
+    },
+    {
+     "nom": "Sami port",
+     "type": "port_marina",
+     "ile": "Céphalonie",
+     "region": "Îles Ioniennes",
+     "archipel": "",
+     "lat": 38.25346,
+     "lon": 20.64822,
+     "coord_status": "ok",
+     "autres_noms": "Port de Sami",
+     "gemini_id": "gr-kef-sami",
+     "houle_de": [
+      "NE"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Agia Efimia harbour",
+     "type": "port_marina",
+     "ile": "Céphalonie",
+     "region": "Îles Ioniennes",
+     "archipel": "",
+     "lat": 38.3025,
+     "lon": 20.60058,
+     "coord_status": "ok",
+     "autres_noms": "Port d'Agia Efimia",
+     "gemini_id": "gr-kef-agia-efimia",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Poros harbour",
+     "type": "port_marina",
+     "ile": "Céphalonie",
+     "region": "Îles Ioniennes",
+     "archipel": "",
+     "lat": 38.14795,
+     "lon": 20.78309,
+     "coord_status": "ok",
+     "autres_noms": "Port de Poros (Céphalonie)",
+     "gemini_id": "gr-kef-poros",
+     "houle_de": [
+      "SE"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai",
+     "svc_eau_quai": "sur_place"
+    },
+    {
+     "nom": "Zakynthos port",
+     "type": "port_marina",
+     "ile": "Zante",
+     "region": "Îles Ioniennes",
+     "archipel": "",
+     "lat": 37.77955,
+     "lon": 20.90245,
+     "coord_status": "approx",
+     "autres_noms": "Port de Zante",
+     "gemini_id": "gr-zak-zakynthos",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Agios Nikolaos harbour",
+     "type": "port_marina",
+     "ile": "Zante",
+     "region": "Îles Ioniennes",
+     "archipel": "",
+     "lat": 37.90698,
+     "lon": 20.70568,
+     "coord_status": "ok",
+     "autres_noms": "Agios Nikolaos (Zante)",
+     "gemini_id": "gr-zak-agios-nikolaos",
+     "houle_de": [
+      "SE"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Golfe Saronique",
+    "pays": "GR"
+   },
+   "places": [
+    {
+     "nom": "Alimos Marina",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Attique",
+     "archipel": "",
+     "lat": 37.91401,
+     "lon": 23.69997,
+     "coord_status": "ok",
+     "autres_noms": "Marina d'Alimos",
+     "gemini_id": "gr-att-alimos",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "1100",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Flisvos Marina",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Attique",
+     "archipel": "",
+     "lat": 37.93205,
+     "lon": 23.68111,
+     "coord_status": "ok",
+     "autres_noms": "Flisvos Marina",
+     "gemini_id": "gr-att-flisvos",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "310",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Olympic Marine Lavrio",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Attique",
+     "archipel": "",
+     "lat": 37.69597,
+     "lon": 24.06208,
+     "coord_status": "ok",
+     "autres_noms": "Olympic Marine (Lavrio)",
+     "gemini_id": "gr-att-lavrio",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Aegina port",
+     "type": "port_marina",
+     "ile": "Égine",
+     "region": "Attique",
+     "archipel": "",
+     "lat": 37.74539,
+     "lon": 23.42647,
+     "coord_status": "ok",
+     "autres_noms": "Port d'Égine",
+     "gemini_id": "gr-aeg-aegina",
+     "houle_de": [
+      "O"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "quai",
+     "svc_eau_quai": "sur_place"
+    },
+    {
+     "nom": "Perdika harbour",
+     "type": "port_marina",
+     "ile": "Égine",
+     "region": "Attique",
+     "archipel": "",
+     "lat": 37.69073,
+     "lon": 23.45241,
+     "coord_status": "ok",
+     "autres_noms": "Perdika (Égine)",
+     "gemini_id": "gr-aeg-perdika",
+     "houle_de": [
+      "O",
+      "NO"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "nature": "quai",
+     "svc_electricite_quai": "absent"
+    },
+    {
+     "nom": "Moni island",
+     "type": "mouillage",
+     "ile": "Moni",
+     "region": "Attique",
+     "archipel": "",
+     "lat": 37.6959,
+     "lon": 23.43582,
+     "coord_status": "ok",
+     "autres_noms": "Île de Moni",
+     "gemini_id": "gr-aeg-moni",
+     "houle_de": [
+      "N",
+      "NE",
+      "NO"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "absent",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "E",
+      "SE",
+      "S",
+      "SO"
+     ],
+     "affluence": "plein",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Poros harbour",
+     "type": "port_marina",
+     "ile": "Poros",
+     "region": "Attique",
+     "archipel": "",
+     "lat": 37.50128,
+     "lon": 23.45313,
+     "coord_status": "ok",
+     "autres_noms": "Port de Poros",
+     "gemini_id": "gr-por-poros",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "quai",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Russian Bay",
+     "type": "mouillage",
+     "ile": "Poros",
+     "region": "Attique",
+     "archipel": "",
+     "lat": 37.51814,
+     "lon": 23.4333,
+     "coord_status": "ok",
+     "autres_noms": "Baie des Russes (Poros)",
+     "gemini_id": "gr-por-russian-bay",
+     "svc_gazole": "absent",
+     "svc_supermarche": "absent",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "NO"
+     ],
+     "affluence": "plein",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Spetses Old Harbour",
+     "type": "port_marina",
+     "ile": "Spetses",
+     "region": "Attique",
+     "archipel": "",
+     "lat": 37.26347,
+     "lon": 23.16303,
+     "coord_status": "approx",
+     "autres_noms": "Spetses — Vieux port (Baltiza)",
+     "gemini_id": "gr-spe-spetses",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Skindos bay",
+     "type": "mouillage",
+     "ile": "Dokos",
+     "region": "Attique",
+     "archipel": "",
+     "lat": 37.3354,
+     "lon": 23.30718,
+     "coord_status": "approx",
+     "autres_noms": "Baie de Skindos (Dokos)",
+     "gemini_id": "gr-dok-dokos",
+     "houle_de": [
+      "NE"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "absent",
+     "svc_restaurant": "absent",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ],
+     "fond": [
+      "herbier",
+      "sable"
+     ],
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "non",
+     "svc_eau_bidons": "absent"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Péloponnèse",
+    "pays": "GR"
+   },
+   "places": [
+    {
+     "nom": "Ermioni harbour",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Péloponnèse",
+     "archipel": "",
+     "lat": 37.38578,
+     "lon": 23.24974,
+     "coord_status": "ok",
+     "autres_noms": "Port d'Ermioni",
+     "gemini_id": "gr-pel-ermioni",
+     "houle_de": [
+      "NE",
+      "E"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai",
+     "svc_eau_quai": "sur_place"
+    },
+    {
+     "nom": "Porto Heli",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Péloponnèse",
+     "archipel": "",
+     "lat": 37.32716,
+     "lon": 23.14516,
+     "coord_status": "ok",
+     "autres_noms": "Porto Heli",
+     "gemini_id": "gr-pel-porto-heli",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "NO"
+     ],
+     "fond": [
+      "vase"
+     ],
+     "capacite": "grande",
+     "affluence": "plein",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "non",
+     "svc_eau_bidons": "sur_place"
+    },
+    {
+     "nom": "Nafplio port",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Péloponnèse",
+     "archipel": "",
+     "lat": 37.56829,
+     "lon": 22.79576,
+     "coord_status": "ok",
+     "autres_noms": "Port de Nauplie",
+     "gemini_id": "gr-pel-nafplio",
+     "houle_de": [
+      "SO",
+      "O"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Plaka harbour",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Péloponnèse",
+     "archipel": "",
+     "lat": 37.14597,
+     "lon": 22.8933,
+     "coord_status": "ok",
+     "autres_noms": "Plaka (Léonidio)",
+     "gemini_id": "gr-pel-plaka",
+     "houle_de": [
+      "E",
+      "SE"
+     ],
+     "svc_gazole": "absent",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "nature": "quai",
+     "svc_electricite_quai": "absent"
+    },
+    {
+     "nom": "Kyparissi harbour",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Péloponnèse",
+     "archipel": "",
+     "lat": 36.97121,
+     "lon": 22.99386,
+     "coord_status": "ok",
+     "autres_noms": "Kyparissi",
+     "gemini_id": "gr-pel-kyparissi",
+     "houle_de": [
+      "NE",
+      "E",
+      "SE"
+     ],
+     "svc_gazole": "absent",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "nature": "quai",
+     "svc_electricite_quai": "absent"
+    },
+    {
+     "nom": "Gerakas",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Péloponnèse",
+     "archipel": "",
+     "lat": 36.786,
+     "lon": 23.084,
+     "coord_status": "approx",
+     "autres_noms": "Gerakas",
+     "gemini_id": "gr-pel-gerakas",
+     "svc_gazole": "absent",
+     "svc_supermarche": "absent",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "N",
+      "NE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ],
+     "affluence": "quelques",
+     "debarque_mouille": "non"
+    },
+    {
+     "nom": "Monemvasia harbour",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Péloponnèse",
+     "archipel": "",
+     "lat": 36.68316,
+     "lon": 23.03905,
+     "coord_status": "ok",
+     "autres_noms": "Port de Monemvasia (Gefyra)",
+     "gemini_id": "gr-pel-monemvasia",
+     "houle_de": [
+      "N",
+      "NE"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "nature": "quai"
+    },
+    {
+     "nom": "Kalamata Marina",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Péloponnèse",
+     "archipel": "",
+     "lat": 37.024,
+     "lon": 22.10572,
+     "coord_status": "ok",
+     "autres_noms": "Marina de Kalamata",
+     "gemini_id": "gr-pel-kalamata",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Pylos harbour",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Péloponnèse",
+     "archipel": "",
+     "lat": 36.91495,
+     "lon": 21.69481,
+     "coord_status": "approx",
+     "autres_noms": "Port de Pylos",
+     "gemini_id": "gr-pel-pylos",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Cyclades",
+    "pays": "GR"
+   },
+   "places": [
+    {
+     "nom": "Vourkari",
+     "type": "port_marina",
+     "ile": "Kéa",
+     "region": "Égée-Méridionale",
+     "archipel": "Cyclades",
+     "lat": 37.66596,
+     "lon": 24.32432,
+     "coord_status": "ok",
+     "autres_noms": "Vourkari (Kéa)",
+     "gemini_id": "gr-kea-vourkari",
+     "svc_gazole": "absent",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "nature": "quai"
+    },
+    {
+     "nom": "Loutra harbour",
+     "type": "port_marina",
+     "ile": "Kythnos",
+     "region": "Égée-Méridionale",
+     "archipel": "Cyclades",
+     "lat": 37.44253,
+     "lon": 24.42602,
+     "coord_status": "ok",
+     "autres_noms": "Loutra (Kythnos)",
+     "gemini_id": "gr-kyt-loutra",
+     "houle_de": [
+      "E",
+      "SE"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "nature": "quai"
+    },
+    {
+     "nom": "Livadi port",
+     "type": "port_marina",
+     "ile": "Sérifos",
+     "region": "Égée-Méridionale",
+     "archipel": "Cyclades",
+     "lat": 37.14226,
+     "lon": 24.51582,
+     "coord_status": "ok",
+     "autres_noms": "Livadi (Sérifos)",
+     "gemini_id": "gr-ser-livadi",
+     "houle_de": [
+      "SE",
+      "S"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "nature": "quai",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Kamares port",
+     "type": "port_marina",
+     "ile": "Siphnos",
+     "region": "Égée-Méridionale",
+     "archipel": "Cyclades",
+     "lat": 36.99031,
+     "lon": 24.67416,
+     "coord_status": "ok",
+     "autres_noms": "Kamares (Siphnos)",
+     "gemini_id": "gr-sif-kamares",
+     "houle_de": [
+      "SO",
+      "O"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "nature": "quai"
+    },
+    {
+     "nom": "Adamas port",
+     "type": "port_marina",
+     "ile": "Milos",
+     "region": "Égée-Méridionale",
+     "archipel": "Cyclades",
+     "lat": 36.72346,
+     "lon": 24.44488,
+     "coord_status": "ok",
+     "autres_noms": "Adamas (Milos)",
+     "gemini_id": "gr-mil-adamas",
+     "houle_de": [
+      "SE",
+      "S"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Ermoupoli port",
+     "type": "port_marina",
+     "ile": "Syros",
+     "region": "Égée-Méridionale",
+     "archipel": "Cyclades",
+     "lat": 37.43546,
+     "lon": 24.93678,
+     "coord_status": "ok",
+     "autres_noms": "Ermoupoli (Syros)",
+     "gemini_id": "gr-syr-ermoupoli",
+     "houle_de": [
+      "SE"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "quai",
+     "places": "100",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Tinos port",
+     "type": "port_marina",
+     "ile": "Tinos",
+     "region": "Égée-Méridionale",
+     "archipel": "Cyclades",
+     "lat": 37.53701,
+     "lon": 25.16159,
+     "coord_status": "ok",
+     "autres_noms": "Port de Tinos",
+     "gemini_id": "gr-tin-tinos",
+     "houle_de": [
+      "S",
+      "SO"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Batsi harbour",
+     "type": "port_marina",
+     "ile": "Andros",
+     "region": "Égée-Méridionale",
+     "archipel": "Cyclades",
+     "lat": 37.85682,
+     "lon": 24.78531,
+     "coord_status": "ok",
+     "autres_noms": "Batsi (Andros)",
+     "gemini_id": "gr-and-batsi",
+     "houle_de": [
+      "SO",
+      "O"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "nature": "quai"
+    },
+    {
+     "nom": "Mykonos Marina",
+     "type": "port_marina",
+     "ile": "Mykonos",
+     "region": "Égée-Méridionale",
+     "archipel": "Cyclades",
+     "lat": 37.46494,
+     "lon": 25.32634,
+     "coord_status": "ok",
+     "autres_noms": "Marina de Mykonos (Tourlos)",
+     "gemini_id": "gr-myk-tourlos",
+     "svc_restaurant": "sur_place",
+     "nature": "marina"
+    },
+    {
+     "nom": "Parikia port",
+     "type": "port_marina",
+     "ile": "Paros",
+     "region": "Égée-Méridionale",
+     "archipel": "Cyclades",
+     "lat": 37.08659,
+     "lon": 25.14954,
+     "coord_status": "ok",
+     "autres_noms": "Parikia (Paros)",
+     "gemini_id": "gr-par-parikia",
+     "houle_de": [
+      "O",
+      "NO"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Antiparos port",
+     "type": "port_marina",
+     "ile": "Antiparos",
+     "region": "Égée-Méridionale",
+     "archipel": "Cyclades",
+     "lat": 37.04038,
+     "lon": 25.08454,
+     "coord_status": "approx",
+     "autres_noms": "Port d'Antiparos",
+     "gemini_id": "gr-ant-antiparos",
+     "svc_gazole": "absent",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "nature": "quai"
+    },
+    {
+     "nom": "Despotiko",
+     "type": "mouillage",
+     "ile": "Despotiko",
+     "region": "Égée-Méridionale",
+     "archipel": "Cyclades",
+     "lat": 36.96309,
+     "lon": 25.00275,
+     "coord_status": "approx",
+     "autres_noms": "Despotiko",
+     "gemini_id": "gr-dsp-despotiko",
+     "houle_de": [
+      "S",
+      "SO"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "absent",
+     "svc_restaurant": "absent",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "NO"
+     ],
+     "fond": [
+      "sable"
+     ],
+     "affluence": "plein",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Naxos port",
+     "type": "port_marina",
+     "ile": "Naxos",
+     "region": "Égée-Méridionale",
+     "archipel": "Cyclades",
+     "lat": 37.10466,
+     "lon": 25.37479,
+     "coord_status": "ok",
+     "autres_noms": "Port de Naxos",
+     "gemini_id": "gr-nax-naxos",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "marina",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Koufonisia port",
+     "type": "port_marina",
+     "ile": "Koufonissia",
+     "region": "Égée-Méridionale",
+     "archipel": "Cyclades",
+     "lat": 36.9284,
+     "lon": 25.58049,
+     "coord_status": "approx",
+     "autres_noms": "Koufonissia",
+     "gemini_id": "gr-kou-koufonisia",
+     "houle_de": [
+      "S",
+      "SO"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "nature": "quai",
+     "svc_electricite_quai": "absent"
+    },
+    {
+     "nom": "Katapola port",
+     "type": "port_marina",
+     "ile": "Amorgos",
+     "region": "Égée-Méridionale",
+     "archipel": "Cyclades",
+     "lat": 36.82745,
+     "lon": 25.86273,
+     "coord_status": "ok",
+     "autres_noms": "Katapola (Amorgos)",
+     "gemini_id": "gr-amo-katapola",
+     "houle_de": [
+      "O",
+      "NO"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "nature": "quai"
+    },
+    {
+     "nom": "Ios port",
+     "type": "port_marina",
+     "ile": "Ios",
+     "region": "Égée-Méridionale",
+     "archipel": "Cyclades",
+     "lat": 36.7235,
+     "lon": 25.27253,
+     "coord_status": "approx",
+     "autres_noms": "Port d'Ios",
+     "gemini_id": "gr-ios-ios",
+     "houle_de": [
+      "SO",
+      "O"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "nature": "quai"
+    },
+    {
+     "nom": "Karavostasis port",
+     "type": "port_marina",
+     "ile": "Folégandros",
+     "region": "Égée-Méridionale",
+     "archipel": "Cyclades",
+     "lat": 36.6151,
+     "lon": 24.95005,
+     "coord_status": "approx",
+     "autres_noms": "Karavostasis (Folégandros)",
+     "gemini_id": "gr-fol-karavostasis",
+     "houle_de": [
+      "E",
+      "SE"
+     ],
+     "svc_gazole": "absent",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "nature": "quai",
+     "svc_electricite_quai": "absent"
+    },
+    {
+     "nom": "Vlychada Marina",
+     "type": "port_marina",
+     "ile": "Santorin",
+     "region": "Égée-Méridionale",
+     "archipel": "Cyclades",
+     "lat": 36.33657,
+     "lon": 25.43517,
+     "coord_status": "ok",
+     "autres_noms": "Marina de Vlychada (Santorin)",
+     "gemini_id": "gr-san-vlychada",
+     "svc_supermarche": "absent",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Sporades",
+    "pays": "GR"
+   },
+   "places": [
+    {
+     "nom": "Skiathos port",
+     "type": "port_marina",
+     "ile": "Skiathos",
+     "region": "Thessalie",
+     "archipel": "Sporades",
+     "lat": 39.16207,
+     "lon": 23.49178,
+     "coord_status": "ok",
+     "autres_noms": "Port de Skiathos",
+     "gemini_id": "gr-ski-skiathos",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Skopelos port",
+     "type": "port_marina",
+     "ile": "Skopélos",
+     "region": "Thessalie",
+     "archipel": "Sporades",
+     "lat": 39.12356,
+     "lon": 23.72973,
+     "coord_status": "approx",
+     "autres_noms": "Port de Skopelos",
+     "gemini_id": "gr-sko-skopelos",
+     "houle_de": [
+      "N",
+      "NE",
+      "NO"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Panormos bay",
+     "type": "mouillage",
+     "ile": "Skopélos",
+     "region": "Thessalie",
+     "archipel": "Sporades",
+     "lat": 39.11063,
+     "lon": 23.66359,
+     "coord_status": "ok",
+     "autres_noms": "Baie de Panormos (Skopelos)",
+     "gemini_id": "gr-sko-panormos",
+     "houle_de": [
+      "SO",
+      "O"
+     ],
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ],
+     "fond": [
+      "herbier",
+      "sable"
+     ],
+     "affluence": "plein",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui"
+    },
+    {
+     "nom": "Patitiri port",
+     "type": "port_marina",
+     "ile": "Alonissos",
+     "region": "Thessalie",
+     "archipel": "Sporades",
+     "lat": 39.14416,
+     "lon": 23.86484,
+     "coord_status": "approx",
+     "autres_noms": "Patitiri (Alonissos)",
+     "gemini_id": "gr-alo-patitiri",
+     "houle_de": [
+      "S",
+      "SO"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Steni Vala harbour",
+     "type": "port_marina",
+     "ile": "Alonissos",
+     "region": "Thessalie",
+     "archipel": "Sporades",
+     "lat": 39.1928,
+     "lon": 23.92548,
+     "coord_status": "approx",
+     "autres_noms": "Steni Vala (Alonissos)",
+     "gemini_id": "gr-alo-steni-vala",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Linaria port",
+     "type": "port_marina",
+     "ile": "Skyros",
+     "region": "Grèce-Centrale",
+     "archipel": "Sporades",
+     "lat": 38.84226,
+     "lon": 24.53673,
+     "coord_status": "ok",
+     "autres_noms": "Linaria (Skyros)",
+     "gemini_id": "gr-sky-linaria",
+     "houle_de": [
+      "SO",
+      "O"
+     ],
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Chypre",
+    "pays": "CY"
+   },
+   "places": [
+    {
+     "nom": "Limassol Marina",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 34.66756,
+     "lon": 33.03901,
+     "coord_status": "ok",
+     "autres_noms": "Limassol Marina",
+     "gemini_id": "cy-lim-limassol-marina",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "650",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Ayia Napa Marina",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 34.9779,
+     "lon": 33.94549,
+     "coord_status": "ok",
+     "autres_noms": "Ayia Napa Marina",
+     "gemini_id": "cy-fam-ayia-napa-marina",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "360",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Larnaca Marina",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 34.91769,
+     "lon": 33.64067,
+     "coord_status": "ok",
+     "autres_noms": "Larnaca Marina",
+     "gemini_id": "cy-lar-larnaca-marina",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "450",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Saint Raphael Marina",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 34.70978,
+     "lon": 33.16641,
+     "coord_status": "ok",
+     "autres_noms": "Saint Raphael Marina",
+     "gemini_id": "cy-lim-saint-raphael-marina",
+     "svc_gazole": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "237",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Paphos Harbour",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 34.75454,
+     "lon": 32.4082,
+     "coord_status": "ok",
+     "autres_noms": "Paphos Harbour",
+     "gemini_id": "cy-pap-paphos-harbour",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Latchi Harbour",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 35.04182,
+     "lon": 32.39489,
+     "coord_status": "ok",
+     "autres_noms": "Latchi Harbour",
+     "gemini_id": "cy-pap-latchi-harbour",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai",
+     "places": "220"
+    },
+    {
+     "nom": "Limassol Old Port",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 34.66974,
+     "lon": 33.04306,
+     "coord_status": "ok",
+     "autres_noms": "Limassol Old Port",
+     "gemini_id": "cy-lim-limassol-old-port",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Agia Triada fishing shelter",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 35.05105,
+     "lon": 34.02366,
+     "coord_status": "ok",
+     "autres_noms": "Agia Triada fishing shelter",
+     "gemini_id": "cy-fam-agia-triada",
+     "svc_restaurant": "sur_place",
+     "nature": "quai",
+     "places": "60"
+    },
+    {
+     "nom": "Paralimni fishing shelter",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 35.03838,
+     "lon": 34.03715,
+     "coord_status": "ok",
+     "autres_noms": "Paralimni fishing shelter",
+     "gemini_id": "cy-fam-paralimni",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai",
+     "places": "80"
+    },
+    {
+     "nom": "Ayia Napa fishing shelter",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 34.98176,
+     "lon": 34.00332,
+     "coord_status": "ok",
+     "autres_noms": "Ayia Napa fishing shelter",
+     "gemini_id": "cy-fam-ayia-napa-fishing",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai",
+     "places": "135"
+    },
+    {
+     "nom": "Potamos Liopetriou fishing shelter",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 34.97065,
+     "lon": 33.89988,
+     "coord_status": "ok",
+     "autres_noms": "Potamos Liopetriou fishing shelter",
+     "gemini_id": "cy-fam-potamos-liopetriou",
+     "svc_restaurant": "sur_place",
+     "nature": "quai",
+     "places": "140"
+    },
+    {
+     "nom": "Xylofagou fishing shelter",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 34.96775,
+     "lon": 33.81858,
+     "coord_status": "ok",
+     "autres_noms": "Xylofagou fishing shelter",
+     "gemini_id": "cy-lar-xylofagou",
+     "svc_restaurant": "sur_place",
+     "nature": "quai",
+     "places": "35"
+    },
+    {
+     "nom": "Ormideia fishing shelter",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 34.97989,
+     "lon": 33.76912,
+     "coord_status": "ok",
+     "autres_noms": "Ormideia fishing shelter",
+     "gemini_id": "cy-lar-ormideia",
+     "svc_restaurant": "sur_place",
+     "nature": "quai",
+     "places": "35"
+    },
+    {
+     "nom": "Larnaca fishing shelter",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 34.8996,
+     "lon": 33.63972,
+     "coord_status": "ok",
+     "autres_noms": "Larnaca fishing shelter",
+     "gemini_id": "cy-lar-larnaca-fishing",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai",
+     "places": "140"
+    },
+    {
+     "nom": "Zygi fishing shelter",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 34.72685,
+     "lon": 33.33931,
+     "coord_status": "ok",
+     "autres_noms": "Zygi fishing shelter",
+     "gemini_id": "cy-lar-zygi",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai",
+     "places": "220"
+    },
+    {
+     "nom": "Akrotiri fishing shelter",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 34.58713,
+     "lon": 32.93698,
+     "coord_status": "ok",
+     "autres_noms": "Akrotiri fishing shelter",
+     "gemini_id": "cy-lim-akrotiri-fishing",
+     "nature": "quai"
+    },
+    {
+     "nom": "Agios Georgios Pegeias fishing shelter",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 34.90378,
+     "lon": 32.31805,
+     "coord_status": "ok",
+     "autres_noms": "Agios Georgios Pegeias fishing shelter",
+     "gemini_id": "cy-pap-agios-georgios-pegeias",
+     "svc_restaurant": "sur_place",
+     "nature": "quai",
+     "places": "20"
+    },
+    {
+     "nom": "Pomos fishing shelter",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 35.17505,
+     "lon": 32.5556,
+     "coord_status": "ok",
+     "autres_noms": "Pomos fishing shelter",
+     "gemini_id": "cy-tyl-pomos",
+     "svc_restaurant": "sur_place",
+     "nature": "quai",
+     "places": "25"
+    },
+    {
+     "nom": "Kato Pyrgos fishing shelter",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 35.1902,
+     "lon": 32.6713,
+     "coord_status": "approx",
+     "autres_noms": "Kato Pyrgos fishing shelter",
+     "gemini_id": "cy-tyl-kato-pyrgos",
+     "nature": "quai",
+     "places": "100"
+    },
+    {
+     "nom": "Blue Lagoon",
+     "type": "mouillage",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 35.0839,
+     "lon": 32.30558,
+     "coord_status": "ok",
+     "autres_noms": "Blue Lagoon (Akamas)",
+     "gemini_id": "cy-pap-blue-lagoon-akamas",
+     "abri_de": [
+      "S",
+      "SO",
+      "O"
+     ]
+    },
+    {
+     "nom": "Lara Bay",
+     "type": "mouillage",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 34.957,
+     "lon": 32.305,
+     "coord_status": "approx",
+     "autres_noms": "Lara Bay",
+     "gemini_id": "cy-pap-lara-bay",
+     "abri_de": [
+      "NE",
+      "E",
+      "SE"
+     ],
+     "fond": [
+      "sable"
+     ],
+     "statut": "restreint",
+     "statut_detail": "Passage et mouillage interdits du 1er mai au 31 octobre jusqu'aux fonds de 20 m"
+    },
+    {
+     "nom": "Coral Bay",
+     "type": "mouillage",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 34.85629,
+     "lon": 32.3614,
+     "coord_status": "ok",
+     "autres_noms": "Coral Bay",
+     "gemini_id": "cy-pap-coral-bay",
+     "abri_de": [
+      "N",
+      "NE",
+      "E"
+     ],
+     "fond": [
+      "sable"
+     ]
+    },
+    {
+     "nom": "Petra tou Romiou",
+     "type": "mouillage",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 34.66409,
+     "lon": 32.62707,
+     "coord_status": "ok",
+     "autres_noms": "Petra tou Romiou",
+     "gemini_id": "cy-pap-petra-tou-romiou",
+     "abri_de": [
+      "N"
+     ],
+     "fond": [
+      "roche"
+     ]
+    },
+    {
+     "nom": "Pissouri Bay",
+     "type": "mouillage",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 34.65,
+     "lon": 32.718,
+     "coord_status": "approx",
+     "autres_noms": "Pissouri Bay",
+     "gemini_id": "cy-lim-pissouri-bay",
+     "abri_de": [
+      "N",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Governor's Beach",
+     "type": "mouillage",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 34.71225,
+     "lon": 33.27196,
+     "coord_status": "ok",
+     "autres_noms": "Governor's Beach",
+     "gemini_id": "cy-lim-governors-beach",
+     "abri_de": [
+      "N"
+     ],
+     "fond": [
+      "roche",
+      "sable"
+     ]
+    },
+    {
+     "nom": "Nissi Bay",
+     "type": "mouillage",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 34.99962,
+     "lon": 34.06671,
+     "coord_status": "ok",
+     "autres_noms": "Nissi Bay",
+     "gemini_id": "cy-fam-nissi-bay",
+     "abri_de": [
+      "N",
+      "NO"
+     ],
+     "fond": [
+      "sable"
+     ]
+    },
+    {
+     "nom": "Cape Greco — Blue Lagoon",
+     "type": "mouillage",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 34.96527,
+     "lon": 34.0824,
+     "coord_status": "ok",
+     "autres_noms": "Cape Greco — Blue Lagoon",
+     "gemini_id": "cy-fam-cape-greco-blue-lagoon",
+     "fond": [
+      "roche",
+      "sable"
+     ]
+    },
+    {
+     "nom": "Konnos Bay",
+     "type": "mouillage",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 34.984,
+     "lon": 34.07002,
+     "coord_status": "ok",
+     "autres_noms": "Konnos Bay",
+     "gemini_id": "cy-fam-konnos-bay",
+     "abri_de": [
+      "S",
+      "SO",
+      "O"
+     ],
+     "fond": [
+      "sable"
+     ]
+    },
+    {
+     "nom": "Fig Tree Bay",
+     "type": "mouillage",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 35.01283,
+     "lon": 34.05871,
+     "coord_status": "ok",
+     "autres_noms": "Fig Tree Bay",
+     "gemini_id": "cy-fam-fig-tree-bay",
+     "abri_de": [
+      "SO",
+      "O"
+     ],
+     "fond": [
+      "sable"
+     ]
+    },
+    {
+     "nom": "Kyrenia old harbour",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 35.3421,
+     "lon": 33.3202,
+     "coord_status": "approx",
+     "autres_noms": "Kyrenia old harbour",
+     "gemini_id": "cy-nord-kyrenia-old-harbour",
+     "svc_restaurant": "sur_place",
+     "nature": "marina",
+     "clearance": "non",
+     "clearance_detail": "Entrée illégale pour la République de Chypre : entrer par Larnaca, Limassol, Paphos ou Latsi"
+    },
+    {
+     "nom": "Kyrenia Tourism Port",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 35.34216,
+     "lon": 33.33289,
+     "coord_status": "ok",
+     "autres_noms": "Kyrenia Tourism Port (Delta Marina)",
+     "gemini_id": "cy-nord-kyrenia-tourism-port",
+     "nature": "marina",
+     "clearance": "non",
+     "clearance_detail": "Entrée illégale pour la République de Chypre : entrer par Larnaca, Limassol, Paphos ou Latsi"
+    },
+    {
+     "nom": "Karpaz Gate Marina",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 35.55885,
+     "lon": 34.23076,
+     "coord_status": "ok",
+     "autres_noms": "Karpaz Gate Marina",
+     "gemini_id": "cy-nord-karpaz-gate-marina",
+     "nature": "marina",
+     "places": "300",
+     "clearance": "non",
+     "clearance_detail": "Entrée illégale pour la République de Chypre : entrer par Larnaca, Limassol, Paphos ou Latsi"
+    },
+    {
+     "nom": "Famagusta port",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 35.125,
+     "lon": 33.945,
+     "coord_status": "approx",
+     "autres_noms": "Famagusta port",
+     "gemini_id": "cy-nord-famagusta-port",
+     "nature": "quai",
+     "clearance": "non",
+     "clearance_detail": "Entrée illégale pour la République de Chypre : entrer par Larnaca, Limassol, Paphos ou Latsi"
+    },
+    {
+     "nom": "Bogaz fishing harbour",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 35.31308,
+     "lon": 33.95342,
+     "coord_status": "ok",
+     "autres_noms": "Bogaz fishing harbour",
+     "gemini_id": "cy-nord-bogaz",
+     "nature": "quai",
+     "clearance": "non",
+     "clearance_detail": "Entrée illégale pour la République de Chypre : entrer par Larnaca, Limassol, Paphos ou Latsi"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Malte",
+    "pays": "MT"
+   },
+   "places": [
+    {
+     "nom": "Grand Harbour Marina",
+     "type": "port_marina",
+     "ile": "Malte",
+     "region": "",
+     "archipel": "",
+     "lat": 35.88865,
+     "lon": 14.51871,
+     "coord_status": "ok",
+     "autres_noms": "Grand Harbour Marina",
+     "gemini_id": "mt-gh-grand-harbour-marina",
+     "svc_mecanique": "sur_place",
+     "nature": "marina"
+    },
+    {
+     "nom": "Kalkara — Marina",
+     "type": "port_marina",
+     "ile": "Malte",
+     "region": "",
+     "archipel": "",
+     "lat": 35.89066,
+     "lon": 14.52373,
+     "coord_status": "ok",
+     "autres_noms": "Kalkara — Marina",
+     "gemini_id": "mt-gh-kalkara-marina",
+     "nature": "marina"
+    },
+    {
+     "nom": "Msida & Ta' Xbiex — Marina",
+     "type": "port_marina",
+     "ile": "Malte",
+     "region": "",
+     "archipel": "",
+     "lat": 35.89685,
+     "lon": 14.49247,
+     "coord_status": "approx",
+     "autres_noms": "Msida & Ta' Xbiex — Marina",
+     "gemini_id": "mt-mx-msida-marina",
+     "nature": "marina",
+     "places": "720",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Manoel Island — Marina",
+     "type": "port_marina",
+     "ile": "Malte",
+     "region": "",
+     "archipel": "",
+     "lat": 35.90394,
+     "lon": 14.49933,
+     "coord_status": "ok",
+     "autres_noms": "Manoel Island — Marina",
+     "gemini_id": "mt-mx-manoel-island",
+     "nature": "marina"
+    },
+    {
+     "nom": "Portomaso — Marina",
+     "type": "port_marina",
+     "ile": "Malte",
+     "region": "",
+     "archipel": "",
+     "lat": 35.92137,
+     "lon": 14.49382,
+     "coord_status": "ok",
+     "autres_noms": "Portomaso — Marina",
+     "gemini_id": "mt-ne-portomaso",
+     "houle_de": [
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ],
+     "svc_restaurant": "sur_place",
+     "nature": "marina"
+    },
+    {
+     "nom": "St George's Bay",
+     "type": "mouillage",
+     "ile": "Malte",
+     "region": "",
+     "archipel": "",
+     "lat": 35.92636,
+     "lon": 14.48886,
+     "coord_status": "ok",
+     "autres_noms": "St George's Bay",
+     "gemini_id": "mt-ne-st-george-bay",
+     "houle_de": [
+      "NE",
+      "E"
+     ],
+     "abri_de": [
+      "N",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "St Paul's Bay — Mistra",
+     "type": "mouillage",
+     "ile": "Malte",
+     "region": "",
+     "archipel": "",
+     "lat": 35.95816,
+     "lon": 14.39165,
+     "coord_status": "ok",
+     "autres_noms": "St Paul's Bay — Mistra",
+     "gemini_id": "mt-ne-st-paul-bay",
+     "abri_de": [
+      "N",
+      "NE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Mellieħa Bay — Għadira",
+     "type": "mouillage",
+     "ile": "Malte",
+     "region": "",
+     "archipel": "",
+     "lat": 35.9709,
+     "lon": 14.35473,
+     "coord_status": "ok",
+     "autres_noms": "Mellieħa Bay — Għadira",
+     "gemini_id": "mt-n-ghadira-bay",
+     "houle_de": [
+      "NE",
+      "E"
+     ],
+     "abri_de": [
+      "N",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Paradise Bay",
+     "type": "mouillage",
+     "ile": "Malte",
+     "region": "",
+     "archipel": "",
+     "lat": 35.98367,
+     "lon": 14.33221,
+     "coord_status": "ok",
+     "autres_noms": "Paradise Bay",
+     "gemini_id": "mt-n-paradise-bay",
+     "houle_de": [
+      "SO",
+      "O",
+      "NO"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S"
+     ]
+    },
+    {
+     "nom": "Armier Bay",
+     "type": "mouillage",
+     "ile": "Malte",
+     "region": "",
+     "archipel": "",
+     "lat": 35.99266,
+     "lon": 14.35959,
+     "coord_status": "ok",
+     "autres_noms": "Armier Bay",
+     "gemini_id": "mt-n-armier-bay",
+     "houle_de": [
+      "N",
+      "NE",
+      "O"
+     ],
+     "abri_de": [
+      "E",
+      "SE",
+      "S",
+      "SO"
+     ]
+    },
+    {
+     "nom": "Anchor Bay",
+     "type": "mouillage",
+     "ile": "Malte",
+     "region": "",
+     "archipel": "",
+     "lat": 35.95954,
+     "lon": 14.33979,
+     "coord_status": "ok",
+     "autres_noms": "Anchor Bay",
+     "gemini_id": "mt-w-anchor-bay",
+     "houle_de": [
+      "SO",
+      "O",
+      "NO"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S"
+     ]
+    },
+    {
+     "nom": "Golden Bay",
+     "type": "mouillage",
+     "ile": "Malte",
+     "region": "",
+     "archipel": "",
+     "lat": 35.93341,
+     "lon": 14.34364,
+     "coord_status": "ok",
+     "autres_noms": "Golden Bay",
+     "gemini_id": "mt-w-golden-bay",
+     "houle_de": [
+      "SO",
+      "O"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Ġnejna Bay",
+     "type": "mouillage",
+     "ile": "Malte",
+     "region": "",
+     "archipel": "",
+     "lat": 35.92214,
+     "lon": 14.34195,
+     "coord_status": "ok",
+     "autres_noms": "Ġnejna Bay",
+     "gemini_id": "mt-w-gnejna-bay",
+     "houle_de": [
+      "O",
+      "NO"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO"
+     ]
+    },
+    {
+     "nom": "Marsaxlokk",
+     "type": "mouillage",
+     "ile": "Malte",
+     "region": "",
+     "archipel": "",
+     "lat": 35.8355,
+     "lon": 14.549,
+     "coord_status": "approx",
+     "autres_noms": "Marsaxlokk",
+     "gemini_id": "mt-se-marsaxlokk",
+     "houle_de": [
+      "SE",
+      "S"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "St Thomas Bay",
+     "type": "mouillage",
+     "ile": "Malte",
+     "region": "",
+     "archipel": "",
+     "lat": 35.85291,
+     "lon": 14.56871,
+     "coord_status": "ok",
+     "autres_noms": "St Thomas Bay",
+     "gemini_id": "mt-se-st-thomas-bay",
+     "houle_de": [
+      "NE",
+      "E",
+      "SE"
+     ],
+     "abri_de": [
+      "N",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Marsaskala",
+     "type": "mouillage",
+     "ile": "Malte",
+     "region": "",
+     "archipel": "",
+     "lat": 35.86584,
+     "lon": 14.56871,
+     "coord_status": "ok",
+     "autres_noms": "Marsaskala",
+     "gemini_id": "mt-se-marsaskala",
+     "houle_de": [
+      "E",
+      "SE"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Blue Lagoon",
+     "type": "mouillage",
+     "ile": "Comino",
+     "region": "",
+     "archipel": "",
+     "lat": 36.0138,
+     "lon": 14.32314,
+     "coord_status": "ok",
+     "autres_noms": "Blue Lagoon (Comino)",
+     "gemini_id": "mt-co-blue-lagoon",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ]
+    },
+    {
+     "nom": "Santa Maria Bay",
+     "type": "mouillage",
+     "ile": "Comino",
+     "region": "",
+     "archipel": "",
+     "lat": 36.01724,
+     "lon": 14.33717,
+     "coord_status": "ok",
+     "autres_noms": "Santa Maria Bay (Comino)",
+     "gemini_id": "mt-co-santa-maria-bay",
+     "abri_de": [
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ]
+    },
+    {
+     "nom": "San Niklaw Bay",
+     "type": "mouillage",
+     "ile": "Comino",
+     "region": "",
+     "archipel": "",
+     "lat": 36.01786,
+     "lon": 14.33011,
+     "coord_status": "ok",
+     "autres_noms": "San Niklaw Bay (Comino)",
+     "gemini_id": "mt-co-san-niklaw-bay",
+     "houle_de": [
+      "N",
+      "NE"
+     ],
+     "abri_de": [
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Mġarr — Marina",
+     "type": "port_marina",
+     "ile": "Gozo",
+     "region": "",
+     "archipel": "",
+     "lat": 36.02559,
+     "lon": 14.29945,
+     "coord_status": "ok",
+     "autres_noms": "Mġarr — Marina (Gozo)",
+     "gemini_id": "mt-go-mgarr-marina",
+     "houle_de": [
+      "E"
+     ],
+     "nature": "marina"
+    },
+    {
+     "nom": "Mġarr ix-Xini",
+     "type": "mouillage",
+     "ile": "Gozo",
+     "region": "",
+     "archipel": "",
+     "lat": 36.02032,
+     "lon": 14.2714,
+     "coord_status": "ok",
+     "autres_noms": "Mġarr ix-Xini (Gozo)",
+     "gemini_id": "mt-go-mgarr-ix-xini",
+     "houle_de": [
+      "E",
+      "SE",
+      "S",
+      "SO"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Xlendi",
+     "type": "mouillage",
+     "ile": "Gozo",
+     "region": "",
+     "archipel": "",
+     "lat": 36.02988,
+     "lon": 14.21619,
+     "coord_status": "ok",
+     "autres_noms": "Xlendi (Gozo)",
+     "gemini_id": "mt-go-xlendi",
+     "houle_de": [
+      "SO",
+      "O"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Dwejra",
+     "type": "mouillage",
+     "ile": "Gozo",
+     "region": "",
+     "archipel": "",
+     "lat": 36.04681,
+     "lon": 14.19121,
+     "coord_status": "ok",
+     "autres_noms": "Dwejra (Gozo)",
+     "gemini_id": "mt-go-dwejra",
+     "houle_de": [
+      "SO",
+      "NO"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "O"
+     ]
+    },
+    {
+     "nom": "Marsalforn",
+     "type": "mouillage",
+     "ile": "Gozo",
+     "region": "",
+     "archipel": "",
+     "lat": 36.07236,
+     "lon": 14.26055,
+     "coord_status": "ok",
+     "autres_noms": "Marsalforn (Gozo)",
+     "gemini_id": "mt-go-marsalforn",
+     "houle_de": [
+      "N",
+      "NE"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Ramla Bay",
+     "type": "mouillage",
+     "ile": "Gozo",
+     "region": "",
+     "archipel": "",
+     "lat": 36.06275,
+     "lon": 14.28366,
+     "coord_status": "ok",
+     "autres_noms": "Ramla Bay (Gozo)",
+     "gemini_id": "mt-go-ramla-bay",
+     "houle_de": [
+      "N",
+      "NE",
+      "NO"
+     ],
+     "abri_de": [
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ]
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Tunisie",
+    "pays": "TN"
+   },
+   "places": [
+    {
+     "nom": "Port de Tabarka",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 36.95915,
+     "lon": 8.76123,
+     "coord_status": "ok",
+     "autres_noms": "Tabarka — Marina",
+     "gemini_id": "tn-nord-tabarka-marina",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "100",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Île de la Galite",
+     "type": "mouillage",
+     "ile": "La Galite",
+     "region": "",
+     "archipel": "",
+     "lat": 37.52356,
+     "lon": 8.93648,
+     "coord_status": "ok",
+     "autres_noms": "La Galite",
+     "gemini_id": "tn-nord-la-galite",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO"
+     ],
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "O",
+      "NO"
+     ]
+    },
+    {
+     "nom": "Marina de Bizerte",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 37.2758,
+     "lon": 9.88135,
+     "coord_status": "ok",
+     "autres_noms": "Bizerte — Marina Cap 3000",
+     "gemini_id": "tn-nord-bizerte-marina",
+     "svc_gazole": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "800",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Port de Cap Zebib",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 37.26708,
+     "lon": 10.06905,
+     "coord_status": "ok",
+     "autres_noms": "Cap Zebib",
+     "gemini_id": "tn-nord-cap-zebib",
+     "houle_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "NO"
+     ],
+     "nature": "quai"
+    },
+    {
+     "nom": "Port de Pêche Ghar El Melh",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 37.15512,
+     "lon": 10.22964,
+     "coord_status": "ok",
+     "autres_noms": "Ghar El Melh",
+     "gemini_id": "tn-nord-ghar-el-melh",
+     "houle_de": [
+      "S"
+     ],
+     "nature": "quai"
+    },
+    {
+     "nom": "Marina Gammarth",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 36.92083,
+     "lon": 10.30893,
+     "coord_status": "ok",
+     "autres_noms": "Gammarth — Marina",
+     "gemini_id": "tn-tunis-gammarth-marina",
+     "nature": "marina"
+    },
+    {
+     "nom": "Sidi Bou Said",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 36.86682,
+     "lon": 10.35161,
+     "coord_status": "ok",
+     "autres_noms": "Sidi Bou Saïd — Marina",
+     "gemini_id": "tn-tunis-sidi-bou-said",
+     "houle_de": [
+      "SO"
+     ],
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "400",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Port de La Goulette",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 36.8115,
+     "lon": 10.30023,
+     "coord_status": "ok",
+     "autres_noms": "La Goulette",
+     "gemini_id": "tn-tunis-la-goulette",
+     "houle_de": [
+      "SE"
+     ],
+     "nature": "quai"
+    },
+    {
+     "nom": "Port de Sidi Daoud",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 37.02039,
+     "lon": 10.90808,
+     "coord_status": "ok",
+     "autres_noms": "Sidi Daoud",
+     "gemini_id": "tn-capbon-sidi-daoud",
+     "houle_de": [
+      "N",
+      "SO",
+      "O",
+      "NO"
+     ],
+     "nature": "quai"
+    },
+    {
+     "nom": "Port El Haouaria",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 37.04154,
+     "lon": 11.06524,
+     "coord_status": "ok",
+     "autres_noms": "El Haouaria",
+     "gemini_id": "tn-capbon-el-haouaria",
+     "houle_de": [
+      "E",
+      "SE",
+      "S"
+     ],
+     "nature": "quai"
+    },
+    {
+     "nom": "Port de Kélibia",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 36.83488,
+     "lon": 11.11182,
+     "coord_status": "ok",
+     "autres_noms": "Kélibia",
+     "gemini_id": "tn-capbon-kelibia",
+     "nature": "quai"
+    },
+    {
+     "nom": "Port de Béni Khiar",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 36.45452,
+     "lon": 10.7974,
+     "coord_status": "ok",
+     "autres_noms": "Béni Khiar",
+     "gemini_id": "tn-capbon-beni-khiar",
+     "houle_de": [
+      "S",
+      "SO"
+     ],
+     "nature": "quai"
+    },
+    {
+     "nom": "Port de Plaisance Yasmine Hammamet",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 36.37361,
+     "lon": 10.54592,
+     "coord_status": "ok",
+     "autres_noms": "Yasmine Hammamet — Marina",
+     "gemini_id": "tn-hammamet-yasmine",
+     "svc_gazole": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "704",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Port El Kantaoui",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 35.89374,
+     "lon": 10.59941,
+     "coord_status": "ok",
+     "autres_noms": "Port El Kantaoui",
+     "gemini_id": "tn-sahel-el-kantaoui",
+     "houle_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "NO"
+     ],
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "340",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Port de Monastir",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 35.78006,
+     "lon": 10.83395,
+     "coord_status": "ok",
+     "autres_noms": "Monastir — Marina Cap Monastir",
+     "gemini_id": "tn-sahel-monastir",
+     "houle_de": [
+      "SE"
+     ],
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "300",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Îles Kuriat",
+     "type": "mouillage",
+     "ile": "",
+     "region": "",
+     "archipel": "Îles Kuriat",
+     "lat": 35.797,
+     "lon": 11.033,
+     "coord_status": "approx",
+     "autres_noms": "Îles Kuriat",
+     "gemini_id": "tn-sahel-kuriat"
+    },
+    {
+     "nom": "Mahdia",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 35.48705,
+     "lon": 11.05857,
+     "coord_status": "ok",
+     "autres_noms": "Mahdia",
+     "gemini_id": "tn-sahel-mahdia",
+     "houle_de": [
+      "NE",
+      "E",
+      "SE",
+      "S"
+     ],
+     "nature": "quai"
+    },
+    {
+     "nom": "Port de Pêche de Chebba",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 35.23276,
+     "lon": 11.1601,
+     "coord_status": "ok",
+     "autres_noms": "Chebba",
+     "gemini_id": "tn-sahel-chebba",
+     "nature": "quai"
+    },
+    {
+     "nom": "Port de pêche de Sfax",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 34.7164,
+     "lon": 10.76557,
+     "coord_status": "ok",
+     "autres_noms": "Sfax",
+     "gemini_id": "tn-sfax-sfax",
+     "nature": "quai"
+    },
+    {
+     "nom": "Sidi Youssef",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "Îles Kerkennah",
+     "lat": 34.65678,
+     "lon": 10.96974,
+     "coord_status": "ok",
+     "autres_noms": "Kerkennah — Sidi Youssef",
+     "gemini_id": "tn-kerk-sidi-youssef",
+     "houle_de": [
+      "O",
+      "NO"
+     ],
+     "nature": "quai"
+    },
+    {
+     "nom": "Port de Pêche El Ataya",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "Îles Kerkennah",
+     "lat": 34.72747,
+     "lon": 11.29897,
+     "coord_status": "ok",
+     "autres_noms": "Kerkennah — El Attaya",
+     "gemini_id": "tn-kerk-el-attaya",
+     "nature": "quai"
+    },
+    {
+     "nom": "Port de plaisance de Houmt Souk",
+     "type": "port_marina",
+     "ile": "Djerba",
+     "region": "",
+     "archipel": "",
+     "lat": 33.88868,
+     "lon": 10.8553,
+     "coord_status": "ok",
+     "autres_noms": "Djerba — Houmt Souk",
+     "gemini_id": "tn-djerba-houmt-souk",
+     "houle_de": [
+      "N"
+     ],
+     "nature": "marina",
+     "places": "100",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Port de Pêche de Ajim",
+     "type": "port_marina",
+     "ile": "Djerba",
+     "region": "",
+     "archipel": "",
+     "lat": 33.71716,
+     "lon": 10.74212,
+     "coord_status": "ok",
+     "autres_noms": "Djerba — Ajim",
+     "gemini_id": "tn-djerba-ajim",
+     "houle_de": [
+      "SE",
+      "S"
+     ],
+     "nature": "quai"
+    },
+    {
+     "nom": "Port de Pêche de Zarzis",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 33.49329,
+     "lon": 11.11873,
+     "coord_status": "ok",
+     "autres_noms": "Zarzis",
+     "gemini_id": "tn-zarzis-zarzis",
+     "nature": "quai"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Slovénie",
+    "pays": "SI"
+   },
+   "places": [
+    {
+     "nom": "Piran harbour",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 45.52678,
+     "lon": 13.56774,
+     "coord_status": "ok",
+     "autres_noms": "Port de Piran",
+     "gemini_id": "si-pir-piran",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Marina Portorož",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 45.50455,
+     "lon": 13.59722,
+     "coord_status": "ok",
+     "autres_noms": "Marina Portorož",
+     "gemini_id": "si-por-portoroz",
+     "svc_gazole": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "650"
+    },
+    {
+     "nom": "Marina Izola",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 45.5351,
+     "lon": 13.65298,
+     "coord_status": "ok",
+     "autres_noms": "Marina Izola",
+     "gemini_id": "si-izo-izola",
+     "svc_restaurant": "sur_place",
+     "nature": "marina",
+     "places": "620"
+    },
+    {
+     "nom": "Marina Koper",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 45.55022,
+     "lon": 13.72782,
+     "coord_status": "ok",
+     "autres_noms": "Marina Koper",
+     "gemini_id": "si-kop-koper",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "marina"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Monténégro",
+    "pays": "ME"
+   },
+   "places": [
+    {
+     "nom": "Porto Montenegro",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 42.43357,
+     "lon": 18.69015,
+     "coord_status": "ok",
+     "autres_noms": "Porto Montenegro (Tivat)",
+     "gemini_id": "me-tiv-porto-montenegro",
+     "svc_gazole": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "500"
+    },
+    {
+     "nom": "Kotor marina",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 42.4261,
+     "lon": 18.76677,
+     "coord_status": "ok",
+     "autres_noms": "Kotor — marina de la vieille ville",
+     "gemini_id": "me-kot-kotor",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "marina",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Škver harbour",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 42.45047,
+     "lon": 18.53303,
+     "coord_status": "ok",
+     "autres_noms": "Herceg Novi — port de Škver",
+     "gemini_id": "me-hn-skver",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "marina"
+    },
+    {
+     "nom": "Portonovi Marina",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 42.43404,
+     "lon": 18.60387,
+     "coord_status": "ok",
+     "autres_noms": "Marina Portonovi (Kumbor)",
+     "gemini_id": "me-hn-portonovi",
+     "svc_gazole": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "marina",
+     "places": "238",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Lazure Marina",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 42.45354,
+     "lon": 18.55946,
+     "coord_status": "approx",
+     "autres_noms": "Lazure Marina (Meljine)",
+     "gemini_id": "me-hn-lazure",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "marina",
+     "places": "156"
+    },
+    {
+     "nom": "Perast",
+     "type": "mouillage",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 42.48752,
+     "lon": 18.69668,
+     "coord_status": "approx",
+     "autres_noms": "Perast",
+     "gemini_id": "me-kot-perast",
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "N",
+      "NE",
+      "NO"
+     ],
+     "affluence": "plein",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "non"
+    },
+    {
+     "nom": "Rose bay",
+     "type": "mouillage",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 42.4276,
+     "lon": 18.5554,
+     "coord_status": "ok",
+     "autres_noms": "Rose (Luštica)",
+     "gemini_id": "me-hn-rose",
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ],
+     "affluence": "plein",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "non"
+    },
+    {
+     "nom": "Luštica Bay Marina",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 42.3855,
+     "lon": 18.66486,
+     "coord_status": "ok",
+     "autres_noms": "Marina de Luštica Bay",
+     "gemini_id": "me-lus-lustica-bay",
+     "nature": "marina"
+    },
+    {
+     "nom": "Bigova bay",
+     "type": "mouillage",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 42.35557,
+     "lon": 18.70517,
+     "coord_status": "ok",
+     "autres_noms": "Bigova",
+     "gemini_id": "me-lus-bigova",
+     "houle_de": [
+      "S",
+      "SO",
+      "O"
+     ],
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "N",
+      "NE",
+      "E"
+     ],
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "non"
+    },
+    {
+     "nom": "Budva port",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 42.27973,
+     "lon": 18.83963,
+     "coord_status": "ok",
+     "autres_noms": "Port de Budva",
+     "gemini_id": "me-bud-budva",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "marina"
+    },
+    {
+     "nom": "Sveti Stefan",
+     "type": "mouillage",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 42.25458,
+     "lon": 18.89573,
+     "coord_status": "ok",
+     "autres_noms": "Sveti Stefan",
+     "gemini_id": "me-bud-sveti-stefan",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ],
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "N",
+      "NE",
+      "E"
+     ],
+     "fond": [
+      "sable"
+     ],
+     "affluence": "plein",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui"
+    },
+    {
+     "nom": "Marina Bar",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 42.09822,
+     "lon": 19.08768,
+     "coord_status": "ok",
+     "autres_noms": "Marina de Bar",
+     "gemini_id": "me-bar-marina",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "600",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Albanie",
+    "pays": "AL"
+   },
+   "places": [
+    {
+     "nom": "Shëngjin port",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 41.81362,
+     "lon": 19.58914,
+     "coord_status": "ok",
+     "autres_noms": "Port de Shëngjin",
+     "gemini_id": "al-shengjin",
+     "houle_de": [
+      "SO",
+      "O"
+     ],
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Durrës port",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 41.31041,
+     "lon": 19.45663,
+     "coord_status": "ok",
+     "autres_noms": "Port de Durrës",
+     "gemini_id": "al-durres",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Vlorë port",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 40.45082,
+     "lon": 19.48166,
+     "coord_status": "ok",
+     "autres_noms": "Port de Vlorë",
+     "gemini_id": "al-vlore",
+     "houle_de": [
+      "SO",
+      "O"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Orikum Marina",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 40.34046,
+     "lon": 19.47394,
+     "coord_status": "ok",
+     "autres_noms": "Marina d'Orikum",
+     "gemini_id": "al-orikum",
+     "svc_gazole": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Grama Bay",
+     "type": "mouillage",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 40.21575,
+     "lon": 19.47355,
+     "coord_status": "ok",
+     "autres_noms": "Baie de Grama (Karaburun)",
+     "gemini_id": "al-grama",
+     "houle_de": [
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "absent",
+     "svc_restaurant": "absent",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "N",
+      "NE",
+      "E"
+     ],
+     "profondeur": "20–20",
+     "fond": [
+      "herbier",
+      "sable"
+     ],
+     "affluence": "frequente",
+     "amarrage": [
+      "bouee"
+     ],
+     "debarque_mouille": "non",
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Himarë port",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 40.10109,
+     "lon": 19.7439,
+     "coord_status": "approx",
+     "autres_noms": "Port de Himarë",
+     "gemini_id": "al-himare",
+     "houle_de": [
+      "S",
+      "SO",
+      "O"
+     ],
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Porto Palermo",
+     "type": "mouillage",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 40.07359,
+     "lon": 19.77657,
+     "coord_status": "approx",
+     "autres_noms": "Porto Palermo",
+     "gemini_id": "al-porto-palermo",
+     "svc_gazole": "absent",
+     "svc_supermarche": "absent",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ],
+     "profondeur": "20–20",
+     "fond": [
+      "herbier",
+      "sable"
+     ],
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Sarandë port",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 39.87129,
+     "lon": 20.00306,
+     "coord_status": "ok",
+     "autres_noms": "Port de Sarandë",
+     "gemini_id": "al-sarande",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai"
+    },
+    {
+     "nom": "Ksamil",
+     "type": "mouillage",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 39.77127,
+     "lon": 19.99799,
+     "coord_status": "approx",
+     "autres_noms": "Ksamil",
+     "gemini_id": "al-ksamil",
+     "houle_de": [
+      "SO",
+      "O"
+     ],
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "N",
+      "NE",
+      "E"
+     ],
+     "profondeur": "10–10",
+     "fond": [
+      "vase"
+     ],
+     "affluence": "bonde",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui"
+    }
+   ]
+  }
+ ],
+ "_note": "Converti des fichiers GeoJSON Gemini du fondateur par etl/gemini_geojson.py : crete.geojson, grece.geojson, chypre.geojson, malte.geojson, tunisie.geojson, adriatique-sud.geojson."
+}

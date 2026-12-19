@@ -14,6 +14,7 @@ completer_ia.verifier (référentiel) ; relancer remplace les lignes « gemini �
 Les textes (texte_mouillage, texte_terre) ne sont pas repris.
 """
 import csv
+import hashlib
 import json
 import math
 import re
@@ -31,7 +32,8 @@ LOIN = 1500  # m : un objet OSM de même nom jusque-là donne sa position au lie
 RAYON_OSM = 2500  # m autour de chaque lieu Gemini : les objets OSM candidats au rapprochement (--osm)
 PAQUET_OSM = 8  # lieux par requête Overpass
 # Le serveur principal d'Overpass sature souvent (502 « at capacity ») : son miroir z. répond, il passe en premier.
-MIROIRS_OSM = ["https://maps.mail.ru/osm/tools/overpass/api/interpreter",  # miroir planète à jour, seul à répondre le 15/12
+MIROIRS_OSM = ["https://overpass.private.coffee/api/interpreter",  # seul à répondre le 17/12 (mail.ru en 504, z. et principal coupés)
+               "https://maps.mail.ru/osm/tools/overpass/api/interpreter",  # miroir planète à jour, seul à répondre le 15/12
                "https://z.overpass-api.de/api/interpreter", "https://overpass-api.de/api/interpreter"]
 COLONNES = ["guide", "section", "escale", "pays", "region", "archipel", "ile", "statut", "type", "osm_nom", "osm_nature", "osm_id",
             "lat", "lon", "autres_candidats"]
@@ -351,7 +353,7 @@ def main(argv):
             rep = json.loads(chemin.read_text(encoding="utf-8"))
         else:
             import tempfile
-            cache = Path(tempfile.gettempdir()) / f"overpass-{slug}"
+            cache = Path(tempfile.gettempdir()) / f"overpass-{slug}-{hashlib.sha1(repr(lieux).encode()).hexdigest()[:10]}"  # par liste de lieux : une autre ne relit pas ce cache
             elements, vus = [], set()
             for i in range(0, len(lieux), PAQUET_OSM):
                 autour = "".join(f'nwr["leisure"="marina"](around:{RAYON_OSM},{la},{lo});nwr["harbour"](around:{RAYON_OSM},{la},{lo});'
