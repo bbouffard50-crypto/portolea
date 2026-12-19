@@ -2263,6 +2263,32 @@
   },
   "wikidata": "Q12130"
  },
+ "FR/region:Bretagne/archipel:Archipel de Molène": {
+  "alias": [
+   "Archipel De Molène",
+   "Archipel de Molene",
+   "Archipel de molène",
+   "archipel de Molene"
+  ],
+  "libelles": {
+   "en": "Archipel de Molène",
+   "fr": "archipel de Molène"
+  },
+  "wikidata": "Q2860213"
+ },
+ "FR/region:Bretagne/archipel:Archipel de Molène/ile:Molène": {
+  "alias": [
+   "Molene",
+   "Île-Molène"
+  ],
+  "libelles": {
+   "de": "Île de Molène",
+   "en": "Molène",
+   "fr": "île de Molène",
+   "nl": "Molène"
+  },
+  "wikidata": "Q2428252"
+ },
  "FR/region:Bretagne/archipel:Archipel des Glénan": {
   "alias": [
    "Iles Glenans",
@@ -2296,6 +2322,61 @@
   },
   "wikidata": "Q815838"
  },
+ "FR/region:Bretagne/ile:Houat": {
+  "alias": [],
+  "libelles": {
+   "en": "Houat",
+   "fr": "Houat",
+   "nl": "Île d'Houat"
+  },
+  "wikidata": "Q13837005"
+ },
+ "FR/region:Bretagne/ile:Hoëdic": {
+  "alias": [
+   "Hoedic"
+  ],
+  "libelles": {
+   "de": "Île d’Hœdic",
+   "en": "Hœdic",
+   "fr": "Hœdic",
+   "nl": "Hoëdic"
+  },
+  "wikidata": "Q8857167"
+ },
+ "FR/region:Bretagne/ile:Ouessant": {
+  "alias": [
+   "Ushant",
+   "localité de Ouessant"
+  ],
+  "libelles": {
+   "de": "Ouessant",
+   "en": "Ouessant",
+   "es": "Ouessant",
+   "fr": "Ouessant",
+   "it": "Ouessant",
+   "nl": "Ouessant",
+   "pap": "Ouessant",
+   "pl": "Ouessant"
+  },
+  "wikidata": "Q202378"
+ },
+ "FR/region:Bretagne/ile:Île de Batz": {
+  "alias": [
+   "Batz",
+   "Ile de Batz",
+   "Ile-de-Batz",
+   "L'île de Batz",
+   "L'île-de-Batz",
+   "Île-de-Batz"
+  ],
+  "libelles": {
+   "de": "Île de Batz",
+   "en": "île de Batz",
+   "fr": "île-de-Batz",
+   "nl": "Île de Batz"
+  },
+  "wikidata": "Q292275"
+ },
  "FR/region:Bretagne/ile:Île de Bréhat": {
   "alias": [
    "Brehat",
@@ -2323,6 +2404,62 @@
   },
   "wikidata": "Q3593372"
  },
+ "FR/region:Bretagne/ile:Île de Sein": {
+  "alias": [
+   "Enez Sun",
+   "Ile de Sein",
+   "Sein"
+  ],
+  "libelles": {
+   "de": "Île de Sein",
+   "en": "île de Sein",
+   "es": "Île de Sein",
+   "fr": "île de Sein",
+   "it": "Île de Sein",
+   "nl": "Île de Sein",
+   "pl": "Île-de-Sein"
+  },
+  "wikidata": "Q228472"
+ },
+ "FR/region:Bretagne/ile:Île-aux-Moines": {
+  "alias": [
+   "Ile aux Moines"
+  ],
+  "libelles": {
+   "en": "Île aux Moines",
+   "fr": "île aux Moines",
+   "nl": "Île aux Moines"
+  },
+  "wikidata": "Q3593280"
+ },
+ "FR/region:Bretagne/ile:Île-d'Arz": {
+  "alias": [],
+  "libelles": {
+   "de": "Île d'Arz",
+   "en": "Île d'Arz",
+   "fr": "île d'Arz",
+   "nl": "Île d'Arz"
+  },
+  "wikidata": "Q3593315"
+ },
+ "FR/region:Hauts-de-France": {
+  "alias": [
+   "Région Nord-Pas-de-Calais-Picardie",
+   "Région Hauts-de-France",
+   "Nord-Pas-de-Calais-Picardy",
+   "Upper France"
+  ],
+  "libelles": {
+   "de": "Hauts-de-France",
+   "en": "Hauts-de-France",
+   "es": "Alta Francia",
+   "fr": "Hauts-de-France",
+   "it": "Alta Francia",
+   "nl": "Hauts-de-France",
+   "pl": "Hauts-de-France"
+  },
+  "wikidata": "Q18677767"
+ },
  "FR/region:Normandie": {
   "alias": [
    "région normande",
@@ -2340,6 +2477,99 @@
   },
   "wikidata": "Q18677875"
  },
+ "FR/region:Normandie/archipel:Îles Chausey": {
+  "alias": [
+   "Chausey Islands"
+  ],
+  "libelles": {
+   "de": "Îles Chausey",
+   "en": "Chausey",
+   "es": "Chausey",
+   "fr": "îles Chausey",
+   "it": "Chausey",
+   "nl": "Chausey-eilanden",
+   "pl": "Chausey"
+  },
+  "wikidata": "Q292600"
+ },
+ "FR/region:Nouvelle-Aquitaine": {
+  "alias": [
+   "Région Nouvelle-Aquitaine",
+   "Nouvelle Aquitaine",
+   "New Aquitaine",
+   "Neu-Aquitanien",
+   "Nòva Aquitània"
+  ],
+  "libelles": {
+   "de": "Nouvelle-Aquitaine",
+   "en": "Nouvelle-Aquitaine",
+   "es": "Nueva Aquitania",
+   "fr": "Nouvelle-Aquitaine",
+   "it": "Nuova Aquitania",
+   "nl": "Nouvelle-Aquitaine",
+   "pl": "Nowa Akwitania"
+  },
+  "wikidata": "Q18678082"
+ },
+ "FR/region:Nouvelle-Aquitaine/ile:Île d'Aix": {
+  "alias": [
+   "Île-d'Aix",
+   "Isle of Aix",
+   "Ile d'Aix (eiland)"
+  ],
+  "libelles": {
+   "en": "Aix Island",
+   "es": "isla de Aix",
+   "fr": "île d'Aix",
+   "it": "isola di Aix",
+   "nl": "Île d'Aix"
+  },
+  "wikidata": "Q2061380"
+ },
+ "FR/region:Nouvelle-Aquitaine/ile:Île d'Oléron": {
+  "alias": [
+   "Ile d'Oléron",
+   "Ile d'Oleron",
+   "la lumineuse",
+   "île lumineuse",
+   "Île-de-la-Liberté",
+   "Island of Oléron",
+   "Oleron Island",
+   "Oleron"
+  ],
+  "libelles": {
+   "de": "île d'Oléron",
+   "en": "Isle of Oléron",
+   "es": "Isla de Oleron",
+   "fr": "île d'Oléron",
+   "it": "Isola d'Oléron",
+   "nl": "Île d'Oléron",
+   "pl": "Oléron"
+  },
+  "wikidata": "Q292568"
+ },
+ "FR/region:Nouvelle-Aquitaine/ile:Île de Ré": {
+  "alias": [
+   "Ré",
+   "Rhé",
+   "Île-Républicaine",
+   "île de Rét",
+   "Isle of Rhe",
+   "Isle of Re",
+   "Rhe",
+   "Ile de Rhé"
+  ],
+  "libelles": {
+   "de": "Insel Ré",
+   "en": "Isle of Ré",
+   "es": "Isla de Ré",
+   "fr": "île de Ré",
+   "it": "isola di Ré",
+   "nl": "Eiland Ré",
+   "pl": "Île de Ré"
+  },
+  "wikidata": "Q292384"
+ },
  "FR/region:Occitanie": {
   "alias": [],
   "libelles": {
@@ -2352,6 +2582,57 @@
    "pl": "Occitanie"
   },
   "wikidata": "Q107290391"
+ },
+ "FR/region:Pays de la Loire": {
+  "alias": [
+   "Pays-de-la-Loire",
+   "Loire Lands",
+   "Lands of the Loire",
+   "Länder der Loire",
+   "Paises del Loira"
+  ],
+  "libelles": {
+   "de": "Pays de la Loire",
+   "en": "Pays de la Loire",
+   "es": "Países del Loira",
+   "fr": "Pays de la Loire",
+   "it": "Paesi della Loira",
+   "nl": "Pays de la Loire",
+   "pl": "Kraj Loary"
+  },
+  "wikidata": "Q16994"
+ },
+ "FR/region:Pays de la Loire/ile:Île d'Yeu": {
+  "alias": [
+   "Yeu",
+   "Ile d'Yeu"
+  ],
+  "libelles": {
+   "de": "Île d’Yeu",
+   "en": "Île d'Yeu",
+   "fr": "île d'Yeu",
+   "nl": "Île d'Yeu",
+   "pl": "Île d'Yeu"
+  },
+  "wikidata": "Q1970151"
+ },
+ "FR/region:Pays de la Loire/ile:Île de Noirmoutier": {
+  "alias": [
+   "Ile de Noirmoutier",
+   "Noirmoutier",
+   "Isla de noirmoutier",
+   "Isola di Noirmoutier"
+  ],
+  "libelles": {
+   "de": "Insel Noirmoutier",
+   "en": "Isle of Noirmoutier",
+   "es": "Isla de Noirmoutier",
+   "fr": "île de Noirmoutier",
+   "it": "Île de Noirmoutier",
+   "nl": "Île de Noirmoutier",
+   "pl": "Île de Noirmoutier"
+  },
+  "wikidata": "Q292346"
  },
  "FR/region:Provence-Alpes-Côte d’Azur": {
   "alias": [

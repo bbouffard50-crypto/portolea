@@ -1,0 +1,2248 @@
+{
+ "type": "FeatureCollection",
+ "name": "portolea_manche_normandie",
+ "metadata": {
+  "basin": "atlantique",
+  "schema_version": "1.2.0",
+  "coordinate_system": "WGS84",
+  "generated_at": "2026-12-18",
+  "region": "France, Manche : Hauts-de-France (Nord, Pas-de-Calais, Somme) et Normandie (Seine-Maritime, Calvados, Manche, îles Chausey)",
+  "data_license_note": "Positions : OpenStreetMap (ODbL). Faits : sites officiels des ports, capitaineries, préfecture maritime Manche, offices de tourisme, Wikipédia ; source de chaque fait dans les lignes « web » de data/review/attributs-*-ia.csv.",
+  "method": "Recherche web du 18/12/2026 (aucune donnée de Navily ni d'un guide commercial). wind_protection / swell_protection seulement quand une source le dit ; services non sourcés = 'unreliable'."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "fr-hdf-dunkerque-grand-large",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.3727,
+     51.0468
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "manche",
+    "island": "Nord",
+    "spot_id": "fr-hdf-dunkerque-grand-large",
+    "name": "Port de plaisance du Grand Large (Dunkerque Marina)",
+    "local_name": "Dunkerque – Port du Grand Large",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 275,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "unreliable",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "notes_fr": [
+     "Prix : Tarifs 2027, 12–12,99 m : 42 € haute saison (1/4–30/9), 29 € basse saison ; catamaran ×1,5 ; −15 % dès 7 nuits.",
+     "Station carburant ouverte 7 j/7 et 24 h/24 au Grand Large (type de carburant non précisé sur la page).",
+     "Bureau du port ouvert tous les jours de 8 h à 20 h du 1er mai au 14 septembre ; horaires réduits hors saison.",
+     "La plage de Malo-les-Bains est à quelques minutes à pied des pontons.",
+     "Les visiteurs doivent se présenter au bureau du port (Grand Large) avec papiers du bateau et attestation d'assurance.",
+     "Un projet d'extension de la marina est en cours (page dédiée du port)."
+    ],
+    "contacts": {
+     "telephone": "+33 3 28 63 23 00",
+     "email": "communication@dunkerque-marina.com",
+     "site": "https://www.dunkerque-marina.com",
+     "url": "https://www.dunkerque-marina.com/infos-pratiques/tarifs-et-inscriptions"
+    },
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.openstreetmap.org/relation/19947838",
+     "https://www.dunkerque-marina.com/les-atouts-de-la-marina/commodites-et-infrastructures/port-du-grand-large",
+     "https://www.dunkerque-marina.com/les-atouts-de-la-marina/nos-ports-et-nos-services",
+     "https://www.dunkerque-marina.com/fileadmin/TARIFS_2027__3_.pdf",
+     "https://www.dunkerque-marina.com/infos-pratiques/horaires",
+     "https://www.dunkerque-marina.com/vhf-canal-09",
+     "https://www.dunkerque-marina.com/les-atouts-de-la-marina/le-projet-dextension-de-la-marina"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-hdf-dunkerque-bassin-du-commerce",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.3748,
+     51.0389
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "manche",
+    "island": "Nord",
+    "spot_id": "fr-hdf-dunkerque-bassin-du-commerce",
+    "name": "Port de plaisance du Bassin du Commerce (Dunkerque Marina)",
+    "local_name": "Dunkerque – Bassin du Commerce",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 155,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "unreliable",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "notes_fr": [
+     "Prix : Grille commune Dunkerque Marina 2027, 12–12,99 m : 42 € haute saison, 29 € basse saison ; catamaran ×1,5.",
+     "Les pages du port ne précisent pas de places réservées aux visiteurs dans ce bassin ; le quai des Hollandais (15 places) est dédié aux bateaux de plus de 13 m. Se renseigner au bureau du Grand Large avant de venir.",
+     "Le bassin longe le quai de la Citadelle, face au Musée portuaire et au trois-mâts Duchesse Anne.",
+     "L'écluse Trystram est fermée pour travaux : on entre et sort par l'écluse Watier après appel à Dunkerque VTS sur VHF 73 ; sans appel dans les délais, le créneau peut être donné au trafic commercial.",
+     "Veille VHF 73 demandée pendant tout déplacement dans l'enceinte du grand port ; Watier reste fermée par vent soutenu de nord."
+    ],
+    "contacts": {
+     "telephone": "+33 3 28 63 23 00",
+     "email": "communication@dunkerque-marina.com",
+     "site": "https://www.dunkerque-marina.com",
+     "url": "https://www.dunkerque-marina.com/infos-pratiques/tarifs-et-inscriptions"
+    },
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.openstreetmap.org/way/129922957",
+     "https://www.dunkerque-marina.com/les-atouts-de-la-marina/commodites-et-infrastructures/port-du-bassin-de-commerce",
+     "https://www.dunkerque-marina.com/fileadmin/TARIFS_2027__3_.pdf",
+     "https://www.dunkerque-marina.com/ecluses"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-hdf-dunkerque-bassin-de-la-marine",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.369,
+     51.0349
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "manche",
+    "island": "Nord",
+    "spot_id": "fr-hdf-dunkerque-bassin-de-la-marine",
+    "name": "Port de plaisance du Bassin de la Marine (Dunkerque Marina)",
+    "local_name": "Dunkerque – Bassin de la Marine",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 198,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "unreliable",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "notes_fr": [
+     "Prix : Grille commune Dunkerque Marina 2027, 12–12,99 m : 42 € haute saison, 29 € basse saison ; catamaran ×1,5.",
+     "Le quai Ronarc'h, sans catway, est réservé pour l'instant aux bateaux en escale de plus de 13 m ; les pages ne disent pas où vont les visiteurs plus petits (voir le Grand Large).",
+     "Bassin à côté de la gare TGV ; centre-ville à 10 minutes à pied.",
+     "L'écluse Trystram est fermée pour travaux : on entre et sort par l'écluse Watier après appel à Dunkerque VTS sur VHF 73 ; sans appel dans les délais, le créneau peut être donné au trafic commercial.",
+     "Les visiteurs doivent se présenter au bureau du port (Grand Large) avec papiers du bateau et attestation d'assurance."
+    ],
+    "contacts": {
+     "telephone": "+33 3 28 63 23 00",
+     "email": "communication@dunkerque-marina.com",
+     "site": "https://www.dunkerque-marina.com",
+     "url": "https://www.dunkerque-marina.com/infos-pratiques/tarifs-et-inscriptions"
+    },
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.openstreetmap.org/way/129922956",
+     "https://www.dunkerque-marina.com/les-atouts-de-la-marina/commodites-et-infrastructures/port-du-bassin-de-la-marine",
+     "https://www.dunkerque-marina.com/les-atouts-de-la-marina/nos-ports-et-nos-services",
+     "https://www.dunkerque-marina.com/fileadmin/TARIFS_2027__3_.pdf",
+     "https://www.dunkerque-marina.com/ecluses",
+     "https://www.dunkerque-marina.com/vhf-canal-09"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-hdf-gravelines-bassin-vauban",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.1184,
+     50.9841
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "manche",
+    "island": "Nord",
+    "spot_id": "fr-hdf-gravelines-bassin-vauban",
+    "name": "Port de plaisance Vauban Gravelines (Bassin Vauban)",
+    "local_name": "Gravelines – Bassin Vauban",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 200,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "unreliable",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "confirmed",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "notes_fr": [
+     "Le bassin Vauban est à environ 4 km de l'entrée du chenal de l'Aa ; vitesse limitée à 3 nœuds dans le chenal et le bassin.",
+     "Tarif visiteur calculé au mètre et à la nuit (exemple publié : 2,244 € le mètre pour 10 m sur 7 nuits) ; la grille 2026 complète n'est pas lisible sur la page. Taxe de séjour 0,22 € par adulte.",
+     "Une pompe à carburant se trouve à proximité du bassin Vauban (type non précisé).",
+     "Le chenal a été creusé par les Français de 1738 à 1740 ; l'écluse Vauban a été reconstruite en 1871 avec la création du bassin à flot.",
+     "Bureaux ouverts 7 j/7 en haute saison au bassin Vauban."
+    ],
+    "contacts": {
+     "telephone": "+33 3 28 65 45 24",
+     "email": "contact@portvaubangravelines.com",
+     "site": "https://www.portvaubangravelines.com",
+     "url": "https://www.portvaubangravelines.com/contact/"
+    },
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.openstreetmap.org/node/5458126353",
+     "https://www.portvaubangravelines.com/le-port/bassin-vauban/",
+     "https://www.portvaubangravelines.com/informations-pratiques/a-proximite/",
+     "https://www.portvaubangravelines.com/tarifs/tarifs-visiteurs/",
+     "https://www.portvaubangravelines.com/services/",
+     "https://www.portvaubangravelines.com/tourisme/histoire-du-port-de-gravelines/",
+     "https://www.portvaubangravelines.com/informations-pratiques/consignes-de-securite/",
+     "https://www.portvaubangravelines.com/le-port/accueil-du-port/"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-hdf-calais-bassin-ouest",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.8421,
+     50.9607
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "manche",
+    "island": "Pas-de-Calais",
+    "spot_id": "fr-hdf-calais-bassin-ouest",
+    "name": "Marina de Calais (Bassin Ouest)",
+    "local_name": "Calais – Bassin de l'Ouest",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 340,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "notes_fr": [
+     "Prix : Été 2026 (1/4–30/9), 11–12,99 m : 41 € ; hiver 34 € ; semaine 213 €.",
+     "Devant Calais, les bancs des Ridens de Calais et de la Rade (0,6 m, où la mer brise) longent la côte : les contourner largement par le nord du chenal.",
+     "Priorité absolue aux navires de commerce dans le chenal ; respecter les signaux lumineux. Vitesse 10 nœuds avant-port, 8 nœuds chenal et arrière-port, 5 nœuds au bassin.",
+     "Le mouillage est interdit dans l'arrière-port.",
+     "Le bassin du Paradis, plus vieille partie du port médiéval, assèche à marée basse.",
+     "Bureau ouvert 9 h–18 h de mai à septembre, avec horaires élargis selon les ouvertures du pont (8 h–20 h)."
+    ],
+    "contacts": {
+     "telephone": "+33 3 21 34 55 23",
+     "email": "calais.plaisance@edeis.com",
+     "site": "https://www.calais-marina.fr",
+     "url": "https://www.calais-marina.fr/page/accueil-marina"
+    },
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.openstreetmap.org/way/221260086",
+     "https://www.calais-marina.fr/page/le-port",
+     "https://www.calais-marina.fr/page/je-suis-en-escale",
+     "https://www.calais-marina.fr/page/bassin-ouest-et-bassin-du-paradis",
+     "https://www.calais-marina.fr/page/pont",
+     "https://www.calais-marina.fr/page/services-plaisanciers",
+     "https://www.calais-marina.fr/page/services-techniques",
+     "https://www.calais-marina.fr/page/tarifs",
+     "https://www.calais-marina.fr/page/approches",
+     "https://www.calais-marina.fr/page/accueil-marina"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-hdf-boulogne-sur-mer",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.5994,
+     50.7246
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "manche",
+    "island": "Pas-de-Calais",
+    "spot_id": "fr-hdf-boulogne-sur-mer",
+    "name": "Boulogne-sur-Mer Marina (avant-port)",
+    "local_name": "Boulogne-sur-Mer",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 520,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "notes_fr": [
+     "Prix : Tarifs 2026, 12–12,99 m : 39,30 € haute saison (1/4–30/9), 25,40 € basse saison ; multicoque +5 € ; hors taxe de séjour.",
+     "Avant tout mouvement, appeler Boulogne Port sur VHF 12 et respecter les feux d'entrée et de sortie : le trafic commercial est prioritaire.",
+     "Vitesse maximale de 5 nœuds à l'entrée du port.",
+     "Le ponton La Providence (336 m) reçoit les grandes unités : voiliers de course, yachts, navires patrimoniaux.",
+     "Une escale de 6 heures au plus coûte un forfait de 7 €."
+    ],
+    "contacts": {
+     "telephone": "+33 3 66 62 98 80",
+     "email": "contact@boulogne-marina.fr",
+     "site": "https://www.boulogne-marina.fr",
+     "url": "https://www.boulogne-marina.fr/cale-de-mise-a-l-eau"
+    },
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.openstreetmap.org/node/6272532076",
+     "https://www.boulogne-marina.fr/presentation",
+     "https://www.boulogne-marina.fr/informations-de-navigation-conseils-de-securite",
+     "https://www.boulogne-marina.fr/system/files/inline-files/TARIFS%202026%20PORT%20DE%20PLAISANCE%20BOULOGNE_0.pdf",
+     "https://www.boulogne-marina.fr/services-disponibles-pendant-votre-sejour",
+     "https://www.boulogne-marina.fr/cale-de-mise-a-l-eau"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-hdf-etaples",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.6338,
+     50.5142
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "manche",
+    "island": "Pas-de-Calais",
+    "spot_id": "fr-hdf-etaples",
+    "name": "Port de plaisance d'Étaples-sur-Mer",
+    "local_name": "Étaples – Le Touquet (Canche)",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 200,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "unreliable",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "notes_fr": [
+     "Prix : Tarifs 2026, 12 m et + : 28,50 €/jour ; multicoque ×1,5 ; du 1er novembre au 1er mars ×0,5.",
+     "Les bouées 1 et 2 (seules lumineuses) marquent l'entrée du chenal et changent de place avec lui ; les chercher depuis la bouée du Mérida.",
+     "Deux épis balisés par des cardinales ne sont jamais franchissables : passer à l'ouest et au sud de leurs balises.",
+     "Ne jamais passer au-dessus de l'alignement de perches rouges de la digue submersible, même à pleine mer.",
+     "Capitainerie ouverte du lundi au samedi 10 h 30–12 h et 14 h–17 h (fermée le jeudi), le dimanche 14 h–17 h."
+    ],
+    "contacts": {
+     "telephone": "+33 3 21 84 54 33",
+     "email": "portdeplaisance@etaples-sur-mer.net",
+     "site": "https://www.plaisance-etaples.fr",
+     "url": "https://www.plaisance-etaples.fr/"
+    },
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.openstreetmap.org/way/904675481",
+     "https://etaples-sur-mer.fr/vie-pratique/le-port-de-plaisance/",
+     "https://www.plaisance-etaples.fr/acces-au-port/",
+     "https://www.plaisance-etaples.fr/tarifs-du-port-detaples/",
+     "https://www.plaisance-etaples.fr/"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-hdf-saint-valery-sur-somme",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.6457,
+     50.1799
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "manche",
+    "island": "Somme",
+    "spot_id": "fr-hdf-saint-valery-sur-somme",
+    "name": "Port de plaisance de Saint-Valery-sur-Somme",
+    "local_name": "Saint-Valery-sur-Somme",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 250,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "unreliable",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "confirmed",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "notes_fr": [
+     "Prix : Tarifs 2026, 12–13,99 m : 35 € haute saison (mai–sept.), 19 € basse saison ; multicoques classés à part.",
+     "Deux pontons : rive ouest depuis le bureau du port, rive est accessible seulement en annexe.",
+     "Port à la fois maritime et fluvial : l'écluse vers le canal de la Somme s'ouvre environ 1 h 30 avant la pleine mer ; annoncer son passage par téléphone.",
+     "La bouée ATSO est à 34 milles de Boulogne et 22 milles de Dieppe.",
+     "Le port porte le Pavillon Bleu depuis quatorze années consécutives."
+    ],
+    "contacts": {
+     "telephone": "+33 6 45 19 15 72",
+     "email": "contact@portsaintvalery.fr",
+     "site": "https://www.saint-valery-sur-somme.fr/le-port-de-plaisance",
+     "url": "https://www.saint-valery-sur-somme.fr/services-et-equipements"
+    },
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.openstreetmap.org/node/624223680",
+     "https://www.saint-valery-sur-somme.fr/services-et-equipements",
+     "https://www.saint-valery-sur-somme.fr/le-port-de-plaisance",
+     "https://www.saint-valery-sur-somme.fr/acces-par-la-mer-et-par-le-fleuve",
+     "https://www.saint-valery-sur-somme.fr/le-port-de-plaisance-1",
+     "https://www.saint-valery-sur-somme.fr/sites/default/files/2026-07/tarifsvisiteurs2026_0.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-hdf-le-crotoy",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.631,
+     50.2168
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "manche",
+    "island": "Somme",
+    "spot_id": "fr-hdf-le-crotoy",
+    "name": "Port de plaisance du Crotoy",
+    "local_name": "Le Crotoy",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "notes_fr": [
+     "Prix : Tarif 2021 publié par la mairie : 18 €/jour ou 104 €/semaine dès 7 m ; caution badge 100 €.",
+     "La mairie ne publie ni horaires d'accès, ni nombre de places visiteurs, ni profondeurs : appeler la mairie avant de venir. Les tarifs en ligne datent de 2021.",
+     "Une station permanente de la SNSM est installée au Crotoy (07 52 06 48 56)."
+    ],
+    "contacts": {
+     "telephone": "+33 3 22 27 80 24",
+     "email": "contact@villeducrotoy.fr",
+     "site": "https://villeducrotoy.fr/tourisme/port-de-plaisance/",
+     "url": "https://villeducrotoy.fr/tourisme/port-de-plaisance/"
+    },
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.openstreetmap.org/way/116080468",
+     "https://villeducrotoy.fr/tourisme/port-de-plaisance/",
+     "https://villeducrotoy.fr/wp-content/uploads/2023/07/le-crotoy-plan-2023-v1.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-norm-le-treport",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.3812,
+     50.0601
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "manche",
+    "island": "Seine-Maritime",
+    "spot_id": "fr-norm-le-treport",
+    "name": "Port du Tréport – aménagement plaisance du bassin de pêche",
+    "local_name": "Le Tréport",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 110,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "unreliable",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "notes_fr": [
+     "Avant-port : une centaine de mouillages qui échouent à basse mer, gérés par le Yacht Club du Tréport.",
+     "Une passe à poissons longe l'écluse pour les truites de mer et saumons remontant la Bresle.",
+     "Gestion reprise par le Syndicat mixte des ports de la Seine-Maritime ; téléphone et places à confirmer."
+    ],
+    "contacts": {
+     "telephone": "+33 2 35 86 99 38",
+     "url": "https://www.seine-maritime-tourisme.com/en/offers/amenagement-plaisance-le-treport-en-5136142"
+    },
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.openstreetmap.org/node/1446938705",
+     "https://www.destination-letreport-mers.fr/selon-vos-envies/entrer-dans-lhistoire/de-lhistoire-et-de-la-pierre/le-domaine-portuaire/",
+     "https://www.seine-maritime-tourisme.com/en/offers/amenagement-plaisance-le-treport-en-5136142",
+     "https://www.destination-letreport-mers.fr/offres/yacht-club-du-treport-le-treport-fr-2677241/"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-norm-dieppe",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.0823,
+     49.9279
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "manche",
+    "island": "Seine-Maritime",
+    "spot_id": "fr-norm-dieppe",
+    "name": "Port de plaisance de Dieppe – bassin Jehan Ango",
+    "local_name": "Dieppe",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 800,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "confirmed"
+    },
+    "hazards": [],
+    "notes_fr": [
+     "Entrée et toute manœuvre soumises à autorisation de la capitainerie (VHF 12 ou 02 35 84 10 55) ; voile interdite dans le port.",
+     "Vitesse limitée à 6 nœuds dans le chenal et l'avant-port, 3 nœuds dans les bassins Ango et Duquesne.",
+     "Interdit de s'amarrer aux extrémités des pontons Ango côté chenal marquées de rouge.",
+     "Tout poste visiteur doit être déclaré au bureau de la plaisance, sinon 100 € de supplément.",
+     "Bureau de la plaisance ouvert 7 j/7, de 7 h à 21 h en juillet-août."
+    ],
+    "contacts": {
+     "telephone": "+33 2 35 40 19 79",
+     "email": "plaisance@regieportdedieppe.fr",
+     "site": "https://portdedieppe.fr/plaisance/",
+     "url": "https://portdedieppe.fr/services-et-equipements/"
+    },
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.openstreetmap.org/relation/4496812",
+     "https://portdedieppe.fr/faire-escale-au-port-de-dieppe-tout-est-compris-eau-electricite/",
+     "https://portdedieppe.fr/meteo-horaires-des-marees-ouverture-des-ecluses-mouvements-des-navires/",
+     "https://portdedieppe.fr/wp-content/uploads/2015/10/RPP_2024_Executoire.pdf",
+     "https://portdedieppe.fr/services-et-equipements/",
+     "https://portdedieppe.fr/wp-content/uploads/2025/01/Tarifs-dusage-2026-PORT-DE-DIEPPE-18062026.pdf",
+     "https://portdedieppe.fr/la-ligne-dieppe-newhaven/"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-norm-saint-valery-en-caux",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     0.7109,
+     49.866
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "manche",
+    "island": "Seine-Maritime",
+    "spot_id": "fr-norm-saint-valery-en-caux",
+    "name": "Port de plaisance intercommunal de Saint-Valery-en-Caux",
+    "local_name": "Saint-Valery-en-Caux",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 500,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "unreliable",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "notes_fr": [
+     "Port décrit comme bien abrité des vents dominants ; ponton d'attente disponible.",
+     "Le personnel assure grutage, remorquage et démâtage ; horaires des portes à demander au bureau du port.",
+     "Gestion transférée au Syndicat mixte des ports de la Seine-Maritime ; tarifs en ligne datés de 2023."
+    ],
+    "contacts": {
+     "telephone": "+33 2 35 97 01 30",
+     "url": "https://www.seine-maritime-tourisme.com/offres/port-de-plaisance-saint-valery-en-caux-fr-5136241/"
+    },
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.openstreetmap.org/way/124786044",
+     "https://www.seine-maritime-tourisme.com/offres/port-de-plaisance-saint-valery-en-caux-fr-5136241/",
+     "https://www.seine-maritime-tourisme.com/en/offers/port-de-plaisance-saint-valery-en-caux-en-5136241"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-norm-fecamp",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     0.3667,
+     49.7624
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "manche",
+    "island": "Seine-Maritime",
+    "spot_id": "fr-norm-fecamp",
+    "name": "Port de plaisance de Fécamp",
+    "local_name": "Fécamp",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 680,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "unreliable",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "notes_fr": [
+     "Ponton d'attente à l'entrée ; une station-service est signalée sans préciser les carburants.",
+     "Port mixte : plaisance, pêche et commerce répartis sur 5 bassins, chenal de 220 m sur 70 m.",
+     "Gestion passée au Syndicat mixte des ports de la Seine-Maritime ; pages touristiques en partie anciennes."
+    ],
+    "contacts": {
+     "telephone": "+33 2 35 28 13 58",
+     "url": "https://www.seine-maritime-tourisme.com/en/offers/port-de-plaisance-de-fecamp-fecamp-en-5136152"
+    },
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.openstreetmap.org/node/1492220080",
+     "https://www.fecamptourisme.com/offres/port-de-plaisance-de-fecamp-fecamp-fr-3758676/",
+     "https://www.seine-maritime-tourisme.com/en/offers/port-de-plaisance-de-fecamp-fecamp-en-5136152"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-norm-le-havre",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     0.0939,
+     49.4896
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "manche",
+    "island": "Seine-Maritime",
+    "spot_id": "fr-norm-le-havre",
+    "name": "Port de plaisance du Havre – port principal",
+    "local_name": "Le Havre",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 1100,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "notes_fr": [
+     "Pontons visiteurs P et O à l'entrée du port ; hors horaires, un automate à la capitainerie enregistre l'arrivée (prépaiement 15 €).",
+     "Bureau du port ouvert 7 j/7 en juillet-août, 7 h–13 h et 14 h–19 h.",
+     "Port Vauban, en centre-ville, compte environ 200 anneaux derrière le sas Quinette.",
+     "Grue mobile pour mâts jusqu'à 25 m ; élévateur limité à 6 m de large."
+    ],
+    "contacts": {
+     "telephone": "+33 2 35 21 23 95",
+     "email": "capitainerie@lehavre-plaisance.fr",
+     "site": "https://www.lehavreplaisance.com/",
+     "url": "https://www.lehavreplaisance.com/escaler-au-havre/samarrer-au-havre/"
+    },
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.openstreetmap.org/node/880769833",
+     "https://www.lehavreplaisance.com/ports-et-services/port-principal/",
+     "https://www.lehavreplaisance.com/escaler-au-havre/samarrer-au-havre/",
+     "https://www.lehavreplaisance.com/escaler-au-havre/escale-technique/",
+     "https://www.lehavre-etretat-tourisme.com/fr/fiche/le-havre/port-de-plaisance_TFOLOINOR076FS000B5/",
+     "https://www.lehavreplaisance.com/wp-content/uploads/2026/01/Tarifs-2026-Le-Havre-Plaisance.pdf",
+     "https://www.lehavreplaisance.com/ports-et-services/zone-technique-de-lescaut/"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-norm-honfleur",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     0.2332,
+     49.4202
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "manche",
+    "island": "Calvados",
+    "spot_id": "fr-norm-honfleur",
+    "name": "Port de Honfleur (Vieux Bassin et ponton visiteurs du Jardin public)",
+    "local_name": "Honfleur",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 169,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "notes_fr": [
+     "Vitesse limitée à 3 nœuds dans le chenal et 2 nœuds dans l'avant-port ; attendre les feux d'autorisation avant de s'engager.",
+     "Cabine de l'écluse : 02 31 98 72 82 (VHF 17) ; au-delà de 20 m, autorisation de la police portuaire requise.",
+     "Pass'Ports Calvados : remise progressive de 5 à 30 % sur les escales dans les ports du réseau.",
+     "Bureau du port dans le bâtiment du sas, route des Fascines ; annexe possible au ponton visiteurs l'été."
+    ],
+    "contacts": {
+     "telephone": "+33 2 31 49 19 17",
+     "email": "honfleur@portsducalvados.fr",
+     "site": "https://www.portsducalvados.fr/ports/honfleur/",
+     "url": "https://www.portsducalvados.fr/ports/honfleur/"
+    },
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.openstreetmap.org/way/200953834",
+     "https://www.portsducalvados.fr/ports/honfleur/",
+     "https://www.portsducalvados.fr/wp-content/uploads/2023/08/07-Reglement-dexploitation-Honfleur.pdf",
+     "https://www.portsducalvados.fr/wp-content/uploads/2023/08/07-HONFLEUR-Horaire-de-manoeuvre-2026.pdf",
+     "https://www.portsducalvados.fr/wp-content/uploads/2023/08/00-Port-07-HONFLEUR-2026.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-norm-port-deauville",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     0.0698,
+     49.3644
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "manche",
+    "island": "Calvados",
+    "spot_id": "fr-norm-port-deauville",
+    "name": "Port de Deauville-Trouville – bassin des Marinas (Port-Deauville)",
+    "local_name": "Port-Deauville",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 914,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "notes_fr": [
+     "Le règlement place le ponton visiteurs au bassin Morny : demander une place aux Marinas au bureau du port.",
+     "En petits coefficients, sassages réduits : appeler l'écluse au 06 98 71 83 92.",
+     "Bureau de port des Marinas ouvert 7 j/7 en moyenne et haute saison."
+    ],
+    "contacts": {
+     "telephone": "+33 2 31 98 30 01",
+     "email": "deauville@portsducalvados.fr",
+     "site": "https://www.portsducalvados.fr/ports/deauville-trouville/",
+     "url": "https://www.portsducalvados.fr/wp-content/uploads/2023/08/00-Port-06-DT-2026.pdf"
+    },
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.openstreetmap.org/way/53825034",
+     "https://www.portsducalvados.fr/wp-content/uploads/2023/08/06-Reglement-dexploitation-Deauville-Trouville.pdf",
+     "https://www.portsducalvados.fr/wp-content/uploads/2023/08/06-DEAUVILLE-TROUVILLE-Horaires-de-manoeuvres-2026.pdf",
+     "https://www.portsducalvados.fr/ports/deauville-trouville/",
+     "https://www.portsducalvados.fr/wp-content/uploads/2023/08/00-Port-06-DT-2026.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-norm-deauville-morny",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     0.0811,
+     49.3615
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "manche",
+    "island": "Calvados",
+    "spot_id": "fr-norm-deauville-morny",
+    "name": "Port de Deauville-Trouville – bassin Morny",
+    "local_name": "Deauville-Trouville (bassin Morny)",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 914,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "unreliable",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "notes_fr": [
+     "Cabine écluse : 06 98 71 83 92 (VHF 9) ; en petits coefficients, ouvertures réduites, appeler l'écluse.",
+     "Vitesse limitée à 5 nœuds dans le chenal et 3 nœuds dans l'avant-port ; navigation en sillage interdite.",
+     "Remise TransEurope Marinas de 50 % jusqu'à 5 nuits par an pour les abonnés d'un port du réseau.",
+     "Bassin créé à l'initiative du duc de Morny, fondateur de la station de Deauville."
+    ],
+    "contacts": {
+     "telephone": "+33 2 31 98 30 01",
+     "email": "deauville@portsducalvados.fr",
+     "site": "https://www.portsducalvados.fr/ports/deauville-trouville/",
+     "url": "https://www.portsducalvados.fr/wp-content/uploads/2023/08/00-Port-06-DT-2026.pdf"
+    },
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.openstreetmap.org/way/200909078",
+     "https://www.portsducalvados.fr/ports/deauville-trouville/",
+     "https://www.portsducalvados.fr/wp-content/uploads/2023/08/06-Reglement-dexploitation-Deauville-Trouville.pdf",
+     "https://www.portsducalvados.fr/wp-content/uploads/2023/08/06-DEAUVILLE-TROUVILLE-Horaires-de-manoeuvres-2026.pdf",
+     "https://www.portsducalvados.fr/wp-content/uploads/2023/08/00-Port-06-DT-2026.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-norm-dives-port-guillaume",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.0975,
+     49.2938
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "manche",
+    "island": "Calvados",
+    "spot_id": "fr-norm-dives-port-guillaume",
+    "name": "Port de Dives-Cabourg-Houlgate (bassin Port Guillaume)",
+    "local_name": "Dives-sur-Mer – Port-Guillaume",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 535,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "unreliable",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "notes_fr": [
+     "Le port dispose aussi de 120 places au mouillage avec navette gratuite une fois par jour.",
+     "Dragage du 13/11/2026 au 31/03/2027 : horaires d'ouverture de la porte modifiés, vérifier le tableau du mois.",
+     "Guillaume le Conquérant serait parti de Dives en 1066 ; une fresque sur la tour de la capitainerie l'évoque.",
+     "Membre Pass'Ports Calvados et TransEurope Marinas : réductions pour les visiteurs abonnés ailleurs."
+    ],
+    "contacts": {
+     "telephone": "+33 2 31 24 48 00",
+     "email": "dives@portsducalvados.fr",
+     "site": "https://www.portsducalvados.fr/ports/dives-cabourg-houlgate/",
+     "url": "https://www.portsducalvados.fr/wp-content/uploads/2023/08/00-Port-05-DCH-2026.pdf"
+    },
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.openstreetmap.org/way/34411777",
+     "https://www.portsducalvados.fr/ports/dives-cabourg-houlgate/",
+     "https://www.portsducalvados.fr/wp-content/uploads/2023/08/05-DCH-Horaire-de-manoeuvre-nov.-dec.-2026-dragage.pdf",
+     "https://www.portsducalvados.fr/wp-content/uploads/2023/08/00-Port-05-DCH-2026.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-norm-ouistreham",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.2481,
+     49.2749
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "manche",
+    "island": "Calvados",
+    "spot_id": "fr-norm-ouistreham",
+    "name": "Port de plaisance de Ouistreham (Riva-Bella)",
+    "local_name": "Ouistreham",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 650,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "confirmed",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "notes_fr": [
+     "Un ponton flottant à l'est de l'avant-port accueille l'attente des plaisanciers ; mise à couple interdite.",
+     "Vitesse limitée à 5 nœuds dans l'avant-port et à 7 nœuds sur le canal.",
+     "Le gilet de sauvetage est obligatoire dans l'écluse.",
+     "Capitainerie du port de commerce : 02 31 36 22 00, VHF 74 ; les navires de commerce sont prioritaires."
+    ],
+    "contacts": {
+     "telephone": "+33 2 31 96 91 37",
+     "email": "accueil@nautisme-caen-ouistreham.com",
+     "site": "https://www.nautisme-caen-ouistreham.com",
+     "url": "https://www.caen.port.fr/fichiers/bibliotheque/1773913301-annuaire-des-marees-2026-du-port-de-caen-ouistreham.pdf"
+    },
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.openstreetmap.org/way/107457044",
+     "https://www.caen.port.fr/fichiers/bibliotheque/1773913301-annuaire-des-marees-2026-du-port-de-caen-ouistreham.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-norm-caen-bassin-saint-pierre",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.3548,
+     49.1831
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "manche",
+    "island": "Calvados",
+    "spot_id": "fr-norm-caen-bassin-saint-pierre",
+    "name": "Port de plaisance de Caen (bassin Saint-Pierre)",
+    "local_name": "Caen – bassin Saint-Pierre",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 92,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "unreliable",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "notes_fr": [
+     "Bureau du port, 2 quai de la Londe, ouvert de 10h à 11h30.",
+     "Aucune manœuvre de pont sans contact préalable avec la capitainerie (VHF 74, 02 31 36 22 00) ; retards possibles jusqu'à 1 h.",
+     "Travaux de remplacement du pont de Colombelles : navigation sur le canal temporairement perturbée, avis publiés par la capitainerie."
+    ],
+    "contacts": {
+     "telephone": "+33 2 31 96 91 37",
+     "email": "accueil@nautisme-caen-ouistreham.com",
+     "site": "https://www.nautisme-caen-ouistreham.com",
+     "url": "https://www.caen.port.fr/fichiers/bibliotheque/1773913301-annuaire-des-marees-2026-du-port-de-caen-ouistreham.pdf"
+    },
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.openstreetmap.org/node/2113130387",
+     "https://www.caen.port.fr/fichiers/bibliotheque/1773913301-annuaire-des-marees-2026-du-port-de-caen-ouistreham.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-norm-courseulles",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.4632,
+     49.3327
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "manche",
+    "island": "Calvados",
+    "spot_id": "fr-norm-courseulles",
+    "name": "Port de Courseulles-sur-Mer (bassin Joinville)",
+    "local_name": "Courseulles-sur-Mer",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 468,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "notes_fr": [
+     "Tour de manœuvre des portes : 02 31 37 46 03, VHF 9.",
+     "Bouée d'atterrissage d'eaux saines au nord de la jetée Est ; de nuit, phare de Ver-sur-Mer comme repère.",
+     "Le Centre Juno Beach, musée canadien du Débarquement, borde le chenal."
+    ],
+    "contacts": {
+     "telephone": "+33 2 31 37 51 69",
+     "email": "courseulles@portsducalvados.fr",
+     "site": "https://www.portsducalvados.fr/ports/courseulles-sur-mer/",
+     "url": "https://www.portsducalvados.fr/wp-content/uploads/2023/08/00-Port-04-COURSEULLES-2026.pdf"
+    },
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.openstreetmap.org/way/56046226",
+     "https://www.portsducalvados.fr/ports/courseulles-sur-mer/",
+     "https://www.portsducalvados.fr/wp-content/uploads/2023/08/04-COURSEULLES-Horaires-de-manoeuvres-2026.pdf",
+     "https://www.portsducalvados.fr/wp-content/uploads/2023/08/00-Port-04-COURSEULLES-2026.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-norm-port-en-bessin",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.7567,
+     49.3517
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "manche",
+    "island": "Calvados",
+    "spot_id": "fr-norm-port-en-bessin",
+    "name": "Port de Port-en-Bessin-Huppain (avant-port plaisance)",
+    "local_name": "Port-en-Bessin-Huppain",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 10,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "unreliable",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "notes_fr": [
+     "Les plaisanciers visiteurs s'enregistrent à l'office de tourisme, quai Baron Gérard.",
+     "Les portes des bassins de pêche ouvrent environ 1 h 45 avant et ferment environ 2 h 15 après la pleine mer (tableau 2026).",
+     "Station de carburant à 700 m du port.",
+     "Approche de jour et de nuit sur l'alignement à 204°."
+    ],
+    "contacts": {
+     "telephone": "+33 2 31 22 45 80",
+     "email": "portenbessin@portsducalvados.fr",
+     "site": "https://www.portsducalvados.fr/ports/port-en-bessin/",
+     "url": "https://www.portsducalvados.fr/wp-content/uploads/2023/08/00-Port-03-PEB-2026.pdf"
+    },
+    "port_of_entry": false,
+    "coordinate_precision": "approx",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.portsducalvados.fr/ports/port-en-bessin/",
+     "https://www.portsducalvados.fr/wp-content/uploads/2023/08/03-PORT-EN-BESSIN-Horaire-de-manoeuvre-2026.pdf",
+     "https://www.portsducalvados.fr/wp-content/uploads/2023/08/00-Port-03-PEB-2026.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-norm-grandcamp-maisy",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.0483,
+     49.3887
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "manche",
+    "island": "Calvados",
+    "spot_id": "fr-norm-grandcamp-maisy",
+    "name": "Port de Grandcamp-Maisy",
+    "local_name": "Grandcamp-Maisy",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 294,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "unreliable",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "notes_fr": [
+     "La hauteur d'eau du bassin est publiée en temps réel sur la page du port.",
+     "Le carburant et la station de pompage sont réservés aux pêcheurs professionnels.",
+     "Les îles Saint-Marcouf sont à 8 milles."
+    ],
+    "contacts": {
+     "telephone": "+33 2 30 32 36 52",
+     "email": "grandcamp@portsducalvados.fr",
+     "site": "https://www.portsducalvados.fr/ports/grandcamp-maisy/",
+     "url": "https://www.portsducalvados.fr/wp-content/uploads/2023/08/00-Port-02-GRANDCAMP-2026.pdf"
+    },
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.openstreetmap.org/way/228075675",
+     "https://www.portsducalvados.fr/ports/grandcamp-maisy/",
+     "https://www.portsducalvados.fr/wp-content/uploads/2023/08/02-GRANDCAMP-MAISY-Horaire-de-manoeuvre-2026.pdf",
+     "https://www.portsducalvados.fr/wp-content/uploads/2023/08/00-Port-02-GRANDCAMP-2026.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-norm-isigny-sur-mer",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.1022,
+     49.321
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "manche",
+    "island": "Calvados",
+    "spot_id": "fr-norm-isigny-sur-mer",
+    "name": "Port de plaisance d'Isigny-sur-Mer",
+    "local_name": "Isigny-sur-Mer",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 60,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "unreliable",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "notes_fr": [
+     "Alignement lumineux à 172,3° pour remonter le chenal ; bouée cardinale nord IS à 1 mille au sud de la bouée CI.",
+     "Le port est dans le Parc naturel régional des Marais du Cotentin et du Bessin."
+    ],
+    "contacts": {
+     "telephone": "+33 2 30 32 36 52",
+     "email": "isigny@portsducalvados.fr",
+     "site": "https://www.portsducalvados.fr/ports/isigny-sur-mer/",
+     "url": "https://www.portsducalvados.fr/wp-content/uploads/2023/08/00-Port-01-ISIGNY-2026.pdf"
+    },
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.openstreetmap.org/way/1163582285",
+     "https://www.portsducalvados.fr/ports/isigny-sur-mer/",
+     "https://www.portsducalvados.fr/wp-content/uploads/2023/08/00-Port-01-ISIGNY-2026.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-norm-carentan",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.2347,
+     49.3107
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "manche",
+    "island": "Manche",
+    "spot_id": "fr-norm-carentan",
+    "name": "Port de plaisance de Carentan-les-Marais",
+    "local_name": "Carentan",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 330,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "notes_fr": [
+     "Pompes à carburant ouvertes 9h-10h et 15h-16h en saison, 9h-10h hors saison sauf dimanche.",
+     "Après la tempête Ciaran, les pontons ont été réorganisés et le port est passé d'environ 300 à 200 bateaux.",
+     "Port géré par la communauté de communes de la Baie du Cotentin ; horaires d'écluse 2027 publiés sur son site.",
+     "Bureau du port : 8h30-12h et 13h30-17h30 en saison."
+    ],
+    "contacts": {
+     "telephone": "+33 2 33 42 24 44",
+     "email": "port@ccbdc.fr",
+     "site": "https://www.ccbdc.fr/port-plaisance/",
+     "url": "https://www.ccbdc.fr/port-plaisance/"
+    },
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.openstreetmap.org/way/176794059",
+     "https://www.manche.fr/actions/infrastructures/ports/les-ports-manche/",
+     "https://ports-manche.com/ports/carentan",
+     "http://www.ccbdc.fr/wp-content/uploads/2026/12/CR-du-Conseil-portuaire-du-09-10-26.pdf",
+     "https://www.ccbdc.fr/port-plaisance/"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-norm-iles-saint-marcouf",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.1461,
+     49.4982
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "manche",
+    "island": "Manche",
+    "spot_id": "fr-norm-iles-saint-marcouf",
+    "name": "Îles Saint-Marcouf (île du Large et île de Terre)",
+    "local_name": "Îles Saint-Marcouf",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "notes_fr": [
+     "Les îles sont en zone Natura 2000 « Baie de Seine occidentale » ; les patrouilles peuvent verbaliser.",
+     "Le survol à moins de 300 m par drone ou aéronef motorisé est interdit sur l'île de Terre toute l'année.",
+     "Les îles abritent jusqu'à plus de 20 % des grands cormorans nicheurs du littoral français.",
+     "Position : repère de l'île du Large, pas un point de mouillage ; limites de la zone interdite à lire dans l'arrêté."
+    ],
+    "contacts": {},
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.openstreetmap.org/way/86426949",
+     "https://www.premar-manche.gouv.fr/communiques-presse/mise-en-place-d-une-zone-de-quietude-pour-la-preservation-des-oiseaux-marins-dans-le-secteur-des-iles-marcouf",
+     "https://www.manche.gouv.fr/contenu/telechargement/40195/284229/file/SP%2024.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-norm-saint-vaast-la-hougue",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.2641,
+     49.588
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "manche",
+    "island": "Manche",
+    "spot_id": "fr-norm-saint-vaast-la-hougue",
+    "name": "Port de Saint-Vaast-la-Hougue",
+    "local_name": "Saint-Vaast-la-Hougue",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 760,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "unreliable",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "notes_fr": [
+     "Station carburant ouverte 24 h/24 avec paiement par carte.",
+     "Bassin abrité de la houle par une longue jetée, face à Tatihou et à ses tours Vauban.",
+     "Bureau du port ouvert de 8h à 19h tous les jours en juillet-août.",
+     "Tarifs 2027 du plan d'eau publiés en PDF le 17/12/2026 ; grille non lisible en texte."
+    ],
+    "contacts": {
+     "telephone": "+33 2 33 23 61 00",
+     "email": "saint-vaast@ports-manche.fr",
+     "site": "https://ports-manche.com/ports/saint-vaast-la-hougue",
+     "url": "https://ports-manche.com/ports/saint-vaast-la-hougue"
+    },
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.openstreetmap.org/way/115766499",
+     "https://ports-manche.com/ports/saint-vaast-la-hougue",
+     "https://apisspl.kpratik.com/storage/uploads/2026/12/17/Saint-Vaast---Tarifs-plan-d-eau-2027.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-norm-rade-saint-vaast-tatihou",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.244,
+     49.589
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "manche",
+    "island": "Manche",
+    "spot_id": "fr-norm-rade-saint-vaast-tatihou",
+    "name": "Rade de Saint-Vaast-la-Hougue et île Tatihou",
+    "local_name": "Rade de Saint-Vaast – Tatihou",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [
+     "weed"
+    ],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "notes_fr": [
+     "Les mouillages vers Quettehou fragilisent l'herbier de zostère naine ; ancrer hors des herbiers.",
+     "Une zone de mouillages et d'équipements légers de 37 places existe à Jonville (Réville).",
+     "Position : repère sur l'île Tatihou, pas un point de mouillage."
+    ],
+    "contacts": {},
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.openstreetmap.org/way/39578420",
+     "https://ports-manche.com/ports/saint-vaast-la-hougue",
+     "https://www.donnees.normandie.developpement-durable.gouv.fr/pdf/N2000/FR2500086DOCOB.pdf",
+     "https://www.manche.fr/actions/infrastructures/ports/les-ports-manche/"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-norm-barfleur",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.2641,
+     49.6709
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "manche",
+    "island": "Manche",
+    "spot_id": "fr-norm-barfleur",
+    "name": "Port de Barfleur",
+    "local_name": "Barfleur",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 125,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "none",
+     "fuel": "none",
+     "electricity": "none",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "notes_fr": [
+     "La SPL indique « pas de place visiteur » alors que le Département en annonce 3 : appeler avant de venir.",
+     "Le bureau du port est à Saint-Vaast-la-Hougue (02 33 23 61 00).",
+     "En 1120, la Blanche-Nef y fit naufrage avec les enfants d'Henri Ier d'Angleterre."
+    ],
+    "contacts": {
+     "telephone": "+33 2 33 23 61 00",
+     "email": "barfleur@ports-manche.fr",
+     "site": "https://ports-manche.com/ports/port-de-barfleur",
+     "url": "https://ports-manche.com/ports/port-de-barfleur"
+    },
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.openstreetmap.org/way/39727859",
+     "https://ports-manche.com/ports/port-de-barfleur",
+     "https://www.manche.fr/wp-content/uploads/2026/01/Droits-de-ports-et-outillages-2026-BRF.pdf",
+     "https://www.manche.fr/actions/infrastructures/ports/les-ports-manche/port-de-barfleur/"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-norm-cherbourg-chantereyne",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.6222,
+     49.6462
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "manche",
+    "island": "Manche",
+    "spot_id": "fr-norm-cherbourg-chantereyne",
+    "name": "Port Chantereyne (Cherbourg-en-Cotentin)",
+    "local_name": "Cherbourg – Port Chantereyne",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 1600,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "confirmed",
+     "repair": "confirmed"
+    },
+    "hazards": [],
+    "notes_fr": [
+     "Vitesse limitée à 14 nœuds en grande rade, 8 en petite rade et 3 dans la marina.",
+     "Les navires de plus de 25 m vont au bassin du Commerce : réservation à la capitainerie de Cherbourg, 02 33 20 41 25, VHF 12.",
+     "Plaisanciers de pays tiers (dont Britanniques) : formulaire à envoyer au bureau du port, idéalement 24 h avant l'arrivée et au départ.",
+     "Bureau du port ouvert de 8 h à 21 h en juillet-août ; astreinte d'urgence 24 h/24 au 06 87 71 09 22."
+    ],
+    "contacts": {
+     "telephone": "+33 2 33 87 65 70",
+     "email": "portchantereyne@cherbourg.fr",
+     "site": "https://www.portchantereyne.fr",
+     "url": "https://www.portchantereyne.fr/fileadmin/user_upload/Port_Chantereyne/Services_et_demarches/Informations_pratiques/Tarifs/Tarifs_visiteurs_2026_.pdf"
+    },
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.openstreetmap.org/way/233369379",
+     "https://www.portchantereyne.fr/port-chantereyne/une-marina-prestigieuse-1952.html",
+     "https://www.portchantereyne.fr/port-chantereyne/votre-escale-a-port-chantereyne/preparer-votre-escale-a-port-chantereyne-2014.html",
+     "https://www.cherbourg.fr/fileadmin/mediatheque/kiosque/ports-cherbourg-guide-escale-web_page_a_page.pdf",
+     "https://ports-manche.com/ports/cherbourg-chantereyne",
+     "https://www.portchantereyne.fr/port-chantereyne/votre-escale-a-port-chantereyne/acces-nautique-2015.html",
+     "https://www.portchantereyne.fr/fileadmin/user_upload/Port_Chantereyne/Services_et_demarches/Informations_pratiques/Tarifs/Tarifs_visiteurs_2026_.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-norm-omonville-la-rogue",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.8346,
+     49.7058
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "manche",
+    "island": "Manche",
+    "spot_id": "fr-norm-omonville-la-rogue",
+    "name": "Port du Hâble (Omonville-la-Rogue, La Hague)",
+    "local_name": "Omonville-la-Rogue",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "confirmed",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "notes_fr": [
+     "Le port du Hâble est présenté par son gestionnaire comme un port en eau profonde.",
+     "Raz Blanchard : sa zone s'étend vers l'est jusqu'à la bouée Basse Bréfort, près d'Omonville ; renverse vers mi-marée de Cherbourg.",
+     "Au raz, le flot porte au nord-est, max vers la PM de Cherbourg (6 à près de 12 nœuds) ; le jusant porte au sud-ouest (4 à 9 nœuds)."
+    ],
+    "contacts": {
+     "site": "https://ports-manche.com/ports/les-ports-de-la-hague",
+     "url": "https://ports-manche.com/ports/les-ports-de-la-hague"
+    },
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.openstreetmap.org/node/1211015878",
+     "https://www.manche.fr/wp-content/uploads/2025/05/Rap-act-HAG-1-er-sem-2025-HAG-1.pdf",
+     "https://apisspl.kpratik.com/storage/uploads/2026/12/17/La-Hague-tarifs-outillage-2027.pdf",
+     "https://ports-manche.com/ports/port-du-hable",
+     "https://ports-manche.com/ports/les-ports-de-la-hague",
+     "https://fr.wikipedia.org/wiki/Raz_Blanchard"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-norm-goury",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.945,
+     49.7148
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "manche",
+    "island": "Manche",
+    "spot_id": "fr-norm-goury",
+    "name": "Port de Goury (Auderville, La Hague)",
+    "local_name": "Goury",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "notes_fr": [
+     "Station SNSM de Goury, souvent sollicitée pour des navires en difficulté dans le Raz Blanchard.",
+     "Raz Blanchard : vent contre courant, creux de 2 à plus de 4 m très courts et déferlants ; dangereux pour les petites unités.",
+     "Le téléphone indiqué est celui de l'association des usagers du port de Goury."
+    ],
+    "contacts": {
+     "telephone": "+33 2 50 79 22 69",
+     "site": "https://ports-manche.com/ports/les-ports-de-la-hague",
+     "url": "https://ports-manche.com/ports/les-ports-de-la-hague"
+    },
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.openstreetmap.org/way/843877062",
+     "https://apisspl.kpratik.com/storage/uploads/2026/12/17/La-Hague-tarifs-outillage-2027.pdf",
+     "https://ports-manche.com/ports/les-ports-de-la-hague",
+     "https://fr.wikipedia.org/wiki/Raz_Blanchard"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-norm-dielette",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.8599,
+     49.5523
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "manche",
+    "island": "Manche",
+    "spot_id": "fr-norm-dielette",
+    "name": "Port Diélette (Tréauville / Flamanville)",
+    "local_name": "Diélette",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 420,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "notes_fr": [
+     "Trois pontons d'attente en avant-port permettent d'attendre l'ouverture de la porte de la marina.",
+     "Réduction de 50 % pour les abonnés annuels de St Peter Port (sept.–mai) et de St Helier (en semaine).",
+     "Le Raz Blanchard s'étend au sud jusqu'à une ligne banc de la Schôle – cap de Flamanville : prévoir la marée pour monter vers la Hague.",
+     "Bureau du port ouvert 8 h–12 h et 13 h 30–19 h tous les jours en juillet-août."
+    ],
+    "contacts": {
+     "telephone": "+33 2 33 53 68 78",
+     "email": "portdielette@lecotentin.fr",
+     "site": "https://ports-manche.com/ports/dielette",
+     "url": "https://ports-manche.com/ports/dielette"
+    },
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.openstreetmap.org/way/232761348",
+     "https://ports-manche.com/ports/dielette",
+     "https://apisspl.kpratik.com/storage/uploads/2025/12/10/APPD_Guide26_A5_v9-dfinitive.pdf",
+     "https://www.manche.fr/wp-content/uploads/2025/11/Droits-de-port-et-tarifs-doutillages-2026.pdf",
+     "https://fr.wikipedia.org/wiki/Raz_Blanchard"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-norm-barneville-carteret",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.7819,
+     49.3778
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "manche",
+    "island": "Manche",
+    "spot_id": "fr-norm-barneville-carteret",
+    "name": "Port de plaisance de Barneville-Carteret",
+    "local_name": "Carteret (Barneville-Carteret)",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 652,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "notes_fr": [
+     "Trois feux superposés face à la porte indiquent si elle est ouverte ; d'autres feux interdisent le passage pendant les manœuvres du ferry.",
+     "Le chenal d'entrée assèche (cote +4 à +4,5 m) et la jetée Est est submergée à partir du coefficient 100.",
+     "Prendre 10 min de marge sur les horaires de porte au-delà de 2 m de tirant d'eau ou par hautes pressions.",
+     "Passage de la Déroute : courants jusqu'à 12 nœuds par endroits entre Cotentin et îles Anglo-Normandes."
+    ],
+    "contacts": {
+     "telephone": "+33 2 33 04 70 84",
+     "email": "portcarteret@ports-manche.fr",
+     "site": "https://ports-manche.com/ports/barneville-carteret",
+     "url": "https://ports-manche.com/ports/barneville-carteret"
+    },
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.openstreetmap.org/way/441358466",
+     "https://ports-manche.com/ports/barneville-carteret",
+     "https://apisspl.kpratik.com/storage/uploads/2026/05/19/Port-Cote-Isles-2026-web.pdf",
+     "https://apisspl.kpratik.com/storage/uploads/2026/12/07/tarifs-plaisance-BC-2027-VF.pdf",
+     "https://www.manche.fr/wp-content/uploads/2025/11/Droits-de-port-et-tarifs-outillages-2026.pdf",
+     "https://fr.wikipedia.org/wiki/Passage_de_la_D%C3%A9route"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-norm-portbail",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.7055,
+     49.3295
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "manche",
+    "island": "Manche",
+    "spot_id": "fr-norm-portbail",
+    "name": "Port de Port-Bail-sur-Mer",
+    "local_name": "Portbail",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 280,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "none",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "notes_fr": [
+     "Quitter l'alignement 042° vers l'isobathe de 2 m pour passer les deux bouées latérales, puis le reprendre.",
+     "Bureau du port fermé le mercredi et le dimanche hors saison.",
+     "Les Basses de Portbail marquent la limite est du passage de la Déroute, zone de hauts-fonds et de forts courants."
+    ],
+    "contacts": {
+     "telephone": "+33 2 33 04 83 48",
+     "email": "port-bail@ports-manche.fr",
+     "site": "https://ports-manche.com/ports/port-bail",
+     "url": "https://ports-manche.com/ports/port-bail"
+    },
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.openstreetmap.org/node/5182180073",
+     "https://ports-manche.com/ports/port-bail",
+     "https://apisspl.kpratik.com/storage/uploads/2026/05/19/Port-Cote-Isles-2026-web.pdf",
+     "https://www.manche.fr/wp-content/uploads/2025/11/TARIFS-outillage-et-droits-de-port-PB2026.pdf",
+     "https://apisspl.kpratik.com/storage/uploads/2026/12/04/tarifs-plaisance-2027-PBSM.pdf",
+     "https://fr.wikipedia.org/wiki/Passage_de_la_D%C3%A9route"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-norm-granville-herel",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.5991,
+     48.8335
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "manche",
+    "island": "Manche",
+    "spot_id": "fr-norm-granville-herel",
+    "name": "Port de plaisance de Hérel (Granville)",
+    "local_name": "Granville – port de Hérel",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 1000,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "notes_fr": [
+     "Visiteurs : ponton G pour plus de 10 m ou plus de 2 m de tirant d'eau, H pour 8–10 m, V pour moins de 8 m (1,50 m maxi).",
+     "Vitesse limitée à 5 nœuds dans la zone portuaire et à 3 nœuds dans le bassin ; priorité aux navires entrants.",
+     "Sur la digue submersible, la hauteur d'eau est inférieure de 70 cm à celle du marégraphe.",
+     "Le bureau du port veille le canal 9 pendant ses heures d'ouverture."
+    ],
+    "contacts": {
+     "telephone": "+33 2 33 50 20 06",
+     "email": "marina.granville@ports-manche.fr",
+     "site": "https://ports-manche.com/ports/granville-herel",
+     "url": "https://ports-manche.com/ports/granville-herel"
+    },
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.openstreetmap.org/relation/6576226",
+     "https://ports-manche.com/ports/granville-herel",
+     "https://apisspl.kpratik.com/storage/uploads/2026/05/19/Port-Granville-2026-web.pdf",
+     "https://apisspl.kpratik.com/storage/uploads/2026/12/04/Tarifs-plaisance-GRV-2027-VF.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-norm-chausey-sound",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.8257,
+     48.8748
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "manche",
+    "island": "Îles Chausey",
+    "spot_id": "fr-norm-chausey-sound",
+    "name": "Archipel de Chausey, mouillage du Sound (Granville)",
+    "local_name": "Îles Chausey – le Sound",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": {
+     "SW": "protected"
+    },
+    "swell_protection": {
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "confirmed",
+     "repair": "unreliable"
+    },
+    "hazards": [],
+    "notes_fr": [
+     "Entrer de préférence par le sud-est, sous le phare ; la passe nord-ouest n'est praticable qu'après mi-marée montante et de jour.",
+     "Pas d'abri sûr par tous les temps : par vents forts de nord et d'est, mouiller au sud de l'île (Port Marie, Port Homard).",
+     "Eau douce et électricité rares sur l'île ; rapporter tous ses déchets sur le continent.",
+     "Interdit de s'amarrer sur les viviers flottants, les corps-morts privés, professionnels ou de service public.",
+     "Chausey marque la limite sud du passage de la Déroute, l'un des plus grands marnages du monde."
+    ],
+    "contacts": {
+     "telephone": "+33 2 33 05 98 83",
+     "email": "symel@manche.fr",
+     "url": "https://apisspl.kpratik.com/storage/uploads/2026/05/19/Port-Granville-2026-web.pdf"
+    },
+    "port_of_entry": false,
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.openstreetmap.org/node/1879244681",
+     "https://apisspl.kpratik.com/storage/uploads/2026/05/19/Port-Granville-2026-web.pdf",
+     "https://www.attitude-manche.fr/wp-content/uploads/2023/03/guide-plaisanciers-chausey.pdf",
+     "https://fr.wikipedia.org/wiki/Passage_de_la_D%C3%A9route"
+    ]
+   }
+  }
+ ]
+}

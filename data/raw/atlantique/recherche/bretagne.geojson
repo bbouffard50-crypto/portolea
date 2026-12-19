@@ -1,0 +1,7138 @@
+{
+ "type": "FeatureCollection",
+ "name": "portolea_bretagne",
+ "metadata": {
+  "basin": "atlantique",
+  "region": "Brittany (FR), Mont-Saint-Michel bay to the north bank of the Loire estuary",
+  "schema_version": "1.2.0",
+  "coordinate_system": "WGS84",
+  "generated_at": "2026-12-18",
+  "data_license_note": "Coordinates and coastline from OpenStreetMap contributors (ODbL).",
+  "method": "Coordinates: nearest OpenStreetMap marina/harbour/anchorage object (ODbL), same name preferred (verified_area), else the researched approximate position (approx). Landmarks, not approach waypoints. wind_protection / swell_protection for anchorages and mooring fields: computed from the OSM coastline (high-water line) — per sector, the longest open-water distance over a ±20° fan (protected < 1.5 km, tolerable < 5 km, exposed beyond); at low tide many Breton anchorages dry or narrow, so these values describe shelter from wind sea at high water only. Harbours: basin shelter not inferred. Depths, services, fees, tide access, rules and contacts are researched place by place afterwards (etl/completer_ia.py, one URL per fact)."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "fr-bzh-cancale",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.852,
+     48.6745
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Ille-et-Vilaine",
+    "spot_id": "fr-bzh-cancale",
+    "name": "Port de la Houle (Cancale)",
+    "local_name": "Cancale",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-dinard",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.0535,
+     48.6355
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Ille-et-Vilaine",
+    "spot_id": "fr-bzh-dinard",
+    "name": "Port de plaisance de Dinard",
+    "local_name": "Dinard",
+    "entity_level": "spot",
+    "type": "marina",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-saint-briac",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.138,
+     48.625
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Ille-et-Vilaine",
+    "spot_id": "fr-bzh-saint-briac",
+    "name": "Mouillages de Saint-Briac-sur-Mer",
+    "local_name": "Saint-Briac-sur-Mer",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 94,
+     "NE": 76,
+     "E": 98,
+     "SE": 120,
+     "S": 1674,
+     "SW": 3987,
+     "W": 248,
+     "NW": 191
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -2.13936,
+     48.62455
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-saint-suliac",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.97787,
+     48.56847
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Ille-et-Vilaine",
+    "spot_id": "fr-bzh-saint-suliac",
+    "name": "Port de Saint-Suliac",
+    "local_name": "Saint-Suliac",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/node/9964344087"
+    ],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "tolerable",
+     "W": "tolerable",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "tolerable",
+     "W": "tolerable",
+     "NW": "tolerable"
+    },
+    "fetch_m": {
+     "N": 379,
+     "NE": 253,
+     "E": 332,
+     "SE": 836,
+     "S": 2687,
+     "SW": 2123,
+     "W": 2507,
+     "NW": 3616
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port de plaisance de St-Suliac",
+     "distance_m": 10,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-plouer",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.98603,
+     48.52506
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Côtes-d'Armor",
+    "spot_id": "fr-bzh-plouer",
+    "name": "Port de Plouër-sur-Rance",
+    "local_name": "Plouër-sur-Rance",
+    "entity_level": "spot",
+    "type": "marina",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/780944882"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port de Plouër-sur-Rance",
+     "distance_m": 5,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-dinan",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.045,
+     48.4555
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Côtes-d'Armor",
+    "spot_id": "fr-bzh-dinan",
+    "name": "Port de Dinan",
+    "local_name": "Dinan",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-saint-cast",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.24642,
+     48.64083
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Côtes-d'Armor",
+    "spot_id": "fr-bzh-saint-cast",
+    "name": "Port d'Armor (Saint-Cast-le-Guildo)",
+    "local_name": "Saint-Cast-le-Guildo",
+    "entity_level": "spot",
+    "type": "marina",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/231810841"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port d'Armor",
+     "distance_m": 31,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-erquy",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.47802,
+     48.6354
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Côtes-d'Armor",
+    "spot_id": "fr-bzh-erquy",
+    "name": "Port d'Erquy",
+    "local_name": "Erquy",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/953388535"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port d'Erquy",
+     "distance_m": 148,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-dahouet",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.56593,
+     48.57766
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Côtes-d'Armor",
+    "spot_id": "fr-bzh-dahouet",
+    "name": "Port de Dahouët (Pléneuf-Val-André)",
+    "local_name": "Dahouët",
+    "entity_level": "spot",
+    "type": "marina",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/node/292244634"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port de Dahouët",
+     "distance_m": 7,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-legue",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.74348,
+     48.52563
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Côtes-d'Armor",
+    "spot_id": "fr-bzh-legue",
+    "name": "Port du Légué (Saint-Brieuc)",
+    "local_name": "Le Légué",
+    "entity_level": "spot",
+    "type": "marina",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/relation/2929874"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port du Légué",
+     "distance_m": 35,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-binic",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.82045,
+     48.60114
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Côtes-d'Armor",
+    "spot_id": "fr-bzh-binic",
+    "name": "Port de Binic",
+    "local_name": "Binic",
+    "entity_level": "spot",
+    "type": "marina",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/node/821343693"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Marina de Binic",
+     "distance_m": 34,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-saint-quay",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.81934,
+     48.64775
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Côtes-d'Armor",
+    "spot_id": "fr-bzh-saint-quay",
+    "name": "Port d'Armor (Saint-Quay-Portrieux)",
+    "local_name": "Saint-Quay-Portrieux",
+    "entity_level": "spot",
+    "type": "marina",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/relation/3615212"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port d'Armor",
+     "distance_m": 26,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-paimpol",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.042,
+     48.7845
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Côtes-d'Armor",
+    "spot_id": "fr-bzh-paimpol",
+    "name": "Port de Paimpol",
+    "local_name": "Paimpol",
+    "entity_level": "spot",
+    "type": "marina",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-loguivy",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.064,
+     48.82
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Côtes-d'Armor",
+    "spot_id": "fr-bzh-loguivy",
+    "name": "Port de Loguivy-de-la-Mer",
+    "local_name": "Loguivy-de-la-Mer",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 1434,
+     "NE": 1963,
+     "E": 179,
+     "SE": 139,
+     "S": 90,
+     "SW": 85,
+     "W": 78,
+     "NW": 85
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -3.06195,
+     48.8209
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-pontrieux",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.1585,
+     48.704
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Côtes-d'Armor",
+    "spot_id": "fr-bzh-pontrieux",
+    "name": "Port de Pontrieux",
+    "local_name": "Pontrieux",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-treguier",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.22185,
+     48.7863
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Côtes-d'Armor",
+    "spot_id": "fr-bzh-treguier",
+    "name": "Port de plaisance de Tréguier",
+    "local_name": "Tréguier",
+    "entity_level": "spot",
+    "type": "marina",
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://www.openstreetmap.org/way/263274692"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port de plaisance",
+     "distance_m": 11,
+     "same_name": false
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-port-blanc",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.31804,
+     48.83914
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Côtes-d'Armor",
+    "spot_id": "fr-bzh-port-blanc",
+    "name": "Port-Blanc (Penvénan)",
+    "local_name": "Port-Blanc",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://www.openstreetmap.org/node/917035182"
+    ],
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 10000,
+     "NE": 10000,
+     "E": 2786,
+     "SE": 579,
+     "S": 314,
+     "SW": 10000,
+     "W": 10000,
+     "NW": 10000
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Roc'h Annick",
+     "distance_m": 390,
+     "same_name": false
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-ploumanach",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.48889,
+     48.82812
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Côtes-d'Armor",
+    "spot_id": "fr-bzh-ploumanach",
+    "name": "Port de Ploumanac'h",
+    "local_name": "Ploumanac'h",
+    "entity_level": "spot",
+    "type": "marina",
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://www.openstreetmap.org/way/1171107650"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "",
+     "distance_m": 169,
+     "same_name": false
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-trebeurden",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.58643,
+     48.76955
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Côtes-d'Armor",
+    "spot_id": "fr-bzh-trebeurden",
+    "name": "Port de Trébeurden",
+    "local_name": "Trébeurden",
+    "entity_level": "spot",
+    "type": "marina",
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://www.openstreetmap.org/node/494205981"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port de plaisance",
+     "distance_m": 32,
+     "same_name": false
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-locquirec",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.64711,
+     48.69
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-locquirec",
+    "name": "Port de Locquirec",
+    "local_name": "Locquirec",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/node/7599487504"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port de Locquirec",
+     "distance_m": 8,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-primel",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.824,
+     48.7125
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-primel",
+    "name": "Port de Primel - Le Diben",
+    "local_name": "Primel - Le Diben",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 10000,
+     "NE": 662,
+     "E": 526,
+     "SE": 503,
+     "S": 1285,
+     "SW": 626,
+     "W": 183,
+     "NW": 10000
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-morlaix",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.83673,
+     48.58553
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-morlaix",
+    "name": "Port de Morlaix",
+    "local_name": "Morlaix",
+    "entity_level": "spot",
+    "type": "marina",
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://www.openstreetmap.org/node/1898842675"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "aire de carènage",
+     "distance_m": 317,
+     "same_name": false
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-carantec",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.90917,
+     48.67077
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-carantec",
+    "name": "Port de Carantec",
+    "local_name": "Carantec",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://www.openstreetmap.org/node/12828402851"
+    ],
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "fetch_m": {
+     "N": 10000,
+     "NE": 10000,
+     "E": 775,
+     "SE": 197,
+     "S": 152,
+     "SW": 175,
+     "W": 250,
+     "NW": 2104
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Mouillage collectif du Kelenn",
+     "distance_m": 13,
+     "same_name": false
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-roscoff",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.96586,
+     48.71612
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-roscoff",
+    "name": "Port de plaisance de Roscoff - Bloscon",
+    "local_name": "Roscoff - Bloscon",
+    "entity_level": "spot",
+    "type": "marina",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/243356002"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port de Plaisance de Roscoff",
+     "distance_m": 11,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-batz",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.011,
+     48.7465
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Île de Batz",
+    "spot_id": "fr-bzh-batz",
+    "name": "Porz Kernok (Île de Batz)",
+    "local_name": "Île de Batz",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 70,
+     "NE": 101,
+     "E": 263,
+     "SE": 3436,
+     "S": 2528,
+     "SW": 573,
+     "W": 238,
+     "NW": 138
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -4.01236,
+     48.74379
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-brignogan",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.321,
+     48.6745
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-brignogan",
+    "name": "Port de Pontusval (Brignogan)",
+    "local_name": "Brignogan",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 10000,
+     "NE": 10000,
+     "E": 10000,
+     "SE": 610,
+     "S": 976,
+     "SW": 969,
+     "W": 705,
+     "NW": 10000
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-aber-benoit",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.6,
+     48.576
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-aber-benoit",
+    "name": "Aber Benoît",
+    "local_name": "Aber Benoît",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 84,
+     "NE": 100,
+     "E": 771,
+     "SE": 969,
+     "S": 231,
+     "SW": 250,
+     "W": 1101,
+     "NW": 525
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -4.60068,
+     48.57374
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-portsall",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.701,
+     48.564
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-portsall",
+    "name": "Port de Portsall",
+    "local_name": "Portsall",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-argenton",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.76292,
+     48.52215
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-argenton",
+    "name": "Port d'Argenton",
+    "local_name": "Argenton",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/node/2088532703"
+    ],
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 10000,
+     "NE": 127,
+     "E": 434,
+     "SE": 301,
+     "S": 289,
+     "SW": 97,
+     "W": 101,
+     "NW": 10000
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -4.7636,
+     48.52215
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port d'Argenton",
+     "distance_m": 8,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-lanildut",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.75391,
+     48.47212
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-lanildut",
+    "name": "Aber Ildut (Lanildut)",
+    "local_name": "Lanildut",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://www.openstreetmap.org/node/1483969128"
+    ],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 141,
+     "NE": 353,
+     "E": 750,
+     "SE": 269,
+     "S": 1031,
+     "SW": 592,
+     "W": 154,
+     "NW": 193
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "",
+     "distance_m": 208,
+     "same_name": false
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-le-conquet",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.77965,
+     48.35994
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-le-conquet",
+    "name": "Port du Conquet",
+    "local_name": "Le Conquet",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/node/1482712271"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port du Conquet",
+     "distance_m": 26,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-ouessant-lampaul",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -5.09626,
+     48.45473
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Ouessant",
+    "spot_id": "fr-bzh-ouessant-lampaul",
+    "name": "Baie de Lampaul (Ouessant)",
+    "local_name": "Lampaul",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/node/2088429687"
+    ],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 107,
+     "NE": 146,
+     "E": 103,
+     "SE": 554,
+     "S": 971,
+     "SW": 10000,
+     "W": 10000,
+     "NW": 543
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -5.09693,
+     48.45337
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port de Lampaul",
+     "distance_m": 19,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-ouessant-stiff",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -5.05504,
+     48.46904
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Ouessant",
+    "spot_id": "fr-bzh-ouessant-stiff",
+    "name": "Baie du Stiff (Ouessant)",
+    "local_name": "Le Stiff",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/node/1492508968"
+    ],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 155,
+     "NE": 10000,
+     "E": 10000,
+     "SE": 377,
+     "S": 335,
+     "SW": 297,
+     "W": 294,
+     "NW": 160
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -5.05504,
+     48.46814
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port du Stiff",
+     "distance_m": 150,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-molene",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.95485,
+     48.39774
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Molène",
+    "spot_id": "fr-bzh-molene",
+    "name": "Port de Molène",
+    "local_name": "Molène",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/node/2088574967"
+    ],
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 10000,
+     "NE": 10000,
+     "E": 10000,
+     "SE": 10000,
+     "S": 10000,
+     "SW": 159,
+     "W": 248,
+     "NW": 398
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -4.95485,
+     48.39865
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port de Molène",
+     "distance_m": 12,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-brest-chateau",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.48938,
+     48.37897
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-brest-chateau",
+    "name": "Marina du Château (Brest)",
+    "local_name": "Brest - Marina du Château",
+    "entity_level": "spot",
+    "type": "marina",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/relation/2980914"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port du Château",
+     "distance_m": 28,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-le-fret",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.50423,
+     48.28639
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Presqu'île de Crozon",
+    "spot_id": "fr-bzh-le-fret",
+    "name": "Port du Fret (Crozon)",
+    "local_name": "Le Fret",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/node/1376146782"
+    ],
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 10000,
+     "NE": 10000,
+     "E": 10000,
+     "SE": 917,
+     "S": 573,
+     "SW": 438,
+     "W": 161,
+     "NW": 1288
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port du Fret",
+     "distance_m": 17,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-morgat",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.49484,
+     48.22454
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Presqu'île de Crozon",
+    "spot_id": "fr-bzh-morgat",
+    "name": "Port de Morgat (Crozon)",
+    "local_name": "Morgat",
+    "entity_level": "spot",
+    "type": "marina",
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://www.openstreetmap.org/node/983112939"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "",
+     "distance_m": 242,
+     "same_name": false
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-sein",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.8505,
+     48.0385
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Île de Sein",
+    "spot_id": "fr-bzh-sein",
+    "name": "Port de l'Île de Sein",
+    "local_name": "Île de Sein",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 73,
+     "NE": 10000,
+     "E": 10000,
+     "SE": 609,
+     "S": 122,
+     "SW": 113,
+     "W": 88,
+     "NW": 70
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -4.84916,
+     48.03714
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-audierne",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.53775,
+     48.02323
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-audierne",
+    "name": "Port de plaisance d'Audierne",
+    "local_name": "Audierne",
+    "entity_level": "spot",
+    "type": "marina",
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://www.openstreetmap.org/node/4246101155"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "",
+     "distance_m": 200,
+     "same_name": false
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-loctudy",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.169,
+     47.8355
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-loctudy",
+    "name": "Port de plaisance de Loctudy",
+    "local_name": "Loctudy",
+    "entity_level": "spot",
+    "type": "marina",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-sainte-marine",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.11644,
+     47.88136
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-sainte-marine",
+    "name": "Port de Sainte-Marine (Combrit)",
+    "local_name": "Sainte-Marine",
+    "entity_level": "spot",
+    "type": "marina",
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://www.openstreetmap.org/way/1347411609"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port de Bénodet",
+     "distance_m": 374,
+     "same_name": false
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-benodet",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.1065,
+     47.8745
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-benodet",
+    "name": "Port de Penfoul (Bénodet)",
+    "local_name": "Bénodet",
+    "entity_level": "spot",
+    "type": "marina",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-port-la-foret",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.97259,
+     47.89777
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-port-la-foret",
+    "name": "Port-la-Forêt (La Forêt-Fouesnant)",
+    "local_name": "Port-la-Forêt",
+    "entity_level": "spot",
+    "type": "marina",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/41791670"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port-la-Forêt",
+     "distance_m": 31,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-port-manech",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.74,
+     47.801
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-port-manech",
+    "name": "Port-Manec'h (Névez)",
+    "local_name": "Port-Manec'h",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 876,
+     "NE": 484,
+     "E": 1724,
+     "SE": 10000,
+     "S": 131,
+     "SW": 91,
+     "W": 99,
+     "NW": 270
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -3.73933,
+     47.8019
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-belon",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.713,
+     47.813
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-belon",
+    "name": "Rivière de Belon",
+    "local_name": "Belon",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 291,
+     "NE": 497,
+     "E": 233,
+     "SE": 67,
+     "S": 611,
+     "SW": 10000,
+     "W": 166,
+     "NW": 99
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -3.71166,
+     47.81164
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-merrien",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.64805,
+     47.78239
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-merrien",
+    "name": "Port de Merrien (Moëlan-sur-Mer)",
+    "local_name": "Merrien",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/node/1890034014"
+    ],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "exposed",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "exposed",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 134,
+     "NE": 459,
+     "E": 274,
+     "SE": 160,
+     "S": 10000,
+     "SW": 140,
+     "W": 86,
+     "NW": 86
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -3.65005,
+     47.78193
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port de Merrien",
+     "distance_m": 4,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-doelan",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.60768,
+     47.77373
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-doelan",
+    "name": "Port de Doëlan (Clohars-Carnoët)",
+    "local_name": "Doëlan",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/231068857"
+    ],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 406,
+     "NE": 135,
+     "E": 500,
+     "SE": 10000,
+     "S": 10000,
+     "SW": 10000,
+     "W": 274,
+     "NW": 95
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -3.60902,
+     47.77056
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Anse de Doëlan",
+     "distance_m": 215,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-le-pouldu",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.52951,
+     47.77246
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-le-pouldu",
+    "name": "Port du Pouldu (Clohars-Carnoët)",
+    "local_name": "Le Pouldu",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/380422489"
+    ],
+    "wind_protection": {
+     "N": "unknown",
+     "NE": "unknown",
+     "E": "unknown",
+     "SE": "unknown",
+     "S": "unknown",
+     "SW": "unknown",
+     "W": "unknown",
+     "NW": "unknown"
+    },
+    "swell_protection": {
+     "N": "unknown",
+     "NE": "unknown",
+     "E": "unknown",
+     "SE": "unknown",
+     "S": "unknown",
+     "SW": "unknown",
+     "W": "unknown",
+     "NW": "unknown"
+    },
+    "fetch_m": {
+     "N": 10000,
+     "NE": 10000,
+     "E": 10000,
+     "SE": 10000,
+     "S": 1052,
+     "SW": 2100,
+     "W": 10000,
+     "NW": 10000
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -3.52951,
+     47.77246
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port du Pouldu",
+     "distance_m": 37,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-kernevel",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.36854,
+     47.72065
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Morbihan",
+    "spot_id": "fr-bzh-kernevel",
+    "name": "Port de Kernével (Larmor-Plage)",
+    "local_name": "Lorient - Kernével",
+    "entity_level": "spot",
+    "type": "marina",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/25765428"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Kernevel",
+     "distance_m": 35,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-lorient-centre",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.36,
+     47.74513
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Morbihan",
+    "spot_id": "fr-bzh-lorient-centre",
+    "name": "Port de Lorient centre",
+    "local_name": "Lorient",
+    "entity_level": "spot",
+    "type": "marina",
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://www.openstreetmap.org/node/1949692835"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Bassin à flot",
+     "distance_m": 3,
+     "same_name": false
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-port-louis",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.35434,
+     47.71012
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Morbihan",
+    "spot_id": "fr-bzh-port-louis",
+    "name": "Port de Port-Louis (La Pointe)",
+    "local_name": "Port-Louis",
+    "entity_level": "spot",
+    "type": "marina",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/724758900"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port de la Pointe",
+     "distance_m": 25,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-sainte-catherine",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.35019,
+     47.72533
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Morbihan",
+    "spot_id": "fr-bzh-sainte-catherine",
+    "name": "Port Sainte-Catherine (Locmiquélic)",
+    "local_name": "Sainte-Catherine",
+    "entity_level": "spot",
+    "type": "marina",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/25765444"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port Saint-Catherine",
+     "distance_m": 15,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-groix-locmaria",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.44055,
+     47.62471
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Île de Groix",
+    "spot_id": "fr-bzh-groix-locmaria",
+    "name": "Port de Locmaria (Île de Groix)",
+    "local_name": "Locmaria (Groix)",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://www.openstreetmap.org/node/5893507519"
+    ],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 441,
+     "NE": 490,
+     "E": 1365,
+     "SE": 10000,
+     "S": 10000,
+     "SW": 10000,
+     "W": 405,
+     "NW": 199
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "",
+     "distance_m": 97,
+     "same_name": false
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-etel",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.20661,
+     47.65415
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Morbihan",
+    "spot_id": "fr-bzh-etel",
+    "name": "Port d'Étel",
+    "local_name": "Étel",
+    "entity_level": "spot",
+    "type": "marina",
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://www.openstreetmap.org/node/5893507499"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "",
+     "distance_m": 217,
+     "same_name": false
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-ster-wenn",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.25363,
+     47.37163
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Belle-Île-en-Mer",
+    "spot_id": "fr-bzh-ster-wenn",
+    "name": "Ster-Wenn (Belle-Île-en-Mer)",
+    "local_name": "Ster-Wenn",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/node/1363111827"
+    ],
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 10000,
+     "NE": 288,
+     "E": 519,
+     "SE": 405,
+     "S": 350,
+     "SW": 288,
+     "W": 10000,
+     "NW": 10000
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -3.25296,
+     47.37299
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port de Stêr Ouen",
+     "distance_m": 28,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-haliguen",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.10165,
+     47.48743
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Morbihan",
+    "spot_id": "fr-bzh-haliguen",
+    "name": "Port Haliguen (Quiberon)",
+    "local_name": "Port Haliguen",
+    "entity_level": "spot",
+    "type": "marina",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/41971172"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port Haliguen",
+     "distance_m": 27,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-trinite",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.02635,
+     47.58824
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Morbihan",
+    "spot_id": "fr-bzh-trinite",
+    "name": "Port de La Trinité-sur-Mer",
+    "local_name": "La Trinité-sur-Mer",
+    "entity_level": "spot",
+    "type": "marina",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/41970983"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port de la Trinité sur Mer",
+     "distance_m": 26,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-saint-goustan",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.9782,
+     47.66279
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Golfe du Morbihan",
+    "spot_id": "fr-bzh-saint-goustan",
+    "name": "Port de Saint-Goustan (Auray)",
+    "local_name": "Saint-Goustan",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/1175413055"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port Saint-Goustan",
+     "distance_m": 15,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-le-bono",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.95232,
+     47.6405
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Golfe du Morbihan",
+    "spot_id": "fr-bzh-le-bono",
+    "name": "Port du Bono",
+    "local_name": "Le Bono",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/500445362"
+    ],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 380,
+     "NE": 484,
+     "E": 145,
+     "SE": 71,
+     "S": 368,
+     "SW": 332,
+     "W": 233,
+     "NW": 520
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -2.95232,
+     47.64412
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port du Bono",
+     "distance_m": 24,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-locmariaquer",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.94283,
+     47.57079
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Golfe du Morbihan",
+    "spot_id": "fr-bzh-locmariaquer",
+    "name": "Port de Locmariaquer",
+    "local_name": "Locmariaquer",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://www.openstreetmap.org/node/6133089529"
+    ],
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "tolerable",
+     "E": "tolerable",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "tolerable",
+     "E": "tolerable",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 4981,
+     "NE": 3338,
+     "E": 4293,
+     "SE": 2929,
+     "S": 111,
+     "SW": 101,
+     "W": 108,
+     "NW": 410
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "",
+     "distance_m": 168,
+     "same_name": false
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-crouesty",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.89487,
+     47.54326
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Golfe du Morbihan",
+    "spot_id": "fr-bzh-crouesty",
+    "name": "Port du Crouesty (Arzon)",
+    "local_name": "Le Crouesty",
+    "entity_level": "spot",
+    "type": "marina",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/233629788"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port du Crouesty",
+     "distance_m": 11,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-ile-aux-moines",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.846,
+     47.599
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Île-aux-Moines",
+    "spot_id": "fr-bzh-ile-aux-moines",
+    "name": "Port du Lério (Île-aux-Moines)",
+    "local_name": "Île-aux-Moines",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "fetch_m": {
+     "N": 2727,
+     "NE": 2502,
+     "E": 133,
+     "SE": 103,
+     "S": 150,
+     "SW": 246,
+     "W": 351,
+     "NW": 1779
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -2.84733,
+     47.5999
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-ile-d-arz",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.801,
+     47.596
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Île d'Arz",
+    "spot_id": "fr-bzh-ile-d-arz",
+    "name": "Mouillages de l'Île d'Arz",
+    "local_name": "Île d'Arz",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 93,
+     "NE": 126,
+     "E": 108,
+     "SE": 111,
+     "S": 163,
+     "SW": 542,
+     "W": 434,
+     "NW": 120
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -2.80366,
+     47.596
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-vannes",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.75803,
+     47.65071
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Golfe du Morbihan",
+    "spot_id": "fr-bzh-vannes",
+    "name": "Port de Vannes",
+    "local_name": "Vannes",
+    "entity_level": "spot",
+    "type": "marina",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/relation/17453664"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port de Vannes",
+     "distance_m": 3,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-houat",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.95709,
+     47.39257
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Houat",
+    "spot_id": "fr-bzh-houat",
+    "name": "Port Saint-Gildas (Houat)",
+    "local_name": "Houat",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/relation/10988927"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port Saint-Gildas",
+     "distance_m": 7,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-houat-treac-h",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.94,
+     47.383
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Houat",
+    "spot_id": "fr-bzh-houat-treac-h",
+    "name": "Tréac'h er Goured (Houat)",
+    "local_name": "Tréac'h er Goured",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 10000,
+     "NE": 10000,
+     "E": 10000,
+     "SE": 10000,
+     "S": 10000,
+     "SW": 3577,
+     "W": 1019,
+     "NW": 980
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-hoedic",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.87421,
+     47.34367
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Hoëdic",
+    "spot_id": "fr-bzh-hoedic",
+    "name": "Port de l'Argol (Hoëdic)",
+    "local_name": "Hoëdic",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/274249553"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port Argol",
+     "distance_m": 16,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-saint-jacques",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.791,
+     47.48755
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Morbihan",
+    "spot_id": "fr-bzh-saint-jacques",
+    "name": "Port Saint-Jacques (Sarzeau)",
+    "local_name": "Port Saint-Jacques",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/373890515"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port Saint-Jacques",
+     "distance_m": 5,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-penerf",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.62138,
+     47.51485
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Morbihan",
+    "spot_id": "fr-bzh-penerf",
+    "name": "Rivière de Penerf (Damgan)",
+    "local_name": "Penerf",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://www.openstreetmap.org/node/5963828851"
+    ],
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "tolerable",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "tolerable",
+     "W": "tolerable",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 2673,
+     "NE": 2390,
+     "E": 1146,
+     "SE": 201,
+     "S": 105,
+     "SW": 4980,
+     "W": 4324,
+     "NW": 852
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "",
+     "distance_m": 332,
+     "same_name": false
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-arzal",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.37733,
+     47.49803
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Morbihan",
+    "spot_id": "fr-bzh-arzal",
+    "name": "Port d'Arzal-Camoël",
+    "local_name": "Arzal-Camoël",
+    "entity_level": "spot",
+    "type": "marina",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/node/5739780373"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port d'Arzal",
+     "distance_m": 25,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-la-roche-bernard",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.30539,
+     47.51782
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Morbihan",
+    "spot_id": "fr-bzh-la-roche-bernard",
+    "name": "Port de La Roche-Bernard",
+    "local_name": "La Roche-Bernard",
+    "entity_level": "spot",
+    "type": "marina",
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://www.openstreetmap.org/way/1191514930"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Le Vieux Port",
+     "distance_m": 29,
+     "same_name": false
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-redon",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.08823,
+     47.64685
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Ille-et-Vilaine",
+    "spot_id": "fr-bzh-redon",
+    "name": "Port de plaisance de Redon",
+    "local_name": "Redon",
+    "entity_level": "spot",
+    "type": "marina",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/174335598"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port de plaisance de Redon",
+     "distance_m": 18,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-mesquer",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.46512,
+     47.41828
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Loire-Atlantique nord",
+    "spot_id": "fr-bzh-mesquer",
+    "name": "Port de Merquel (Mesquer)",
+    "local_name": "Mesquer",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/120780919"
+    ],
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "tolerable",
+     "E": "tolerable",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "tolerable",
+     "E": "tolerable",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 3440,
+     "NE": 2833,
+     "E": 2548,
+     "SE": 1720,
+     "S": 823,
+     "SW": 296,
+     "W": 253,
+     "NW": 246
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port de Merquel",
+     "distance_m": 9,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-piriac",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.54397,
+     47.38241
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Loire-Atlantique nord",
+    "spot_id": "fr-bzh-piriac",
+    "name": "Port de Piriac-sur-Mer",
+    "local_name": "Piriac-sur-Mer",
+    "entity_level": "spot",
+    "type": "marina",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/90363877"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port de Piriac-sur-Mer",
+     "distance_m": 3,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-la-turballe",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.51228,
+     47.34555
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Loire-Atlantique nord",
+    "spot_id": "fr-bzh-la-turballe",
+    "name": "Port de La Turballe",
+    "local_name": "La Turballe",
+    "entity_level": "spot",
+    "type": "marina",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/624725937"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port de plaisance de la Turballe",
+     "distance_m": 22,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-le-croisic",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.50818,
+     47.29293
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Loire-Atlantique nord",
+    "spot_id": "fr-bzh-le-croisic",
+    "name": "Port du Croisic",
+    "local_name": "Le Croisic",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://www.openstreetmap.org/way/25799565"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Chambre des Vases",
+     "distance_m": 222,
+     "same_name": false
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-la-baule",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.4268,
+     47.27606
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Loire-Atlantique nord",
+    "spot_id": "fr-bzh-la-baule",
+    "name": "Port de La Baule - Le Pouliguen",
+    "local_name": "La Baule - Le Pouliguen",
+    "entity_level": "spot",
+    "type": "marina",
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://www.openstreetmap.org/node/12518506870"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "",
+     "distance_m": 215,
+     "same_name": false
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-pornichet",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.3489,
+     47.25748
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Loire-Atlantique nord",
+    "spot_id": "fr-bzh-pornichet",
+    "name": "Port de Pornichet",
+    "local_name": "Pornichet",
+    "entity_level": "spot",
+    "type": "marina",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/274538540"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port de Plaisance de Pornichet",
+     "distance_m": 8,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-saint-nazaire",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.20304,
+     47.27079
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Loire-Atlantique nord",
+    "spot_id": "fr-bzh-saint-nazaire",
+    "name": "Port de Saint-Nazaire",
+    "local_name": "Saint-Nazaire",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://www.openstreetmap.org/way/101594309"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Capitainerie",
+     "distance_m": 4,
+     "same_name": false
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-port-mer",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.847,
+     48.702
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Ille-et-Vilaine",
+    "spot_id": "fr-bzh-port-mer",
+    "name": "Mouillages de Port-Mer (Cancale)",
+    "local_name": "Port-Mer",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 108,
+     "NE": 157,
+     "E": 10000,
+     "SE": 10000,
+     "S": 512,
+     "SW": 340,
+     "W": 182,
+     "NW": 134
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -1.847,
+     48.70155
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-rotheneuf",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.9551,
+     48.6851
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Ille-et-Vilaine",
+    "spot_id": "fr-bzh-rotheneuf",
+    "name": "Havre de Rothéneuf (Saint-Malo)",
+    "local_name": "Rothéneuf",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 673,
+     "NE": 758,
+     "E": 1153,
+     "SE": 593,
+     "S": 478,
+     "SW": 641,
+     "W": 624,
+     "NW": 10000
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-lancieux",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.15013,
+     48.6198
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Côtes-d'Armor",
+    "spot_id": "fr-bzh-lancieux",
+    "name": "Port de l'Islet (Lancieux)",
+    "local_name": "Lancieux",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/node/5194678582"
+    ],
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "tolerable",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "tolerable",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 10000,
+     "NE": 1020,
+     "E": 896,
+     "SE": 158,
+     "S": 182,
+     "SW": 3809,
+     "W": 3424,
+     "NW": 10000
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port d'échouage de l'Islet",
+     "distance_m": 11,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-ebihens",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.1845,
+     48.6255
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Côtes-d'Armor",
+    "spot_id": "fr-bzh-ebihens",
+    "name": "Mouillage des Ebihens (Saint-Jacut-de-la-Mer)",
+    "local_name": "Les Ebihens",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "tolerable",
+     "S": "exposed",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "tolerable",
+     "S": "exposed",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 10000,
+     "NE": 10000,
+     "E": 3471,
+     "SE": 3023,
+     "S": 5477,
+     "SW": 1857,
+     "W": 216,
+     "NW": 10000
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-lyvet",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.00262,
+     48.48939
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Côtes-d'Armor",
+    "spot_id": "fr-bzh-lyvet",
+    "name": "Port de Lyvet (La Vicomté-sur-Rance)",
+    "local_name": "Lyvet",
+    "entity_level": "spot",
+    "type": "marina",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/781022326"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port de Lyvet",
+     "distance_m": 2,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-la-latte",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.285,
+     48.669
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Côtes-d'Armor",
+    "spot_id": "fr-bzh-la-latte",
+    "name": "Anse des Sévignés (Fort La Latte)",
+    "local_name": "Anse des Sévignés",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 10000,
+     "NE": 10000,
+     "E": 10000,
+     "SE": 10000,
+     "S": 98,
+     "SW": 372,
+     "W": 2252,
+     "NW": 10000
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -2.285,
+     48.66945
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-gwin-zegal",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.89626,
+     48.70139
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Côtes-d'Armor",
+    "spot_id": "fr-bzh-gwin-zegal",
+    "name": "Port de Gwin Zégal (Plouha)",
+    "local_name": "Gwin Zégal",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/516338474"
+    ],
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "protected",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "protected",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 10000,
+     "NE": 98,
+     "E": 10000,
+     "SE": 156,
+     "S": 212,
+     "SW": 581,
+     "W": 1980,
+     "NW": 6199
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -2.89694,
+     48.70139
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Gwin Zégal",
+     "distance_m": 3,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-pors-even",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.006,
+     48.8015
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Côtes-d'Armor",
+    "spot_id": "fr-bzh-pors-even",
+    "name": "Port de Pors-Even (Ploubazlanec)",
+    "local_name": "Pors-Even",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "tolerable",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 204,
+     "NE": 10000,
+     "E": 10000,
+     "SE": 10000,
+     "S": 4629,
+     "SW": 177,
+     "W": 100,
+     "NW": 94
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -3.00395,
+     48.8015
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-corderie",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.00209,
+     48.85318
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Archipel de Bréhat",
+    "spot_id": "fr-bzh-corderie",
+    "name": "Port de la Corderie (Bréhat)",
+    "local_name": "La Corderie",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/node/973606505"
+    ],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 196,
+     "NE": 207,
+     "E": 230,
+     "SE": 450,
+     "S": 433,
+     "SW": 439,
+     "W": 650,
+     "NW": 141
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port de la Corderie",
+     "distance_m": 2,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-sept-iles",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.488,
+     48.877
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Côtes-d'Armor",
+    "spot_id": "fr-bzh-sept-iles",
+    "name": "Mouillage des Sept-Îles (Île aux Moines)",
+    "local_name": "Les Sept-Îles",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 10000,
+     "NE": 10000,
+     "E": 10000,
+     "SE": 10000,
+     "S": 7199,
+     "SW": 10000,
+     "W": 10000,
+     "NW": 228
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-tregastel",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.51958,
+     48.83309
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Côtes-d'Armor",
+    "spot_id": "fr-bzh-tregastel",
+    "name": "Port de Trégastel (Coz-Pors)",
+    "local_name": "Trégastel",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/1110704594"
+    ],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 163,
+     "NE": 567,
+     "E": 505,
+     "SE": 268,
+     "S": 431,
+     "SW": 514,
+     "W": 602,
+     "NW": 10000
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -3.51958,
+     48.83354
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port de Trégastel",
+     "distance_m": 2,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-milliau",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.594,
+     48.769
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Côtes-d'Armor",
+    "spot_id": "fr-bzh-milliau",
+    "name": "Mouillage de l'île Milliau (Trébeurden)",
+    "local_name": "Île Milliau",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 10000,
+     "NE": 2162,
+     "E": 380,
+     "SE": 1504,
+     "S": 229,
+     "SW": 85,
+     "W": 181,
+     "NW": 10000
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -3.59332,
+     48.7699
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-le-yaudet",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.5335,
+     48.7315
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Côtes-d'Armor",
+    "spot_id": "fr-bzh-le-yaudet",
+    "name": "Mouillages du Yaudet (rivière du Léguer)",
+    "local_name": "Le Yaudet",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 293,
+     "NE": 219,
+     "E": 984,
+     "SE": 168,
+     "S": 94,
+     "SW": 109,
+     "W": 159,
+     "NW": 512
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -3.5335,
+     48.7324
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-terenez",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.8465,
+     48.6782
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-terenez",
+    "name": "Port de Térénez (Plougasnou)",
+    "local_name": "Térénez",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "tolerable",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "tolerable",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 649,
+     "NE": 150,
+     "E": 88,
+     "SE": 91,
+     "S": 246,
+     "SW": 4687,
+     "W": 8759,
+     "NW": 10000
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -3.8499,
+     48.6791
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-callot",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.923,
+     48.686
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-callot",
+    "name": "Mouillage de l'île Callot (Carantec)",
+    "local_name": "Île Callot",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 10000,
+     "NE": 10000,
+     "E": 6188,
+     "SE": 5648,
+     "S": 84,
+     "SW": 88,
+     "W": 122,
+     "NW": 187
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -3.92096,
+     48.68645
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-penpoull",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.967,
+     48.6835
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-penpoull",
+    "name": "Port de Penpoull (Saint-Pol-de-Léon)",
+    "local_name": "Penpoull",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "exposed",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "exposed",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 731,
+     "NE": 627,
+     "E": 6765,
+     "SE": 3744,
+     "S": 1108,
+     "SW": 340,
+     "W": 286,
+     "NW": 476
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-mogueriec",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.07648,
+     48.68908
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-mogueriec",
+    "name": "Port de Moguériec (Sibiril)",
+    "local_name": "Moguériec",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/node/1484607099"
+    ],
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 10000,
+     "NE": 3843,
+     "E": 1471,
+     "SE": 1275,
+     "S": 327,
+     "SW": 164,
+     "W": 91,
+     "NW": 10000
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -4.0758,
+     48.68908
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "",
+     "distance_m": 2,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-paluden",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.52138,
+     48.58858
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-paluden",
+    "name": "Port de Paluden (Lannilis)",
+    "local_name": "Paluden",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/node/2088570910"
+    ],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 704,
+     "NE": 232,
+     "E": 1021,
+     "SE": 300,
+     "S": 322,
+     "SW": 113,
+     "W": 77,
+     "NW": 279
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -4.5207,
+     48.58768
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port de Paluden",
+     "distance_m": 116,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-porspaul",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.77741,
+     48.44367
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-porspaul",
+    "name": "Port de Porspaul (Lampaul-Plouarzel)",
+    "local_name": "Porspaul",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/node/2088505270"
+    ],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 323,
+     "NE": 221,
+     "E": 148,
+     "SE": 102,
+     "S": 84,
+     "SW": 10000,
+     "W": 10000,
+     "NW": 307
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -4.77809,
+     48.44367
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port de Porspaul",
+     "distance_m": 3,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-bertheaume",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.6979,
+     48.34028
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-bertheaume",
+    "name": "Anse de Bertheaume (Plougonvelin)",
+    "local_name": "Bertheaume",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://www.openstreetmap.org/node/1482710696"
+    ],
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "tolerable",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "tolerable",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 1679,
+     "NE": 2845,
+     "E": 10000,
+     "SE": 10000,
+     "S": 10000,
+     "SW": 224,
+     "W": 221,
+     "NW": 205
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "",
+     "distance_m": 2,
+     "same_name": false
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-tinduff",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.36804,
+     48.33741
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-tinduff",
+    "name": "Port du Tinduff (Plougastel-Daoulas)",
+    "local_name": "Le Tinduff",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/node/734883794"
+    ],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "tolerable",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "tolerable",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 1130,
+     "NE": 2259,
+     "E": 4752,
+     "SE": 3969,
+     "S": 207,
+     "SW": 179,
+     "W": 118,
+     "NW": 178
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port du Tinduff",
+     "distance_m": 3,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-landerneau",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.27236,
+     48.44495
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-landerneau",
+    "name": "Port de Landerneau",
+    "local_name": "Landerneau",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/node/1489905313"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Cale de Plaisance de Landerneau",
+     "distance_m": 6,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-port-launay",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.0731,
+     48.2152
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-port-launay",
+    "name": "Port-Launay (Aulne)",
+    "local_name": "Port-Launay",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-roscanvel",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.54511,
+     48.31406
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Presqu'île de Crozon",
+    "spot_id": "fr-bzh-roscanvel",
+    "name": "Mouillages de Roscanvel",
+    "local_name": "Roscanvel",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/node/2088443807"
+    ],
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "tolerable",
+     "S": "tolerable",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "tolerable",
+     "S": "tolerable",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 5775,
+     "NE": 10000,
+     "E": 10000,
+     "SE": 2513,
+     "S": 3209,
+     "SW": 1907,
+     "W": 181,
+     "NW": 97
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -4.54444,
+     48.31361
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port de Roscanvel",
+     "distance_m": 4,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-lanveoc",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.45785,
+     48.29368
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Presqu'île de Crozon",
+    "spot_id": "fr-bzh-lanveoc",
+    "name": "Mouillages de Lanvéoc",
+    "local_name": "Lanvéoc",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/node/11067982963"
+    ],
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 9720,
+     "NE": 10000,
+     "E": 10000,
+     "SE": 238,
+     "S": 92,
+     "SW": 75,
+     "W": 106,
+     "NW": 10000
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -4.45853,
+     48.29368
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Mouillage de Lanvéoc",
+     "distance_m": 443,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-rosmeur",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.32211,
+     48.09879
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-rosmeur",
+    "name": "Port du Rosmeur (Douarnenez)",
+    "local_name": "Rosmeur",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/node/1488965837"
+    ],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "tolerable",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 82,
+     "NE": 3958,
+     "E": 2831,
+     "SE": 221,
+     "S": 218,
+     "SW": 198,
+     "W": 386,
+     "NW": 265
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Rosmeur",
+     "distance_m": 1,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-port-rhu",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.33268,
+     48.08851
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-port-rhu",
+    "name": "Port-Rhu (Douarnenez)",
+    "local_name": "Port-Rhu",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/node/1787496248"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Le Port Rhu",
+     "distance_m": 2,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-saint-guenole",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.37837,
+     47.81489
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-saint-guenole",
+    "name": "Port de Saint-Guénolé (Penmarc'h)",
+    "local_name": "Saint-Guénolé",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/node/1870075577"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port de Saint-Guénolé",
+     "distance_m": 3,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-guilvinec",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.27325,
+     47.79652
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-guilvinec",
+    "name": "Port du Guilvinec",
+    "local_name": "Le Guilvinec",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://www.openstreetmap.org/way/93633615"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Bureau du port",
+     "distance_m": 4,
+     "same_name": false
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-lesconil",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.21353,
+     47.79623
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-lesconil",
+    "name": "Port de Lesconil (Plobannalec-Lesconil)",
+    "local_name": "Lesconil",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/706141417"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port de Lesconil",
+     "distance_m": 4,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-ile-tudy",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.168,
+     47.8427
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-ile-tudy",
+    "name": "Mouillages de l'Île-Tudy",
+    "local_name": "Île-Tudy",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 794,
+     "NE": 5576,
+     "E": 10000,
+     "SE": 10000,
+     "S": 1009,
+     "SW": 730,
+     "W": 83,
+     "NW": 75
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -4.16666,
+     47.8418
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-beg-meil",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.9815,
+     47.86
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-beg-meil",
+    "name": "Mouillage de Beg-Meil (Fouesnant)",
+    "local_name": "Beg-Meil",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "tolerable",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "tolerable",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 4309,
+     "NE": 4974,
+     "E": 6339,
+     "SE": 10000,
+     "S": 313,
+     "SW": 109,
+     "W": 181,
+     "NW": 594
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -3.98083,
+     47.86
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-pont-aven",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.747,
+     47.854
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Finistère",
+    "spot_id": "fr-bzh-pont-aven",
+    "name": "Port de Pont-Aven",
+    "local_name": "Pont-Aven",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-penfret",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.959,
+     47.7195
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Archipel des Glénan",
+    "spot_id": "fr-bzh-penfret",
+    "name": "Mouillage de Penfret (Glénan)",
+    "local_name": "Penfret",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "protected",
+     "SE": "protected",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "protected",
+     "SE": "protected",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 10000,
+     "NE": 10000,
+     "E": 157,
+     "SE": 249,
+     "S": 10000,
+     "SW": 10000,
+     "W": 10000,
+     "NW": 10000
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -3.95967,
+     47.7195
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-guidel",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.5205,
+     47.7665
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Morbihan",
+    "spot_id": "fr-bzh-guidel",
+    "name": "Port de Guidel-Plages (Laïta)",
+    "local_name": "Guidel",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 132,
+     "NE": 76,
+     "E": 198,
+     "SE": 10000,
+     "S": 10000,
+     "SW": 10000,
+     "W": 10000,
+     "NW": 761
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -3.52585,
+     47.76333
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-kerroch",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.459,
+     47.701
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Morbihan",
+    "spot_id": "fr-bzh-kerroch",
+    "name": "Port de Kerroch (Ploemeur)",
+    "local_name": "Kerroch",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 287,
+     "NE": 151,
+     "E": 121,
+     "SE": 118,
+     "S": 126,
+     "SW": 150,
+     "W": 10000,
+     "NW": 10000
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -3.46033,
+     47.70236
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-lomener",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.432,
+     47.702
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Morbihan",
+    "spot_id": "fr-bzh-lomener",
+    "name": "Port de Lomener (Ploemeur)",
+    "local_name": "Lomener",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-gavres",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.35014,
+     47.69077
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Morbihan",
+    "spot_id": "fr-bzh-gavres",
+    "name": "Port de Gâvres",
+    "local_name": "Gâvres",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://www.openstreetmap.org/node/5985212847"
+    ],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 455,
+     "NE": 1130,
+     "E": 7840,
+     "SE": 10000,
+     "S": 10000,
+     "SW": 10000,
+     "W": 250,
+     "NW": 258
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "",
+     "distance_m": 137,
+     "same_name": false
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-hennebont",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.276,
+     47.804
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Morbihan",
+    "spot_id": "fr-bzh-hennebont",
+    "name": "Port d'Hennebont (Blavet)",
+    "local_name": "Hennebont",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-port-lay",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.46014,
+     47.64773
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Île de Groix",
+    "spot_id": "fr-bzh-port-lay",
+    "name": "Port-Lay (Groix)",
+    "local_name": "Port-Lay",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://www.openstreetmap.org/node/5893507515"
+    ],
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 10000,
+     "NE": 10000,
+     "E": 10000,
+     "SE": 901,
+     "S": 236,
+     "SW": 152,
+     "W": 378,
+     "NW": 10000
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "",
+     "distance_m": 202,
+     "same_name": false
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-portivy",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.14966,
+     47.5319
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Morbihan",
+    "spot_id": "fr-bzh-portivy",
+    "name": "Port de Portivy (Saint-Pierre-Quiberon)",
+    "local_name": "Portivy",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/relation/3897222"
+    ],
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 8911,
+     "NE": 2398,
+     "E": 604,
+     "SE": 275,
+     "S": 471,
+     "SW": 807,
+     "W": 10000,
+     "NW": 10000
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "",
+     "distance_m": 3,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-port-andro",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.0643,
+     47.3079
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Belle-Île-en-Mer",
+    "spot_id": "fr-bzh-port-andro",
+    "name": "Port-Andro (Belle-Île, Locmaria)",
+    "local_name": "Port-Andro",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 99,
+     "NE": 236,
+     "E": 10000,
+     "SE": 10000,
+     "S": 10000,
+     "SW": 585,
+     "W": 153,
+     "NW": 89
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -3.06231,
+     47.30609
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-hoedic-croix",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.8761,
+     47.3344
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Hoëdic",
+    "spot_id": "fr-bzh-hoedic-croix",
+    "name": "Port de la Croix (Hoëdic)",
+    "local_name": "Port de la Croix",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 246,
+     "NE": 10000,
+     "E": 10000,
+     "SE": 10000,
+     "S": 10000,
+     "SW": 10000,
+     "W": 109,
+     "NW": 157
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -2.87477,
+     47.3335
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-port-anna",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.77889,
+     47.62396
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Golfe du Morbihan",
+    "spot_id": "fr-bzh-port-anna",
+    "name": "Port-Anna (Séné)",
+    "local_name": "Port-Anna",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/162381615"
+    ],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 456,
+     "NE": 457,
+     "E": 146,
+     "SE": 124,
+     "S": 1016,
+     "SW": 190,
+     "W": 80,
+     "NW": 274
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -2.78023,
+     47.62396
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port-Anna",
+     "distance_m": 362,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-port-navalo",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.91318,
+     47.55017
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Golfe du Morbihan",
+    "spot_id": "fr-bzh-port-navalo",
+    "name": "Port-Navalo (Arzon)",
+    "local_name": "Port-Navalo",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://www.openstreetmap.org/way/971780476"
+    ],
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 3241,
+     "NE": 441,
+     "E": 382,
+     "SE": 340,
+     "S": 279,
+     "SW": 309,
+     "W": 5619,
+     "NW": 7587
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "",
+     "distance_m": 274,
+     "same_name": false
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-larmor-baden",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.895,
+     47.586
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Golfe du Morbihan",
+    "spot_id": "fr-bzh-larmor-baden",
+    "name": "Port de Larmor-Baden",
+    "local_name": "Larmor-Baden",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "approx",
+    "sources": [],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "tolerable",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 110,
+     "NE": 106,
+     "E": 134,
+     "SE": 166,
+     "S": 3352,
+     "SW": 2216,
+     "W": 353,
+     "NW": 202
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -2.897,
+     47.58464
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-arradon",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.82897,
+     47.61555
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Golfe du Morbihan",
+    "spot_id": "fr-bzh-arradon",
+    "name": "Port d'Arradon",
+    "local_name": "Arradon",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://www.openstreetmap.org/way/168579240"
+    ],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "tolerable",
+     "S": "tolerable",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "tolerable",
+     "S": "tolerable",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 95,
+     "NE": 203,
+     "E": 4415,
+     "SE": 3022,
+     "S": 3641,
+     "SW": 2392,
+     "W": 126,
+     "NW": 81
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -2.8283,
+     47.6151
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Le port",
+     "distance_m": 6,
+     "same_name": false
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-logeo",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.846,
+     47.54723
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Golfe du Morbihan",
+    "spot_id": "fr-bzh-logeo",
+    "name": "Port du Logeo (Sarzeau)",
+    "local_name": "Le Logeo",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/node/10281124333"
+    ],
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "fetch_m": {
+     "N": 4748,
+     "NE": 5982,
+     "E": 1740,
+     "SE": 785,
+     "S": 89,
+     "SW": 105,
+     "W": 1300,
+     "NW": 4468
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -2.846,
+     47.54814
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Bureau Du Port du Logeo",
+     "distance_m": 346,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-kerners",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.88549,
+     47.56801
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Golfe du Morbihan",
+    "spot_id": "fr-bzh-kerners",
+    "name": "Anse de Kerners (Arzon)",
+    "local_name": "Kerners",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://www.openstreetmap.org/way/636575501"
+    ],
+    "wind_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 3788,
+     "NE": 5402,
+     "E": 2075,
+     "SE": 4694,
+     "S": 897,
+     "SW": 1525,
+     "W": 106,
+     "NW": 110
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "",
+     "distance_m": 1,
+     "same_name": false
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-port-aux-moines",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.83298,
+     47.49216
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Morbihan",
+    "spot_id": "fr-bzh-port-aux-moines",
+    "name": "Port-aux-Moines (Saint-Gildas-de-Rhuys)",
+    "local_name": "Port-aux-Moines",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/501286168"
+    ],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "exposed",
+     "S": "exposed",
+     "SW": "exposed",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 108,
+     "NE": 230,
+     "E": 707,
+     "SE": 10000,
+     "S": 10000,
+     "SW": 10000,
+     "W": 10000,
+     "NW": 101
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "fetch_origin": [
+     -2.83298,
+     47.49171
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port-aux-Moines",
+     "distance_m": 5,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-trehiguier",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.43546,
+     47.49755
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Morbihan",
+    "spot_id": "fr-bzh-trehiguier",
+    "name": "Port de Tréhiguier (Pénestin)",
+    "local_name": "Tréhiguier",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "approx",
+    "sources": [
+     "https://www.openstreetmap.org/node/5961894010"
+    ],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "exposed",
+     "NW": "protected"
+    },
+    "fetch_m": {
+     "N": 197,
+     "NE": 654,
+     "E": 2328,
+     "SE": 1197,
+     "S": 424,
+     "SW": 843,
+     "W": 10000,
+     "NW": 269
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "",
+     "distance_m": 6,
+     "same_name": false
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-foleux",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.28421,
+     47.57624
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Morbihan",
+    "spot_id": "fr-bzh-foleux",
+    "name": "Port de Foleux (Vilaine)",
+    "local_name": "Foleux",
+    "entity_level": "spot",
+    "type": "marina",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/248032511"
+    ],
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Capitainerie du port de Foleux",
+     "distance_m": 5,
+     "same_name": true
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-bzh-toul-ru",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.48148,
+     47.41384
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "brittany",
+    "island": "Loire-Atlantique nord",
+    "spot_id": "fr-bzh-toul-ru",
+    "name": "Mouillage du Toul-Ru (Quimiac, Mesquer)",
+    "local_name": "Toul-Ru",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "coordinate_precision": "verified_area",
+    "sources": [
+     "https://www.openstreetmap.org/way/121203564"
+    ],
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "exposed",
+     "NW": "exposed"
+    },
+    "fetch_m": {
+     "N": 10000,
+     "NE": 4178,
+     "E": 502,
+     "SE": 323,
+     "S": 220,
+     "SW": 221,
+     "W": 10000,
+     "NW": 10000
+    },
+    "wind_protection_basis": "computed_fetch_osm_coastline_high_water",
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "osm_match": {
+     "name": "Port du Toul-ru",
+     "distance_m": 5,
+     "same_name": true
+    }
+   }
+  }
+ ]
+}
