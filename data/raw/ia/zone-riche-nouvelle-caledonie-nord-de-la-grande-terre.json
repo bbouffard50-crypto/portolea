@@ -1,0 +1,128 @@
+{
+ "empreinte": "0b42a69393c59a471f57c6261ba9c6ec16174b7a",
+ "date": "2026-12-18",
+ "dossier": {
+  "zone": "Nord de la Grande Terre",
+  "niveau": "région",
+  "pays": "Nouvelle-Calédonie",
+  "dans": "Nouvelle-Calédonie",
+  "escales": [
+   "Darse de Poindimié (port ou marina)",
+   "Marina de Hienghène (port ou marina)",
+   "Marina de Pandop (port ou marina)",
+   "Marina de Touho (port ou marina)"
+  ],
+  "guide": [],
+  "faits_ports": {}
+ },
+ "reponse": {
+  "nom_article": "le nord de la Grande Terre",
+  "description": [
+   "Le nord de la Grande Terre, entièrement en Province Nord, a deux visages. La côte est, au vent, est haute et verte : la chaîne centrale y tombe presque dans la mer, avec le mont Panié, point culminant de l’île, des cascades et des vallées où vivent de nombreuses tribus kanak. La côte ouest, sous le vent, est plus sèche et plus plate, faite de savanes à niaoulis, de mangroves et d’anciens sites miniers autour de Koumac. Les villages sont petits et espacés, loin de l’animation de Nouméa. On y vient pour le paysage, la culture kanak et un lagon peu fréquenté.",
+   "Sur la côte est, un lagon étroit court entre le rivage et le récif barrière, avec une suite de baies et d’embouchures de rivières. Poindimié, Touho et Hienghène sont les seules escales équipées : de petits ports municipaux, utiles pour l’eau et les courses, avec peu de places pour les visiteurs. Hienghène est la plus spectaculaire, avec ses rochers calcaires dressés dans la baie et sa marina sur la rivière. À l’ouest, la marina de Pandop, à Koumac, est le point d’appui avant le Grand Lagon Nord, vaste, ouvert et presque désert, inscrit avec la zone côtière nord-est au patrimoine mondial de l’UNESCO depuis 2008.",
+   "L’alizé de sud-est souffle la plus grande partie de l’année. Sur la côte est, il entre de face par les passes et lève un clapot court dans le lagon, mais les baies offrent des abris corrects. Le lagon est semé de pâtés de corail : naviguez de jour, soleil haut et dans le dos, avec la carte marine à jour. Les ressources sont rares entre deux villages : faites le plein d’eau, de gazole et de vivres avant de partir. Les formalités d’entrée ne se font qu’à Nouméa, ce qui oblige à découvrir le nord après un passage par le sud."
+  ],
+  "arriver": [
+   [
+    "Formalités d’entrée",
+    "La clearance se fait uniquement au bureau de douane de Nouméa-Port, à Nouville, à l’arrivée de l’étranger comme au départ. Hissez le pavillon jaune dès l’entrée dans les eaux territoriales et gardez-le jusqu’à la fin des formalités ; ne vous arrêtez pas dans le nord avant. Remplissez la fiche d’arrivée biosécurité : produits frais et déchets organiques restent à bord jusqu’au contrôle. Un voilier privé étranger peut rester jusqu’à 12 mois en admission temporaire. Pandop, à Koumac, n’est pas un port douanier."
+   ],
+   [
+    "Pandop (Koumac)",
+    "Seule marina de la côte ouest du nord, gérée par une capitainerie communale, avec pontons, cale de mise à l’eau et poste de carburant. L’entrée est partagée avec le port de commerce et elle est étroite : appelez la capitainerie avant d’entrer et vérifiez que le carburant est disponible, la pompe ayant déjà été arrêtée pour travaux. C’est l’escale logique pour partir vers le Grand Lagon Nord et les Belep."
+   ],
+   [
+    "Côte est : Hienghène, Touho, Poindimié",
+    "À Hienghène, la marina est sur la rivière, sur la rive du village, et elle est gérée par l’office du tourisme : demandez une place avant d’arriver. À Touho, le petit port n’a qu’un ponton et les places sont attribuées par abonnement : mouillez dans la baie, bien abritée, et allez voir en annexe. À Poindimié, la darse est petite et sert surtout aux bateaux locaux. Dans les trois cas, comptez sur peu de places pour les visiteurs."
+   ],
+   [
+    "Lagon et récifs",
+    "Le lagon de la côte est est étroit, et les passes du récif barrière sont exposées à la houle d’est quand l’alizé est fort. Les pâtés de corail sont nombreux et pas tous cartographiés : entrez et naviguez de jour, avec une veille à l’avant. Le lagon nord est classé au patrimoine mondial ; la pêche est réglementée par la Province Nord, et les gardes nature de la côte est couvrent Hienghène, Touho et Poindimié."
+   ],
+   [
+    "Secours en mer",
+    "Le centre de secours en mer de Nouvelle-Calédonie (COSS NC, ex-MRCC Nouméa) répond sur le canal 16 de la VHF et au numéro 16, gratuit depuis un fixe ou un portable. Dans le nord, la couverture VHF est irrégulière derrière les reliefs : prévoyez un autre moyen d’alerte."
+   ]
+  ],
+  "histoire": [
+   [
+    "Vers 1000 av. J.-C.",
+    "Des navigateurs austronésiens de la culture Lapita, dont le nom vient d’un site de la côte ouest de la Province Nord, peuplent la Grande Terre."
+   ],
+   [
+    "1774",
+    "James Cook mouille à Balade, sur la côte nord-est, et donne à l’île le nom de Nouvelle-Calédonie."
+   ],
+   [
+    "1843",
+    "Les premiers missionnaires catholiques français débarquent à Balade."
+   ],
+   [
+    "1853",
+    "Le 24 septembre, le contre-amiral Febvrier-Despointes prend possession de la Nouvelle-Calédonie à Balade au nom de la France."
+   ],
+   [
+    "1984",
+    "Le 5 décembre, dix Kanak de la tribu de Tiendanite sont tués dans une embuscade près de Hienghène, pendant les Événements."
+   ],
+   [
+    "2008",
+    "Les lagons de Nouvelle-Calédonie, dont le Grand Lagon Nord et la zone côtière nord-est, sont inscrits au patrimoine mondial de l’UNESCO."
+   ]
+  ],
+  "evenements": [],
+  "saisons": [
+   {
+    "mois": [
+     11,
+     12,
+     1,
+     2,
+     3,
+     4
+    ],
+    "nom": "Saison chaude et cyclonique",
+    "texte": "Chaleur, humidité et fortes pluies sur la côte est ; les cyclones sont les plus fréquents de janvier à mars. Les abris sont rares dans le nord : suivez les bulletins de Météo-France Nouvelle-Calédonie et prévoyez un repli.",
+    "risque": true
+   },
+   {
+    "mois": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "nom": "Saison fraîche",
+    "texte": "Plus sec, ciel plus dégagé et alizé régulier, souvent frais ; le passage d’un front peut apporter un bref coup de vent d’ouest qui rend la côte ouest inconfortable."
+   },
+   {
+    "mois": [
+     9,
+     10
+    ],
+    "nom": "Intersaison",
+    "texte": "Alizé modéré, mer plus calme et peu de pluie : la meilleure période pour remonter la côte est et explorer le Grand Lagon Nord."
+   }
+  ],
+  "sources": [
+   "https://douane.gouv.nc/particuliers/formalites-douanieres-pour-les-navires-de-plaisance",
+   "https://davar.gouv.nc/importations-exportations-importations/particuliers-voyageurs-plaisanciers",
+   "https://www.lnc.nc/article/mer-lagon/pandop-deviendra-t-il-un-port-douanier",
+   "https://www.lnc.nc/article/mer-lagon/hienghene-une-marina-ouverte-sur-la-riviere",
+   "https://www.lnc.nc/article/nord/touho/ca-bouchonne-sur-le-lagon",
+   "https://www.lnc.nc/article/nord/koumac/le-carburant-fait-une-pause",
+   "https://dam.gouv.nc/sites/default/files/atoms/files/web_-_guide_securite_en_mer_2024.pdf",
+   "https://www.nouvelle-caledonie.gouv.fr/index.php/contenu/telechargement/10844/94516/file/20230425+-+DP+-+MRCC+devient+le+COSS+et+bilan+2022.pdf",
+   "https://whc.unesco.org/fr/list/1115/documents/",
+   "https://www.herodote.net/24_septembre_1853-evenement-18530924.php",
+   "https://www.newcaledonia.travel/destination/east-coast/hienghene-hen-and-rock-formations/",
+   "https://meteo.nc/fr/cyclones/saisons-cycloniques-passees",
+   "https://www.province-nord.nc/sites/default/files/agenda-marees-2026-province-nord.pdf"
+  ],
+  "_tours": 24,
+  "_cout_usd": 0.6570111,
+  "_faux": []
+ },
+ "verifie": true
+}

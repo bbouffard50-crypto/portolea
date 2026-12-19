@@ -1,0 +1,164 @@
+{
+ "empreinte": "caabf682bb4f7e8cccabac0cfad3c093ada2b533",
+ "date": "2026-12-18",
+ "dossier": {
+  "zone": "Dublin",
+  "niveau": "région",
+  "pays": "Irlande",
+  "dans": "Irlande",
+  "escales": [
+   "Dún Laoghaire (port ou marina)",
+   "Malahide Marina Centre (port ou marina)"
+  ],
+  "guide": [],
+  "faits_ports": {
+   "Dún Laoghaire": {
+    "houle_de": "SE",
+    "svc_gazole": "sur_place",
+    "svc_supermarche": "sur_place",
+    "svc_restaurant": "sur_place",
+    "svc_mecanique": "sur_place",
+    "nature": "marina",
+    "places": "800",
+    "svc_eau_quai": "sur_place",
+    "svc_electricite_quai": "sur_place",
+    "assechement": "non",
+    "acces_maree": "non",
+    "acces_detail": "Marina accessible à toute heure de marée, au moins 4 m à basse mer de vives-eaux."
+   },
+   "Malahide Marina Centre": {
+    "places": "350"
+   }
+  }
+ },
+ "reponse": {
+  "nom_article": "Dublin et sa baie",
+  "description": [
+   "Dublin occupe le fond d’une large baie ouverte à l’est sur la mer d’Irlande, à mi-chemin de la côte orientale de l’île. Deux caps la ferment : au nord la presqu’île de Howth, colline de bruyère tombant en falaises, au sud la pointe de Dalkey, avec son îlot et ses villas sur la pente. Entre les deux, le port de commerce de la capitale, ses ferries et ses pétroliers occupent l’embouchure de la Liffey. C’est une côte urbaine, desservie par le train de banlieue d’un bout à l’autre, ce qui distingue Dublin des rivages plus isolés du Wicklow au sud ou du Fingal au nord.",
+   "La plaisance s’organise autour de trois pôles très différents. Au sud, Dún Laoghaire est un grand avant-port en granit, accessible par tous les temps, qui abrite une marina, plusieurs clubs centenaires et la plus forte concentration de régates du pays ; c’est l’escale la plus simple. Au nord, Howth est un port de pêche actif dont le bassin abrite la marina d’un club, au pied de la colline. Plus au nord encore, Malahide se trouve au fond d’un estuaire sableux : plus calme, mais dépendant de la marée. Au large de Howth, Ireland’s Eye et Lambay sont des îles d’oiseaux marins que l’on contourne à la journée.",
+   "Les vents dominants viennent du sud-ouest et de l’ouest : la baie est alors plate près de la côte et le vent souffle de terre. Le temps se gâte par vent d’est. La mer devient courte et creuse dans la baie, la barre de Malahide se lève et l’entrée de Dún Laoghaire est plus agitée. Le marnage dépasse 3 m en vives-eaux. Le courant forcit au large de Howth et dans le Dalkey Sound, et les bancs du Kish et du Burford barrent le large. La traversée du chenal de Dublin Port, très fréquenté, est le piège principal : on veille la VHF 12 et on coupe le chenal à angle droit."
+  ],
+  "arriver": [
+   [
+    "Formalités",
+    "L’Irlande est dans l’Union européenne mais pas dans l’espace Schengen. Un bateau qui arrive d’un pays hors UE, Royaume-Uni compris, doit signaler son arrivée à l’administration fiscale et douanière (Revenue). Une déclaration faite via SafeSeas Ireland vaut signalement. Sinon, on remplit le formulaire de déclaration d’entrée du navire et on le transmet par la messagerie de Revenue ou par courriel au service des provisions de bord. Un bateau immatriculé hors UE, appartenant à une personne établie hors UE, peut bénéficier de l’admission temporaire sans droits ni TVA. Secours en mer : garde-côtes irlandais en VHF 16, ou 112 ou 999 au téléphone."
+   ],
+   [
+    "Dublin Port et la baie",
+    "Dans les limites du port, veillez en permanence la VHF 12, le canal de VTS Dublin, et appelez-le avant d’entrer dans le chenal, de le longer ou de le quitter. On coupe le chenal à angle droit, au plus vite, sans gêner un navire tenu par son tirant d’eau. Entre le phare de Poolbeg et la bouée no 14, l’autorisation de VTS est obligatoire, on reste au sud du chenal et on navigue au moteur : il est interdit de naviguer à la voile dans le chenal. Évitez la bouée Dublin Bay à moins d’un demi-mille. Les navires de commerce y manœuvrent souvent entre 8 et 15 nœuds."
+   ],
+   [
+    "Dún Laoghaire",
+    "Marina accessible à toute heure de marée. Veille permanente sur les VHF 37, 80 et 16 ; écoutez aussi la VHF 14, canal de travail du port, où se coordonnent les mouvements des navires. Hors du port, VTS Dublin suit le trafic en VHF 12. Vitesse limitée à 8 nœuds dans le port et ses approches, à 4 nœuds et sans sillage dans la marina et près des clubs. Les navires de commerce et les paquebots qui débarquent leurs passagers en vedettes ont la priorité. Gazole, essence et lubrifiants à la station de la marina, servis seulement de jour. Eau et électricité aux bornes de chaque place (carte d’électricité à acheter) ; douches gratuites ouvertes jour et nuit."
+   ],
+   [
+    "Howth",
+    "Marina du Howth Yacht Club, dans le port de pêche. Appelez le club en VHF 37 à l’approche : il vous attribue une place. Après 21 h 30, amarrez-vous sur une place visiteurs, en bout de ponton au nord, puis passez au bureau de la marina. Vitesse limitée à 4 nœuds dans le port et la marina. Les week-ends de grandes régates, la marina est souvent pleine : réservez. Au large, Ireland’s Eye et Lambay sont des zones de protection spéciale pour les oiseaux marins : restez à distance des falaises pendant la nidification, au printemps et en été."
+   ],
+   [
+    "Malahide",
+    "Marina au fond de l’estuaire, accessible seulement avec la marée. La barre de sable se déplace avec les tempêtes, et les bouées du chenal sont déplacées en conséquence : ne vous fiez pas à une carte ancienne. Si vous ne connaissez pas l’endroit, entrez de jour, à mi-marée montante ; avec un tirant d’eau moyen ou fort, appelez la marina avant. Le courant traverse vivement les pontons : manœuvrez près de l’étale. Par vent d’est et jusant, l’entrée devient dangereuse. On y trouve du carburant et un service mécanique."
+   ]
+  ],
+  "histoire": [
+   [
+    "841",
+    "Des Vikings établissent un camp fortifié pour leurs bateaux sur la Liffey : c’est l’origine de la ville de Dublin."
+   ],
+   [
+    "1817",
+    "Début de la construction du port de Dún Laoghaire, dont les deux jetées en granit sont achevées en 1842."
+   ],
+   [
+    "1834",
+    "Ouverture de la ligne entre Dublin et Kingstown, le nom de Dún Laoghaire à l’époque : c’est le premier chemin de fer d’Irlande."
+   ],
+   [
+    "1918",
+    "Le 10 octobre, le paquebot RMS Leinster, parti de Kingstown pour Holyhead, est torpillé par un sous-marin allemand ; plus de 500 personnes meurent."
+   ],
+   [
+    "1920",
+    "Kingstown reprend son nom irlandais, Dún Laoghaire."
+   ],
+   [
+    "2015",
+    "L’UNESCO étend à toute la baie de Dublin la réserve de biosphère créée en 1981 autour de North Bull Island."
+   ]
+  ],
+  "evenements": [
+   {
+    "mois": [
+     3
+    ],
+    "nom": "Saint-Patrick",
+    "texte": "Le 17 mars, fête nationale, est un jour férié : un grand défilé traverse le centre de Dublin, au cœur d’un festival de plusieurs jours."
+   },
+   {
+    "mois": [
+     6
+    ],
+    "nom": "Bloomsday",
+    "texte": "Le 16 juin, on refait en costume le parcours de l’Ulysse de Joyce, de la tour Martello de Sandycove aux pubs du centre."
+   }
+  ],
+  "saisons": [
+   {
+    "mois": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "nom": "Saison de navigation",
+    "texte": "Les jours sont longs et les vents d’ouest et de sud-ouest sont modérés : c’est la meilleure période. Les régates de club occupent la baie en soirée et le week-end, et les marinas sont pleines lors des grandes épreuves."
+   },
+   {
+    "mois": [
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ],
+    "nom": "Coups de vent d’hiver",
+    "texte": "Les dépressions atlantiques se suivent, avec des coups de vent fréquents et une mer dure dans la baie dès que le vent passe à l’est. Peu de visiteurs naviguent alors : restez à quai.",
+    "risque": true
+   },
+   {
+    "mois": [
+     4
+    ],
+    "nom": "Printemps",
+    "texte": "Les épisodes de vent d’est sont fréquents, et l’eau reste froide. Les îles d’oiseaux entrent en période de nidification."
+   }
+  ],
+  "sources": [
+   "https://www.revenue.ie/en/customs/businesses/rules-reporting-aviation-marine/customs-reporting/index.aspx",
+   "https://www.revenue.ie/en/customs/individuals/boats-aircraft/index.aspx",
+   "https://www.dlmarina.com/",
+   "https://www.dlmarina.com/services/",
+   "https://www.malahidemarina.ie/",
+   "https://www.dublinport.ie/information-centre/guide-port-entry/",
+   "https://www.dublinport.ie/wp-content/uploads/2025/12/03-2026-VTS.pdf",
+   "https://dlrcoco.ie/sites/dlrcoco/files/2025-01/NtoM%2005%20of%202025%20-%20Small%20Craft%20-%20Various%20Regulations%20and%20Restrictions.pdf",
+   "https://dlrcoco.ie/sites/default/files/2023-05/NtoM%2004-2023%20-%20VHF%20Reporting%20and%20Sound%20Signals.pdf",
+   "https://www.dbsc.ie/wp-content/uploads/2023/01/NtoM-02-of-2023-DL-Standard-Operating-Procedures.pdf",
+   "https://hyc.ie/marina-map-and-information",
+   "https://www.dlrcoco.ie/dun-laoghaire-harbour/harbour-history/east-pier-background",
+   "https://dlrcoco.ie/dun-laoghaire-harbour/harbour-heritage",
+   "https://en.wikipedia.org/wiki/D%C3%BAn_Laoghaire",
+   "https://www.gov.ie/en/department-of-transport/organisation-information/irish-coast-guard-contact-information/",
+   "https://www.gov.ie/en/publication/70fece-what-to-do-in-an-emergency",
+   "https://www.npws.ie/sites/default/files/protected-sites/conservation_objectives/CO004117.pdf",
+   "https://datazone.birdlife.org/site/factsheet/lambay-island-iba-ireland",
+   "https://www.irishtimes.com/life-style/people/2026/08/01/a-look-at-dublin-bays-completely-unique-biosphere/"
+  ],
+  "_tours": 25,
+  "_cout_usd": 0.6625350999999999,
+  "_faux": []
+ },
+ "verifie": true
+}

@@ -1,45 +1,107 @@
 {
-  "_note": "Rédigé par l'agent (D059, 2026-12-17, sonnet) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/Dún_Laoghaire, https://www.visitmyharbour.com/harbour/dun-laoghaire/, https://afloat.ie/port-news/dublin-bay-news/dun-laoghaire-marina, https://www.dlrcoco.ie/dun-laoghaire-harbour/harbour-information/who-uses-dun-laoghaire-harbour. Vérifié par un second agent, publié sans relecture (D057). Faits vérifiés sur le web le 2026-12-18 (etl/verifier_faits.py).",
-  "nom_article": "le comté de Dublin",
-  "description": [
-    "Le comté de Dublin occupe la façade orientale de l’Irlande, sur la mer d’Irlande. La capitale en forme le cœur, avec la baie de Dublin ouverte entre la presqu’île de Howth au nord et la pointe de Dalkey au sud. La côte alterne villes balnéaires, falaises basses, plages et petits ports de pêche. On y vient pour la ville, ses musées, ses pubs et ses promenades littorales accessibles en train.",
-    "Pour un voilier, l’escale de référence est Dún Laoghaire, sur la rive sud de la baie. Son grand port artificiel, protégé par deux longues jetées de pierre, s’aborde de jour comme de nuit. La marina, la plus grande du pays, offre environ 820 places et reçoit des unités de 6 à 46 mètres (déplacement maximal 240 tonnes). Le carburant, l’eau et l’électricité sont à disposition, et un chantier avec grue travaille sur place.",
-    "Plusieurs clubs nautiques historiques bordent le port, dont certains disposent de pontons réservés aux visiteurs. À terre, la gare est juste devant la marina et dessert le centre de Dublin. Commerces, restaurants et avitaillement se trouvent à quelques minutes à pied."
+ "_note": "Rédigé par l'agent (D059, page complète, 2026-12-18, opus, vérifié par sonnet) d'après les fiches des escales et le web : https://www.revenue.ie/en/customs/businesses/rules-reporting-aviation-marine/customs-reporting/index.aspx, https://www.revenue.ie/en/customs/individuals/boats-aircraft/index.aspx, https://www.dlmarina.com/, https://www.dlmarina.com/services/, https://www.malahidemarina.ie/, https://www.dublinport.ie/information-centre/guide-port-entry/, https://www.dublinport.ie/wp-content/uploads/2025/12/03-2026-VTS.pdf, https://dlrcoco.ie/sites/dlrcoco/files/2025-01/NtoM%2005%20of%202025%20-%20Small%20Craft%20-%20Various%20Regulations%20and%20Restrictions.pdf. Publié sans relecture (D057).",
+ "nom_article": "Dublin et sa baie",
+ "arriver": [
+  [
+   "Formalités",
+   "L’Irlande est dans l’Union européenne mais pas dans l’espace Schengen. Un bateau qui arrive d’un pays hors UE, Royaume-Uni compris, doit signaler son arrivée à l’administration fiscale et douanière (Revenue). Une déclaration faite via SafeSeas Ireland vaut signalement. Sinon, on remplit le formulaire de déclaration d’entrée du navire et on le transmet par la messagerie de Revenue ou par courriel au service des provisions de bord. Un bateau immatriculé hors UE, appartenant à une personne établie hors UE, peut bénéficier de l’admission temporaire sans droits ni TVA. Secours en mer : garde-côtes irlandais en VHF 16, ou 112 ou 999 au téléphone."
   ],
-  "arriver": [
-    [
-      "Entrée et formalités",
-      "Dún Laoghaire est le port d’escale principal du comté. Pour les formalités d’entrée en Irlande, renseignez-vous à la capitainerie. Contactez la marina avant d’arriver pour la disponibilité des places."
-    ],
-    [
-      "Marina et clubs",
-      "La marina est ouverte jour et nuit, pour des tirants d’eau jusqu’à 4 m. Les pontons détachés derrière la jetée ouest ne sont pas pour les visiteurs. Le Royal St George Yacht Club peut accueillir quelques visiteurs."
-    ],
-    [
-      "Services",
-      "Carburant, eau et électricité à la marina. Petit chantier avec grue de levage. Train et bus pour Dublin devant la marina."
-    ]
+  [
+   "Dublin Port et la baie",
+   "Dans les limites du port, veillez en permanence la VHF 12, le canal de VTS Dublin, et appelez-le avant d’entrer dans le chenal, de le longer ou de le quitter. On coupe le chenal à angle droit, au plus vite, sans gêner un navire tenu par son tirant d’eau. Entre le phare de Poolbeg et la bouée no 14, l’autorisation de VTS est obligatoire, on reste au sud du chenal et on navigue au moteur : il est interdit de naviguer à la voile dans le chenal. Évitez la bouée Dublin Bay à moins d’un demi-mille. Les navires de commerce y manœuvrent souvent entre 8 et 15 nœuds."
   ],
-  "histoire": [
-    [
-      "1807",
-      "Le naufrage de deux navires de troupes, avec plus de 400 morts, décide la construction d’un port de refuge à Dún Laoghaire."
-    ],
-    [
-      "1817-1859",
-      "Les deux jetées du port sont bâties en quarante-deux ans."
-    ],
-    [
-      "1821",
-      "Le port prend le nom de Kingstown, à l’occasion de la visite de George IV. Le nom irlandais est rétabli en 1920."
-    ],
-    [
-      "2001",
-      "La marina de Dún Laoghaire ouvre."
-    ],
-    [
-      "2014",
-      "La dernière traversée de ferry entre Dún Laoghaire et Holyhead a lieu le 9 septembre ; la liaison ne reprend pas."
-    ]
+  [
+   "Dún Laoghaire",
+   "Marina accessible à toute heure de marée. Veille permanente sur les VHF 37, 80 et 16 ; écoutez aussi la VHF 14, canal de travail du port, où se coordonnent les mouvements des navires. Hors du port, VTS Dublin suit le trafic en VHF 12. Vitesse limitée à 8 nœuds dans le port et ses approches, à 4 nœuds et sans sillage dans la marina et près des clubs. Les navires de commerce et les paquebots qui débarquent leurs passagers en vedettes ont la priorité. Gazole, essence et lubrifiants à la station de la marina, servis seulement de jour. Eau et électricité aux bornes de chaque place (carte d’électricité à acheter) ; douches gratuites ouvertes jour et nuit."
+  ],
+  [
+   "Howth",
+   "Marina du Howth Yacht Club, dans le port de pêche. Appelez le club en VHF 37 à l’approche : il vous attribue une place. Après 21 h 30, amarrez-vous sur une place visiteurs, en bout de ponton au nord, puis passez au bureau de la marina. Vitesse limitée à 4 nœuds dans le port et la marina. Les week-ends de grandes régates, la marina est souvent pleine : réservez. Au large, Ireland’s Eye et Lambay sont des zones de protection spéciale pour les oiseaux marins : restez à distance des falaises pendant la nidification, au printemps et en été."
+  ],
+  [
+   "Malahide",
+   "Marina au fond de l’estuaire, accessible seulement avec la marée. La barre de sable se déplace avec les tempêtes, et les bouées du chenal sont déplacées en conséquence : ne vous fiez pas à une carte ancienne. Si vous ne connaissez pas l’endroit, entrez de jour, à mi-marée montante ; avec un tirant d’eau moyen ou fort, appelez la marina avant. Le courant traverse vivement les pontons : manœuvrez près de l’étale. Par vent d’est et jusant, l’entrée devient dangereuse. On y trouve du carburant et un service mécanique."
   ]
+ ],
+ "description": [
+  "Dublin occupe le fond d’une large baie ouverte à l’est sur la mer d’Irlande, à mi-chemin de la côte orientale de l’île. Deux caps la ferment : au nord la presqu’île de Howth, colline de bruyère tombant en falaises, au sud la pointe de Dalkey, avec son îlot et ses villas sur la pente. Entre les deux, le port de commerce de la capitale, ses ferries et ses pétroliers occupent l’embouchure de la Liffey. C’est une côte urbaine, desservie par le train de banlieue d’un bout à l’autre, ce qui distingue Dublin des rivages plus isolés du Wicklow au sud ou du Fingal au nord.",
+  "La plaisance s’organise autour de trois pôles très différents. Au sud, Dún Laoghaire est un grand avant-port en granit, accessible par tous les temps, qui abrite une marina, plusieurs clubs centenaires et la plus forte concentration de régates du pays ; c’est l’escale la plus simple. Au nord, Howth est un port de pêche actif dont le bassin abrite la marina d’un club, au pied de la colline. Plus au nord encore, Malahide se trouve au fond d’un estuaire sableux : plus calme, mais dépendant de la marée. Au large de Howth, Ireland’s Eye et Lambay sont des îles d’oiseaux marins que l’on contourne à la journée.",
+  "Les vents dominants viennent du sud-ouest et de l’ouest : la baie est alors plate près de la côte et le vent souffle de terre. Le temps se gâte par vent d’est. La mer devient courte et creuse dans la baie, la barre de Malahide se lève et l’entrée de Dún Laoghaire est plus agitée. Le marnage dépasse 3 m en vives-eaux. Le courant forcit au large de Howth et dans le Dalkey Sound, et les bancs du Kish et du Burford barrent le large. La traversée du chenal de Dublin Port, très fréquenté, est le piège principal : on veille la VHF 12 et on coupe le chenal à angle droit."
+ ],
+ "histoire": [
+  [
+   "841",
+   "Des Vikings établissent un camp fortifié pour leurs bateaux sur la Liffey : c’est l’origine de la ville de Dublin."
+  ],
+  [
+   "1817",
+   "Début de la construction du port de Dún Laoghaire, dont les deux jetées en granit sont achevées en 1842."
+  ],
+  [
+   "1834",
+   "Ouverture de la ligne entre Dublin et Kingstown, le nom de Dún Laoghaire à l’époque : c’est le premier chemin de fer d’Irlande."
+  ],
+  [
+   "1918",
+   "Le 10 octobre, le paquebot RMS Leinster, parti de Kingstown pour Holyhead, est torpillé par un sous-marin allemand ; plus de 500 personnes meurent."
+  ],
+  [
+   "1920",
+   "Kingstown reprend son nom irlandais, Dún Laoghaire."
+  ],
+  [
+   "2015",
+   "L’UNESCO étend à toute la baie de Dublin la réserve de biosphère créée en 1981 autour de North Bull Island."
+  ]
+ ],
+ "evenements": [
+  {
+   "mois": [
+    3
+   ],
+   "nom": "Saint-Patrick",
+   "texte": "Le 17 mars, fête nationale, est un jour férié : un grand défilé traverse le centre de Dublin, au cœur d’un festival de plusieurs jours."
+  },
+  {
+   "mois": [
+    6
+   ],
+   "nom": "Bloomsday",
+   "texte": "Le 16 juin, on refait en costume le parcours de l’Ulysse de Joyce, de la tour Martello de Sandycove aux pubs du centre."
+  }
+ ],
+ "evenements_note": "Dates fixées chaque année par les organisateurs : vérifiez-les avant de prévoir votre escale.",
+ "saisons": [
+  {
+   "mois": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "nom": "Saison de navigation",
+   "texte": "Les jours sont longs et les vents d’ouest et de sud-ouest sont modérés : c’est la meilleure période. Les régates de club occupent la baie en soirée et le week-end, et les marinas sont pleines lors des grandes épreuves."
+  },
+  {
+   "mois": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "nom": "Coups de vent d’hiver",
+   "texte": "Les dépressions atlantiques se suivent, avec des coups de vent fréquents et une mer dure dans la baie dès que le vent passe à l’est. Peu de visiteurs naviguent alors : restez à quai.",
+   "risque": true
+  },
+  {
+   "mois": [
+    4
+   ],
+   "nom": "Printemps",
+   "texte": "Les épisodes de vent d’est sont fréquents, et l’eau reste froide. Les îles d’oiseaux entrent en période de nidification."
+  }
+ ]
 }

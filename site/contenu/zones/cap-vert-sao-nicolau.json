@@ -1,0 +1,92 @@
+{
+ "_note": "Rédigé par l'agent (D059, page complète, 2026-12-18, opus, vérifié par sonnet) d'après les fiches des escales et le web : https://en.wikipedia.org/wiki/São_Nicolau,_Cape_Verde, https://www.yacht.de/en/travel-and-charter/worldwide/atlantic-cape-verde-sao-nicolau-the-island-of-two-sides/, https://visita-caboverde.com/islands-cabo-verde/sao-nicolau/. Publié sans relecture (D057).",
+ "nom_article": "São Nicolau",
+ "arriver": [
+  [
+   "Formalités",
+   "Au Cap-Vert, on se présente à la Polícia Marítima à chaque arrivée dans une nouvelle île et avant d’en repartir. À São Nicolau, la démarche se fait à Tarrafal : allez au bureau dès l’arrivée, avec les papiers du bateau, les passeports et la clearance de l’île précédente. Pour la première entrée dans le pays, faites les formalités complètes de douane et d’immigration avant de venir, par exemple à Mindelo ou à Palmeira (Sal)."
+  ],
+  [
+   "Tarrafal",
+   "C’est le port principal de l’île : quai des ferries et port de pêche, mais ni marina ni pontons pour les plaisanciers. Mouillez dans la baie sur sable noir, à environ 5 à 10 m, à distance du chenal des ferries. Au sud, la houle fait rouler. Au nord, le fond est rocheux et l’ancre tient mal. On débarque en annexe dans le port de pêche. L’eau et le gasoil se trouvent par arrangement local, au jerrican : ne comptez pas dessus et partez pleins."
+  ],
+  [
+   "Rafales et débarquement",
+   "Par alizé de nord-est soutenu, des rafales descendent des ravines du Monte Gordo sur la baie de Tarrafal, bien plus fortes que le vent au large. Prévoyez de la chaîne, une alarme de mouillage et un équipier à bord si le vent forcit. Ces jours-là, l’aller-retour en annexe peut devenir impossible."
+  ],
+  [
+   "Autres mouillages",
+   "Preguiça, l’ancien port au sud de Ribeira Brava, est exposé et ne convient que par temps calme. Carriçal, au sud-est, est protégé du nord-est. Mouillez plutôt à l’entrée de la baie qu’au fond. Il n’y a aucun service sur place. N’allez dans ces deux mouillages que de jour, et revenez à Tarrafal pour les formalités."
+  ]
+ ],
+ "description": [
+  "São Nicolau est une île des Barlavento, le groupe nord du Cap-Vert, entre Santa Luzia et São Vicente à l’ouest et Sal à l’est. Elle est longue et étroite. À l’ouest, un massif volcanique monte jusqu’au Monte Gordo, à 1 312 m. La partie orientale est un long bras de collines plus basses et plus sèches. Les hauteurs accrochent les nuages : on y cultive bananes, canne et café, alors que les côtes restent arides. La capitale, Ribeira Brava, est construite à l’intérieur, au fond d’une vallée, loin de la mer. L’île est moins visitée que Sal ou São Vicente et n’a pas de marina.",
+  "On navigue ici surtout autour de Tarrafal, sur la côte ouest, au pied du Monte Gordo. C’est le port principal : port de pêche thonière et terminal des ferries vers Mindelo et Praia. Les voiliers mouillent dans la baie, sur sable noir. Ailleurs, les abris sont rares. Preguiça, l’ancien port, au sud de Ribeira Brava, est plus exposé. Au sud-est, la baie de Carriçal, devant un petit village isolé, est protégée du nord-est, mais on mouille plutôt à son entrée. À terre, prenez un taxi collectif depuis Tarrafal pour monter à Ribeira Brava et marcher dans le parc naturel du Monte Gordo.",
+  "L’alizé souffle du nord-est et passe par-dessus le relief. À Tarrafal, il descend des ravines en rafales violentes, qui peuvent empêcher d’aller à terre en annexe. Dans la baie, l’emplacement compte. Trop au sud, la houle fait rouler le bateau. Trop au nord, le fond devient rocheux et l’ancre tient mal. Cherchez le sable entre 5 et 10 m environ. Les canaux entre les îles accélèrent le vent et creusent la mer. Partez tôt le matin, avec des ris pris d’avance. Prévoyez assez de gasoil et de vivres au départ de Mindelo."
+ ],
+ "histoire": [
+  [
+   "1461–1462",
+   "Des navigateurs portugais découvrent l’île ; on la dit nommée d’après saint Nicolas, fêté le 6 décembre."
+  ],
+  [
+   "1653",
+   "Les habitants quittent Porto da Lapa, sur la côte, à cause des pirates, et fondent Ribeira Brava à l’intérieur des terres."
+  ],
+  [
+   "1786–1943",
+   "Ribeira Brava est le siège de l’évêché du Cap-Vert ; un séminaire y ouvre en 1866 et forme une grande partie de l’élite de l’archipel."
+  ],
+  [
+   "XIXe siècle",
+   "La rade de Tarrafal sert de mouillage aux baleiniers."
+  ],
+  [
+   "2003",
+   "La création du parc naturel du Monte Gordo protège la forêt humide des hauteurs."
+  ]
+ ],
+ "evenements": [
+  {
+   "mois": [
+    2,
+    3
+   ],
+   "nom": "Carnaval de Ribeira Brava",
+   "texte": "Défilés et chars dans les rues de la capitale pendant les jours gras, l’une des grandes fêtes de l’île."
+  }
+ ],
+ "evenements_note": "Dates fixées chaque année par les organisateurs : vérifiez-les avant de prévoir votre escale.",
+ "saisons": [
+  {
+   "mois": [
+    12,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "nom": "Alizés soutenus",
+   "texte": "L’alizé de nord-est est fort et régulier. Il crée des rafales sous le relief à Tarrafal et une mer courte dans les canaux. De décembre à février, la brume sèche chargée de poussière du Sahara peut réduire la visibilité."
+  },
+  {
+   "mois": [
+    6,
+    7
+   ],
+   "nom": "Alizé plus faible",
+   "texte": "Le vent faiblit et la mer se calme : c’est la période la plus facile pour les mouillages exposés comme Preguiça."
+  },
+  {
+   "mois": [
+    8,
+    9,
+    10
+   ],
+   "nom": "Saison des pluies et des ondes tropicales",
+   "texte": "Les ondes tropicales passent sur l’archipel et s’y renforcent parfois en tempêtes. Elles apportent orages, vent de sud et houle dans des mouillages qui n’en sont pas protégés.",
+   "risque": true
+  }
+ ]
+}
