@@ -333,7 +333,7 @@ class Serveur(unittest.TestCase):
         m["bref"]["nuit"] = nuit
         port["services"]["eau"] = "oui"
         ile.update(texte="Une île.", videos=["https://youtu.be/zyxwvutsrqp"])
-        nouveau = {"nom": "Anse d’import", "zone_key": m["zone_key"], "lat": 14.5, "lon": -61.0}
+        nouveau = {"nom": "Anse d’import", "zone_key": m["zone_key"], "lat": m["lat"], "lon": m["lon"]}  # dans le bassin du premier mouillage
         fichier["lieux"].append(nouveau)
         reponse = {"items": [{"status": {"privacyStatus": "public", "embeddable": True}, "contentDetails": {"duration": "PT3M"},
                               "snippet": {"title": "Île", "channelTitle": "Voile", "publishedAt": "2026-01-02T10:00:00Z"}}]}
