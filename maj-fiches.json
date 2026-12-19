@@ -1568,8 +1568,8 @@
 "empreinte": "9e16ec1fdc234265"
 },
 "/fr/espagne/pays-basque/hondarribia-desportivo/": {
-"date": "2026-12-18",
-"empreinte": "45cc7986d4fc6199"
+"date": "2026-12-19",
+"empreinte": "7adeafc4d7186e76"
 },
 "/fr/espagne/pays-basque/kirol-portua/": {
 "date": "2026-12-18",
@@ -2005,295 +2005,623 @@
 },
 "/fr/france/archipel-des-glenan/glenan/": {
 "date": "2026-12-19",
-"empreinte": "b469af5b91e6cf6a"
+"empreinte": "ad9f4973109893e7"
+},
+"/fr/france/archipel-des-glenan/penfret/": {
+"date": "2026-12-19",
+"empreinte": "6d1c6f67ae83ed07"
 },
 "/fr/france/belle-ile-en-mer/le-palais/": {
 "date": "2026-12-19",
-"empreinte": "5db62069d056fc9e"
+"empreinte": "5adcbf6096248f44"
+},
+"/fr/france/belle-ile-en-mer/port-andro/": {
+"date": "2026-12-19",
+"empreinte": "be69ceceeaf41be5"
 },
 "/fr/france/belle-ile-en-mer/sauzon/": {
 "date": "2026-12-19",
-"empreinte": "936c576e89745f7e"
+"empreinte": "67a8692f145a97a4"
+},
+"/fr/france/belle-ile-en-mer/ster-wenn/": {
+"date": "2026-12-19",
+"empreinte": "35bee2832dec4298"
+},
+"/fr/france/bretagne/aber-benoit/": {
+"date": "2026-12-19",
+"empreinte": "33b7e63ca5b2d038"
 },
 "/fr/france/bretagne/aber-wrac-h/": {
 "date": "2026-12-19",
-"empreinte": "6b5642bf4a294501"
+"empreinte": "61850eb7cc1cdd45"
 },
-"/fr/france/bretagne/bassin-des-salines/": {
-"date": "2026-12-18",
-"empreinte": "1436c294c1d88013"
+"/fr/france/bretagne/anse-des-sevignes/": {
+"date": "2026-12-19",
+"empreinte": "5682110f46bf5e59"
+},
+"/fr/france/bretagne/argenton/": {
+"date": "2026-12-19",
+"empreinte": "ee6980201ade49f8"
+},
+"/fr/france/bretagne/arradon/": {
+"date": "2026-12-19",
+"empreinte": "b74b81b25fa511a8"
+},
+"/fr/france/bretagne/arzal-camoel/": {
+"date": "2026-12-19",
+"empreinte": "e21005eec1bb6509"
+},
+"/fr/france/bretagne/audierne/": {
+"date": "2026-12-19",
+"empreinte": "8dc2c941cff8e5d4"
+},
+"/fr/france/bretagne/beg-meil/": {
+"date": "2026-12-19",
+"empreinte": "2e7a45e150c6eeef"
+},
+"/fr/france/bretagne/belon/": {
+"date": "2026-12-19",
+"empreinte": "4f5f5a2c8fd89338"
+},
+"/fr/france/bretagne/benodet/": {
+"date": "2026-12-19",
+"empreinte": "f6c880aa1f90ced2"
+},
+"/fr/france/bretagne/bertheaume/": {
+"date": "2026-12-19",
+"empreinte": "aa345a636da073d8"
+},
+"/fr/france/bretagne/binic/": {
+"date": "2026-12-19",
+"empreinte": "5cf144cb3ed73698"
+},
+"/fr/france/bretagne/brest-marina-du-chateau/": {
+"date": "2026-12-19",
+"empreinte": "8ce0f6b233e4eac7"
 },
 "/fr/france/bretagne/brest-moulin-blanc/": {
 "date": "2026-12-19",
-"empreinte": "74ec3529b9caf26f"
+"empreinte": "a8a0d5db16ac86cd"
+},
+"/fr/france/bretagne/brignogan/": {
+"date": "2026-12-19",
+"empreinte": "9e84efa74c1df6dd"
 },
 "/fr/france/bretagne/bugeles/": {
-"date": "2026-12-18",
-"empreinte": "135844565f88756b"
+"date": "2026-12-19",
+"empreinte": "1e34401468b6565c"
 },
 "/fr/france/bretagne/camaret/": {
 "date": "2026-12-19",
-"empreinte": "08b24316627ec8ca"
+"empreinte": "08b74e6d33577e05"
+},
+"/fr/france/bretagne/cancale/": {
+"date": "2026-12-19",
+"empreinte": "174ec20ef1749de2"
+},
+"/fr/france/bretagne/carantec/": {
+"date": "2026-12-19",
+"empreinte": "08781cd441165002"
 },
 "/fr/france/bretagne/concarneau/": {
 "date": "2026-12-19",
-"empreinte": "b322984442a86093"
+"empreinte": "f779ebb27d2c506f"
+},
+"/fr/france/bretagne/dahouet/": {
+"date": "2026-12-19",
+"empreinte": "d99152877082cd6f"
+},
+"/fr/france/bretagne/dinan/": {
+"date": "2026-12-19",
+"empreinte": "ac7b5b33467216b6"
+},
+"/fr/france/bretagne/dinard/": {
+"date": "2026-12-19",
+"empreinte": "9f6a8812cbac9fac"
+},
+"/fr/france/bretagne/doelan/": {
+"date": "2026-12-19",
+"empreinte": "5d57bb155c6c99ce"
+},
+"/fr/france/bretagne/erquy/": {
+"date": "2026-12-19",
+"empreinte": "c3d2a1195b13d7f8"
+},
+"/fr/france/bretagne/etel/": {
+"date": "2026-12-19",
+"empreinte": "c03c0a4c849faa08"
+},
+"/fr/france/bretagne/foleux/": {
+"date": "2026-12-19",
+"empreinte": "1714696bdf7d4b5b"
+},
+"/fr/france/bretagne/gavres/": {
+"date": "2026-12-19",
+"empreinte": "2b3ad0e17b097b70"
+},
+"/fr/france/bretagne/guidel/": {
+"date": "2026-12-19",
+"empreinte": "d6e57f165f9c8100"
+},
+"/fr/france/bretagne/gwin-zegal/": {
+"date": "2026-12-19",
+"empreinte": "20ed94851a0be046"
+},
+"/fr/france/bretagne/hennebont/": {
+"date": "2026-12-19",
+"empreinte": "c1f31b88260d1cd3"
+},
+"/fr/france/bretagne/ile-callot/": {
+"date": "2026-12-19",
+"empreinte": "0316fd0f61940dc9"
+},
+"/fr/france/bretagne/ile-milliau/": {
+"date": "2026-12-19",
+"empreinte": "ccf209f334300fff"
+},
+"/fr/france/bretagne/ile-tudy/": {
+"date": "2026-12-19",
+"empreinte": "a8cb80397aa5a415"
 },
 "/fr/france/bretagne/kerazan/": {
-"date": "2026-12-18",
-"empreinte": "98142497a349e01c"
+"date": "2026-12-19",
+"empreinte": "5f645d7497cd5731"
 },
-"/fr/france/bretagne/kernevel/": {
-"date": "2026-12-18",
-"empreinte": "098e432f47161096"
+"/fr/france/bretagne/kerners/": {
+"date": "2026-12-19",
+"empreinte": "3775c4185e37aa26"
+},
+"/fr/france/bretagne/kerroch/": {
+"date": "2026-12-19",
+"empreinte": "5356e9973aafb08a"
 },
 "/fr/france/bretagne/la-maison-blanche/": {
-"date": "2026-12-18",
-"empreinte": "7d3171644484529e"
+"date": "2026-12-19",
+"empreinte": "f53358376f1ab68d"
 },
-"/fr/france/bretagne/le-port-rhu/": {
-"date": "2026-12-18",
-"empreinte": "46a2cca03378527d"
+"/fr/france/bretagne/la-roche-bernard/": {
+"date": "2026-12-19",
+"empreinte": "7c8b40bd3ab93a55"
+},
+"/fr/france/bretagne/la-trinite-sur-mer/": {
+"date": "2026-12-19",
+"empreinte": "f3dbd89f7247789c"
+},
+"/fr/france/bretagne/lancieux/": {
+"date": "2026-12-19",
+"empreinte": "8df221e0d903570f"
+},
+"/fr/france/bretagne/landerneau/": {
+"date": "2026-12-19",
+"empreinte": "6e850b6f27064c2a"
+},
+"/fr/france/bretagne/lanildut/": {
+"date": "2026-12-19",
+"empreinte": "731357630dfc4c4f"
+},
+"/fr/france/bretagne/lanveoc/": {
+"date": "2026-12-19",
+"empreinte": "e75a3c647331a96c"
+},
+"/fr/france/bretagne/larmor-baden/": {
+"date": "2026-12-19",
+"empreinte": "15d5fcdcfcf6b0ce"
+},
+"/fr/france/bretagne/le-bono/": {
+"date": "2026-12-19",
+"empreinte": "0dca426b2d6e6ebd"
+},
+"/fr/france/bretagne/le-conquet/": {
+"date": "2026-12-19",
+"empreinte": "fc80308c72759f8c"
+},
+"/fr/france/bretagne/le-crouesty/": {
+"date": "2026-12-19",
+"empreinte": "c0cc5ef0238d2703"
+},
+"/fr/france/bretagne/le-fret/": {
+"date": "2026-12-19",
+"empreinte": "6e4fb4d4b8726892"
+},
+"/fr/france/bretagne/le-guilvinec/": {
+"date": "2026-12-19",
+"empreinte": "961bfb9d0ff40590"
+},
+"/fr/france/bretagne/le-legue/": {
+"date": "2026-12-19",
+"empreinte": "8c64984cf31d5e5d"
+},
+"/fr/france/bretagne/le-logeo/": {
+"date": "2026-12-19",
+"empreinte": "07cba5052ace1bb4"
+},
+"/fr/france/bretagne/le-pouldu/": {
+"date": "2026-12-19",
+"empreinte": "15925de68443f87e"
 },
 "/fr/france/bretagne/le-royo/": {
-"date": "2026-12-18",
-"empreinte": "299c93c5caf76560"
+"date": "2026-12-19",
+"empreinte": "0da9cd3be1c9cf32"
+},
+"/fr/france/bretagne/le-tinduff/": {
+"date": "2026-12-19",
+"empreinte": "db06e85595b497f7"
+},
+"/fr/france/bretagne/le-yaudet/": {
+"date": "2026-12-19",
+"empreinte": "c6feee7bfaaf83b5"
+},
+"/fr/france/bretagne/les-ebihens/": {
+"date": "2026-12-19",
+"empreinte": "592e6456bcba5201"
+},
+"/fr/france/bretagne/les-sept-iles/": {
+"date": "2026-12-19",
+"empreinte": "e9cd507d97095bc3"
+},
+"/fr/france/bretagne/lesconil/": {
+"date": "2026-12-19",
+"empreinte": "76058050c12c4bef"
 },
 "/fr/france/bretagne/lezardrieux/": {
 "date": "2026-12-19",
-"empreinte": "837910776f69e5b0"
+"empreinte": "ce69870690c38f72"
 },
-"/fr/france/bretagne/marina-de-binic/": {
-"date": "2026-12-18",
-"empreinte": "362a559c257da874"
+"/fr/france/bretagne/locmariaquer/": {
+"date": "2026-12-19",
+"empreinte": "e92efa0bbb29b338"
+},
+"/fr/france/bretagne/locquirec/": {
+"date": "2026-12-19",
+"empreinte": "17c586fc34a2d231"
+},
+"/fr/france/bretagne/loctudy/": {
+"date": "2026-12-19",
+"empreinte": "6d51f0f9697b1341"
+},
+"/fr/france/bretagne/loguivy-de-la-mer/": {
+"date": "2026-12-19",
+"empreinte": "7acb1d2286f14a03"
+},
+"/fr/france/bretagne/lomener/": {
+"date": "2026-12-19",
+"empreinte": "5df834f861efb146"
+},
+"/fr/france/bretagne/lorient-kernevel/": {
+"date": "2026-12-19",
+"empreinte": "cb2d36ba714bac2e"
+},
+"/fr/france/bretagne/lorient/": {
+"date": "2026-12-19",
+"empreinte": "9bc2b18be4fe22e4"
+},
+"/fr/france/bretagne/lyvet/": {
+"date": "2026-12-19",
+"empreinte": "58f7ffb0ed402ff3"
+},
+"/fr/france/bretagne/merrien/": {
+"date": "2026-12-19",
+"empreinte": "032bee9256a4badd"
 },
 "/fr/france/bretagne/mogueriec/": {
-"date": "2026-12-18",
-"empreinte": "ffeef7b17b73701d"
+"date": "2026-12-19",
+"empreinte": "616d7e8d47c08702"
 },
 "/fr/france/bretagne/morbihan/": {
 "date": "2026-12-19",
-"empreinte": "85f48ead194577be"
+"empreinte": "0cb35147a008dc10"
 },
-"/fr/france/bretagne/mouillage-collectif-du-kelenn/": {
-"date": "2026-12-18",
-"empreinte": "b8d30437a54c3c6c"
+"/fr/france/bretagne/morgat/": {
+"date": "2026-12-19",
+"empreinte": "2d1aab7b0a45242f"
+},
+"/fr/france/bretagne/morlaix/": {
+"date": "2026-12-19",
+"empreinte": "37da6d671e2b968d"
 },
 "/fr/france/bretagne/mouillage-de-la-palud/": {
-"date": "2026-12-18",
-"empreinte": "8a1b8ce9d555f09b"
+"date": "2026-12-19",
+"empreinte": "8ecc01eb6fa2eea5"
 },
 "/fr/france/bretagne/nantouar/": {
-"date": "2026-12-18",
-"empreinte": "dca7d28c58b37c31"
+"date": "2026-12-19",
+"empreinte": "49a0b02285b9c11e"
+},
+"/fr/france/bretagne/paimpol/": {
+"date": "2026-12-19",
+"empreinte": "1b5c6b2e9f75e39e"
+},
+"/fr/france/bretagne/paluden/": {
+"date": "2026-12-19",
+"empreinte": "cba8d99bd09197d1"
+},
+"/fr/france/bretagne/penerf/": {
+"date": "2026-12-19",
+"empreinte": "390ad57df154dd7d"
+},
+"/fr/france/bretagne/penpoull/": {
+"date": "2026-12-19",
+"empreinte": "211780f799c4e9a9"
 },
 "/fr/france/bretagne/perros-guirec/": {
 "date": "2026-12-19",
-"empreinte": "e4815938b3a37252"
+"empreinte": "2e5c00c6adfdd8b7"
 },
 "/fr/france/bretagne/plage-de-trestraou/": {
-"date": "2026-12-18",
-"empreinte": "4925fd9a41700ac0"
+"date": "2026-12-19",
+"empreinte": "713590f33d5e06ff"
+},
+"/fr/france/bretagne/plouer-sur-rance/": {
+"date": "2026-12-19",
+"empreinte": "2ea9ec72830f152c"
+},
+"/fr/france/bretagne/ploumanac-h/": {
+"date": "2026-12-19",
+"empreinte": "58485515c4e42212"
+},
+"/fr/france/bretagne/pont-aven/": {
+"date": "2026-12-19",
+"empreinte": "c981d89b148178b2"
+},
+"/fr/france/bretagne/pontrieux/": {
+"date": "2026-12-19",
+"empreinte": "37553c5f513c2205"
+},
+"/fr/france/bretagne/pors-even/": {
+"date": "2026-12-19",
+"empreinte": "0c493f7a391952e6"
 },
 "/fr/france/bretagne/pors-gelin/": {
-"date": "2026-12-18",
-"empreinte": "f897aa25453a9fd0"
+"date": "2026-12-19",
+"empreinte": "a8f43771a445691f"
 },
 "/fr/france/bretagne/pors-scaff/": {
-"date": "2026-12-18",
-"empreinte": "68b4cd422e125cfc"
-},
-"/fr/france/bretagne/pors-termen/": {
-"date": "2026-12-18",
-"empreinte": "70a5d4cee0486c06"
+"date": "2026-12-19",
+"empreinte": "72866cfe88e4461c"
 },
 "/fr/france/bretagne/porsguen/": {
-"date": "2026-12-18",
-"empreinte": "4ee3d6713ed1e7d4"
+"date": "2026-12-19",
+"empreinte": "42abad0491974a6b"
 },
-"/fr/france/bretagne/port-d-argenton/": {
-"date": "2026-12-18",
-"empreinte": "3b7d9c6cabdf6696"
+"/fr/france/bretagne/porspaul/": {
+"date": "2026-12-19",
+"empreinte": "07625b10e3a99a06"
 },
-"/fr/france/bretagne/port-d-armor-saint-cast-le-guildo/": {
-"date": "2026-12-18",
-"empreinte": "ee0b17c15ca99dda"
+"/fr/france/bretagne/port-anna/": {
+"date": "2026-12-19",
+"empreinte": "140c239c40d89074"
 },
-"/fr/france/bretagne/port-d-armor-saint-quay-portrieux/": {
-"date": "2026-12-18",
-"empreinte": "56cca5c35907184f"
+"/fr/france/bretagne/port-aux-moines/": {
+"date": "2026-12-19",
+"empreinte": "8d75e200a4350b88"
 },
-"/fr/france/bretagne/port-d-echouage-de-l-islet/": {
-"date": "2026-12-18",
-"empreinte": "8b39beba52dd4d61"
-},
-"/fr/france/bretagne/port-d-erquy/": {
-"date": "2026-12-18",
-"empreinte": "a13546690eca064f"
+"/fr/france/bretagne/port-blanc/": {
+"date": "2026-12-19",
+"empreinte": "e086ef877ac85f56"
 },
 "/fr/france/bretagne/port-de-bec-douar/": {
-"date": "2026-12-18",
-"empreinte": "49314ff36c87220b"
+"date": "2026-12-19",
+"empreinte": "914c0d01734a78ad"
 },
 "/fr/france/bretagne/port-de-henvic/": {
-"date": "2026-12-18",
-"empreinte": "4bfb617963560f8e"
+"date": "2026-12-19",
+"empreinte": "7c02ba181855f5a3"
 },
 "/fr/france/bretagne/port-de-l-ile-de-sieck/": {
-"date": "2026-12-18",
-"empreinte": "a3d8fd9fca72acdd"
+"date": "2026-12-19",
+"empreinte": "146d89d33190407a"
 },
 "/fr/france/bretagne/port-de-la-bouvette/": {
-"date": "2026-12-18",
-"empreinte": "7a4cfbf23dfc896d"
+"date": "2026-12-19",
+"empreinte": "3d8a44fda5b87b72"
 },
 "/fr/france/bretagne/port-de-la-houle-causseul/": {
-"date": "2026-12-18",
-"empreinte": "388e348de3b15db4"
-},
-"/fr/france/bretagne/port-de-la-pointe/": {
-"date": "2026-12-18",
-"empreinte": "bc039c7dd821636a"
+"date": "2026-12-19",
+"empreinte": "6f52c561c69c247a"
 },
 "/fr/france/bretagne/port-de-landrellec/": {
-"date": "2026-12-18",
-"empreinte": "0be298146730b4c1"
+"date": "2026-12-19",
+"empreinte": "d597df2551d31bdd"
 },
 "/fr/france/bretagne/port-de-lilia/": {
 "date": "2026-12-18",
 "empreinte": "0973a14f27e84f17"
 },
 "/fr/france/bretagne/port-de-locquenole/": {
-"date": "2026-12-18",
-"empreinte": "be3906512c327dbe"
-},
-"/fr/france/bretagne/port-de-locquirec/": {
-"date": "2026-12-18",
-"empreinte": "bc27c269d2e8d2ff"
-},
-"/fr/france/bretagne/port-de-paluden/": {
-"date": "2026-12-18",
-"empreinte": "e0ba7d2529909e19"
-},
-"/fr/france/bretagne/port-de-plaisance-de-roscoff/": {
-"date": "2026-12-18",
-"empreinte": "118e7c0e0d63cacf"
-},
-"/fr/france/bretagne/port-de-portsall/": {
-"date": "2026-12-18",
-"empreinte": "6bfad07970244244"
-},
-"/fr/france/bretagne/port-de-primel-le-diben/": {
-"date": "2026-12-18",
-"empreinte": "4645bf88e91cdc97"
+"date": "2026-12-19",
+"empreinte": "5cb5d1c3317cc0d3"
 },
 "/fr/france/bretagne/port-de-saint-geran/": {
-"date": "2026-12-18",
-"empreinte": "ef0020e5d01c6d78"
-},
-"/fr/france/bretagne/port-de-tregastel/": {
-"date": "2026-12-18",
-"empreinte": "784d662bd546286c"
+"date": "2026-12-19",
+"empreinte": "8fdb383e184d8b31"
 },
 "/fr/france/bretagne/port-de-tremazan/": {
-"date": "2026-12-18",
-"empreinte": "68320938a22859db"
-},
-"/fr/france/bretagne/port-de-vannes/": {
 "date": "2026-12-19",
-"empreinte": "2cd6019a756c4ee6"
-},
-"/fr/france/bretagne/port-du-bono/": {
-"date": "2026-12-19",
-"empreinte": "ed6c447f57d2832a"
-},
-"/fr/france/bretagne/port-du-chateau/": {
-"date": "2026-12-18",
-"empreinte": "952016935b438f85"
+"empreinte": "807bdee354a07337"
 },
 "/fr/france/bretagne/port-du-correjou/": {
-"date": "2026-12-18",
-"empreinte": "62a676de9382c238"
-},
-"/fr/france/bretagne/port-du-crouesty/": {
 "date": "2026-12-19",
-"empreinte": "47eb87edf226e8b1"
+"empreinte": "90f1599b52699dd6"
 },
 "/fr/france/bretagne/port-du-curnic/": {
-"date": "2026-12-18",
-"empreinte": "ddfa02125816ea60"
+"date": "2026-12-19",
+"empreinte": "7b1dc7b85a85f955"
 },
 "/fr/france/bretagne/port-du-dourduff/": {
-"date": "2026-12-18",
-"empreinte": "60f67d8e544aa585"
-},
-"/fr/france/bretagne/port-du-legue/": {
-"date": "2026-12-18",
-"empreinte": "c8373ca70a185241"
+"date": "2026-12-19",
+"empreinte": "a5d1195de33784b5"
 },
 "/fr/france/bretagne/port-du-stellac-h/": {
-"date": "2026-12-18",
-"empreinte": "4298b9fac8a7cafd"
-},
-"/fr/france/bretagne/port-du-tinduff/": {
-"date": "2026-12-18",
-"empreinte": "565133679845bf21"
+"date": "2026-12-19",
+"empreinte": "bff47602c2627e01"
 },
 "/fr/france/bretagne/port-du-vilh/": {
-"date": "2026-12-18",
-"empreinte": "6ffc664b13565bc4"
+"date": "2026-12-19",
+"empreinte": "ce684d7ca4aebff5"
+},
+"/fr/france/bretagne/port-haliguen/": {
+"date": "2026-12-19",
+"empreinte": "2db78bbb6ad1dda6"
 },
 "/fr/france/bretagne/port-l-epine/": {
-"date": "2026-12-18",
-"empreinte": "28a55fefb2738375"
+"date": "2026-12-19",
+"empreinte": "35dc1fc30fc6eb5e"
+},
+"/fr/france/bretagne/port-la-foret/": {
+"date": "2026-12-19",
+"empreinte": "8d4808e3c6725cb7"
+},
+"/fr/france/bretagne/port-launay/": {
+"date": "2026-12-19",
+"empreinte": "6e0f482bbabc1b16"
 },
 "/fr/france/bretagne/port-le-goff/": {
-"date": "2026-12-18",
-"empreinte": "9fd4a41b25428fc5"
+"date": "2026-12-19",
+"empreinte": "5b0e066816a2d7b5"
+},
+"/fr/france/bretagne/port-louis/": {
+"date": "2026-12-19",
+"empreinte": "63c266c14f14fc26"
+},
+"/fr/france/bretagne/port-manec-h/": {
+"date": "2026-12-19",
+"empreinte": "bfc92473a9c70303"
+},
+"/fr/france/bretagne/port-mer/": {
+"date": "2026-12-19",
+"empreinte": "45a0445ff2c496b4"
+},
+"/fr/france/bretagne/port-navalo/": {
+"date": "2026-12-19",
+"empreinte": "e5a224e42d41f6f1"
 },
 "/fr/france/bretagne/port-nieux/": {
-"date": "2026-12-18",
-"empreinte": "6e6888de5e8572a7"
-},
-"/fr/france/bretagne/port-saint-gildas/": {
-"date": "2026-12-18",
-"empreinte": "04bb2eb5faff431f"
-},
-"/fr/france/bretagne/port-saint-goustan/": {
 "date": "2026-12-19",
-"empreinte": "68715ff9f9747076"
+"empreinte": "b14e560a9223baf8"
+},
+"/fr/france/bretagne/port-rhu/": {
+"date": "2026-12-19",
+"empreinte": "7b5708badf1e8c19"
+},
+"/fr/france/bretagne/port-saint-jacques/": {
+"date": "2026-12-19",
+"empreinte": "17f66ed9255dcdfe"
 },
 "/fr/france/bretagne/port-saint-sauveur/": {
-"date": "2026-12-18",
-"empreinte": "3769e5c03db79e57"
+"date": "2026-12-19",
+"empreinte": "67f0f1f71c14e20a"
+},
+"/fr/france/bretagne/portivy/": {
+"date": "2026-12-19",
+"empreinte": "df0af88086c1f621"
+},
+"/fr/france/bretagne/portsall/": {
+"date": "2026-12-19",
+"empreinte": "fcaf56d81c69e6a4"
 },
 "/fr/france/bretagne/porz-ar-vac/": {
-"date": "2026-12-18",
-"empreinte": "e3062808960b25a8"
+"date": "2026-12-19",
+"empreinte": "0b6e3e934977efd7"
 },
 "/fr/france/bretagne/porz-grac-h/": {
-"date": "2026-12-18",
-"empreinte": "69c62be58012d35c"
+"date": "2026-12-19",
+"empreinte": "2e0b0f6658c1298a"
 },
 "/fr/france/bretagne/porz-guen/": {
-"date": "2026-12-18",
-"empreinte": "41a48bf53dd0fbf4"
+"date": "2026-12-19",
+"empreinte": "371aa5be84a1f7d9"
 },
-"/fr/france/bretagne/roc-h-annick/": {
-"date": "2026-12-18",
-"empreinte": "ecd4efa95c10bfb2"
+"/fr/france/bretagne/primel-le-diben/": {
+"date": "2026-12-19",
+"empreinte": "7f9dc5ff499606d7"
+},
+"/fr/france/bretagne/redon/": {
+"date": "2026-12-19",
+"empreinte": "ad02476762599953"
+},
+"/fr/france/bretagne/roscanvel/": {
+"date": "2026-12-19",
+"empreinte": "dc6440998ec9b7cb"
+},
+"/fr/france/bretagne/roscoff-bloscon/": {
+"date": "2026-12-19",
+"empreinte": "c140543ba5217970"
+},
+"/fr/france/bretagne/rosmeur/": {
+"date": "2026-12-19",
+"empreinte": "8af786885c501d5b"
+},
+"/fr/france/bretagne/rotheneuf/": {
+"date": "2026-12-19",
+"empreinte": "5d6f993fe577faf4"
+},
+"/fr/france/bretagne/saint-briac-sur-mer/": {
+"date": "2026-12-19",
+"empreinte": "a2a672164d6c930f"
+},
+"/fr/france/bretagne/saint-cast-le-guildo/": {
+"date": "2026-12-19",
+"empreinte": "ce39e1994b8b94cf"
+},
+"/fr/france/bretagne/saint-goustan/": {
+"date": "2026-12-19",
+"empreinte": "6a962447563ade21"
+},
+"/fr/france/bretagne/saint-guenole/": {
+"date": "2026-12-19",
+"empreinte": "5375a4d1b8221aa7"
 },
 "/fr/france/bretagne/saint-malo/": {
 "date": "2026-12-19",
-"empreinte": "f1c6505711b3b9fd"
+"empreinte": "cbb3787e1bcd2058"
+},
+"/fr/france/bretagne/saint-quay-portrieux/": {
+"date": "2026-12-19",
+"empreinte": "6405911db7908fac"
+},
+"/fr/france/bretagne/saint-suliac/": {
+"date": "2026-12-19",
+"empreinte": "37e8f3aa0c8a339f"
+},
+"/fr/france/bretagne/sainte-catherine/": {
+"date": "2026-12-19",
+"empreinte": "4ef33db4a602af37"
+},
+"/fr/france/bretagne/sainte-marine/": {
+"date": "2026-12-19",
+"empreinte": "212bcf9d41286e24"
+},
+"/fr/france/bretagne/terenez/": {
+"date": "2026-12-19",
+"empreinte": "1c200b8b07510209"
 },
 "/fr/france/bretagne/toull-ar-vilin/": {
-"date": "2026-12-18",
-"empreinte": "436364cec5cc18ae"
+"date": "2026-12-19",
+"empreinte": "b28bfc8233756aff"
+},
+"/fr/france/bretagne/trebeurden/": {
+"date": "2026-12-19",
+"empreinte": "de32b4e7b33850a1"
 },
 "/fr/france/bretagne/treboul/": {
 "date": "2026-12-19",
-"empreinte": "58100cc03e4b2994"
+"empreinte": "e20f05904c6b1ead"
+},
+"/fr/france/bretagne/tregastel/": {
+"date": "2026-12-19",
+"empreinte": "60ec2ec54a547f09"
+},
+"/fr/france/bretagne/treguier/": {
+"date": "2026-12-19",
+"empreinte": "f4e5c79b940a68d0"
+},
+"/fr/france/bretagne/trehiguier/": {
+"date": "2026-12-19",
+"empreinte": "dc145c20cb29861a"
+},
+"/fr/france/bretagne/vannes/": {
+"date": "2026-12-19",
+"empreinte": "11e3495368e26598"
 },
 "/fr/france/corse/anse-de-barcaggio/": {
 "date": "2026-12-18",
@@ -2439,13 +2767,165 @@
 "date": "2026-12-18",
 "empreinte": "d0e0fd9473ffd28b"
 },
+"/fr/france/hauts-de-france/boulogne-sur-mer/": {
+"date": "2026-12-19",
+"empreinte": "da4a81e0c5f28686"
+},
+"/fr/france/hauts-de-france/calais-bassin-de-l-ouest/": {
+"date": "2026-12-19",
+"empreinte": "944193631afb1719"
+},
+"/fr/france/hauts-de-france/dunkerque-bassin-de-la-marine/": {
+"date": "2026-12-19",
+"empreinte": "f65e87c144801ea6"
+},
+"/fr/france/hauts-de-france/dunkerque-bassin-du-commerce/": {
+"date": "2026-12-19",
+"empreinte": "f9cebbc0bef7c092"
+},
+"/fr/france/hauts-de-france/dunkerque-port-du-grand-large/": {
+"date": "2026-12-19",
+"empreinte": "0a4bc47e6a309890"
+},
+"/fr/france/hauts-de-france/etaples-le-touquet/": {
+"date": "2026-12-19",
+"empreinte": "b2cd18744f8ba618"
+},
+"/fr/france/hauts-de-france/gravelines-bassin-vauban/": {
+"date": "2026-12-19",
+"empreinte": "9b8f82b172e7e2e9"
+},
+"/fr/france/hauts-de-france/le-crotoy/": {
+"date": "2026-12-19",
+"empreinte": "a626eb14f995577c"
+},
+"/fr/france/hauts-de-france/saint-valery-sur-somme/": {
+"date": "2026-12-19",
+"empreinte": "c3dac03531ca0a2b"
+},
+"/fr/france/hoedic/port-de-la-croix/": {
+"date": "2026-12-19",
+"empreinte": "d4abef9be1522153"
+},
+"/fr/france/hoedic/port/": {
+"date": "2026-12-19",
+"empreinte": "c1289eaaf029aa16"
+},
+"/fr/france/houat/port/": {
+"date": "2026-12-19",
+"empreinte": "9e0aaf55bc0e210f"
+},
+"/fr/france/houat/treac-h-er-goured/": {
+"date": "2026-12-19",
+"empreinte": "4d541a96190fb06e"
+},
+"/fr/france/ile-aux-moines/mouillage/": {
+"date": "2026-12-19",
+"empreinte": "6e65835ee6976307"
+},
+"/fr/france/ile-d-aix/port-de-l-ile-d-aix/": {
+"date": "2026-12-19",
+"empreinte": "09bd0545ae6ab61c"
+},
+"/fr/france/ile-d-arz/mouillage/": {
+"date": "2026-12-19",
+"empreinte": "a96eed339be7ceb7"
+},
+"/fr/france/ile-d-oleron/port-de-boyardville/": {
+"date": "2026-12-19",
+"empreinte": "d96f3ff7f085898d"
+},
+"/fr/france/ile-d-oleron/port-de-la-cotiniere/": {
+"date": "2026-12-19",
+"empreinte": "d07b0f82efc8c5fa"
+},
+"/fr/france/ile-d-oleron/port-de-saint-denis-d-oleron/": {
+"date": "2026-12-19",
+"empreinte": "d3870ba4636a9948"
+},
+"/fr/france/ile-d-oleron/port-du-chateau-d-oleron/": {
+"date": "2026-12-19",
+"empreinte": "6410e855a42b9f4a"
+},
+"/fr/france/ile-d-oleron/port-du-douhet/": {
+"date": "2026-12-19",
+"empreinte": "c7d49c693af9e4ec"
+},
+"/fr/france/ile-d-yeu/port-de-la-meule/": {
+"date": "2026-12-19",
+"empreinte": "f76642862945cd9a"
+},
+"/fr/france/ile-d-yeu/port-joinville/": {
+"date": "2026-12-19",
+"empreinte": "f8fd7dda3c3dafb0"
+},
+"/fr/france/ile-de-batz/mouillage/": {
+"date": "2026-12-19",
+"empreinte": "63f79ce610dac937"
+},
 "/fr/france/ile-de-brehat/brehat/": {
 "date": "2026-12-19",
-"empreinte": "6ff39b55b321b72d"
+"empreinte": "76da5ab375440d4c"
+},
+"/fr/france/ile-de-brehat/la-corderie/": {
+"date": "2026-12-19",
+"empreinte": "5b9c644a0f637818"
+},
+"/fr/france/ile-de-groix/locmaria/": {
+"date": "2026-12-19",
+"empreinte": "8354fa2ef0aaf85d"
+},
+"/fr/france/ile-de-groix/port-lay/": {
+"date": "2026-12-19",
+"empreinte": "cba03924b97bc3b6"
 },
 "/fr/france/ile-de-groix/port-tudy/": {
 "date": "2026-12-19",
-"empreinte": "91db17c938d61d68"
+"empreinte": "e7f01cab7c757db3"
+},
+"/fr/france/ile-de-noirmoutier/mouillages-du-bois-de-la-chaise/": {
+"date": "2026-12-19",
+"empreinte": "f0557c487b7f8c25"
+},
+"/fr/france/ile-de-noirmoutier/port-de-l-herbaudiere/": {
+"date": "2026-12-19",
+"empreinte": "bb834ba4c7db688c"
+},
+"/fr/france/ile-de-noirmoutier/port-de-noirmoutier-en-l-ile/": {
+"date": "2026-12-19",
+"empreinte": "274a398057eb97a3"
+},
+"/fr/france/ile-de-noirmoutier/port-du-morin/": {
+"date": "2026-12-19",
+"empreinte": "a671a25131173c71"
+},
+"/fr/france/ile-de-re/mouillage-du-fier-d-ars/": {
+"date": "2026-12-19",
+"empreinte": "a82133761c103e14"
+},
+"/fr/france/ile-de-re/port-d-ars-en-re/": {
+"date": "2026-12-19",
+"empreinte": "ecb34655f419e9ab"
+},
+"/fr/france/ile-de-re/port-de-la-flotte/": {
+"date": "2026-12-19",
+"empreinte": "95e4ce1699ea4817"
+},
+"/fr/france/ile-de-re/port-de-loix/": {
+"date": "2026-12-19",
+"empreinte": "6aaa6ba49b344b41"
+},
+"/fr/france/ile-de-re/port-de-saint-martin-de-re/": {
+"date": "2026-12-19",
+"empreinte": "5e358c05423fc2c8"
+},
+"/fr/france/ile-de-sein/mouillage/": {
+"date": "2026-12-19",
+"empreinte": "a69251c3ad295539"
+},
+"/fr/france/iles-chausey/iles-chausey-le-sound/": {
+"date": "2026-12-19",
+"empreinte": "0527dbcf92f31569"
 },
 "/fr/france/iles-de-lerins/plateau-du-milieu/": {
 "date": "2026-12-18",
@@ -2455,141 +2935,317 @@
 "date": "2026-12-18",
 "empreinte": "2472d932074201da"
 },
+"/fr/france/molene/mouillage/": {
+"date": "2026-12-19",
+"empreinte": "b5bdc5868a91e5a5"
+},
 "/fr/france/normandie/anse-a-la-truelle/": {
-"date": "2026-12-18",
-"empreinte": "b93369a7cdf0a700"
+"date": "2026-12-19",
+"empreinte": "163655fd68938ad9"
+},
+"/fr/france/normandie/barfleur/": {
+"date": "2026-12-19",
+"empreinte": "2fc4c8c66c738410"
+},
+"/fr/france/normandie/caen-bassin-saint-pierre/": {
+"date": "2026-12-19",
+"empreinte": "34c42301d5dcb53e"
+},
+"/fr/france/normandie/carentan/": {
+"date": "2026-12-19",
+"empreinte": "c4408275118d28b7"
+},
+"/fr/france/normandie/carteret/": {
+"date": "2026-12-19",
+"empreinte": "75b7c6c3af1e814a"
+},
+"/fr/france/normandie/cherbourg-port-chantereyne/": {
+"date": "2026-12-19",
+"empreinte": "9ad4b28f3db9ee83"
+},
+"/fr/france/normandie/courseulles-sur-mer/": {
+"date": "2026-12-19",
+"empreinte": "907404fb9d2a2744"
+},
+"/fr/france/normandie/deauville-trouville/": {
+"date": "2026-12-19",
+"empreinte": "a2d2420941abc4b6"
+},
+"/fr/france/normandie/dielette/": {
+"date": "2026-12-19",
+"empreinte": "998bf7079b831d00"
+},
+"/fr/france/normandie/dieppe/": {
+"date": "2026-12-19",
+"empreinte": "37ab6b864dd22d99"
+},
+"/fr/france/normandie/dives-sur-mer-port-guillaume/": {
+"date": "2026-12-19",
+"empreinte": "3031f2f5861dfb4d"
+},
+"/fr/france/normandie/fecamp/": {
+"date": "2026-12-19",
+"empreinte": "922004f1ea15d3a2"
+},
+"/fr/france/normandie/goury/": {
+"date": "2026-12-19",
+"empreinte": "161636719bee8ad1"
+},
+"/fr/france/normandie/grandcamp-maisy/": {
+"date": "2026-12-19",
+"empreinte": "e8c5de4ba886b4cf"
+},
+"/fr/france/normandie/granville-port-de-herel/": {
+"date": "2026-12-19",
+"empreinte": "68e791c3d288eaee"
+},
+"/fr/france/normandie/honfleur/": {
+"date": "2026-12-19",
+"empreinte": "c407795235933a1d"
+},
+"/fr/france/normandie/iles-saint-marcouf/": {
+"date": "2026-12-19",
+"empreinte": "ffe93a916b1e806f"
+},
+"/fr/france/normandie/isigny-sur-mer/": {
+"date": "2026-12-19",
+"empreinte": "e54cbf5d46952a99"
 },
 "/fr/france/normandie/la-conchee-sud/": {
-"date": "2026-12-18",
-"empreinte": "6d5b283f557c0942"
+"date": "2026-12-19",
+"empreinte": "84faec0005ceb062"
 },
-"/fr/france/normandie/le-sund/": {
-"date": "2026-12-18",
-"empreinte": "207ea1cc166355af"
+"/fr/france/normandie/le-havre/": {
+"date": "2026-12-19",
+"empreinte": "6e55c5af3618f5d6"
+},
+"/fr/france/normandie/le-treport/": {
+"date": "2026-12-19",
+"empreinte": "01468d4b31ccfedd"
 },
 "/fr/france/normandie/les-huguenans/": {
-"date": "2026-12-18",
-"empreinte": "2643fb046583b720"
+"date": "2026-12-19",
+"empreinte": "40b1f156672f057e"
 },
-"/fr/france/normandie/port-chantereyne/": {
-"date": "2026-12-18",
-"empreinte": "9681c54ef31483dd"
+"/fr/france/normandie/omonville-la-rogue/": {
+"date": "2026-12-19",
+"empreinte": "2e57e232435d66ba"
 },
-"/fr/france/normandie/port-de-barfleur/": {
-"date": "2026-12-18",
-"empreinte": "56b4ce711b13fb92"
-},
-"/fr/france/normandie/port-de-barneville-carteret/": {
-"date": "2026-12-18",
-"empreinte": "9372a3754d3376c9"
-},
-"/fr/france/normandie/port-de-goury/": {
-"date": "2026-12-18",
-"empreinte": "3244d54c05d2df9a"
-},
-"/fr/france/normandie/port-de-plaisance-d-isigny-sur-mer/": {
-"date": "2026-12-18",
-"empreinte": "01123fe98bddeeea"
-},
-"/fr/france/normandie/port-de-plaisance-de-port-en-bessin/": {
-"date": "2026-12-18",
-"empreinte": "042cfad0eec33c54"
-},
-"/fr/france/normandie/port-de-portbail/": {
-"date": "2026-12-18",
-"empreinte": "8decaa7ac2540e9d"
+"/fr/france/normandie/ouistreham/": {
+"date": "2026-12-19",
+"empreinte": "55546cad7b87a784"
 },
 "/fr/france/normandie/port-de-querqueville/": {
-"date": "2026-12-18",
-"empreinte": "85e6779539fce3bb"
-},
-"/fr/france/normandie/port-de-saint-vaast-la-hougue/": {
-"date": "2026-12-18",
-"empreinte": "cc2c47b6681117c1"
-},
-"/fr/france/normandie/port-de-saint-valery-en-caux/": {
-"date": "2026-12-18",
-"empreinte": "fdb09f7f7c0a4ad5"
+"date": "2026-12-19",
+"empreinte": "51e28af969e7602c"
 },
 "/fr/france/normandie/port-de-tourlaville/": {
-"date": "2026-12-18",
-"empreinte": "0bd26fdc05231489"
+"date": "2026-12-19",
+"empreinte": "3f344de6dd1721ef"
 },
-"/fr/france/normandie/port-dielette/": {
-"date": "2026-12-18",
-"empreinte": "0e33964a0b18bc49"
+"/fr/france/normandie/port-deauville/": {
+"date": "2026-12-19",
+"empreinte": "fd769ba1af8d6d5f"
 },
 "/fr/france/normandie/port-du-cap-levy/": {
-"date": "2026-12-18",
-"empreinte": "2e690974ab0f487d"
+"date": "2026-12-19",
+"empreinte": "bbb64de500ba9bed"
 },
 "/fr/france/normandie/port-du-havre-antifer/": {
 "date": "2026-12-18",
 "empreinte": "f2a18ad421dcdc99"
 },
-"/fr/france/normandie/port-du-herel/": {
-"date": "2026-12-18",
-"empreinte": "5e837903a55e61b4"
-},
 "/fr/france/normandie/port-du-houguet/": {
-"date": "2026-12-18",
-"empreinte": "3b83351b021626b8"
+"date": "2026-12-19",
+"empreinte": "4768ff23b8fe7dfd"
+},
+"/fr/france/normandie/port-en-bessin-huppain/": {
+"date": "2026-12-19",
+"empreinte": "b42c966dd014fa53"
 },
 "/fr/france/normandie/port-homard/": {
-"date": "2026-12-18",
-"empreinte": "aa13c68ee53af267"
+"date": "2026-12-19",
+"empreinte": "8633536578b4db32"
 },
 "/fr/france/normandie/port-marie/": {
-"date": "2026-12-18",
-"empreinte": "b4c39dbcb225f7c6"
+"date": "2026-12-19",
+"empreinte": "3219a4e862374826"
 },
 "/fr/france/normandie/port-pignot/": {
-"date": "2026-12-18",
-"empreinte": "9d68a86e9a9832cc"
+"date": "2026-12-19",
+"empreinte": "7f785b445cdc1732"
 },
 "/fr/france/normandie/port-racine/": {
-"date": "2026-12-18",
-"empreinte": "ae6e7ab62c0421aa"
+"date": "2026-12-19",
+"empreinte": "f8e1d1d06bc82bcd"
+},
+"/fr/france/normandie/portbail/": {
+"date": "2026-12-19",
+"empreinte": "f24df907a838f8cc"
+},
+"/fr/france/normandie/rade-de-saint-vaast-tatihou/": {
+"date": "2026-12-19",
+"empreinte": "640d45fd19e5b4a6"
+},
+"/fr/france/normandie/saint-vaast-la-hougue/": {
+"date": "2026-12-19",
+"empreinte": "ee78a045c31f3fd2"
+},
+"/fr/france/normandie/saint-valery-en-caux/": {
+"date": "2026-12-19",
+"empreinte": "d26f1ba9db58547e"
+},
+"/fr/france/nouvelle-aquitaine/anglet/": {
+"date": "2026-12-19",
+"empreinte": "957ce4af5c287b25"
+},
+"/fr/france/nouvelle-aquitaine/arcachon/": {
+"date": "2026-12-19",
+"empreinte": "fa9f73942ca3e41d"
+},
+"/fr/france/nouvelle-aquitaine/baie-de-saint-jean-de-luz/": {
+"date": "2026-12-19",
+"empreinte": "ca7d064a69bdc9c8"
+},
+"/fr/france/nouvelle-aquitaine/banc-d-arguin/": {
+"date": "2026-12-19",
+"empreinte": "3d70e76f417cea0a"
+},
+"/fr/france/nouvelle-aquitaine/blaye/": {
+"date": "2026-12-19",
+"empreinte": "3d942bd23676dd60"
+},
+"/fr/france/nouvelle-aquitaine/bordeaux-bassins-a-flot/": {
+"date": "2026-12-19",
+"empreinte": "1f35db644468fe17"
+},
+"/fr/france/nouvelle-aquitaine/bordeaux-quais/": {
+"date": "2026-12-19",
+"empreinte": "9b96325574dd8877"
+},
+"/fr/france/nouvelle-aquitaine/cap-ferret-belisaire/": {
+"date": "2026-12-19",
+"empreinte": "d352c89cad0d915d"
+},
+"/fr/france/nouvelle-aquitaine/capbreton/": {
+"date": "2026-12-19",
+"empreinte": "ec88f512485f9eb1"
 },
 "/fr/france/nouvelle-aquitaine/ciboure-larraldenia/": {
-"date": "2026-12-18",
-"empreinte": "bce5fe4430794acb"
+"date": "2026-12-19",
+"empreinte": "4ae5188cd8a27191"
 },
-"/fr/france/nouvelle-aquitaine/hendaye-sokoburu/": {
-"date": "2026-12-18",
-"empreinte": "5aa30180aa0ad8ed"
+"/fr/france/nouvelle-aquitaine/fouras-port-nord/": {
+"date": "2026-12-19",
+"empreinte": "f91685bc1f1b59bf"
+},
+"/fr/france/nouvelle-aquitaine/fouras-port-sud/": {
+"date": "2026-12-19",
+"empreinte": "a7b17700b2c304bc"
+},
+"/fr/france/nouvelle-aquitaine/hendaye/": {
+"date": "2026-12-19",
+"empreinte": "7d37d878b58edc53"
+},
+"/fr/france/nouvelle-aquitaine/ile-aux-oiseaux/": {
+"date": "2026-12-19",
+"empreinte": "56c4d936d987bfa7"
 },
 "/fr/france/nouvelle-aquitaine/la-nivelle-port/": {
-"date": "2026-12-18",
-"empreinte": "83a002672bdf110f"
+"date": "2026-12-19",
+"empreinte": "82e5850a1c0e15a6"
+},
+"/fr/france/nouvelle-aquitaine/la-teste-de-buch/": {
+"date": "2026-12-19",
+"empreinte": "30cf6f0983e93813"
+},
+"/fr/france/nouvelle-aquitaine/la-vigne/": {
+"date": "2026-12-19",
+"empreinte": "f5f37ecc5d191097"
+},
+"/fr/france/nouvelle-aquitaine/pauillac/": {
+"date": "2026-12-19",
+"empreinte": "1507d7e9ceaa5214"
 },
 "/fr/france/nouvelle-aquitaine/port-bayonne-anglet/": {
-"date": "2026-12-18",
-"empreinte": "b5f1a0df92658ba7"
+"date": "2026-12-19",
+"empreinte": "cb799e4b8470c5a3"
 },
-"/fr/france/nouvelle-aquitaine/port-de-capbreton/": {
-"date": "2026-12-18",
-"empreinte": "c61b3a1e65a2c0f6"
+"/fr/france/nouvelle-aquitaine/port-de-chatelaillon-plage/": {
+"date": "2026-12-19",
+"empreinte": "8f75ca8c853f7eee"
 },
-"/fr/france/nouvelle-aquitaine/port-de-la-vigne/": {
-"date": "2026-12-18",
-"empreinte": "0d5aebf0945d9f60"
+"/fr/france/nouvelle-aquitaine/port-de-la-palmyre/": {
+"date": "2026-12-19",
+"empreinte": "ead25b2ee6982847"
 },
-"/fr/france/nouvelle-aquitaine/port-de-plaisance-du-brise-lames/": {
-"date": "2026-12-18",
-"empreinte": "18ed177535da75a4"
+"/fr/france/nouvelle-aquitaine/port-de-la-tremblade/": {
+"date": "2026-12-19",
+"empreinte": "4567634c8602353f"
+},
+"/fr/france/nouvelle-aquitaine/port-de-marans/": {
+"date": "2026-12-19",
+"empreinte": "5b01a7f848b6cb0c"
+},
+"/fr/france/nouvelle-aquitaine/port-de-marennes/": {
+"date": "2026-12-19",
+"empreinte": "730eed86f0254a79"
+},
+"/fr/france/nouvelle-aquitaine/port-de-meschers-sur-gironde/": {
+"date": "2026-12-19",
+"empreinte": "e34a9086b3f513e0"
+},
+"/fr/france/nouvelle-aquitaine/port-de-mornac-sur-seudre/": {
+"date": "2026-12-19",
+"empreinte": "4ae88095356b1574"
+},
+"/fr/france/nouvelle-aquitaine/port-de-mortagne-sur-gironde/": {
+"date": "2026-12-19",
+"empreinte": "ef2fa741172c6715"
+},
+"/fr/france/nouvelle-aquitaine/port-de-plaisance-de-rochefort/": {
+"date": "2026-12-19",
+"empreinte": "3961553dd52468db"
+},
+"/fr/france/nouvelle-aquitaine/port-de-royan/": {
+"date": "2026-12-19",
+"empreinte": "13762a03bb0ab09e"
+},
+"/fr/france/nouvelle-aquitaine/port-de-saint-georges-de-didonne/": {
+"date": "2026-12-19",
+"empreinte": "dfd3b549d9f29346"
 },
 "/fr/france/nouvelle-aquitaine/port-de-soubise/": {
-"date": "2026-12-18",
-"empreinte": "8854a72611f601af"
+"date": "2026-12-19",
+"empreinte": "a0538862f88fcd93"
+},
+"/fr/france/nouvelle-aquitaine/port-de-talmont-sur-gironde/": {
+"date": "2026-12-19",
+"empreinte": "931d41e692f55555"
 },
 "/fr/france/nouvelle-aquitaine/port-des-minimes/": {
-"date": "2026-12-18",
-"empreinte": "6457bed1f24b66d1"
+"date": "2026-12-19",
+"empreinte": "cb84416729a046c0"
+},
+"/fr/france/nouvelle-aquitaine/port-du-chapus/": {
+"date": "2026-12-19",
+"empreinte": "e4a264fe7c816a17"
+},
+"/fr/france/nouvelle-aquitaine/port-du-plomb/": {
+"date": "2026-12-19",
+"empreinte": "6ff111578f22577d"
 },
 "/fr/france/nouvelle-aquitaine/port-medoc/": {
-"date": "2026-12-18",
-"empreinte": "01103769128398fa"
+"date": "2026-12-19",
+"empreinte": "916af4561e8d9134"
+},
+"/fr/france/nouvelle-aquitaine/saint-jean-de-luz-port-de-peche/": {
+"date": "2026-12-19",
+"empreinte": "39ab0e33fb69aad6"
+},
+"/fr/france/nouvelle-aquitaine/vieux-port-de-la-rochelle/": {
+"date": "2026-12-19",
+"empreinte": "849f08036e442307"
 },
 "/fr/france/occitanie/halte-nautique-du-grau-du-roi/": {
 "date": "2026-12-18",
@@ -2607,17 +3263,93 @@
 "date": "2026-12-18",
 "empreinte": "cb32289a5169d7f4"
 },
-"/fr/france/pays-de-la-loire/port-de-lanseria/": {
-"date": "2026-12-18",
-"empreinte": "f599b5a8a1cbf165"
+"/fr/france/ouessant/lampaul/": {
+"date": "2026-12-19",
+"empreinte": "8e3b43a204bce664"
 },
-"/fr/france/pays-de-la-loire/port-de-merquel/": {
-"date": "2026-12-18",
-"empreinte": "2cfc315a7a198067"
+"/fr/france/ouessant/le-stiff/": {
+"date": "2026-12-19",
+"empreinte": "94cdb9fe581d1899"
+},
+"/fr/france/pays-de-la-loire/la-baule-le-pouliguen/": {
+"date": "2026-12-19",
+"empreinte": "7c25cbccab93b643"
+},
+"/fr/france/pays-de-la-loire/la-turballe/": {
+"date": "2026-12-19",
+"empreinte": "b55c924ec98fb9dc"
+},
+"/fr/france/pays-de-la-loire/le-croisic/": {
+"date": "2026-12-19",
+"empreinte": "0377ca8c8c996299"
+},
+"/fr/france/pays-de-la-loire/mesquer/": {
+"date": "2026-12-19",
+"empreinte": "9737de1885a4c336"
+},
+"/fr/france/pays-de-la-loire/piriac-sur-mer/": {
+"date": "2026-12-19",
+"empreinte": "3a7ca33716e62f03"
+},
+"/fr/france/pays-de-la-loire/pornichet/": {
+"date": "2026-12-19",
+"empreinte": "56efbb1aa4c0d2d0"
+},
+"/fr/france/pays-de-la-loire/port-bourgenay/": {
+"date": "2026-12-19",
+"empreinte": "4a186bde30016ca5"
+},
+"/fr/france/pays-de-la-loire/port-de-comberge/": {
+"date": "2026-12-19",
+"empreinte": "6eb49133c0277e2c"
+},
+"/fr/france/pays-de-la-loire/port-de-jard-sur-mer/": {
+"date": "2026-12-19",
+"empreinte": "78a589c3f2ce3cd4"
+},
+"/fr/france/pays-de-la-loire/port-de-l-aiguillon-sur-mer/": {
+"date": "2026-12-19",
+"empreinte": "f4a0207ab8bb731c"
+},
+"/fr/france/pays-de-la-loire/port-de-la-faute-sur-mer/": {
+"date": "2026-12-19",
+"empreinte": "b82cf990a5a03cd8"
+},
+"/fr/france/pays-de-la-loire/port-de-la-gravette/": {
+"date": "2026-12-19",
+"empreinte": "9dc7aa26c478d14e"
+},
+"/fr/france/pays-de-la-loire/port-de-la-noeveillard/": {
+"date": "2026-12-19",
+"empreinte": "bc838412221d3334"
+},
+"/fr/france/pays-de-la-loire/port-de-la-pointe-saint-gildas/": {
+"date": "2026-12-19",
+"empreinte": "0de0a2f14e46b364"
+},
+"/fr/france/pays-de-la-loire/port-de-lanseria/": {
+"date": "2026-12-19",
+"empreinte": "3bf8a47acceb36ff"
+},
+"/fr/france/pays-de-la-loire/port-la-vie/": {
+"date": "2026-12-19",
+"empreinte": "09086537a4fa0e8c"
 },
 "/fr/france/pays-de-la-loire/port-olona/": {
-"date": "2026-12-18",
-"empreinte": "22b6883b94273ded"
+"date": "2026-12-19",
+"empreinte": "a804f268000d9533"
+},
+"/fr/france/pays-de-la-loire/saint-nazaire/": {
+"date": "2026-12-19",
+"empreinte": "d33ab21bf710417b"
+},
+"/fr/france/pays-de-la-loire/toul-ru/": {
+"date": "2026-12-19",
+"empreinte": "6cda2615aef5f3d0"
+},
+"/fr/france/pays-de-la-loire/vieux-port-de-pornic/": {
+"date": "2026-12-19",
+"empreinte": "ee99b8f3c2e23f18"
 },
 "/fr/france/porquerolles/baie-de-la-courtade/": {
 "date": "2026-12-18",
