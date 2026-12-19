@@ -11,7 +11,7 @@ Historique complet des lots : `docs/STATUS-historique.md` (chercher par date ou 
   (`site/completude.py`, `etl/admission_production.py`), verrou prod `site/contenu/fiches-production.json`, agent `etl/completer_fiches.py`.
   Croatie + Occitanie : 37/77 au seuil (textes du lot « fiches étoffées », pas encore commité). Lots 1-2 de fiches en prod : 165/320 au seuil
   (manque surtout site source, prix). Liste admise complétée le 19/12 des 378 lieux du build prod absents du registre (îlots sans fiche).
-- D128 (18/12, validé par le fondateur, sur dev ; prod sur son oui) : noms de navigation des zones (`data/ref/noms-zones-navigation.json`),
+- D128 (18/12, validé par le fondateur ; en production le 19/12, a7f3748, _redirects : règles fixes avant les « * », sinon Cloudflare n'en applique que ~100) : noms de navigation des zones (`data/ref/noms-zones-navigation.json`),
   54 zones dont la Croatie en 5 régions nautiques (choix B), Maroc, Grèce, Irlande, Portugal… ; clés inchangées, fusions, 301 par le registre D124 ;
   textes-zones refera les textes riches de ces zones aux nouveaux chemins.
 - D109 globe, D114 (184 escales Gemini), D116 lot 1 (« Créer mon itinéraire » 5 bassins), D118 marées (lots 1–3), D119 clics sortants, D120 lot 1 « Mes bateaux » (migration 028).
