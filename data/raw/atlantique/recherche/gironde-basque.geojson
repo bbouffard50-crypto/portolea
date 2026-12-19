@@ -1,0 +1,980 @@
+{
+ "type": "FeatureCollection",
+ "name": "portolea_gironde_basque",
+ "metadata": {
+  "basin": "atlantique",
+  "schema_version": "1.2.0",
+  "coordinate_system": "WGS84",
+  "generated_at": "2026-12-18",
+  "data_license_note": "Coordinates from OpenStreetMap contributors (ODbL).",
+  "method": "Web research of 18/12/2026 on official sources (harbour offices, communes, Préfecture maritime de l'Atlantique, SHOM, nature reserves, tourist offices, Wikipedia, OSM). Every fact carries its source URL; facts go to the agent queue as source 'web' (data/review/attributs-*-ia.csv). wind/swell_protection not computed: shelter is stated per fact (abri_de, houle_de, abri_bassin). Coordinates: OSM object (verified_area) or approximate (approx).",
+  "region": "France (FR), Atlantic coast from the Gironde estuary to the Spanish border"
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "fr-gironde-port-medoc",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.06022,
+     45.55635
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "france_sud_ouest",
+    "island": "Gironde",
+    "spot_id": "fr-gironde-port-medoc",
+    "name": "Port-Médoc",
+    "local_name": "Port-Médoc",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 950,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "confirmed",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "confirmed",
+     "repair": "confirmed"
+    },
+    "hazards": [
+     "Tidal streams 3 to 5 kn at large coefficients in the estuary mouth",
+     "Strong to very strong stream off Pointe de Grave from coefficient 90",
+     "Short steep sea off Pointe de Grave and Port Bloc entrance at large tides"
+    ],
+    "contacts": {
+     "telephone": "+33 5 56 09 69 75",
+     "site": "https://www.port-adhoc.com/port-medoc/",
+     "email_public": "capitainerie@port-medoc.com"
+    },
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.port-adhoc.com/pricelists/Port_Medoc_tarifs.pdf",
+     "https://www.medoc-atlantique.co.uk/sit/port-medoc-7124581/",
+     "https://www.port-royan.com/infos-nautiques.html",
+     "https://www.openstreetmap.org/way/136604636"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-gironde-pauillac-port",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.74374,
+     45.19821
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "france_sud_ouest",
+    "island": "Gironde",
+    "spot_id": "fr-gironde-pauillac-port",
+    "name": "Port de Pauillac",
+    "local_name": "Pauillac",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 150,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "unreliable",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "confirmed"
+    },
+    "hazards": [
+     "Entry or exit may be delayed near low water depending on coefficient",
+     "Strong alternating tidal streams: double all mooring lines"
+    ],
+    "contacts": {
+     "telephone": "+33 5 56 59 12 16",
+     "site": "https://www.pauillac-medoc.com",
+     "email_public": "port@pauillac-medoc.com"
+    },
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.medocvignoble.com/en/loisir/port-de-plaisance-de-pauillac-la-fayette/",
+     "https://cdt33.media.tourinsoft.eu/upload/Annexe-fiche-N-74-1-2.pdf",
+     "https://www.pauillac-medoc.com/wp-content/uploads/2019/07/Mag_4_web.pdf",
+     "https://www.gironde.gouv.fr/index.php/contenu/telechargement/72103/538704/file/Fiche%203%20-%20R%C3%A8gles%20de%20navigation%20dans%20l'estuaire,%20lacs%20et%20rivi%C3%A8res.pdf",
+     "https://www.anpei.org/wp-content/uploads/2024/09/DT_NAV_CON_Naviguer_Estuaire-Garonne_2022_11_02.pdf",
+     "https://www.openstreetmap.org/way/538325562"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-gironde-blaye-halte",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.6673,
+     45.1256
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "france_sud_ouest",
+    "island": "Gironde",
+    "spot_id": "fr-gironde-blaye-halte",
+    "name": "Halte nautique de Blaye",
+    "local_name": "Blaye",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "none",
+     "electricity": "unreliable",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Strong alternating tidal streams: moor head to current, double lines and add springs at large tides",
+     "Pontoon shared with passenger and river-cruise ships"
+    ],
+    "contacts": {
+     "telephone": "+33 5 57 42 12 09",
+     "site": "https://www.bbte.fr",
+     "email_public": "info@tourisme-blaye.com"
+    },
+    "coordinate_precision": "approx",
+    "confidence_score": 0.5,
+    "sources": [
+     "https://cdt64.media.tourinsoft.eu/upload/Tarifs-de-la-halte-nautique-de-Blaye-2026-2027.pdf",
+     "https://www.gironde-tourisme.com/en/loisirs/halte-nautique-de-blaye/",
+     "https://www.bbte.fr/essentiels/activites-loisirs/plaisance/",
+     "https://www.anpei.org/wp-content/uploads/2024/09/DT_NAV_CON_Naviguer_Estuaire-Garonne_2022_11_02.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-gironde-bordeaux-pontons-quais",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.5673,
+     44.8398
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "france_sud_ouest",
+    "island": "Gironde",
+    "spot_id": "fr-gironde-bordeaux-pontons-quais",
+    "name": "Pontons d'escale des quais de Bordeaux, ponton d'Honneur",
+    "local_name": "Bordeaux – quais",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "none",
+     "electricity": "confirmed",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Chaban-Delmas lift bridge about 13 m clearance when down: masted boats need a scheduled lift",
+     "Strong alternating tidal streams and drifting debris on the Garonne",
+     "No fuelling on the pontoons",
+     "Upstream of Pont de Pierre navigation is inland-waters only"
+    ],
+    "contacts": {
+     "site": "https://www.bordeaux-metropole.fr",
+     "email_public": "plaisance@bordeaux-metropole.fr"
+    },
+    "coordinate_precision": "approx",
+    "confidence_score": 0.5,
+    "sources": [
+     "https://sedeplacer.bordeaux-metropole.fr/sites/MET-BXMETRO-DRUPAL/files/2025-05/Reglement-equipements-fluviaux-2023_0.pdf",
+     "https://www.bordeaux-metropole.fr/sites/MET-BXMETRO-DRUPAL/files/2026-02/Equipements-fluviaux-m%C3%A9tropolitains-Tarifs-2026.pdf",
+     "https://fr.wikipedia.org/wiki/Pont_Jacques-Chaban-Delmas",
+     "https://www.anpei.org/wp-content/uploads/2024/09/DT_NAV_CON_Naviguer_Estuaire-Garonne_2022_11_02.pdf",
+     "https://www.gironde.gouv.fr/index.php/contenu/telechargement/72103/538704/file/Fiche%203%20-%20R%C3%A8gles%20de%20navigation%20dans%20l'estuaire,%20lacs%20et%20rivi%C3%A8res.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-gironde-bordeaux-bassins-a-flot",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.56212,
+     44.86886
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "france_sud_ouest",
+    "island": "Gironde",
+    "spot_id": "fr-gironde-bordeaux-bassins-a-flot",
+    "name": "Port de plaisance des Bassins à flot, Bordeaux",
+    "local_name": "Bordeaux – Bassins à flot",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 278,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "unreliable",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Lock opens once every 24 h at high water only; may be cancelled for large ships",
+     "Commercial traffic in the Garonne channel"
+    ],
+    "contacts": {
+     "telephone": "+33 6 27 34 48 05",
+     "site": "https://www.bordeaux-port.fr/en/port-de-plaisance/",
+     "email_public": "contactplaisance@bordeaux-port.fr"
+    },
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.bordeaux-port.fr/en/port-de-plaisance/",
+     "https://www.bordeaux-port.fr/wp-content/uploads/2025-82-Annexe-2-tarifs-2026-V20.9.pdf",
+     "https://fr.wikipedia.org/wiki/Pont_Jacques-Chaban-Delmas",
+     "https://www.openstreetmap.org/node/7109301013"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-arcachon-arcachon-port",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.14762,
+     44.65986
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "france_sud_ouest",
+    "island": "Bassin d'Arcachon",
+    "spot_id": "fr-arcachon-arcachon-port",
+    "name": "Port de plaisance d'Arcachon",
+    "local_name": "Arcachon",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 2600,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "confirmed",
+     "repair": "confirmed"
+    },
+    "hazards": [
+     "Bay entrance through shifting sand passes: breakers, bar can carry under 3 m, impassable about 50 days a year",
+     "Buoyage of the passes is moved yearly before summer and buoys often drag: do not rely on charts or GPS tracks",
+     "Enter only from HW-1h to HW with the flood; strongly discouraged at night or in rough sea; call Cap Ferret semaphore VHF 16",
+     "Lifejacket mandatory in the outer bay; no U-turn once committed in breaking passes",
+     "Strong tidal streams in the inner channels, up to about 1.4 m/s at spring ebb in the Pyla channel"
+    ],
+    "contacts": {
+     "vhf": "9",
+     "telephone": "+33 890 71 17 33",
+     "site": "https://www.arcachon.com/port/plaisance/"
+    },
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.arcachon.com/port/plaisance/",
+     "https://www.arcachon.com/port/en-pratique/",
+     "https://www.arcachon.com/accueil-port/",
+     "https://www.arcachon.com/port/actualites-du-port/",
+     "https://fr.wikipedia.org/wiki/Port_d'Arcachon",
+     "https://www.gironde.gouv.fr/index.php/contenu/telechargement/72101/538694/file/Fiche 1 - Mémo du chef de bord.pdf",
+     "https://www.gironde.gouv.fr/index.php/contenu/telechargement/72102/538699/file/Fiche 2 - Règles de navigation spécifiques au Bassin d'Arcachon.pdf",
+     "https://www.latestedebuch.fr/app/uploads/2025/03/8713409_PASSES_ARCACHON_TF_ETAPE1_V2.pdf",
+     "https://fr.wikipedia.org/wiki/Bassin_d'Arcachon",
+     "https://www.openstreetmap.org/way/41783288"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-arcachon-la-teste-port",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.14502,
+     44.64187
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "france_sud_ouest",
+    "island": "Bassin d'Arcachon",
+    "spot_id": "fr-arcachon-la-teste-port",
+    "name": "Port de La Teste-de-Buch",
+    "local_name": "La Teste-de-Buch",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 280,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Bay entrance through shifting sand passes: breakers, bar can carry under 3 m, impassable about 50 days a year",
+     "Oyster port in the south-east of the bay; tide-dependent access not published, ask the harbour office"
+    ],
+    "contacts": {
+     "telephone": "+33 6 26 67 35 81",
+     "site": "https://www.smpba.fr/lateste.html"
+    },
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.smpba.fr/lateste.html",
+     "https://www.smpba.fr/data/rawdata/tarification-plan-d-eau-2026.pdf",
+     "https://www.gironde.gouv.fr/index.php/contenu/telechargement/72101/538694/file/Fiche 1 - Mémo du chef de bord.pdf",
+     "https://www.latestedebuch.fr/app/uploads/2025/03/8713409_PASSES_ARCACHON_TF_ETAPE1_V2.pdf",
+     "https://www.openstreetmap.org/way/835299189"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-arcachon-la-vigne-port",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.24044,
+     44.67502
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "france_sud_ouest",
+    "island": "Bassin d'Arcachon",
+    "spot_id": "fr-arcachon-la-vigne-port",
+    "name": "Port de La Vigne",
+    "local_name": "La Vigne",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 300,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "confirmed"
+    },
+    "hazards": [
+     "Small private port near the bay entrance: places for passing boats only on request and subject to availability",
+     "Strong ebb in the Ferret channel, about 1.65 m/s at spring tides"
+    ],
+    "contacts": {
+     "telephone": "+33 5 56 60 54 36",
+     "site": "https://www.portdelavigne.fr/"
+    },
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.portdelavigne.fr/le-port/",
+     "https://www.portdelavigne.fr/location-au-port-de-la-vigne/",
+     "https://www.portdelavigne.fr/",
+     "https://www.latestedebuch.fr/app/uploads/2025/03/8713409_PASSES_ARCACHON_TF_ETAPE1_V2.pdf",
+     "https://www.openstreetmap.org/way/232379436"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-arcachon-cap-ferret-belisaire",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.2369,
+     44.6563
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "france_sud_ouest",
+    "island": "Bassin d'Arcachon",
+    "spot_id": "fr-arcachon-cap-ferret-belisaire",
+    "name": "Mouillage du Cap Ferret, Bélisaire",
+    "local_name": "Cap Ferret – Bélisaire",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 2800,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "none",
+     "fuel": "none",
+     "electricity": "none",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "none"
+    },
+    "hazards": [
+     "Mooring zones reserved to permit holders: no anchoring inside them or within 30 m around them",
+     "Transit corridor between oyster parks and first mooring line: 3 kn, no anchoring",
+     "Strong ebb in the Ferret channel, about 1.65 m/s at spring tides",
+     "Never tie to oyster park stakes"
+    ],
+    "contacts": {},
+    "coordinate_precision": "approx",
+    "confidence_score": 0.5,
+    "sources": [
+     "https://www.gironde.gouv.fr/index.php/contenu/telechargement/72116/538769/file/Fiche 16 - Usage maritime le long de la côte de Lège-Cap Ferret.pdf",
+     "https://www.ville-lege-capferret.fr/wp-content/uploads/2025/07/Gestion-des-corps-morts.pdf",
+     "https://www.latestedebuch.fr/app/uploads/2025/03/8713409_PASSES_ARCACHON_TF_ETAPE1_V2.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-arcachon-banc-d-arguin",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.2425,
+     44.58467
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "france_sud_ouest",
+    "island": "Bassin d'Arcachon",
+    "spot_id": "fr-arcachon-banc-d-arguin",
+    "name": "Mouillage du banc d'Arguin",
+    "local_name": "Banc d'Arguin",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [
+     "sand"
+    ],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "none",
+     "fuel": "none",
+     "electricity": "none",
+     "groceries": "none",
+     "taverna": "none",
+     "repair": "none"
+    },
+    "hazards": [
+     "National nature reserve: daytime anchoring only, inside the authorised zones; night anchoring banned within the reinforced protection zone",
+     "Integral protection zones and oyster areas are buoyed: no anchoring, no landing",
+     "Northern Caouènes banks vanish at high water",
+     "Speed 5 kn in the reserve, 3 kn in the anchoring zones; 10 kn max mid-channel in the south pass",
+     "Close to the bay entrance: breaking passes in swell and strong tidal streams"
+    ],
+    "contacts": {
+     "vhf": "16"
+    },
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://gironde.gouv.fr/contenu/telechargement/73743/550962/file/AR 2024-096_20240603_NP_PREMAR ATLANT_AEM_ARRETE_mouillage Arguin 2024.pdf",
+     "https://www.gironde.gouv.fr/index.php/contenu/telechargement/72113/538754/file/Fiche 13 - Réserve naturelle nationale du Banc d'Arguin.pdf",
+     "https://www.gironde.gouv.fr/index.php/contenu/telechargement/72102/538699/file/Fiche 2 - Règles de navigation spécifiques au Bassin d'Arcachon.pdf",
+     "https://www.gironde.gouv.fr/index.php/contenu/telechargement/72101/538694/file/Fiche 1 - Mémo du chef de bord.pdf",
+     "https://fr.wikipedia.org/wiki/Passes_du_bassin_d'Arcachon",
+     "https://fr.wikipedia.org/wiki/Bassin_d'Arcachon",
+     "https://www.openstreetmap.org/relation/2244863"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-arcachon-ile-aux-oiseaux",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.178,
+     44.6985
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "france_sud_ouest",
+    "island": "Bassin d'Arcachon",
+    "spot_id": "fr-arcachon-ile-aux-oiseaux",
+    "name": "Mouillage de l'île aux Oiseaux",
+    "local_name": "Île aux Oiseaux",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "depth_range_m": null,
+    "bottom_types": [
+     "sand"
+    ],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "none",
+     "fuel": "none",
+     "electricity": "none",
+     "groceries": "none",
+     "taverna": "none",
+     "repair": "none"
+    },
+    "hazards": [
+     "Island grows from about 300 ha at high water to over 3,000 ha at low water: risk of drying out",
+     "Inner part of the island closed to all boats, anchoring and beaching, except human-powered craft",
+     "No navigation or anchoring within 8 m of stilt hut no. 3",
+     "Surrounded by oyster parks: never anchor in or tie to them"
+    ],
+    "contacts": {},
+    "coordinate_precision": "approx",
+    "confidence_score": 0.5,
+    "sources": [
+     "https://www.gironde.gouv.fr/contenu/telechargement/65471/487249/file/Fiche 15 - L'île aux oiseaux.pdf",
+     "https://fr.wikipedia.org/wiki/Île_aux_Oiseaux_(Gironde)",
+     "https://www.smpba.fr/data/rawdata/pnmba-rappel-reglementation-2021.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-basque-capbreton-port",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.43599,
+     43.65187
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "france_sud_ouest",
+    "island": "Landes",
+    "spot_id": "fr-basque-capbreton-port",
+    "name": "Port de Capbreton",
+    "local_name": "Capbreton",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 950,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "confirmed"
+    },
+    "hazards": [
+     "Entrance via the Boucarot channel, about 50 m wide, between the north breakwater and the southern wooden jetty",
+     "Submerged platform extends 30 m seaward from the southern jetty head, covered at half tide, marked by the green light",
+     "Tidal access for 2 m draft: from about HW-2h to HW+2h; in difficult weather only from HW to HW+1h",
+     "Entry becomes dangerous in breaking W/NW swell; the Gouf canyon brings deep water close inshore, waves break on the shallows",
+     "Anchoring forbidden in the pass, the access channel and all harbour waters; sailing-only manoeuvres forbidden inside the port",
+     "Speed limit 3 knots inside the port"
+    ],
+    "contacts": {
+     "vhf": "9",
+     "telephone": "+33 5 58 72 21 23",
+     "site": "https://www.cc-macs.org/port-de-capbreton/plaisanciers-port-de-capbreton/",
+     "email_public": "port-lac@cc-macs.org"
+    },
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.cc-macs.org/port-de-capbreton/plaisanciers-port-de-capbreton/",
+     "https://www.cc-macs.org/fileadmin/Contenus-web/6-Port-Capbreton/1-docs/TARIFS_2026.pdf",
+     "https://www.cc-macs.org/fileadmin/Contenus-web/6-Port-Capbreton/1-docs/port-capbreton-Reglement-police-2024.pdf",
+     "https://fr.wikipedia.org/wiki/Port_de_Capbreton",
+     "https://fr.wikipedia.org/wiki/Gouf_de_Capbreton",
+     "https://www.openstreetmap.org/way/136163320"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-basque-anglet-brise-lames",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.5073,
+     43.5254
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "france_sud_ouest",
+    "island": "Pyrénées-Atlantiques",
+    "spot_id": "fr-basque-anglet-brise-lames",
+    "name": "Port de plaisance du Brise-Lames, Anglet",
+    "local_name": "Anglet",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 425,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "confirmed"
+    },
+    "hazards": [
+     "Access through the Adour river mouth, part of the commercial port of Bayonne: give way to merchant ships and do not hamper them",
+     "In the port of Bayonne, watch the port traffic light signals and keep VHF channel 12",
+     "Limit speed in the Adour to avoid dangerous wash"
+    ],
+    "contacts": {
+     "telephone": "+33 5 59 63 05 45",
+     "site": "https://www.communaute-paysbasque.fr/culture-et-loisirs/le-port-de-plaisance-du-brise-lames",
+     "email_public": "portdeplaisance@communaute-paysbasque.fr"
+    },
+    "coordinate_precision": "approx",
+    "confidence_score": 0.5,
+    "sources": [
+     "https://www.communaute-paysbasque.fr/culture-et-loisirs/le-port-de-plaisance-du-brise-lames",
+     "https://www.communaute-paysbasque.fr/fileadmin/mediatheque/Medias_specifiques/Langues__culture_et_loisirs/Port_de_plaisance/Tarifs_2026_port_de_plaisance_brise_lames_anglet.pdf",
+     "https://www.tourisme64.com/activites/anglet/LOIAQU064FS0003U-port-de-plaisance-du-brise-lames/",
+     "https://www.pyrenees-atlantiques.gouv.fr/index.php/contenu/telechargement/43951/278920/file/220706%20-%20CP%20Avis%20aux%20navigateurs%20et%20usagers%20de%20l'Adour%20-%20R%C3%A9glement%20particulier%20de%20police%20du%20port%20de%20Bayonne.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-basque-ciboure-larraldenia",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.666,
+     43.3851
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "france_sud_ouest",
+    "island": "Pyrénées-Atlantiques",
+    "spot_id": "fr-basque-ciboure-larraldenia",
+    "name": "Port de plaisance de Larraldenia, Saint-Jean-de-Luz / Ciboure",
+    "local_name": "Ciboure – Larraldenia",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 81,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "none",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Maximum draft 2.00 m in the basin",
+     "Very few visitor berths (8): book ahead",
+     "Inside the bay the speed limit is 7 knots, 5 knots within 300 m of shore",
+     "In the access channel to Saint-Jean-de-Luz, anchoring, stopping and fishing are forbidden; pleasure craft may not cross it south of buoys A5-B1"
+    ],
+    "contacts": {
+     "telephone": "+33 5 59 47 26 81",
+     "site": "https://www.port-saintjeandeluz-ciboure.com/plaisance/bassin-de-larraldenia/",
+     "email_public": "port@baiestjeandeluzciboure.fr"
+    },
+    "coordinate_precision": "approx",
+    "confidence_score": 0.5,
+    "sources": [
+     "https://www.port-saintjeandeluz-ciboure.com/plaisance/bassin-de-larraldenia/",
+     "https://www.port-saintjeandeluz-ciboure.com/wp-content/uploads/2025/12/Redevances-Zone-portuaire-de-Larraldenia-2026.pdf",
+     "https://www.tourisme64.com/activites/ciboure/LOIAQU064FS0003T-port-de-plaisance-de-larraldenia/",
+     "https://www.port-saintjeandeluz-ciboure.com/wp-content/uploads/2023/10/AR-2022-084_20220523_Plan-de-balisage_Baie-St-Jean-de-Luz-Ciboure-2022.pdf",
+     "https://www.laboratory.arteliagroup.com/7201-wave-loads-saint-jean-de-luz-breakwaters.htm",
+     "https://www.port-saintjeandeluz-ciboure.com/plaisance/bassin-dechouage-de-socoa/",
+     "https://fr.wikipedia.org/wiki/Port_de_Saint-Jean-de-Luz"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-basque-saint-jean-de-luz-port-peche",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.6694,
+     43.3878
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "france_sud_ouest",
+    "island": "Pyrénées-Atlantiques",
+    "spot_id": "fr-basque-saint-jean-de-luz-port-peche",
+    "name": "Port de pêche de Saint-Jean-de-Luz, accueil des plaisanciers de passage",
+    "local_name": "Saint-Jean-de-Luz – port de pêche",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": null,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "unreliable",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Working fishing port: berth only where the port office assigns",
+     "Access channel: no anchoring, stopping or fishing; crossing forbidden south of buoys A5-B1"
+    ],
+    "contacts": {
+     "telephone": "+33 5 59 47 26 81",
+     "site": "https://www.port-saintjeandeluz-ciboure.com/peche/quai-de-st-jean-de-luz/"
+    },
+    "coordinate_precision": "approx",
+    "confidence_score": 0.5,
+    "sources": [
+     "https://www.port-saintjeandeluz-ciboure.com/wp-content/uploads/2025/12/Redevances-Zone-portuaire-de-Larraldenia-2026.pdf",
+     "https://www.port-saintjeandeluz-ciboure.com/wp-content/uploads/2023/10/AR-2022-084_20220523_Plan-de-balisage_Baie-St-Jean-de-Luz-Ciboure-2022.pdf",
+     "https://fr.wikipedia.org/wiki/Port_de_Saint-Jean-de-Luz"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-basque-baie-saint-jean-de-luz-mouillage",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.67899,
+     43.39597
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "france_sud_ouest",
+    "island": "Pyrénées-Atlantiques",
+    "spot_id": "fr-basque-baie-saint-jean-de-luz-mouillage",
+    "name": "Mouillages de la baie de Saint-Jean-de-Luz / Ciboure",
+    "local_name": "Baie de Saint-Jean-de-Luz",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 82,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "none",
+     "fuel": "none",
+     "electricity": "none",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "none"
+    },
+    "hazards": [
+     "Anchoring allowed only in three zones: Fort de Socoa, Untxin and Saint-Jean-de-Luz; forbidden everywhere else in the bay",
+     "Swimming zones off the beaches, marked by yellow buoys, closed to boats from 30 April to 1 October",
+     "Water-ski and towed-buoy zones closed to anchoring from 10:00 to 20:00",
+     "Speed limit 7 knots in the bay, 5 knots within 300 m of shore",
+     "Breakwaters of Socoa, Artha and Sainte-Barbe are cracked and overtopped by waves in storms"
+    ],
+    "contacts": {
+     "telephone": "+33 5 59 47 26 81",
+     "site": "https://www.port-saintjeandeluz-ciboure.com/plaisance/zones-de-mouillages-de-la-baie/"
+    },
+    "coordinate_precision": "verified_area",
+    "confidence_score": 0.8,
+    "sources": [
+     "https://www.port-saintjeandeluz-ciboure.com/plaisance/zones-de-mouillages-de-la-baie/",
+     "https://www.port-saintjeandeluz-ciboure.com/wp-content/uploads/2025/12/Redevances-Baie-de-St-Jean-de-Luz-Ciboure-2026.pdf",
+     "https://www.port-saintjeandeluz-ciboure.com/wp-content/uploads/2023/10/AR-2022-084_20220523_Plan-de-balisage_Baie-St-Jean-de-Luz-Ciboure-2022.pdf",
+     "https://www.laboratory.arteliagroup.com/7201-wave-loads-saint-jean-de-luz-breakwaters.htm",
+     "https://www.openstreetmap.org/way/379709622"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-basque-hendaye-sokoburu",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.7838,
+     43.3707
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "france_sud_ouest",
+    "island": "Pyrénées-Atlantiques",
+    "spot_id": "fr-basque-hendaye-sokoburu",
+    "name": "Port de plaisance d'Hendaye, Sokoburu",
+    "local_name": "Hendaye",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": null,
+    "bottom_types": [],
+    "holding_quality": null,
+    "anchoring_method": null,
+    "wind_protection": null,
+    "swell_protection": null,
+    "capacity_estimate": 890,
+    "crowding_profile": null,
+    "dinghy_landing": null,
+    "services": {
+     "water": "unreliable",
+     "fuel": "confirmed",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "confirmed"
+    },
+    "hazards": [
+     "The France-Spain border runs through the Bidasoa estuary and Txingudi bay",
+     "Txingudi bay turns into silted mudflats and sandbanks at low tide"
+    ],
+    "contacts": {
+     "telephone": "+33 5 59 48 06 10",
+     "email_public": "station.littorale@slih-hendaye.fr",
+     "site": "https://www.tourisme64.com/activites/hendaye/LOIAQU064FS0003V-port-de-plaisance-station-littorale-dhendaye/"
+    },
+    "coordinate_precision": "approx",
+    "confidence_score": 0.5,
+    "sources": [
+     "https://www.tourisme64.com/activites/hendaye/LOIAQU064FS0003V-port-de-plaisance-station-littorale-dhendaye/",
+     "https://cdt64.media.tourinsoft.eu/upload/tarifs-2026-SLIH.pdf",
+     "https://fr.wikipedia.org/wiki/Baie_de_Txingudi",
+     "https://fr.wikipedia.org/wiki/Bidassoa"
+    ]
+   }
+  }
+ ]
+}

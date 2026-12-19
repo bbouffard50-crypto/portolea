@@ -380,7 +380,7 @@ def assembler():
         maj_fiches.NOUVEAU.update(maj_fiches.dater([page], registre, date.today()))
         pages_lieux.append(ranger(page, brouillons))
     exemple = next((p["relatif"] for p in pages_lieux if p["nom"] == "tyrrel-bay"), d["chemins"]["GD/archipel:Grenadines/ile:Carriacou"])
-    pages_zones = [p for v, r in par_bassin.values() for p in page_zone.construire(v, {p["relatif"] for p in pages_lieux}, r)]
+    pages_zones = [p for v, r in par_bassin.values() for p in page_zone.construire(v, {p["relatif"] for p in pages_lieux}, r, par_bassin)]
     meilleurs = (rangs, [par_bassin[b["cle"]][1]["palmares"] for b in publies])  # l'accueil : les meilleurs mouillages du monde
     pages = [page_accueil.construire(ici, exemple, rangs_ici, [donnees.vue(d, b) for b in publies], meilleurs)] + pages_lieux + pages_zones
 
