@@ -1,41 +1,103 @@
 {
- "_note": "Rédigé par l'agent (D059, 2026-12-17, sonnet) d'après les guides des escales et le web : https://noonsite.com/place/portugal/atlantic-coast-portugal/leixoes-nr-porto-oporto/view/docking, https://www.cruiserswiki.org/wiki/Leixoes, https://portusonline.org/the-port-of-leixoes-information-sheet/, https://en.wikipedia.org/wiki/Leix%C3%B5es. Vérifié par un second agent, publié sans relecture (D057). Faits vérifiés sur le web le 2026-12-18 (etl/verifier_faits.py).",
- "nom_article": "le nord du Portugal",
- "description": [
-  "Le nord du Portugal s’étend de l’estuaire du Douro à la frontière espagnole, le long d’une côte atlantique ouverte, sableuse et battue par la houle. Cette région porte la grande agglomération de Porto, ses caves de vin, ses quartiers anciens et la vallée du Douro, qui attire autant que le littoral. On y vient surtout pour la ville et l’arrière-pays.",
-  "Pour un voilier, la côte offre peu d’abris naturels et la barre du Douro est dangereuse par grosse mer. Le port de Leixões, à Matosinhos, au nord de l’embouchure, est le refuge le plus sûr et le plus accessible autour de Porto. Il est protégé par deux grandes digues. Une marina de plaisance y est installée à Leça da Palmeira.",
-  "Sur cette côte, la houle d’ouest est fréquente toute l’année, mais la brume de mer est surtout fréquente en été, de juillet à septembre."
- ],
+ "_note": "Rédigé par l'agent (D059, page complète, 2026-12-18, opus, vérifié par sonnet) d'après les fiches des escales et le web : https://www.douromarina.com/, https://www.rya.org.uk/boating-abroad/country-specific-advice/portugal/, https://observador.pt/2025/08/20/marina-do-porto-de-leixoes-vai-ser-relocalizada-para-junto-do-terminal-de-cruzeiros/, https://www.visitportugal.com/en/node/132968, https://www.visitportugal.com/pt-pt/content/viana-marina, https://vlex.pt/vid/edital-n-185-2019-761208905, https://diariodarepublica.pt/dr/detalhe/edital/321-2023-207987312, https://www.dn.pt/sociedade/gnr-vai-ficar-com-controlo-de-toda-a-fronteira-maritima-15283073.html. Publié sans relecture (D057).",
+ "nom_article": "le Nord du Portugal",
  "arriver": [
   [
-   "Port d’entrée",
-   "Leixões est le point d’arrivée naturel du nord du pays. Le port est abrité derrière ses digues. Renseignez-vous à la capitainerie sur les modalités d’arrivée."
+   "Formalités",
+   "Le Portugal est dans l’Union européenne et l’espace Schengen. Depuis le 29 octobre 2023, la GNR contrôle les frontières maritimes : un équipage qui arrive d’un pays hors Schengen doit se présenter au contrôle, que la marina aide à joindre. Le chef de bord doit détenir un titre de conduite reconnu (le certificat international ICC est accepté), et une assurance responsabilité civile est obligatoire pour les voiliers de plus de 7 m. Les bateaux étrangers paient la taxe de phares et balisage. Après 183 jours dans l’année, l’impôt de circulation peut s’appliquer aux bateaux à moteur de 20 kW ou plus. La douane peut demander une preuve que la TVA européenne a été acquittée pour le bateau."
   ],
   [
-   "Marina et mouillage",
-   "Renseignez-vous à la marina de Leça da Palmeira sur l’accueil des visiteurs. Un mouillage public existe dans l’enceinte du port, abrité des vents de nord."
+   "Porto : Douro Marina et Leixões",
+   "Douro Marina, à Afurada, sur la rive gauche du Douro : VHF 09, surveillance 24 h/24 ; un semi-rigide vient souvent guider les bateaux à l’arrivée. Leixões, à Matosinhos, est un port de commerce dont la marina occupe le pied de la jetée nord, à Leça da Palmeira, et qui est gérée par trois clubs (Clube Naval de Leça, Clube de Vela Atlântico, Sport Club do Porto) ; appel en VHF 09. L’autorité portuaire a annoncé en 2025 le déplacement de cette marina près du terminal de croisière, sans date : vérifiez son emplacement avant d’arriver. Leixões, accessible par mauvais temps, est le repli habituel quand la barre du Douro est fermée."
   ],
   [
-   "Approche",
-   "Évitez la barre du Douro par houle d’ouest ou de nord-ouest."
+   "Barre du Douro",
+   "La capitainerie du port du Douro ferme souvent la barre, ou l’interdit aux bateaux de moins de 35 m ou de moins de 11 m selon l’état de la mer. L’avis est publié dans les avis aux navigateurs et signalé par un signal hissé au quai du Marégrafo, à la Cantareira, au nord de l’embouchure. Par houle d’ouest ou de nord-ouest, l’entrée déferle et la sortie du fleuve peut rester impossible plusieurs jours. Les crues du Douro, quand les barrages relâchent, donnent aussi un fort courant descendant et du bois flotté dans l’estuaire."
+  ],
+  [
+   "Póvoa de Varzim et Viana do Castelo",
+   "Póvoa de Varzim : marina derrière la grande digue, à l’entrée du port de pêche ; restez à distance du musoir nord et des petits fonds signalés par des bouées vertes à l’intérieur. Viana do Castelo : la plaisance occupe deux bassins de part et d’autre du pont Eiffel sur le Lima, environ 307 places au total ; on entre dans le bassin aval par une passerelle mobile qui s’ouvre à la demande. La capitainerie veille la VHF 16 aux heures de bureau. Viana et Esposende sont désignés ports d’abri toute l’année, mais l’embouchure du Cávado, à Esposende, s’ensable et ne convient pas à un voilier de passage."
+  ],
+  [
+   "Secours et orques",
+   "Détresse : VHF 16 ou ASN 70, centre de coordination de sauvetage de Lisbonne (MRCC Lisboa), +351 214 401 919, ou le 112. En cas d’interaction avec des orques, l’Autorité maritime nationale conseille d’arrêter le moteur, d’affaler les voiles et de laisser la barre libre si la mer le permet, puis de signaler l’observation au MRCC. Des voiliers ont perdu leur safran le long de la côte portugaise, et l’un d’eux a été endommagé au large de Leixões."
   ]
+ ],
+ "description": [
+  "Le Nord du Portugal s’étend sur la façade atlantique, de l’embouchure du Minho, frontière avec la Galice, jusqu’au sud de Porto. La côte est basse : longues plages, dunes, plateaux de granit qui affleurent à marée basse et, en arrière, des collines vertes et très habitées. Les rivières, le Minho, le Lima, le Cávado, l’Ave et le Douro, découpent ce littoral rectiligne, et c’est à leurs embouchures que se sont installées les villes de pêcheurs et de chantiers navals. Plus pluvieux et plus frais que le sud du pays, le Nord vit tourné vers la mer et vers le vin de Porto, qui descendait autrefois le Douro jusqu’aux chais de Vila Nova de Gaia.",
+  "On navigue ici en caboteur, d’un port abrité à l’autre, par étapes courtes, car la côte n’offre presque aucun mouillage protégé de la houle. Porto est l’escale principale : la Douro Marina, à Afurada, sur la rive de Gaia, met le centre historique à portée de bus ou de vélo, tandis que Leixões, à Matosinhos, est un port de commerce profond où l’on entre par tous les temps raisonnables. Plus au nord, Póvoa de Varzim est une ville de pêche et de bains de mer avec sa marina derrière la digue, et Viana do Castelo, sur le Lima, est la ville la plus agréable à terre : quartiers anciens, chantiers navals, basilique de Santa Luzia au-dessus de la ville.",
+  "L’été, la nortada, vent de nord à nord-nord-ouest, souffle souvent l’après-midi de juin à septembre : la route vers le sud est facile, le retour vers la Galice se fait au moteur le matin ou au près. Le même vent fait remonter une eau froide le long de la côte, et le brouillard matinal est fréquent quand il mollit. L’hiver, les dépressions amènent des vents d’ouest à sud-ouest puis une houle de nord-ouest qui peut dépasser plusieurs mètres et fermer les barres. Les entrées de rivière déferlent alors : ne tentez pas une barre fermée ou condamnée. Des orques ont aussi abîmé des safrans de voiliers au large de la côte portugaise. La meilleure saison va de mai à septembre, en partant tôt le matin."
  ],
  "histoire": [
   [
-   "XVIIIe siècle",
-   "Les premières études pour un port à l’embouchure du Leça prévoient d’utiliser les rochers dits « Leixões » comme appui des digues."
+   "Antiquité",
+   "Un établissement nommé Portus Cale, à l’embouchure du Douro, donne plus tard son nom au comté de Portucale puis au Portugal."
   ],
   [
-   "1883",
-   "Le projet de l’ingénieur Afonso Joaquim Nogueira Soares est approuvé."
+   "1394",
+   "Henri le Navigateur, qui lancera les expéditions portugaises le long de l’Afrique, naît à Porto."
   ],
   [
-   "1884-1892",
-   "Les travaux du port artificiel commencent en 1884 et s’achèvent pour l’essentiel en 1892."
+   "XVIe siècle",
+   "Les navires de Viana do Castelo arment pour la pêche à la morue sur les bancs de Terre-Neuve, et la ville prospère grâce au commerce maritime."
   ],
   [
-   "XIXe siècle",
-   "Le port est conçu comme une alternative à la barre dangereuse du Douro."
+   "1756",
+   "La région viticole du Haut-Douro est délimitée ; les barques rabelos descendent les fûts jusqu’aux chais de Gaia."
+  ],
+  [
+   "Fin du XIXe siècle",
+   "Le port artificiel de Leixões est construit à Matosinhos, car la barre du Douro était trop dangereuse pour les grands navires."
   ]
+ ],
+ "evenements": [
+  {
+   "mois": [
+    6
+   ],
+   "nom": "São João de Porto",
+   "texte": "Dans la nuit du 23 au 24 juin, Porto fait la fête dans les rues jusqu’à l’aube, avec un feu d’artifice sur le Douro."
+  },
+  {
+   "mois": [
+    8
+   ],
+   "nom": "Romaria de Senhora d’Agonia",
+   "texte": "À Viana do Castelo, la fête des pêcheurs culmine le 20 août avec la procession de la Vierge sur le Lima et en mer, à bord d’un chalutier."
+  }
+ ],
+ "evenements_note": "Dates fixées chaque année par les organisateurs : vérifiez-les avant de prévoir votre escale.",
+ "saisons": [
+  {
+   "mois": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "nom": "Saison de navigation et nortada",
+   "texte": "Vent de nord à nord-nord-ouest qui forcit l’après-midi, eau froide et brouillard matinal fréquent. On part tôt et on profite du portant pour descendre vers le sud."
+  },
+  {
+   "mois": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "nom": "Dépressions atlantiques",
+   "texte": "Coups de vent d’ouest à sud-ouest et grosse houle de nord-ouest ; les barres du Douro et des petites rivières sont souvent fermées ou interdites aux bateaux de petite taille. Leixões et Viana restent les abris.",
+   "risque": true
+  },
+  {
+   "mois": [
+    4
+   ],
+   "nom": "Printemps",
+   "texte": "Temps changeant, alternance de fronts et de belles journées ; les premiers bateaux en route vers la Méditerranée passent en attendant la nortada."
+  }
  ]
 }

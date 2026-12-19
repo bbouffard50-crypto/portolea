@@ -1,0 +1,135 @@
+{
+ "empreinte": "dbced67900083429434f96ebae50d0a43332c6b5",
+ "date": "2026-12-18",
+ "dossier": {
+  "zone": "Côte sud du Sri Lanka",
+  "niveau": "région",
+  "pays": "Sri Lanka",
+  "dans": "Sri Lanka",
+  "escales": [
+   "Ambalangoda Fishery Harbour (port ou marina)",
+   "Hambantota Fishery Harbour (port ou marina)"
+  ],
+  "guide": [],
+  "faits_ports": {}
+ },
+ "reponse": {
+  "nom_article": "la côte sud du Sri Lanka",
+  "description": [
+   "La côte sud du Sri Lanka court d’Ambalangoda, au sud-ouest, jusqu’à Hambantota et aux lagunes sèches de l’est, sur environ 150 milles. C’est la façade de l’île tournée vers le large de l’océan Indien : longues plages de sable, pointes rocheuses, récifs frangeants et villages de pêcheurs où les bateaux de bois s’alignent sur la grève. Vers l’ouest, le pays est vert, humide et très peuplé ; passé Matara et la pointe de Dondra, le point le plus méridional de l’île, le paysage devient plus sec, avec savanes, salines et parcs naturels autour de Hambantota. La vieille ville fortifiée de Galle, d’origine portugaise puis hollandaise, en est le cœur historique.",
+   "Pour un voilier, tout tourne autour de Galle, seul port de la côte équipé pour accueillir les yachts et port d’entrée habituel des équipages qui traversent l’océan Indien. On y reste à quai dans un port de commerce et de la marine, sans marina, mais à quelques minutes à pied des remparts. Le reste de la côte se découvre surtout par la route ou en excursion : les ports de pêche d’Ambalangoda et de Hambantota sont faits pour les chalutiers locaux, et le grand port de commerce de Hambantota ne traite que la navigation professionnelle. Entre les deux, Hikkaduwa et son récif protégé, Unawatuna, Mirissa et ses sorties baleines attirent les visiteurs à terre plutôt qu’au mouillage.",
+   "La côte vit au rythme des moussons. De décembre à mars, la mousson de nord-est souffle de terre : mer calme, ciel dégagé, c’est la saison de navigation. De mai à septembre, la mousson de sud-ouest pousse vent frais et forte houle droit sur la côte, rend l’entrée de Galle agitée et le ressac pénible à quai. La nuit, de nombreux bateaux de pêche sans feux travaillent à quelques milles du rivage, et au large de Dondra passe l’une des routes maritimes les plus chargées du monde, croisée en saison par les baleines bleues. Arrivez de jour, veillez au radar et au visuel, et prévoyez de grosses défenses et des amarres protégées contre le ragage."
+  ],
+  "arriver": [
+   [
+    "Formalités d’entrée",
+    "Un agent maritime agréé est obligatoire pour entrer au Sri Lanka et en sortir : prenez contact avec lui avant le départ, il organise le passage de l’immigration, des douanes, de l’autorité portuaire et de la défense, qui montent à bord au quai. Galle est le port d’entrée de la côte sud pour les yachts. Déclarez armes, matériel de communication satellite et drone, et respectez les restrictions sur les produits frais, la viande et les plantes. Pour faire escale dans un autre port de l’île, une autorisation obtenue par l’agent est nécessaire."
+   ],
+   [
+    "Galle",
+    "Port géré par l’autorité portuaire, avec une base de la marine. Appelez le capitaine de port en VHF 16 avant d’approcher et attendez l’autorisation : l’entrée se fait de jour seulement, la priorité est aux navires de commerce. Pas de marina ni de ponton carburant : on s’amarre à quai, souvent à l’arrière, selon les consignes de l’agent et du port. Le ressac est permanent, surtout en mousson de sud-ouest : grosses défenses, planche à défenses et amarres longues gainées. Gasoil livré par camion via l’agent, essence en jerricans depuis la ville, eau au quai sur demande."
+   ],
+   [
+    "Hambantota et ports de pêche",
+    "Le port de Hambantota est un grand port de commerce : contact en VHF 16 pour la capitainerie, joignable jour et nuit, pilotage et remorquage obligatoires, aucune installation pour la plaisance. Les ports de pêche d’Ambalangoda et de Hambantota relèvent de la société publique des ports de pêche : ils sont encombrés de bateaux de pêche, sans services pour les yachts, et ne s’envisagent qu’en cas de nécessité, après accord des autorités via l’agent."
+   ],
+   [
+    "Parc marin et approches",
+    "Le récif de Hikkaduwa est un parc national marin géré par le département de la Faune : ne touchez pas le corail, ne nourrissez pas les poissons et ne mouillez pas sur le récif. Le long de toute la côte, attention aux bateaux de pêche non éclairés la nuit et au dispositif de séparation du trafic au large de Dondra : croisez-le à angle droit. En mer, les secours sont coordonnés par le MRCC Colombo de la marine sri-lankaise, en veille permanente : VHF 16, ou +94 11 7190000."
+   ]
+  ],
+  "histoire": [
+   [
+    "Antiquité",
+    "Galle sert déjà de havre aux marins de l’océan Indien bien avant notre ère, et devient au XIVe siècle le premier port de l’île."
+   ],
+   [
+    "1409",
+    "L’amiral chinois Zheng He fait dresser à Galle une stèle en chinois, tamoul et persan."
+   ],
+   [
+    "1505",
+    "Des navires portugais, déroutés par la tempête, entrent dans la baie de Galle ; le Portugal s’y installe ensuite et fortifie la pointe."
+   ],
+   [
+    "1640",
+    "Les Hollandais prennent Galle et en font leur principale place forte, dont les remparts actuels sont l’héritage."
+   ],
+   [
+    "1873",
+    "Le nouveau port artificiel de Colombo détourne le trafic, et Galle devient un port secondaire."
+   ],
+   [
+    "2004",
+    "Le tsunami du 26 décembre dévaste la côte sud ; la vieille ville fortifiée de Galle, inscrite au patrimoine mondial en 1988, résiste derrière ses remparts."
+   ]
+  ],
+  "evenements": [
+   {
+    "mois": [
+     4
+    ],
+    "nom": "Nouvel An cinghalais et tamoul",
+    "texte": "Les 13 et 14 avril, jours fériés de fêtes familiales et de jeux traditionnels, avec de nombreux commerces fermés."
+   },
+   {
+    "mois": [
+     5
+    ],
+    "nom": "Vesak",
+    "texte": "La pleine lune de mai célèbre la naissance, l’éveil et la mort du Bouddha, avec lanternes, illuminations et stands de nourriture offerte."
+   }
+  ],
+  "saisons": [
+   {
+    "mois": [
+     12,
+     1,
+     2,
+     3
+    ],
+    "nom": "Mousson de nord-est",
+    "texte": "Vent de terre modéré, mer calme et ciel dégagé sur la côte sud : la meilleure saison pour arriver à Galle. C’est aussi la période des baleines bleues au large de Mirissa et de Dondra."
+   },
+   {
+    "mois": [
+     4,
+     10,
+     11
+    ],
+    "nom": "Intermoussons",
+    "texte": "Vents faibles et variables, chaleur lourde, orages et grains fréquents, souvent l’après-midi. Une dépression peut se former dans le golfe du Bengale ou au sud de l’île, surtout en fin d’année."
+   },
+   {
+    "mois": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "nom": "Mousson de sud-ouest",
+    "texte": "Vent de sud-ouest frais à fort, forte houle et pluies fréquentes sur la côte sud ; l’entrée de Galle devient agitée et le ressac à quai pénible. Les avis de mer forte de la météo nationale sont fréquents.",
+    "risque": true
+   }
+  ],
+  "sources": [
+   "https://www.noonsite.com/place/sri-lanka/galle/view/clearance",
+   "https://www.noonsite.com/report/galle-updates-from-cruisers/",
+   "https://www.sailboatliveaboard.com/Galle-Sri-Lanka-cruising-guide.html",
+   "https://en.wikipedia.org/wiki/Galle_Harbour",
+   "https://hipg.lk/our-services/port-control",
+   "https://www.navy.lk/assets/images/naval_operation/rescue/search-and-rescue-2-2025-07-14.pdf",
+   "https://en.wikipedia.org/wiki/Hikkaduwa_National_Park",
+   "https://en.wikipedia.org/wiki/Galle_Fort",
+   "https://whc.unesco.org/en/list/451/",
+   "https://www.adaderana.lk/news.php?nid=122710",
+   "https://island.lk/?p=148792",
+   "https://naosl.gov.lk/web/images/audit-reports/upload/2011/performance/ConstructionoftheAmbalangodaFisheriesHarbourandtheImprovementoftheLivingConditionsoftheFishermen2011E.pdf"
+  ],
+  "_tours": 2,
+  "_cout_usd": 0.09717779999999998,
+  "_faux": []
+ },
+ "verifie": true
+}

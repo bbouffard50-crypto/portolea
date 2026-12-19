@@ -1,0 +1,193 @@
+{
+ "empreinte": "58687441838ae459612f22ecfafa0a5c5fe5123f",
+ "date": "2026-12-18",
+ "dossier": {
+  "zone": "Côte atlantique du Maroc",
+  "niveau": "région",
+  "pays": "Maroc",
+  "dans": "Maroc",
+  "escales": [
+   "Rabat (port ou marina)",
+   "Mohammedia (port ou marina)",
+   "Casablanca (port ou marina)",
+   "Essaouira (mouillage)",
+   "Agadir (port ou marina)",
+   "Dakhla (mouillage)"
+  ],
+  "guide": [],
+  "faits_ports": {
+   "Rabat": {
+    "houle_de": "O;NO",
+    "svc_gazole": "sur_place",
+    "svc_supermarche": "sur_place",
+    "svc_restaurant": "sur_place",
+    "svc_mecanique": "sur_place",
+    "nature": "marina",
+    "places": "250",
+    "svc_eau_quai": "sur_place",
+    "svc_electricite_quai": "sur_place",
+    "assechement": "non",
+    "acces_maree": "seuil",
+    "acces_fenetre": "3.0",
+    "acces_detail": "Barre du Bouregreg franchie sous escorte de la marina, de 3 h avant à 3 h après la PM ; fermée par houle de plus de 2 m."
+   },
+   "Mohammedia": {
+    "houle_de": "O;NO",
+    "svc_gazole": "sur_place",
+    "svc_supermarche": "sur_place",
+    "svc_restaurant": "sur_place",
+    "svc_mecanique": "sur_place",
+    "nature": "commerce",
+    "places": "150",
+    "svc_eau_quai": "sur_place",
+    "svc_electricite_quai": "sur_place",
+    "assechement": "non",
+    "acces_maree": "non",
+    "acces_detail": "Yacht-club dans le port ; entrée large, mais blocs d'amarrage réduisant le fond entre pontons à basse mer de vives-eaux.",
+    "visiteurs": "oui"
+   },
+   "Casablanca": {
+    "houle_de": "O;NO",
+    "svc_gazole": "sur_place",
+    "svc_supermarche": "sur_place",
+    "svc_restaurant": "sur_place",
+    "svc_mecanique": "sur_place",
+    "nature": "commerce",
+    "places": "100",
+    "svc_eau_quai": "sur_place",
+    "svc_electricite_quai": "sur_place",
+    "assechement": "non",
+    "acces_maree": "non",
+    "acces_detail": "Marina dans le port de commerce, au moins 3 m à basse mer moyenne.",
+    "visiteurs": "non"
+   },
+   "Agadir": {
+    "houle_de": "O;NO",
+    "svc_gazole": "sur_place",
+    "svc_supermarche": "sur_place",
+    "svc_restaurant": "sur_place",
+    "svc_mecanique": "sur_place",
+    "nature": "marina",
+    "places": "330",
+    "svc_eau_quai": "sur_place",
+    "svc_electricite_quai": "sur_place",
+    "assechement": "non",
+    "acces_maree": "non",
+    "acces_detail": "Marina accessible par une entrée côté plage, tirant d'eau admis environ 3 m ; ressac possible."
+   }
+  }
+ },
+ "reponse": {
+  "nom_article": "la côte atlantique du Maroc",
+  "description": [
+   "La façade atlantique du Maroc court sur plus de mille milles, du détroit de Gibraltar jusqu'au sud du Sahara, face aux Canaries. Ce n'est pas une côte d'archipels. C'est un long rivage droit, battu par la houle du large, coupé d'embouchures de fleuves et de quelques villes fortifiées tournées vers la mer : Rabat et Salé, Casablanca, El Jadida, Essaouira, Agadir. Au nord, le climat reste tempéré. Plus au sud, l'arrière-pays devient aride, et vers Dakhla on longe le désert. On y parle arabe, amazigh et français, et l'on paie en dirhams.",
+   "On n'y fait pas de cabotage de mouillage en mouillage. On saute d'un port à l'autre, souvent à plusieurs dizaines de milles d'écart, et c'est surtout une route d'étapes entre l'Europe et les Canaries. Rabat se distingue par sa marina fluviale, au calme derrière la barre du Bouregreg, au pied de la casbah des Oudayas. Casablanca et Mohammedia sont d'abord des ports de commerce, où la plaisance n'a qu'une petite place. Essaouira est un port de pêche avec une rade protégée par l'île de Mogador, dans une ville classée. Agadir offre la marina la plus complète du sud, ouverte toute l'année. Plus loin, la baie de Dakhla est un plan d'eau à kitesurf, mais une escale isolée.",
+   "L'alizé de nord à nord-est domine. Il forcit au printemps, culmine l'été et souffle fort autour d'Essaouira. Il pousse vers le sud, mais rend difficile toute remontée vers le nord. L'eau froide le long de la côte amène souvent de la brume ou du brouillard. Le danger principal, c'est la houle atlantique de nord-ouest : en hiver, elle peut fermer en quelques heures les entrées sur barre et rendre intenables les rades ouvertes. Partez avec des prévisions de houle autant que de vent, arrivez de jour, et prévoyez toujours un port de repli à l'entrée profonde."
+  ],
+  "arriver": [
+   [
+    "Formalités",
+    "Chaque arrivée et chaque départ, même entre deux ports marocains, passe par la police, la douane et la capitainerie. Le premier port doit être un port d'entrée. Les agents montent souvent à bord : l'équipage reste à bord jusqu'à la fin des formalités, qui peuvent prendre plusieurs heures. Préparez les passeports, les papiers du bateau et l'attestation d'assurance. La douane délivre une admission temporaire pour le bateau : vous la présenterez dans les ports suivants et à la sortie du pays. Les drones sont gardés par la douane jusqu'au départ. Déclarez aussi les armes, les fusils sous-marins et les fusées. Il est interdit de mouiller entre deux ports sans autorisation."
+   ],
+   [
+    "Rabat, marina du Bouregreg",
+    "Marina fluviale en rive de Salé, abritée de la houle, ouverte depuis 2008 : 240 places pour des bateaux de 6 à 30 m, et des fonds de 2 à 4 m dans le bassin. L'accès franchit la barre de l'embouchure. Il se fait de jour, autour de la pleine mer, et par houle modérée ; quand la mer brise sur la barre, l'entrée est impossible. Appelez la marina à la VHF bien avant d'arriver : une vedette accompagne d'ordinaire les bateaux dans le chenal. Si personne ne répond, ne tentez pas la barre par mauvaise mer et restez au large ou gagnez un port en eau profonde. Les formalités se font sur place."
+   ],
+   [
+    "Casablanca et Mohammedia",
+    "Ce sont deux ports de commerce. La plaisance n'y occupe qu'un petit bassin. À Mohammedia, c'est le Yacht Club du Maroc qui le gère. Les places visiteurs y sont rares et le bassin a souffert des tempêtes : renseignez-vous avant de faire route. À Casablanca, la plaisance reste marginale dans le premier port du pays. Dans les deux cas, contactez le port à l'approche et attendez qu'on vous autorise à entrer, à cause du trafic de navires de commerce."
+   ],
+   [
+    "Essaouira et Agadir",
+    "Essaouira est un port de pêche très encombré. On mouille dans la rade, à l'abri de l'île de Mogador. Le fond y est correct, mais la rade devient rouleuse dès que la houle grossit et dangereuse par forte houle d'hiver. Il arrive que les autorités demandent de rentrer dans le port. Agadir a une vraie marina, avec eau, électricité, carburant et un chantier capable de sortir les bateaux. On ne peut pas y réserver : appelez la capitainerie en VHF à l'approche. Il peut y avoir du ressac dans le bassin."
+   ],
+   [
+    "Dakhla et le sud",
+    "Dakhla est au fond d'une longue baie, sur une presqu'île du Sahara occidental, territoire administré par le Maroc et dont le statut est disputé. N'y entrez que par temps calme, et repartez dès que le temps se gâte. Plus au sud, la côte est désertique, sans abri, et les ports de pêche sont surtout réservés aux navires de pêche. En cas de détresse, appelez sur la VHF 16 ou en ASN : les secours sont coordonnés depuis Rabat."
+   ]
+  ],
+  "histoire": [
+   [
+    "VIIe siècle av. J.-C.",
+    "Les Phéniciens fréquentent l'île de Mogador, au large de l'actuelle Essaouira, comme comptoir."
+   ],
+   [
+    "Début du XVIe siècle",
+    "Les Portugais construisent des forteresses sur la côte, dont le Castelo Real de Mogador en 1506."
+   ],
+   [
+    "1627–1668",
+    "Les Morisques chassés d'Espagne font de Salé une république de corsaires qui pousse ses raids jusqu'à l'Islande."
+   ],
+   [
+    "Années 1760",
+    "Le sultan Mohammed ben Abdallah fonde le port d'Essaouira pour y concentrer le commerce avec l'Europe."
+   ],
+   [
+    "1844",
+    "La marine française bombarde Mogador et l'occupe brièvement."
+   ],
+   [
+    "1960",
+    "Un séisme détruit Agadir, qui est ensuite reconstruite plus au sud."
+   ]
+  ],
+  "evenements": [
+   {
+    "mois": [
+     6
+    ],
+    "nom": "Festival Gnaoua d'Essaouira",
+    "texte": "Chaque année depuis 1998, d'ordinaire à la fin juin, des concerts de musique gnaoua et de musiques du monde ont lieu sur les places et les remparts de la médina."
+   }
+  ],
+  "saisons": [
+   {
+    "mois": [
+     11,
+     12,
+     1,
+     2,
+     3
+    ],
+    "nom": "Houle et dépressions d'hiver",
+    "texte": "Les dépressions atlantiques amènent une forte houle de nord-ouest et parfois des coups de vent de secteur sud-ouest. Les barres, comme celle de Rabat, peuvent rester fermées plusieurs jours, et les rades ouvertes deviennent dangereuses.",
+    "risque": true
+   },
+   {
+    "mois": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "nom": "Alizé de nord-est",
+    "texte": "Un vent régulier de nord à nord-est, qui forcit en été, souvent fort autour d'Essaouira et au sud. Il est portant vers les Canaries, debout pour remonter. La brume est fréquente sur l'eau froide."
+   },
+   {
+    "mois": [
+     9,
+     10,
+     11
+    ],
+    "nom": "Descente vers les Canaries",
+    "texte": "Les bateaux qui préparent la traversée de l'Atlantique longent la côte avant les grosses houles d'hiver : c'est le moment où les marinas de Rabat et d'Agadir voient passer le plus de visiteurs."
+   }
+  ],
+  "sources": [
+   "https://www.bouregreg.com/bouregreg-marina/?lang=en",
+   "https://en.wikipedia.org/wiki/Essaouira",
+   "https://en.wikipedia.org/wiki/Republic_of_Salé",
+   "https://www.noonsite.com/place/morocco/formalities",
+   "https://www.noonsite.com/report/essaouira-and-jorf-lasfar-morocco/",
+   "https://figaronautisme.meteoconsult.fr/bloc-marine/info-port/5219-informations-port-mohammedia",
+   "https://www.kitemana.com/en-us/info/blog/kitesurfing-in-essaouira-spots-season-and-wind-1658"
+  ],
+  "_tours": 21,
+  "_cout_usd": 0.5536311,
+  "_faux": []
+ },
+ "verifie": true
+}

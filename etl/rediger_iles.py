@@ -39,7 +39,7 @@ import page_zone  # noqa: E402
 import textes_uniques as tu  # noqa: E402
 from completer_ia import CACHE, DELAI, PAUSE, lire_reponse, trouver_cli  # noqa: E402
 
-NIVEAUX = ("ile", "archipel", "region")
+NIVEAUX = ("ile", "archipel", "region", "pays")  # pages de zone complètes : les pays des nouveaux bassins aussi
 TYPES = {"mouillage": "mouillage", "port_marina": "port ou marina", "plongee": "plongée"}  # sinon : point d’intérêt
 GUIDE_MAX, ESCALES_MAX, TOURS = 6000, 40, 24
 LONGUEURS = {"paragraphe": 900, "titre": 60, "arriver": 400, "date": 40, "fait": 220, "evenement": 240, "nom": 80}
@@ -127,7 +127,7 @@ def ecrit_par_l_agent(f):
     return f.exists() and "D059" in json.loads(f.read_text(encoding="utf-8")).get("_note", "")
 
 
-def zones(d, nom=None, refaire=False):
+def zones(d, nom=None, refaire=False, tous=False):
     """[(zone, lieux publiés de la zone et de ses sous-zones)] : îles, archipels et régions sans texte rédigé qui ont une page
     (au moins un lieu publié, escale ou point d'intérêt), les plus fournies d'abord ; `nom` : celles dont le nom contient ce bout."""
     enfants = {}
@@ -142,7 +142,7 @@ def zones(d, nom=None, refaire=False):
     escales = sorted(d["lieux"], key=lambda l: l["type"] not in TYPES)  # les escales d'abord, puis les points d'intérêt
     res = []
     for z in d["zones"]:
-        if z["niveau"] not in NIVEAUX or (fichier(d, z).exists() and not (refaire and ecrit_par_l_agent(fichier(d, z)))):
+        if z["niveau"] not in NIVEAUX or (not tous and fichier(d, z).exists() and not (refaire and ecrit_par_l_agent(fichier(d, z)))):
             continue
         if nom and nom.lower() not in z["nom"].lower():
             continue
@@ -168,7 +168,7 @@ def dossier(d, z, escales, passages):
                 vus.add(propre)
                 guide.append(ligne)
                 taille += len(ligne)
-    return {"zone": z["nom"], "niveau": {"ile": "île", "archipel": "archipel", "region": "région"}[z["niveau"]],
+    return {"zone": z["nom"], "niveau": {"ile": "île", "archipel": "archipel", "region": "région", "pays": "pays"}[z["niveau"]],
             "pays": donnees.imp.PAYS[z["pays"]], "dans": parent.get("nom", ""),
             "escales": [f"{fiche_auto.nom_affiche(d, l)} ({TYPES.get(l['type'], 'point d’intérêt')})" for l in escales[:ESCALES_MAX]],
             "guide": guide}
