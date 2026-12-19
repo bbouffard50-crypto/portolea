@@ -1415,6 +1415,7 @@ class Robots(unittest.TestCase):
         fixes = [l for l in lignes if "*" not in l.split()[0]]  # limites de Cloudflare Pages : 2 000 fixes, 100 avec « * »
         self.assertLessEqual(len(fixes), 2000)  # les 301 D124 passent avant les 302 des pages omises
         self.assertLessEqual(len(lignes) - len(fixes), 100)
+        self.assertEqual(lignes[:len(fixes)], fixes)  # toutes les fixes d'abord : après une « * », Cloudflare les compte en dynamiques (limite 100)
         self.assertIn("/fr/croatie/comitat-de-zadar/ /fr/croatie/dalmatie-du-nord/ 301", lignes)  # D128
         self.assertIn("/fr/croatie/comitat-de-sibenik-knin/ /fr/croatie/dalmatie-du-nord/ 301", lignes)  # D128, zone fusionnée
         self.assertIn("Choose your language", FICHIERS["index.html"])
@@ -2235,7 +2236,7 @@ class CompteEntreprise(unittest.TestCase):
         self.assertNotIn("/fr/i/", FICHIERS["sitemap.xml"])
         self.assertIn("Disallow: /fr/i/", FICHIERS["robots.txt"])
         redirections = FICHIERS["_redirects"].split("\n")
-        self.assertEqual(redirections[0], "/fr/i/* /fr/i/ 200")  # en tête : la première règle qui correspond gagne
+        self.assertEqual([r for r in redirections if "*" in r][0], "/fr/i/* /fr/i/ 200")  # en tête des règles à « * » (les fixes ne la croisent pas)
         self.assertIn("/fr/i/*\n  X-Robots-Tag: noindex\n  Referrer-Policy: no-referrer", FICHIERS["_headers"])
         js = FICHIERS["assets/partage.js"]
         self.assertNotIn("innerHTML", js)  # tout ce qui vient de la base est écrit en texte
