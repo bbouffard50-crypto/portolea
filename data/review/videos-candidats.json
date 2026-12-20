@@ -13466,6 +13466,120 @@
    }
   ]
  },
+ "atlantique-guides/bretagne/Port-Anna": {
+  "fiche": "france-bretagne-port-anna",
+  "nom": "Port-Anna",
+  "videos": [
+   {
+    "id": "CdX5owiYGAk",
+    "format": "video",
+    "titre": "J 278 Port Anna - Noyalo 27,8 km Tt 5 860,0 km #aventure #randonnée #Bretagne #vlog #trekkinglife",
+    "langue": "fr",
+    "chaine": "Marche, Partage, Vie",
+    "date": "2026-11-02",
+    "duree": 157
+   },
+   {
+    "id": "6_qNIEdHz_I",
+    "format": "video",
+    "titre": "J 277 Campen → Port Anna 25,1km Total 5 832,2 km #aventure #randonnée #Bretagne #vlog #trekkinglife",
+    "langue": "fr",
+    "chaine": "Marche, Partage, Vie",
+    "date": "2026-11-01",
+    "duree": 157
+   },
+   {
+    "id": "A2G0oMgv7Gg",
+    "format": "video",
+    "titre": "Spring Sunshine Comes To Stunning Southern Brittany | Port Anna To Presqu'île de Conleau Tour",
+    "langue": "en",
+    "chaine": "France Unveiled",
+    "date": "2025-03-09",
+    "duree": 629
+   }
+  ]
+ },
+ "atlantique-guides/bretagne/Port-aux-Moines": {
+  "fiche": "france-bretagne-port-aux-moines",
+  "nom": "Port-aux-Moines",
+  "videos": [
+   {
+    "id": "sSeJ4mkYX_Q",
+    "format": "short",
+    "titre": "Port-Blanc (Baden) : tout savoir avant d'embarquer pour l'île aux Moines 🚤",
+    "langue": "fr",
+    "chaine": "AmbianceVan",
+    "date": "2026-08-02",
+    "duree": 33
+   },
+   {
+    "id": "kEG4uBT_Bok",
+    "format": "short",
+    "titre": "L'Île-aux-Moines à vélo ! Bateau, chemins & plages de rêve 😍",
+    "langue": "fr",
+    "chaine": "Campings Origin",
+    "date": "2026-07-31",
+    "duree": 40
+   },
+   {
+    "id": "m0tpQ5fxNr0",
+    "format": "video",
+    "titre": "ÎLE-AUX-MOINES 🇫🇷 | Paradis Caché : L'Île Magique en Automne [4K] | Bretagne Télé",
+    "langue": "fr",
+    "chaine": "BRETAGNE Télé",
+    "date": "2025-09-27",
+    "duree": 801
+   }
+  ]
+ },
+ "atlantique-guides/bretagne/Port-Blanc": {
+  "fiche": "france-bretagne-port-blanc",
+  "nom": "Port-Blanc",
+  "videos": [
+   {
+    "id": "Od2sdgdh7OU",
+    "format": "video",
+    "titre": "Port-Blanc, Bretagne – La beauté sauvage de la côte bretonne",
+    "langue": "fr",
+    "chaine": "DIDIER LAURENT PHOTOGRAPHE",
+    "date": "2026-11-20",
+    "duree": 96
+   },
+   {
+    "id": "1_0bZRXwkv4",
+    "format": "video",
+    "titre": "La plage de Port blanc",
+    "langue": "fr",
+    "chaine": "DIDIER LAURENT PHOTOGRAPHE",
+    "date": "2026-11-19",
+    "duree": 78
+   },
+   {
+    "id": "ZE2ZPbIRrXQ",
+    "format": "video",
+    "titre": "Camping Les Hauts De Port Blanc. Camping Côtes d'Armor Penvénan ",
+    "langue": "fr",
+    "chaine": "Ramblin Man ",
+    "date": "2026-05-28",
+    "duree": 501
+   }
+  ]
+ },
+ "atlantique-guides/osm-fr/Port de Henvic": {
+  "fiche": "france-bretagne-port-de-henvic",
+  "nom": "Port de Henvic",
+  "videos": [
+   {
+    "id": "H1ZTvo__B8Q",
+    "format": "video",
+    "titre": "BRETAGNE  Roscoff en mode corsaires ! Henvic Aire Camping-Car #Roscoff #Bretagne #campingcar",
+    "langue": "fr",
+    "chaine": "Aslinn et Joel - Baroudeurs2 CAMPING-CAR !",
+    "date": "2026-08-25",
+    "duree": 1202
+   }
+  ]
+ },
  "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Anse La Roche": {
   "fiche": "grenade-carriacou-anse-la-roche",
   "nom": "Anse La Roche",
