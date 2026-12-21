@@ -24,6 +24,7 @@ second passage avec des modèles plus forts (--modele-sources opus --modele-ia s
 import argparse
 import csv
 import hashlib
+import io
 import json
 import re
 import subprocess
@@ -37,7 +38,7 @@ RACINE = Path(__file__).resolve().parent.parent
 ETL = RACINE / "etl"
 sys.path.insert(0, str(RACINE / "site"))
 sys.path.insert(0, str(ETL))
-from completer_ia import CACHE, lire_reponse, trouver_cli  # noqa: E402
+from completer_ia import CACHE, SORTIE as IA_MOUILLAGES, SORTIE_PORT as IA_PORTS, lire_reponse, trouver_cli  # noqa: E402
 from sources_reference import COLONNES, EXCLUS, RECHERCHE, SORTIE, domaine, statut, verifier_une  # noqa: E402
 
 SEUIL = RACINE / "data/review/seuil-fiches.csv"
@@ -173,6 +174,29 @@ def lancer(cmd):
     return subprocess.run(cmd, cwd=RACINE).returncode
 
 
+def lignes_ia(chemin, lieu):
+    if not chemin.exists():
+        return []
+    with chemin.open(encoding="utf-8", newline="") as f:
+        return [r for r in csv.DictReader(f) if r["lieu"] == lieu]
+
+
+def garder_anciennes(chemin, lieu, avant):
+    """completer_ia.py remplace toutes les lignes IA d'une fiche : on remet celles qu'il n'a pas réécrites (champ disparu),
+    pour que l'agent ne fasse que compléter (19/12 : 1 467 lignes relues perdues aux lots 1 et 2)."""
+    apres = {r["champ"] for r in lignes_ia(chemin, lieu)}
+    perdues = [r for r in avant if r["champ"] not in apres]
+    if perdues:
+        brut = chemin.read_bytes()
+        nl = "\r\n" if b"\r\n" in brut[:3000] else "\n"
+        entete = brut.decode("utf-8").split(nl, 1)[0].split(",")
+        out = io.StringIO()
+        csv.DictWriter(out, fieldnames=entete, lineterminator=nl, extrasaction="ignore").writerows(perdues)
+        with chemin.open("ab") as f:
+            f.write((b"" if brut.endswith(nl.encode()) else nl.encode()) + out.getvalue().encode("utf-8"))
+    return len(perdues)
+
+
 def traduction_en_cours():
     return subprocess.run(["pgrep", "-f", "etl/traduire.py"], capture_output=True).returncode == 0
 
@@ -186,8 +210,12 @@ def run(choix, etapes, modele_sources="sonnet", modele_ia="haiku"):
     for r in choix:
         manque = r["manque"].split()
         if "attributs" in etapes and ({"score", "faits"} & set(manque)):
+            chemin = IA_MOUILLAGES if r["type"] == "mouillage" else IA_PORTS
+            avant = lignes_ia(chemin, r["lieu"])
             lancer([sys.executable, str(ETL / "completer_ia.py"), "--lieu", r["lieu"], "--sans-navigateur", "--modele", modele_ia]
                    + (["tous", "--ports"] if r["type"] != "mouillage" else []))
+            if garder_anciennes(chemin, r["lieu"], avant):
+                print("  anciennes lignes IA gardées", flush=True)
         if "textes" in etapes and ({"texte", "histoire"} & set(manque)):
             if lancer([sys.executable, str(ETL / "rediger_fiches.py"), "rediger", "--lieu", r["nom"]]) == 0:
                 lancer([sys.executable, str(ETL / "verifier_faits.py"), "verifier", "--nom", r["nom"]])

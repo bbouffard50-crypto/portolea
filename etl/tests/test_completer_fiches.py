@@ -33,5 +33,21 @@ class Sources(unittest.TestCase):
         self.assertTrue(cf.garder({"url": "https://pp-telascica.hr/pravila/"}, set()))
 
 
+class Anciennes(unittest.TestCase):
+    def test_lignes_reecrites_gardees(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "ia.csv"
+            ent = "lieu,champ,valeur,confiance,source,url,justification,date,relu\r\n"
+            f.write_bytes((ent + "a,fond,sable,haute,web,u,j,2026-11-25,oui\r\na,bouees,5,moyenne,web,u,j,2026-11-25,oui\r\n"
+                           "b,fond,vase,haute,web,u,j,2026-11-25,oui\r\n").encode())
+            avant = cf.lignes_ia(f, "a")
+            f.write_bytes((ent + "b,fond,vase,haute,web,u,j,2026-11-25,oui\r\na,fond,roche,haute,web,u,j,2026-12-19,oui\r\n").encode())
+            self.assertEqual(cf.garder_anciennes(f, "a", avant), 1)  # bouees revient ; fond garde la nouvelle valeur
+            rows = {(r["lieu"], r["champ"]): r["valeur"] for r in cf.lignes_ia(f, "a")}
+            self.assertEqual(rows, {("a", "fond"): "roche", ("a", "bouees"): "5"})
+            self.assertNotIn(b"\n\n", f.read_bytes().replace(b"\r\n", b"\n").replace(b"\n\n\n", b""))
+
+
 if __name__ == "__main__":
     unittest.main()
