@@ -112,6 +112,7 @@ nouveau `VIDEOS_JETON` dans le dépôt et `.env`, relancer `configurer-pages.yml
 Cache des recherches YouTube : dossier `videos-api/` de la branche `donnees` (copie de `data/raw/videos/api/` du Mac).
 
 ### Mises à jour de fiche tirées des vidéos (D093)
-Sur le Mac, chaque jour : `python3 etl/videos_faits.py --nouvelles` (Claude connecté, Chrome ouvert), puis commit des
+Sur le Mac, chaque jour : `python3 etl/videos_faits.py` (Claude connecté, Chrome ouvert ; seules les vidéos jamais lues sont
+lues : mémoire par vidéo `data/raw/videos/lectures/`, tirée de la branche `donnees` au début et poussée à la fin), puis commit des
 propositions (`data/review/attributs-ia.csv`, `attributs-ports-ia.csv`, `videos-contradictions.csv`, `videos-retirees.csv`,
 `site/contenu/videos-escales.json`). Le mail du lendemain les montre avec les vidéos ; le choix est appliqué par `videos-jour.yml`.

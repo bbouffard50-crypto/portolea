@@ -3,6 +3,7 @@
 Agent des vidéos (D085) : choix des vidéos, URL à la seconde, vérification des propositions, contradictions et vidéos hors
 sujet, et séparation de ses lignes d'avec celles de l'agent web. Sans réseau ni CLI.
 """
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -30,15 +31,37 @@ class Choix(unittest.TestCase):
         self.assertEqual(d["videos"][0]["url"], vf.WATCH + A)
         self.assertEqual(d["manquants"], DOSS["manquants"])
 
-    def test_nouvelles_seulement_si_les_videos_changent(self):
-        d = vf.dossier(DOSS, vf.retenues(VIDEOS))
-        self.assertTrue(vf.memes_videos({**d, "manquants": []}, d))  # fiche complétée depuis : pas relue
-        self.assertFalse(vf.memes_videos(vf.dossier(DOSS, vf.retenues(VIDEOS)[:1]), d))  # vidéo ajoutée (admin, mail) : relue
-        self.assertFalse(vf.memes_videos(None, d))
-
     def test_lecture_complete(self):
         self.assertNotIn("CARACTERES", vf.LECTURE)
         self.assertIn(vf.LECTURE, vf.SYSTEME)
+
+
+class Memoire(unittest.TestCase):
+    """Une vidéo lue une fois pour un lieu ne l'est plus ; la réponse de l'escale se recompose depuis ses vidéos."""
+    REPONSE = {"videos": [{"id": A, "verdict": "ce_lieu", "raison": "filmé"}, {"id": B, "verdict": "illisible", "raison": "page vide"}],
+               "propositions": [{"champ": "profondeur", "valeur": "5", "confiance": "haute", "url": f"{vf.WATCH}{A}&t=95s", "justification": "j"}],
+               "contradictions": [{"champ": "fond", "valeur": "herbier", "url": f"{vf.WATCH}{A}&t=120s", "justification": "j"}]}
+
+    def test_memoriser_puis_recomposer(self):
+        import tempfile
+        from datetime import date, timedelta
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as dossier, mock.patch.object(vf, "MEMOIRE", Path(dossier)):
+            ecrits = vf.memoriser("lieu/x", [A, B, C], self.REPONSE, "haiku", "2026-12-22")
+            self.assertEqual(sorted(f.name for f in ecrits), sorted([f"{A}.json", f"{B}.json"]))  # C sans verdict : à relire
+            self.assertEqual(vf.lecture("lieu/x", A)["propositions"][0]["valeur"], "5")
+            self.assertIsNone(vf.lecture("lieu/y", A))  # un autre lieu relit la vidéo
+            self.assertIsNone(vf.lecture("lieu/x", C))
+            self.assertIsNotNone(vf.lecture("lieu/x", B, date(2026, 12, 25)))  # illisible : retentée après ILLISIBLE_JOURS
+            self.assertIsNone(vf.lecture("lieu/x", B, date(2026, 12, 22) + timedelta(days=vf.ILLISIBLE_JOURS)))
+            r = vf.recomposer("lieu/x", [A, B, C])
+            self.assertEqual([v["verdict"] for v in r["videos"]], ["ce_lieu", "illisible"])
+            self.assertEqual(len(r["propositions"]), 1)
+            self.assertEqual(vf.verifier(r, DOSS, VIDEOS, ci.CIBLES)[0][0]["url"], f"{vf.WATCH}{A}&t=95s")
+            vf.memoriser("lieu/y", [A], {"videos": [{"id": A, "verdict": "autre_lieu", "raison": "r"}], "propositions": [], "contradictions": []},
+                         "haiku", "2026-12-23")
+            self.assertEqual(sorted(json.loads((Path(dossier) / f"{A}.json").read_text())["lieux"]), ["lieu/x", "lieu/y"])
+
 
 
 class Url(unittest.TestCase):
