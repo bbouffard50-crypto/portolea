@@ -7,9 +7,11 @@ Historique complet des lots : `docs/STATUS-historique.md` (chercher par date ou 
 - Pas en prod : globe D109 (attend les points mondiaux du fondateur), D114 (4 bassins par océan), D116 (itinéraire monde), D118 (marées), D119, D120 lot 1.
 
 ## Sur dev, en attente de validation
-- D131 sur dev (22/12, lot 1) : le lot n'avait jamais été commité (`page_lieu.etoffee`, scripts, CSV) ; 1 224 descriptions étoffées valables sur 2 050 fiches port/mouillage,
-  traduites EN/DE/ES/PL (5 758 blocs par langue ; 17 pages omises par langue contre 27 avant) ; 301 lignes re-clées (le script ignorait le repère de carte D115, corrigé).
-  Reste : 587 fiches encore < 400 car. (rédaction Opus + vérification en cours, 4 parties), 258 textes du 18/12 en vérification web ; lot 2 ensuite.
+- D131 sur dev (22/12, lots 1 et 2) : le lot n'avait jamais été commité (`page_lieu.etoffee`, scripts, CSV) ; 2 041 fiches port/mouillage sur 2 050 ont une
+  description FR ≥ 400 car., 2 023 dans les 5 langues (12 pages antillaises omises hors FR pour des blocs d'autres lots non traduits, déjà avant ; 6 traductions juste sous le seuil) (1 839 textes étoffés : 1 810 vérifiés sur le web, 25 relus à la main le 17/12, 4 refusés « coordonnée » ; 9 085 blocs
+  traduits par langue, 10 blocs refusés « nombres »). Les 9 restantes : 4 refus d'Opus (texte trop proche du guide Antilles : Morne Rouge, Great Lameshur, Puerto Real,
+  Simpson Bay), 3 refus de vérification (Le Crouesty, Port-en-Bessin, Porto da Guarda), 2 textes courts du fondateur (Mustique, Man O' War Bay). 301 lignes re-clées
+  (le script ignorait le repère de carte D115, corrigé) ; `page_lieu.a_jour` garde une ligne tant que le texte remplacé n'est que le résumé automatique.
 - D130 en production le 20/12 (prod 7e23da3, oui du fondateur) : verrou (liste = tous les lieux de la prod, 2 430), faits de 289 fiches
   (869 mouillage, 4 664 port), 297 sites sources, traduits ; aucune page retirée (13 616 construites des deux côtés).
   Reste : lot 3 (106/250 au seuil, essai), textes D125 et Croatie/Occitanie à venir ; l'agent réécrit les lignes IA d'une fiche (à corriger).
