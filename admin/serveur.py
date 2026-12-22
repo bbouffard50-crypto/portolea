@@ -73,7 +73,7 @@ STATIQUES = {"/": (ICI / "index.html", "text/html"), "/admin.js": (ICI / "admin.
              "/moderation.js": (ICI / "moderation.js", "text/javascript"), "/sources.js": (ICI / "sources.js", "text/javascript"),
              "/membres.js": (ICI / "membres.js", "text/javascript"), "/publications.js": (ICI / "publications.js", "text/javascript"),
              "/campagnes.js": (ICI / "campagnes.js", "text/javascript"),
-             "/sorties.js": (ICI / "sorties.js", "text/javascript"),
+             "/sorties.js": (ICI / "sorties.js", "text/javascript"), "/annuaires.js": (ICI / "annuaires.js", "text/javascript"),
              "/admin.css": (ICI / "admin.css", "text/css"), "/tokens.css": (RACINE / "design-system/tokens.css", "text/css")}
 VALEURS_SERVICE = ("", "oui", "non", "?")
 TARIFS = ("", "gratuit", "payant")
@@ -974,6 +974,9 @@ class Admin(http.server.BaseHTTPRequestHandler):
         if url.path == "/api/sorties":  # vue « Clics » (D119) : l'espace KV SORTIES n'est lu que par l'admin en ligne
             return self.repondre(503, {"erreur": "Les clics se lisent dans l'admin en ligne (admin.portolea.com) "
                                                  "ou avec python3 etl/sorties_rapport.py."})
+        if url.path == "/api/annuaires":  # vue « Annuaires » : data/campagne/annuaires.csv, lu sur GitHub par l'admin en ligne
+            return self.repondre(503, {"erreur": "Les annuaires se lisent dans l'admin en ligne (admin.portolea.com) "
+                                                 "ou dans data/campagne/annuaires-a-valider.md."})
         if url.path == "/api/campagnes":  # vue « Campagnes » : envois et relances du programme de Gmail (D098)
             try:
                 return self.repondre(200, campagnes.lire())

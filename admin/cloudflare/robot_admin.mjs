@@ -35,7 +35,7 @@ function gh(...a) { // le réseau coupe parfois (connection reset) : trois essai
 const brut = (chemin, ref) => gh("-H", "Accept: application/vnd.github.raw+json", `repos/${DEPOT}/contents/${chemin}?ref=${ref}`);
 const RACINE = new URL("../../", import.meta.url).pathname;
 const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const VUES = ["tableaux", "carte", "avis", "moderation", "sources", "membres", "publications", "campagnes", "sorties"];
+const VUES = ["tableaux", "carte", "avis", "moderation", "sources", "membres", "publications", "campagnes", "sorties", "annuaires"];
 
 function jeton() {
   const env = { ...process.env };

@@ -121,6 +121,9 @@ Vue « Publications » : version de ce poste, de dev et de prod, constructions G
 ## Campagnes (D098)
 Vue « Campagnes » : un contact par ligne (premier message, relances : envoyé, prévu, annulé parce que le contact a écrit, non envoyé), les prochains envois et les comptes. Lue chez le programme d'envoi de Gmail (application web du script, `admin/campagnes.py`) ; adresse et clé dans `PORTOLEA_CAMPAGNE_URL` (.env, secret Codespaces). Sans elle, la vue dit quoi ajouter.
 
+## Annuaires (22/12/2026)
+Vue en lecture seule de `data/campagne/annuaires.csv` (main, lu sur GitHub par le Worker ; `admin/cloudflare/annuaires.js`, `/api/annuaires`) : annuaires où Portolea est **en ligne**, **soumis** en attente de réponse, **à faire de ton côté** (compte, captcha, décision : statut qui nomme le fondateur ou un compte), **à relancer par Claude**, écartés avec le motif. Le groupe vient du début du statut écrit par `etl/annuaires.py` (publié / soumis ou envoyé / écarté / le reste). L'admin locale renvoie 503 (comme Clics). Test : `node --test admin/cloudflare/annuaires.test.mjs` (sur le vrai CSV).
+
 ## Choix
 Une petite application web d'admin, séparée du site public, construite avec les mêmes briques gratuites :
 Astro + MapLibre (carte), Supabase (base PostGIS + comptes), hébergée sur Cloudflare Pages à l'adresse `admin.<domaine>`.
