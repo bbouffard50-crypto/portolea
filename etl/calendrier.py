@@ -6,6 +6,8 @@ Usage : python3 etl/calendrier.py <fichiers JSON collectés...>
   (≤ evenements.RAYON milles du site de l'événement), doublons fusionnés. Les lignes déjà présentes gardent leurs colonnes
   éditées par le fondateur (texte, conseil, quand, prochaine, relu) : relancer le script ne défait pas une relecture.
   Idempotent : sans JSON, réécrit le CSV trié et recomplète les lieux.
+  Bassins (D101, D109) : un JSON placé dans data/raw/evenements/<bassin>/ est contrôlé dans l'emprise des événements de ce
+  bassin ; ailleurs, le bassin est celui dont l'emprise contient le site. Les lieux et les zones sont ceux du site entier.
 """
 import csv
 import json
@@ -21,8 +23,25 @@ from composants import milles  # noqa: E402
 
 FONDATEUR = ("texte", "conseil", "quand", "prochaine", "relu", "nom", "genre", "mois")  # colonnes gardées telles quelles
 MAX_LIEUX = 8
-_E = donnees.bassin.emprise(donnees.B, "emprise_evenements")  # l'emprise des événements du bassin (D101)
-EMPRISE = (*_E["lat"], *_E["lon"])  # lat min, lat max, lon min, lon max
+
+
+def dans_emprise(b, lat, lon):
+    """Vrai si le site est dans l'emprise des événements du bassin `b` (D101 : `emprise_evenements`, sinon son emprise)."""
+    e = b["emprise_evenements"] if "emprise_evenements" in b else b["emprise"]
+    return donnees.bassin.dans_axe(lat, *e["lat"]) and donnees.bassin.dans_axe(lon, *e["lon"])
+
+
+def bassin_du_site(lat, lon, slug=None):
+    """La clé du bassin d'un événement : `slug` si son emprise contient le site, sinon None ; sans slug, le premier bassin
+    (ordre de data/bassins/) dont l'emprise des événements contient le site, None hors de tous."""
+    candidats = [donnees.bassin.charger(slug)] if slug else donnees.bassin.tous()
+    return next((b["cle"] for b in candidats if dans_emprise(b, lat, lon)), None)
+
+
+def bassin_du_fichier(fichier):
+    """Le slug du dossier parent d'un JSON collecté quand c'est un bassin (data/raw/evenements/<bassin>/x.json), sinon None."""
+    parent = Path(fichier).resolve().parent.name
+    return parent if parent in donnees.bassin.slugs() else None
 
 
 def identifiant(ev, zone):
@@ -44,14 +63,14 @@ def lieux_proches(ev, lieux, deja):
     return out
 
 
-def normaliser(ev, d, lieux):
-    """Un événement collecté → ligne du CSV, ou None (incomplet)."""
+def normaliser(ev, d, lieux, bassin=None):
+    """Un événement collecté → ligne du CSV, ou None (incomplet, ou hors de l'emprise du bassin `bassin` / de tout bassin)."""
     try:
         lat, lon = float(ev["lat"]), float(ev["lon"])
         mois = sorted({int(m) for m in ev["mois"]})
     except (KeyError, TypeError, ValueError):
         return None
-    if not (EMPRISE[0] <= lat <= EMPRISE[1] and EMPRISE[2] <= lon <= EMPRISE[3]) or not mois or min(mois) < 1 or max(mois) > 12:
+    if bassin_du_site(lat, lon, bassin) is None or not mois or min(mois) < 1 or max(mois) > 12:
         return None
     if ev.get("genre") not in evenements.GENRES or not ev.get("nom") or not ev.get("texte") or not ev.get("quand"):
         return None
@@ -113,8 +132,9 @@ def run(fichiers, chemin=evenements.CSV):
             existantes = list(csv.DictReader(f))
     nouvelles, ecartes = [], []
     for fichier in fichiers:
+        bassin = bassin_du_fichier(fichier)
         for ev in json.loads(Path(fichier).read_text(encoding="utf-8")):
-            ligne = normaliser(ev, d, lieux)
+            ligne = normaliser(ev, d, lieux, bassin)
             (nouvelles if ligne else ecartes).append(ligne or ev.get("nom", "?"))
     lignes = recompleter(fusionner(existantes, nouvelles), d, lieux)
     ecrire(lignes, chemin)

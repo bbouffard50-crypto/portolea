@@ -1,0 +1,1140 @@
+[
+ {
+  "nom": "Noć punog miseca (Nuit de la pleine lune)",
+  "genre": "festival",
+  "zone": "HR/region:Comitat de Zadar",
+  "lieux": [
+   "mediterranee-guides/osm-hr/Marina Zadar",
+   "mediterranee-guides/osm-hr/Olive Island Marina"
+  ],
+  "ville": "Zadar",
+  "lat": 44.115,
+  "lon": 15.224,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "début août, autour de la pleine lune, trois ou quatre soirs",
+  "prochaine": "",
+  "texte": "La Riva de Zadar n'est éclairée que par des torches, des bougies et la lune : les bateaux amarrés au quai servent d'étals où l'on sert thon, sardines, moules, fromages, figues et eau-de-vie de la région, avec groupes folkloriques et coutumes locales.",
+  "conseil": "Quai de la Riva occupé par les bateaux-étals pendant la fête ; viser la marina ou mouiller en dehors.",
+  "source": "Turistička zajednica Zadarske županije",
+  "url": "https://www.zadar.hr/en/events/night-of-the-full-moon",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Glazbene večeri u Sv. Donatu (Soirées musicales de Saint-Donat)",
+  "genre": "festival",
+  "zone": "HR/region:Comitat de Zadar",
+  "lieux": [
+   "mediterranee-guides/osm-hr/Marina Zadar",
+   "mediterranee-guides/osm-hr/Olive Island Marina"
+  ],
+  "ville": "Zadar",
+  "lat": 44.1157,
+  "lon": 15.2241,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "de début juillet à début août",
+  "prochaine": "",
+  "texte": "Festival de musique classique et ancienne créé en 1961 : une quinzaine de concerts donnés dans la rotonde préromane Saint-Donat, réputée pour son acoustique, ainsi que dans les églises Saint-Nicolas et Saint-Chrysogone et au fort de la presqu'île.",
+  "conseil": "",
+  "source": "Glazbene večeri u Sv. Donatu",
+  "url": "https://www.donat-festival.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Biograd Boat Show",
+  "genre": "festival",
+  "zone": "HR/region:Comitat de Zadar",
+  "lieux": [
+   "mediterranee-guides/osm-hr/Molum Marine club",
+   "mediterranee-guides/osm-hr/ACI Marina Žut"
+  ],
+  "ville": "Biograd na Moru",
+  "lat": 43.9389,
+  "lon": 15.4433,
+  "mois": [
+   10
+  ],
+  "quand": "fin octobre, cinq jours",
+  "prochaine": "2027-10-20/2027-10-24",
+  "texte": "Le plus grand salon nautique à flot de Croatie se tient dans la marina Kornati de Biograd : plusieurs centaines d'exposants et de bateaux neufs à l'eau, chantiers, accastillage et sociétés de location, de 10 h à 18 h.",
+  "conseil": "Les pontons de la marina Kornati sont occupés par les exposants pendant le salon : escale de passage à Biograd difficile cette semaine-là.",
+  "source": "Biograd Boat Show (Ilirija d.d.)",
+  "url": "https://www.bbs.com.hr/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Međunarodni dječji festival (Festival international de l'enfant)",
+  "genre": "festival",
+  "zone": "HR/region:Comitat de Zadar",
+  "lieux": [
+   "mediterranee-guides/osm-hr/ACI marina Vodice",
+   "mediterranee-guides/osm-hr/ACI Marina Skradin"
+  ],
+  "ville": "Šibenik",
+  "lat": 43.7357,
+  "lon": 15.8893,
+  "mois": [
+   6
+  ],
+  "quand": "deux semaines de la mi-juin à la fin juin",
+  "prochaine": "2027-06-12/2027-06-26",
+  "texte": "Depuis 1958, Šibenik consacre deux semaines de juin aux enfants : théâtre, marionnettes, ateliers et spectacles de rue investissent les places et les ruelles de la vieille ville, que les habitants appellent leur cinquième saison.",
+  "conseil": "",
+  "source": "Međunarodni dječji festival Šibenik",
+  "url": "https://www.mdf-sibenik.com/en/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Love International (Garden Resort, Tisno)",
+  "genre": "festival",
+  "zone": "HR/region:Comitat de Zadar",
+  "lieux": [
+   "mediterranee-guides/osm-hr/ACI Marina Jezera",
+   "mediterranee-guides/osm-hr/ACI marina Vodice"
+  ],
+  "ville": "Tisno",
+  "lat": 43.8003,
+  "lon": 15.6386,
+  "mois": [
+   7
+  ],
+  "quand": "début juillet, sept jours et sept nuits",
+  "prochaine": "",
+  "texte": "Héritier du Garden Festival né sur la côte dalmate il y a plus de vingt ans : une semaine de musique électronique sur la plage du Garden Resort, à la sortie de Tisno, avec plusieurs boat parties par jour qui partent du site vers le large.",
+  "conseil": "Les bateaux de fête du festival sortent plusieurs fois par jour de Tisno : chenal et mouillages voisins plus animés que d'habitude.",
+  "source": "Love International",
+  "url": "https://loveinternationalfestival.com/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Sudamja – fête de saint Domnius",
+  "genre": "fete_patronale",
+  "zone": "HR/region:Comitat de Split-Dalmatie",
+  "lieux": [
+   "mediterranee-guides/osm-hr/ACI Marina Split",
+   "mediterranee-guides/osm-hr/ACI Marina Trogir",
+   "mediterranee-guides/osm-hr/Marina Baotić"
+  ],
+  "ville": "Split",
+  "lat": 43.5081,
+  "lon": 16.4392,
+  "mois": [
+   5
+  ],
+  "quand": "le 7 mai, avec une dizaine de jours de festivités autour",
+  "prochaine": "",
+  "texte": "Fête du saint patron de Split : procession de la cathédrale jusqu'à la Riva, messe sur le quai, foire traditionnelle, klapas et groupes folkloriques, grand concert du soir. Autour du 7 mai, la ville aligne plus de 170 rendez-vous, régates comprises.",
+  "conseil": "Riva de Split entièrement occupée par la foire et la procession le 7 mai ; une régate est courue devant Zenta – Duilovo le week-end suivant.",
+  "source": "tportal.hr (presse)",
+  "url": "https://www.tportal.hr/vijesti/clanak/split-slavi-svetog-duju-ni-kisa-nije-pokvarila-dobro-raspolozenje-20260507",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Ultra Europe",
+  "genre": "festival",
+  "zone": "HR/region:Comitat de Split-Dalmatie",
+  "lieux": [
+   "mediterranee-guides/osm-hr/ACI Marina Split",
+   "mediterranee-guides/osm-hr/ACI Marina Trogir",
+   "mediterranee-guides/osm-hr/Marina Baotić"
+  ],
+  "ville": "Split",
+  "lat": 43.5186,
+  "lon": 16.4529,
+  "mois": [
+   7
+  ],
+  "quand": "deuxième week-end de juillet, trois soirs",
+  "prochaine": "2027-07-09/2027-07-11",
+  "texte": "Trois nuits de musique électronique au stade Park Mladeži, à un quart d'heure à pied du port de Split, avec les grandes têtes d'affiche de la scène internationale; le public vient de toute l'Europe et la ville vit au rythme du festival.",
+  "conseil": "Split saturée ce week-end-là : réserver sa place à l'ACI Marina bien à l'avance, nombreux bateaux de location au départ du port.",
+  "source": "Ultra Europe",
+  "url": "https://ultraeurope.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Splitsko ljeto (Été de Split)",
+  "genre": "festival",
+  "zone": "HR/region:Comitat de Split-Dalmatie",
+  "lieux": [
+   "mediterranee-guides/osm-hr/ACI Marina Split",
+   "mediterranee-guides/osm-hr/ACI Marina Trogir",
+   "mediterranee-guides/osm-hr/Marina Baotić"
+  ],
+  "ville": "Split",
+  "lat": 43.5083,
+  "lon": 16.4403,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "de la mi-juillet à la mi-août",
+  "prochaine": "",
+  "texte": "Un mois d'opéra, de théâtre, de danse et de concerts du Théâtre national croate joués en plein air sur le Péristyle du palais de Dioclétien et dans d'autres cours et places de la vieille ville de Split.",
+  "conseil": "",
+  "source": "Splitsko ljeto (HNK Split)",
+  "url": "https://www.splitsko-ljeto.hr/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Regata Mrduja",
+  "genre": "regate",
+  "zone": "HR/region:Comitat de Split-Dalmatie",
+  "lieux": [
+   "mediterranee-guides/osm-hr/ACI Marina Split",
+   "mediterranee-guides/osm-hr/ACI Marina Trogir",
+   "mediterranee-guides/osm-hr/Marina Baotić"
+  ],
+  "ville": "Split",
+  "lat": 43.504,
+  "lon": 16.435,
+  "mois": [
+   10
+  ],
+  "quand": "premier samedi d'octobre",
+  "prochaine": "",
+  "texte": "Courue depuis 1927, l'une des plus anciennes régates d'Europe : une flotte de croiseurs de Croatie et d'ailleurs part de Split, contourne l'îlot de Mrduja entre Brač et Šolta et revient à Sustipan. Elle clôt le Split Sailing Festival du club Labud.",
+  "conseil": "Zone de régate à éviter le samedi entre Split, l'îlot de Mrduja (devant Milna) et Šolta ; départ et arrivée devant la ville.",
+  "source": "JK Labud / Turistička zajednica grada Splita",
+  "url": "https://visitsplit.com/it/8153/split-sailing-festival-2026",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Pula Film Festival",
+  "genre": "festival",
+  "zone": "HR/region:Comitat d'Istrie",
+  "lieux": [
+   "mediterranee-guides/osm-hr/ACI Marina Pula",
+   "mediterranee-guides/osm-hr/ACI marina Pomer"
+  ],
+  "ville": "Pula",
+  "lat": 44.8731,
+  "lon": 13.85,
+  "mois": [
+   7
+  ],
+  "quand": "mi-juillet, six jours",
+  "prochaine": "",
+  "texte": "Le festival national du cinéma croate projette ses films en compétition à 21 h 15 dans l'amphithéâtre romain de Pula, à deux pas du port, devant plusieurs milliers de spectateurs chaque soir; les sections parallèles occupent les salles de la ville.",
+  "conseil": "",
+  "source": "Pula Film Festival",
+  "url": "https://www.pulafilmfestival.hr/en/program/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Weekend Media Festival",
+  "genre": "festival",
+  "zone": "HR/region:Comitat d'Istrie",
+  "lieux": [
+   "mediterranee-guides/osm-hr/Rovinj - Južna luka",
+   "mediterranee-guides/osm-hr/Marina Vrsar"
+  ],
+  "ville": "Rovinj",
+  "lat": 45.079,
+  "lon": 13.638,
+  "mois": [
+   9
+  ],
+  "quand": "quatrième week-end de septembre, quatre jours",
+  "prochaine": "2027-09-23/2027-09-26",
+  "texte": "Le grand rendez-vous régional de la communication et des médias s'installe chaque fin septembre dans l'ancienne manufacture de tabac de Rovinj : conférences le jour, concerts et soirées le long du port la nuit, plusieurs milliers de participants.",
+  "conseil": "",
+  "source": "Turistička zajednica Istarske županije (istra.hr)",
+  "url": "https://www.istra.hr/en/destinations/rovinj/events",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Ribarska fešta de Vrsar (fête des pêcheurs)",
+  "genre": "fete_patronale",
+  "zone": "HR/region:Comitat d'Istrie",
+  "lieux": [
+   "mediterranee-guides/osm-hr/Marina Vrsar",
+   "mediterranee-guides/osm-hr/Rovinj - Južna luka"
+  ],
+  "ville": "Vrsar",
+  "lat": 45.1497,
+  "lon": 13.603,
+  "mois": [
+   4
+  ],
+  "quand": "fin avril, une soirée sur le port",
+  "prochaine": "2027-04-30/2027-04-30",
+  "texte": "Soirée de fête des pêcheurs sur les quais de Vrsar : poisson grillé et sardines préparés par les pêcheurs du port, vin d'Istrie et musique populaire face au chapelet d'îlots de l'archipel.",
+  "conseil": "",
+  "source": "Turistička zajednica općine Vrsar",
+  "url": "https://www.infovrsar.com/en/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Plava Laguna Croatia Open Umag (tournoi ATP)",
+  "genre": "culture",
+  "zone": "HR/region:Comitat d'Istrie",
+  "lieux": [
+   "mediterranee-guides/osm-hr/ACI Marina Umag"
+  ],
+  "ville": "Umag",
+  "lat": 45.4475,
+  "lon": 13.517,
+  "mois": [
+   7
+  ],
+  "quand": "deuxième et troisième semaine de juillet, dix jours",
+  "prochaine": "",
+  "texte": "Le tournoi de tennis ATP d'Umag se joue sur la terre battue du complexe Stella Maris, en bord de mer à la sortie nord de la ville; dix jours de matchs, de concerts et de soirées qui attirent les visiteurs de toute l'Istrie et d'Italie.",
+  "conseil": "",
+  "source": "Turistička zajednica Istre – Colours of Istria",
+  "url": "https://www.coloursofistria.com/en/events",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Riječki karneval (Carnaval de Rijeka)",
+  "genre": "carnaval",
+  "zone": "HR/region:Comitat de Primorje-Gorski Kotar",
+  "lieux": [
+   "mediterranee-guides/osm-hr/ACI marina Rijeka u izgradnji",
+   "mediterranee-guides/osm-hr/Luka Volosko",
+   "mediterranee-guides/osm-hr/ACI Marina Opatija"
+  ],
+  "ville": "Rijeka",
+  "lat": 45.327,
+  "lon": 14.442,
+  "mois": [
+   1,
+   2
+  ],
+  "quand": "de la mi-janvier au mardi gras, grand défilé international le dimanche avant le mardi gras",
+  "prochaine": "2027-01-22/2027-02-07",
+  "texte": "Le plus grand carnaval de Croatie : élection de la reine et remise des clés de la ville, défilé des enfants, puis grand défilé international sur le Korzo avec des dizaines de groupes masqués, dont les zvončari aux cloches et peaux de mouton du Kvarner.",
+  "conseil": "",
+  "source": "Turistička zajednica grada Rijeke",
+  "url": "https://www.visitrijeka.hr/en/rijeka-carnival/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Carnaval d'Opatija",
+  "genre": "carnaval",
+  "zone": "HR/region:Comitat de Primorje-Gorski Kotar",
+  "lieux": [
+   "mediterranee-guides/osm-hr/Luka Volosko",
+   "mediterranee-guides/osm-hr/ACI Marina Opatija",
+   "mediterranee-guides/osm-hr/ACI marina Rijeka u izgradnji"
+  ],
+  "ville": "Opatija",
+  "lat": 45.3378,
+  "lon": 14.305,
+  "mois": [
+   1,
+   2
+  ],
+  "quand": "du 17 janvier (Saint-Antoine) au mardi gras",
+  "prochaine": "2027-01-17/2027-02-10",
+  "texte": "La cinquième saison d'Opatija s'ouvre à la Saint-Antoine avec le lever du drapeau et la pendaison du Pust, le pantin chargé des malheurs de l'année écoulée; suivent plusieurs semaines de bals masqués et de défilés sur la riviera jusqu'au mardi gras.",
+  "conseil": "",
+  "source": "Turistička zajednica grada Opatije",
+  "url": "https://www.visitopatija.com/en/carnival",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Rabska fjera (foire médiévale de Rab)",
+  "genre": "culture",
+  "zone": "HR/region:Comitat de Primorje-Gorski Kotar",
+  "lieux": [
+   "mediterranee-guides/osm-hr/ACI Marina Rab",
+   "mediterranee-guides/osm-hr/ACI Marina Supetarska Draga"
+  ],
+  "ville": "Rab",
+  "lat": 44.7566,
+  "lon": 14.76,
+  "mois": [
+   7
+  ],
+  "quand": "du 25 au 27 juillet",
+  "prochaine": "",
+  "texte": "Trois jours où la ville de Rab revient au Moyen Âge : artisans en costume dans les ruelles, arbalétriers, cuisine d'époque, cortèges et jeux autour des quatre clochers de la vieille ville, du 25 au 27 juillet chaque année.",
+  "conseil": "ACI Marina Rab très demandée ces trois soirs.",
+  "source": "Turistička zajednica grada Raba",
+  "url": "https://www.rab-visit.com/en/events",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Ribarski dani de Punat (fête des pêcheurs)",
+  "genre": "fete_patronale",
+  "zone": "HR/region:Comitat de Primorje-Gorski Kotar",
+  "lieux": [
+   "mediterranee-guides/osm-hr/Marina Punat"
+  ],
+  "ville": "Punat",
+  "lat": 45.019,
+  "lon": 14.629,
+  "mois": [
+   8
+  ],
+  "quand": "premier week-end d'août, deux soirs",
+  "prochaine": "",
+  "texte": "Fête traditionnelle des pêcheurs de Punat, sur la place du centre face à la baie fermée de Puntarska draga : poisson grillé et vin de l'île de Krk servis à partir de 21 h, orchestres et danse deux soirs de suite.",
+  "conseil": "",
+  "source": "Turistička zajednica općine Punat",
+  "url": "https://tzpunat.hr/en/events-and-news/event-calendar/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Croatia Cup – régate internationale de Punat",
+  "genre": "regate",
+  "zone": "HR/region:Comitat de Primorje-Gorski Kotar",
+  "lieux": [
+   "mediterranee-guides/osm-hr/Marina Punat"
+  ],
+  "ville": "Punat",
+  "lat": 45.025,
+  "lon": 14.63,
+  "mois": [
+   5,
+   6
+  ],
+  "quand": "fin mai – début juin, une semaine",
+  "prochaine": "",
+  "texte": "Régate internationale de dériveurs et quillards courue depuis une quarantaine d'années sur le plan d'eau du Kvarnerić, au départ de la marina de Punat; une semaine de manches avec des équipages venus de toute l'Europe centrale.",
+  "conseil": "Zone de course devant Punat et dans le Kvarnerić pendant la semaine de régate.",
+  "source": "Turistička zajednica općine Punat",
+  "url": "https://tzpunat.hr/en/events-and-news/event-calendar/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Korkyra Baroque Festival",
+  "genre": "festival",
+  "zone": "HR/region:Comitat de Dubrovnik-Neretva",
+  "lieux": [
+   "mediterranee-guides/osm-hr/ACI Marina Korčula"
+  ],
+  "ville": "Korčula",
+  "lat": 42.961,
+  "lon": 17.136,
+  "mois": [
+   9
+  ],
+  "quand": "début septembre, une semaine",
+  "prochaine": "",
+  "texte": "Festival de musique baroque qui s'ouvre début septembre dans la vieille ville de Korčula, traditionnellement par une représentation de la Moreška, la danse des épées attestée depuis 1666; ensembles européens de musique ancienne dans la cathédrale et les églises de l'île.",
+  "conseil": "",
+  "source": "Korkyra Baroque Festival",
+  "url": "https://korkyrabaroque.com/",
+  "confiance": "faible"
+ },
+ {
+  "nom": "Fašinada de Perast",
+  "genre": "religieux",
+  "zone": "ME",
+  "lieux": [
+   "mediterranee-guides/montenegro/Perast",
+   "mediterranee-guides/osm-me/Porto Montenegro",
+   "mediterranee-guides/osm-me/Pine",
+   "mediterranee-guides/montenegro/Kotor marina",
+   "mediterranee-guides/osm-me/Aeroport Marina",
+   "mediterranee-guides/osm-me/Portonovi Marina"
+  ],
+  "ville": "Perast",
+  "lat": 42.4873,
+  "lon": 18.6962,
+  "mois": [
+   7
+  ],
+  "quand": "le 22 juillet, au coucher du soleil",
+  "prochaine": "",
+  "texte": "Au coucher du soleil, un convoi de barques décorées de branchages et chargées de pierres, liées les unes aux autres, quitte Perast vers l'îlot de Notre-Dame-du-Rocher; les hommes y jettent les pierres pour consolider l'île artificielle, tradition perpétuée depuis des siècles.",
+  "conseil": "Ne pas mouiller sur l'axe Perast – îlot de Gospa od Škrpjela en fin d'après-midi ce jour-là ; le plan d'eau est occupé par le convoi des barques.",
+  "source": "Nacionalna turistička organizacija Crne Gore",
+  "url": "https://www.montenegro.travel/en/explore-montenegro/events-in-montenegro/79-fasinada",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Bokeljska noć (Nuit des Bouches de Kotor)",
+  "genre": "festival",
+  "zone": "ME",
+  "lieux": [
+   "mediterranee-guides/montenegro/Kotor marina",
+   "mediterranee-guides/osm-me/Aeroport Marina",
+   "mediterranee-guides/osm-me/Pine",
+   "mediterranee-guides/osm-me/Porto Montenegro",
+   "mediterranee-guides/montenegro/Perast"
+  ],
+  "ville": "Kotor",
+  "lat": 42.4247,
+  "lon": 18.77,
+  "mois": [
+   8
+  ],
+  "quand": "un samedi de la seconde quinzaine d'août, en soirée",
+  "prochaine": "",
+  "texte": "Une quarantaine de barques décorées défilent le soir devant le quai de Kotor et un jury, suivies d'un feu d'artifice musical tiré depuis la mer; la fête se poursuit sur les places de la vieille ville. Inscrite au patrimoine immatériel du Monténégro.",
+  "conseil": "Feu d'artifice tiré depuis la mer devant Kotor, visible du mouillage ; plan d'eau devant la vieille ville occupé par le défilé des barques.",
+  "source": "Turistička organizacija Kotor / Total Montenegro News",
+  "url": "https://total-montenegro-news.com/lifestyle/4876-bokeljska-night",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Fête de saint Tryphon (Tripundanske svečanosti)",
+  "genre": "fete_patronale",
+  "zone": "ME",
+  "lieux": [
+   "mediterranee-guides/montenegro/Kotor marina",
+   "mediterranee-guides/osm-me/Aeroport Marina",
+   "mediterranee-guides/osm-me/Pine",
+   "mediterranee-guides/osm-me/Porto Montenegro"
+  ],
+  "ville": "Kotor",
+  "lat": 42.4247,
+  "lon": 18.7712,
+  "mois": [
+   2
+  ],
+  "quand": "le 3 février",
+  "prochaine": "",
+  "texte": "Fête du saint patron de Kotor : messe et procession des reliques dans la vieille ville, et danse en cercle de la Marine des Bouches (Bokeljska mornarica), confrérie de marins en uniforme d'apparat, devant la cathédrale Saint-Tryphon.",
+  "conseil": "",
+  "source": "Turistička organizacija Kotor",
+  "url": "https://kotor.travel/en/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Carnaval de Kotor",
+  "genre": "carnaval",
+  "zone": "ME",
+  "lieux": [
+   "mediterranee-guides/montenegro/Kotor marina",
+   "mediterranee-guides/osm-me/Aeroport Marina",
+   "mediterranee-guides/osm-me/Pine",
+   "mediterranee-guides/osm-me/Porto Montenegro"
+  ],
+  "ville": "Kotor",
+  "lat": 42.4247,
+  "lon": 18.7712,
+  "mois": [
+   2,
+   8
+  ],
+  "quand": "carnaval d'hiver en février et carnaval d'été début août",
+  "prochaine": "",
+  "texte": "Kotor fête deux fois le carnaval : en février, bals masqués et défilé dans la vieille ville avec le jugement et la crémation du pantin de carnaval; début août, défilé international de groupes masqués le long du front de mer.",
+  "conseil": "",
+  "source": "Turistička organizacija Kotor",
+  "url": "https://kotor.travel/en/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Carnaval international de Tivat",
+  "genre": "carnaval",
+  "zone": "ME",
+  "lieux": [
+   "mediterranee-guides/osm-me/Pine",
+   "mediterranee-guides/osm-me/Porto Montenegro",
+   "mediterranee-guides/osm-me/Aeroport Marina",
+   "mediterranee-guides/montenegro/Perast",
+   "mediterranee-guides/montenegro/Kotor marina",
+   "mediterranee-guides/montenegro/Luštica Bay Marina",
+   "mediterranee-guides/osm-me/Portonovi Marina"
+  ],
+  "ville": "Tivat",
+  "lat": 42.4345,
+  "lon": 18.695,
+  "mois": [
+   6
+  ],
+  "quand": "trois jours en juin",
+  "prochaine": "",
+  "texte": "Trois jours de carnaval ouvrent la saison d'été à Tivat : cortège de groupes masqués venus de la région, bal sur l'eau et animations sur le front de mer de Pine, à côté de Porto Montenegro.",
+  "conseil": "",
+  "source": "Turistička organizacija Tivat",
+  "url": "https://tivat.travel/en/festivals-and-manifestations/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Purgatorije – été culturel de Tivat",
+  "genre": "festival",
+  "zone": "ME",
+  "lieux": [
+   "mediterranee-guides/osm-me/Porto Montenegro",
+   "mediterranee-guides/osm-me/Pine",
+   "mediterranee-guides/osm-me/Aeroport Marina",
+   "mediterranee-guides/montenegro/Kotor marina",
+   "mediterranee-guides/montenegro/Luštica Bay Marina"
+  ],
+  "ville": "Tivat",
+  "lat": 42.433,
+  "lon": 18.696,
+  "mois": [
+   6,
+   7,
+   8
+  ],
+  "quand": "de la mi-juin à la fin août",
+  "prochaine": "",
+  "texte": "Tout l'été, le Centre culturel de Tivat programme théâtre, concerts et spectacles sur la scène de plein air de la villa Buća, demeure d'été du XVIIe siècle au cœur de la ville, à quelques minutes à pied des marinas.",
+  "conseil": "",
+  "source": "Turistička organizacija Tivat",
+  "url": "https://tivat.travel/en/festivals-and-manifestations/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fête de Gornja Lastva",
+  "genre": "fete_patronale",
+  "zone": "ME",
+  "lieux": [
+   "mediterranee-guides/osm-me/Porto Montenegro",
+   "mediterranee-guides/osm-me/Pine",
+   "mediterranee-guides/montenegro/Perast",
+   "mediterranee-guides/osm-me/Portonovi Marina"
+  ],
+  "ville": "Tivat",
+  "lat": 42.442,
+  "lon": 18.677,
+  "mois": [
+   8
+  ],
+  "quand": "premier samedi d'août",
+  "prochaine": "",
+  "texte": "Fête d'été du village perché de Gornja Lastva, hameau de pierre conservé au-dessus de Tivat, organisée le premier samedi d'août : soirée populaire dans les ruelles et sur le parvis de l'église, avec vue sur toute la baie de Tivat et les marinas.",
+  "conseil": "",
+  "source": "Turistička organizacija Tivat",
+  "url": "https://tivat.travel/en/festivals-and-manifestations/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Praznik mimoze (Fête des mimosas)",
+  "genre": "festival",
+  "zone": "ME",
+  "lieux": [
+   "mediterranee-guides/montenegro/Škver harbour",
+   "mediterranee-guides/montenegro/Lazure Marina",
+   "mediterranee-guides/montenegro/Rose bay",
+   "mediterranee-guides/osm-me/Portonovi Marina",
+   "mediterranee-guides/montenegro/Luštica Bay Marina"
+  ],
+  "ville": "Herceg Novi",
+  "lat": 42.453,
+  "lon": 18.537,
+  "mois": [
+   2
+  ],
+  "quand": "en février, plusieurs week-ends",
+  "prochaine": "",
+  "texte": "Le grand rendez-vous d'hiver du Monténégro, qui compte près de soixante éditions : cortèges de majorettes et de fanfares brandissant des branches de mimosa en fleurs, fêtes du poisson et du vin sur le front de mer, concerts et bals masqués.",
+  "conseil": "",
+  "source": "Turistička organizacija Herceg Novi",
+  "url": "https://hercegnovi.travel/en/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Sea Dance Festival",
+  "genre": "festival",
+  "zone": "ME",
+  "lieux": [
+   "mediterranee-guides/montenegro/Budva port",
+   "mediterranee-guides/montenegro/Sveti Stefan"
+  ],
+  "ville": "Budva (Bečići)",
+  "lat": 42.283,
+  "lon": 18.862,
+  "mois": [
+   8
+  ],
+  "quand": "dernier week-end d'août, trois soirs",
+  "prochaine": "",
+  "texte": "Trois nuits de musique électronique et pop sur la plage de Bečići, dans la baie voisine de Budva, avec plusieurs scènes montées sur le sable et des dizaines de milliers de festivaliers venus de la région.",
+  "conseil": "",
+  "source": "Turistička organizacija Budva",
+  "url": "https://budva.travel/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Grad Teatar Budva",
+  "genre": "festival",
+  "zone": "ME",
+  "lieux": [
+   "mediterranee-guides/montenegro/Budva port",
+   "mediterranee-guides/montenegro/Sveti Stefan"
+  ],
+  "ville": "Budva",
+  "lat": 42.278,
+  "lon": 18.838,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "de début juillet à fin août",
+  "prochaine": "",
+  "texte": "Pendant tout l'été, la vieille ville de Budva devient un théâtre : pièces jouées sur les remparts et les places, concerts, expositions et rencontres littéraires, dans un festival qui en est à sa quarantième année.",
+  "conseil": "",
+  "source": "Grad Teatar Budva",
+  "url": "https://gradteatar.me/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Petrovačka noć (Nuit de Petrovac)",
+  "genre": "festival",
+  "zone": "ME",
+  "lieux": [
+   "mediterranee-guides/montenegro/Sveti Stefan",
+   "mediterranee-guides/montenegro/Budva port"
+  ],
+  "ville": "Petrovac",
+  "lat": 42.2056,
+  "lon": 18.9411,
+  "mois": [
+   8
+  ],
+  "quand": "dernière décade d'août, une soirée après une semaine d'animations",
+  "prochaine": "",
+  "texte": "Grande nuit de fête sur la promenade de Petrovac, petite station au sud de Sveti Stefan : concerts sur la plage, poisson et vin servis le long du front de mer, après une semaine d'animations dans la baie.",
+  "conseil": "",
+  "source": "Turistička organizacija Budva",
+  "url": "https://budva.travel/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Dan širuna (Journée du chinchard)",
+  "genre": "gastronomie",
+  "zone": "ME",
+  "lieux": [
+   "mediterranee-guides/montenegro/Budva port",
+   "mediterranee-guides/montenegro/Sveti Stefan"
+  ],
+  "ville": "Budva",
+  "lat": 42.2797,
+  "lon": 18.8396,
+  "mois": [
+   10
+  ],
+  "quand": "première quinzaine d'octobre",
+  "prochaine": "",
+  "texte": "Fête gastronomique du chinchard, poisson emblématique de la côte de Budva, qui en est à près de soixante éditions : grillades de širun servies sur le port et dans les restaurants, concerts et animations de fin de saison.",
+  "conseil": "",
+  "source": "Turistička organizacija Budva",
+  "url": "https://budva.travel/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Barski ljetopis (Chroniques de Bar)",
+  "genre": "festival",
+  "zone": "ME",
+  "lieux": [
+   "mediterranee-guides/montenegro/Marina Bar"
+  ],
+  "ville": "Bar",
+  "lat": 42.099,
+  "lon": 19.095,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "juillet et août",
+  "prochaine": "",
+  "texte": "Festival d'été de Bar : théâtre, concerts, cinéma et expositions répartis en juillet et août entre la promenade du front de mer, la ville nouvelle et la cité fortifiée de Stari Bar, avec une fête des pêcheurs sur la promenade du port.",
+  "conseil": "",
+  "source": "Turistička organizacija Bar",
+  "url": "https://bar.travel/events-and-festivals/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Maslinijada (Fête de l'olive) de Stari Bar",
+  "genre": "gastronomie",
+  "zone": "ME",
+  "lieux": [
+   "mediterranee-guides/montenegro/Marina Bar"
+  ],
+  "ville": "Stari Bar",
+  "lat": 42.095,
+  "lon": 19.137,
+  "mois": [
+   11
+  ],
+  "quand": "en novembre",
+  "prochaine": "",
+  "texte": "Fête de l'olive au pied de la vieille ville fortifiée de Stari Bar, dans la région de la Stara maslina, l'un des plus vieux oliviers du monde : dégustation et concours d'huiles, produits des oléiculteurs de la côte, musique traditionnelle.",
+  "conseil": "",
+  "source": "Turistička organizacija Bar",
+  "url": "https://bar.travel/events-and-festivals/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Saranda Fest",
+  "genre": "festival",
+  "zone": "AL",
+  "lieux": [
+   "mediterranee-guides/osm-al/Porti i Sarandës",
+   "mediterranee-guides/albanie/Ksamil"
+  ],
+  "ville": "Sarandë",
+  "lat": 39.875,
+  "lon": 20.005,
+  "mois": [
+   6
+  ],
+  "quand": "fin juin, six jours",
+  "prochaine": "",
+  "texte": "Festival international non compétitif de folklore sur le front de mer de Sarandë : ensembles de danse traditionnelle, chœurs, majorettes et orchestres venus des Balkans et d'Europe se produisent en plein air face à la baie et à Corfou.",
+  "conseil": "",
+  "source": "European Association of Folklore Festivals – Saranda Fest",
+  "url": "https://eaff.eu/en/festivals/1573-5433-international-festival-saranda-fest",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Himara International Music Festival",
+  "genre": "festival",
+  "zone": "AL",
+  "lieux": [
+   "mediterranee-guides/albanie/Himarë port",
+   "mediterranee-guides/albanie/Porto Palermo"
+  ],
+  "ville": "Himarë",
+  "lat": 40.114,
+  "lon": 19.742,
+  "mois": [
+   8
+  ],
+  "quand": "seconde quinzaine d'août, une semaine",
+  "prochaine": "",
+  "texte": "Une semaine de concerts de musique classique, de folk et de jazz dans le château de Himarë, qui domine le port et la baie, et dans l'église de Tous-les-Saints de la vieille ville perchée.",
+  "conseil": "",
+  "source": "Himara.net (agenda local)",
+  "url": "https://himara.net/events",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Dormition de la Vierge (Panagia)",
+  "genre": "religieux",
+  "zone": "AL",
+  "lieux": [
+   "mediterranee-guides/albanie/Himarë port",
+   "mediterranee-guides/albanie/Porto Palermo"
+  ],
+  "ville": "Himarë",
+  "lat": 40.101,
+  "lon": 19.744,
+  "mois": [
+   8
+  ],
+  "quand": "le 15 août",
+  "prochaine": "",
+  "texte": "Grande fête orthodoxe de la Riviera albanaise : liturgies dans les églises de Himarë (Athali) et de Dhërmi (Panagia), suivies de repas de famille, de musique et de danses dans les villages de la côte, au cœur de la saison balnéaire.",
+  "conseil": "",
+  "source": "Himara.net (agenda local)",
+  "url": "https://himara.net/events",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Pâques orthodoxe à Himarë",
+  "genre": "religieux",
+  "zone": "AL",
+  "lieux": [
+   "mediterranee-guides/albanie/Himarë port",
+   "mediterranee-guides/albanie/Porto Palermo"
+  ],
+  "ville": "Himarë",
+  "lat": 40.101,
+  "lon": 19.744,
+  "mois": [
+   4,
+   5
+  ],
+  "quand": "Pâques orthodoxe",
+  "prochaine": "",
+  "texte": "Offices de la Semaine sainte et de la nuit pascale dans les églises byzantines de Himarë et des villages voisins, procession aux chandelles à minuit, puis agneau rôti et œufs rouges en famille : le temps fort de l'année pour la communauté orthodoxe de la Riviera.",
+  "conseil": "",
+  "source": "Himara.net (agenda local)",
+  "url": "https://himara.net/events",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Fête du Drapeau (Dita e Flamurit)",
+  "genre": "fete_nationale",
+  "zone": "AL",
+  "lieux": [
+   "mediterranee-guides/albanie/Vlorë port",
+   "mediterranee-guides/albanie/Orikum Marina"
+  ],
+  "ville": "Vlorë",
+  "lat": 40.466,
+  "lon": 19.489,
+  "mois": [
+   11
+  ],
+  "quand": "le 28 novembre",
+  "prochaine": "",
+  "texte": "C'est à Vlorë qu'Ismail Qemali a proclamé l'indépendance de l'Albanie et hissé le drapeau le 28 novembre 1912 : la ville est chaque année le centre des cérémonies nationales, avec cortèges officiels, drapeaux rouges à l'aigle noir et concerts place du Drapeau.",
+  "conseil": "",
+  "source": "Wikipedia – Independence Day (Albania)",
+  "url": "https://en.wikipedia.org/wiki/Flag_Day_(Albania)",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festival international de folklore « Festival Days in Albania »",
+  "genre": "festival",
+  "zone": "AL",
+  "lieux": [
+   "mediterranee-guides/albanie/Durrës port"
+  ],
+  "ville": "Durrës",
+  "lat": 41.312,
+  "lon": 19.445,
+  "mois": [
+   6
+  ],
+  "quand": "fin juin, cinq jours",
+  "prochaine": "",
+  "texte": "Cinq jours de chœurs, de troupes de danse folklorique et d'orchestres venus de plusieurs pays, qui se produisent en plein air sur le front de mer et les places de Durrës, à côté du port.",
+  "conseil": "",
+  "source": "TV Alb (agenda, presse)",
+  "url": "https://tvalb.com/en/blog/albanian-summer-festivals-2026/",
+  "confiance": "faible"
+ },
+ {
+  "nom": "Festival international de Carthage",
+  "genre": "festival",
+  "zone": "TN",
+  "lieux": [
+   "mediterranee-guides/tunisie/Sidi Bou Said",
+   "mediterranee-guides/tunisie/Port de La Goulette",
+   "mediterranee-guides/tunisie/Marina Gammarth"
+  ],
+  "ville": "Carthage",
+  "lat": 36.8534,
+  "lon": 10.3242,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "de la mi-juillet au 20 août environ",
+  "prochaine": "",
+  "texte": "Créé en 1964, le grand festival d'été tunisien donne une vingtaine de soirées de musique arabe et internationale dans le théâtre romain de Carthage, sur la colline au-dessus du golfe, à quelques minutes de Sidi Bou Saïd.",
+  "conseil": "",
+  "source": "Festival international de Carthage (via La Presse / AllAfrica)",
+  "url": "https://fr.allafrica.com/stories/202607080297.html",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Procession de la Madone de Trapani à La Goulette",
+  "genre": "religieux",
+  "zone": "TN",
+  "lieux": [
+   "mediterranee-guides/tunisie/Port de La Goulette",
+   "mediterranee-guides/tunisie/Sidi Bou Said",
+   "mediterranee-guides/tunisie/Marina Gammarth"
+  ],
+  "ville": "La Goulette",
+  "lat": 36.8185,
+  "lon": 10.3055,
+  "mois": [
+   8
+  ],
+  "quand": "le 15 août",
+  "prochaine": "",
+  "texte": "La statue de Notre-Dame de Trapani, portée par une dizaine d'hommes, traverse les rues de la Petite Sicile jusqu'au port, où les barques de pêche pavoisées sont bénies; tradition des pêcheurs siciliens du début du XXe siècle, interrompue dans les années 1960 et reprise depuis.",
+  "conseil": "Bénédiction des bateaux au port de pêche de La Goulette en fin d'après-midi le 15 août.",
+  "source": "La Presse de Tunisie",
+  "url": "https://www.lapresse.tn/2026/08/14/15-aout-sortie-traditionnelle-de-la-madona-lete-est-fini/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festival international de Hammamet",
+  "genre": "festival",
+  "zone": "TN",
+  "lieux": [
+   "mediterranee-guides/tunisie/Port de Plaisance Yasmine Hammamet"
+  ],
+  "ville": "Hammamet",
+  "lat": 36.3975,
+  "lon": 10.558,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "de la mi-juillet à la mi-août",
+  "prochaine": "",
+  "texte": "Depuis 1964, une trentaine de spectacles de musique, de théâtre et de danse se succèdent chaque été dans l'amphithéâtre de plein air du Centre culturel international de Hammamet, bâti face à la mer dans les jardins de la villa Sebastian.",
+  "conseil": "",
+  "source": "La Presse de Tunisie",
+  "url": "https://www.lapresse.tn/2026/06/29/la-60eme-edition-du-festival-international-de-hammamet-du-11-juillet-au-13-aout-2026-60-ans-de-scene/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festival international de Bizerte",
+  "genre": "festival",
+  "zone": "TN",
+  "lieux": [
+   "mediterranee-guides/tunisie/Marina de Bizerte",
+   "mediterranee-guides/tunisie/Port de Cap Zebib"
+  ],
+  "ville": "Bizerte",
+  "lat": 37.277,
+  "lon": 9.869,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "de la mi-juillet à la mi-août",
+  "prochaine": "",
+  "texte": "Une quinzaine de soirées de musique arabe et internationale, de théâtre et d'humour au théâtre de plein air de Bizerte, à deux pas de la corniche et de la marina, pour un festival qui dépasse les quarante éditions.",
+  "conseil": "",
+  "source": "La Presse de Tunisie",
+  "url": "https://www.lapresse.tn/2026/07/01/amina-fakhet-cheb-mami-et-saber-rebai-a-laffiche-du-festival-international-de-bizerte/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Tabarka Jazz Festival",
+  "genre": "festival",
+  "zone": "TN",
+  "lieux": [
+   "mediterranee-guides/tunisie/Port de Tabarka"
+  ],
+  "ville": "Tabarka",
+  "lat": 36.9575,
+  "lon": 8.752,
+  "mois": [
+   7
+  ],
+  "quand": "première décade de juillet, une semaine",
+  "prochaine": "",
+  "texte": "Fondé en 1973, le festival de jazz de Tabarka réunit des grands noms du jazz international au Théâtre de la Mer, au bord de l'eau près du port, et propose chaque soir des concerts gratuits de street jazz sur les places et dans les rues de la ville.",
+  "conseil": "",
+  "source": "La Presse de Tunisie",
+  "url": "https://www.lapresse.tn/2026/06/08/le-festival-international-de-jazz-de-tabarka-signe-son-grand-retour-apres-six-ans-dabsence/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Carnaval d'Aoussou",
+  "genre": "carnaval",
+  "zone": "TN",
+  "lieux": [
+   "mediterranee-guides/tunisie/Port El Kantaoui"
+  ],
+  "ville": "Sousse",
+  "lat": 35.829,
+  "lon": 10.638,
+  "mois": [
+   7
+  ],
+  "quand": "seconde quinzaine de juillet, grand défilé le dernier week-end",
+  "prochaine": "",
+  "texte": "Fondé en 1958 sur une tradition qui remonte aux fêtes de la mer de l'Antiquité, le carnaval de Sousse ouvre sur la plage de Boujaafar puis fait défiler chars, fanfares, marionnettes géantes et troupes étrangères sur la corniche et l'avenue Bourguiba, avec un second défilé sur les quais de Port El Kantaoui.",
+  "conseil": "Défilé sur les quais de Port El Kantaoui le dimanche de clôture ; feu d'artifice tiré sur la plage de Boujaafar à Sousse.",
+  "source": "La Presse de Tunisie / Webdo",
+  "url": "https://www.lapresse.tn/2026/07/10/festival-daoussou-histoire-traditions-et-culture/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festival international de Monastir",
+  "genre": "festival",
+  "zone": "TN",
+  "lieux": [
+   "mediterranee-guides/tunisie/Port de Monastir",
+   "mediterranee-guides/tunisie/Îles Kuriat"
+  ],
+  "ville": "Monastir",
+  "lat": 35.7784,
+  "lon": 10.8338,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "de la fin juillet à la mi-août",
+  "prochaine": "",
+  "texte": "Fondé en 1964, le festival donne une vingtaine de soirées de musique et de théâtre à l'intérieur du Ribat de Monastir, forteresse du VIIIe siècle qui se dresse au bord de l'eau, juste au-dessus du port de plaisance.",
+  "conseil": "",
+  "source": "WebManagerCenter (presse)",
+  "url": "https://www.webmanagercenter.com/2026/07/17/570205/festival-international-de-monastir-2026-lotfi-bouchnak-ziara-kaso-le-programme-devoile/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Nuits de Mahdia",
+  "genre": "festival",
+  "zone": "TN",
+  "lieux": [
+   "mediterranee-guides/tunisie/Mahdia"
+  ],
+  "ville": "Mahdia",
+  "lat": 35.504,
+  "lon": 11.075,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "de la fin juillet à la mi-août",
+  "prochaine": "",
+  "texte": "Près de cinquante éditions pour ce festival d'été qui installe sa scène dans le Borj el Kebir, la forteresse ottomane à la pointe du cap de Mahdia : une douzaine de soirées de musique et de spectacle face à la mer.",
+  "conseil": "",
+  "source": "La Presse de Tunisie",
+  "url": "https://www.lapresse.tn/2026/07/08/49e-festival-international-des-nuits-de-mahdia/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festival international de Sfax",
+  "genre": "festival",
+  "zone": "TN",
+  "lieux": [
+   "mediterranee-guides/tunisie/Port de pêche de Sfax"
+  ],
+  "ville": "Sfax",
+  "lat": 34.74,
+  "lon": 10.76,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "de la fin juillet à la mi-août",
+  "prochaine": "",
+  "texte": "Le festival d'été de la deuxième ville de Tunisie, qui dépasse les quarante-cinq éditions, aligne une vingtaine de soirées de musique tunisienne et arabe au théâtre de plein air de Sfax.",
+  "conseil": "",
+  "source": "La Presse de Tunisie (via AllAfrica)",
+  "url": "https://fr.allafrica.com/stories/202607140550.html",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "FIFAK – Festival international du film amateur de Kélibia",
+  "genre": "festival",
+  "zone": "TN",
+  "lieux": [
+   "mediterranee-guides/tunisie/Port de Kélibia"
+  ],
+  "ville": "Kélibia",
+  "lat": 36.84,
+  "lon": 11.11,
+  "mois": [
+   8
+  ],
+  "quand": "dernière semaine d'août",
+  "prochaine": "",
+  "texte": "Le plus ancien festival de cinéma amateur du monde arabe et d'Afrique, porté par la Fédération tunisienne des cinéastes amateurs : une semaine de projections en plein air et de débats à l'École des pêches de Kélibia, entre le port et le fort.",
+  "conseil": "",
+  "source": "La Presse de Tunisie (via AllAfrica)",
+  "url": "https://fr.allafrica.com/stories/202607170126.html",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Pèlerinage de la Ghriba",
+  "genre": "religieux",
+  "zone": "TN/ile:Djerba",
+  "lieux": [
+   "mediterranee-guides/tunisie/Port de plaisance de Houmt Souk",
+   "mediterranee-guides/tunisie/Port de Pêche de Ajim"
+  ],
+  "ville": "Erriadh (Djerba)",
+  "lat": 33.814,
+  "lon": 10.859,
+  "mois": [
+   4,
+   5
+  ],
+  "quand": "autour de Lag Ba'Omer, entre fin avril et mi-mai, une semaine",
+  "prochaine": "",
+  "texte": "Pèlerinage juif annuel à la synagogue de la Ghriba, à Erriadh, l'une des plus anciennes d'Afrique : procession de la menara, prières, chants et vœux déposés sur des œufs, avec des pèlerins venus de Tunisie, d'Europe et d'Israël; ouvert à tous les visiteurs.",
+  "conseil": "Contrôles de sécurité renforcés sur l'île pendant la semaine du pèlerinage.",
+  "source": "La Presse de Tunisie",
+  "url": "https://www.lapresse.tn/2026/04/14/djerba-le-pelerinage-de-la-ghriba-de-retour/",
+  "confiance": "moyenne"
+ }
+]

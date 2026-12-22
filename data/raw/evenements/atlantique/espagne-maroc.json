@@ -1,0 +1,911 @@
+[
+ {
+  "nom": "Resurrection Fest",
+  "genre": "festival",
+  "zone": "ES/region:Galice",
+  "lieux": [
+   "atlantique-guides/osm-es/Porto Deportivo de Viveiro"
+  ],
+  "ville": "Viveiro",
+  "lat": 43.674,
+  "lon": -7.596,
+  "mois": [
+   6,
+   7
+  ],
+  "quand": "fin juin – début juillet, quatre jours",
+  "prochaine": "2027-06-30/2027-07-03",
+  "texte": "Quatre jours de metal, hardcore et punk sur le site de Celeiro, à l'entrée du port de Viveiro : plusieurs scènes en plein air, camping et des dizaines de milliers de festivaliers venus de toute l'Europe.",
+  "conseil": "Le site est à Celeiro, à quelques centaines de mètres du port de plaisance : musique jusqu'à tard dans la nuit et ville complète ces quatre jours.",
+  "source": "Resurrection Fest",
+  "url": "https://www.resurrectionfest.es/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Semana Santa de Viveiro",
+  "genre": "religieux",
+  "zone": "ES/region:Galice",
+  "lieux": [
+   "atlantique-guides/osm-es/Porto Deportivo de Viveiro"
+  ],
+  "ville": "Viveiro",
+  "lat": 43.6617,
+  "lon": -7.5951,
+  "mois": [
+   3,
+   4
+  ],
+  "quand": "semaine sainte, du dimanche des Rameaux à Pâques",
+  "prochaine": "2027-03-21/2027-03-28",
+  "texte": "Processions de la Semaine sainte dans le centre historique de Viveiro, classées d'intérêt touristique international : Via Crucis du mercredi avec le Cristo de la Agonía, Santo Encuentro du Vendredi saint avec ses figures articulées, Passion le vendredi soir.",
+  "conseil": "",
+  "source": "Turespaña (spain.info)",
+  "url": "https://www.spain.info/es/agenda/semana-santa-viveiro/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Noite de San Xoán",
+  "genre": "culture",
+  "zone": "ES/region:Galice",
+  "lieux": [
+   "atlantique-guides/galice/A Coruña",
+   "atlantique-guides/osm-es/Porto Deportivo de Ares"
+  ],
+  "ville": "A Coruña",
+  "lat": 43.3686,
+  "lon": -8.4105,
+  "mois": [
+   6
+  ],
+  "quand": "nuit du 23 au 24 juin",
+  "prochaine": "",
+  "texte": "La nuit la plus courte de l'année, les plages de Riazor et d'Orzán se couvrent de feux de la Saint-Jean : on y grille sardines et churrasco jusqu'à l'aube, avec feu d'artifice sur la baie ; fête d'intérêt touristique international.",
+  "conseil": "Les plages sont à vingt minutes à pied de la marina, de l'autre côté de l'isthme ; les feux et la fumée se voient depuis la baie d'Orzán.",
+  "source": "Turismo de A Coruña",
+  "url": "https://www.coruna.gal/tourism/en/event-calendar/festivals-and-events",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fiestas de María Pita",
+  "genre": "festival",
+  "zone": "ES/region:Galice",
+  "lieux": [
+   "atlantique-guides/galice/A Coruña",
+   "atlantique-guides/osm-es/Porto Deportivo de Ares"
+  ],
+  "ville": "A Coruña",
+  "lat": 43.3713,
+  "lon": -8.396,
+  "mois": [
+   8
+  ],
+  "quand": "tout le mois d'août",
+  "prochaine": "",
+  "texte": "Les grandes fêtes d'été d'A Coruña, du nom de l'héroïne de 1589, occupent tout le mois d'août : concerts sur la place María Pita et dans la ville, foires, expositions et animations de rue.",
+  "conseil": "",
+  "source": "Turismo de A Coruña",
+  "url": "https://www.coruna.gal/tourism/en/event-calendar/festivals-and-events",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festa da Reconquista",
+  "genre": "culture",
+  "zone": "ES/region:Galice",
+  "lieux": [
+   "atlantique-guides/galice/Vigo",
+   "atlantique-guides/osm-es/Porto Deportivo de Chapela",
+   "atlantique-guides/osm-es/Porto Deportivo de Cangas",
+   "atlantique-guides/osm-es/Porto de Cesantes",
+   "atlantique-guides/galice/Cíes / Rodas",
+   "atlantique-guides/galice/Baiona"
+  ],
+  "ville": "Vigo",
+  "lat": 42.239,
+  "lon": -8.726,
+  "mois": [
+   3,
+   4
+  ],
+  "quand": "fin mars – début avril, autour du 28 mars",
+  "prochaine": "",
+  "texte": "Le vieux Vigo revit le soulèvement du 28 mars 1809 contre les troupes napoléoniennes : marché en plein air, habitants en costume d'époque, reconstitution de la bataille à la Porte de Gamboa avec les héros locaux Carolo et Cachamuiña, concerts et dégustations sur plusieurs jours ; fête d'intérêt touristique national.",
+  "conseil": "",
+  "source": "Turespaña (spain.info)",
+  "url": "https://www.spain.info/es/agenda/reconquista-vigo/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Semana Grande de Vigo – Cristo da Vitoria",
+  "genre": "fete_patronale",
+  "zone": "ES/region:Galice",
+  "lieux": [
+   "atlantique-guides/galice/Vigo",
+   "atlantique-guides/osm-es/Porto Deportivo de Chapela",
+   "atlantique-guides/osm-es/Porto Deportivo de Cangas",
+   "atlantique-guides/osm-es/Porto de Cesantes",
+   "atlantique-guides/galice/Cíes / Rodas",
+   "atlantique-guides/galice/Baiona"
+  ],
+  "ville": "Vigo",
+  "lat": 42.24,
+  "lon": -8.725,
+  "mois": [
+   8
+  ],
+  "quand": "première semaine d'août, procession le premier dimanche",
+  "prochaine": "",
+  "texte": "Sept jours de fête début août : concerts gratuits chaque soir sur la Praza da Constitución, ouverture de l'auditorium de plein air de Castrelos, et le premier dimanche la procession du Cristo da Vitoria à travers le quartier historique, célébrée depuis 1809.",
+  "conseil": "",
+  "source": "Turismo de Vigo",
+  "url": "https://www.turismodevigo.org/es/fiestas-de-vigo",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festa da Arribada",
+  "genre": "culture",
+  "zone": "ES/region:Galice",
+  "lieux": [
+   "atlantique-guides/galice/Baiona",
+   "atlantique-guides/galice/Cíes / Rodas",
+   "atlantique-guides/osm-es/Porto Deportivo de Cangas",
+   "atlantique-guides/galice/Vigo"
+  ],
+  "ville": "Baiona",
+  "lat": 42.121,
+  "lon": -8.847,
+  "mois": [
+   2,
+   3
+  ],
+  "quand": "premier week-end de mars, autour du 1er mars",
+  "prochaine": "",
+  "texte": "Baiona commémore l'arrivée de la caravelle Pinta le 1er mars 1493, qui fit d'elle le premier port d'Europe informé de la découverte de l'Amérique : marché médiéval dans le centre historique et reconstitution de l'arrivée dans le port, autour de la réplique de la Pinta.",
+  "conseil": "",
+  "source": "Concello de Baiona",
+  "url": "https://www.baiona.gal/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festa da Langosta e da Cociña Mariñeira",
+  "genre": "gastronomie",
+  "zone": "ES/region:Galice",
+  "lieux": [
+   "atlantique-guides/osm-es/Porto da Guarda"
+  ],
+  "ville": "A Guarda",
+  "lat": 41.899,
+  "lon": -8.876,
+  "mois": [
+   7
+  ],
+  "quand": "premier week-end de juillet, trois jours",
+  "prochaine": "",
+  "texte": "Depuis 1991, la fête du homard et de la cuisine marine installe un chapiteau de 1 000 m² sur le port d'A Guarda : plats de homard et de fruits de mer à table, musique, animations sportives et activités pour enfants pendant trois jours.",
+  "conseil": "",
+  "source": "Turismo A Guarda",
+  "url": "https://www.turismoaguarda.es/fiestas/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festa do Monte",
+  "genre": "culture",
+  "zone": "ES/region:Galice",
+  "lieux": [
+   "atlantique-guides/osm-es/Porto da Guarda"
+  ],
+  "ville": "A Guarda",
+  "lat": 41.902,
+  "lon": -8.874,
+  "mois": [
+   8
+  ],
+  "quand": "deuxième semaine d'août, une semaine",
+  "prochaine": "",
+  "texte": "Fête centenaire d'A Guarda sur une semaine début août : défilé folklorique le samedi, romería sur le mont Santa Trega le dimanche et grand feu d'artifice le lundi.",
+  "conseil": "",
+  "source": "Turismo A Guarda",
+  "url": "https://www.turismoaguarda.es/fiestas/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festa do Marisco",
+  "genre": "gastronomie",
+  "zone": "ES/region:Galice",
+  "lieux": [
+   "atlantique-guides/osm-es/Porto de Pedras Negras",
+   "atlantique-guides/osm-es/Porto de Vilanova de Arousa",
+   "atlantique-guides/galice/Sanxenxo",
+   "atlantique-guides/osm-es/Porto Deportivo da Pobra do Caramiñal",
+   "atlantique-guides/osm-es/Porto Deportivo de Combarro",
+   "atlantique-guides/osm-es/Porto de Rianxo"
+  ],
+  "ville": "O Grove",
+  "lat": 42.494,
+  "lon": -8.865,
+  "mois": [
+   10
+  ],
+  "quand": "première quinzaine d'octobre, douze jours",
+  "prochaine": "",
+  "texte": "Depuis 1963, douze jours de dégustations de fruits de mer sous chapiteaux sur la place d'O Corgo, face au port d'O Grove : cuisine en direct sur les stands, concours de plats de moules, concerts, régates de dornas et course populaire.",
+  "conseil": "",
+  "source": "Destino Salnés (Mancomunidade do Salnés)",
+  "url": "https://www.destinosalnes.com/es/ogrove-fiesta-marisco",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Feira Franca",
+  "genre": "culture",
+  "zone": "ES/region:Galice",
+  "lieux": [
+   "atlantique-guides/osm-es/Porto Deportivo de Pontevedra",
+   "atlantique-guides/osm-es/Porto Deportivo de Combarro",
+   "atlantique-guides/galice/Sanxenxo",
+   "atlantique-guides/osm-es/Porto de Cesantes"
+  ],
+  "ville": "Pontevedra",
+  "lat": 42.433,
+  "lon": -8.644,
+  "mois": [
+   9
+  ],
+  "quand": "premier week-end de septembre",
+  "prochaine": "",
+  "texte": "Le centre monumental de Pontevedra redevient un marché médiéval le premier week-end de septembre, en souvenir du privilège de foire franche de 1467 : des milliers d'habitants costumés, tablées décorées dans les rues, artisans, fauconnerie, tir à l'arc et tournoi.",
+  "conseil": "",
+  "source": "Concello de Pontevedra",
+  "url": "https://feirafranca.pontevedra.gal/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Xira de Santa Cruz",
+  "genre": "culture",
+  "zone": "ES/region:Galice",
+  "lieux": [
+   "atlantique-guides/osm-es/Porto Deportivo de Ribadeo"
+  ],
+  "ville": "Ribadeo",
+  "lat": 43.529,
+  "lon": -7.04,
+  "mois": [
+   8
+  ],
+  "quand": "premier dimanche d'août",
+  "prochaine": "",
+  "texte": "Romería au mont Santa Cruz, au-dessus de Ribadeo, le premier dimanche d'août : groupes de cornemuses venus de toute la Galice, offrande florale et grande journée champêtre.",
+  "conseil": "",
+  "source": "Ribadeo Turismo",
+  "url": "https://turismoribadeo.gal/organiza-tu-viaje/fiestas/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Semana Náutica de Ribadeo",
+  "genre": "regate",
+  "zone": "ES/region:Galice",
+  "lieux": [
+   "atlantique-guides/osm-es/Porto Deportivo de Ribadeo"
+  ],
+  "ville": "Ribadeo",
+  "lat": 43.5398,
+  "lon": -7.0365,
+  "mois": [
+   8
+  ],
+  "quand": "en août",
+  "prochaine": "",
+  "texte": "Semaine nautique organisée en août par le port de plaisance de Ribadeo : régates de voile dans la ria de l'Eo, traversées à la nage et concours de pêche, avec animations sur les quais.",
+  "conseil": "",
+  "source": "Ribadeo Turismo",
+  "url": "https://turismoribadeo.gal/organiza-tu-viaje/fiestas/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "RORC Transatlantic Race",
+  "genre": "course_au_large",
+  "zone": "ES/region:Îles Canaries",
+  "lieux": [
+   "atlantique-guides/osm-es/Marina Lanzarote",
+   "atlantique-guides/canaries/Puerto Calero"
+  ],
+  "ville": "Arrecife",
+  "lat": 28.9626,
+  "lon": -13.5391,
+  "mois": [
+   1
+  ],
+  "quand": "début janvier",
+  "prochaine": "2027-01-10/2027-01-10",
+  "texte": "Départ de la course transatlantique du Royal Ocean Racing Club depuis Marina Lanzarote, à Arrecife, vers Antigua : maxis et voiliers de course s'élancent début janvier pour près de 3 000 milles.",
+  "conseil": "Zone de départ au large d'Arrecife à éviter le matin du coup de canon ; les concurrents occupent une partie de la marina la semaine précédente.",
+  "source": "Royal Ocean Racing Club",
+  "url": "https://rorctransatlantic.rorc.org/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fiestas de San Ginés",
+  "genre": "fete_patronale",
+  "zone": "ES/region:Îles Canaries",
+  "lieux": [
+   "atlantique-guides/osm-es/Marina Lanzarote",
+   "atlantique-guides/canaries/Puerto Calero"
+  ],
+  "ville": "Arrecife",
+  "lat": 28.96,
+  "lon": -13.548,
+  "mois": [
+   8
+  ],
+  "quand": "deuxième quinzaine d'août, jour du saint le 25",
+  "prochaine": "",
+  "texte": "Fêtes patronales d'Arrecife autour du Charco de San Ginés pendant une dizaine de jours : concerts sur le Recinto Ferial, festival rock, rencontre de habaneras et musiques de la mer, jeux traditionnels sur le Charco, procession et feu d'artifice le 25 août.",
+  "conseil": "Marina Lanzarote est à quelques centaines de mètres du Charco : feu d'artifice du 25 au soir vu du ponton.",
+  "source": "La Voz de Lanzarote",
+  "url": "https://www.lavozdelanzarote.com/en/news/culture/know-the-programming-of-the-san-gines-2026-festivities_245324_102.html",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Fiesta de la Rama",
+  "genre": "fete_patronale",
+  "zone": "ES/region:Îles Canaries",
+  "lieux": [
+   "atlantique-guides/osm-es/Nieves"
+  ],
+  "ville": "Agaete",
+  "lat": 28.1,
+  "lon": -15.711,
+  "mois": [
+   8
+  ],
+  "quand": "le 4 août, romería le 5",
+  "prochaine": "2027-08-04/2027-08-04",
+  "texte": "Le 4 août, des milliers de danseurs descendent d'Agaete au Puerto de las Nieves en agitant des branches au son des fanfares, frappent la mer avec elles — ancien rite d'appel à la pluie — puis les offrent à la Virgen de las Nieves ; fête d'intérêt touristique national, suivie le 5 de la romería.",
+  "conseil": "La fête se termine au Puerto de las Nieves même : quai et abords noirs de monde toute la journée du 4.",
+  "source": "Turespaña (spain.info)",
+  "url": "https://www.spain.info/es/agenda/fiesta-rama/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fiestas de Nuestra Señora del Carmen de Playa Blanca",
+  "genre": "fete_patronale",
+  "zone": "ES/region:Îles Canaries/ile:Lanzarote",
+  "lieux": [
+   "atlantique-guides/canaries/Rubicón"
+  ],
+  "ville": "Playa Blanca",
+  "lat": 28.863,
+  "lon": -13.83,
+  "mois": [
+   7
+  ],
+  "quand": "autour du 16 juillet",
+  "prochaine": "2027-07-16/2027-07-16",
+  "texte": "Fêtes de la Virgen del Carmen, patronne des gens de mer, à Playa Blanca autour du 16 juillet : messe et procession le jour de la Vierge, verbenas et animations sur le front de mer et la place du Carmen les soirs précédents.",
+  "conseil": "",
+  "source": "Ayuntamiento de Yaiza",
+  "url": "https://yaiza.es/fiestas/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Carnaval de Santa Cruz de Tenerife",
+  "genre": "carnaval",
+  "zone": "ES/region:Îles Canaries/ile:Tenerife",
+  "lieux": [
+   "atlantique-guides/canaries/Santa Cruz de Tenerife",
+   "atlantique-guides/osm-es/Marina Tenerife",
+   "atlantique-guides/osm-es/Puerto Deportivo de Radazul",
+   "atlantique-guides/osm-es/Puerto Deportivo La Galera"
+  ],
+  "ville": "Santa Cruz de Tenerife",
+  "lat": 28.468,
+  "lon": -16.25,
+  "mois": [
+   1,
+   2
+  ],
+  "quand": "galas de fin janvier à février, dix jours de fête de rue sur la deuxième quinzaine de février",
+  "prochaine": "",
+  "texte": "Un mois de galas au Recinto Ferial puis une dizaine de jours de fête de rue autour de la Plaza de España et de l'avenue d'Anaga : gala de la reine, cabalgata, Coso Apoteosis et Entierro de la Sardina.",
+  "conseil": "Le port de plaisance est à deux pas de la Plaza de España : réserver, bruit jusqu'au petit matin les nuits de rue.",
+  "source": "Carnaval de Santa Cruz de Tenerife (Ayuntamiento)",
+  "url": "https://carnavaldetenerife.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fiestas de Mayo",
+  "genre": "culture",
+  "zone": "ES/region:Îles Canaries/ile:Tenerife",
+  "lieux": [
+   "atlantique-guides/canaries/Santa Cruz de Tenerife",
+   "atlantique-guides/osm-es/Marina Tenerife",
+   "atlantique-guides/osm-es/Puerto Deportivo de Radazul",
+   "atlantique-guides/osm-es/Puerto Deportivo La Galera"
+  ],
+  "ville": "Santa Cruz de Tenerife",
+  "lat": 28.468,
+  "lon": -16.248,
+  "mois": [
+   4,
+   5
+  ],
+  "quand": "de la dernière semaine d'avril au 30 mai, journée de la Croix le 3 mai",
+  "prochaine": "",
+  "texte": "Fêtes de fondation de Santa Cruz, de fin avril au Día de Canarias : concours de croix fleuries naturelles et procession le 3 mai dans le quartier d'origine de la ville, Baile de Magos, élection de la reine, concours de cuisine canarienne et exposition de croix sur La Rambla.",
+  "conseil": "",
+  "source": "Fiestas de Santa Cruz (Ayuntamiento de Santa Cruz de Tenerife)",
+  "url": "https://www.fiestasdesantacruz.com/fiestas-de-mayo/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "ARC – Atlantic Rally for Cruisers",
+  "genre": "course_au_large",
+  "zone": "ES/region:Îles Canaries",
+  "lieux": [
+   "atlantique-guides/osm-es/Real Club Náutico de Gran Canaria",
+   "atlantique-guides/canaries/Las Palmas",
+   "atlantique-guides/osm-es/Puerto Taliarte"
+  ],
+  "ville": "Las Palmas de Gran Canaria",
+  "lat": 28.129,
+  "lon": -15.425,
+  "mois": [
+   11
+  ],
+  "quand": "départ un dimanche de la deuxième quinzaine de novembre ; ARC+ début novembre",
+  "prochaine": "",
+  "texte": "Chaque novembre, le rallye transatlantique ARC quitte le Muelle Deportivo de Las Palmas pour Sainte-Lucie après deux semaines de préparatifs, cérémonie d'ouverture et régate de dinghies ; l'ARC+, via le Cap-Vert, part du même port début novembre.",
+  "conseil": "Le Muelle Deportivo est quasi complet de fin octobre à fin novembre, priorité aux inscrits ; zone de départ au large du port à éviter le dimanche midi.",
+  "source": "World Cruising Club",
+  "url": "https://worldcruising.com/arc-public-events",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Carnaval de Las Palmas de Gran Canaria",
+  "genre": "carnaval",
+  "zone": "ES/region:Îles Canaries",
+  "lieux": [
+   "atlantique-guides/osm-es/Real Club Náutico de Gran Canaria",
+   "atlantique-guides/canaries/Las Palmas",
+   "atlantique-guides/osm-es/Puerto Taliarte"
+  ],
+  "ville": "Las Palmas de Gran Canaria",
+  "lat": 28.14,
+  "lon": -15.43,
+  "mois": [
+   2
+  ],
+  "quand": "tout le mois de février",
+  "prochaine": "2027-02-05/2027-02-28",
+  "texte": "Trois semaines et demie de carnaval entre le Parque Santa Catalina et Vegueta : gala de la Gran Dama, gala de la reine, carnavals de jour sur les places, grande cabalgata un samedi après-midi et Entierro de la Sardina en clôture.",
+  "conseil": "Le Muelle Deportivo est à un kilomètre du Parque Santa Catalina : nuits bruyantes les week-ends.",
+  "source": "Carnaval de Las Palmas de Gran Canaria (Ayuntamiento)",
+  "url": "https://lpacarnaval.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fiestas Fundacionales – Noche de San Juan",
+  "genre": "culture",
+  "zone": "ES/region:Îles Canaries",
+  "lieux": [
+   "atlantique-guides/osm-es/Real Club Náutico de Gran Canaria",
+   "atlantique-guides/canaries/Las Palmas",
+   "atlantique-guides/osm-es/Puerto Taliarte"
+  ],
+  "ville": "Las Palmas de Gran Canaria",
+  "lat": 28.1005,
+  "lon": -15.415,
+  "mois": [
+   6
+  ],
+  "quand": "deux semaines autour du 24 juin, nuit de la Saint-Jean le 23",
+  "prochaine": "",
+  "texte": "Las Palmas fête sa fondation (24 juin 1478) pendant deux semaines : concerts sur la Plaza de Santa Ana à Vegueta, hommages de la ville, et la nuit du 23 juin la foule se retrouve sur la plage de Las Canteras pour la Saint-Jean et le feu d'artifice de minuit.",
+  "conseil": "",
+  "source": "RTVC – Televisión Canaria",
+  "url": "https://rtvc.es/fiestas-fundacionales-de-las-palmas-de-gran-canaria-12-de-junio-de-2026/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Fiestas Colombinas",
+  "genre": "culture",
+  "zone": "ES/region:Îles Canaries/ile:La Gomera",
+  "lieux": [
+   "atlantique-guides/canaries/San Sebastián"
+  ],
+  "ville": "San Sebastián de La Gomera",
+  "lat": 28.092,
+  "lon": -17.11,
+  "mois": [
+   9
+  ],
+  "quand": "première semaine de septembre, le 6 septembre",
+  "prochaine": "2027-09-06/2027-09-06",
+  "texte": "San Sebastián de La Gomera, dernière escale de Colomb avant l'Amérique, commémore le 6 septembre son appareillage de 1492 : semaine d'actes culturels et festifs dans le centre historique.",
+  "conseil": "",
+  "source": "Ayuntamiento de San Sebastián de La Gomera",
+  "url": "https://www.sansebastiangomera.org/fiestas/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fiestas de San Sebastián",
+  "genre": "fete_patronale",
+  "zone": "ES/region:Îles Canaries/ile:La Gomera",
+  "lieux": [
+   "atlantique-guides/canaries/San Sebastián"
+  ],
+  "ville": "San Sebastián de La Gomera",
+  "lat": 28.092,
+  "lon": -17.11,
+  "mois": [
+   1
+  ],
+  "quand": "le 20 janvier, romería le samedi précédent",
+  "prochaine": "2027-01-20/2027-01-20",
+  "texte": "Fêtes patronales de la capitale de La Gomera le 20 janvier : romería le samedi précédent avec le saint porté à travers la ville, groupes folkloriques de tout l'archipel, habitants en costume traditionnel et gala de la Romera Mayor.",
+  "conseil": "",
+  "source": "Ayuntamiento de San Sebastián de La Gomera",
+  "url": "https://www.sansebastiangomera.org/fiestas/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fiestas de Nuestra Señora del Carmen de Caleta de Sebo",
+  "genre": "fete_patronale",
+  "zone": "ES/region:Îles Canaries/ile:La Graciosa",
+  "lieux": [
+   "atlantique-guides/canaries/Playa Francesa"
+  ],
+  "ville": "La Graciosa",
+  "lat": 29.231,
+  "lon": -13.505,
+  "mois": [
+   7
+  ],
+  "quand": "autour du 16 juillet",
+  "prochaine": "",
+  "texte": "Fêtes de la Virgen del Carmen dans le village de pêcheurs de Caleta de Sebo, à La Graciosa : messe, procession de la Vierge jusqu'au port et embarquement pour une procession maritime, verbenas sur la place.",
+  "conseil": "",
+  "source": "Ayuntamiento de Teguise",
+  "url": "http://teguise.es/",
+  "confiance": "faible"
+ },
+ {
+  "nom": "Semana Grande de Gijón",
+  "genre": "festival",
+  "zone": "ES/region:Asturies",
+  "lieux": [
+   "atlantique-guides/osm-es/Puerto Deportivo de Gijón"
+  ],
+  "ville": "Gijón",
+  "lat": 43.542,
+  "lon": -5.67,
+  "mois": [
+   8
+  ],
+  "quand": "la semaine du 15 août, du 7 au 15 août environ ; nuit des feux le 14",
+  "prochaine": "",
+  "texte": "La grande semaine de Gijón autour du 15 août : concerts gratuits chaque soir sur la plage de Poniente et la Plaza Mayor, festival international de cornemuses, et la Noche de los Fuegos tirée du Cerro de Santa Catalina sur la baie de San Lorenzo.",
+  "conseil": "Le port de plaisance est au pied du Cerro de Santa Catalina et de la plage de Poniente : feu d'artifice vu du ponton, ville complète cette semaine.",
+  "source": "Turismo Asturias",
+  "url": "https://www.turismoasturias.es/agenda-de-asturias/fiestas/-/calendarsuite/event/semana-grande-de-gijon/17146030/jr0cMeS144cd",
+  "confiance": "haute"
+ },
+ {
+  "nom": "La Folía",
+  "genre": "religieux",
+  "zone": "ES/region:Cantabrie",
+  "lieux": [
+   "atlantique-guides/osm-es/Puerto Deportivo de San Vicente de la Barquera"
+  ],
+  "ville": "San Vicente de la Barquera",
+  "lat": 43.385,
+  "lon": -4.399,
+  "mois": [
+   4
+  ],
+  "quand": "un dimanche d'avril après Pâques, fixé selon la marée",
+  "prochaine": "",
+  "texte": "Procession maritime de la Virgen de la Barquera : la statue traverse la ria sur un bateau de pêche pavoisé, escortée par la flottille du port, puis les Picayos chantent et dansent sur le quai ; fête d'intérêt touristique national.",
+  "conseil": "",
+  "source": "Ayuntamiento de San Vicente de la Barquera",
+  "url": "https://www.sanvicentedelabarquera.es/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Fiesta de la Virgen del Carmen del Barrio Pesquero",
+  "genre": "fete_patronale",
+  "zone": "ES/region:Cantabrie",
+  "lieux": [
+   "atlantique-guides/osm-es/Puerto deportivo de Puerto Chico"
+  ],
+  "ville": "Santander",
+  "lat": 43.448,
+  "lon": -3.817,
+  "mois": [
+   7
+  ],
+  "quand": "le 16 juillet",
+  "prochaine": "2027-07-16/2027-07-16",
+  "texte": "Le Barrio Pesquero de Santander fête la Virgen del Carmen, protectrice des gens de mer : procession maritime dans la baie, fête foraine, spectacles et feu d'artifice.",
+  "conseil": "Procession de bateaux dans la baie de Santander le 16 juillet, à quelques encablures de Puerto Chico.",
+  "source": "Turismo de Santander",
+  "url": "https://turismo.santander.es/que-hacer/planes-en-santander/fiestas",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Semana Grande de Santander – Fiestas de Santiago",
+  "genre": "festival",
+  "zone": "ES/region:Cantabrie",
+  "lieux": [
+   "atlantique-guides/osm-es/Puerto deportivo de Puerto Chico"
+  ],
+  "ville": "Santander",
+  "lat": 43.462,
+  "lon": -3.805,
+  "mois": [
+   7
+  ],
+  "quand": "autour du 25 juillet",
+  "prochaine": "",
+  "texte": "La Semana Grande de Santander autour de la Santiago, le 25 juillet : casetas gastronomiques, concerts gratuits, fête foraine et animations de rue dans le centre et le long de la baie pendant une semaine.",
+  "conseil": "",
+  "source": "Turismo de Santander",
+  "url": "https://turismo.santander.es/que-hacer/planes-en-santander/fiestas",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Alarde de Hondarribia",
+  "genre": "culture",
+  "zone": "ES/region:Pays basque",
+  "lieux": [
+   "atlantique-guides/osm-es/Hondarribia - Desportivo"
+  ],
+  "ville": "Hondarribia",
+  "lat": 43.365,
+  "lon": -1.792,
+  "mois": [
+   9
+  ],
+  "quand": "du 7 au 11 septembre, Alarde le 8",
+  "prochaine": "2027-09-07/2027-09-11",
+  "texte": "Le 8 septembre, les compagnies en armes de Hondarribia défilent au son des fifres et tambours pour accomplir le vœu fait à la Virgen de Guadalupe lors du siège de 1638 : reconstitution des anciennes milices dans les rues de la vieille ville, au cœur de cinq jours de fêtes.",
+  "conseil": "",
+  "source": "Hondarribia Turismo",
+  "url": "https://hondarribiaturismo.com/las-fiestas-de-hondarribia/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Kutxa Entrega",
+  "genre": "fete_patronale",
+  "zone": "ES/region:Pays basque",
+  "lieux": [
+   "atlantique-guides/osm-es/Hondarribia - Desportivo"
+  ],
+  "ville": "Hondarribia",
+  "lat": 43.372,
+  "lon": -1.793,
+  "mois": [
+   7
+  ],
+  "quand": "le 25 juillet",
+  "prochaine": "2027-07-25/2027-07-25",
+  "texte": "Le 25 juillet, la confrérie des marins de San Pedro, fondée en 1361, transmet ses pouvoirs : une jeune femme porte sur la tête la kutxa, le coffre de la confrérie, escortée par les abbés et patrons de pêche sous une voûte de rames, et tourne sur elle-même — le nombre de tours annonce la pêche de l'année.",
+  "conseil": "",
+  "source": "Hondarribia Turismo",
+  "url": "https://hondarribiaturismo.com/las-fiestas-de-hondarribia/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Aste Nagusia – Semana Grande de Donostia",
+  "genre": "festival",
+  "zone": "ES/region:Pays basque",
+  "lieux": [
+   "atlantique-guides/osm-es/Hondarribia - Desportivo",
+   "atlantique-guides/osm-es/Moila Zaharra"
+  ],
+  "ville": "Donostia-San Sebastián",
+  "lat": 43.318,
+  "lon": -1.987,
+  "mois": [
+   8
+  ],
+  "quand": "la semaine du 15 août, du samedi au samedi",
+  "prochaine": "2027-08-14/2027-08-21",
+  "texte": "La Semana Grande de Saint-Sébastien : concours international de feux d'artifice tiré chaque soir sur la baie de La Concha, l'un des plus anciens du monde (1964), concerts sur la scène de Sagüés, régates de traînières, courses de chevaux, sports basques et grande feria taurine.",
+  "conseil": "Les feux se voient d'un mouillage dans la baie de La Concha, ouverte à la houle de nord-ouest ; la ville est complète cette semaine.",
+  "source": "Turespaña (spain.info)",
+  "url": "https://www.spain.info/es/agenda/semana-grande-san-sebastian/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Carnaval de Cádiz",
+  "genre": "carnaval",
+  "zone": "ES/region:Andalousie",
+  "lieux": [
+   "atlantique-guides/osm-es/Club Náutico Juan Sebastián Elcano",
+   "atlantique-guides/osm-es/Club Náutico Puente de Hierro",
+   "atlantique-guides/osm-es/Puerto Deportivo de Gallineras"
+  ],
+  "ville": "Cádiz",
+  "lat": 36.53,
+  "lon": -6.296,
+  "mois": [
+   1,
+   2
+  ],
+  "quand": "concours du Falla de début janvier à début février, puis dix jours de carnaval de rue en février",
+  "prochaine": "",
+  "texte": "Un mois de concours de chirigotas, comparsas et coros au Gran Teatro Falla, puis dix jours de rue où les groupes chantent sur les places du centre historique, grande cabalgata le premier dimanche et carrousel de coros ; fête d'intérêt touristique international.",
+  "conseil": "",
+  "source": "Carnaval de Cádiz (portail officiel du carnaval)",
+  "url": "https://www.carnavaldecadiz.com/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Fiestas Colombinas",
+  "genre": "festival",
+  "zone": "ES/region:Andalousie",
+  "lieux": [
+   "atlantique-guides/osm-es/Marina del Odiel"
+  ],
+  "ville": "Huelva",
+  "lat": 37.256,
+  "lon": -6.956,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "fin juillet – début août, autour du 3 août",
+  "prochaine": "",
+  "texte": "Huelva commémore le départ de Colomb le 3 août 1492 par une semaine de foire sur le Recinto Colombino, au bord de l'Odiel : casetas, concerts gratuits chaque soir, attractions, festivals de danse ibéro-américaine et corridas à La Merced.",
+  "conseil": "Le Recinto Colombino jouxte la Marina del Odiel : concerts jusqu'à tard dans la nuit.",
+  "source": "Turespaña (spain.info)",
+  "url": "https://www.spain.info/es/agenda/ferias-colombinas/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fiestas de la Virgen del Mar",
+  "genre": "fete_patronale",
+  "zone": "ES/region:Andalousie",
+  "lieux": [
+   "atlantique-guides/osm-es/Marina Isla Canela"
+  ],
+  "ville": "Isla Cristina",
+  "lat": 37.199,
+  "lon": -7.321,
+  "mois": [
+   8
+  ],
+  "quand": "autour du 20 août, quatre jours",
+  "prochaine": "",
+  "texte": "Fêtes d'été d'Isla Cristina en l'honneur de la Virgen del Mar, patronne des marins du port : quatre jours de fête au recinto ferial El Carmen autour du 20 août, avec une Noche de Carnaval hors saison qui ressort les costumes de février.",
+  "conseil": "",
+  "source": "Patronato Provincial de Turismo de Huelva",
+  "url": "https://www.turismohuelva.org/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Regata La Farola",
+  "genre": "regate",
+  "zone": "ES/region:Andalousie",
+  "lieux": [
+   "atlantique-guides/osm-es/Marina del Odiel"
+  ],
+  "ville": "El Rompido",
+  "lat": 37.22,
+  "lon": -7.128,
+  "mois": [
+   8
+  ],
+  "quand": "autour du 15 août",
+  "prochaine": "",
+  "texte": "Régate de croisière La Farola, organisée depuis plus de quarante ans par le Club Náutico Río Piedras à El Rompido, à la mi-août, dans l'estuaire du Río Piedras et au large.",
+  "conseil": "",
+  "source": "Patronato Provincial de Turismo de Huelva",
+  "url": "https://www.turismohuelva.org/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Carnaval de Isla Cristina",
+  "genre": "carnaval",
+  "zone": "ES/region:Andalousie",
+  "lieux": [
+   "atlantique-guides/osm-es/Marina Isla Canela"
+  ],
+  "ville": "Isla Cristina",
+  "lat": 37.199,
+  "lon": -7.321,
+  "mois": [
+   2
+  ],
+  "quand": "une semaine autour du dimanche de carnaval, en février",
+  "prochaine": "",
+  "texte": "Isla Cristina vit l'un des carnavals les plus anciens d'Andalousie : concours de murgas et comparsas, puis une semaine de rue ouverte le dimanche par la grande cabalgata de l'avenue du Parc, bals et concours de costumes.",
+  "conseil": "",
+  "source": "Ayuntamiento de Isla Cristina",
+  "url": "https://www.islacristina.org/",
+  "confiance": "faible"
+ },
+ {
+  "nom": "Festival Gnaoua et Musiques du Monde",
+  "genre": "festival",
+  "zone": "MA/region:Casablanca-Settat",
+  "lieux": [
+   "atlantique-guides/maroc-atlantique/Essaouira"
+  ],
+  "ville": "Essaouira",
+  "lat": 31.512,
+  "lon": -9.77,
+  "mois": [
+   6
+  ],
+  "quand": "fin juin, trois jours",
+  "prochaine": "2027-06-24/2027-06-26",
+  "texte": "Trois jours de musique gnaoua et de rencontres avec des musiciens du monde entier sur les scènes en plein air de la médina et du port d'Essaouira,.",
+  "conseil": "La scène principale est sur la place Moulay Hassan, au pied du port : musique tard dans la nuit, ville complète.",
+  "source": "Festival Gnaoua et Musiques du Monde",
+  "url": "https://www.festival-gnaoua.net/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Mawazine – Rythmes du Monde",
+  "genre": "festival",
+  "zone": "MA/region:Casablanca-Settat",
+  "lieux": [
+   "atlantique-guides/maroc-atlantique/Rabat"
+  ],
+  "ville": "Rabat",
+  "lat": 34.023,
+  "lon": -6.826,
+  "mois": [
+   6
+  ],
+  "quand": "fin juin, neuf jours",
+  "prochaine": "",
+  "texte": "Neuf jours de concerts sur les deux rives du Bouregreg, de Rabat à Salé : scènes OLM Souissi, Nahda, Chellah, Bouregreg, Mohammed V et Salé, plus de 300 artistes de cinquante nationalités, l'un des plus grands festivals d'Afrique.",
+  "conseil": "La scène du Bouregreg est voisine de la marina : concerts jusqu'à minuit et quais bondés.",
+  "source": "Maroc Cultures – Mawazine",
+  "url": "https://www.mawazine.ma/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Jazzablanca",
+  "genre": "festival",
+  "zone": "MA/region:Casablanca-Settat",
+  "lieux": [
+   "atlantique-guides/maroc-atlantique/Casablanca"
+  ],
+  "ville": "Casablanca",
+  "lat": 33.566,
+  "lon": -7.657,
+  "mois": [
+   7
+  ],
+  "quand": "première décade de juillet",
+  "prochaine": "2027-07-01/2027-07-10",
+  "texte": "Dix jours de jazz, soul et musiques du monde sur plusieurs scènes en plein air de Casablanca, avec des têtes d'affiche internationales et des concerts gratuits en ville, pour une.",
+  "conseil": "",
+  "source": "Jazzablanca",
+  "url": "https://www.jazzablanca.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festival Timitar",
+  "genre": "festival",
+  "zone": "MA/region:Casablanca-Settat",
+  "lieux": [
+   "atlantique-guides/maroc-atlantique/Agadir"
+  ],
+  "ville": "Agadir",
+  "lat": 30.415,
+  "lon": -9.598,
+  "mois": [
+   7
+  ],
+  "quand": "début juillet",
+  "prochaine": "",
+  "texte": "Festival des musiques amazighes et du monde d'Agadir : plusieurs soirs de grands concerts gratuits en plein air sur la place Al Amal et au théâtre de verdure, début juillet, à deux pas de la plage et de la marina.",
+  "conseil": "",
+  "source": "Visit Agadir",
+  "url": "https://visitagadir.com/",
+  "confiance": "faible"
+ }
+]

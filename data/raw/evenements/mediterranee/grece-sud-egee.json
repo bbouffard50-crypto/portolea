@@ -1,0 +1,1271 @@
+[
+ {
+  "nom": "Heraklion Summer Arts Festival",
+  "genre": "festival",
+  "zone": "GR/region:Crète/ile:Crète",
+  "lieux": [
+   "mediterranee-guides/crete/Heraklion — Venetian harbour"
+  ],
+  "ville": "Héraklion",
+  "lat": 35.3372,
+  "lon": 25.1372,
+  "mois": [
+   7,
+   8,
+   9
+  ],
+  "quand": "de début juillet à début septembre",
+  "prochaine": "",
+  "texte": "Plus d'une centaine de soirées de théâtre, de concerts et de cinéma en plein air dans les théâtres aménagés sur les remparts vénitiens d'Héraklion, à dix minutes à pied du port; environ la moitié des séances sont gratuites.",
+  "conseil": "Aucune gêne pour le port vénitien : les scènes sont dans les jardins des remparts, accessibles à pied depuis le quai des yachts.",
+  "source": "Municipalité d'Héraklion (via Argophilia)",
+  "url": "https://www.argophilia.com/news/heraklion-summer-festival-2026/250415/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Anniversaire de la bataille de Crète",
+  "genre": "culture",
+  "zone": "GR/region:Crète",
+  "lieux": [
+   "mediterranee-guides/osm-gr/Yachthafen Chania",
+   "mediterranee-guides/crete/Chania — Nea Chora fishing harbour",
+   "mediterranee-guides/crete/Souda port",
+   "mediterranee-guides/crete/Marathi harbour",
+   "mediterranee-guides/crete/Stavros cove"
+  ],
+  "ville": "La Canée",
+  "lat": 35.5175,
+  "lon": 24.018,
+  "mois": [
+   5
+  ],
+  "quand": "la semaine autour du 20 mai, du dimanche au dimanche",
+  "prochaine": "",
+  "texte": "Une semaine de commémorations de la bataille de mai 1941 dans toute la région de La Canée : lever des couleurs à la forteresse Firka, défilé des associations en costume sur le vieux port vénitien, cérémonies au port de Nea Chora, au cimetière allié de la baie de Souda et à Maleme.",
+  "conseil": "Défilé et cérémonies sur le vieux port vénitien et au port de pêche de Nea Chora : accès aux quais perturbé ces matinées-là, délégations étrangères et navires officiels à Souda.",
+  "source": "Région de Crète",
+  "url": "https://www.crete.gov.gr/wp-content/uploads/2026/05/ΠΕΡΙΛΗΠΤΙΚΟ-ΠΡΟΓΡΑΜΜΑ-Summary-programme-Battle-of-Crete-2026.doc",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festival de la Renaissance de Réthymnon",
+  "genre": "festival",
+  "zone": "GR/region:Crète/ile:Crète",
+  "lieux": [
+   "mediterranee-guides/crete/Rethymno — Venetian (old) harbour",
+   "mediterranee-guides/crete/Rethymno marina"
+  ],
+  "ville": "Réthymnon",
+  "lat": 35.3717,
+  "lon": 24.4717,
+  "mois": [
+   7,
+   8,
+   9
+  ],
+  "quand": "en été, plusieurs semaines",
+  "prochaine": "",
+  "texte": "Concerts, théâtre, danse et expositions inspirés de la Renaissance crétoise, donnés depuis une vingtaine d'années dans la Fortezza et les monuments vénitiens de la vieille ville de Réthymnon, au-dessus du vieux port.",
+  "conseil": "La Fortezza domine le vieux port et la marina : les soirs de spectacle, la musique s'entend depuis les pontons et les ruelles du port sont pleines.",
+  "source": "Municipalité de Réthymnon",
+  "url": "https://www.rethymno.gr/en/city/renaissance-festival",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Kornaria",
+  "genre": "festival",
+  "zone": "GR/region:Crète",
+  "lieux": [
+   "mediterranee-guides/osm-gr/Marina Sitia",
+   "mediterranee-guides/crete/Sitia ferry port"
+  ],
+  "ville": "Sitia",
+  "lat": 35.2095,
+  "lon": 26.105,
+  "mois": [
+   6,
+   7,
+   8
+  ],
+  "quand": "de début juin à fin août",
+  "prochaine": "",
+  "texte": "Tout l'été, la forteresse vénitienne de Kazarma, au-dessus du port de Sitia, accueille concerts, théâtre, danse et expositions; des fêtes de la raki (kazanemata) et des épreuves sportives complètent le programme dans les villages alentour.",
+  "conseil": "La Kazarma surplombe directement le port : les soirs de concert, le spectacle s'entend depuis les quais.",
+  "source": "Municipalité de Sitia",
+  "url": "https://www.sitia.gr/cornareia",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Kyrvia",
+  "genre": "festival",
+  "zone": "GR/region:Crète",
+  "lieux": [
+   "mediterranee-guides/osm-gr/Marina of Ierapetra"
+  ],
+  "ville": "Ierapetra",
+  "lat": 35.0048,
+  "lon": 25.7376,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "deuxième quinzaine d'août, avec des avant-programmes en juillet",
+  "prochaine": "",
+  "texte": "Le programme culturel d'été d'Ierapetra : concerts, théâtre et expositions, dont des soirées devant la forteresse vénitienne de Kales qui ferme le port, précédés en juillet d'une semaine d'ateliers pour les enfants dans le parc Minos.",
+  "conseil": "Les concerts au pied de la forteresse de Kales se déroulent à l'entrée du port : quai animé et bruyant ces soirs-là.",
+  "source": "Municipalité d'Ierapetra",
+  "url": "https://dimos-ierapetras.gr/?s=%CE%9A%CF%8D%CF%81%CE%B2%CE%B5%CE%B9%CE%B1",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Agios Nikolaos on SUP",
+  "genre": "culture",
+  "zone": "GR/region:Crète",
+  "lieux": [
+   "mediterranee-guides/osm-gr/Marina of Agios Nikolaos",
+   "mediterranee-guides/crete/Agios Nikolaos — old port"
+  ],
+  "ville": "Agios Nikolaos",
+  "lat": 35.1864,
+  "lon": 25.7184,
+  "mois": [
+   9
+  ],
+  "quand": "mi-septembre, une semaine",
+  "prochaine": "",
+  "texte": "Une semaine de stand-up paddle organisée à la marina d'Agios Nikolaos : courses, randonnées dans le golfe de Mirabello et initiations, avec le village de l'événement installé sur les quais.",
+  "conseil": "La marina sert de base à l'événement : pontons visiteurs réduits et plan d'eau encombré de planches aux heures de course.",
+  "source": "Région de Crète (Incredible Crete)",
+  "url": "https://www.incrediblecrete.gr/en/events/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Animasyros",
+  "genre": "festival",
+  "zone": "GR/region:Égée-Méridionale",
+  "lieux": [
+   "mediterranee-guides/osm-gr/Alieytiko katafygio Ermoupolis (Karnagio)",
+   "mediterranee-guides/osm-gr/Syros Marina"
+  ],
+  "ville": "Ermoupoli",
+  "lat": 37.443,
+  "lon": 24.9425,
+  "mois": [
+   9
+  ],
+  "quand": "dernière semaine de septembre",
+  "prochaine": "",
+  "texte": "Le grand festival grec du film d'animation occupe pendant une semaine le théâtre Apollon et les places d'Ermoupoli : projections, ateliers et séances en plein air, en grande partie gratuites, à deux pas du quai.",
+  "conseil": "Fin de saison animée à Ermoupoli : les hôtels se remplissent mais le port reste accessible.",
+  "source": "Animasyros",
+  "url": "https://animasyros.gr/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Ermoupolia",
+  "genre": "festival",
+  "zone": "GR/region:Égée-Méridionale",
+  "lieux": [
+   "mediterranee-guides/osm-gr/Alieytiko katafygio Ermoupolis (Karnagio)",
+   "mediterranee-guides/osm-gr/Syros Marina"
+  ],
+  "ville": "Ermoupoli",
+  "lat": 37.444,
+  "lon": 24.942,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "en été",
+  "prochaine": "",
+  "texte": "La saison culturelle d'été d'Ermoupoli : concerts, théâtre et danse sur la place Miaouli, au théâtre Apollon et dans les cours des demeures néoclassiques de la capitale des Cyclades.",
+  "conseil": "",
+  "source": "Région Égée-Méridionale (aegeanislands.gr)",
+  "url": "https://www.aegeanislands.gr/pois/syros-festivals-customs-en/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Pâques à Ermoupoli",
+  "genre": "religieux",
+  "zone": "GR/region:Égée-Méridionale",
+  "lieux": [
+   "mediterranee-guides/osm-gr/Alieytiko katafygio Ermoupolis (Karnagio)",
+   "mediterranee-guides/osm-gr/Syros Marina",
+   "mediterranee-guides/osm-gr/Alieytiko katafygio Foinika"
+  ],
+  "ville": "Ermoupoli",
+  "lat": 37.444,
+  "lon": 24.942,
+  "mois": [
+   4,
+   5
+  ],
+  "quand": "Pâques orthodoxe",
+  "prochaine": "",
+  "texte": "Île à double rite, Syros vit une Pâque orthodoxe et catholique en même temps : le vendredi saint, les épitaphes des paroisses d'Ermoupoli convergent vers la place Miaouli, et le samedi soir la Résurrection s'accompagne de feux d'artifice sur la colline de l'Anastasi.",
+  "conseil": "Place Miaouli et quai noirs de monde le vendredi saint vers 22 h ; à Posidonia et Finikas, les bateaux saluent la Résurrection à la corne de brume.",
+  "source": "Région Égée-Méridionale (aegeanislands.gr)",
+  "url": "https://www.aegeanislands.gr/pois/syros-festivals-customs-en/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Carnaval d'Ano Syros",
+  "genre": "carnaval",
+  "zone": "GR/region:Égée-Méridionale",
+  "lieux": [
+   "mediterranee-guides/osm-gr/Alieytiko katafygio Ermoupolis (Karnagio)",
+   "mediterranee-guides/osm-gr/Syros Marina"
+  ],
+  "ville": "Ano Syros",
+  "lat": 37.447,
+  "lon": 24.936,
+  "mois": [
+   2,
+   3
+  ],
+  "quand": "dimanche de la Tyrophagie, dernier dimanche avant le Carême orthodoxe",
+  "prochaine": "",
+  "texte": "Le quartier médiéval d'Ano Syros, perché au-dessus du port, fête le dernier dimanche du carnaval avec cortège, musique de rebetiko et danses dans les ruelles.",
+  "conseil": "",
+  "source": "Région Égée-Méridionale (aegeanislands.gr)",
+  "url": "https://www.aegeanislands.gr/pois/syros-festivals-customs-en/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Panagia Tourliani à Ano Mera",
+  "genre": "religieux",
+  "zone": "GR/region:Égée-Méridionale",
+  "lieux": [
+   "mediterranee-guides/osm-gr/New Port Public Marina"
+  ],
+  "ville": "Ano Mera (Mykonos)",
+  "lat": 37.4463,
+  "lon": 25.4031,
+  "mois": [
+   8
+  ],
+  "quand": "le 15 août",
+  "prochaine": "",
+  "texte": "La grande fête religieuse de Mykonos se tient au monastère de Panagia Tourliani, sur la place d'Ano Mera, au centre de l'île : liturgie, procession de l'icône puis repas et danses au son de la tsambouna.",
+  "conseil": "",
+  "source": "Région Égée-Méridionale (aegeanislands.gr)",
+  "url": "https://www.aegeanislands.gr/pois/mykonos-festivals-and-customs-en/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Ifestia",
+  "genre": "culture",
+  "zone": "GR/region:Égée-Méridionale",
+  "lieux": [
+   "mediterranee-guides/osm-gr/Marina Exomitis / Vlychada"
+  ],
+  "ville": "Fira (Santorin)",
+  "lat": 36.4167,
+  "lon": 25.43,
+  "mois": [
+   9
+  ],
+  "quand": "un samedi de septembre, à la tombée de la nuit",
+  "prochaine": "",
+  "texte": "La fête du volcan rejoue l'éruption qui a formé la caldeira : feu d'artifice et fusées tirés depuis les îlots volcaniques face à Fira, précédés de conférences et de concerts sur l'histoire géologique de l'île.",
+  "conseil": "Spectacle visible de toute la caldeira ; le mouillage sous Fira et le vieux port sont envahis de bateaux d'excursion et de caïques ce soir-là.",
+  "source": "Municipalité de Théra",
+  "url": "https://santorini.gr/santorini-cultural-events-2026/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Panagia Episkopi",
+  "genre": "religieux",
+  "zone": "GR/region:Égée-Méridionale",
+  "lieux": [
+   "mediterranee-guides/osm-gr/Marina Exomitis / Vlychada"
+  ],
+  "ville": "Episkopi Gonias (Santorin)",
+  "lat": 36.392,
+  "lon": 25.448,
+  "mois": [
+   8
+  ],
+  "quand": "le 15 août",
+  "prochaine": "",
+  "texte": "La plus grande fête religieuse de Santorin se tient à l'église byzantine de Panagia Episkopi, entre Pyrgos et Kamari : la veille au soir, soupe de haricots et fava sont servies à tous après les vêpres, puis liturgie et procession le 15.",
+  "conseil": "",
+  "source": "Région Égée-Méridionale (aegeanislands.gr)",
+  "url": "https://www.aegeanislands.gr/pois/santorini-celebretions-and-festivals-en/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Panagia Ekatontapyliani",
+  "genre": "religieux",
+  "zone": "GR/region:Égée-Méridionale",
+  "lieux": [
+   "mediterranee-guides/osm-gr/Parikia",
+   "mediterranee-guides/cyclades/Antiparos port",
+   "mediterranee-guides/osm-gr/Marina Agiou Georgiou Antiparou"
+  ],
+  "ville": "Parikia (Paros)",
+  "lat": 37.0855,
+  "lon": 25.1535,
+  "mois": [
+   8
+  ],
+  "quand": "le 15 août",
+  "prochaine": "",
+  "texte": "La basilique paléochrétienne aux cent portes, à côté du port de Parikia, célèbre la Dormition : liturgie, procession de l'icône dans les ruelles jusqu'au front de mer, puis soirée insulaire avec musique et feu d'artifice sur le port.",
+  "conseil": "Feu d'artifice tiré sur le port de Parikia le soir du 15 : bien visible depuis le mouillage de la baie ; quai des ferries saturé du 13 au 16.",
+  "source": "Région Égée-Méridionale (aegeanislands.gr)",
+  "url": "https://www.aegeanislands.gr/pois/paros-customs-festivals-en/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Koursariki — nuit des pirates de Naoussa",
+  "genre": "culture",
+  "zone": "GR/region:Égée-Méridionale",
+  "lieux": [
+   "mediterranee-guides/osm-gr/Parikia"
+  ],
+  "ville": "Naoussa (Paros)",
+  "lat": 37.124,
+  "lon": 25.238,
+  "mois": [
+   8
+  ],
+  "quand": "le 23 août au soir",
+  "prochaine": "",
+  "texte": "Neuf jours après la Dormition, Naoussa rejoue le raid des pirates de Barberousse : des caïques arrivent torches allumées dans le petit port, les « pirates » enlèvent les femmes dans les ruelles, puis feu d'artifice, danses et souma au poulpe pour tous.",
+  "conseil": "Le bassin de Naoussa est fermé aux manœuvres pendant le spectacle et la baie se remplit de bateaux au mouillage ; venir tôt dans l'après-midi.",
+  "source": "Municipalité de Paros",
+  "url": "https://imagine.paros.gr/en/what-to-do/culture/events/454-koursariki-pirate-night.html",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fête du poisson et du vin de Naoussa",
+  "genre": "gastronomie",
+  "zone": "GR/region:Égée-Méridionale",
+  "lieux": [
+   "mediterranee-guides/osm-gr/Parikia"
+  ],
+  "ville": "Naoussa (Paros)",
+  "lat": 37.124,
+  "lon": 25.238,
+  "mois": [
+   7
+  ],
+  "quand": "premier dimanche de juillet",
+  "prochaine": "",
+  "texte": "Les pêcheurs de Naoussa ouvrent l'été en offrant poissons grillés et vin local sur le port, avec un orchestre insulaire et des danses jusque tard dans la nuit.",
+  "conseil": "",
+  "source": "Région Égée-Méridionale (aegeanislands.gr)",
+  "url": "https://www.aegeanislands.gr/pois/paros-customs-festivals-en/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festival de Naxos à la tour Bazeos",
+  "genre": "festival",
+  "zone": "GR/region:Égée-Méridionale",
+  "lieux": [
+   "mediterranee-guides/osm-gr/Naxos Marina"
+  ],
+  "ville": "Sangri (Naxos)",
+  "lat": 37.0398,
+  "lon": 25.4572,
+  "mois": [
+   7,
+   8,
+   9
+  ],
+  "quand": "en été",
+  "prochaine": "",
+  "texte": "Depuis le début des années 2000, la tour vénitienne Bazeos, dans la campagne de Sangri, accueille chaque été des expositions, des concerts et des spectacles contemporains organisés par l'association Aion avec le musée Benaki.",
+  "conseil": "",
+  "source": "Région Égée-Méridionale (aegeanislands.gr)",
+  "url": "https://www.aegeanislands.gr/pois/naxos-naxos-festival-en/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Agios Nikodimos, saint patron de Naxos",
+  "genre": "fete_patronale",
+  "zone": "GR/region:Égée-Méridionale",
+  "lieux": [
+   "mediterranee-guides/osm-gr/Naxos Marina"
+  ],
+  "ville": "Chora (Naxos)",
+  "lat": 37.106,
+  "lon": 25.376,
+  "mois": [
+   7
+  ],
+  "quand": "le 14 juillet",
+  "prochaine": "",
+  "texte": "La ville de Naxos honore son saint patron, Nikodimos l'Hagiorite, né dans l'île : vêpres la veille, liturgie et procession de l'icône dans les ruelles de la Chora, puis fête populaire sur le front de mer.",
+  "conseil": "",
+  "source": "Région Égée-Méridionale (aegeanislands.gr)",
+  "url": "https://www.aegeanislands.gr/pois/naxos-customs-and-festivals-en/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Dormition à Adamas",
+  "genre": "religieux",
+  "zone": "GR/region:Égée-Méridionale/archipel:Cyclades/ile:Milos",
+  "lieux": [
+   "mediterranee-guides/cyclades/Adamas port"
+  ],
+  "ville": "Adamas (Milos)",
+  "lat": 36.7245,
+  "lon": 24.445,
+  "mois": [
+   8
+  ],
+  "quand": "le 15 août",
+  "prochaine": "",
+  "texte": "Le port d'Adamas fête la Dormition à l'église d'Agia Triada et à celle d'Agios Charalambos : liturgie, procession puis panigyri avec musique et danses des îles sur le front de mer.",
+  "conseil": "",
+  "source": "Région Égée-Méridionale (aegeanislands.gr)",
+  "url": "https://www.aegeanislands.gr/pois/milos-customs-festivals-en/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Panagia Gremiotissa",
+  "genre": "religieux",
+  "zone": "GR/region:Égée-Méridionale",
+  "lieux": [
+   "mediterranee-guides/osm-gr/Marina Ios"
+  ],
+  "ville": "Chora (Ios)",
+  "lat": 36.7236,
+  "lon": 25.28,
+  "mois": [
+   8
+  ],
+  "quand": "le 15 août",
+  "prochaine": "",
+  "texte": "L'église de Panagia Gremiotissa, accrochée au sommet de la Chora d'Ios au-dessus du port, célèbre la Dormition avec liturgie, procession et un grand panigyri où viande cuite sur place, vin et danses sont offerts.",
+  "conseil": "",
+  "source": "Région Égée-Méridionale (aegeanislands.gr)",
+  "url": "https://www.aegeanislands.gr/pois/ios-festivals-and-costums-en/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Panagia Chrysopigi",
+  "genre": "religieux",
+  "zone": "GR/region:Égée-Méridionale/archipel:Cyclades/ile:Siphnos",
+  "lieux": [
+   "mediterranee-guides/cyclades/Kamares port"
+  ],
+  "ville": "Chrysopigi (Sifnos)",
+  "lat": 36.9335,
+  "lon": 24.742,
+  "mois": [
+   5,
+   6
+  ],
+  "quand": "veille et jour de l'Ascension orthodoxe, quarante jours après Pâques",
+  "prochaine": "",
+  "texte": "La plus grande fête de Sifnos se tient au monastère de Chrysopigi, posé sur un îlot rocheux de la côte sud-est : vêpres la veille au soir, puis revithada et viande braisée servies dans de grands chaudrons à tous les pèlerins, et danses jusqu'au matin.",
+  "conseil": "Le monastère n'a pas de port : toute l'île converge en bus et voiture ; Kamares reste calme mais les tavernes du port sont prises d'assaut au retour.",
+  "source": "Région Égée-Méridionale (aegeanislands.gr)",
+  "url": "https://www.aegeanislands.gr/pois/sifnos-customs-and-festivals-en/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festival de gastronomie cycladique Nikolaos Tselementes",
+  "genre": "gastronomie",
+  "zone": "GR/region:Égée-Méridionale/archipel:Cyclades/ile:Siphnos",
+  "lieux": [
+   "mediterranee-guides/cyclades/Kamares port"
+  ],
+  "ville": "Artemonas (Sifnos)",
+  "lat": 37.0,
+  "lon": 24.732,
+  "mois": [
+   9
+  ],
+  "quand": "trois jours dans la première quinzaine de septembre",
+  "prochaine": "",
+  "texte": "Artemonas rend hommage au chef sifniote Tselementes avec trois jours de démonstrations culinaires, de concours de cuisine et de pâtisserie entre îles des Cyclades, accompagnés de musique et de danses.",
+  "conseil": "",
+  "source": "Région Égée-Méridionale (aegeanislands.gr)",
+  "url": "https://www.aegeanislands.gr/pois/sifnos-customs-and-festivals-en/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Dormition à Panagia Evangelistria",
+  "genre": "religieux",
+  "zone": "GR/region:Égée-Méridionale/archipel:Cyclades/ile:Tinos",
+  "lieux": [
+   "mediterranee-guides/cyclades/Tinos port"
+  ],
+  "ville": "Tinos",
+  "lat": 37.539,
+  "lon": 25.162,
+  "mois": [
+   8
+  ],
+  "quand": "le 15 août",
+  "prochaine": "",
+  "texte": "Le grand pèlerinage de l'orthodoxie grecque : des milliers de fidèles montent, parfois à genoux, du port jusqu'à l'église de la Megalochari; vêpres la veille, liturgie puis procession de l'icône vers le front de mer avec une présence officielle.",
+  "conseil": "Port saturé de ferries, de pèlerins et de délégations du 13 au 16 août : pas de place à quai pour les plaisanciers, mouillage impossible dans le port ; viser Panormos ou un autre abri.",
+  "source": "Région Égée-Méridionale (aegeanislands.gr)",
+  "url": "https://www.aegeanislands.gr/pois/tinos-festivals-and-customs-en/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Annonciation à Panagia Evangelistria",
+  "genre": "religieux",
+  "zone": "GR/region:Égée-Méridionale/archipel:Cyclades/ile:Tinos",
+  "lieux": [
+   "mediterranee-guides/cyclades/Tinos port"
+  ],
+  "ville": "Tinos",
+  "lat": 37.539,
+  "lon": 25.162,
+  "mois": [
+   3
+  ],
+  "quand": "le 25 mars",
+  "prochaine": "",
+  "texte": "Fête patronale de l'église de l'Annonciation et fête nationale grecque le même jour : liturgie, procession de l'icône de la Megalochari jusqu'au port et cérémonie officielle, avec les premiers pèlerins de la saison.",
+  "conseil": "Quai des ferries occupé par les cérémonies et les arrivées de pèlerins ; rares plaisanciers à cette saison.",
+  "source": "Région Égée-Méridionale (aegeanislands.gr)",
+  "url": "https://www.aegeanislands.gr/pois/tinos-festivals-and-customs-en/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Panagia Kanala",
+  "genre": "religieux",
+  "zone": "GR/region:Égée-Méridionale",
+  "lieux": [
+   "mediterranee-guides/osm-gr/Merichas",
+   "mediterranee-guides/osm-gr/Limin Loutra",
+   "mediterranee-guides/osm-gr/Ormos Agia Eirini"
+  ],
+  "ville": "Kanala (Kythnos)",
+  "lat": 37.3496,
+  "lon": 24.4422,
+  "mois": [
+   8
+  ],
+  "quand": "le 15 août",
+  "prochaine": "",
+  "texte": "Le monastère de Panagia Kanala, sur la côte est de Kythnos, abrite l'icône la plus vénérée des Cyclades occidentales : la Dormition y rassemble toute l'île pour la liturgie, la procession et un panigyri qui dure jusqu'au matin.",
+  "conseil": "",
+  "source": "Municipalité de Kythnos",
+  "url": "https://www.kythnos.gr/%cf%80%ce%b1%ce%bd%ce%b7%ce%b3%cf%8d%cf%81%ce%b9%ce%b1-%cf%84%ce%b7%cf%82-%ce%ba%cf%8d%ce%b8%ce%bd%ce%bf%cf%85/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Kythneia",
+  "genre": "festival",
+  "zone": "GR/region:Égée-Méridionale",
+  "lieux": [
+   "mediterranee-guides/osm-gr/Merichas",
+   "mediterranee-guides/osm-gr/Limin Loutra",
+   "mediterranee-guides/osm-gr/Ormos Agia Eirini"
+  ],
+  "ville": "Chora (Kythnos)",
+  "lat": 37.3934,
+  "lon": 24.4262,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "de fin juillet à fin août",
+  "prochaine": "",
+  "texte": "Le festival d'été de la municipalité de Kythnos réunit à Chora, Dryopida et sur les plages concerts, théâtre, danse et expositions d'artistes grecs et étrangers pendant un mois.",
+  "conseil": "",
+  "source": "Région Égée-Méridionale (aegeanislands.gr)",
+  "url": "https://www.aegeanislands.gr/pois/kythnos-festivals-and-costums-en/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festival des contes de Kéa",
+  "genre": "festival",
+  "zone": "GR/region:Égée-Méridionale/archipel:Cyclades/ile:Kéa",
+  "lieux": [
+   "mediterranee-guides/cyclades/Vourkari"
+  ],
+  "ville": "Ioulida (Kéa)",
+  "lat": 37.6213,
+  "lon": 24.336,
+  "mois": [
+   7
+  ],
+  "quand": "en juillet",
+  "prochaine": "",
+  "texte": "Depuis le début des années 2000, Kéa consacre chaque juillet un festival au conte : veillées de conteurs, théâtre, musique et ateliers pour enfants dans les ruelles d'Ioulida et sur des sites historiques de l'île.",
+  "conseil": "",
+  "source": "Région Égée-Méridionale (aegeanislands.gr)",
+  "url": "https://www.aegeanislands.gr/pois/kea-tzia-festivals-and-costums-en/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Dormition à Ioulida",
+  "genre": "religieux",
+  "zone": "GR/region:Égée-Méridionale/archipel:Cyclades/ile:Kéa",
+  "lieux": [
+   "mediterranee-guides/cyclades/Vourkari"
+  ],
+  "ville": "Ioulida (Kéa)",
+  "lat": 37.6213,
+  "lon": 24.336,
+  "mois": [
+   8
+  ],
+  "quand": "le 15 août",
+  "prochaine": "",
+  "texte": "La capitale de Kéa, perchée au-dessus du port, fête la Dormition sur sa place : liturgie puis musique, chants et danses traditionnelles jusque tard dans la nuit.",
+  "conseil": "",
+  "source": "Région Égée-Méridionale (aegeanislands.gr)",
+  "url": "https://www.aegeanislands.gr/pois/kea-tzia-festivals-and-costums-en/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Zoodochos Pigi au-dessus de Batsi",
+  "genre": "religieux",
+  "zone": "GR/region:Égée-Méridionale",
+  "lieux": [
+   "mediterranee-guides/osm-gr/Batsi"
+  ],
+  "ville": "Batsi (Andros)",
+  "lat": 37.862,
+  "lon": 24.796,
+  "mois": [
+   4,
+   5
+  ],
+  "quand": "vendredi de la semaine de Pâques orthodoxe",
+  "prochaine": "",
+  "texte": "Le vendredi qui suit la Résurrection, Batsi monte en procession au monastère de Zoodochos Pigi, sur les hauteurs du village, pour la fête de la Source vivifiante, suivie d'un repas et de danses.",
+  "conseil": "",
+  "source": "Région Égée-Méridionale (aegeanislands.gr)",
+  "url": "https://www.aegeanislands.gr/pois/andros-festivals-and-customs-en/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Dormition à Korthi",
+  "genre": "religieux",
+  "zone": "GR/region:Égée-Méridionale",
+  "lieux": [
+   "mediterranee-guides/osm-gr/Korthiou"
+  ],
+  "ville": "Korthi (Andros)",
+  "lat": 37.776,
+  "lon": 24.946,
+  "mois": [
+   8
+  ],
+  "quand": "le 15 août",
+  "prochaine": "",
+  "texte": "La vallée de Korthi fête la Dormition : liturgie, procession et panigyri avec violons, viande et vin offerts sur la place, à quelques minutes du mouillage d'Ormos Korthiou.",
+  "conseil": "",
+  "source": "Région Égée-Méridionale (aegeanislands.gr)",
+  "url": "https://www.aegeanislands.gr/pois/andros-festivals-and-customs-en/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Agios Fanourios à Ormos Korthiou",
+  "genre": "fete_patronale",
+  "zone": "GR/region:Égée-Méridionale",
+  "lieux": [
+   "mediterranee-guides/osm-gr/Korthiou"
+  ],
+  "ville": "Ormos Korthiou (Andros)",
+  "lat": 37.7767,
+  "lon": 24.9536,
+  "mois": [
+   8
+  ],
+  "quand": "le 27 août",
+  "prochaine": "",
+  "texte": "Le port d'Ormos Korthiou fête saint Fanourios, le saint des objets perdus : liturgie et bénédiction des fanouropites, les gâteaux votifs, puis fête populaire sur le front de mer.",
+  "conseil": "",
+  "source": "Région Égée-Méridionale (aegeanislands.gr)",
+  "url": "https://www.aegeanislands.gr/pois/andros-festivals-and-customs-en/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Procession pascale de la Panagia",
+  "genre": "religieux",
+  "zone": "GR/region:Égée-Méridionale/archipel:Cyclades/ile:Folégandros",
+  "lieux": [
+   "mediterranee-guides/cyclades/Karavostasis port"
+  ],
+  "ville": "Karavostasis (Folégandros)",
+  "lat": 36.6151,
+  "lon": 24.9501,
+  "mois": [
+   4,
+   5
+  ],
+  "quand": "Pâques orthodoxe, du dimanche au mardi",
+  "prochaine": "",
+  "texte": "Trois jours durant, l'icône de la Panagia quitte son église au-dessus de la Chora et visite toutes les maisons de l'île, de Chora à Ano Meria; le mardi, elle descend à Karavostasis bénir les maisons et les caïques du port, puis embarque sur l'un d'eux pour une courte sortie vers les criques voisines si le temps le permet.",
+  "conseil": "Le mardi de Pâques, le quai de Karavostasis est réservé aux caïques bénis et la procession occupe le front de mer : ne pas compter sur une place à quai ce jour-là.",
+  "source": "Municipalité de Folégandros",
+  "url": "https://www.folegandros.gr/pasxa-sti-folegandro/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fête de la kakavia de Karavostasis",
+  "genre": "gastronomie",
+  "zone": "GR/region:Égée-Méridionale/archipel:Cyclades/ile:Folégandros",
+  "lieux": [
+   "mediterranee-guides/cyclades/Karavostasis port"
+  ],
+  "ville": "Karavostasis (Folégandros)",
+  "lat": 36.6151,
+  "lon": 24.9501,
+  "mois": [
+   8
+  ],
+  "quand": "le 21 août au soir",
+  "prochaine": "",
+  "texte": "Les pêcheurs de Karavostasis préparent la kakavia, la soupe de poissons des caïques, servie à tous sur le port avec violon et luth et des danses jusqu'au bout de la nuit.",
+  "conseil": "Fête sur le quai même du port : animation et musique jusque tard pour les bateaux à couple.",
+  "source": "Municipalité de Folégandros",
+  "url": "https://www.folegandros.gr/ethima-giortes/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fête de la raki cuite de Katapola",
+  "genre": "gastronomie",
+  "zone": "GR/region:Égée-Méridionale/archipel:Cyclades/ile:Amorgos",
+  "lieux": [
+   "mediterranee-guides/cyclades/Katapola port"
+  ],
+  "ville": "Katapola (Amorgos)",
+  "lat": 36.8275,
+  "lon": 25.8627,
+  "mois": [
+   7
+  ],
+  "quand": "le 26 juillet",
+  "prochaine": "",
+  "texte": "Katapola fête la psimeni raki, l'eau-de-vie chauffée au miel et aux épices d'Amorgos, servie à tous sur le port avec des mezzés, des violons et des danses de l'île.",
+  "conseil": "Fête sur le quai du port de Katapola : soirée animée pour les bateaux amarrés.",
+  "source": "Région Égée-Méridionale (aegeanislands.gr)",
+  "url": "https://www.aegeanislands.gr/pois/amorgos-festivals-customs-en/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Panagia Hozoviotissa",
+  "genre": "religieux",
+  "zone": "GR/region:Égée-Méridionale/archipel:Cyclades/ile:Amorgos",
+  "lieux": [
+   "mediterranee-guides/cyclades/Katapola port"
+  ],
+  "ville": "Hozoviotissa (Amorgos)",
+  "lat": 36.8303,
+  "lon": 25.9103,
+  "mois": [
+   11
+  ],
+  "quand": "le 21 novembre",
+  "prochaine": "",
+  "texte": "Le monastère de Hozoviotissa, plaqué contre la falaise au-dessus de la mer, fête la Présentation de la Vierge : liturgie à l'aube, puis psimeni raki et loukoumia offerts aux pèlerins venus à pied depuis la Chora.",
+  "conseil": "",
+  "source": "Région Égée-Méridionale (aegeanislands.gr)",
+  "url": "https://www.aegeanislands.gr/pois/amorgos-festivals-customs-en/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Rhodes Marathon",
+  "genre": "culture",
+  "zone": "GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Rhodes",
+  "lieux": [
+   "mediterranee-guides/dodecanese/Mandraki Harbour",
+   "mediterranee-guides/dodecanese/Rhodes Marina"
+  ],
+  "ville": "Rhodes",
+  "lat": 36.4491,
+  "lon": 28.2266,
+  "mois": [
+   4
+  ],
+  "quand": "un dimanche de mi-avril",
+  "prochaine": "2027-04-18/2027-04-18",
+  "texte": "Marathon, semi et 10 km courus le long du front de mer de Rhodes, de Mandraki à la vieille ville médiévale et retour; plusieurs milliers de coureurs venus de toute l'Europe au début de la saison.",
+  "conseil": "Le parcours longe le port de Mandraki et la route côtière : accès routier au port fermé le dimanche matin, quais animés.",
+  "source": "Rhodes Marathon",
+  "url": "http://rhodesmarathon.gr/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Medieval Rose Festival",
+  "genre": "culture",
+  "zone": "GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Rhodes",
+  "lieux": [
+   "mediterranee-guides/dodecanese/Mandraki Harbour",
+   "mediterranee-guides/dodecanese/Rhodes Marina"
+  ],
+  "ville": "Rhodes",
+  "lat": 36.444,
+  "lon": 28.225,
+  "mois": [
+   10
+  ],
+  "quand": "un week-end d'automne, généralement début octobre",
+  "prochaine": "",
+  "texte": "Pendant deux jours, la vieille ville des Chevaliers remonte à l'époque de l'ordre de Saint-Jean : cortèges en costume, musique ancienne, danses, combats de reconstitution, théâtre de rue et ateliers d'artisanat dans les ruelles et les douves.",
+  "conseil": "",
+  "source": "Medieval Rose Association (via FestivalFinder)",
+  "url": "https://www.festivalfinder.eu/festivals/medieval-rose-festival-5",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Rodos Cup",
+  "genre": "regate",
+  "zone": "GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Rhodes",
+  "lieux": [
+   "mediterranee-guides/dodecanese/Mandraki Harbour",
+   "mediterranee-guides/dodecanese/Rhodes Marina"
+  ],
+  "ville": "Rhodes",
+  "lat": 36.4491,
+  "lon": 28.2266,
+  "mois": [
+   7
+  ],
+  "quand": "première décade de juillet, une semaine",
+  "prochaine": "",
+  "texte": "Course à étapes entre les îles du Dodécanèse organisée par le club de voile hauturière de Rhodes : plusieurs manches côtières (Kos, Nisyros, Tilos selon les années) avec une escale festive chaque soir, et une cérémonie de clôture à Rhodes.",
+  "conseil": "Flotte de voiliers attendue à Mandraki pour la clôture et dans les ports d'étape les soirs de passage : places à quai rares à Pali, Livadia et Kos cette semaine-là.",
+  "source": "ASIATHR — Club de voile hauturière de Rhodes",
+  "url": "https://www.rodoscup.gr/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Hippocratia",
+  "genre": "festival",
+  "zone": "GR/region:Égée-Méridionale",
+  "lieux": [
+   "mediterranee-guides/osm-gr/Kos Harbour",
+   "mediterranee-guides/dodecanese/Kos Marina"
+  ],
+  "ville": "Kos",
+  "lat": 36.893,
+  "lon": 27.289,
+  "mois": [
+   6,
+   7,
+   8
+  ],
+  "quand": "de juin à août",
+  "prochaine": "",
+  "texte": "La saison culturelle de Kos s'ouvre par la lecture du serment d'Hippocrate à l'Asclépiéion, puis enchaîne concerts, théâtre, danses traditionnelles et expositions sur les sites archéologiques et dans la ville, du port au château des Chevaliers.",
+  "conseil": "",
+  "source": "Région Égée-Méridionale (aegeanislands.gr)",
+  "url": "https://www.aegeanislands.gr/pois/kos-festivals-en/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Fête du vin de Mastichari",
+  "genre": "gastronomie",
+  "zone": "GR/region:Égée-Méridionale",
+  "lieux": [
+   "mediterranee-guides/osm-gr/Mastichari Harbour"
+  ],
+  "ville": "Mastichari (Kos)",
+  "lat": 36.8514,
+  "lon": 27.0765,
+  "mois": [
+   8
+  ],
+  "quand": "première semaine d'août",
+  "prochaine": "",
+  "texte": "Le village de pêcheurs de Mastichari, sur la côte nord de Kos, fête le vin local : dégustations, grillades, musique et danses sur le port pendant plusieurs soirs.",
+  "conseil": "",
+  "source": "Région Égée-Méridionale (aegeanislands.gr)",
+  "url": "https://www.aegeanislands.gr/pois/kos-festivals-en/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festival de Symi",
+  "genre": "festival",
+  "zone": "GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Symi",
+  "lieux": [
+   "mediterranee-guides/dodecanese/Gialos harbour"
+  ],
+  "ville": "Symi",
+  "lat": 36.616,
+  "lon": 27.8368,
+  "mois": [
+   7,
+   8,
+   9
+  ],
+  "quand": "de juillet à septembre",
+  "prochaine": "",
+  "texte": "Depuis les années 1990, la municipalité de Symi offre tout l'été des concerts de musique classique et grecque, des spectacles de danse, des projections et des expositions, gratuits, dans les demeures néoclassiques de Gialos, les cours d'église et le monastère de Panormitis.",
+  "conseil": "",
+  "source": "Région Égée-Méridionale (aegeanislands.gr)",
+  "url": "https://www.aegeanislands.gr/pois/symi-the-festival-of-symi-en/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Archange Michel de Panormitis",
+  "genre": "religieux",
+  "zone": "GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Symi",
+  "lieux": [
+   "mediterranee-guides/dodecanese/Panormitis bay",
+   "mediterranee-guides/dodecanese/Gialos harbour"
+  ],
+  "ville": "Panormitis (Symi)",
+  "lat": 36.5502,
+  "lon": 27.8447,
+  "mois": [
+   11
+  ],
+  "quand": "le 8 novembre",
+  "prochaine": "",
+  "texte": "Le monastère de l'archange Michel, au fond de la baie fermée de Panormitis, est le grand pèlerinage du Dodécanèse : vigile la veille, liturgie le 8, pèlerins venus en ferry de Rhodes et des îles, repas offert dans la cour.",
+  "conseil": "Ferries et caïques débarquent des pèlerins toute la journée du 7 au 8 : le quai du monastère est interdit aux plaisanciers et la baie, très fréquentée, se mouille sur ancre avec amarre à terre.",
+  "source": "Région Égée-Méridionale (aegeanislands.gr)",
+  "url": "https://www.aegeanislands.gr/pois/symi-festivals-and-costums-en/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Dormition à Olympos",
+  "genre": "religieux",
+  "zone": "GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Karpathos",
+  "lieux": [
+   "mediterranee-guides/dodecanese/Karpathos — Diafani harbour",
+   "mediterranee-guides/dodecanese/Karpathos — Tristomo bay"
+  ],
+  "ville": "Olympos (Karpathos)",
+  "lat": 35.7409,
+  "lon": 27.1669,
+  "mois": [
+   8
+  ],
+  "quand": "le 15 août",
+  "prochaine": "",
+  "texte": "Le village-montagne d'Olympos, au nord de Karpathos, fête la Dormition dans ses costumes brodés : liturgie, procession, puis des jours de repas communs et de danses au son de la lyra et de la tsambouna.",
+  "conseil": "Diafani, le port du village, voit affluer les visiteurs par bateau depuis Pigadia ; quai de ferry occupé aux heures d'escale.",
+  "source": "Région Égée-Méridionale (aegeanislands.gr)",
+  "url": "https://www.aegeanislands.gr/pois/karpathos-festivals-and-celebrates-en/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Archange Michel à Tristomo",
+  "genre": "religieux",
+  "zone": "GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Karpathos",
+  "lieux": [
+   "mediterranee-guides/dodecanese/Karpathos — Tristomo bay",
+   "mediterranee-guides/dodecanese/Karpathos — Diafani harbour"
+  ],
+  "ville": "Tristomo (Karpathos)",
+  "lat": 35.8225,
+  "lon": 27.216,
+  "mois": [
+   11
+  ],
+  "quand": "le 8 novembre",
+  "prochaine": "",
+  "texte": "Le hameau presque abandonné de Tristomo, au fond de sa baie fermée à l'extrême nord de Karpathos, revit le 8 novembre pour la fête de l'archange Michel : les habitants d'Olympos y viennent à pied ou en bateau pour la liturgie et le repas.",
+  "conseil": "",
+  "source": "Région Égée-Méridionale (aegeanislands.gr)",
+  "url": "https://www.aegeanislands.gr/pois/karpathos-festivals-and-celebrates-en/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Niptir — lavement des pieds à Chora",
+  "genre": "religieux",
+  "zone": "GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Patmos",
+  "lieux": [
+   "mediterranee-guides/dodecanese/Skala port"
+  ],
+  "ville": "Chora (Patmos)",
+  "lat": 37.309,
+  "lon": 26.547,
+  "mois": [
+   4,
+   5
+  ],
+  "quand": "jeudi saint de Pâques orthodoxe, le matin",
+  "prochaine": "",
+  "texte": "Sur la place Xanthos de Chora, l'higoumène du monastère de Saint-Jean rejoue le lavement des pieds de la Cène devant douze moines, sur une estrade tendue de pourpre; la cérémonie n'a lieu qu'ici et à Jérusalem. Le vendredi, les épitaphes se rejoignent à Agia Levia.",
+  "conseil": "Skala est plein de pèlerins et de bateaux de croisière toute la semaine sainte ; quai à réserver, mouillage de la baie très fréquenté.",
+  "source": "Région Égée-Méridionale (aegeanislands.gr)",
+  "url": "https://www.aegeanislands.gr/pois/patmos-the-following-should-be-checked-if-still-valid-en/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festival de musique sacrée de Patmos",
+  "genre": "festival",
+  "zone": "GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Patmos",
+  "lieux": [
+   "mediterranee-guides/dodecanese/Skala port"
+  ],
+  "ville": "Skala (Patmos)",
+  "lat": 37.324,
+  "lon": 26.5447,
+  "mois": [
+   8,
+   9
+  ],
+  "quand": "fin août – première semaine de septembre",
+  "prochaine": "",
+  "texte": "Une semaine de concerts de musique sacrée orthodoxe et occidentale par des ensembles grecs et étrangers, précédée de quelques jours de musique de chambre, dans les églises et le centre culturel Patmion de Skala, organisée par la municipalité de Patmos et l'association du festival.",
+  "conseil": "",
+  "source": "Municipalité de Patmos (via iefimerida)",
+  "url": "https://www.iefimerida.gr/english/patmos-music-festival-include-chamber-sacred-music-august-26-september-7",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Pâques des pêcheurs d'éponges à Pothia",
+  "genre": "religieux",
+  "zone": "GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Kalymnos",
+  "lieux": [
+   "mediterranee-guides/dodecanese/Pothia port"
+  ],
+  "ville": "Pothia (Kalymnos)",
+  "lat": 36.9494,
+  "lon": 26.9864,
+  "mois": [
+   4,
+   5
+  ],
+  "quand": "Pâques orthodoxe",
+  "prochaine": "",
+  "texte": "Pothia fête la Résurrection à sa manière : une reconstitution de la pêche à l'éponge sur la place du port, puis des feux d'artifice et des explosions tirés des pentes d'Agios Savvas et d'Agios Stefanos, qui font trembler l'amphithéâtre de maisons.",
+  "conseil": "Nuit de la Résurrection très bruyante et spectaculaire depuis le quai ; port plein de Kalymniotes revenus pour Pâques.",
+  "source": "Région Égée-Méridionale (aegeanislands.gr)",
+  "url": "https://www.aegeanislands.gr/pois/kalymnos-festivals-and-customs-en/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Alindia",
+  "genre": "regate",
+  "zone": "GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Leros",
+  "lieux": [
+   "mediterranee-guides/dodecanese/Lakki harbour"
+  ],
+  "ville": "Alinda (Leros)",
+  "lat": 37.162,
+  "lon": 26.854,
+  "mois": [
+   8
+  ],
+  "quand": "première décade d'août",
+  "prochaine": "",
+  "texte": "Dans la baie d'Alinda, sur la côte est de Leros, une semaine de jeux de mer : régates de voile, courses de natation, d'aviron et de plongeon, avec remise des prix et fête sur la plage.",
+  "conseil": "Zone de course balisée dans la baie d'Alinda pendant les épreuves ; mouiller à l'écart du plan d'eau.",
+  "source": "Région Égée-Méridionale (aegeanislands.gr)",
+  "url": "https://www.aegeanislands.gr/pois/leros-festivals-and-customs-en/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Carnaval de Lakki",
+  "genre": "carnaval",
+  "zone": "GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Leros",
+  "lieux": [
+   "mediterranee-guides/dodecanese/Lakki harbour"
+  ],
+  "ville": "Lakki (Leros)",
+  "lat": 37.1298,
+  "lon": 26.8488,
+  "mois": [
+   2,
+   3
+  ],
+  "quand": "dernier dimanche du carnaval, avant le Carême orthodoxe",
+  "prochaine": "",
+  "texte": "Le défilé de carnaval de Leros parcourt le front de mer de Lakki, la ville italienne des années trente, avec chars, groupes costumés et musique jusqu'au soir.",
+  "conseil": "",
+  "source": "Région Égée-Méridionale (aegeanislands.gr)",
+  "url": "https://www.aegeanislands.gr/pois/leros-festivals-and-customs-en/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Panagia Spiliani",
+  "genre": "religieux",
+  "zone": "GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Nisyros",
+  "lieux": [
+   "mediterranee-guides/dodecanese/Pali harbour"
+  ],
+  "ville": "Mandraki (Nisyros)",
+  "lat": 36.6105,
+  "lon": 27.1395,
+  "mois": [
+   8
+  ],
+  "quand": "du 6 au 15 août, grande fête les 14 et 15",
+  "prochaine": "",
+  "texte": "Pendant la neuvaine, les fidèles montent chaque soir au monastère de Panagia Spiliani, dans la falaise au-dessus de Mandraki; les 14 et 15, procession jusqu'au théâtre Zisimopoulio, repas offert à tous et danse de la « coupe de la Vierge » en costume.",
+  "conseil": "Mandraki et Pali se remplissent de Nisyriens de la diaspora et de visiteurs de Kos autour du 15 ; places à quai à Pali très demandées.",
+  "source": "Région Égée-Méridionale (aegeanislands.gr)",
+  "url": "https://www.aegeanislands.gr/pois/nisyros-festivals-and-customs-en/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Saints Apôtres à Pali",
+  "genre": "fete_patronale",
+  "zone": "GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Nisyros",
+  "lieux": [
+   "mediterranee-guides/dodecanese/Pali harbour"
+  ],
+  "ville": "Pali (Nisyros)",
+  "lat": 36.6193,
+  "lon": 27.1707,
+  "mois": [
+   6
+  ],
+  "quand": "le 30 juin",
+  "prochaine": "",
+  "texte": "Le petit port de Pali, sur la côte nord de Nisyros, fête les saints Pierre et Paul et les Apôtres : liturgie à l'église du village, puis repas et danses offerts sur le front de mer, à quelques mètres des bateaux amarrés.",
+  "conseil": "Fête sur le quai de Pali le soir du 30 : animation et musique pour les bateaux amarrés.",
+  "source": "Région Égée-Méridionale (aegeanislands.gr)",
+  "url": "https://www.aegeanislands.gr/pois/nisyros-festivals-and-customs-en/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Agios Panteleimon de Tilos",
+  "genre": "religieux",
+  "zone": "GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Tilos",
+  "lieux": [
+   "mediterranee-guides/dodecanese/Livadia port"
+  ],
+  "ville": "Monastère d'Agios Panteleimon (Tilos)",
+  "lat": 36.4625,
+  "lon": 27.3,
+  "mois": [
+   7
+  ],
+  "quand": "du 25 au 27 juillet",
+  "prochaine": "",
+  "texte": "Trois jours de fête au monastère byzantin d'Agios Panteleimon, accroché au-dessus de la mer à la pointe ouest de Tilos : liturgie, repas offerts et danses de l'île, dont la danse de la coupe le 28 à Agios Taxiarchis.",
+  "conseil": "",
+  "source": "Région Égée-Méridionale (aegeanislands.gr)",
+  "url": "https://www.aegeanislands.gr/pois/tilos-festivals-and-costums-en/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Beyond Borders — festival du documentaire",
+  "genre": "festival",
+  "zone": "GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Kastellorizo",
+  "lieux": [
+   "mediterranee-guides/dodecanese/Kastellorizo harbour"
+  ],
+  "ville": "Kastellorizo",
+  "lat": 36.1502,
+  "lon": 29.5912,
+  "mois": [
+   8
+  ],
+  "quand": "dernière semaine d'août",
+  "prochaine": "2027-08-22/2027-08-29",
+  "texte": "Une semaine de projections de documentaires historiques en plein air sur le port de Kastellorizo, avec des réalisateurs venus de nombreux pays, organisée par la Fondation hellénique d'histoire sur l'îlot le plus oriental de Grèce.",
+  "conseil": "Écran et gradins installés sur le quai du port : quelques places à quai neutralisées le soir, ambiance de festival sur le front de mer.",
+  "source": "Beyond Borders — Hellenic History Foundation",
+  "url": "https://www.beyondborders.gr/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Pâques à Kastellorizo",
+  "genre": "religieux",
+  "zone": "GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Kastellorizo",
+  "lieux": [
+   "mediterranee-guides/dodecanese/Kastellorizo harbour"
+  ],
+  "ville": "Kastellorizo",
+  "lat": 36.1502,
+  "lon": 29.5912,
+  "mois": [
+   4,
+   5
+  ],
+  "quand": "Pâques orthodoxe, trois jours",
+  "prochaine": "",
+  "texte": "Après la Résurrection, l'îlot fête trois jours durant : le dimanche, l'Évangile est lu en plusieurs langues et les femmes dansent au violon dans le parvis d'Agios Konstantinos, puis musique et chants sur le port.",
+  "conseil": "",
+  "source": "Région Égée-Méridionale (aegeanislands.gr)",
+  "url": "https://www.aegeanislands.gr/pois/kastellorizo-festivals-and-costums-en/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Panagia Portaitissa",
+  "genre": "religieux",
+  "zone": "GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Astypalée",
+  "lieux": [
+   "mediterranee-guides/dodecanese/Skala port (Astypalaia)"
+  ],
+  "ville": "Chora (Astypalée)",
+  "lat": 36.549,
+  "lon": 26.353,
+  "mois": [
+   8
+  ],
+  "quand": "du 14 au 16 août",
+  "prochaine": "",
+  "texte": "Sous le château vénitien de Chora, l'église de Panagia Portaitissa fête la Dormition pendant trois jours : vêpres et repas dans la cour le 14, agneau farci après la liturgie le 15, puis jeux populaires le 16, dont des concours de natation dans le port.",
+  "conseil": "Concours de natation dans le port de Skala le 16 : plan d'eau occupé une partie de la journée.",
+  "source": "Région Égée-Méridionale (aegeanislands.gr)",
+  "url": "https://www.aegeanislands.gr/pois/astypalea-customs-and-festivals-en/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Commémoration de l'holocauste de Kasos",
+  "genre": "culture",
+  "zone": "GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Kassos",
+  "lieux": [
+   "mediterranee-guides/dodecanese/Kasos — Fry harbour"
+  ],
+  "ville": "Fry (Kasos)",
+  "lat": 35.419,
+  "lon": 26.9265,
+  "mois": [
+   6
+  ],
+  "quand": "du 5 au 7 juin",
+  "prochaine": "",
+  "texte": "Trois jours de cérémonies à la mémoire de la destruction de l'île par la flotte égyptienne en juin 1824 : dépôt de gerbes au monument de la place de la mairie de Fry, liturgies et soirées de musique et de danses kasiotes.",
+  "conseil": "",
+  "source": "Municipalité de Kasos",
+  "url": "https://www.kasos.gr/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Pera Panagia",
+  "genre": "religieux",
+  "zone": "GR/region:Égée-Méridionale/archipel:Dodécanèse/ile:Kassos",
+  "lieux": [
+   "mediterranee-guides/dodecanese/Kasos — Fry harbour"
+  ],
+  "ville": "Panagia (Kasos)",
+  "lat": 35.412,
+  "lon": 26.933,
+  "mois": [
+   8
+  ],
+  "quand": "le 15 août",
+  "prochaine": "",
+  "texte": "La plus grande fête de Kasos se tient au village de Panagia, au-dessus de Fry : liturgie puis panigyri avec makarounes, la pâte locale, et des danses sousta et zervo jusqu'au matin.",
+  "conseil": "",
+  "source": "Municipalité de Kasos",
+  "url": "https://www.kasos.gr/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Transfiguration et bataille navale de Pythagorio",
+  "genre": "culture",
+  "zone": "GR/region:Égée-Septentrionale",
+  "lieux": [
+   "mediterranee-guides/osm-gr/Samos Marina",
+   "mediterranee-guides/osm-gr/Alieytiko katafygio"
+  ],
+  "ville": "Pythagorio (Samos)",
+  "lat": 37.69,
+  "lon": 26.945,
+  "mois": [
+   8
+  ],
+  "quand": "le 6 août au soir, deux jours de fête",
+  "prochaine": "",
+  "texte": "Pythagorio associe la fête de la Transfiguration à l'anniversaire de la victoire navale de Mykale en août 1824 : liturgie et procession sur le port, puis reconstitution d'un combat naval dans le bassin avec feu d'artifice.",
+  "conseil": "Le bassin du port est le théâtre du combat naval le soir du 6 : fumées, pétards et foule sur les quais ; mouillage conseillé hors du port pour le spectacle.",
+  "source": "Samos Island Explorer (samosin.gr)",
+  "url": "https://www.samosin.gr/item/metamorfosis-sotiros-pythagoreion/",
+  "confiance": "moyenne"
+ }
+]
