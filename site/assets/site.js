@@ -176,6 +176,11 @@
   // suivre(nom, params) : un événement de mesure d’audience (D078), remplacé par mesure.js ; sans lui, rien ne part.
   window.portolea = { LANGUE: LANGUE, T: T, esc: esc, creer: creer, date: date, mois: mois, modale: modale, sb: sb,
     apercu: apercu, dire: dire, aller: aller, enteteMembre: enteteMembre, suivre: function () {} };
+  // D133 : service worker (/sw.js) : fichiers statiques et page hors ligne ; garde pour les harnais Node et les aperçus file:.
+  if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof location !== 'undefined' &&
+      /^https?:$/.test(location.protocol) && window.addEventListener) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
+  }
   if (!page) return;
   page.classList.add('js');
   enteteMembre();
