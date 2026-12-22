@@ -31,9 +31,35 @@ class Choix(unittest.TestCase):
         self.assertEqual(d["videos"][0]["url"], vf.WATCH + A)
         self.assertEqual(d["manquants"], DOSS["manquants"])
 
-    def test_lecture_complete(self):
-        self.assertNotIn("CARACTERES", vf.LECTURE)
-        self.assertIn(vf.LECTURE, vf.SYSTEME)
+    def test_consigne_et_schema(self):
+        self.assertNotIn("DU_BASSIN", vf.CONSIGNE)
+        self.assertEqual(vf.SCHEMA["properties"]["verdict"]["enum"], list(vf.VERDICTS))
+        self.assertIn("seconde", vf.SCHEMA["properties"]["propositions"]["items"]["required"])
+
+
+class Reponse(unittest.TestCase):
+    """La réponse de Gemini pour une vidéo prend la forme d'une réponse d'escale : adresse à la seconde dite, dans la durée."""
+    VIDEO = {"id": A, "url": vf.WATCH + A, "titre": "t", "date": "2025-01-01", "duree_s": 600}
+
+    def test_adresse_a_la_seconde(self):
+        r = vf.reponse_de(self.VIDEO, {"verdict": "ce_lieu", "raison": "r", "contradictions": [],
+                                       "propositions": [{"champ": "profondeur", "valeur": "5", "confiance": "haute", "seconde": 95, "justification": "j"},
+                                                        {"champ": "amarrage", "valeur": "bouee", "confiance": "haute", "seconde": 9000, "justification": "j"},
+                                                        {"champ": "fond", "valeur": "sable", "confiance": "haute", "justification": "j"}]})
+        self.assertEqual(r["videos"], [{"id": A, "verdict": "ce_lieu", "raison": "r"}])
+        self.assertEqual([p["url"] for p in r["propositions"]], [f"{vf.WATCH}{A}&t=95s", vf.WATCH + A, vf.WATCH + A])
+        props, _, _ = vf.verifier(r, DOSS, [{"id": A, "format": "video", "duree": 600}], ci.CIBLES)
+        self.assertEqual([(p["champ"], p["url"]) for p in props], [("profondeur", f"{vf.WATCH}{A}&t=95s"), ("amarrage", vf.WATCH + A)])
+
+    def test_memorisee_video_par_video(self):
+        import tempfile
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as dossier, mock.patch.object(vf, "MEMOIRE", Path(dossier)):
+            r = vf.reponse_de(self.VIDEO, {"verdict": "autre_lieu", "raison": "Nouvelle-Calédonie", "propositions": [], "contradictions": []})
+            self.assertEqual(len(vf.memoriser("lieu/x", [A], r, "gemini", "2026-12-22")), 1)
+            self.assertEqual(vf.lecture("lieu/x", A)["verdict"], "autre_lieu")
+            self.assertEqual(vf.verifier(vf.recomposer("lieu/x", [A]), DOSS, [{"id": A, "format": "video", "duree": 600}], ci.CIBLES)[2],
+                             [{"id": A, "raison": "Nouvelle-Calédonie"}])
 
 
 class Memoire(unittest.TestCase):
