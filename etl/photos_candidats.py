@@ -3,9 +3,11 @@
 Usage : python3 etl/photos_candidats.py
   Cherche sur Wikimedia Commons les photos géolocalisées à moins de RAYON mètres de chaque escale, garde les licences
   acceptées (etl/photos.py) et les RETENUES plus proches. Écrit data/review/photos-candidats.json et télécharge une
-  vignette de 330 px par candidate dans data/raw/photos/candidats/ (non versionné), pour la page de validation.
+  vignette de 330 px par candidate dans data/raw/photos/candidats/ (non versionné, nommée d'après l'adresse de la photo),
+  pour la page de validation. Une requête à la fois : Wikimedia limite le débit (200/min avec un User-Agent de contact).
   Requêtes déjà faites : mises en cache dans data/raw/photos/commons/, rien n'est redemandé.
 """
+import hashlib
 import html
 import json
 import re
@@ -26,7 +28,7 @@ API = "https://commons.wikimedia.org/w/api.php"
 CACHE = RACINE / "data/raw/photos/commons"
 VIGNETTES = RACINE / "data/raw/photos/candidats"
 SORTIE = RACINE / "data/review/photos-candidats.json"
-USER_AGENT = "portolea-etl/0.1 (guide nautique Portolea)"
+USER_AGENT = "portolea-etl/0.1 (https://portolea.com; code@portolea.com)"  # avec contact : 200 req/min chez Wikimedia, 10 sans
 RAYON, RETENUES = 1500, 3
 EXCLUS = re.compile(r"map|carte|plan\b|logo|diagram|chart|flag|drapeau|coat of arms|seal|blason|\.svg|\.png|\.tif", re.I)
 
@@ -46,8 +48,10 @@ def chercher(lieu, nom):
     for attente in (5, 20, 60, None):  # Commons coupe parfois la connexion : on réessaie, puis on passe l'escale
         try:
             reponse = json.loads(curl(f"{API}?{urllib.parse.urlencode(parametres)}"))
+            if "error" in reponse:  # « search too busy » arrive en HTTP 200 : ne pas le mettre en cache comme un résultat vide
+                raise subprocess.CalledProcessError(1, "commons", reponse["error"].get("code", "").encode())
             break
-        except subprocess.CalledProcessError:
+        except (subprocess.CalledProcessError, json.JSONDecodeError):  # « too many requests » arrive en HTML
             if attente is None:
                 print(f"{nom} : Commons indisponible, escale passée", flush=True)
                 return {}
@@ -56,6 +60,30 @@ def chercher(lieu, nom):
     cache.write_text(json.dumps(reponse, ensure_ascii=False), encoding="utf-8")
     time.sleep(1)  # Commons est un service partagé
     return reponse
+
+
+def telecharger_vignette(photo):
+    """Vignette 330 px (une largeur que Commons sert d'office) ; upload.wikimedia.org bride parfois : on réessaie avant de renoncer."""
+    sortie = vignette_de(photo)
+    if sortie.exists():
+        return True
+    for attente in (5, 20, 60, None):
+        try:
+            curl(photo["fichier"].replace("/960px-", "/330px-"), sortie)
+            time.sleep(0.5)
+            return True
+        except subprocess.CalledProcessError as e:
+            sortie.unlink(missing_ok=True)
+            if attente is None:
+                print(f"  {photo['id']} : vignette impossible ({e.stderr.decode(errors='replace').strip()[:80]})", flush=True)
+                return False
+            time.sleep(attente)
+
+
+def vignette_de(photo):
+    """Vignette 330 px d'une candidate, nommée d'après l'adresse de la photo : un identifiant réattribué (autre passe, autre
+    filtre) ne peut jamais montrer une autre photo que la sienne sur la page de validation."""
+    return VIGNETTES / f"{hashlib.sha1(photo['fichier'].encode()).hexdigest()[:16]}.jpg"
 
 
 def texte(meta, cle):
@@ -103,14 +131,8 @@ def run():
         gardees = []
         for c in liste:
             c["fichier"] = c["fichier"].split("?")[0].replace("//thumb.wikimedia.org/", "//upload.wikimedia.org/")
-            vignette = VIGNETTES / f"{c['id']}.jpg"
-            try:  # Commons ne sert que des largeurs standard : 330 px en est une
-                if not vignette.exists():
-                    curl(c["fichier"].replace("/960px-", "/330px-"), vignette)
-                    time.sleep(0.5)
+            if telecharger_vignette(c):
                 gardees.append(c)
-            except subprocess.CalledProcessError:
-                vignette.unlink(missing_ok=True)
         liste = gardees
         if liste:
             tout[lieu["ext_key"]] = {"fiche": nom, "nom": donnees.nom_court(lieu["nom"]), "photos": liste}

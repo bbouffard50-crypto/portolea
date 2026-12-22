@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>Photos des escales à valider</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@600&family=Source+Sans+3:wght@400;600&display=swap">
@@ -32,13 +33,38 @@
   small { color: var(--encre-douce); font-size: 12px; overflow-wrap: anywhere; }
   a { color: var(--large); }
   a:focus-visible { outline: 2px solid var(--large); outline-offset: 2px; }
+  .barre { position: sticky; top: 0; z-index: 1; margin: 12px 0 0; padding: 8px 0; background: var(--fond); }
+  button { font: 600 16px var(--texte); padding: 8px 16px; border: 0; border-radius: 6px; background: var(--large); color: var(--surface); cursor: pointer; }
+  #compte { color: var(--encre-douce); margin-left: 8px; }
+  .parties { margin: 0; color: var(--encre-douce); }
+  .parties b { color: var(--encre); }
+  h2 input, figcaption input { accent-color: var(--large); width: 18px; height: 18px; vertical-align: middle; }
+  figcaption label { cursor: pointer; }
+  li:has(input:not(:checked)) img { opacity: .35; }
 </style>
 <main>
   <header>
     <h1>Photos des escales à valider</h1>
-    <p class="consigne">{{total}} photos libres trouvées sur Wikimedia Commons, prises à moins de 1,5 km de chaque escale.
-      Elles ne seront publiées qu'après votre accord. <strong>Répondez dans la conversation avec les numéros à écarter</strong>
-      (hors sujet, floues, sans rapport avec la mer) ; toutes les autres seront gardées.</p>
+    <p class="consigne">{{total}} photos libres trouvées sur Wikimedia Commons : à moins de 1,5 km de l'escale, sinon plus loin (3 à 10 km)
+      ou par le lieu voisin sur Wikidata, comme l'indique la mention sous chaque photo. Elles ne seront publiées qu'après votre accord. <strong>Tout est coché : décochez les photos à écarter</strong>
+      (hors sujet, floues, sans rapport avec la mer), puis cliquez « Enregistrer ma validation » : un fichier part dans vos téléchargements,
+      dites « fait » à Claude. Vous pouvez aussi répondre avec les numéros à écarter.</p>
+    <p class="barre"><button id="ok" type="button">Enregistrer ma validation</button> <span id="compte"></span></p>
+    {{parties}}
   </header>
   {{blocs}}
 </main>
+<script>
+const cases = () => [...document.querySelectorAll('input[data-n]')];
+const compter = () => document.getElementById('compte').textContent =
+  cases().filter(c => c.checked).length + ' / ' + cases().length + ' photos gardées';
+document.querySelectorAll('input.groupe').forEach(g => g.onchange = () => {
+  g.closest('section').querySelectorAll('input[data-n]').forEach(c => c.checked = g.checked); compter(); });
+cases().forEach(c => c.onchange = compter); compter();
+document.getElementById('ok').onclick = () => {
+  const n = c => Number(c.dataset.n);
+  const v = {fichier: '{{fichier}}', oui: cases().filter(c => c.checked).map(n), non: cases().filter(c => !c.checked).map(n)};
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(v)], {type: 'application/json'}));
+  a.download = '{{fichier}}'; a.click(); document.getElementById('ok').textContent = 'Enregistré : dites « fait » à Claude';
+};
+</script>
