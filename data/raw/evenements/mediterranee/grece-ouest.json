@@ -1,0 +1,868 @@
+[
+ {
+  "nom": "Pâques orthodoxe à Corfou",
+  "genre": "religieux",
+  "zone": "GR/region:Îles Ioniennes",
+  "lieux": [
+   "mediterranee-guides/osm-gr/Old Town Marine (NAOK)",
+   "mediterranee-guides/iles-ioniennes/Mandraki Harbour",
+   "mediterranee-guides/osm-gr/New Fortress Marina",
+   "mediterranee-guides/osm-gr/Gouvia Marina",
+   "mediterranee-guides/iles-ioniennes/Kalami bay",
+   "mediterranee-guides/iles-ioniennes/Agios Stefanos bay"
+  ],
+  "ville": "Corfou",
+  "lat": 39.6235,
+  "lon": 19.9225,
+  "mois": [
+   4,
+   5
+  ],
+  "quand": "Pâques orthodoxe",
+  "prochaine": "2027-04-30/2027-05-02",
+  "texte": "Semaine sainte très suivie dans la vieille ville : épitaphes du Vendredi saint accompagnés des philharmonies, puis, le Samedi saint à 11 h, les « botides » (grandes jarres de terre) jetées des balcons sur la Spianada et le Liston; feu d'artifice à minuit à la Résurrection.",
+  "conseil": "Des milliers de visiteurs en ville ce week-end-là : les marinas de Corfou et de Gouvia se réservent très tôt et la circulation du vieux port est restreinte.",
+  "source": "Visit Greece (GNTO)",
+  "url": "https://www.visitgreece.gr/en/inspirations/easter-customs-in-corfu",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Litanie d'Agios Spyridon du 11 août et Varkarola de Garitsa",
+  "genre": "religieux",
+  "zone": "GR/region:Îles Ioniennes/ile:Corfou",
+  "lieux": [
+   "mediterranee-guides/iles-ioniennes/Mandraki Harbour",
+   "mediterranee-guides/osm-gr/Old Town Marine (NAOK)",
+   "mediterranee-guides/osm-gr/New Fortress Marina",
+   "mediterranee-guides/osm-gr/Gouvia Marina",
+   "mediterranee-guides/iles-ioniennes/Kalami bay",
+   "mediterranee-guides/iles-ioniennes/Agios Stefanos bay",
+   "mediterranee-guides/iles-ioniennes/Kassiopi harbour"
+  ],
+  "ville": "Corfou",
+  "lat": 39.6262,
+  "lon": 19.9268,
+  "mois": [
+   8
+  ],
+  "quand": "le 10 août au soir et le 11 août",
+  "prochaine": "",
+  "texte": "La veille au soir, barques et chorales chantent des kantades dans la baie de Garitsa, au pied de la vieille forteresse, en souvenir de la tempête qui dispersa la flotte ottomane. Le lendemain matin, les reliques du saint patron traversent la vieille ville avec les philharmonies, puis concert sur la Spianada.",
+  "conseil": "La Varkarola se regarde depuis l'eau : la baie de Garitsa et l'entrée de Mandraki sont encombrées de petits bateaux après 21 h.",
+  "source": "Visit Corfu",
+  "url": "https://visit.corfu.gr/experiences-of-corfu/6702/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Carnaval de Corfou",
+  "genre": "carnaval",
+  "zone": "GR/region:Îles Ioniennes",
+  "lieux": [
+   "mediterranee-guides/osm-gr/New Fortress Marina",
+   "mediterranee-guides/osm-gr/Old Town Marine (NAOK)",
+   "mediterranee-guides/iles-ioniennes/Mandraki Harbour",
+   "mediterranee-guides/osm-gr/Gouvia Marina",
+   "mediterranee-guides/iles-ioniennes/Kalami bay",
+   "mediterranee-guides/iles-ioniennes/Agios Stefanos bay",
+   "mediterranee-guides/iles-ioniennes/Kassiopi harbour"
+  ],
+  "ville": "Corfou",
+  "lat": 39.6245,
+  "lon": 19.921,
+  "mois": [
+   2,
+   3
+  ],
+  "quand": "les deux dernières semaines avant le Lundi pur, grand défilé le dernier dimanche",
+  "prochaine": "",
+  "texte": "Carnaval d'inspiration vénitienne dans la vieille ville : crieur public à cheval, défilés en costumes d'époque, comédie satirique de rue (petegoletsa), philharmonies, puis lecture du testament et brûlage du roi Carnaval sur la Spianada le dernier dimanche.",
+  "conseil": "",
+  "source": "Visit Corfu",
+  "url": "https://visit.corfu.gr/events/the-corfu-carnival-a-timeless-celebration-of-elegance-and-satire/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Varkarola de Paleokastritsa",
+  "genre": "culture",
+  "zone": "GR/region:Îles Ioniennes",
+  "lieux": [
+   "mediterranee-guides/osm-gr/Gouvia Marina",
+   "mediterranee-guides/osm-gr/Roda Marine",
+   "mediterranee-guides/osm-gr/Apidies"
+  ],
+  "ville": "Paleokastritsa",
+  "lat": 39.6745,
+  "lon": 19.7075,
+  "mois": [
+   8
+  ],
+  "quand": "début août, un soir de week-end",
+  "prochaine": "",
+  "texte": "Spectacle nocturne sur la baie d'Agios Spyridon, à Paleokastritsa : les barques du village et des scènes flottantes mettent en scène l'arrivée d'Ulysse chez les Phéaciens, avec chants, danses et narration bilingue devant plusieurs milliers de spectateurs.",
+  "conseil": "La baie se remplit des bateaux locaux dès la fin d'après-midi : ne pas compter y mouiller au calme ce soir-là.",
+  "source": "Enimerosi (presse locale)",
+  "url": "https://www.enimerosi.com/news/109515/breathtaking-varkarola-2026-in-paleokastritsa",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Paxos Festival",
+  "genre": "festival",
+  "zone": "GR/region:Îles Ioniennes/ile:Paxos",
+  "lieux": [
+   "mediterranee-guides/iles-ioniennes/Loggos harbour",
+   "mediterranee-guides/iles-ioniennes/Lakka bay",
+   "mediterranee-guides/iles-ioniennes/Gaios harbour",
+   "mediterranee-guides/iles-ioniennes/Voutoumi bay"
+  ],
+  "ville": "Loggos",
+  "lat": 39.2291,
+  "lon": 20.1632,
+  "mois": [
+   6,
+   7,
+   8
+  ],
+  "quand": "tout l'été à partir de la mi-juin",
+  "prochaine": "",
+  "texte": "Saison culturelle de l'île, ouverte depuis la fin des années 1980 : expositions à la vieille école de Loggos, concerts, conférences d'art, présentations littéraires et promenades nature, répartis sur l'été entre les villages de Paxos.",
+  "conseil": "",
+  "source": "Paxos Festival",
+  "url": "https://paxosfestival.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festival international de folklore de Lefkada",
+  "genre": "festival",
+  "zone": "GR/region:Îles Ioniennes",
+  "lieux": [
+   "mediterranee-guides/osm-gr/Lefkas Marina",
+   "mediterranee-guides/iles-ioniennes/Nidri harbour",
+   "mediterranee-guides/osm-gr/Cleopatra Marina",
+   "mediterranee-guides/osm-gr/Preveza Marina",
+   "mediterranee-guides/osm-gr/Marina Christina Skorpios",
+   "mediterranee-guides/iles-ioniennes/Vliho bay"
+  ],
+  "ville": "Lefkada",
+  "lat": 38.8305,
+  "lon": 20.705,
+  "mois": [
+   8
+  ],
+  "quand": "dernière semaine d'août, une semaine",
+  "prochaine": "",
+  "texte": "Créé en 1962, le festival réunit chaque été une dizaine de groupes de danse venus de plusieurs continents et les ensembles de l'île : grand défilé sur la rue piétonne d'Agios Minas jusqu'au théâtre de plein air, puis soirées de spectacles.",
+  "conseil": "La marina de Lefkas est très demandée cette semaine-là : réserver.",
+  "source": "Lefkada Slow Guide (blog local)",
+  "url": "https://blog.lefkadaslowguide.gr/en/article-list/63rd-international-folklore-festival-lefkada-celebration-dance-music-and-culture",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Varkarola du chenal ouest de Lefkada",
+  "genre": "culture",
+  "zone": "GR/region:Îles Ioniennes",
+  "lieux": [
+   "mediterranee-guides/osm-gr/Lefkas Marina",
+   "mediterranee-guides/osm-gr/Cleopatra Marina",
+   "mediterranee-guides/iles-ioniennes/Nidri harbour",
+   "mediterranee-guides/osm-gr/Preveza Marina",
+   "mediterranee-guides/osm-gr/Marina Christina Skorpios",
+   "mediterranee-guides/iles-ioniennes/Vliho bay"
+  ],
+  "ville": "Lefkada",
+  "lat": 38.833,
+  "lon": 20.701,
+  "mois": [
+   8
+  ],
+  "quand": "mi-août, un soir",
+  "prochaine": "",
+  "texte": "Soirée de kantades sur l'eau organisée par la Nea Chorodia de Lefkada dans le chenal ouest, le long de la ville : barques illuminées, chorale et danses traditionnelles, dans le cadre des Fêtes de la parole et de l'art du municipe.",
+  "conseil": "Barques et spectateurs occupent le chenal ouest en soirée : éviter d'y manœuvrer après 21 h.",
+  "source": "Municipalité de Lefkada (programme Giortes Logou & Technis)",
+  "url": "https://lefkada.gov.gr/wp-content/uploads/2026/07/giortes_26.pdf",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Saristra Festival",
+  "genre": "festival",
+  "zone": "GR/region:Îles Ioniennes/ile:Céphalonie",
+  "lieux": [
+   "mediterranee-guides/iles-ioniennes/Sami port",
+   "mediterranee-guides/iles-ioniennes/Agia Efimia harbour",
+   "mediterranee-guides/iles-ioniennes/Vathy harbour (Ithaca)",
+   "mediterranee-guides/iles-ioniennes/Poros harbour",
+   "mediterranee-guides/iles-ioniennes/Argostoli port"
+  ],
+  "ville": "Sami",
+  "lat": 38.242,
+  "lon": 20.656,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "dernier week-end de juillet ou premier d'août, trois jours",
+  "prochaine": "",
+  "texte": "Trois jours de musique actuelle et d'arts contemporains, gratuits, dans les ruines du vieux village de Vlachata, abandonné après le séisme de 1953, à quelques minutes au-dessus du port de Sami; le festival est né en 2012 d'un groupe d'habitants originaires du village.",
+  "conseil": "",
+  "source": "Visit Kefalonia Island",
+  "url": "https://visitkefaloniaisland.gr/event/saristra-festival/",
+  "confiance": "faible"
+ },
+ {
+  "nom": "Fête du vin Robola à Fragata",
+  "genre": "gastronomie",
+  "zone": "GR/region:Îles Ioniennes/ile:Céphalonie",
+  "lieux": [
+   "mediterranee-guides/iles-ioniennes/Argostoli port",
+   "mediterranee-guides/iles-ioniennes/Sami port",
+   "mediterranee-guides/iles-ioniennes/Agia Efimia harbour",
+   "mediterranee-guides/iles-ioniennes/Poros harbour"
+  ],
+  "ville": "Fragata",
+  "lat": 38.182,
+  "lon": 20.588,
+  "mois": [
+   8
+  ],
+  "quand": "premier week-end après le 15 août",
+  "prochaine": "",
+  "texte": "Deux soirs de fête sur la place de Fragata, dans la vallée d'Omala, pour le vin blanc d'appellation Robola : dégustation, ragoût de chèvre et feta locale, musique et danse. Lancée en 1978 par l'association Mermigas pour promouvoir le cépage.",
+  "conseil": "",
+  "source": "Religious Greece (GNTO)",
+  "url": "https://religiousgreece.gr/en/article/robola-wine-festival",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Fête d'Agios Gerasimos (16 août)",
+  "genre": "religieux",
+  "zone": "GR/region:Îles Ioniennes/ile:Céphalonie",
+  "lieux": [
+   "mediterranee-guides/iles-ioniennes/Argostoli port",
+   "mediterranee-guides/iles-ioniennes/Sami port",
+   "mediterranee-guides/iles-ioniennes/Agia Efimia harbour",
+   "mediterranee-guides/iles-ioniennes/Poros harbour"
+  ],
+  "ville": "Omala",
+  "lat": 38.1655,
+  "lon": 20.5889,
+  "mois": [
+   8
+  ],
+  "quand": "le 16 août",
+  "prochaine": "",
+  "texte": "Fête du saint patron de Céphalonie au monastère d'Omala, au pied du mont Ainos, où ses reliques sont exposées dans une châsse d'argent : liturgie et procession attirent des pèlerins de toute l'île et de la diaspora.",
+  "conseil": "",
+  "source": "Religious Greece (GNTO)",
+  "url": "https://religiousgreece.gr/en/attractions/monastery-agios-gerasimos",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Fête d'Agios Gerasimos (20 octobre)",
+  "genre": "religieux",
+  "zone": "GR/region:Îles Ioniennes/ile:Céphalonie",
+  "lieux": [
+   "mediterranee-guides/iles-ioniennes/Argostoli port",
+   "mediterranee-guides/iles-ioniennes/Sami port",
+   "mediterranee-guides/iles-ioniennes/Agia Efimia harbour",
+   "mediterranee-guides/iles-ioniennes/Poros harbour"
+  ],
+  "ville": "Omala",
+  "lat": 38.1655,
+  "lon": 20.5889,
+  "mois": [
+   10
+  ],
+  "quand": "le 20 octobre",
+  "prochaine": "",
+  "texte": "Seconde grande fête du saint patron de Céphalonie, pour la translation de ses reliques : liturgie et procession au monastère d'Omala, dans la vallée viticole au pied du mont Ainos, à une vingtaine de minutes d'Argostoli.",
+  "conseil": "",
+  "source": "Religious Greece (GNTO)",
+  "url": "https://religiousgreece.gr/en/attractions/monastery-agios-gerasimos",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Fête du vin de Perachori",
+  "genre": "gastronomie",
+  "zone": "GR/region:Îles Ioniennes/ile:Ithaque",
+  "lieux": [
+   "mediterranee-guides/iles-ioniennes/Vathy harbour (Ithaca)",
+   "mediterranee-guides/iles-ioniennes/Kioni harbour",
+   "mediterranee-guides/iles-ioniennes/Agia Efimia harbour",
+   "mediterranee-guides/iles-ioniennes/Frikes harbour",
+   "mediterranee-guides/iles-ioniennes/Sami port"
+  ],
+  "ville": "Perachori",
+  "lat": 38.358,
+  "lon": 20.716,
+  "mois": [
+   7
+  ],
+  "quand": "dernier samedi de juillet",
+  "prochaine": "",
+  "texte": "Panigiri du vin dans le village de Perachori, sur les hauteurs qui dominent la baie de Vathy : vin local offert, musique et danse jusqu'au petit matin, comme dans toutes les fêtes de village de l'île.",
+  "conseil": "",
+  "source": "Municipalité d'Ithaque (ithaca.gr)",
+  "url": "https://www.ithaca.gr/archiki/synantiste-tou-ithakisious/panigyria-2/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Panigiri du prophète Élie à Kioni",
+  "genre": "fete_patronale",
+  "zone": "GR/region:Îles Ioniennes/ile:Ithaque",
+  "lieux": [
+   "mediterranee-guides/iles-ioniennes/Kioni harbour",
+   "mediterranee-guides/iles-ioniennes/Frikes harbour",
+   "mediterranee-guides/iles-ioniennes/Vathy harbour (Ithaca)",
+   "mediterranee-guides/iles-ioniennes/Agia Efimia harbour"
+  ],
+  "ville": "Kioni",
+  "lat": 38.4497,
+  "lon": 20.6901,
+  "mois": [
+   7
+  ],
+  "quand": "le 20 juillet",
+  "prochaine": "",
+  "texte": "Fête patronale du village de Kioni, au fond de sa baie : liturgie puis repas et musique sur le port, où la philharmonie de l'île accompagne souvent les danses jusque tard dans la nuit.",
+  "conseil": "Le petit port de Kioni est complet ce soir-là : arriver tôt ou mouiller dans la baie.",
+  "source": "Municipalité d'Ithaque (ithaca.gr)",
+  "url": "https://www.ithaca.gr/archiki/synantiste-tou-ithakisious/panigyria-2/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Panigiri de la Panagia à Platrithias",
+  "genre": "fete_patronale",
+  "zone": "GR/region:Îles Ioniennes/ile:Ithaque",
+  "lieux": [
+   "mediterranee-guides/iles-ioniennes/Frikes harbour",
+   "mediterranee-guides/iles-ioniennes/Kioni harbour",
+   "mediterranee-guides/iles-ioniennes/Vathy harbour (Ithaca)",
+   "mediterranee-guides/iles-ioniennes/Syvota harbour (Lefkada)",
+   "mediterranee-guides/osm-gr/Vasiliki"
+  ],
+  "ville": "Platrithias",
+  "lat": 38.47,
+  "lon": 20.658,
+  "mois": [
+   8
+  ],
+  "quand": "le 15 août",
+  "prochaine": "",
+  "texte": "Fête de la Dormition dans le village de Platrithias, au-dessus de Frikes, dans le nord d'Ithaque : liturgie, puis repas, orchestre et danses traditionnelles jusqu'au matin, veille de fête à Anogi le 14.",
+  "conseil": "",
+  "source": "Municipalité d'Ithaque (ithaca.gr)",
+  "url": "https://www.ithaca.gr/archiki/synantiste-tou-ithakisious/panigyria-2/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Translation des reliques d'Agios Dionysios",
+  "genre": "religieux",
+  "zone": "GR/region:Îles Ioniennes/ile:Zante",
+  "lieux": [
+   "mediterranee-guides/iles-ioniennes/Zakynthos port",
+   "mediterranee-guides/osm-gr/A.N.O.Z"
+  ],
+  "ville": "Zakynthos",
+  "lat": 37.782,
+  "lon": 20.8985,
+  "mois": [
+   8
+  ],
+  "quand": "le 24 août",
+  "prochaine": "",
+  "texte": "Procession des reliques du saint patron de Zante, sorties en fin de journée de l'église qui domine le port : cortège par la rue Alexandrou Roma jusqu'à la place Solomos et retour par le front de mer, devant des milliers de fidèles.",
+  "conseil": "",
+  "source": "OrthoChristian (presse religieuse)",
+  "url": "https://orthochristian.com/172136.html",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Fête d'Agios Dionysios",
+  "genre": "religieux",
+  "zone": "GR/region:Îles Ioniennes/ile:Zante",
+  "lieux": [
+   "mediterranee-guides/iles-ioniennes/Zakynthos port",
+   "mediterranee-guides/osm-gr/A.N.O.Z"
+  ],
+  "ville": "Zakynthos",
+  "lat": 37.782,
+  "lon": 20.8985,
+  "mois": [
+   12
+  ],
+  "quand": "le 17 décembre",
+  "prochaine": "",
+  "texte": "Trois jours de célébrations pour le saint patron de l'île : vêpres solennelles, liturgie avec plusieurs métropolites, puis procession des reliques dans les rues de la ville avec la philharmonie, les fidèles s'agenouillant au passage de la châsse.",
+  "conseil": "",
+  "source": "OrthoChristian (presse religieuse)",
+  "url": "https://orthochristian.com/174631.html",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Fête de la sardine de Préveza",
+  "genre": "gastronomie",
+  "zone": "GR/region:Épire",
+  "lieux": [
+   "mediterranee-guides/osm-gr/Preveza Marina",
+   "mediterranee-guides/osm-gr/Cleopatra Marina",
+   "mediterranee-guides/osm-gr/Salaoras",
+   "mediterranee-guides/osm-gr/Lefkas Marina"
+  ],
+  "ville": "Préveza",
+  "lat": 38.9545,
+  "lon": 20.751,
+  "mois": [
+   8
+  ],
+  "quand": "premier samedi d'août",
+  "prochaine": "",
+  "texte": "Fête populaire née vers 1975 dans la cour du château d'Agios Andreas, au bord du chenal : deux tonnes de sardines grillées et vin offerts, musique et danse jusque tard, dans le cadre du festival d'été de la ville.",
+  "conseil": "Les marinas de Préveza et Cleopatra sont pleines ce week-end-là.",
+  "source": "Municipalité de Préveza (Discover Preveza)",
+  "url": "https://discoverpreveza.gr/politistikes/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Preveza Jazz Festival",
+  "genre": "festival",
+  "zone": "GR/region:Épire",
+  "lieux": [
+   "mediterranee-guides/osm-gr/Preveza Marina",
+   "mediterranee-guides/osm-gr/Cleopatra Marina",
+   "mediterranee-guides/osm-gr/Salaoras",
+   "mediterranee-guides/osm-gr/Lefkas Marina"
+  ],
+  "ville": "Préveza",
+  "lat": 38.96,
+  "lon": 20.75,
+  "mois": [
+   5
+  ],
+  "quand": "dernière semaine de mai",
+  "prochaine": "",
+  "texte": "Concerts de jazz en plein air sur la plage de la ville, à l'entrée du golfe Ambracique, qui ouvrent la saison des festivals de Préveza avant les Nicopolia de juillet-août.",
+  "conseil": "",
+  "source": "Municipalité de Préveza (Discover Preveza)",
+  "url": "https://discoverpreveza.gr/politistikes/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Carnaval de Préveza",
+  "genre": "carnaval",
+  "zone": "GR/region:Épire",
+  "lieux": [
+   "mediterranee-guides/osm-gr/Preveza Marina",
+   "mediterranee-guides/osm-gr/Cleopatra Marina",
+   "mediterranee-guides/osm-gr/Salaoras",
+   "mediterranee-guides/osm-gr/Lefkas Marina"
+  ],
+  "ville": "Préveza",
+  "lat": 38.958,
+  "lon": 20.752,
+  "mois": [
+   2,
+   3
+  ],
+  "quand": "les deux derniers week-ends avant le Lundi pur",
+  "prochaine": "",
+  "texte": "Carnaval urbain : défilé des femmes le dernier jeudi gras à travers le centre et les quartiers, soirée du Komitato sur la plage de la ville l'avant-dernier samedi, puis Koulouma du Lundi pur au port de pêche de Pantokratoras.",
+  "conseil": "",
+  "source": "Municipalité de Préveza (Discover Preveza)",
+  "url": "https://discoverpreveza.gr/politistikes/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Pargina et Varkarola de Parga",
+  "genre": "culture",
+  "zone": "GR/region:Épire",
+  "lieux": [
+   "mediterranee-guides/iles-ioniennes/Valtos bay",
+   "mediterranee-guides/osm-gr/Kerentzas"
+  ],
+  "ville": "Parga",
+  "lat": 39.285,
+  "lon": 20.4,
+  "mois": [
+   8
+  ],
+  "quand": "le 15 août au soir",
+  "prochaine": "",
+  "texte": "Grande soirée annuelle de la ville sur la plage de Parga : évocation historique du retour des Parguinotes, varkarola de barques illuminées dans la baie, hymne national, feu d'artifice puis nuit de musique traditionnelle.",
+  "conseil": "Le feu d'artifice se voit du mouillage de Valtos ; le port de Parga est saturé et la baie encombrée de barques jusqu'à tard.",
+  "source": "Municipalité de Parga",
+  "url": "https://dimospargas.gr/?post_type=post&p=29292",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festival de Nauplie",
+  "genre": "festival",
+  "zone": "GR/region:Péloponnèse",
+  "lieux": [
+   "mediterranee-guides/peloponnese/Nafplio port"
+  ],
+  "ville": "Nauplie",
+  "lat": 37.566,
+  "lon": 22.798,
+  "mois": [
+   7
+  ],
+  "quand": "mi-juillet, une semaine",
+  "prochaine": "",
+  "texte": "Festival de musique classique et de chambre, fondé au début des années 1990, qui installe chaque été ses concerts dans les monuments de la vieille ville : Vouleftiko, forteresse de Palamidi, places et cours vénitiennes.",
+  "conseil": "",
+  "source": "Festival de Nauplie",
+  "url": "https://www.nafplionfestival.gr/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festival international de danse de Kalamata",
+  "genre": "festival",
+  "zone": "GR/region:Péloponnèse",
+  "lieux": [
+   "mediterranee-guides/peloponnese/Kalamata Marina"
+  ],
+  "ville": "Kalamata",
+  "lat": 37.029,
+  "lon": 22.11,
+  "mois": [
+   7
+  ],
+  "quand": "mi-juillet, une dizaine de jours",
+  "prochaine": "",
+  "texte": "Rendez-vous de la danse contemporaine depuis le milieu des années 1990 : compagnies grecques et internationales au Megaron de la danse et en plein air dans le château et sur la place centrale, avec ateliers et programme parallèle.",
+  "conseil": "",
+  "source": "Kalamata International Dance Festival",
+  "url": "https://www.kalamatadancefestival.gr/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Nuit des ballons de Léonidio",
+  "genre": "religieux",
+  "zone": "GR/region:Péloponnèse",
+  "lieux": [
+   "mediterranee-guides/peloponnese/Plaka harbour"
+  ],
+  "ville": "Léonidio",
+  "lat": 37.168,
+  "lon": 22.856,
+  "mois": [
+   4,
+   5
+  ],
+  "quand": "Pâques orthodoxe, la nuit du Samedi saint",
+  "prochaine": "2027-05-01/2027-05-01",
+  "texte": "À l'annonce de la Résurrection, des centaines de montgolfières de papier fabriquées par les familles des cinq paroisses de Léonidio s'élèvent dans la nuit, portées par un chiffon imbibé d'huile; elles brûlent une demi-heure avant de retomber sur la plaine et la mer.",
+  "conseil": "Depuis le mouillage de Plaka, les ballons sont visibles au-dessus de la gorge dès minuit.",
+  "source": "Région du Péloponnèse (Visit Peloponnese)",
+  "url": "https://visitpeloponnese.com/en/prdct/leonidio",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Spetses Classic Yacht Regatta",
+  "genre": "regate",
+  "zone": "GR/region:Attique/ile:Spetses",
+  "lieux": [
+   "mediterranee-guides/golfe-saronique/Spetses Old Harbour",
+   "mediterranee-guides/peloponnese/Porto Heli",
+   "mediterranee-guides/golfe-saronique/Skindos bay",
+   "mediterranee-guides/peloponnese/Ermioni harbour"
+  ],
+  "ville": "Spetses",
+  "lat": 37.261,
+  "lon": 23.17,
+  "mois": [
+   6
+  ],
+  "quand": "en juin",
+  "prochaine": "",
+  "texte": "Depuis 2011, plus de 75 bateaux et 400 équipiers se retrouvent à Spetses : yachts classiques, caïques et trehantiria en bois, voiles latines, pour des régates côtières entre l'île et la côte du Péloponnèse, organisées par le Nautical Club of Greece.",
+  "conseil": "Le vieux port et Dapia sont occupés par la flotte classique pendant quatre jours : prévoir Porto Heli ou le mouillage en repli.",
+  "source": "Nautical Club of Greece (S.C.Y.R.)",
+  "url": "https://www.spetsesclassicregatta.gr/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Armata de Spetses",
+  "genre": "culture",
+  "zone": "GR/region:Attique/ile:Spetses",
+  "lieux": [
+   "mediterranee-guides/golfe-saronique/Spetses Old Harbour",
+   "mediterranee-guides/peloponnese/Porto Heli",
+   "mediterranee-guides/golfe-saronique/Skindos bay",
+   "mediterranee-guides/peloponnese/Ermioni harbour"
+  ],
+  "ville": "Spetses",
+  "lat": 37.265,
+  "lon": 23.16,
+  "mois": [
+   9
+  ],
+  "quand": "deuxième samedi de septembre, après une semaine de festivités",
+  "prochaine": "",
+  "texte": "Une semaine d'expositions, concerts et théâtre commémore la victoire navale du 8 septembre 1822; le samedi soir, la bataille est rejouée dans le port avec salves de canon, puis la réplique du vaisseau amiral ottoman brûle au milieu des feux d'artifice, devant un navire de la Marine.",
+  "conseil": "Le feu d'artifice et le brûlage se voient du mouillage ; le port est bondé et une zone du plan d'eau est fermée le samedi soir.",
+  "source": "Municipalité de Spetses",
+  "url": "https://www.spetses.gov.gr/el/ekdiloseis/themata/armata",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Pâques à Spetses",
+  "genre": "religieux",
+  "zone": "GR/region:Attique/ile:Spetses",
+  "lieux": [
+   "mediterranee-guides/golfe-saronique/Spetses Old Harbour",
+   "mediterranee-guides/peloponnese/Porto Heli",
+   "mediterranee-guides/golfe-saronique/Skindos bay",
+   "mediterranee-guides/peloponnese/Ermioni harbour"
+  ],
+  "ville": "Spetses",
+  "lat": 37.264,
+  "lon": 23.159,
+  "mois": [
+   4,
+   5
+  ],
+  "quand": "Pâques orthodoxe",
+  "prochaine": "2027-04-30/2027-05-02",
+  "texte": "Le Vendredi saint, les épitaphes des quatre paroisses se rejoignent sur la place Poseidonio aux chandelles; à la Résurrection, une barque de bois explose devant l'église de l'Analipsi, et le dimanche soir Judas est brûlé sur la plage de Dapia avec feu d'artifice.",
+  "conseil": "Logements et liaisons complets : le port de Spetses est plein tout le week-end.",
+  "source": "Municipalité de Spetses",
+  "url": "https://www.spetses.gov.gr/el/ekdiloseis/themata/pasxa",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Athens Epidaurus Festival",
+  "genre": "festival",
+  "zone": "GR/region:Attique",
+  "lieux": [
+   "mediterranee-guides/osm-gr/Flisvos Marina",
+   "mediterranee-guides/osm-gr/Athens Marina",
+   "mediterranee-guides/osm-gr/Alimos Marina",
+   "mediterranee-guides/osm-gr/Mikrolimano",
+   "mediterranee-guides/osm-gr/Zea Marina",
+   "mediterranee-guides/osm-gr/Marina Agios Kosmas",
+   "mediterranee-guides/osm-gr/4i Marina Glyfadas",
+   "mediterranee-guides/osm-gr/3i Marina Glyfadas"
+  ],
+  "ville": "Athènes",
+  "lat": 37.9707,
+  "lon": 23.7246,
+  "mois": [
+   6,
+   7,
+   8
+  ],
+  "quand": "de juin à août",
+  "prochaine": "",
+  "texte": "Grand festival d'été d'Athènes depuis 1955 : théâtre, danse et concerts à l'Odéon d'Hérode Atticus sous l'Acropole et dans les anciennes usines de Peiraios 260, à quelques kilomètres des marinas de Faliro et d'Alimos, avec les tragédies au théâtre antique d'Épidaure le week-end.",
+  "conseil": "",
+  "source": "Athens Epidaurus Festival",
+  "url": "https://aefestival.gr/en/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Olympic Yacht Show",
+  "genre": "culture",
+  "zone": "GR/region:Attique",
+  "lieux": [
+   "mediterranee-guides/golfe-saronique/Olympic Marine Lavrio"
+  ],
+  "ville": "Lavrio",
+  "lat": 37.696,
+  "lon": 24.0621,
+  "mois": [
+   10
+  ],
+  "quand": "début octobre, quatre jours",
+  "prochaine": "2027-10-07/2027-10-10",
+  "texte": "Salon nautique à flot organisé chaque automne dans la marina Olympic Marine de Lavrio : voiliers et motor-yachts neufs à visiter aux pontons, équipementiers et services du tourisme nautique grec.",
+  "conseil": "Une partie des pontons de la marina est réservée aux exposants ; places visiteurs limitées cette semaine-là.",
+  "source": "Olympic Yacht Show",
+  "url": "https://olympicyachtshow.gr/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Aegina Fistiki Fest",
+  "genre": "gastronomie",
+  "zone": "GR/region:Attique/ile:Égine",
+  "lieux": [
+   "mediterranee-guides/golfe-saronique/Aegina port",
+   "mediterranee-guides/golfe-saronique/Moni island",
+   "mediterranee-guides/osm-gr/Perdika"
+  ],
+  "ville": "Égine",
+  "lat": 37.746,
+  "lon": 23.428,
+  "mois": [
+   9
+  ],
+  "quand": "troisième semaine de septembre, quatre jours",
+  "prochaine": "",
+  "texte": "Quatre jours de fête autour de la pistache d'Égine sur le front de mer de la ville : stands des producteurs, gastronomie, expositions, concerts et animations pour enfants, organisés par la commune depuis la fin des années 2000.",
+  "conseil": "Le port d'Égine est très fréquenté ce week-end-là.",
+  "source": "Aegina Fistiki Fest",
+  "url": "https://fistikifest.gr/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Semaine nautique de Volos",
+  "genre": "culture",
+  "zone": "GR/region:Thessalie",
+  "lieux": [
+   "mediterranee-guides/osm-gr/Volos",
+   "mediterranee-guides/osm-gr/Marina Volou"
+  ],
+  "ville": "Volos",
+  "lat": 39.359,
+  "lon": 22.946,
+  "mois": [
+   6
+  ],
+  "quand": "deuxième semaine de juin",
+  "prochaine": "",
+  "texte": "Six soirées gratuites sur le front de mer de Volos, autour de l'église Agioi Konstantinos kai Eleni : concerts, chœurs et philharmonie municipale, danse, expositions et foire de produits traditionnels, une manifestation présente depuis plus de dix ans.",
+  "conseil": "",
+  "source": "Parapolitika (presse)",
+  "url": "https://www.parapolitika.gr/politismos/article/1739304/nautiki-evdomada-ston-volo-afieromeni-sto-mesologgi-ekdilosi-mnimis-gia-tous-eleutherous-poliorkimenous-eikona-programma/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festival de danses traditionnelles d'Alonissos",
+  "genre": "festival",
+  "zone": "GR/region:Thessalie/archipel:Sporades/ile:Alonissos",
+  "lieux": [
+   "mediterranee-guides/sporades/Patitiri port",
+   "mediterranee-guides/sporades/Steni Vala harbour",
+   "mediterranee-guides/sporades/Skopelos port",
+   "mediterranee-guides/sporades/Panormos bay"
+  ],
+  "ville": "Patitiri",
+  "lat": 39.1442,
+  "lon": 23.8652,
+  "mois": [
+   7
+  ],
+  "quand": "premier week-end de juillet, trois jours",
+  "prochaine": "2027-07-02/2027-07-04",
+  "texte": "Des groupes de danse de Grèce et de l'étranger débarquent au port de Patitiri pour trois jours de défilés, répétitions ouvertes et bals : première journée sur le port, deuxième au vieux village (Palia Chora), avec la tyropita locale offerte aux danseurs.",
+  "conseil": "",
+  "source": "Association culturelle d'Alonissos",
+  "url": "https://alonissosdancefestival.gr/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Panigiri du 15 août au vieux village d'Alonissos",
+  "genre": "fete_patronale",
+  "zone": "GR/region:Thessalie/archipel:Sporades/ile:Alonissos",
+  "lieux": [
+   "mediterranee-guides/sporades/Patitiri port",
+   "mediterranee-guides/sporades/Steni Vala harbour",
+   "mediterranee-guides/sporades/Skopelos port",
+   "mediterranee-guides/sporades/Panormos bay"
+  ],
+  "ville": "Alonissos",
+  "lat": 39.142,
+  "lon": 23.853,
+  "mois": [
+   8
+  ],
+  "quand": "le 15 août",
+  "prochaine": "",
+  "texte": "Fête de la Dormition à Palia Chora, le vieux village perché au-dessus de Patitiri : reconstitution d'un mariage traditionnel alonnisiote en costumes, cortège du marié et des musiciens, puis musique des îles et danse pour tous.",
+  "conseil": "",
+  "source": "Municipalité d'Alonissos",
+  "url": "https://alonissos.gov.gr/%cf%80%ce%b1%ce%bd%ce%b7%ce%b3%cf%8d%cf%81%ce%b9-%ce%b4%ce%b5%ce%ba%ce%b1%cf%80%ce%b5%ce%bd%cf%84%ce%b1%cf%8d%ce%b3%ce%bf%cf%85%cf%83%cf%84%ce%bf%cf%85/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Panigiri du Sauveur à Skopélos",
+  "genre": "fete_patronale",
+  "zone": "GR/region:Thessalie/archipel:Sporades/ile:Skopélos",
+  "lieux": [
+   "mediterranee-guides/sporades/Skopelos port",
+   "mediterranee-guides/sporades/Panormos bay",
+   "mediterranee-guides/sporades/Patitiri port"
+  ],
+  "ville": "Skopélos",
+  "lat": 39.1236,
+  "lon": 23.728,
+  "mois": [
+   8
+  ],
+  "quand": "le 6 août",
+  "prochaine": "",
+  "texte": "Fête de la Transfiguration dans la ville de Skopélos : après la liturgie, concert d'un chanteur de musique des îles et danse sur la place jusque tard dans la nuit.",
+  "conseil": "",
+  "source": "Municipalité de Skopélos",
+  "url": "https://www.skopelos.gov.gr/event",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Panigiri du 15 août à Loutraki",
+  "genre": "fete_patronale",
+  "zone": "GR/region:Thessalie/archipel:Sporades/ile:Skopélos",
+  "lieux": [
+   "mediterranee-guides/sporades/Panormos bay",
+   "mediterranee-guides/sporades/Skiathos port",
+   "mediterranee-guides/sporades/Skopelos port",
+   "mediterranee-guides/osm-gr/Ormos Katavathra",
+   "mediterranee-guides/osm-gr/Koukounaries Marina"
+  ],
+  "ville": "Loutraki (Glossa)",
+  "lat": 39.17,
+  "lon": 23.608,
+  "mois": [
+   8
+  ],
+  "quand": "le 15 août",
+  "prochaine": "",
+  "texte": "Fête de la Dormition sur le petit port de Loutraki, au pied du village perché de Glossa, dans le nord-ouest de Skopélos : liturgie le matin, puis soirée de musique populaire avec orchestre et danse sur le front de mer.",
+  "conseil": "",
+  "source": "Municipalité de Skopélos",
+  "url": "https://www.skopelos.gov.gr/event",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Carnaval de Skyros",
+  "genre": "carnaval",
+  "zone": "GR/region:Thessalie/ile:Skyros",
+  "lieux": [
+   "mediterranee-guides/sporades/Linaria port"
+  ],
+  "ville": "Skyros",
+  "lat": 38.904,
+  "lon": 24.565,
+  "mois": [
+   2,
+   3
+  ],
+  "quand": "les semaines du carnaval, apogée le week-end avant le Lundi pur",
+  "prochaine": "",
+  "texte": "Carnaval unique en Grèce : le « geros », ceinturé de dizaines de cloches de chèvre sous un masque en peau, parcourt les ruelles de Chora avec la « korela » et le « frangos », monte sonner la cloche du monastère Agios Georgios; le dernier dimanche, la « trata » déclame des satires en dialecte skyrien.",
+  "conseil": "Le port de Linaria et les liaisons sont saturés ce week-end-là.",
+  "source": "Municipalité de Skyros",
+  "url": "https://www.skyros.gr/activities/carnival/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fête d'Agios Ermolaos à Molos",
+  "genre": "fete_patronale",
+  "zone": "GR/region:Thessalie/ile:Skyros",
+  "lieux": [
+   "mediterranee-guides/sporades/Linaria port"
+  ],
+  "ville": "Molos (Skyros)",
+  "lat": 38.91,
+  "lon": 24.556,
+  "mois": [
+   7
+  ],
+  "quand": "le 25 juillet",
+  "prochaine": "",
+  "texte": "Procession en bateau depuis la plage de Molos jusqu'à l'îlot d'Agios Ermolaos pour la liturgie, puis fête sur la place de Molos avec musique et danse.",
+  "conseil": "",
+  "source": "Municipalité de Skyros",
+  "url": "https://www.skyros.gr/activities/traditional-festivals/",
+  "confiance": "haute"
+ }
+]

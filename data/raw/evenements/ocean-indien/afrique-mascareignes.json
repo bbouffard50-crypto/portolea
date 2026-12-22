@@ -1,0 +1,573 @@
+[
+ {
+  "nom": "Sakifo Musik Festival",
+  "genre": "festival",
+  "zone": "RE",
+  "lieux": [
+   "ocean-indien-guides/la-reunion/Port de Saint-Pierre",
+   "ocean-indien-guides/osm-re/bassin pirogue"
+  ],
+  "ville": "Saint-Pierre",
+  "lat": -21.3395,
+  "lon": 55.4685,
+  "mois": [
+   6
+  ],
+  "quand": "premier week-end de juin, trois jours",
+  "prochaine": "2027-06-04/2027-06-06",
+  "texte": "Trois soirs de concerts sur le front de mer de la Ravine Blanche, à Saint-Pierre : plusieurs scènes en plein air, du maloya et du séga aux têtes d'affiche internationales, avec un village de stands entre les scènes et la plage.",
+  "conseil": "Le port de Saint-Pierre et la ville sont pleins ce week-end ; la musique s'entend depuis le bassin jusque tard dans la nuit.",
+  "source": "Sakifo Musik Festival",
+  "url": "https://www.sakifo.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fèt Kaf (20 désanm) à Saint-Pierre",
+  "genre": "culture",
+  "zone": "RE",
+  "lieux": [
+   "ocean-indien-guides/la-reunion/Port de Saint-Pierre",
+   "ocean-indien-guides/osm-re/bassin pirogue"
+  ],
+  "ville": "Saint-Pierre",
+  "lat": -21.3395,
+  "lon": 55.468,
+  "mois": [
+   12
+  ],
+  "quand": "le 20 décembre",
+  "prochaine": "",
+  "texte": "Journée de commémoration de l'abolition de l'esclavage sur le site de Salahin, à la Ravine Blanche : village de stands, courses populaires, balades en charrette à bœufs, concerts de maloya sur deux scènes et kabar-défilé en fin de journée.",
+  "conseil": "Jour férié à La Réunion : commerces et services du port fermés ou réduits ; ambiance festive jusque tard le soir sur le front de mer.",
+  "source": "Ville de Saint-Pierre",
+  "url": "https://www.saintpierre.re/culture/20-desanm-2026-nout-liberte-nout-leritaz",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Dipavali à Saint-Pierre",
+  "genre": "religieux",
+  "zone": "RE",
+  "lieux": [
+   "ocean-indien-guides/la-reunion/Port de Saint-Pierre",
+   "ocean-indien-guides/osm-re/bassin pirogue"
+  ],
+  "ville": "Saint-Pierre",
+  "lat": -21.3419,
+  "lon": 55.4745,
+  "mois": [
+   10,
+   11
+  ],
+  "quand": "un week-end d'octobre ou de novembre",
+  "prochaine": "",
+  "texte": "Fête tamoule des lumières sur le front de mer de Saint-Pierre : défilé de chars des associations culturelles indiennes sur le boulevard Hubert-Delisle, lampes à huile, danses et stands, avec plusieurs centaines de participants au cortège.",
+  "conseil": "Le boulevard du front de mer est fermé à la circulation le soir du défilé, à quelques pas du port.",
+  "source": "Ville de Saint-Pierre",
+  "url": "https://www.saintpierre.re/les-grands-evenements/dipavali",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Départ du Grand Raid (Diagonale des Fous)",
+  "genre": "culture",
+  "zone": "RE",
+  "lieux": [
+   "ocean-indien-guides/la-reunion/Port de Saint-Pierre",
+   "ocean-indien-guides/osm-re/bassin pirogue"
+  ],
+  "ville": "Saint-Pierre",
+  "lat": -21.3419,
+  "lon": 55.4745,
+  "mois": [
+   10
+  ],
+  "quand": "mi-octobre, un jeudi soir",
+  "prochaine": "",
+  "texte": "Le grand ultra-trail de l'île s'élance de nuit depuis le front de mer de Saint-Pierre pour traverser le parc national jusqu'au nord : plus de sept mille coureurs sur quatre parcours, une foule dense sur le boulevard et des animations toute la soirée.",
+  "conseil": "Circulation réglementée autour du front de mer les jours du départ ; hébergements complets dans toute la ville cette semaine.",
+  "source": "Ville de Saint-Pierre",
+  "url": "https://www.saintpierre.re/les-grands-evenements/le-grand-raid",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Marché forain de Saint-Pierre",
+  "genre": "fete_hebdo",
+  "zone": "RE",
+  "lieux": [
+   "ocean-indien-guides/la-reunion/Port de Saint-Pierre",
+   "ocean-indien-guides/osm-re/bassin pirogue"
+  ],
+  "ville": "Saint-Pierre",
+  "lat": -21.3415,
+  "lon": 55.477,
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "quand": "tous les samedis matin",
+  "prochaine": "",
+  "texte": "Grand marché du samedi matin le long du front de mer, à côté du port : fruits et légumes du Sud, épices, vanille, plantes, artisanat et plats à emporter, plusieurs fois classé parmi les plus beaux marchés de France.",
+  "conseil": "Le plus pratique des avitaillements en produits frais de la côte sud, à pied depuis les pontons.",
+  "source": "Ville de Saint-Pierre",
+  "url": "https://www.saintpierre.re/decouvrez-saint-pierre/le-cadre-de-vie/les-marches-de-saint-pierre",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Grand Boucan",
+  "genre": "carnaval",
+  "zone": "RE",
+  "lieux": [
+   "ocean-indien-guides/la-reunion/Port de Saint-Gilles",
+   "ocean-indien-guides/osm-re/Port de la Pointe des Galets",
+   "ocean-indien-guides/osm-re/Saint-Leu"
+  ],
+  "ville": "Saint-Paul",
+  "lat": -21.0085,
+  "lon": 55.2715,
+  "mois": [
+   6,
+   7
+  ],
+  "quand": "un dimanche de fin juin ou de début juillet",
+  "prochaine": "",
+  "texte": "Carnaval de l'hiver austral sur le front de mer de Saint-Paul : défilé de quelque mille deux cents carnavaliers et de près de quarante associations, spectacle de feu, feu d'artifice et embrasement du Roi Dodo, géant emblème de la fête, brûlé sur la plage à la nuit tombée.",
+  "conseil": "Feu d'artifice et bûcher visibles depuis la baie de Saint-Paul ; forte affluence sur la route du littoral entre Le Port et Saint-Gilles ce soir-là.",
+  "source": "Compagnie Pôle Sud (via Outremers 360)",
+  "url": "https://www.outremers360.com/bassin-indien-appli/illusion-et-monde-surreel-sources-dinspiration-pour-les-defilants-de-la-28eme-edition-du-grand-boucan-de-la-reunion",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Marché forain de Saint-Paul",
+  "genre": "fete_hebdo",
+  "zone": "RE",
+  "lieux": [
+   "ocean-indien-guides/la-reunion/Port de Saint-Gilles",
+   "ocean-indien-guides/osm-re/Port de la Pointe des Galets",
+   "ocean-indien-guides/osm-re/Saint-Leu"
+  ],
+  "ville": "Saint-Paul",
+  "lat": -21.009,
+  "lon": 55.27,
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "quand": "tous les vendredis de 7 h à 16 h et tous les samedis matin",
+  "prochaine": "",
+  "texte": "Le grand marché forain du front de mer de Saint-Paul occupe la chaussée Royale deux jours par semaine : produits agricoles des Hauts, poisson, épices, plantes, vêtements et artisanat sur des centaines d'étals face à la baie.",
+  "conseil": "À dix minutes en voiture ou en bus de Saint-Gilles et du Port ; venir tôt le samedi, le marché ferme à midi.",
+  "source": "Ville de Saint-Paul",
+  "url": "https://www.mairie-saintpaul.re/marches-forains/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Marché de Saint-Gilles-les-Bains",
+  "genre": "fete_hebdo",
+  "zone": "RE",
+  "lieux": [
+   "ocean-indien-guides/la-reunion/Port de Saint-Gilles",
+   "ocean-indien-guides/osm-re/Saint-Leu",
+   "ocean-indien-guides/osm-re/Port de la Pointe des Galets"
+  ],
+  "ville": "Saint-Gilles-les-Bains",
+  "lat": -21.0565,
+  "lon": 55.2225,
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "quand": "tous les mercredis matin",
+  "prochaine": "",
+  "texte": "Marché forain hebdomadaire du mercredi matin dans la station balnéaire de Saint-Gilles : fruits, légumes, épices et artisanat local, à deux pas du port de plaisance et des plages des Roches Noires.",
+  "conseil": "Avitaillement en frais à pied depuis le port de Saint-Gilles.",
+  "source": "Ville de Saint-Paul",
+  "url": "https://www.mairie-saintpaul.re/marches-forains/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Leu Tempo Festival",
+  "genre": "festival",
+  "zone": "RE",
+  "lieux": [
+   "ocean-indien-guides/osm-re/Saint-Leu",
+   "ocean-indien-guides/osm-re/bassin pirogue",
+   "ocean-indien-guides/la-reunion/Port de Saint-Gilles"
+  ],
+  "ville": "Saint-Leu",
+  "lat": -21.1705,
+  "lon": 55.2882,
+  "mois": [
+   5
+  ],
+  "quand": "début mai, quatre jours",
+  "prochaine": "",
+  "texte": "Festival d'arts vivants porté par le Séchoir dans le centre de Saint-Leu : spectacles de cirque, danse et musique en salle et en plein air, expositions, contes et ateliers, avec une scène ouverte aux pratiques amateurs.",
+  "conseil": "",
+  "source": "Le Séchoir",
+  "url": "https://www.lesechoir.com/leu-tempo-festival/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fèt Kaf (20 désanm) à Sainte-Rose",
+  "genre": "culture",
+  "zone": "RE",
+  "lieux": [
+   "ocean-indien-guides/osm-re/Port de Saint-Rose"
+  ],
+  "ville": "Sainte-Rose",
+  "lat": -21.1275,
+  "lon": 55.7925,
+  "mois": [
+   12
+  ],
+  "quand": "le 20 décembre",
+  "prochaine": "",
+  "texte": "Commémoration de l'abolition de l'esclavage dans le bourg de Sainte-Rose, sur la côte au vent : veillée la veille au soir, kabars de maloya, animations culturelles et repas partagés autour de l'espace culturel communal.",
+  "conseil": "",
+  "source": "Ville de Sainte-Rose",
+  "url": "https://www.sainterose.re/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festival International Kreol",
+  "genre": "festival",
+  "zone": "MU",
+  "lieux": [
+   "ocean-indien-guides/maurice/Port Louis"
+  ],
+  "ville": "Port Louis",
+  "lat": -20.162,
+  "lon": 57.498,
+  "mois": [
+   11,
+   12
+  ],
+  "quand": "fin novembre – mi-décembre, une semaine",
+  "prochaine": "",
+  "texte": "Semaine de la culture créole itinérante autour de l'île : soirées d'humour et de slam au Caudan Waterfront de Port Louis, séga lontan, concerts à Grand-Gaube et Chamarel, puis clôture sur le front de mer de Mahébourg avec régate de pirogues et stands culinaires.",
+  "conseil": "Soirées au Caudan Waterfront à quelques minutes à pied du port ; des navettes sont organisées pour les visiteurs vers les sites hors de Port Louis.",
+  "source": "L'Express (Maurice), via AllAfrica",
+  "url": "https://fr.allafrica.com/stories/202612030505.html",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Régate de clôture du Festival Kreol à Mahébourg",
+  "genre": "regate",
+  "zone": "MU",
+  "lieux": [
+   "ocean-indien-guides/maurice/Mahébourg / Blue Bay"
+  ],
+  "ville": "Mahébourg",
+  "lat": -20.4085,
+  "lon": 57.7005,
+  "mois": [
+   12
+  ],
+  "quand": "dernier jour du Festival International Kreol, en décembre",
+  "prochaine": "",
+  "texte": "La journée de clôture du festival créole se tient sur le front de mer de Mahébourg : régate de pirogues traditionnelles aux voiles colorées dans la baie, stands de cuisine créole, musique et artisanat sur le waterfront.",
+  "conseil": "Pirogues en course dans la baie de Mahébourg l'après-midi : mouiller à l'écart du plan d'eau devant le waterfront.",
+  "source": "L'Express (Maurice), via AllAfrica",
+  "url": "https://fr.allafrica.com/stories/202612030505.html",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Pèlerinage du Père Laval",
+  "genre": "religieux",
+  "zone": "MU",
+  "lieux": [
+   "ocean-indien-guides/maurice/Port Louis",
+   "ocean-indien-guides/maurice/Grand Baie"
+  ],
+  "ville": "Port Louis",
+  "lat": -20.1425,
+  "lon": 57.5035,
+  "mois": [
+   9
+  ],
+  "quand": "nuit du 8 au 9 septembre",
+  "prochaine": "",
+  "texte": "Pèlerinage annuel au sanctuaire du Père Jacques-Désiré Laval à Sainte-Croix, au nord de Port Louis : des dizaines de milliers de fidèles de toutes confessions marchent de nuit vers le tombeau, messes en plein air et veillée jusqu'au matin.",
+  "conseil": "Routes d'accès nord de Port Louis très encombrées la nuit du pèlerinage.",
+  "source": "Mauritius Now (MTPA)",
+  "url": "https://www.mauritiusnow.com/events/cultural-festivals/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Nouvel An chinois à Port Louis",
+  "genre": "culture",
+  "zone": "MU",
+  "lieux": [
+   "ocean-indien-guides/maurice/Port Louis",
+   "ocean-indien-guides/maurice/Grand Baie"
+  ],
+  "ville": "Port Louis",
+  "lat": -20.1595,
+  "lon": 57.5045,
+  "mois": [
+   1,
+   2
+  ],
+  "quand": "nouvel an lunaire, fin janvier ou en février",
+  "prochaine": "",
+  "texte": "Le Chinatown de Port Louis, à quelques rues du port, est le cœur des fêtes du nouvel an lunaire à Maurice : pétards, danses du lion et du dragon dans les rues, lanternes et stands de gâteaux de cire.",
+  "conseil": "",
+  "source": "Mauritius Now (MTPA)",
+  "url": "https://www.mauritiusnow.com/events/cultural-festivals/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festival Kreol Rodrig",
+  "genre": "festival",
+  "zone": "MU/ile:Rodrigues",
+  "lieux": [
+   "ocean-indien-guides/maurice/Port Mathurin",
+   "ocean-indien-guides/osm-mu/Anse Mourouk"
+  ],
+  "ville": "Port Mathurin",
+  "lat": -19.683,
+  "lon": 63.421,
+  "mois": [
+   11,
+   12
+  ],
+  "quand": "fin novembre – début décembre, une dizaine de jours",
+  "prochaine": "",
+  "texte": "Dix jours de fête créole à Rodrigues : foire artistique et restaurant créole à Port Mathurin, nuit du séga tambour, régates de pirogues dans le lagon de Baie-aux-Huîtres avec concerts sur la plage, ateliers de fabrication de tambours à L'Union.",
+  "conseil": "Régates dans le lagon de Baie-aux-Huîtres, à l'ouest de Port Mathurin, un jour de la fête ; port animé et hébergements recherchés cette semaine.",
+  "source": "L'Express (Maurice), via AllAfrica",
+  "url": "https://fr.allafrica.com/stories/202612030505.html",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festival Kreol (Seychelles)",
+  "genre": "festival",
+  "zone": "SC/ile:Mahé",
+  "lieux": [
+   "ocean-indien-guides/seychelles/Eden Island / Port Victoria",
+   "ocean-indien-guides/seychelles/Baie Lazare"
+  ],
+  "ville": "Victoria",
+  "lat": -4.62,
+  "lon": 55.455,
+  "mois": [
+   10,
+   11
+  ],
+  "quand": "fin octobre – début novembre, trois semaines",
+  "prochaine": "",
+  "texte": "Trois semaines de célébration de la culture créole sur Mahé, le plus ancien festival du genre : défilés de rue à Victoria, foires culinaires, soirée de mode créole, concerts, expositions à la National Gallery et gala de clôture.",
+  "conseil": "",
+  "source": "Africanews",
+  "url": "http://www.africanews.com/2025/10/29/seychelles-marks-40-years-of-kreol-festival-with-vibrant-tribute-to-identity-and-heritage/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Seychelles Challenge",
+  "genre": "regate",
+  "zone": "SC/ile:Mahé",
+  "lieux": [
+   "ocean-indien-guides/seychelles/Eden Island / Port Victoria",
+   "ocean-indien-guides/seychelles/Baie Lazare"
+  ],
+  "ville": "Eden Island",
+  "lat": -4.641,
+  "lon": 55.477,
+  "mois": [
+   7
+  ],
+  "quand": "une semaine en juillet",
+  "prochaine": "",
+  "texte": "Régate-croisière d'une semaine entre les îles intérieures, au départ de Mahé : étapes vers Baie Ternay, Anse Lazio, Côte d'Or et La Digue, nuit au mouillage du parc de Sainte-Anne, puis arrivée et remise des prix à Eden Island Marina.",
+  "conseil": "Flotte de voiliers de location en course entre Mahé, Praslin et La Digue cette semaine ; les mouillages d'étape (Anse Lazio, Côte d'Or, La Passe) sont pleins le soir.",
+  "source": "The Moorings / Tourism Seychelles",
+  "url": "https://www.moorings.com/regattas-and-events/seychelles-challenge",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Praslin Culinary and Arts Festival",
+  "genre": "gastronomie",
+  "zone": "SC/ile:Praslin",
+  "lieux": [
+   "ocean-indien-guides/seychelles/Anse Lazio",
+   "ocean-indien-guides/seychelles/Baie Sainte-Anne",
+   "ocean-indien-guides/seychelles/La Passe"
+  ],
+  "ville": "Côte d'Or (Praslin)",
+  "lat": -4.311,
+  "lon": 55.74,
+  "mois": [
+   9
+  ],
+  "quand": "début septembre, un week-end",
+  "prochaine": "",
+  "texte": "Week-end gourmand et artistique sur la côte nord de Praslin : concours culinaire des chefs des hôtels, concours de cocktails sur la plage d'Amitié, exposition d'artistes locaux à Côte d'Or, musique et animations sportives, dîner de gala de clôture.",
+  "conseil": "",
+  "source": "Seychelles Nation",
+  "url": "https://nation.sc/articles/32170/praslin-culinary-and-arts-festival-2026",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Lafet La Digue (fête de l'Assomption)",
+  "genre": "fete_patronale",
+  "zone": "SC/ile:La Digue",
+  "lieux": [
+   "ocean-indien-guides/seychelles/La Passe",
+   "ocean-indien-guides/seychelles/Baie Sainte-Anne",
+   "ocean-indien-guides/seychelles/Anse Lazio"
+  ],
+  "ville": "La Digue",
+  "lat": -4.357,
+  "lon": 55.829,
+  "mois": [
+   8
+  ],
+  "quand": "le 15 août",
+  "prochaine": "",
+  "texte": "Fête de la Vierge, patronne de La Digue : la veille, défilé de bateaux puis cortège jusqu'à l'église Sainte-Marie; le jour même, procession de la grotte à l'église et messe de l'évêque, puis stands, jeux et concerts à La Passe et Anse Kalis jusqu'au soir.",
+  "conseil": "Des centaines de visiteurs arrivent de Praslin et Mahé par bateau : embarcadère de La Passe saturé et mouillage très fréquenté du 14 au 16 août.",
+  "source": "Seychelles Nation",
+  "url": "https://nation.sc/articles/31935/la-digue-marks-assumption-feast-with-faith-tradition-and-celebration",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Course de pirogues de Mamoudzou",
+  "genre": "regate",
+  "zone": "YT/ile:Grande-Terre",
+  "lieux": [
+   "ocean-indien-guides/mayotte/Mamoudzou",
+   "ocean-indien-guides/mayotte/Dzaoudzi"
+  ],
+  "ville": "Mamoudzou",
+  "lat": -12.7805,
+  "lon": 45.229,
+  "mois": [
+   10
+  ],
+  "quand": "un dimanche de début octobre",
+  "prochaine": "",
+  "texte": "Course de pirogues traditionnelles (laka) organisée par la ville sur le front de mer de Mamoudzou, côté quai Colas : équipages de jeunes, de femmes et d'entreprises, animations sur le quai et stands des associations de protection du lagon.",
+  "conseil": "Pirogues en course devant le front de mer de Mamoudzou le matin ; la barge vers Dzaoudzi continue de circuler.",
+  "source": "Ville de Mamoudzou",
+  "url": "https://www.mamoudzou.yt/sortir-decouvrir/que-faire-a-mamoudzou/agenda-evenementiel-2026-2/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Carnaval de l'identité et de la culture de Mamoudzou",
+  "genre": "carnaval",
+  "zone": "YT/ile:Grande-Terre",
+  "lieux": [
+   "ocean-indien-guides/mayotte/Mamoudzou",
+   "ocean-indien-guides/mayotte/Dzaoudzi"
+  ],
+  "ville": "Mamoudzou",
+  "lat": -12.78,
+  "lon": 45.228,
+  "mois": [
+   9
+  ],
+  "quand": "un week-end de septembre",
+  "prochaine": "",
+  "texte": "Deux jours de défilé et de spectacles dans les rues de Mamoudzou : groupes de danse et de musique des villages de l'île, costumes traditionnels, chants et percussions, pour clore l'été austral.",
+  "conseil": "",
+  "source": "Ville de Mamoudzou",
+  "url": "https://www.mamoudzou.yt/sortir-decouvrir/que-faire-a-mamoudzou/agenda-evenementiel-2026-2/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festival Sômarôho",
+  "genre": "festival",
+  "zone": "MG/region:Diana",
+  "lieux": [
+   "ocean-indien-guides/osm-mg/Bâteau vers Nosy Komba",
+   "ocean-indien-guides/osm-mg/Crater Bay"
+  ],
+  "ville": "Hell-Ville (Nosy Be)",
+  "lat": -13.4,
+  "lon": 48.283,
+  "mois": [
+   8
+  ],
+  "quand": "début août, cinq jours",
+  "prochaine": "",
+  "texte": "Le grand festival de musique du Nord malgache envahit Hell-Ville pendant cinq jours : carnaval d'ouverture d'une trentaine d'associations jusqu'au stade d'Ambodivoanio, concerts de salegy et têtes d'affiche internationales, rues bondées toute la semaine.",
+  "conseil": "Hôtels de Nosy Be complets des semaines à l'avance et files d'attente au port d'Ankify ; les mouillages de Crater Bay et Hell-Ville sont très fréquentés.",
+  "source": "L'Express de Madagascar",
+  "url": "https://www.lexpress.mg/2026/08/festival-somaroho-lile-aux-parfums-en.html",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festival Fantsiky Lamonty (Ramena)",
+  "genre": "festival",
+  "zone": "MG/region:Diana",
+  "lieux": [
+   "ocean-indien-guides/osm-mg/Port Jasmine",
+   "ocean-indien-guides/osm-mg/Port de la Dordogne",
+   "ocean-indien-guides/osm-mg/Diego-Suarez"
+  ],
+  "ville": "Ramena (Diego-Suarez)",
+  "lat": -12.2545,
+  "lon": 49.3594,
+  "mois": [
+   3,
+   4
+  ],
+  "quand": "week-end de Pâques",
+  "prochaine": "",
+  "texte": "Festival de musique salegy sur la plage de Ramena, la station balnéaire à l'entrée de la baie de Diego-Suarez : concerts du groupe Wawa et d'artistes du Nord, carnaval et stands, avec une forte affluence d'habitants de la ville.",
+  "conseil": "",
+  "source": "L'Express de Madagascar, via AllAfrica",
+  "url": "https://fr.allafrica.com/stories/202603240479.html",
+  "confiance": "faible"
+ },
+ {
+  "nom": "Mwaka Kogwa (Makunduchi)",
+  "genre": "culture",
+  "zone": "TZ/ile:Zanzibar",
+  "lieux": [
+   "ocean-indien-guides/osm-tz/Kizimkazi"
+  ],
+  "ville": "Makunduchi (Zanzibar)",
+  "lat": -6.426,
+  "lon": 39.55,
+  "mois": [
+   7
+  ],
+  "quand": "troisième semaine de juillet, quatre jours",
+  "prochaine": "",
+  "texte": "Nouvel an shirazi célébré à Makunduchi, dans le sud de Zanzibar : combats rituels aux tiges de bananier entre les hommes des deux moitiés du village, chants des femmes dans les champs, hutte brûlée pour chasser les malheurs de l'année, puis grand repas et danses.",
+  "conseil": "",
+  "source": "Music In Africa",
+  "url": "https://www.musicinafrica.net/node/2325",
+  "confiance": "moyenne"
+ }
+]

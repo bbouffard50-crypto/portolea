@@ -1,0 +1,1249 @@
+[
+ {
+  "nom": "Airlie Beach Race Week",
+  "genre": "regate",
+  "zone": "AU/region:Queensland",
+  "lieux": [
+   "pacifique-guides/australie/Airlie Beach"
+  ],
+  "ville": "Airlie Beach",
+  "lat": -20.2673,
+  "lon": 148.7097,
+  "mois": [
+   8
+  ],
+  "quand": "mi-août, une semaine",
+  "prochaine": "2027-08-11/2027-08-18",
+  "texte": "Une semaine de régates dans les Whitsundays organisée par le Whitsunday Sailing Club depuis la fin des années 1980 : plus de 120 bateaux, des IRC aux multicoques et aux croiseurs, une journée de repos à terre et une remise des prix sur le front de mer d'Airlie Beach.",
+  "conseil": "Les marinas d'Airlie Beach et les mouillages de Pioneer Bay sont pleins toute la semaine ; parcours de régate au large d'Airlie et dans le passage des Whitsundays, à éviter en journée.",
+  "source": "Whitsunday Sailing Club",
+  "url": "https://www.abrw.com.au/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Hamilton Island Race Week",
+  "genre": "regate",
+  "zone": "AU/region:Queensland",
+  "lieux": [
+   "pacifique-guides/australie/Hamilton Island"
+  ],
+  "ville": "Hamilton Island",
+  "lat": -20.3473,
+  "lon": 148.9621,
+  "mois": [
+   8
+  ],
+  "quand": "fin août, une semaine",
+  "prochaine": "2027-08-20/2027-08-27",
+  "texte": "La grande semaine de voile des Whitsundays, courue depuis les années 1980 autour des îles depuis la marina de Hamilton Island : classes IRC, multicoques et croiseurs, avec à terre dîners de chefs, défilés de mode, concerts et dégustations au yacht club.",
+  "conseil": "La marina de Hamilton Island est réservée des mois à l'avance pour la semaine ; les mouillages voisins (Dent Passage, Whitehaven) se remplissent et les flottes en course traversent les chenaux entre les îles.",
+  "source": "Hamilton Island Race Week",
+  "url": "https://www.hamiltonislandraceweek.com.au/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Brisbane to Gladstone Yacht Race",
+  "genre": "course_au_large",
+  "zone": "AU/region:Queensland",
+  "lieux": [
+   "pacifique-guides/australie/Brisbane",
+   "pacifique-guides/osm-au/Newport Marina",
+   "pacifique-guides/osm-au/Scarborough Marina",
+   "pacifique-guides/osm-au/Manly Boat Harbour"
+  ],
+  "ville": "Shorncliffe (Brisbane)",
+  "lat": -27.328,
+  "lon": 153.087,
+  "mois": [
+   3,
+   4
+  ],
+  "quand": "le Vendredi saint, départ à Shorncliffe",
+  "prochaine": "2027-03-26/2027-03-26",
+  "texte": "Course au large classique du Queensland organisée par le Queensland Cruising Yacht Club depuis 1949 : départ dans la baie de Moreton devant Shorncliffe le matin du Vendredi saint, puis environ 300 milles vers le nord jusqu'à Gladstone, suivis en direct par des milliers de spectateurs.",
+  "conseil": "Zone de départ encombrée de bateaux spectateurs devant Shorncliffe le matin du Vendredi saint ; la flotte remonte ensuite la baie de Moreton vers le nord.",
+  "source": "Queensland Cruising Yacht Club",
+  "url": "https://brisbanetogladstone.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Riverfire",
+  "genre": "culture",
+  "zone": "AU/region:Queensland",
+  "lieux": [
+   "pacifique-guides/australie/Brisbane"
+  ],
+  "ville": "Brisbane",
+  "lat": -27.475,
+  "lon": 153.021,
+  "mois": [
+   9
+  ],
+  "quand": "un samedi soir de début septembre",
+  "prochaine": "2027-09-04/2027-09-04",
+  "texte": "Grand feu d'artifice tiré depuis les ponts et des barges sur la Brisbane River entre South Bank et le centre-ville, précédé de passages d'avions militaires au-dessus de la ville; c'est la soirée d'ouverture du Brisbane Festival.",
+  "conseil": "La rivière est fermée à la navigation autour de South Bank en soirée ; les quais et berges sont bondés, prévoir de venir en ville par le ferry ou à pied.",
+  "source": "Brisbane Festival",
+  "url": "https://www.brisbanefestival.com.au/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Brisbane Festival",
+  "genre": "festival",
+  "zone": "AU/region:Queensland",
+  "lieux": [
+   "pacifique-guides/australie/Brisbane"
+  ],
+  "ville": "Brisbane",
+  "lat": -27.474,
+  "lon": 153.02,
+  "mois": [
+   9
+  ],
+  "quand": "trois semaines en septembre",
+  "prochaine": "2027-09-03/2027-09-25",
+  "texte": "Trois semaines de spectacles, concerts, théâtre, danse et installations gratuites dans les parcs et sur les quais de la rivière, surtout autour de South Bank et du quartier culturel; ouverture avec le feu d'artifice Riverfire.",
+  "conseil": "",
+  "source": "Brisbane Festival",
+  "url": "https://www.brisbanefestival.com.au/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Redcliffe KiteFest",
+  "genre": "festival",
+  "zone": "AU/region:Queensland",
+  "lieux": [
+   "pacifique-guides/osm-au/Newport Marina",
+   "pacifique-guides/osm-au/Scarborough Marina"
+  ],
+  "ville": "Clontarf (Redcliffe)",
+  "lat": -27.2433,
+  "lon": 153.096,
+  "mois": [
+   9
+  ],
+  "quand": "un week-end de mi-septembre",
+  "prochaine": "",
+  "texte": "Week-end de cerfs-volants géants au-dessus de Pelican Park, sur le front de mer de Clontarf dans la péninsule de Redcliffe : démonstrations de cerfs-volistes australiens et étrangers, zone de vol libre, ateliers pour enfants, manèges et camions-restaurants; entrée gratuite.",
+  "conseil": "Spectacle visible depuis l'eau au large de Clontarf ; prévoir du monde sur les parkings et le front de mer.",
+  "source": "Visit Moreton Bay",
+  "url": "https://www.visitmoretonbay.com.au/kitefest/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Sanctuary Cove International Boat Show",
+  "genre": "festival",
+  "zone": "AU/region:Queensland",
+  "lieux": [
+   "pacifique-guides/osm-au/Hope Harbour Marina",
+   "pacifique-guides/osm-au/Cova Marina",
+   "pacifique-guides/osm-au/Runaway Bay Marina",
+   "pacifique-guides/osm-au/Horizon Shores"
+  ],
+  "ville": "Sanctuary Cove (Gold Coast)",
+  "lat": -27.8585,
+  "lon": 153.3675,
+  "mois": [
+   5
+  ],
+  "quand": "quatre jours fin mai",
+  "prochaine": "2027-05-20/2027-05-23",
+  "texte": "Le grand salon nautique à flot de la Gold Coast, dans la marina de Sanctuary Cove sur la Coomera River : bateaux à moteur et voiliers à quai, équipementiers dans les pavillons du village, essais en mer, plus de 40 000 visiteurs sur quatre jours.",
+  "conseil": "Les marinas de la Coomera (Hope Harbour, Cova, Sanctuary Cove) sont saturées la semaine du salon et le trafic est dense dans la rivière ; réserver une place bien avant.",
+  "source": "Sanctuary Cove International Boat Show",
+  "url": "https://www.sanctuarycoveboatshow.com.au/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Sail Paradise",
+  "genre": "regate",
+  "zone": "AU/region:Queensland",
+  "lieux": [
+   "pacifique-guides/osm-au/Runaway Bay Marina",
+   "pacifique-guides/osm-au/Hope Harbour Marina",
+   "pacifique-guides/osm-au/Cova Marina"
+  ],
+  "ville": "Main Beach (Gold Coast)",
+  "lat": -27.966,
+  "lon": 153.423,
+  "mois": [
+   10
+  ],
+  "quand": "début octobre, quatre jours",
+  "prochaine": "2027-10-01/2027-10-04",
+  "texte": "Régate de quillards du Southport Yacht Club à Main Beach : quatre jours de courses au large de la Gold Coast et dans le Broadwater pour les classes IRC, performance et croisière, avec soirées au club.",
+  "conseil": "Les pontons visiteurs du Southport Yacht Club sont pris par les concurrents ; régates en cours dans le Broadwater et au large du Seaway.",
+  "source": "Southport Yacht Club",
+  "url": "https://www.sailparadise.com.au/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Magnetic Island Race Week",
+  "genre": "regate",
+  "zone": "AU/region:Queensland",
+  "lieux": [
+   "pacifique-guides/australie/Townsville",
+   "pacifique-guides/osm-au/Townsville Recreational Boating Park"
+  ],
+  "ville": "Nelly Bay (Magnetic Island)",
+  "lat": -19.1667,
+  "lon": 146.85,
+  "mois": [
+   9
+  ],
+  "quand": "première semaine de septembre",
+  "prochaine": "2027-09-02/2027-09-08",
+  "texte": "Semaine de régates du Townsville Yacht Club courue autour de Magnetic Island, face à Townsville, avec un village de régate dans la marina de Nelly Bay : courses côtières pour quillards et multicoques, une journée de repos et des soirées sur l'île.",
+  "conseil": "La marina de Nelly Bay et les mouillages de Horseshoe Bay sont pleins pendant la semaine ; parcours de course dans Cleveland Bay entre Townsville et l'île.",
+  "source": "Magnetic Island Race Week (Townsville Yacht Club)",
+  "url": "https://www.magneticislandraceweek.com.au/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Port Douglas Carnivale",
+  "genre": "festival",
+  "zone": "AU/region:Queensland",
+  "lieux": [
+   "pacifique-guides/osm-au/Port Douglas Marina"
+  ],
+  "ville": "Port Douglas",
+  "lat": -16.483,
+  "lon": 145.465,
+  "mois": [
+   5
+  ],
+  "quand": "troisième week-end de mai, trois jours",
+  "prochaine": "2027-05-21/2027-05-23",
+  "texte": "Trois jours de fête dans le village de Port Douglas : défilé du vendredi soir sur Macrossan Street, long déjeuner des producteurs du nord tropical, journée familiale sur Four Mile Beach et concerts gratuits à Rex Smeal Park, au bord de Dickson Inlet.",
+  "conseil": "Macrossan Street est fermée pour le défilé du vendredi soir ; la marina et les hébergements affichent complet ce week-end.",
+  "source": "Port Douglas Carnivale",
+  "url": "https://www.carnivale.com.au/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Cairns Festival",
+  "genre": "festival",
+  "zone": "AU/region:Queensland",
+  "lieux": [
+   "pacifique-guides/australie/Cairns",
+   "pacifique-guides/osm-au/Bluewater Marina"
+  ],
+  "ville": "Cairns",
+  "lat": -16.918,
+  "lon": 145.778,
+  "mois": [
+   8,
+   9
+  ],
+  "quand": "dix jours de fin août à début septembre",
+  "prochaine": "",
+  "texte": "Dix jours de festival de la ville de Cairns centrés sur l'Esplanade et Fogarty Park, face à la mer : grand défilé de nuit, feu d'artifice sur le front de mer, concerts gratuits, marchés et spectacles de rue.",
+  "conseil": "Feu d'artifice visible depuis le mouillage de Trinity Inlet et la marina ; l'Esplanade et ses rues sont fermées à la circulation le soir du défilé.",
+  "source": "Cairns Regional Council",
+  "url": "https://www.cairns.qld.gov.au/festival",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Cairns Indigenous Art Fair",
+  "genre": "culture",
+  "zone": "AU/region:Queensland",
+  "lieux": [
+   "pacifique-guides/australie/Cairns",
+   "pacifique-guides/osm-au/Bluewater Marina"
+  ],
+  "ville": "Cairns",
+  "lat": -16.927,
+  "lon": 145.781,
+  "mois": [
+   7
+  ],
+  "quand": "quatre jours mi-juillet",
+  "prochaine": "2027-07-08/2027-07-11",
+  "texte": "Foire d'art des peuples aborigènes et insulaires du détroit de Torres du Queensland, créée en 2009 : expositions et ventes d'œuvres au centre de congrès près du port, défilé de mode, danses et marché d'artisans dans le centre de Cairns.",
+  "conseil": "",
+  "source": "Cairns Indigenous Art Fair",
+  "url": "https://ciaf.com.au/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Australian Festival of Chamber Music",
+  "genre": "culture",
+  "zone": "AU/region:Queensland",
+  "lieux": [
+   "pacifique-guides/australie/Cairns",
+   "pacifique-guides/osm-au/Bluewater Marina"
+  ],
+  "ville": "Cairns",
+  "lat": -16.92,
+  "lon": 145.772,
+  "mois": [
+   7
+  ],
+  "quand": "dernière semaine de juillet, neuf jours",
+  "prochaine": "2027-07-23/2027-07-31",
+  "texte": "Festival de musique de chambre installé à Cairns après trente ans à Townsville : neuf jours de concerts avec des musiciens australiens et internationaux dans les salles du centre-ville et des lieux en plein air du nord tropical.",
+  "conseil": "",
+  "source": "Australian Festival of Chamber Music",
+  "url": "https://www.afcm.com.au/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Rusty's Markets",
+  "genre": "fete_hebdo",
+  "zone": "AU/region:Queensland",
+  "lieux": [
+   "pacifique-guides/australie/Cairns",
+   "pacifique-guides/osm-au/Bluewater Marina"
+  ],
+  "ville": "Cairns",
+  "lat": -16.923,
+  "lon": 145.774,
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "quand": "tous les vendredis, samedis et dimanches, de l'aube au milieu d'après-midi",
+  "prochaine": "",
+  "texte": "Marché couvert de producteurs du nord tropical dans le centre de Cairns, né en 1975 avec six stands et aujourd'hui plus de 180 : fruits tropicaux, légumes, fleurs, épices, cafés et plats à emporter, à dix minutes à pied de la marina.",
+  "conseil": "Le meilleur endroit pour avitailler en fruits et légumes frais avant de remonter vers le cap York ; venir tôt le samedi.",
+  "source": "Rusty's Markets",
+  "url": "https://www.rustysmarkets.com.au/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Hervey Bay Whale Festival",
+  "genre": "festival",
+  "zone": "AU/region:Queensland",
+  "lieux": [
+   "pacifique-guides/osm-au/Fisherman's Wharf Marina"
+  ],
+  "ville": "Hervey Bay",
+  "lat": -25.287,
+  "lon": 152.86,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "dernier week-end d'août ; bénédiction de la flotte à Urangan début juillet",
+  "prochaine": "",
+  "texte": "Fête des baleines à bosse qui séjournent dans la baie en hiver : bénédiction de la flotte des bateaux d'observation au port d'Urangan en juillet, puis fin août parade lumineuse sur l'Esplanade et grand « paddle out » des planches et kayaks devant la plage.",
+  "conseil": "Les bateaux d'observation sortent tous les jours de juillet à octobre ; respecter les distances d'approche des baleines dans la baie.",
+  "source": "Hervey Bay Whale Festival",
+  "url": "https://www.herveybaywhalefestival.com.au/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Départ de la Rolex Sydney Hobart",
+  "genre": "course_au_large",
+  "zone": "AU/region:Nouvelle-Galles du Sud",
+  "lieux": [
+   "pacifique-guides/osm-au/Hastings Marina",
+   "pacifique-guides/australie/Sydney",
+   "pacifique-guides/osm-au/Northbridge Marina",
+   "pacifique-guides/osm-au/Wondakiah Marina",
+   "pacifique-guides/osm-au/Camber Wharf Marina"
+  ],
+  "ville": "Sydney",
+  "lat": -33.85,
+  "lon": 151.26,
+  "mois": [
+   12
+  ],
+  "quand": "le 26 décembre à 13 h",
+  "prochaine": "2026-12-26/2026-12-26",
+  "texte": "Départ de la grande course au large australienne, courue depuis 1945 : la flotte s'élance dans le port de Sydney en début d'après-midi le lendemain de Noël, sort par les Heads et descend 628 milles vers Hobart, suivie par des centaines de bateaux spectateurs.",
+  "conseil": "Zone d'exclusion autour de la ligne de départ et du chenal de sortie, patrouillée par la Maritime ; le port est saturé de spectateurs de 11 h à 15 h, mieux vaut regarder depuis un mouillage ou rester à quai.",
+  "source": "Cruising Yacht Club of Australia",
+  "url": "https://www.rolexsydneyhobart.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Feux d'artifice du Nouvel An sur le port de Sydney",
+  "genre": "culture",
+  "zone": "AU/region:Nouvelle-Galles du Sud",
+  "lieux": [
+   "pacifique-guides/osm-au/Hastings Marina",
+   "pacifique-guides/australie/Sydney",
+   "pacifique-guides/osm-au/Wondakiah Marina",
+   "pacifique-guides/osm-au/Northbridge Marina",
+   "pacifique-guides/osm-au/Camber Wharf Marina"
+  ],
+  "ville": "Sydney",
+  "lat": -33.8523,
+  "lon": 151.2108,
+  "mois": [
+   12
+  ],
+  "quand": "le 31 décembre, à 21 h et à minuit",
+  "prochaine": "2026-12-31/2026-12-31",
+  "texte": "Deux feux d'artifice tirés depuis le Harbour Bridge, l'Opéra et des barges sur le port : un à 21 h, le grand à minuit. Plus d'un million de personnes sur les rives et des centaines de bateaux au mouillage dans les baies.",
+  "conseil": "Limite 6 nœuds dans le port dès 15 h, zones d'exclusion balisées en jaune de 20 h à 0 h 45 (Balls Head–Bradleys Head, est de Cockatoo Island) ; Farm Cove interdite aux bateaux de plus de 15 m et pleine dès le matin, comme Athol Bay.",
+  "source": "City of Sydney",
+  "url": "https://www.sydneynewyearseve.com/boating",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Australia Day sur le port de Sydney",
+  "genre": "fete_nationale",
+  "zone": "AU/region:Nouvelle-Galles du Sud",
+  "lieux": [
+   "pacifique-guides/osm-au/Hastings Marina",
+   "pacifique-guides/australie/Sydney",
+   "pacifique-guides/osm-au/Wondakiah Marina",
+   "pacifique-guides/osm-au/Northbridge Marina",
+   "pacifique-guides/osm-au/Camber Wharf Marina"
+  ],
+  "ville": "Sydney",
+  "lat": -33.859,
+  "lon": 151.21,
+  "mois": [
+   1
+  ],
+  "quand": "le 26 janvier",
+  "prochaine": "",
+  "texte": "Journée de fête nationale sur l'eau : salut de midi avec les navires de guerre, course des ferries de Sydney (Ferrython) entre Circular Quay et Shark Island, parades maritimes toute la journée, puis concert et feu d'artifice le soir à Circular Quay.",
+  "conseil": "Port très encombré de midi à 13 h pendant la Ferrython et les parades ; feu d'artifice du soir visible depuis les mouillages de Farm Cove et Athol Bay.",
+  "source": "Australia Day Council of NSW",
+  "url": "https://www.australiaday.com.au/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Vivid Sydney",
+  "genre": "festival",
+  "zone": "AU/region:Nouvelle-Galles du Sud",
+  "lieux": [
+   "pacifique-guides/osm-au/Hastings Marina",
+   "pacifique-guides/australie/Sydney",
+   "pacifique-guides/osm-au/Camber Wharf Marina",
+   "pacifique-guides/osm-au/Wondakiah Marina",
+   "pacifique-guides/osm-au/Northbridge Marina"
+  ],
+  "ville": "Sydney",
+  "lat": -33.86,
+  "lon": 151.205,
+  "mois": [
+   5,
+   6
+  ],
+  "quand": "de fin mai à mi-juin, trois semaines",
+  "prochaine": "2027-05-28/2027-06-19",
+  "texte": "Trois semaines de projections lumineuses sur les voiles de l'Opéra, le Harbour Bridge et les façades de Circular Quay, avec concerts, conférences et marchés gourmands à Darling Harbour, Barangaroo et Tumbalong Park.",
+  "conseil": "Les projections se voient très bien depuis l'eau ; ferries et bateaux de croisière circulent en nombre le soir entre Circular Quay et Darling Harbour.",
+  "source": "Destination NSW",
+  "url": "https://www.vividsydney.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Régates des 18-footers",
+  "genre": "fete_hebdo",
+  "zone": "AU/region:Nouvelle-Galles du Sud",
+  "lieux": [
+   "pacifique-guides/osm-au/Hastings Marina",
+   "pacifique-guides/australie/Sydney",
+   "pacifique-guides/osm-au/Wondakiah Marina",
+   "pacifique-guides/osm-au/Northbridge Marina",
+   "pacifique-guides/osm-au/Camber Wharf Marina"
+  ],
+  "ville": "Double Bay (Sydney)",
+  "lat": -33.872,
+  "lon": 151.243,
+  "mois": [
+   9,
+   10,
+   11,
+   12,
+   1,
+   2,
+   3
+  ],
+  "quand": "tous les dimanches après-midi de fin septembre à début mars",
+  "prochaine": "",
+  "texte": "Les skiffs de 18 pieds, dériveurs surtoilés à trois équipiers nés à Sydney au XIXe siècle, courent depuis la jetée du club de Double Bay sur le port chaque dimanche d'été; un ferry spectateur suit la flotte à chaque manche.",
+  "conseil": "Flotte rapide et peu manœuvrante entre Double Bay, Shark Island et Bradleys Head le dimanche après-midi : passer au large des parcours.",
+  "source": "Australian 18 Footers League",
+  "url": "https://18footers.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Pittwater to Coffs Harbour Yacht Race",
+  "genre": "course_au_large",
+  "zone": "AU/region:Nouvelle-Galles du Sud",
+  "lieux": [
+   "pacifique-guides/australie/Pittwater",
+   "pacifique-guides/osm-au/Empire Marina Bobbin Head"
+  ],
+  "ville": "Newport (Pittwater)",
+  "lat": -33.653,
+  "lon": 151.3,
+  "mois": [
+   3
+  ],
+  "quand": "un vendredi de mi-mars, départ sur Pittwater",
+  "prochaine": "2027-03-19/2027-03-19",
+  "texte": "Course au large de 226 milles organisée par le Royal Prince Alfred Yacht Club depuis 1981 : départ sur le plan d'eau de Pittwater devant Newport, sortie par Broken Bay et remontée de la côte de Nouvelle-Galles du Sud jusqu'à Coffs Harbour, en équipage ou en double.",
+  "conseil": "Ligne de départ et flotte dans le chenal de Pittwater en matinée ; les pontons visiteurs du RPAYC sont occupés par les concurrents la veille.",
+  "source": "Royal Prince Alfred Yacht Club",
+  "url": "https://rpayc.com.au/sailing/club-marine-pittwater-to-coffs-harbour-yacht-race/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Cooly Rocks On",
+  "genre": "festival",
+  "zone": "AU/region:Nouvelle-Galles du Sud",
+  "lieux": [
+   "pacifique-guides/osm-au/Ivory Waterside Marina"
+  ],
+  "ville": "Coolangatta",
+  "lat": -28.168,
+  "lon": 153.538,
+  "mois": [
+   6
+  ],
+  "quand": "cinq jours début juin",
+  "prochaine": "2027-06-09/2027-06-13",
+  "texte": "Festival rétro des années 1950-60 sur le front de mer de Coolangatta : plus d'un millier de voitures anciennes et hot rods exposés le long de Marine Parade, concerts de rock'n'roll, swing et rockabilly, concours de sosies d'Elvis, pin-up et marché nostalgique.",
+  "conseil": "",
+  "source": "Experience Gold Coast",
+  "url": "https://experiencegoldcoast.com/events/cooly-rocks-on",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Auckland Anniversary Regatta",
+  "genre": "regate",
+  "zone": "NZ/region:Auckland",
+  "lieux": [
+   "pacifique-guides/osm-nz/Westhaven Marina",
+   "pacifique-guides/osm-nz/Auckland Central Marina",
+   "pacifique-guides/osm-nz/Bayswater Marina",
+   "pacifique-guides/osm-nz/Milford Marina"
+  ],
+  "ville": "Auckland",
+  "lat": -36.84,
+  "lon": 174.77,
+  "mois": [
+   1,
+   2
+  ],
+  "quand": "le lundi de l'Anniversary Day d'Auckland, fin janvier ou début février",
+  "prochaine": "2027-02-01/2027-02-01",
+  "texte": "Régate du jour anniversaire de la province, courue sur le Waitematā depuis 1840 : des centaines de bateaux à voile, à vapeur et à aubes, courses de quillards, de vedettes classiques, de dériveurs et la course des remorqueurs du port, tout cela le même jour.",
+  "conseil": "Le port d'Auckland est couvert de parcours de régate toute la journée, de Westhaven à Devonport et Rangitoto ; traverser avec prudence ou rester à quai.",
+  "source": "Auckland Anniversary Regatta",
+  "url": "https://www.regatta.org.nz/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Auckland Boat Show",
+  "genre": "festival",
+  "zone": "NZ/region:Auckland",
+  "lieux": [
+   "pacifique-guides/osm-nz/Auckland Central Marina",
+   "pacifique-guides/osm-nz/Westhaven Marina",
+   "pacifique-guides/osm-nz/Bayswater Marina"
+  ],
+  "ville": "Auckland",
+  "lat": -36.842,
+  "lon": 174.758,
+  "mois": [
+   3,
+   4
+  ],
+  "quand": "quatre jours fin mars ou début avril",
+  "prochaine": "2027-04-01/2027-04-04",
+  "texte": "Salon nautique à flot du Viaduct et de Jellicoe Harbour, à Wynyard Quarter : plus de 200 bateaux à quai et dans les halls, une quarantaine disponibles pour des essais sur le Waitematā, et les équipementiers néo-zélandais réunis sur quatre jours.",
+  "conseil": "Les bassins du Viaduct et de Jellicoe Harbour sont fermés aux visiteurs pendant le salon ; places à Westhaven et Auckland Central plus demandées cette semaine.",
+  "source": "Auckland Boat Show",
+  "url": "https://www.auckland-boatshow.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Départ de la Coastal Classic",
+  "genre": "course_au_large",
+  "zone": "NZ/region:Auckland",
+  "lieux": [
+   "pacifique-guides/osm-nz/Bayswater Marina",
+   "pacifique-guides/osm-nz/Auckland Central Marina",
+   "pacifique-guides/osm-nz/Westhaven Marina",
+   "pacifique-guides/osm-nz/Milford Marina"
+  ],
+  "ville": "Devonport (Auckland)",
+  "lat": -36.833,
+  "lon": 174.795,
+  "mois": [
+   10
+  ],
+  "quand": "le vendredi du week-end de Labour Day, fin octobre",
+  "prochaine": "2027-10-22/2027-10-22",
+  "texte": "Course au large de 119 milles courue depuis 1981 entre le quai de Devonport et Russell, dans la Bay of Islands : départ le vendredi matin du long week-end de Labour Day avec une flotte très variée, du trimaran de course au croiseur familial.",
+  "conseil": "Ligne de départ devant Devonport et flotte dans le Rangitoto Channel le vendredi matin ; nombreux bateaux croisant vers le nord le week-end.",
+  "source": "New Zealand Multihull Yacht Club",
+  "url": "https://www.coastalclassic.co.nz/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Pasifika Festival",
+  "genre": "festival",
+  "zone": "NZ/region:Auckland",
+  "lieux": [
+   "pacifique-guides/osm-nz/Westhaven Marina",
+   "pacifique-guides/osm-nz/Auckland Central Marina",
+   "pacifique-guides/osm-nz/Bayswater Marina"
+  ],
+  "ville": "Auckland",
+  "lat": -36.865,
+  "lon": 174.724,
+  "mois": [
+   3
+  ],
+  "quand": "un week-end de mi-mars",
+  "prochaine": "2027-03-13/2027-03-14",
+  "texte": "Le grand rassemblement des communautés du Pacifique d'Auckland à Western Springs Park : huit scènes de musique et de danse (Samoa, Tonga, Cook, Fidji, Niue, Tokelau, Tuvalu, Kiribati…), plus de cent stands de cuisine et d'artisanat; gratuit.",
+  "conseil": "",
+  "source": "Auckland Unlimited",
+  "url": "https://www.aucklandnz.com/pasifika",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Sculpture on the Gulf",
+  "genre": "culture",
+  "zone": "NZ/region:Auckland",
+  "lieux": [
+   "pacifique-guides/osm-nz/Waiheke Marina",
+   "pacifique-guides/osm-nz/Otakawhe Bay",
+   "pacifique-guides/osm-nz/Orapiu Bay",
+   "pacifique-guides/osm-nz/Waikorariki Bay",
+   "pacifique-guides/osm-nz/Silver Bay"
+  ],
+  "ville": "Matiatia (Waiheke)",
+  "lat": -36.78,
+  "lon": 174.995,
+  "mois": [
+   2,
+   3
+  ],
+  "quand": "de fin février à fin mars, les années impaires",
+  "prochaine": "2027-02-26/2027-03-29",
+  "texte": "Parcours de sculptures contemporaines en plein air sur 2,5 km de sentier côtier au-dessus de la baie de Matiatia, à l'arrivée des ferries de Waiheke : un mois d'exposition tous les deux ans, avec vue sur le golfe de Hauraki.",
+  "conseil": "Nombreux ferries et visiteurs à Matiatia les week-ends ; le mouillage de la baie reste possible hors du chenal des ferries.",
+  "source": "Sculpture on the Gulf",
+  "url": "https://www.sotg.nz/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Waiheke Jazz & Blues Festival",
+  "genre": "festival",
+  "zone": "NZ/region:Auckland",
+  "lieux": [
+   "pacifique-guides/osm-nz/Waiheke Marina",
+   "pacifique-guides/osm-nz/Otakawhe Bay",
+   "pacifique-guides/osm-nz/Orapiu Bay",
+   "pacifique-guides/osm-nz/Waikorariki Bay",
+   "pacifique-guides/osm-nz/Silver Bay"
+  ],
+  "ville": "Waiheke",
+  "lat": -36.793,
+  "lon": 175.016,
+  "mois": [
+   3,
+   4
+  ],
+  "quand": "le week-end de Pâques",
+  "prochaine": "2027-03-26/2027-03-29",
+  "texte": "Quatre jours de jazz et de blues dans les domaines viticoles de Waiheke pendant Pâques : concerts d'après-midi en plein air à Goldie Estate, long déjeuner musical à Batch Winery et sessions dans les bars d'Oneroa.",
+  "conseil": "",
+  "source": "Waiheke Jazz & Blues Festival",
+  "url": "https://www.waihekejazzfestival.co.nz/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Mahurangi Regatta",
+  "genre": "regate",
+  "zone": "NZ/region:Auckland",
+  "lieux": [
+   "pacifique-guides/osm-nz/Sandspit Marina"
+  ],
+  "ville": "Mahurangi Harbour",
+  "lat": -36.474,
+  "lon": 174.722,
+  "mois": [
+   1
+  ],
+  "quand": "le samedi du week-end de l'Anniversary Day d'Auckland, fin janvier",
+  "prochaine": "",
+  "texte": "Rassemblement de yachts classiques et de lancements anciens dans le Mahurangi Harbour, relancé en 1977 : régate de voiliers classiques, parade des lancements, courses de dériveurs et soirée sur la plage de Sullivans Bay, avant la régate d'Auckland du lundi.",
+  "conseil": "Le Mahurangi Harbour est l'un des mouillages les plus fréquentés du golfe ce week-end, avec des centaines de bateaux à l'ancre autour de Sullivans Bay.",
+  "source": "Classic Yacht Association of New Zealand",
+  "url": "https://classicyacht.org.nz/the-classic-yacht-association-of-new-zealand-2025/all-events/mahurangi-weekend/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Bay of Islands Sailing Week",
+  "genre": "regate",
+  "zone": "NZ/region:Northland",
+  "lieux": [
+   "pacifique-guides/osm-nz/Bay of Islands Marina"
+  ],
+  "ville": "Opua",
+  "lat": -35.313,
+  "lon": 174.121,
+  "mois": [
+   1
+  ],
+  "quand": "dernière semaine de janvier",
+  "prochaine": "2027-01-24/2027-01-28",
+  "texte": "Régate de quillards de la Bay of Islands basée à la marina d'Opua : plusieurs jours de courses côtières entre les îles de la baie pour les classes de course, performance et croisière, avec une journée à Otehei Bay et des soirées au village de régate.",
+  "conseil": "La marina d'Opua et le mouillage devant Russell sont pleins toute la semaine ; parcours de régate entre Russell, Moturua et les îles extérieures.",
+  "source": "Bay of Islands Sailing Week",
+  "url": "https://boisailingweek.org.nz/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Waitangi Day à Waitangi",
+  "genre": "fete_nationale",
+  "zone": "NZ/region:Northland",
+  "lieux": [
+   "pacifique-guides/osm-nz/Bay of Islands Marina"
+  ],
+  "ville": "Waitangi",
+  "lat": -35.266,
+  "lon": 174.081,
+  "mois": [
+   2
+  ],
+  "quand": "le 6 février",
+  "prochaine": "",
+  "texte": "Fête nationale néo-zélandaise célébrée là où le traité a été signé en 1840 : service de l'aube à 5 h dans la maison de réunion, scènes de musique et de danse toute la journée sur les Treaty Grounds, plus de 150 stands de marché, et les grandes pirogues de guerre sur la plage de Waitangi.",
+  "conseil": "Pirogues et navires de la Marine dans la baie de Waitangi le matin ; le mouillage devant Paihia et Waitangi est très fréquenté, les routes vers Paihia sont saturées.",
+  "source": "Waitangi Treaty Grounds",
+  "url": "https://www.waitangi.org.nz/whats-on/waitangi-day",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Arrivée de la Coastal Classic à Russell",
+  "genre": "course_au_large",
+  "zone": "NZ/region:Northland",
+  "lieux": [
+   "pacifique-guides/osm-nz/Bay of Islands Marina"
+  ],
+  "ville": "Russell",
+  "lat": -35.262,
+  "lon": 174.121,
+  "mois": [
+   10
+  ],
+  "quand": "le vendredi soir et le samedi du week-end de Labour Day, fin octobre",
+  "prochaine": "2027-10-22/2027-10-22",
+  "texte": "Arrivée de la course au large de 119 milles partie de Devonport le matin : les multicoques les plus rapides coupent la ligne devant le quai de Russell dans la soirée, le gros de la flotte pendant la nuit et le samedi, avant la remise des prix au village.",
+  "conseil": "Mouillage de Russell et pontons d'Opua saturés le week-end de Labour Day ; ligne d'arrivée devant le quai de Russell.",
+  "source": "New Zealand Multihull Yacht Club",
+  "url": "https://www.coastalclassic.co.nz/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Russell Birdman Festival",
+  "genre": "festival",
+  "zone": "NZ/region:Northland",
+  "lieux": [
+   "pacifique-guides/osm-nz/Bay of Islands Marina"
+  ],
+  "ville": "Russell",
+  "lat": -35.262,
+  "lon": 174.1215,
+  "mois": [
+   7
+  ],
+  "quand": "un week-end de juillet",
+  "prochaine": "",
+  "texte": "Fête d'hiver de Russell créée en 2007 pour animer la morte-saison : concours de sauts costumés depuis le bout du quai, jugés sur la distance ou le spectacle, feu de plage le vendredi soir, jeux de rue et tombola au profit de l'école du village.",
+  "conseil": "",
+  "source": "Northern Advocate",
+  "url": "https://www.nzherald.co.nz/northern-advocate/news/russell-birdmans-future-assured-after-success-of-pared-back-festival/FQOF5YD4RAGK4STVT6TDBUKJ5Y/",
+  "confiance": "faible"
+ },
+ {
+  "nom": "CubaDupa",
+  "genre": "festival",
+  "zone": "NZ/region:Wellington",
+  "lieux": [
+   "pacifique-guides/osm-nz/Chaffers Marina",
+   "pacifique-guides/osm-nz/Evans Bay Marina",
+   "pacifique-guides/osm-nz/Seaview Marina"
+  ],
+  "ville": "Wellington",
+  "lat": -41.293,
+  "lon": 174.776,
+  "mois": [
+   3
+  ],
+  "quand": "un week-end de fin mars",
+  "prochaine": "2027-03-20/2027-03-21",
+  "texte": "Festival de rue gratuit qui ferme Cuba Street et les rues voisines pendant deux jours : fanfares, danse, arts de rue et scènes de musique en continu du samedi midi à minuit et le dimanche après-midi, à dix minutes à pied de la marina de Chaffers.",
+  "conseil": "",
+  "source": "CubaDupa",
+  "url": "https://www.cubadupa.co.nz/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Wellington Jazz Festival",
+  "genre": "festival",
+  "zone": "NZ/region:Wellington",
+  "lieux": [
+   "pacifique-guides/osm-nz/Chaffers Marina",
+   "pacifique-guides/osm-nz/Evans Bay Marina",
+   "pacifique-guides/osm-nz/Seaview Marina"
+  ],
+  "ville": "Wellington",
+  "lat": -41.289,
+  "lon": 174.778,
+  "mois": [
+   10
+  ],
+  "quand": "une semaine en octobre",
+  "prochaine": "",
+  "texte": "Festival de jazz né au milieu des années 1990 qui investit une semaine durant les salles de concert et près de 70 bars et clubs du centre de Wellington, avec des têtes d'affiche internationales et la scène néo-zélandaise.",
+  "conseil": "",
+  "source": "Wellington Jazz Festival",
+  "url": "https://www.jazzfestival.nz/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Homegrown",
+  "genre": "festival",
+  "zone": "NZ/region:Wellington",
+  "lieux": [
+   "pacifique-guides/osm-nz/Chaffers Marina",
+   "pacifique-guides/osm-nz/Evans Bay Marina",
+   "pacifique-guides/osm-nz/Seaview Marina"
+  ],
+  "ville": "Wellington",
+  "lat": -41.287,
+  "lon": 174.78,
+  "mois": [
+   3
+  ],
+  "quand": "un samedi de mars",
+  "prochaine": "",
+  "texte": "Grand festival d'une journée consacré à la musique néo-zélandaise sur le front de mer de Wellington, de Frank Kitts Park à la TSB Arena : plusieurs scènes par genre (rock, électro, hip-hop, roots) et des dizaines de groupes du pays.",
+  "conseil": "Le front de mer autour de Chaffers Marina est clôturé et bondé toute la journée et la soirée.",
+  "source": "Homegrown",
+  "url": "https://www.homegrown.net.nz/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Darwin Festival",
+  "genre": "festival",
+  "zone": "AU/region:Territoire du Nord",
+  "lieux": [
+   "pacifique-guides/australie/Darwin",
+   "pacifique-guides/australie/Cullen Bay"
+  ],
+  "ville": "Darwin",
+  "lat": -12.462,
+  "lon": 130.842,
+  "mois": [
+   8
+  ],
+  "quand": "dix-huit jours en août",
+  "prochaine": "2027-08-04/2027-08-22",
+  "texte": "Festival d'hiver tropical de Darwin pendant la saison sèche : des centaines de spectacles de musique, théâtre, cabaret et comédie, un parc de festival en plein air dans les jardins du centre-ville et une forte présence des artistes aborigènes du Top End.",
+  "conseil": "",
+  "source": "Darwin Festival",
+  "url": "https://www.darwinfestival.org.au/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Darwin Lions Beer Can Regatta",
+  "genre": "festival",
+  "zone": "AU/region:Territoire du Nord",
+  "lieux": [
+   "pacifique-guides/australie/Cullen Bay",
+   "pacifique-guides/australie/Darwin"
+  ],
+  "ville": "Mindil Beach (Darwin)",
+  "lat": -12.4455,
+  "lon": 130.83,
+  "mois": [
+   7
+  ],
+  "quand": "un dimanche de juillet",
+  "prochaine": "",
+  "texte": "Journée de fête sur Mindil Beach depuis 1974 : des embarcations construites en canettes de bière, bouteilles ou briques de lait s'affrontent dans la baie, avec concours de châteaux de sable, lancer de tongs et bataille navale finale, organisée par les Lions Clubs de Darwin.",
+  "conseil": "Régate de bric-à-brac dans la baie devant Mindil Beach l'après-midi ; passer au large de la plage.",
+  "source": "Darwin Lions Beer Can Regatta",
+  "url": "https://www.beercanregatta.org.au/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Mindil Beach Sunset Market",
+  "genre": "fete_hebdo",
+  "zone": "AU/region:Territoire du Nord",
+  "lieux": [
+   "pacifique-guides/australie/Cullen Bay",
+   "pacifique-guides/australie/Darwin"
+  ],
+  "ville": "Mindil Beach (Darwin)",
+  "lat": -12.4455,
+  "lon": 130.831,
+  "mois": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "quand": "tous les jeudis et dimanches soir, de 16 h à 21 h, du dernier jeudi d'avril au dernier jeudi d'octobre",
+  "prochaine": "",
+  "texte": "Marché du coucher du soleil né à la fin des années 1980 sur la plage de Mindil, pendant la saison sèche : plus de 150 stands de cuisine asiatique et australienne, artisans, musiciens et cracheurs de feu, et toute la ville sur le sable pour regarder le soleil tomber dans la mer de Timor.",
+  "conseil": "À vingt minutes à pied de Cullen Bay ; coucher de soleil vu de la plage ou du mouillage de Fannie Bay juste au nord.",
+  "source": "Mindil Beach Sunset Market",
+  "url": "https://www.mindil.com.au/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Territory Day",
+  "genre": "fete_nationale",
+  "zone": "AU/region:Territoire du Nord",
+  "lieux": [
+   "pacifique-guides/australie/Cullen Bay",
+   "pacifique-guides/australie/Darwin"
+  ],
+  "ville": "Mindil Beach (Darwin)",
+  "lat": -12.4455,
+  "lon": 130.83,
+  "mois": [
+   7
+  ],
+  "quand": "le 1er juillet",
+  "prochaine": "",
+  "texte": "Fête du Territoire du Nord, qui marque l'autonomie obtenue en 1978 : concert et grand feu d'artifice sur Mindil Beach, et c'est le seul soir de l'année où les particuliers peuvent eux-mêmes tirer des feux d'artifice, ce que toute la ville fait sur les plages.",
+  "conseil": "Fusées tirées depuis toutes les plages de Darwin en soirée, y compris autour de Cullen Bay et Fannie Bay ; spectacle garanti depuis le mouillage, mais surveiller les retombées.",
+  "source": "Northern Territory Government",
+  "url": "https://territoryday.nt.gov.au/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Course Darwin – Îles aux épices (Ambon / Banda)",
+  "genre": "course_au_large",
+  "zone": "AU/region:Territoire du Nord",
+  "lieux": [
+   "pacifique-guides/australie/Darwin",
+   "pacifique-guides/australie/Cullen Bay"
+  ],
+  "ville": "Darwin",
+  "lat": -12.44,
+  "lon": 130.82,
+  "mois": [
+   8
+  ],
+  "quand": "un samedi de début août",
+  "prochaine": "",
+  "texte": "Course-rallye de quelque 600 milles vers les Moluques organisée par la Dinah Beach Cruising Yacht Association, dans la tradition des courses Darwin–Ambon lancées en 1976 : départ dans le port de Darwin, une quinzaine de voiliers, et un accueil officiel à l'arrivée en Indonésie.",
+  "conseil": "Départ donné à quelques milles du quai principal de Darwin ; beaucoup de voiliers de passage préparent leurs papiers indonésiens à Darwin en juillet.",
+  "source": "Dinah Beach Cruising Yacht Association",
+  "url": "https://www.darwin.nt.gov.au/council/news-media/strengthening-international-ties-through-sport-spice-islands-darwin-ambon-yacht",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Blessing of the Fleet",
+  "genre": "fete_patronale",
+  "zone": "AU/region:Australie-Occidentale",
+  "lieux": [
+   "pacifique-guides/australie/Fremantle",
+   "pacifique-guides/australie/Fremantle (Success Harbour)"
+  ],
+  "ville": "Fremantle",
+  "lat": -32.058,
+  "lon": 115.744,
+  "mois": [
+   10
+  ],
+  "quand": "dernier week-end d'octobre",
+  "prochaine": "",
+  "texte": "Bénédiction de la flotte des pêcheurs d'origine italienne de Fremantle, célébrée depuis 1948 : messe à la basilique St Patrick le dimanche matin, procession des statues de la Madone à travers la ville jusqu'au Fishing Boat Harbour, bénédiction des bateaux puis feu d'artifice à Bathers Beach.",
+  "conseil": "Bateaux de pêche pavoisés et foule sur les quais du Fishing Boat Harbour le dimanche après-midi ; feu d'artifice visible depuis l'eau devant Bathers Beach vers 19 h.",
+  "source": "WA Shipwrecks Museum",
+  "url": "https://visit.museum.wa.gov.au/shipwrecks/blessing-fleet-through-years",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fremantle Markets",
+  "genre": "fete_hebdo",
+  "zone": "AU/region:Australie-Occidentale",
+  "lieux": [
+   "pacifique-guides/australie/Fremantle",
+   "pacifique-guides/australie/Fremantle (Success Harbour)"
+  ],
+  "ville": "Fremantle",
+  "lat": -32.0565,
+  "lon": 115.749,
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "quand": "tous les vendredis, samedis et dimanches, de 8 h à 18 h",
+  "prochaine": "",
+  "texte": "Marché victorien ouvert en 1897 sur South Terrace, à quelques rues du port : plus de 170 commerçants, artisans et stands de cuisine dans la halle et la cour, avec musiciens de rue le week-end.",
+  "conseil": "",
+  "source": "Fremantle Markets",
+  "url": "https://www.fremantlemarkets.com.au/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Picton Maritime Festival",
+  "genre": "festival",
+  "zone": "NZ/region:Marlborough",
+  "lieux": [
+   "pacifique-guides/osm-nz/Waikawa Marina",
+   "pacifique-guides/osm-nz/Portage Marina"
+  ],
+  "ville": "Picton",
+  "lat": -41.289,
+  "lon": 174.004,
+  "mois": [
+   1
+  ],
+  "quand": "le samedi du week-end de Wellington Anniversary, fin janvier",
+  "prochaine": "2027-01-23/2027-01-23",
+  "texte": "Journée de fête maritime gratuite sur le front de mer de Picton : courses de radeaux, de dories et de canots à clins dans le port, démonstration de sauvetage, expositions de bateaux en bois, marché, scène musicale sur London Quay et feu d'artifice à 22 h.",
+  "conseil": "Feu d'artifice visible depuis la marina de Waikawa et les mouillages de Shakespeare Bay ; le bassin de Picton est occupé par les courses toute la journée.",
+  "source": "Destination Marlborough",
+  "url": "https://marlboroughnz.com/events/picton-maritime-festival-trust",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Arrivée de la Rolex Sydney Hobart",
+  "genre": "course_au_large",
+  "zone": "AU/region:Tasmanie",
+  "lieux": [
+   "pacifique-guides/australie/Hobart"
+  ],
+  "ville": "Hobart",
+  "lat": -42.882,
+  "lon": 147.333,
+  "mois": [
+   12,
+   1
+  ],
+  "quand": "du 28 décembre au Nouvel An, les premiers bateaux arrivant deux jours après le départ de Sydney",
+  "prochaine": "",
+  "texte": "Les voiliers de la course partie de Sydney le 26 décembre remontent la Derwent et s'amarrent à Constitution Dock, où le premier vainqueur est arrivé en 1946; la flotte s'y rassemble jusqu'au Nouvel An au milieu des stands du Taste of Summer.",
+  "conseil": "Constitution Dock et Kings Pier sont réservés aux concurrents de fin décembre au début janvier ; les visiteurs doivent se rabattre sur les marinas de Sandy Bay ou Bellerive.",
+  "source": "Cruising Yacht Club of Australia",
+  "url": "https://www.rolexsydneyhobart.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Taste of Summer",
+  "genre": "gastronomie",
+  "zone": "AU/region:Tasmanie",
+  "lieux": [
+   "pacifique-guides/australie/Hobart"
+  ],
+  "ville": "Hobart",
+  "lat": -42.886,
+  "lon": 147.334,
+  "mois": [
+   12,
+   1
+  ],
+  "quand": "du lendemain de Noël aux premiers jours de janvier",
+  "prochaine": "2026-12-27/2027-01-03",
+  "texte": "Grande fête des produits tasmaniens sur les quais de Hobart depuis 1988, sous le hangar de Princes Wharf 1 et sur l'esplanade : producteurs de fruits de mer, fromages, vins et bières de l'île, concerts et soirée du Nouvel An face aux voiliers de la Sydney Hobart.",
+  "conseil": "Les quais sont bondés le soir du 31 décembre, feu d'artifice sur la Derwent à minuit visible depuis le mouillage de Sullivans Cove.",
+  "source": "Taste of Summer (City of Hobart)",
+  "url": "https://www.tasteofsummer.com.au/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Australian Wooden Boat Festival",
+  "genre": "festival",
+  "zone": "AU/region:Tasmanie",
+  "lieux": [
+   "pacifique-guides/australie/Hobart"
+  ],
+  "ville": "Hobart",
+  "lat": -42.883,
+  "lon": 147.334,
+  "mois": [
+   2
+  ],
+  "quand": "début février, les années impaires, quatre jours",
+  "prochaine": "2027-02-05/2027-02-08",
+  "texte": "Le plus grand rassemblement de bateaux en bois de l'hémisphère sud, tous les deux ans sur les quais de Hobart : plusieurs centaines de voiliers, canots et vedettes classiques amarrés dans Constitution Dock et Sullivans Cove, parade sur la Derwent, chantiers et charpentiers à l'œuvre; gratuit.",
+  "conseil": "Les bassins du centre sont entièrement occupés par les bateaux du festival ; une parade de voiliers sur la Derwent ouvre les festivités, à regarder depuis l'eau.",
+  "source": "Australian Wooden Boat Festival",
+  "url": "https://awbf2027.org.au/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Dark Mofo",
+  "genre": "festival",
+  "zone": "AU/region:Tasmanie",
+  "lieux": [
+   "pacifique-guides/australie/Hobart"
+  ],
+  "ville": "Hobart",
+  "lat": -42.888,
+  "lon": 147.333,
+  "mois": [
+   6
+  ],
+  "quand": "deux semaines autour du solstice d'hiver, en juin",
+  "prochaine": "2027-06-09/2027-06-22",
+  "texte": "Festival d'hiver du musée Mona qui plonge Hobart dans le rouge et le noir autour du solstice : installations d'art et concerts nocturnes, Winter Feast sous les hangars du port, brûlage rituel de l'ogoh-ogoh et bain nu de l'aube du solstice dans la Derwent.",
+  "conseil": "Hébergements et marinas pleins pendant les deux semaines ; animations sur les quais de Castray Esplanade et Princes Wharf chaque soir.",
+  "source": "Discover Tasmania",
+  "url": "https://www.discovertasmania.com.au/things-to-do/festivals-and-events/darkmofo2026/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Salamanca Market",
+  "genre": "fete_hebdo",
+  "zone": "AU/region:Tasmanie",
+  "lieux": [
+   "pacifique-guides/australie/Hobart"
+  ],
+  "ville": "Hobart",
+  "lat": -42.887,
+  "lon": 147.332,
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "quand": "tous les samedis, de 8 h 30 à 15 h",
+  "prochaine": "",
+  "texte": "Marché du samedi tenu depuis plus de cinquante ans devant les entrepôts de grès de Salamanca Place, à deux pas des quais : quelque 300 stands de producteurs, artisans du bois et de la laine, musiciens de rue, le rendez-vous hebdomadaire de Hobart.",
+  "conseil": "",
+  "source": "City of Hobart",
+  "url": "https://www.salamancamarket.com.au/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Nelson Arts Festival",
+  "genre": "festival",
+  "zone": "NZ/region:Nelson",
+  "lieux": [
+   "pacifique-guides/osm-nz/Nelson Marina"
+  ],
+  "ville": "Nelson",
+  "lat": -41.271,
+  "lon": 173.284,
+  "mois": [
+   10,
+   11
+  ],
+  "quand": "une dizaine de jours fin octobre",
+  "prochaine": "",
+  "texte": "Festival des arts de Nelson depuis le milieu des années 1990 : théâtre, musique, comédie au Boathouse sur le front de mer, rencontres d'écrivains et programme pour les enfants, sur une dizaine de jours à la fin du printemps austral.",
+  "conseil": "",
+  "source": "Nelson Arts Festival",
+  "url": "https://www.nelsonartsfestival.nz/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Nelson Market",
+  "genre": "fete_hebdo",
+  "zone": "NZ/region:Nelson",
+  "lieux": [
+   "pacifique-guides/osm-nz/Nelson Marina"
+  ],
+  "ville": "Nelson",
+  "lat": -41.273,
+  "lon": 173.283,
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "quand": "tous les samedis matin, de 8 h à 13 h",
+  "prochaine": "",
+  "texte": "Marché du samedi de Montgomery Square, au centre de Nelson, tenu depuis 1981 par tous les temps : producteurs de la région, artisans, cuisine du monde et musiciens, à vingt minutes à pied de la marina.",
+  "conseil": "",
+  "source": "Nelson Market",
+  "url": "https://www.nelsonmarket.co.nz/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Golden Bay A&P Show",
+  "genre": "festival",
+  "zone": "NZ/region:Tasman",
+  "lieux": [
+   "pacifique-guides/osm-nz/Port Tarakohe Marina"
+  ],
+  "ville": "Takaka",
+  "lat": -40.856,
+  "lon": 172.806,
+  "mois": [
+   1
+  ],
+  "quand": "un samedi de mi-janvier",
+  "prochaine": "2027-01-16/2027-01-16",
+  "texte": "Foire agricole de Golden Bay au Recreation Park de Takaka, le plus grand rassemblement de l'année dans la baie : concours de bétail, tonte, bûcheronnage, voltige à cheval, machines anciennes, manèges, fanfares et grand défilé en début d'après-midi.",
+  "conseil": "",
+  "source": "Nelson Tasman (office régional du tourisme)",
+  "url": "https://www.nelsontasman.nz/events/golden-bay-a-and-p-show-3/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Tairua Spring Fling",
+  "genre": "festival",
+  "zone": "NZ/region:Waikato",
+  "lieux": [
+   "pacifique-guides/osm-nz/Tairua Marina"
+  ],
+  "ville": "Tairua",
+  "lat": -37.008,
+  "lon": 175.85,
+  "mois": [
+   11
+  ],
+  "quand": "un samedi de fin novembre",
+  "prochaine": "",
+  "texte": "Fête de début d'été lancée par les commerçants de Tairua à Pepe Reserve, au bord de l'estuaire : stands de marché, vide-greniers dans les coffres de voiture, animations et concours pour les familles du village et de Pauanui.",
+  "conseil": "",
+  "source": "Thames-Coromandel District Council",
+  "url": "https://www.tcdc.govt.nz/Our-Community/Events/What's-On-in-Our-District/Tairua-Spring-Fling",
+  "confiance": "faible"
+ }
+]

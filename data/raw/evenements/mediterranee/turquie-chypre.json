@@ -1,0 +1,947 @@
+[
+ {
+  "nom": "Épiphanie – bénédiction des eaux à Limassol",
+  "genre": "religieux",
+  "zone": "CY",
+  "lieux": [
+   "mediterranee-guides/chypre/Limassol Old Port",
+   "mediterranee-guides/chypre/Limassol Marina"
+  ],
+  "ville": "Limassol",
+  "lat": 34.6697,
+  "lon": 33.0431,
+  "mois": [
+   1
+  ],
+  "quand": "le 6 janvier, vers 10 h 30",
+  "prochaine": "",
+  "texte": "Après la messe à l'église Agia Napa, le clergé descend en procession jusqu'au vieux port de Limassol où l'évêque lance la croix dans la mer; des jeunes plongent pour la rapporter. Même cérémonie le même jour dans tous les ports de l'île.",
+  "conseil": "Quais du vieux port bondés en fin de matinée ; éviter de manœuvrer dans le bassin pendant la cérémonie.",
+  "source": "Deputy Ministry of Tourism – Visit Cyprus (Annual Events)",
+  "url": "https://www.visitcyprus.com/wp-content/uploads/2026/08/ANNUAL_EVENTS_14_2026.pdf",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Épiphanie – bénédiction des eaux à Larnaca",
+  "genre": "religieux",
+  "zone": "CY",
+  "lieux": [
+   "mediterranee-guides/chypre/Larnaca Marina",
+   "mediterranee-guides/chypre/Larnaca fishing shelter"
+  ],
+  "ville": "Larnaca",
+  "lat": 34.9177,
+  "lon": 33.6407,
+  "mois": [
+   1
+  ],
+  "quand": "le 6 janvier, vers 10 h 30",
+  "prochaine": "",
+  "texte": "Procession de l'église Saint-Lazare jusqu'à la marina de Larnaca, où la croix est jetée à l'eau et récupérée par des nageurs; fanfares, foule sur le front de mer des Finikoudes et tables de fête dans les tavernes du port.",
+  "conseil": "La cérémonie se tient au bord même de la marina : quais fermés à la circulation une partie de la matinée.",
+  "source": "Deputy Ministry of Tourism – Visit Cyprus (Annual Events)",
+  "url": "https://www.visitcyprus.com/wp-content/uploads/2026/08/ANNUAL_EVENTS_14_2026.pdf",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Épiphanie – bénédiction des eaux à Kato Paphos",
+  "genre": "religieux",
+  "zone": "CY",
+  "lieux": [
+   "mediterranee-guides/chypre/Paphos Harbour",
+   "mediterranee-guides/chypre/Coral Bay"
+  ],
+  "ville": "Paphos",
+  "lat": 34.7545,
+  "lon": 32.4082,
+  "mois": [
+   1
+  ],
+  "quand": "le 6 janvier, vers 10 h 30",
+  "prochaine": "",
+  "texte": "Depuis l'église Agioi Anargyroi, la procession rejoint le port de Kato Paphos au pied du château : bénédiction de la mer, croix lancée dans le bassin et plongeurs qui la ramènent, sous les yeux de toute la ville rassemblée sur la jetée.",
+  "conseil": "",
+  "source": "Deputy Ministry of Tourism – Visit Cyprus (Annual Events)",
+  "url": "https://www.visitcyprus.com/wp-content/uploads/2026/08/ANNUAL_EVENTS_14_2026.pdf",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Épiphanie – bénédiction des eaux à Latchi",
+  "genre": "religieux",
+  "zone": "CY",
+  "lieux": [
+   "mediterranee-guides/chypre/Latchi Harbour",
+   "mediterranee-guides/chypre/Blue Lagoon"
+  ],
+  "ville": "Latchi (Polis Chrysochous)",
+  "lat": 35.0418,
+  "lon": 32.3949,
+  "mois": [
+   1
+  ],
+  "quand": "le 6 janvier, vers 10 h 30",
+  "prochaine": "",
+  "texte": "La paroisse Saint-André de Polis descend en procession jusqu'à l'abri de pêche de Latchi pour la bénédiction des eaux : la croix est jetée depuis le quai et des jeunes du village se jettent à l'eau pour la retrouver. Version villageoise et intime de la fête.",
+  "conseil": "",
+  "source": "Deputy Ministry of Tourism – Visit Cyprus (Annual Events)",
+  "url": "https://www.visitcyprus.com/wp-content/uploads/2026/08/ANNUAL_EVENTS_14_2026.pdf",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Épiphanie – bénédiction des eaux à Ayia Napa",
+  "genre": "religieux",
+  "zone": "CY",
+  "lieux": [
+   "mediterranee-guides/chypre/Ayia Napa fishing shelter",
+   "mediterranee-guides/chypre/Ayia Napa Marina",
+   "mediterranee-guides/chypre/Nissi Bay"
+  ],
+  "ville": "Ayia Napa",
+  "lat": 34.9818,
+  "lon": 34.0033,
+  "mois": [
+   1
+  ],
+  "quand": "le 6 janvier, vers 10 h 30",
+  "prochaine": "",
+  "texte": "Du monastère et de l'église d'Ayia Napa, la procession gagne le petit port de pêche où l'évêque bénit la mer et lance la croix; les plongeurs du village la rapportent au prêtre. L'un des rares moments d'hiver où le port se remplit.",
+  "conseil": "",
+  "source": "Deputy Ministry of Tourism – Visit Cyprus (Annual Events)",
+  "url": "https://www.visitcyprus.com/wp-content/uploads/2026/08/ANNUAL_EVENTS_14_2026.pdf",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Carnaval de Limassol",
+  "genre": "carnaval",
+  "zone": "CY",
+  "lieux": [
+   "mediterranee-guides/chypre/Limassol Old Port",
+   "mediterranee-guides/chypre/Limassol Marina",
+   "mediterranee-guides/chypre/Saint Raphael Marina"
+  ],
+  "ville": "Limassol",
+  "lat": 34.676,
+  "lon": 33.045,
+  "mois": [
+   2,
+   3
+  ],
+  "quand": "les onze jours avant le Carême orthodoxe, du jeudi gras (Tsiknopempti) au dimanche de Tyrini",
+  "prochaine": "",
+  "texte": "Le plus grand carnaval de Chypre, organisé par la municipalité depuis les années 1920 : entrée du roi Carnaval, défilé des enfants sur la route du bord de mer, bals masqués et sérénades nocturnes, puis grande parade de chars le dernier dimanche devant des dizaines de milliers de spectateurs.",
+  "conseil": "Front de mer et parking du vieux port fermés les jours de parade ; marina pleine le dernier week-end, réserver.",
+  "source": "Municipalité de Limassol",
+  "url": "https://www.limassol.org.cy/el/Limassol-Carnival",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Kataklysmos de Larnaca (fête de la Pentecôte)",
+  "genre": "festival",
+  "zone": "CY",
+  "lieux": [
+   "mediterranee-guides/chypre/Larnaca Marina",
+   "mediterranee-guides/chypre/Larnaca fishing shelter"
+  ],
+  "ville": "Larnaca",
+  "lat": 34.916,
+  "lon": 33.637,
+  "mois": [
+   5,
+   6
+  ],
+  "quand": "autour du lundi de Pentecôte orthodoxe, six jours",
+  "prochaine": "",
+  "texte": "La plus grande fête populaire de Chypre, inscrite au patrimoine immatériel de l'UNESCO : toute la promenade des Finikoudes se couvre de stands, deux scènes alternent danses, joutes poétiques (tsiattista) et concerts, jeux nautiques et courses de bateaux en journée, feux d'artifice le soir. On s'y arrose joyeusement.",
+  "conseil": "La marina est au cœur de la fête : feu d'artifice vu du bateau, mais bruit jusqu'à tard, quais saturés et places rares cette semaine-là.",
+  "source": "Larnaka Tourism Board",
+  "url": "https://larnakaregion.com/event-detail/-kataklysmos-2026-festival-flood",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Kataklysmos d'Ayia Napa",
+  "genre": "festival",
+  "zone": "CY",
+  "lieux": [
+   "mediterranee-guides/chypre/Ayia Napa fishing shelter",
+   "mediterranee-guides/chypre/Ayia Napa Marina",
+   "mediterranee-guides/chypre/Nissi Bay",
+   "mediterranee-guides/chypre/Konnos Bay"
+  ],
+  "ville": "Ayia Napa",
+  "lat": 34.9818,
+  "lon": 34.0033,
+  "mois": [
+   5,
+   6
+  ],
+  "quand": "le week-end de la Pentecôte orthodoxe, trois jours",
+  "prochaine": "",
+  "texte": "Trois soirs de concerts gratuits sur le petit port d'Ayia Napa pour la Pentecôte, avec fête du poisson (ravaudage de filets, grillades), jeux d'eau sur les quais, concours de poésie chantée chypriote et danses traditionnelles du groupe municipal.",
+  "conseil": "Le port de pêche sert de scène : ne pas compter y accoster ce week-end-là ; la marina voisine reste accessible.",
+  "source": "Municipalité d'Agia Napa",
+  "url": "https://www.agianapa.org.cy/el/enimerosi/ekdiloseis/κατακλυσμός",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Kataklysmos de Limassol",
+  "genre": "festival",
+  "zone": "CY",
+  "lieux": [
+   "mediterranee-guides/chypre/Limassol Old Port",
+   "mediterranee-guides/chypre/Limassol Marina",
+   "mediterranee-guides/chypre/Saint Raphael Marina"
+  ],
+  "ville": "Limassol",
+  "lat": 34.6735,
+  "lon": 33.05,
+  "mois": [
+   5,
+   6
+  ],
+  "quand": "le week-end de la Pentecôte orthodoxe",
+  "prochaine": "",
+  "texte": "Pour la Pentecôte, le parc du Molos, sur le front de mer entre le vieux port et la marina, accueille stands, danses folkloriques, concerts et jeux nautiques; les enfants s'aspergent sur la promenade, comme le veut la tradition de la fête du Déluge.",
+  "conseil": "Promenade du Molos très fréquentée le soir, à deux pas de la marina.",
+  "source": "Deputy Ministry of Tourism – Visit Cyprus (Annual Events)",
+  "url": "https://www.visitcyprus.com/wp-content/uploads/2026/08/ANNUAL_EVENTS_14_2026.pdf",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Kataklysmos de Paphos",
+  "genre": "festival",
+  "zone": "CY",
+  "lieux": [
+   "mediterranee-guides/chypre/Paphos Harbour",
+   "mediterranee-guides/chypre/Coral Bay"
+  ],
+  "ville": "Paphos",
+  "lat": 34.7545,
+  "lon": 32.4082,
+  "mois": [
+   5,
+   6
+  ],
+  "quand": "le week-end de la Pentecôte orthodoxe",
+  "prochaine": "",
+  "texte": "Fête de la Pentecôte sur le vieux port de Kato Paphos, au pied du château : stands, musique et danses traditionnelles, jeux d'eau et animations nautiques dans le bassin pendant la journée.",
+  "conseil": "",
+  "source": "Deputy Ministry of Tourism – Visit Cyprus (Annual Events)",
+  "url": "https://www.visitcyprus.com/wp-content/uploads/2026/08/ANNUAL_EVENTS_14_2026.pdf",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Kataklysmos de Protaras",
+  "genre": "festival",
+  "zone": "CY",
+  "lieux": [
+   "mediterranee-guides/chypre/Fig Tree Bay",
+   "mediterranee-guides/chypre/Paralimni fishing shelter",
+   "mediterranee-guides/chypre/Konnos Bay",
+   "mediterranee-guides/chypre/Agia Triada fishing shelter"
+  ],
+  "ville": "Protaras (Paralimni)",
+  "lat": 35.012,
+  "lon": 34.057,
+  "mois": [
+   5,
+   6
+  ],
+  "quand": "le week-end de la Pentecôte orthodoxe",
+  "prochaine": "",
+  "texte": "La municipalité de Paralimni fête la Pentecôte à Protaras, sur la place centrale et le front de mer de Fig Tree Bay : musique, danses chypriotes, stands et jeux d'eau; la station balnéaire ouvre ainsi sa saison d'été.",
+  "conseil": "",
+  "source": "Deputy Ministry of Tourism – Visit Cyprus (Annual Events)",
+  "url": "https://www.visitcyprus.com/wp-content/uploads/2026/08/ANNUAL_EVENTS_14_2026.pdf",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festival de Famagouste (Uluslararası Mağusa Kültür Sanat Festivali)",
+  "genre": "culture",
+  "zone": "CY",
+  "lieux": [
+   "mediterranee-guides/chypre/Famagusta port"
+  ],
+  "ville": "Famagouste / Gazimağusa (Chypre du Nord)",
+  "lat": 35.1265,
+  "lon": 33.944,
+  "mois": [
+   6,
+   7
+  ],
+  "quand": "de la fin juin à la mi-juillet, trois semaines et demie",
+  "prochaine": "",
+  "texte": "Trois semaines de concerts, théâtre et danse dans la ville fortifiée de Famagouste, en Chypre du Nord : les soirées se tiennent dans la cour de la tour d'Othello, au bord du port, puis au théâtre antique de Salamine pour les têtes d'affiche internationales de la fin du festival.",
+  "conseil": "Port situé dans la partie nord de l'île : entrée soumise aux règles d'accès de Chypre du Nord, à vérifier avant d'y faire escale.",
+  "source": "Cumhuriyet (presse), programme de la municipalité de Gazimağusa",
+  "url": "https://www.cumhuriyet.com.tr/kultur-sanat/magusa-da-sanat-zamani-26-uluslararasi-kultur-sanat-festivali-basliyor-2512295",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festival de l'olive de Zeytinlik (Kyrenia)",
+  "genre": "gastronomie",
+  "zone": "CY",
+  "lieux": [
+   "mediterranee-guides/chypre/Kyrenia old harbour",
+   "mediterranee-guides/chypre/Kyrenia Tourism Port"
+  ],
+  "ville": "Zeytinlik, Kyrenia / Girne (Chypre du Nord)",
+  "lat": 35.32,
+  "lon": 33.308,
+  "mois": [
+   10
+  ],
+  "quand": "premier week-end d'octobre, deux à cinq jours",
+  "prochaine": "",
+  "texte": "Sur la place du village de Zeytinlik, à trois kilomètres au-dessus du port de Kyrenia, la municipalité fête la récolte des olives : stands de producteurs, concours de plats à l'olive, danses folkloriques, défilé de costumes anciens et concerts chaque soir. Chypre du Nord.",
+  "conseil": "",
+  "source": "Cyprus-FAQ (presse locale), d'après la municipalité de Girne",
+  "url": "https://www.cyprus-faq.com/en/north/news/24-i-mezhdunarodnyi-olivkovyi-festival-zeitinlik-zavershitsya-segodnya",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festival international d'Ayia Napa",
+  "genre": "festival",
+  "zone": "CY",
+  "lieux": [
+   "mediterranee-guides/chypre/Ayia Napa fishing shelter",
+   "mediterranee-guides/chypre/Ayia Napa Marina",
+   "mediterranee-guides/chypre/Nissi Bay",
+   "mediterranee-guides/chypre/Konnos Bay"
+  ],
+  "ville": "Ayia Napa",
+  "lat": 34.988,
+  "lon": 33.999,
+  "mois": [
+   9
+  ],
+  "quand": "dernier week-end de septembre, trois soirées",
+  "prochaine": "",
+  "texte": "Trois soirées gratuites sur la place centrale Giorgos Seferis, à côté du monastère, calées sur la Journée mondiale du tourisme : concerts de grands noms de la scène grecque et chypriote, danses folkloriques et spectacles qui racontent les traditions agricoles et maritimes du village.",
+  "conseil": "Centre-ville piétonnisé et hébergements complets ce week-end ; la marina, à l'écart, reste calme.",
+  "source": "Municipalité d'Agia Napa",
+  "url": "https://www.agianapa.org.cy/el/enimerosi/ekdiloseis/φεστιβάλ-αγίας-νάπας",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festival médiéval d'Ayia Napa",
+  "genre": "culture",
+  "zone": "CY",
+  "lieux": [
+   "mediterranee-guides/chypre/Ayia Napa fishing shelter",
+   "mediterranee-guides/chypre/Ayia Napa Marina",
+   "mediterranee-guides/chypre/Nissi Bay",
+   "mediterranee-guides/chypre/Konnos Bay"
+  ],
+  "ville": "Ayia Napa",
+  "lat": 34.988,
+  "lon": 33.999,
+  "mois": [
+   10
+  ],
+  "quand": "mi-octobre, cinq soirées",
+  "prochaine": "",
+  "texte": "Cinq soirs d'octobre, la place Seferis et le monastère vénitien se transforment en bourg médiéval : troupes de théâtre de rue venues de toute l'Europe, défilé en costumes sur l'avenue Makarios, marché aux vins en tonneaux, ateliers de poterie et de vannerie. Entrée libre.",
+  "conseil": "",
+  "source": "Municipalité d'Agia Napa",
+  "url": "https://www.agianapa.org.cy/el/enimerosi/ekdiloseis/μεσαιωνικό-φεστιβάλ",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Pafos Aphrodite Festival (opéra au château)",
+  "genre": "festival",
+  "zone": "CY",
+  "lieux": [
+   "mediterranee-guides/chypre/Paphos Harbour",
+   "mediterranee-guides/chypre/Coral Bay"
+  ],
+  "ville": "Paphos",
+  "lat": 34.7533,
+  "lon": 32.407,
+  "mois": [
+   9
+  ],
+  "quand": "premier week-end de septembre, deux soirées",
+  "prochaine": "",
+  "texte": "Un opéra monté en plein air sur la place du château médiéval, au bout du port de Kato Paphos : une compagnie lyrique étrangère invitée chaque année, accompagnée par l'Orchestre symphonique de Chypre, devant une tribune de plusieurs milliers de places face à la mer.",
+  "conseil": "La place du château, sur le quai, est fermée et montée en gradins plusieurs jours avant ; accès au port restreint les deux soirs de représentation.",
+  "source": "Deputy Ministry of Tourism – Visit Cyprus (pour Pafos Aphrodite Festival Cyprus)",
+  "url": "https://www.visitcyprus.com/event/24th-pafos-aphrodite-festival-lelisir-damore-by-gaetano-donizetti-4-5-9-2026/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fête du vin de Limassol",
+  "genre": "gastronomie",
+  "zone": "CY",
+  "lieux": [
+   "mediterranee-guides/chypre/Limassol Old Port",
+   "mediterranee-guides/chypre/Limassol Marina",
+   "mediterranee-guides/chypre/Saint Raphael Marina"
+  ],
+  "ville": "Limassol",
+  "lat": 34.684,
+  "lon": 33.0535,
+  "mois": [
+   9,
+   10
+  ],
+  "quand": "fin septembre – début octobre, neuf soirées de 19 h à minuit",
+  "prochaine": "",
+  "texte": "Depuis le début des années 1960, le jardin public de Limassol, sur le front de mer, accueille chaque soir les caves de l'île : vin au tonneau servi gratuitement, dégustations, tavernes en plein air avec musique populaire, et deux dimanches de chants et danses villageois pour l'ouverture et la clôture.",
+  "conseil": "Le jardin est à vingt minutes à pied de la marina par la promenade du Molos.",
+  "source": "Municipalité de Limassol",
+  "url": "https://www.limassol.org.cy/el/wine-festival",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festival d'été de Larnaca",
+  "genre": "culture",
+  "zone": "CY",
+  "lieux": [
+   "mediterranee-guides/chypre/Larnaca Marina",
+   "mediterranee-guides/chypre/Larnaca fishing shelter"
+  ],
+  "ville": "Larnaca",
+  "lat": 34.9115,
+  "lon": 33.635,
+  "mois": [
+   7
+  ],
+  "quand": "tout le mois de juillet",
+  "prochaine": "",
+  "texte": "Pendant un mois, la municipalité programme concerts, danse et théâtre dans la cour du fort médiéval de Larnaca, au bout de la promenade des Finikoudes, et au théâtre municipal Pattichion, avec des artistes chypriotes et étrangers.",
+  "conseil": "",
+  "source": "Deputy Ministry of Tourism – Visit Cyprus (Annual Events)",
+  "url": "https://www.visitcyprus.com/wp-content/uploads/2026/08/ANNUAL_EVENTS_14_2026.pdf",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festival du film d'été de Protaras",
+  "genre": "culture",
+  "zone": "CY",
+  "lieux": [
+   "mediterranee-guides/chypre/Fig Tree Bay",
+   "mediterranee-guides/chypre/Paralimni fishing shelter",
+   "mediterranee-guides/chypre/Konnos Bay",
+   "mediterranee-guides/chypre/Agia Triada fishing shelter"
+  ],
+  "ville": "Protaras (Paralimni)",
+  "lat": 35.012,
+  "lon": 34.057,
+  "mois": [
+   7
+  ],
+  "quand": "trois semaines en juillet, séances en soirée",
+  "prochaine": "",
+  "texte": "Trois semaines de cinéma gratuit sous les étoiles sur la place centrale de Protaras, à deux pas de la plage de Fig Tree Bay : un film chaque soir sur grand écran, qui attire plus de dix mille spectateurs au fil de l'été.",
+  "conseil": "",
+  "source": "Deputy Ministry of Tourism – Visit Cyprus (Annual Events, pour la municipalité de Paralimni)",
+  "url": "https://www.visitcyprus.com/wp-content/uploads/2026/08/ANNUAL_EVENTS_14_2026.pdf",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "The Bodrum Cup",
+  "genre": "regate",
+  "zone": "TR/region:Muğla",
+  "lieux": [
+   "mediterranee-guides/turquie/Bodrum Limanı",
+   "mediterranee-guides/turquie/Karaincir Koyu",
+   "mediterranee-guides/osm-tr/D-Marin Turgutreis",
+   "mediterranee-guides/osm-tr/Yalıkavak Marina"
+  ],
+  "ville": "Bodrum",
+  "lat": 37.034,
+  "lon": 27.4252,
+  "mois": [
+   10
+  ],
+  "quand": "troisième semaine d'octobre, une semaine",
+  "prochaine": "",
+  "texte": "Une semaine de régates de goélettes en bois (gulets) et de voiliers au départ du port de Bodrum, sous le château, avec étapes dans les baies voisines et retour en ville; une flotte de plusieurs dizaines de bateaux, des fêtes à chaque escale et un grand concert de clôture sur le port.",
+  "conseil": "Port de Bodrum saturé la semaine de la course et le soir du concert final ; départs et arrivées de flotte devant le château, zone à éviter sous voiles.",
+  "source": "Era Bodrum Sailing Club – The Bodrum Cup",
+  "url": "https://www.bodrumcup.com/en",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festival international de ballet de Bodrum",
+  "genre": "culture",
+  "zone": "TR/region:Muğla",
+  "lieux": [
+   "mediterranee-guides/turquie/Bodrum Limanı",
+   "mediterranee-guides/turquie/Karaincir Koyu",
+   "mediterranee-guides/osm-tr/D-Marin Turgutreis",
+   "mediterranee-guides/osm-tr/Yalıkavak Marina"
+  ],
+  "ville": "Bodrum",
+  "lat": 37.0315,
+  "lon": 27.429,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "de la fin juillet à la mi-août, représentations à 21 h 45",
+  "prochaine": "",
+  "texte": "Pendant deux à trois semaines d'été, l'Opéra et Ballet d'État turc installe une scène dans la douve nord du château de Bodrum, face au port : grands ballets classiques et créations contemporaines, par les compagnies turques et une troupe étrangère invitée, en plein air et en nocturne.",
+  "conseil": "Le château domine directement le port : la musique s'entend des pontons les soirs de spectacle.",
+  "source": "Cumhuriyet (presse), programme de la Direction générale de l'Opéra et Ballet d'État",
+  "url": "https://www.cumhuriyet.com.tr/cumhuriyet-pazar/23-uluslararasi-bodrum-bale-festivali-basladi-2525795",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Marché du vendredi de Bodrum",
+  "genre": "fete_hebdo",
+  "zone": "TR/region:Muğla",
+  "lieux": [
+   "mediterranee-guides/turquie/Bodrum Limanı",
+   "mediterranee-guides/turquie/Karaincir Koyu",
+   "mediterranee-guides/osm-tr/D-Marin Turgutreis"
+  ],
+  "ville": "Bodrum",
+  "lat": 37.039,
+  "lon": 27.431,
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "quand": "tous les vendredis (fruits et légumes) et tous les mardis (textile), toute l'année",
+  "prochaine": "",
+  "texte": "Le grand marché couvert de Bodrum, à dix minutes à pied du port : fruits, légumes, fromages, olives et herbes des villages de la péninsule le vendredi; textile, cuir et contrefaçons le mardi. Marché des producteurs le mercredi et brocante le dimanche sur le même site.",
+  "conseil": "Le meilleur jour pour avitailler en frais avant de repartir vers Gökova.",
+  "source": "Bodrum Belediyesi",
+  "url": "https://bodrum.bel.tr/pazar_yerleri",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Marché du samedi de Turgutreis",
+  "genre": "fete_hebdo",
+  "zone": "TR/region:Muğla",
+  "lieux": [
+   "mediterranee-guides/osm-tr/D-Marin Turgutreis",
+   "mediterranee-guides/turquie/Karaincir Koyu",
+   "mediterranee-guides/osm-tr/Yalıkavak Marina"
+  ],
+  "ville": "Turgutreis",
+  "lat": 37.019,
+  "lon": 27.256,
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "quand": "tous les samedis, toute l'année",
+  "prochaine": "",
+  "texte": "Le plus grand marché de la péninsule de Bodrum se tient le samedi dans le centre de Turgutreis, à quelques centaines de mètres de la marina : fruits et légumes, épices, fromages, textiles et objets de la maison; une brocante prend le relais le dimanche.",
+  "conseil": "Pratique pour l'avitaillement depuis D-Marin Turgutreis ; la ville est très fréquentée le samedi matin.",
+  "source": "Bodrum Belediyesi",
+  "url": "https://bodrum.bel.tr/pazar_yerleri",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Marché du jeudi de Yalıkavak",
+  "genre": "fete_hebdo",
+  "zone": "TR/region:Muğla",
+  "lieux": [
+   "mediterranee-guides/osm-tr/Yalıkavak Marina",
+   "mediterranee-guides/osm-tr/D-Marin Turgutreis",
+   "mediterranee-guides/turquie/Karaincir Koyu"
+  ],
+  "ville": "Yalıkavak",
+  "lat": 37.104,
+  "lon": 27.292,
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "quand": "tous les jeudis (textile) et tous les mardis (fruits et légumes), toute l'année",
+  "prochaine": "",
+  "texte": "Yalıkavak tient son grand marché de textile et d'artisanat le jeudi et son marché alimentaire le mardi, à dix minutes à pied de la marina : étals de fruits, légumes et herbes du village, tissus, cuir et bijoux, avec un marché d'occasion le samedi.",
+  "conseil": "",
+  "source": "Bodrum Belediyesi",
+  "url": "https://bodrum.bel.tr/pazar_yerleri",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Marmaris International Race Week",
+  "genre": "regate",
+  "zone": "TR/region:Muğla",
+  "lieux": [
+   "mediterranee-guides/turquie/Marmaris Limanı",
+   "mediterranee-guides/osm-tr/Adaköy Marina",
+   "mediterranee-guides/osm-tr/Marmaris Yacht Marina A.Ş",
+   "mediterranee-guides/osm-tr/Marti Marina"
+  ],
+  "ville": "Marmaris",
+  "lat": 36.8513,
+  "lon": 28.2797,
+  "mois": [
+   10,
+   11
+  ],
+  "quand": "dernière semaine d'octobre, une semaine",
+  "prochaine": "2027-10-23/2027-10-29",
+  "texte": "Créée en 1989 par le Marmaris International Yacht Club, la semaine de régates de clôture de la saison turque réunit chaque automne une flotte de voiliers IRC et de bateaux de location dans la baie de Marmaris : parcours côtiers et une course au large, soirées d'équipage dans les marinas.",
+  "conseil": "Marinas de Marmaris pleines d'équipages cette semaine ; départs et bouées dans la baie, à contourner sous voiles.",
+  "source": "Marmaris International Yacht Club (MIYC)",
+  "url": "https://miyc.org/en/races/marmaris-race-week",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Göcek Race Week de printemps (coupe du 19 mai)",
+  "genre": "regate",
+  "zone": "TR/region:Muğla",
+  "lieux": [
+   "mediterranee-guides/turquie/Göcek",
+   "mediterranee-guides/osm-tr/Marintürk Göcek Village",
+   "mediterranee-guides/osm-tr/Setur Marinas Göcek Exclusive Marina",
+   "mediterranee-guides/osm-tr/Club Marina Göcek",
+   "mediterranee-guides/turquie/Göbün Koyu"
+  ],
+  "ville": "Göcek",
+  "lat": 36.7487,
+  "lon": 28.9428,
+  "mois": [
+   5
+  ],
+  "quand": "mi-mai, cinq jours la semaine qui précède le 19 mai",
+  "prochaine": "",
+  "texte": "Le Göcek Yacht Club ouvre la saison avec une semaine de régates dans les baies de Göcek et de Fethiye : une soixantaine de voiliers IRC et de bateaux de location, six manches en quatre jours, briefing et remise des prix à D-Marin Göcek.",
+  "conseil": "Mouillages des îles de Göcek très fréquentés par les équipages ; parcours de course entre Göcek et Fethiye, à éviter en journée.",
+  "source": "Coast Guide TR (presse nautique), d'après le Göcek Yacht Club",
+  "url": "https://www.coastguidetr.com/en/news/10165/59-yachts-set-course-for-paradise",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Göcek Race Week d'automne (Atatürk Cup)",
+  "genre": "regate",
+  "zone": "TR/region:Muğla",
+  "lieux": [
+   "mediterranee-guides/turquie/Göcek",
+   "mediterranee-guides/osm-tr/Marintürk Göcek Village",
+   "mediterranee-guides/osm-tr/Setur Marinas Göcek Exclusive Marina",
+   "mediterranee-guides/osm-tr/Club Marina Göcek",
+   "mediterranee-guides/turquie/Göbün Koyu"
+  ],
+  "ville": "Göcek",
+  "lat": 36.7487,
+  "lon": 28.9428,
+  "mois": [
+   11
+  ],
+  "quand": "première semaine de novembre, cinq jours",
+  "prochaine": "",
+  "texte": "Dernière grande régate de l'année sur la côte lycienne : le Göcek Yacht Club réunit début novembre quatre-vingts à quatre-vingt-dix voiliers IRC et bateaux de location, avec près de sept cents équipiers d'une vingtaine de pays, pour quatre jours de courses dans les baies de Göcek et de Fethiye.",
+  "conseil": "Pontons de D-Marin Göcek réservés aux concurrents cette semaine ; les autres marinas de Göcek restent accessibles.",
+  "source": "Coast Guide TR (presse nautique), d'après le Göcek Yacht Club",
+  "url": "https://www.coastguidetr.com/en/haber/10168/gocekte-ruzgar-yetmedi-ama-heyacan-bitmedi",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Ölüdeniz Air Games (festival des sports aériens)",
+  "genre": "festival",
+  "zone": "TR/region:Muğla",
+  "lieux": [
+   "mediterranee-guides/osm-tr/Mai Sun City",
+   "mediterranee-guides/osm-tr/Ece marina"
+  ],
+  "ville": "Ölüdeniz (Fethiye)",
+  "lat": 36.55,
+  "lon": 29.115,
+  "mois": [
+   10
+  ],
+  "quand": "troisième ou quatrième semaine d'octobre, cinq jours",
+  "prochaine": "",
+  "texte": "Chaque octobre, des centaines de parapentistes, paramoteurs et parachutistes du monde entier décollent du Babadağ pour se poser sur la plage d'Ölüdeniz : voltige, sauts en wingsuit, démonstrations d'avions et de la patrouille acrobatique turque, concerts le soir sur la plage.",
+  "conseil": "Spectacle visible depuis le mouillage devant la plage d'Ölüdeniz ; afflux de monde à Fethiye et sur la côte cette semaine-là.",
+  "source": "Fethiye Belediyesi",
+  "url": "https://www.fethiye.bel.tr/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festival du film Altın Portakal (Orange d'or) d'Antalya",
+  "genre": "culture",
+  "zone": "TR/region:Antalya",
+  "lieux": [
+   "mediterranee-guides/osm-tr/Antalya Yat Limanı / Old Harbor",
+   "mediterranee-guides/osm-tr/Setur Antalya Yat Limanı"
+  ],
+  "ville": "Antalya",
+  "lat": 36.8844,
+  "lon": 30.7021,
+  "mois": [
+   10
+  ],
+  "quand": "dernière semaine d'octobre, huit jours",
+  "prochaine": "",
+  "texte": "Le plus ancien festival de cinéma de Turquie, né au début des années 1960, occupe Antalya pendant une semaine : projections en compétition, cortège d'ouverture des vedettes dans les rues du centre et cérémonie des Oranges d'or; l'ambiance gagne les terrasses de Kaleiçi autour du vieux port.",
+  "conseil": "",
+  "source": "Antalya Altın Portakal Film Festivali",
+  "url": "https://www.antalyaff.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Kaleiçi Old Town Festival",
+  "genre": "culture",
+  "zone": "TR/region:Antalya",
+  "lieux": [
+   "mediterranee-guides/osm-tr/Antalya Yat Limanı / Old Harbor",
+   "mediterranee-guides/osm-tr/Setur Antalya Yat Limanı"
+  ],
+  "ville": "Antalya",
+  "lat": 36.8844,
+  "lon": 30.7021,
+  "mois": [
+   10
+  ],
+  "quand": "deuxième semaine d'octobre, quatre jours",
+  "prochaine": "",
+  "texte": "Quatre jours où la vieille ville d'Antalya, autour du port antique, devient une scène à ciel ouvert : cortège d'ouverture en costumes, concerts et spectacles de rue sur les places, ateliers et stands de villes historiques venues d'une quinzaine de pays. Gratuit, organisé par la municipalité de Muratpaşa.",
+  "conseil": "Le vieux port est au centre du festival : quais très animés le soir, accès en voiture à Kaleiçi fermé.",
+  "source": "Muratpaşa Belediyesi – Kaleiçi Old Town Festival",
+  "url": "https://kaleicioldtown.com/en",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festival du Père Noël de Demre (Saint Nicolas de Myre)",
+  "genre": "festival",
+  "zone": "TR/region:Antalya",
+  "lieux": [
+   "mediterranee-guides/osm-tr/Setur Demre Yat Limanı",
+   "mediterranee-guides/osm-tr/Çayağzı",
+   "mediterranee-guides/turquie/Gökkaya Koyu",
+   "mediterranee-guides/turquie/Tersane Koyu",
+   "mediterranee-guides/osm-tr/Setur Finike Yat  Limanı"
+  ],
+  "ville": "Demre",
+  "lat": 36.244,
+  "lon": 29.985,
+  "mois": [
+   12
+  ],
+  "quand": "autour du 6 décembre, quatre jours",
+  "prochaine": "",
+  "texte": "Demre, l'antique Myre où saint Nicolas fut évêque, fête son saint autour du 6 décembre : cortège d'ouverture, invités de plusieurs cultures, semi-marathon Saint-Nicolas et concerts gratuits sur la place Noel Baba, devant l'église-musée du saint.",
+  "conseil": "Rare animation d'hiver sur cette côte ; le port de Çayağzı et la marine de Demre sont à quelques minutes de la place.",
+  "source": "Demre Belediyesi",
+  "url": "https://www.demre.bel.tr/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festival de Lycie de Kaş et traversée à la nage Meis–Kaş",
+  "genre": "festival",
+  "zone": "TR/region:Antalya",
+  "lieux": [
+   "mediterranee-guides/osm-tr/Kaş Limanı",
+   "mediterranee-guides/osm-tr/Setur Kaş Marina"
+  ],
+  "ville": "Kaş",
+  "lat": 36.199,
+  "lon": 29.64,
+  "mois": [
+   6
+  ],
+  "quand": "fin juin, autour du dernier dimanche",
+  "prochaine": "",
+  "texte": "La municipalité de Kaş fête l'héritage lycien avec concerts, expositions et animations sur le port, et surtout la traversée à la nage depuis l'île grecque de Kastellorizo (Meis) : environ sept kilomètres de mer ouverte jusqu'au port de Kaş, avec des parcours plus courts pour les amateurs et les enfants.",
+  "conseil": "Le chenal entre Meis et Kaş est occupé par les nageurs et leurs bateaux d'escorte le matin de la course : éviter la traversée ou passer très au large.",
+  "source": "Cumhuriyet (presse), d'après Kaş Belediyesi",
+  "url": "https://www.cumhuriyet.com.tr/diger-sporlar/iki-yaka-arasinda-kulaclar-dostluk-icin-atilacak-2509592",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Foire internationale d'İzmir (İzmir Enternasyonal Fuarı)",
+  "genre": "culture",
+  "zone": "TR/region:İzmir",
+  "lieux": [
+   "mediterranee-guides/osm-tr/İzmir Marina",
+   "mediterranee-guides/osm-tr/Bostanlı Barınağı"
+  ],
+  "ville": "İzmir",
+  "lat": 38.43,
+  "lon": 27.145,
+  "mois": [
+   9
+  ],
+  "quand": "première ou deuxième semaine de septembre, neuf jours",
+  "prochaine": "",
+  "texte": "La doyenne des foires turques, née en 1936, occupe chaque septembre le Kültürpark, au cœur d'İzmir : pavillons d'exposition d'un pays invité, mais surtout concerts gratuits chaque soir sur la pelouse, fête foraine et restaurants en plein air, qui en font la grande sortie de fin d'été des İzmiriens.",
+  "conseil": "",
+  "source": "İZFAŞ (İzmir Büyükşehir Belediyesi)",
+  "url": "https://ief.izfas.com.tr/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fête de la libération d'İzmir (9 Eylül)",
+  "genre": "culture",
+  "zone": "TR/region:İzmir",
+  "lieux": [
+   "mediterranee-guides/osm-tr/İzmir Marina",
+   "mediterranee-guides/osm-tr/Bostanlı Barınağı"
+  ],
+  "ville": "İzmir",
+  "lat": 38.4333,
+  "lon": 27.141,
+  "mois": [
+   9
+  ],
+  "quand": "le 9 septembre",
+  "prochaine": "",
+  "texte": "İzmir célèbre chaque 9 septembre son entrée dans la République : marche de la victoire derrière un drapeau de 350 mètres, cérémonie place Cumhuriyet, démonstration de l'avion de chasse SoloTürk au-dessus de la baie en fin d'après-midi, puis retraite aux flambeaux le long du Kordon et concert au Kültürpark.",
+  "conseil": "La démonstration aérienne au-dessus du golfe se voit très bien depuis la marina ou au mouillage devant le Kordon ; front de mer bondé le soir.",
+  "source": "Yeni Asır (presse), d'après le programme de la préfecture et de la métropole d'İzmir",
+  "url": "https://www.yeniasir.com.tr/sarmasik/2026/09/05/izmiri-9-eylul-coskusu-saracak",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festival de l'artichaut d'Urla",
+  "genre": "gastronomie",
+  "zone": "TR/region:İzmir",
+  "lieux": [
+   "mediterranee-guides/osm-tr/Urla Yat Limanı",
+   "mediterranee-guides/osm-tr/Teos Marina"
+  ],
+  "ville": "Urla",
+  "lat": 38.323,
+  "lon": 26.765,
+  "mois": [
+   4,
+   5
+  ],
+  "quand": "fin avril – début mai, trois jours",
+  "prochaine": "",
+  "texte": "Trois jours de fête autour de l'artichaut d'Urla, le produit phare de la presqu'île : cortège d'ouverture, cuisine en direct de chefs turcs et étrangers, concours de plats, stands des producteurs et concerts dans les rues du centre, à quelques kilomètres du port de plaisance.",
+  "conseil": "",
+  "source": "Para Dergi (presse), d'après Urla Belediyesi",
+  "url": "https://paradergi.com.tr/life-style/2026/05/11/sofra-dergisi-urla-enginar-festivalinde-gastronomi-tutkunlariyla-bulustu",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Marché des producteurs de Sığacık",
+  "genre": "fete_hebdo",
+  "zone": "TR/region:İzmir",
+  "lieux": [
+   "mediterranee-guides/osm-tr/Teos Marina"
+  ],
+  "ville": "Sığacık (Seferihisar)",
+  "lat": 38.1945,
+  "lon": 26.785,
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "quand": "tous les dimanches, toute l'année, le matin",
+  "prochaine": "",
+  "texte": "Dans les ruelles pavées du village fortifié de Sığacık, à côté de la marina de Teos, les productrices des environs vendent le dimanche börek, pains au levain, confitures, pickles d'artichaut et agrumes de Seferihisar, première ville lente (Cittaslow) de Turquie.",
+  "conseil": "Très fréquenté à la mi-journée : y aller à l'ouverture.",
+  "source": "Biz Evde Yokuz (guide de voyage)",
+  "url": "https://www.bizevdeyokuz.com/sigacik-seferihisar-gezilecek-yerler/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Fête de la mandarine de Seferihisar",
+  "genre": "gastronomie",
+  "zone": "TR/region:İzmir",
+  "lieux": [
+   "mediterranee-guides/osm-tr/Teos Marina"
+  ],
+  "ville": "Seferihisar",
+  "lat": 38.196,
+  "lon": 26.838,
+  "mois": [
+   11,
+   12
+  ],
+  "quand": "fin novembre – début décembre, un week-end",
+  "prochaine": "",
+  "texte": "Seferihisar fête la récolte de ses mandarines satsuma, plantées pour la première fois en 1953 : cortège depuis le centre-ville, concours de la plus belle mandarine et des meilleurs plats et desserts, élection d'un roi et d'une reine de la mandarine, danses et concerts au marché couvert.",
+  "conseil": "",
+  "source": "Seferihisar Belediyesi",
+  "url": "https://seferihisar.bel.tr/seferihisarda-73-yillik-emek-26-mandalina-senliginde-taclandi",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Concerts d'été de Güvercinada (Kuşadası)",
+  "genre": "culture",
+  "zone": "TR/region:Aydın",
+  "lieux": [
+   "mediterranee-guides/osm-tr/Setur Kuşadası Marina",
+   "mediterranee-guides/osm-tr/Güzelçamlı Limanı"
+  ],
+  "ville": "Kuşadası",
+  "lat": 37.858,
+  "lon": 27.248,
+  "mois": [
+   6,
+   7,
+   8
+  ],
+  "quand": "soirées d'été, calendrier annoncé par la municipalité",
+  "prochaine": "",
+  "texte": "Sur l'îlot fortifié de Güvercinada, relié au port de Kuşadası par une digue, la municipalité et l'association KUSAV programment des concerts de musique classique en plein air pendant l'été, avec des interprètes turcs et étrangers.",
+  "conseil": "",
+  "source": "Kuşadası Belediyesi",
+  "url": "https://www.kusadasi.bel.tr/tr/guvercinada-dinletileri-p179",
+  "confiance": "faible"
+ },
+ {
+  "nom": "Fête de la cerise de Kirazlı (Kuşadası)",
+  "genre": "gastronomie",
+  "zone": "TR/region:Aydın",
+  "lieux": [
+   "mediterranee-guides/osm-tr/Setur Kuşadası Marina",
+   "mediterranee-guides/osm-tr/Güzelçamlı Limanı"
+  ],
+  "ville": "Kirazlı (Kuşadası)",
+  "lat": 37.789,
+  "lon": 27.333,
+  "mois": [
+   6
+  ],
+  "quand": "en juin, à la saison des cerises",
+  "prochaine": "",
+  "texte": "À onze kilomètres de Kuşadası, le village de Kirazlı, réputé pour ses cerises et ses petits-déjeuners de campagne, fête la cueillette avec la municipalité : étals de producteurs, plats régionaux et animations dans les ruelles aux maisons de pierre.",
+  "conseil": "",
+  "source": "Kuşadası Belediyesi",
+  "url": "https://www.kusadasi.bel.tr/tr/kiraz-festivali-p112",
+  "confiance": "faible"
+ }
+]
