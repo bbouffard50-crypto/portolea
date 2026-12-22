@@ -3,10 +3,11 @@
 Usage : .venv/bin/python etl/terre.py
   Télécharge deux images équirectangulaires de Wikimedia Commons (les serveurs de la NASA coupent la connexion aux robots),
   les projette en Web Mercator et les découpe en tuiles WebP de 256 px, écrites en PMTiles dans site/assets/carte/ :
-    terre.pmtiles   la Terre sans nuages, zooms 0 à 4 (1,6 Mo)
-    nuages.pmtiles  la Terre avec ses nuages, vue de loin, zooms 0 à 3 (1 Mo)
+    terre.pmtiles   la Terre vue de l'espace, relief et fonds marins (Blue Marble Next Generation + topographie + bathymétrie,
+                    NASA, domaine public, 3 600 px sur Commons), zooms 0 à 4 (1,5 Mo) ; plus de nuages (D135)
     globe-640.webp, globe-960.webp, globe-ordi-960.webp  la première vue du globe, image fixe montrée avant MapLibre (recette B7)
-  --affiche : refait seulement ces images à partir de nuages.pmtiles.
+    etoiles.svg     le ciel étoilé derrière le globe (fond CSS de .m-plan)
+  --affiche : refait seulement ces images (et le ciel) à partir de terre.pmtiles.
   La carte vectorielle (etl/fond_carte.py monde, puis les fonds des bassins) se pose dessus en fondu à partir du zoom 4.
 Il faut Pillow et pmtiles (.venv). Attribution « NASA » sur la carte et la page Crédits.
 """
@@ -25,8 +26,7 @@ from pmtiles.writer import Writer
 RACINE = Path(__file__).resolve().parent.parent
 SORTIE = RACINE / "site/assets/carte"
 COMMONS = "https://upload.wikimedia.org/wikipedia/commons/"
-IMAGES = {"terre": (COMMONS + "8/8f/Whole_world_-_land_and_oceans_12000.jpg", 4),
-          "nuages": (COMMONS + "6/6b/Land_ocean_ice_cloud_hires.jpg", 3)}
+IMAGES = {"terre": (COMMONS + "5/56/Blue_Marble_Next_Generation_%2B_topography_%2B_bathymetry.jpg", 4)}
 USER_AGENT = "portolea-etl/0.1"
 # Image fixe du globe (page_carte.AFFICHE) : {nom : (distance de la caméra en rayons terrestres, côtés en px)}. MapLibre place la
 # caméra à 1,5 fois la hauteur de la carte du point visé ; rayon du globe 512 × 2^zoom / (2π cos 27°) px. Téléphone : zoom 0,8,
@@ -92,10 +92,11 @@ def planisphere(archive, z):
 
 
 def globe(carte, lon0, lat0, cote, k):
-    """La Terre vue de loin comme le globe de MapLibre, centrée sur lon0, lat0 : disque de `cote` px sur fond noir.
+    """La Terre vue de loin comme le globe de MapLibre, centrée sur lon0, lat0 : disque de `cote` px, transparent autour
+    (le ciel étoilé de la page se voit), un peu assombri vers le bord comme le globe de MapLibre.
     Vue en perspective, caméra à `k` rayons du centre de la Terre : on voit un peu moins d'un hémisphère."""
     w = carte.width
-    px, res = carte.load(), Image.new("RGB", (cote, cote))
+    px, res = carte.load(), Image.new("RGBA", (cote, cote))
     out = res.load()
     l0, p0 = math.radians(lon0), math.radians(lat0)
     sp, cp = math.sin(p0), math.cos(p0)
@@ -114,14 +115,32 @@ def globe(carte, lon0, lat0, cote, k):
             lon = l0 + math.atan2(u * sc, r * cp * cc - v * sp * sc)
             x = int(((lon / (2 * math.pi) + 0.5) % 1) * w)
             y = int((0.5 - math.log(math.tan(math.pi / 4 + max(-1.484, min(1.484, lat)) / 2)) / (2 * math.pi)) * w)
-            out[i, j] = px[x, min(w - 1, max(0, y))]
+            ombre = 1 - 0.55 * r ** 8
+            rr, gg, bb = px[x, min(w - 1, max(0, y))]
+            out[i, j] = (int(rr * ombre), int(gg * ombre), int(bb * ombre), 255)
     return res
+
+
+def etoiles(largeur=1600, hauteur=1000, n=220, graine=7):
+    """Le ciel : des étoiles clairsemées, déterministes, en SVG léger (fond de .m-plan en CSS)."""
+    import random
+    al = random.Random(graine)
+    points = []
+    for _ in range(n):
+        x, y = al.uniform(0, largeur), al.uniform(0, hauteur)
+        r = al.choice((0.6, 0.8, 1.0, 1.3))
+        o = round(al.uniform(0.25, 0.9), 2)
+        points.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r}" opacity="{o}"/>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {largeur} {hauteur}"><g fill="#dfeaf2">'
+            + "".join(points) + "</g></svg>")
 
 
 def affiche():
     """globe-<côté>.webp (téléphone) et globe-ordi-960.webp : la première vue du globe de /fr/carte/ (centre et zooms de
-    carte-zones.js), image fixe montrée avant MapLibre. Calculée au double puis réduite : le bord du disque est lissé."""
-    carte = planisphere(SORTIE / "nuages.pmtiles", 3)
+    carte-zones.js), image fixe montrée avant MapLibre. Calculée au double puis réduite : le bord du disque est lissé.
+    Et etoiles.svg, le ciel derrière le globe."""
+    (SORTIE / "etoiles.svg").write_text(etoiles(), encoding="utf-8")
+    carte = planisphere(SORTIE / "terre.pmtiles", 4)
     for nom, (k, cotes) in AFFICHES.items():
         grande = globe(carte, -30, 27, 2 * max(cotes), k)
         for cote in cotes:
@@ -131,7 +150,7 @@ def affiche():
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["--affiche"]:  # l'image fixe seule, depuis nuages.pmtiles déjà construit
+    if sys.argv[1:] == ["--affiche"]:  # l'image fixe seule, depuis terre.pmtiles déjà construit
         affiche()
         sys.exit()
     with tempfile.TemporaryDirectory() as dossier:
