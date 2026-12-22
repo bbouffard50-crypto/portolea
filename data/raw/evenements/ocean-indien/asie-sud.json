@@ -1,0 +1,493 @@
+[
+ {
+  "nom": "Nyepi et parade des ogoh-ogoh",
+  "genre": "religieux",
+  "zone": "ID/region:Bali",
+  "lieux": [
+   "ocean-indien-guides/osm-id/pantai sanur",
+   "ocean-indien-guides/indonesie/Pelabuhan Benoa / Serangan"
+  ],
+  "ville": "Denpasar",
+  "lat": -8.656,
+  "lon": 115.2167,
+  "mois": [
+   3
+  ],
+  "quand": "Nyepi, nouvel an balinais, en mars ; la veille au soir, parade des ogoh-ogoh",
+  "prochaine": "2027-03-07/2027-03-08",
+  "texte": "La veille du nouvel an saka, les quartiers de Denpasar et de Sanur promènent au crépuscule leurs ogoh-ogoh, grandes effigies de démons en bambou et papier, avant de les brûler. Le lendemain, jour du silence : île à l'arrêt, aéroport fermé, rues et plages vides.",
+  "conseil": "Le jour de Nyepi, interdiction de sortir, de faire du bruit ou de la lumière, y compris à bord au port : rester au mouillage ou à quai, aucun mouvement de bateau ni d'avitaillement possible.",
+  "source": "Gouvernement de la province de Bali (Love Bali) ; date par le décret national des jours fériés 2027",
+  "url": "https://lovebali.baliprov.go.id/article/detail/1768353645163/bali-calendar-of-events-2026:-celebrating-culture,-creativity,-and-quality-tourism-throughout-the-year",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Bali Arts Festival (Pesta Kesenian Bali)",
+  "genre": "festival",
+  "zone": "ID/region:Bali",
+  "lieux": [
+   "ocean-indien-guides/osm-id/pantai sanur",
+   "ocean-indien-guides/indonesie/Pelabuhan Benoa / Serangan"
+  ],
+  "ville": "Denpasar",
+  "lat": -8.6627,
+  "lon": 115.2338,
+  "mois": [
+   6,
+   7
+  ],
+  "quand": "de la mi-juin à la mi-juillet, un mois",
+  "prochaine": "",
+  "texte": "Un mois de danse, gamelan, théâtre d'ombres et artisanat de toutes les régences de Bali au centre culturel Taman Werdhi Budaya de Denpasar, ouvert par un grand défilé en ville. Spectacles gratuits chaque soir, à dix minutes de Sanur.",
+  "conseil": "",
+  "source": "Gouvernement de la province de Bali (Love Bali)",
+  "url": "https://lovebali.baliprov.go.id/article/detail/1768353645163/bali-calendar-of-events-2026:-celebrating-culture,-creativity,-and-quality-tourism-throughout-the-year",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Bali Kite Festival (Denpasar Kite Festival)",
+  "genre": "culture",
+  "zone": "ID/region:Bali",
+  "lieux": [
+   "ocean-indien-guides/osm-id/pantai sanur",
+   "ocean-indien-guides/indonesie/Pelabuhan Benoa / Serangan"
+  ],
+  "ville": "Sanur (Padang Galak)",
+  "lat": -8.6555,
+  "lon": 115.274,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "un week-end de juillet ou d'août, à la saison des alizés",
+  "prochaine": "",
+  "texte": "Sur la plage de Padang Galak, au nord de Sanur, les villages rivalisent avec des cerfs-volants traditionnels de plusieurs mètres (bebean en forme de poisson, janggan à longue queue) portés par des équipes au son du gamelan.",
+  "conseil": "",
+  "source": "Gouvernement de la province de Bali (Love Bali)",
+  "url": "https://lovebali.baliprov.go.id/article/detail/1768353645163/bali-calendar-of-events-2026:-celebrating-culture,-creativity,-and-quality-tourism-throughout-the-year",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Sanur Village Festival",
+  "genre": "festival",
+  "zone": "ID/region:Bali",
+  "lieux": [
+   "ocean-indien-guides/osm-id/pantai sanur",
+   "ocean-indien-guides/indonesie/Pelabuhan Benoa / Serangan"
+  ],
+  "ville": "Sanur (Pantai Mertasari)",
+  "lat": -8.712,
+  "lon": 115.256,
+  "mois": [
+   10,
+   11
+  ],
+  "quand": "cinq jours en octobre ou novembre",
+  "prochaine": "",
+  "texte": "Fête de village organisée depuis 2006 par les habitants de Sanur sur la plage de Mertasari : concerts le soir, stands de cuisine balinaise, village d'artisans, compétitions de jukung et nettoyage de plage.",
+  "conseil": "",
+  "source": "Gouvernement de la province de Bali (Love Bali)",
+  "url": "https://lovebali.baliprov.go.id/article/detail/1768353645163/bali-calendar-of-events-2026:-celebrating-culture,-creativity,-and-quality-tourism-throughout-the-year",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Pemuteran Bay Festival",
+  "genre": "festival",
+  "zone": "ID/region:Bali",
+  "lieux": [
+   "ocean-indien-guides/osm-id/Menjangan - Pos 2",
+   "ocean-indien-guides/osm-id/Coral Garden",
+   "ocean-indien-guides/osm-id/Blue Corner",
+   "ocean-indien-guides/osm-id/Mangrove Point"
+  ],
+  "ville": "Pemuteran",
+  "lat": -8.1375,
+  "lon": 114.653,
+  "mois": [
+   11,
+   12
+  ],
+  "quand": "quelques jours en novembre ou décembre",
+  "prochaine": "",
+  "texte": "Le village de pêcheurs de Pemuteran, face au parc de Menjangan, célèbre sa baie et ses récifs restaurés : danses balinaises sur la plage, défilé des villages, nettoyage sous-marin et bénédiction des structures de corail artificiel.",
+  "conseil": "",
+  "source": "Gouvernement de la province de Bali (Love Bali)",
+  "url": "https://lovebali.baliprov.go.id/article/detail/1768353645163/bali-calendar-of-events-2026:-celebrating-culture,-creativity,-and-quality-tourism-throughout-the-year",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Nusa Penida Festival",
+  "genre": "festival",
+  "zone": "ID/region:Bali/ile:Nusa Penida",
+  "lieux": [
+   "ocean-indien-guides/indonesie/Teluk Toyapakeh"
+  ],
+  "ville": "Nusa Penida (Sampalan)",
+  "lat": -8.6775,
+  "lon": 115.5116,
+  "mois": [
+   10
+  ],
+  "quand": "trois jours en octobre",
+  "prochaine": "",
+  "texte": "Trois jours de défilés culturels, danses sacrées et rituels sur la côte nord de Nusa Penida, doublés d'actions de conservation : plantation de mangrove, restauration de corail et lâcher de tortues. Entrée libre, stands de cuisine locale.",
+  "conseil": "",
+  "source": "Ministère du Tourisme d'Indonésie (indonesia.travel) / office du tourisme de Klungkung",
+  "url": "https://www.indonesia.travel/gb/en/events/event-detail/nusa-penida-festival-2026",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festival Senggigi",
+  "genre": "festival",
+  "zone": "ID/region:Petites îles de la Sonde occidentales",
+  "lieux": [
+   "ocean-indien-guides/osm-id/Scally Wags Marina",
+   "ocean-indien-guides/indonesie/Medana Bay"
+  ],
+  "ville": "Senggigi",
+  "lat": -8.4929,
+  "lon": 116.0428,
+  "mois": [
+   6,
+   7,
+   8
+  ],
+  "quand": "de fin juin à fin août, série d'événements sur trois mois",
+  "prochaine": "",
+  "texte": "La régence de Lombok Ouest regroupe sous ce nom ses animations d'été sur la côte de Senggigi : carnaval culturel, soirées jazz sur la plage, compétition de jet-ski et combats rituels de presean au bâton de rotin.",
+  "conseil": "Compétition de jet-ski devant les plages de Senggigi certains jours : se tenir à l'écart de la zone balisée.",
+  "source": "RRI (radio publique indonésienne), d'après le gouvernement de la régence de Lombok Ouest",
+  "url": "https://rri.co.id/mataram/regional/2508211/festival-senggigi-jadi-agenda-besar-baru-lombok-barat-tarik-wisatawan",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Gili Festival (Rebo Bontong)",
+  "genre": "religieux",
+  "zone": "ID/region:Petites îles de la Sonde occidentales/ile:Lombok",
+  "lieux": [
+   "ocean-indien-guides/indonesie/Medana Bay",
+   "ocean-indien-guides/osm-id/Scally Wags Marina"
+  ],
+  "ville": "Îles Gili (Lombok Nord)",
+  "lat": -8.35,
+  "lon": 116.04,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "dernier mercredi du mois de Safar (calendrier musulman), en juillet ou août ces années-ci, trois jours",
+  "prochaine": "",
+  "texte": "Sur les Gili, la régence de Lombok Nord accompagne le rituel sasak du Rebo Bontong, bain collectif de purification en mer le dernier mercredi de Safar, de trois jours de spectacles, d'expositions et de stands. Les visiteurs peuvent se joindre au bain.",
+  "conseil": "",
+  "source": "Ministère du Tourisme d'Indonésie (indonesia.travel)",
+  "url": "https://www.indonesia.travel/gb-en/events/event-detail/gili-festival-2026",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festival Golo Koe (procession mariale en mer)",
+  "genre": "religieux",
+  "zone": "ID/region:Petites îles de la Sonde orientales/ile:Florès",
+  "lieux": [
+   "ocean-indien-guides/indonesie/Labuan Bajo"
+  ],
+  "ville": "Labuan Bajo",
+  "lat": -8.496,
+  "lon": 119.878,
+  "mois": [
+   8
+  ],
+  "quand": "la semaine du 15 août, six jours autour de l'Assomption",
+  "prochaine": "",
+  "texte": "Le diocèse de Labuan Bajo fête l'Assomption par une procession de la statue de Marie à bord d'un pinisi escorté de bateaux à travers la baie, puis un pèlerinage au sanctuaire de Golo Koe. Sur le front de mer : danses caci, carnaval des ethnies et marché manggarai.",
+  "conseil": "Le jour de la procession, la baie de Labuan Bajo est encombrée de pinisi et de bateaux de pèlerins ; le mouillage devant le front de mer est à éviter ou à surveiller.",
+  "source": "Ministère du Tourisme d'Indonésie (indonesia.travel)",
+  "url": "https://www.indonesia.travel/gb-en/events/event-detail/festival-golo-koe-2026/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Gandrung Sewu",
+  "genre": "culture",
+  "zone": "ID/region:Java oriental",
+  "lieux": [
+   "ocean-indien-guides/osm-id/Boom Marina"
+  ],
+  "ville": "Banyuwangi (Pantai Boom)",
+  "lat": -8.208,
+  "lon": 114.386,
+  "mois": [
+   10
+  ],
+  "quand": "un samedi de la seconde quinzaine d'octobre, précédé de deux jours d'animations",
+  "prochaine": "",
+  "texte": "Plus d'un millier de danseuses gandrung, la danse emblématique de Banyuwangi, évoluent ensemble sur le sable de la plage de Boom avec le détroit de Bali en toile de fond. Le spectacle a lieu sur la plage même qui borde la marina.",
+  "conseil": "La marina de Boom est au cœur du site : accès à terre et parking saturés le jour du spectacle, foule sur la plage dès l'après-midi.",
+  "source": "Ministère du Tourisme d'Indonésie (indonesia.travel) / Banyuwangi Attraction",
+  "url": "https://www.indonesia.travel/gb-en/events/event-detail/gandrung-sewu-2026/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Banyuwangi Ethno Carnival",
+  "genre": "carnaval",
+  "zone": "ID/region:Java oriental",
+  "lieux": [
+   "ocean-indien-guides/osm-id/Boom Marina"
+  ],
+  "ville": "Banyuwangi",
+  "lat": -8.2125,
+  "lon": 114.3745,
+  "mois": [
+   7
+  ],
+  "quand": "un week-end de la seconde quinzaine de juillet",
+  "prochaine": "",
+  "texte": "Défilé de costumes monumentaux inspirés des traditions osing et javanaises sur 2,5 km, du parc Blambangan à la résidence du régent, à quelques centaines de mètres de la marina de Boom. Un thème différent chaque année, porté surtout par les jeunes de la ville.",
+  "conseil": "",
+  "source": "Ministère du Tourisme d'Indonésie (indonesia.travel) / Banyuwangi Attraction",
+  "url": "https://www.indonesia.travel/gb-en/events/event-detail/banyuwangi-ethno-carnival-2026/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Navam Maha Perahera",
+  "genre": "religieux",
+  "zone": "LK",
+  "lieux": [
+   "ocean-indien-guides/sri-lanka/Colombo",
+   "ocean-indien-guides/osm-lk/Dickowita Fishery Harbour"
+  ],
+  "ville": "Colombo",
+  "lat": 6.9165,
+  "lon": 79.8565,
+  "mois": [
+   2
+  ],
+  "quand": "deux soirs autour de la pleine lune de février (Navam poya)",
+  "prochaine": "2027-02-19/2027-02-20",
+  "texte": "Depuis 1979, le temple Gangaramaya fait tourner autour du lac Beira, deux soirs de suite, une procession de dizaines d'éléphants parés, de danseurs kandyens, de tambours et de porteurs de torches, à un mille du port de Colombo.",
+  "conseil": "",
+  "source": "Temple Gangaramaya",
+  "url": "https://gangaramaya.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Galle Literary Festival",
+  "genre": "festival",
+  "zone": "LK",
+  "lieux": [
+   "ocean-indien-guides/sri-lanka/Galle Harbour"
+  ],
+  "ville": "Galle (fort)",
+  "lat": 6.027,
+  "lon": 80.217,
+  "mois": [
+   1,
+   2,
+   3
+  ],
+  "quand": "cinq jours entre fin janvier et fin mars selon les années",
+  "prochaine": "2027-03-17/2027-03-21",
+  "texte": "Cinq jours de rencontres avec des auteurs sri-lankais et internationaux, lectures, débats et soirées dans les remparts, les cours et les villas du fort hollandais de Galle, juste au-dessus du mouillage.",
+  "conseil": "Hôtels et maisons d'hôtes du fort très demandés cette semaine-là.",
+  "source": "Galle Literary Festival",
+  "url": "https://www.galleliteraryfestival.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fête du temple de Nallur (Nallur Kandaswamy Kovil Festival)",
+  "genre": "religieux",
+  "zone": "LK/region:Province du Nord",
+  "lieux": [
+   "ocean-indien-guides/osm-lk/kangesanthurai international harbour"
+  ],
+  "ville": "Jaffna (Nallur)",
+  "lat": 9.6745,
+  "lon": 80.029,
+  "mois": [
+   7,
+   8,
+   9
+  ],
+  "quand": "25 jours entre fin juillet et mi-septembre, selon le calendrier tamoul ; jours forts : le char (ther) et le bain rituel de clôture",
+  "prochaine": "",
+  "texte": "Vingt-cinq jours de fête pour Murugan au grand temple de Nallur, à Jaffna : processions quotidiennes, porteurs de kavadi, pèlerins qui roulent au sol et, pour finir, le grand char tiré par la foule puis le bain rituel. Des milliers de fidèles chaque jour.",
+  "conseil": "Jaffna est à une vingtaine de kilomètres du port de Kankesanthurai : hébergements et transports saturés pendant les derniers jours de la fête.",
+  "source": "Time Out Sri Lanka (presse)",
+  "url": "https://www.timeout.com/sri-lanka/things-to-do/nallur-kandaswamy-kovil-festival",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Phuket King's Cup Regatta",
+  "genre": "regate",
+  "zone": "TH/region:Phuket",
+  "lieux": [
+   "ocean-indien-guides/osm-th/Chalong Marina"
+  ],
+  "ville": "Kata Beach",
+  "lat": 7.8205,
+  "lon": 98.2975,
+  "mois": [
+   11,
+   12
+  ],
+  "quand": "une semaine entre fin novembre et la mi-décembre, autour de l'anniversaire du roi (5 décembre)",
+  "prochaine": "",
+  "texte": "Créée en 1987, la grande régate d'Asie du Sud-Est : une semaine de courses pour quillards, multicoques et dériveurs au large de Kata et Karon, remise des prix royale et fêtes chaque soir sur la plage de Kata. Près de 150 bateaux et un millier d'équipiers les dernières années.",
+  "conseil": "Zones de course entre Kata, Karon et les îles au sud de Phuket pendant la semaine ; la baie de Kata sert de mouillage aux concurrents, qui remplissent aussi Chalong.",
+  "source": "Phuket King's Cup Regatta Organizing Committee",
+  "url": "https://kingscup.com/wp-content/uploads/2025/11/PKCR-Agenda-2025-EN-2.pdf",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festival végétarien de Phuket (Jia Chai)",
+  "genre": "religieux",
+  "zone": "TH/region:Phuket",
+  "lieux": [
+   "ocean-indien-guides/osm-th/Chalong Marina",
+   "ocean-indien-guides/osm-th/Royal Phuket Marina"
+  ],
+  "ville": "Phuket Town",
+  "lat": 7.8836,
+  "lon": 98.3856,
+  "mois": [
+   9,
+   10
+  ],
+  "quand": "neuf jours à partir du premier jour du neuvième mois lunaire chinois, fin septembre ou en octobre",
+  "prochaine": "",
+  "texte": "Neuf jours de jeûne et de rites taoïstes des Phukétois d'origine hokkien : processions des sanctuaires (Jui Tui, Bang Niao, Kathu…) dans Phuket Town avec médiums en transe, pétards par milliers, marche sur les braises et stands de cuisine végétarienne aux fanions jaunes.",
+  "conseil": "Rues de Phuket Town fermées au passage des processions, très tôt le matin ; les pétards font un vacarme continu dans toute la ville pendant neuf jours.",
+  "source": "Phuket Vegetarian Festival (site indépendant YutPhuket)",
+  "url": "https://www.phuketvegetarian.com/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Thailand International Boat Show",
+  "genre": "festival",
+  "zone": "TH/region:Phuket",
+  "lieux": [
+   "ocean-indien-guides/osm-th/Yacht Haven Marina",
+   "ocean-indien-guides/osm-th/Ao Po Grand Marina"
+  ],
+  "ville": "Phuket Yacht Haven (Mai Khao)",
+  "lat": 8.1709,
+  "lon": 98.3404,
+  "mois": [
+   1
+  ],
+  "quand": "quatre jours à la mi-janvier",
+  "prochaine": "2027-01-14/2027-01-17",
+  "texte": "Salon nautique à flot sur les pontons de la marina de Yacht Haven, au nord de Phuket : yachts et catamarans de croisière à visiter, équipementiers, chantiers et sociétés de charter de la région, soirées sur les quais.",
+  "conseil": "Marina de Yacht Haven occupée par les exposants la semaine du salon : prévenir avant d'arriver.",
+  "source": "Thailand International Boat Show",
+  "url": "https://www.thailandinternationalboatshow.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Royal Langkawi International Regatta",
+  "genre": "regate",
+  "zone": "MY/ile:Langkawi",
+  "lieux": [
+   "ocean-indien-guides/osm-my/Rebak Marina"
+  ],
+  "ville": "Kuah (Royal Langkawi Yacht Club)",
+  "lat": 6.305,
+  "lon": 99.85,
+  "mois": [
+   1
+  ],
+  "quand": "une semaine à la mi-janvier",
+  "prochaine": "2027-01-18/2027-01-23",
+  "texte": "Depuis 2003, le Royal Langkawi Yacht Club de Kuah ouvre la saison asiatique avec une semaine de courses pour une cinquantaine de voiliers de course et de croisière, dans les eaux abritées de l'archipel, et des soirées au club chaque jour.",
+  "conseil": "Zones de course dans les eaux de Kuah et du sud de l'archipel pendant la semaine.",
+  "source": "Royal Langkawi International Regatta (Royal Langkawi Yacht Club)",
+  "url": "https://langkawiregatta.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "LIMA – Langkawi International Maritime and Aerospace Exhibition",
+  "genre": "culture",
+  "zone": "MY/ile:Langkawi",
+  "lieux": [
+   "ocean-indien-guides/osm-my/Rebak Marina",
+   "ocean-indien-guides/osm-my/Telaga Harbor"
+  ],
+  "ville": "Langkawi (Padang Matsirat et Porto Malai)",
+  "lat": 6.33,
+  "lon": 99.733,
+  "mois": [
+   4,
+   5
+  ],
+  "quand": "cinq jours en avril ou mai des années impaires",
+  "prochaine": "2027-04-20/2027-04-24",
+  "texte": "Tous les deux ans, le salon de défense maritime et aéronautique de Malaisie : démonstrations aériennes au-dessus de la côte ouest, navires de guerre à quai et en démonstration à Porto Malai, des centaines d'exposants et plusieurs centaines de milliers de visiteurs.",
+  "conseil": "Marinas de Rebak et Telaga et hôtels très demandés cette semaine-là : réserver à l'avance ; navires de guerre et démonstrations devant Porto Malai.",
+  "source": "New Straits Times (presse), d'après le ministère malaisien de la Défense",
+  "url": "https://www.nst.com.my/news/nation/2026/12/1589845/lima-2027-remain-langkawi-scheduled-watch",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Fête de l'Indépendance des Maldives",
+  "genre": "fete_nationale",
+  "zone": "MV/archipel:Atoll de Malé Nord",
+  "lieux": [
+   "ocean-indien-guides/maldives/Malé / Hulhumalé"
+  ],
+  "ville": "Malé (Republic Square)",
+  "lat": 4.177,
+  "lon": 73.51,
+  "mois": [
+   7
+  ],
+  "quand": "le 26 juillet",
+  "prochaine": "",
+  "texte": "Le 26 juillet, les Maldives célèbrent la fin du protectorat britannique de 1965 : lever du drapeau à l'aube sur la place de la République de Malé, défilé militaire et des cadets, soirée culturelle, chars défilant dans Malé puis à Hulhumalé, feu d'artifice.",
+  "conseil": "Feu d'artifice tiré à Malé en fin de soirée, visible du plan d'eau ; administrations fermées ce jour-là.",
+  "source": "Bureau du Président de la République des Maldives",
+  "url": "https://presidency.gov.mv/Press/Article/37058",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Bodu Eid (Aïd el-Kébir) – Malé et Hulhumalé",
+  "genre": "religieux",
+  "zone": "MV/archipel:Atoll de Malé Nord",
+  "lieux": [
+   "ocean-indien-guides/maldives/Malé / Hulhumalé"
+  ],
+  "ville": "Malé et Hulhumalé",
+  "lat": 4.1985,
+  "lon": 73.5385,
+  "mois": [
+   5,
+   6
+  ],
+  "quand": "Aïd el-Adha (Bodu Eid), en mai ou juin selon le calendrier lunaire, plusieurs jours",
+  "prochaine": "",
+  "texte": "Pour le grand Aïd, la capitale se vide vers les îles natales, mais Malé, Hulhumalé et Villimalé gardent prière à l'aube, repas partagés, batailles d'eau colorée (fenkulhi) le premier jour, tambours bodu beru et parades de maali, personnages enduits de charbon.",
+  "conseil": "Administrations, douane et beaucoup de commerces fermés plusieurs jours ; prévoir les formalités et l'avitaillement avant.",
+  "source": "Visit Maldives (Maldives Marketing & PR Corporation)",
+  "url": "https://visitmaldives.com/en/experience/eid-al-adha-or-bodu-eid-as-we-know-it",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Bodu Eid (Aïd el-Kébir) – Addu (Hithadhoo, Feydhoo, Maradhoo)",
+  "genre": "religieux",
+  "zone": "MV/archipel:Atoll d'Addu",
+  "lieux": [
+   "ocean-indien-guides/maldives/Gan"
+  ],
+  "ville": "Addu (Hithadhoo, Feydhoo, Maradhoo)",
+  "lat": -0.69,
+  "lon": 73.13,
+  "mois": [
+   5,
+   6
+  ],
+  "quand": "Aïd el-Adha (Bodu Eid), en mai ou juin selon le calendrier lunaire, plusieurs jours",
+  "prochaine": "",
+  "texte": "Les îles reliées d'Addu, la deuxième agglomération du pays, fêtent le grand Aïd sur plusieurs jours : prière à l'aube, repas de famille servis dans les grands plats laqués, jeux d'eau, soirées de bodu beru et parade des maali enduits de charbon le long de la chaussée.",
+  "conseil": "",
+  "source": "Visit Maldives (Maldives Marketing & PR Corporation)",
+  "url": "https://visitmaldives.com/en/experience/eid-al-adha-or-bodu-eid-as-we-know-it",
+  "confiance": "moyenne"
+ }
+]

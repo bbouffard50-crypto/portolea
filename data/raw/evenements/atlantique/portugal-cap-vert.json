@@ -1,0 +1,917 @@
+[
+ {
+  "nom": "Festa do Vinho da Madeira",
+  "genre": "gastronomie",
+  "zone": "PT/region:Madère",
+  "lieux": [
+   "atlantique-guides/madere/Funchal",
+   "atlantique-guides/osm-pt/Marina de Santa Cruz",
+   "atlantique-guides/osm-pt/Porto de Recreio Santa Cruz",
+   "atlantique-guides/osm-pt/Marina de Machico"
+  ],
+  "ville": "Funchal",
+  "lat": 32.6478,
+  "lon": -16.9095,
+  "mois": [
+   8,
+   9
+  ],
+  "quand": "de la fin août à la mi-septembre, trois semaines",
+  "prochaine": "2027-08-22/2027-09-12",
+  "texte": "Trois semaines autour des vendanges : un salon du vin de Madère installé sur la Praça do Povo, face à la mer, des dégustations animées par des groupes régionaux, des concerts dans les chais et des journées de cueillette dans les vignobles de l'île.",
+  "conseil": "",
+  "source": "Visit Madeira (Direção Regional do Turismo)",
+  "url": "https://visitmadeira.com/en/whats-on/events/wine-festival/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festa da Flor",
+  "genre": "festival",
+  "zone": "PT/region:Madère",
+  "lieux": [
+   "atlantique-guides/madere/Funchal",
+   "atlantique-guides/osm-pt/Marina de Santa Cruz",
+   "atlantique-guides/osm-pt/Porto de Recreio Santa Cruz",
+   "atlantique-guides/osm-pt/Marina de Machico"
+  ],
+  "ville": "Funchal",
+  "lat": 32.6485,
+  "lon": -16.911,
+  "mois": [
+   4,
+   5
+  ],
+  "quand": "de la fin avril à la fin mai, deux cortèges fleuris début et mi-mai",
+  "prochaine": "2027-04-29/2027-05-30",
+  "texte": "Un mois de fête du printemps dans le centre de Funchal : deux cortèges de chars fleuris en ville, le Mur de l'espoir où les enfants déposent une fleur un samedi matin sur l'Avenida Arriaga, marché aux fleurs et concerts.",
+  "conseil": "",
+  "source": "Visit Madeira (Direção Regional do Turismo)",
+  "url": "https://visitmadeira.com/en/whats-on/events/flower-festival/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Carnaval da Madeira",
+  "genre": "carnaval",
+  "zone": "PT/region:Madère",
+  "lieux": [
+   "atlantique-guides/madere/Funchal",
+   "atlantique-guides/osm-pt/Marina de Santa Cruz",
+   "atlantique-guides/osm-pt/Porto de Recreio Santa Cruz",
+   "atlantique-guides/osm-pt/Marina de Machico"
+  ],
+  "ville": "Funchal",
+  "lat": 32.6478,
+  "lon": -16.9095,
+  "mois": [
+   2,
+   3
+  ],
+  "quand": "la semaine des jours gras, grand cortège le vendredi et le samedi, cortège Trapalhão le mardi",
+  "prochaine": "2027-02-03/2027-02-14",
+  "texte": "Douze jours de carnaval dans le centre de Funchal : carnaval des enfants sur l'Avenida Arriaga le jeudi, grand cortège allégorique sur deux soirs en fin de semaine, puis le cortège burlesque Trapalhão le mardi gras où tout le monde défile.",
+  "conseil": "",
+  "source": "Visit Madeira (Direção Regional do Turismo)",
+  "url": "https://visitmadeira.com/en/whats-on/events/carnival/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festival do Atlântico — feux d'artifice de la baie de Funchal",
+  "genre": "culture",
+  "zone": "PT/region:Madère",
+  "lieux": [
+   "atlantique-guides/madere/Funchal",
+   "atlantique-guides/osm-pt/Marina de Santa Cruz",
+   "atlantique-guides/osm-pt/Porto de Recreio Santa Cruz",
+   "atlantique-guides/osm-pt/Marina de Machico"
+  ],
+  "ville": "Funchal",
+  "lat": 32.644,
+  "lon": -16.908,
+  "mois": [
+   6
+  ],
+  "quand": "tous les samedis soir de juin, spectacle de clôture le 26 juin",
+  "prochaine": "2027-06-04/2027-06-27",
+  "texte": "Concours international de feux d'artifice pyromusicaux tirés sur la baie de Funchal les trois premiers samedis de juin, une vingtaine de minutes chacun, suivi d'un spectacle de clôture ; en parallèle, nuits de musique et d'artifices à la forteresse du Pico.",
+  "conseil": "Les tirs se font depuis la baie : un bateau au mouillage ou sur un ponton extérieur de la marina de Funchal a la meilleure place, mais la rade est encombrée ces soirs-là.",
+  "source": "Visit Madeira (Direção Regional do Turismo)",
+  "url": "https://visitmadeira.com/en/whats-on/events/atlantic-festival/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festival do Atlântico — spectacle pyromusical de Porto Santo",
+  "genre": "culture",
+  "zone": "PT/region:Madère",
+  "lieux": [
+   "atlantique-guides/osm-pt/Porto Santo"
+  ],
+  "ville": "Vila Baleira",
+  "lat": 33.058,
+  "lon": -16.338,
+  "mois": [
+   6
+  ],
+  "quand": "un soir de la seconde quinzaine de juin",
+  "prochaine": "2027-06-23/2027-06-23",
+  "texte": "Le festival de l'Atlantique fait une étape à Porto Santo : un spectacle pyromusical tiré à côté de la jetée de Vila Baleira, face à la grande plage, en ouverture ou en clôture de la série de feux de Funchal.",
+  "conseil": "Le feu est tiré près de la jetée : visible depuis la marina et depuis le mouillage devant la plage.",
+  "source": "Visit Madeira (Direção Regional do Turismo)",
+  "url": "https://visitmadeira.com/en/whats-on/events/atlantic-festival/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festas de Natal e Fim de Ano — feu d'artifice du Nouvel An",
+  "genre": "culture",
+  "zone": "PT/region:Madère",
+  "lieux": [
+   "atlantique-guides/madere/Funchal",
+   "atlantique-guides/osm-pt/Marina de Santa Cruz",
+   "atlantique-guides/osm-pt/Porto de Recreio Santa Cruz",
+   "atlantique-guides/osm-pt/Marina de Machico"
+  ],
+  "ville": "Funchal",
+  "lat": 32.645,
+  "lon": -16.91,
+  "mois": [
+   12,
+   1
+  ],
+  "quand": "du 1er décembre aux Rois, feu d'artifice la nuit du 31 décembre, Nuit du marché le 23 décembre",
+  "prochaine": "2026-12-01/2027-01-10",
+  "texte": "Six semaines de fêtes à Funchal : illuminations, marché de Noël, village ethnographique et Nuit du marché le 23 décembre, puis le grand feu d'artifice de la Saint-Sylvestre tiré depuis l'amphithéâtre de la baie, inscrit au Guinness en 2006.",
+  "conseil": "La baie se remplit de paquebots et de voiliers au mouillage pour la nuit du 31 ; la marina affiche complet longtemps à l'avance.",
+  "source": "Visit Madeira (Direção Regional do Turismo)",
+  "url": "https://visitmadeira.com/en/whats-on/events/christmas-and-new-year-festivities/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festival Colombo",
+  "genre": "culture",
+  "zone": "PT/region:Madère",
+  "lieux": [
+   "atlantique-guides/osm-pt/Porto Santo"
+  ],
+  "ville": "Vila Baleira",
+  "lat": 33.059,
+  "lon": -16.337,
+  "mois": [
+   9
+  ],
+  "quand": "quatre jours fin septembre",
+  "prochaine": "2027-09-23/2027-09-26",
+  "texte": "Vila Baleira revit le séjour de Christophe Colomb sur l'île : marché du XVIe siècle, théâtre de rue et concerts dans les principaux sites de Porto Santo pendant quatre jours de fin septembre.",
+  "conseil": "",
+  "source": "Visit Madeira (Direção Regional do Turismo)",
+  "url": "https://visitmadeira.com/en/whats-on/events/columbus-festival/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Sanjoaninas",
+  "genre": "festival",
+  "zone": "PT/region:Açores/ile:Terceira",
+  "lieux": [
+   "atlantique-guides/acores/Angra do Heroísmo",
+   "atlantique-guides/acores/Praia da Vitória"
+  ],
+  "ville": "Angra do Heroísmo",
+  "lat": 38.655,
+  "lon": -27.22,
+  "mois": [
+   6
+  ],
+  "quand": "une dizaine de jours autour du 24 juin",
+  "prochaine": "",
+  "texte": "Les plus grandes fêtes des Açores occupent le centre d'Angra pendant dix jours : cortèges thématiques, marchas populaires dans la nuit du 23 juin, touradas à corda dans les rues, scènes de concerts, tascas et foire de la Saint-Jean.",
+  "conseil": "Le centre-ville et le front de mer sont bondés et la marina d'Angra très demandée cette semaine-là.",
+  "source": "Sanjoaninas (Câmara Municipal de Angra do Heroísmo)",
+  "url": "https://www.sanjoaninas.pt/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festas da Praia",
+  "genre": "festival",
+  "zone": "PT/region:Açores/ile:Terceira",
+  "lieux": [
+   "atlantique-guides/acores/Praia da Vitória",
+   "atlantique-guides/acores/Angra do Heroísmo"
+  ],
+  "ville": "Praia da Vitória",
+  "lat": 38.73,
+  "lon": -27.06,
+  "mois": [
+   8
+  ],
+  "quand": "une dizaine de jours dans la première quinzaine d'août",
+  "prochaine": "",
+  "texte": "Dix jours de fête d'été à Praia da Vitória : grande scène de concerts, scène de la marina, foire gastronomique, tourada en arène et touradas à corda jusque sur le sable de la plage, feu d'artifice de clôture à minuit.",
+  "conseil": "La scène principale est installée près de la marina : nuits bruyantes à quai, et un lâcher de taureaux a lieu sur la plage le dernier jour.",
+  "source": "Câmara Municipal da Praia da Vitória",
+  "url": "https://www.cmpv.pt/index.php?op=noticias&id=4433",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Semana do Mar",
+  "genre": "festival",
+  "zone": "PT/region:Açores/ile:Faial",
+  "lieux": [
+   "atlantique-guides/acores/Horta",
+   "atlantique-guides/osm-pt/Exterior Norte",
+   "atlantique-guides/osm-pt/Porto do Alcaide",
+   "atlantique-guides/osm-pt/Fundeadouro da Feteira",
+   "atlantique-guides/osm-pt/Porto de Castelo Branco",
+   "atlantique-guides/acores/Madalena"
+  ],
+  "ville": "Horta",
+  "lat": 38.532,
+  "lon": -28.625,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "une dizaine de jours début août",
+  "prochaine": "",
+  "texte": "Née en 1975 pour accueillir une course de voile transatlantique, la Semaine de la mer est la grande fête nautique des Açores : régates de voile, courses de baleinières, canoë et natation dans la baie de Horta, concerts sur le front de mer, procession maritime et cortège ethnographique.",
+  "conseil": "La marina de Horta est saturée et des zones de régate sont établies dans la baie ; arriver avant l'ouverture ou prévoir le mouillage.",
+  "source": "Wikipédia (Semana do Mar)",
+  "url": "https://pt.wikipedia.org/wiki/Semana_do_Mar",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Semana dos Baleeiros",
+  "genre": "fete_patronale",
+  "zone": "PT/region:Açores/ile:Pico",
+  "lieux": [
+   "atlantique-guides/acores/Lajes do Pico",
+   "atlantique-guides/osm-pt/Baía de Canas"
+  ],
+  "ville": "Lajes do Pico",
+  "lat": 38.395,
+  "lon": -28.253,
+  "mois": [
+   8
+  ],
+  "quand": "la dernière semaine d'août",
+  "prochaine": "",
+  "texte": "La semaine des baleiniers rend hommage aux anciens chasseurs de cachalots de Lajes do Pico : procession dans le village, régates de baleinières à voile et à l'aviron dans la baie, concerts de philharmoniques et bals de chamarrita.",
+  "conseil": "Le petit port de Lajes est encombré par les baleinières en course ; se renseigner à la capitainerie avant d'entrer.",
+  "source": "Câmara Municipal das Lajes do Pico",
+  "url": "https://cm-lajesdopico.pt/menu/303/festividades",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festa de Nossa Senhora dos Milagres",
+  "genre": "fete_patronale",
+  "zone": "PT/region:Açores/ile:Corvo",
+  "lieux": [
+   "atlantique-guides/acores/Corvo"
+  ],
+  "ville": "Vila do Corvo",
+  "lat": 39.6718,
+  "lon": -31.112,
+  "mois": [
+   8
+  ],
+  "quand": "le 15 août",
+  "prochaine": "2027-08-15/2027-08-15",
+  "texte": "La fête de la patronne de l'île rassemble à Vila do Corvo les habitants, les émigrés et des visiteurs des autres îles : messes et procession autour de l'église, musique et danses traditionnelles, dans la plus petite commune du Portugal.",
+  "conseil": "Les liaisons maritimes depuis Flores sont très demandées ce jour-là ; le mouillage de Corvo reste exposé.",
+  "source": "Câmara Municipal do Corvo",
+  "url": "https://cm-corvo.pt/a-ilha/artesanato-cultura/festividades-tradicoes/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Semana Cultural das Velas",
+  "genre": "festival",
+  "zone": "PT/region:Açores/ile:São Jorge",
+  "lieux": [
+   "atlantique-guides/acores/Velas"
+  ],
+  "ville": "Velas",
+  "lat": 38.681,
+  "lon": -28.206,
+  "mois": [
+   7
+  ],
+  "quand": "quatre jours début juillet",
+  "prochaine": "",
+  "texte": "Premier grand festival d'été du Triangle (São Jorge, Pico, Faial), la Semaine culturelle de Velas tient sa.",
+  "conseil": "",
+  "source": "Câmara Municipal de Velas",
+  "url": "https://cmvelas.pt/?s=semana+cultural",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festas de São João da Vila",
+  "genre": "festival",
+  "zone": "PT/region:Açores/ile:São Miguel",
+  "lieux": [
+   "atlantique-guides/acores/Vila Franca do Campo"
+  ],
+  "ville": "Vila Franca do Campo",
+  "lat": 37.715,
+  "lon": -25.432,
+  "mois": [
+   6
+  ],
+  "quand": "tout le mois de juin, marchas populaires les 23 et 24 juin",
+  "prochaine": "",
+  "texte": "Un mois de festivités pour la fête municipale de Vila Franca do Campo : seize marchas populaires et plus de mille défilants les soirs des 23 et 24 juin, concerts sur le Largo Bento de Góis, régate de voile de la Saint-Jean et course de kayak depuis la marina.",
+  "conseil": "La marina da Vila accueille la régate et une journée portes ouvertes des baleinières le week-end précédant la Saint-Jean.",
+  "source": "Câmara Municipal de Vila Franca do Campo",
+  "url": "https://cmvfc.pt/camara-municipal-de-vila-franca-do-campo-apresenta-programa-dos-festejos-do-feriado-municipal-sao-joao-da-vila-2026/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "AZAB — Azores and Back",
+  "genre": "course_au_large",
+  "zone": "PT/region:Açores/ile:São Miguel",
+  "lieux": [
+   "atlantique-guides/acores/Ponta Delgada"
+  ],
+  "ville": "Ponta Delgada",
+  "lat": 37.74,
+  "lon": -25.664,
+  "mois": [
+   6
+  ],
+  "quand": "mi-juin, tous les quatre ans",
+  "prochaine": "",
+  "texte": "Course en solitaire et en double créée en 1975 par le Royal Cornwall Yacht Club : départ de Falmouth début juin, arrivée et escale à Ponta Delgada avant le retour vers la Cornouaille.",
+  "conseil": "Les concurrents occupent une partie des pontons de la marina de Ponta Delgada pendant l'escale, en pleine saison des transatlantiques.",
+  "source": "Royal Cornwall Yacht Club (AZAB)",
+  "url": "https://azab.co.uk/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festival Maré de Agosto",
+  "genre": "festival",
+  "zone": "PT/region:Açores/ile:Santa Maria",
+  "lieux": [
+   "atlantique-guides/acores/Vila do Porto"
+  ],
+  "ville": "Praia Formosa",
+  "lat": 36.956,
+  "lon": -25.092,
+  "mois": [
+   8
+  ],
+  "quand": "la troisième semaine d'août, quatre jours",
+  "prochaine": "",
+  "texte": "Festival de musiques du monde organisé depuis le milieu des années 1980 par une association de Santa Maria sur la plage de Praia Formosa : quatre soirées de concerts les pieds dans le sable, à quelques kilomètres de Vila do Porto.",
+  "conseil": "",
+  "source": "A.C.M.A. — Festival Maré de Agosto",
+  "url": "https://www.maredeagosto.com/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festas de Lisboa — Santo António",
+  "genre": "festival",
+  "zone": "PT/region:Lisbonne",
+  "lieux": [
+   "atlantique-guides/osm-pt/Doca de Alcântara",
+   "atlantique-guides/osm-pt/Doca de Santo Amaro",
+   "atlantique-guides/osm-pt/Doca de Belém",
+   "atlantique-guides/osm-pt/Doca do Bom Sucesso",
+   "atlantique-guides/portugal/Parque das Nações",
+   "atlantique-guides/osm-pt/Estação Náutica “Baía do Seixal”"
+  ],
+  "ville": "Lisbonne",
+  "lat": 38.711,
+  "lon": -9.13,
+  "mois": [
+   6
+  ],
+  "quand": "tout le mois de juin, marchas populaires le soir du 12 juin et Saint-Antoine le 13 juin",
+  "prochaine": "",
+  "texte": "Le mois des saints populaires à Lisbonne : arraiais de quartier avec sardines grillées et basilic dans l'Alfama, la Graça et la Bica, défilé des marchas populaires sur l'Avenida da Liberdade le soir du 12 juin, mariages de Saint-Antoine et concerts gratuits.",
+  "conseil": "",
+  "source": "EGEAC — Lisboa Cultura",
+  "url": "https://egeac.pt/festas/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Passagem de Ano no Seixal",
+  "genre": "culture",
+  "zone": "PT/region:Lisbonne",
+  "lieux": [
+   "atlantique-guides/osm-pt/Estação Náutica “Baía do Seixal”",
+   "atlantique-guides/osm-pt/Doca de Alcântara",
+   "atlantique-guides/osm-pt/Doca de Santo Amaro"
+  ],
+  "ville": "Amora",
+  "lat": 38.629,
+  "lon": -9.118,
+  "mois": [
+   12
+  ],
+  "quand": "la nuit du 31 décembre",
+  "prochaine": "2026-12-31/2026-12-31",
+  "texte": "Le réveillon municipal du Seixal se tient sur le front de rivière d'Amora : concert à partir de 22 h, feu d'artifice tiré à minuit au-dessus de la baie du Seixal, puis DJ jusque tard dans la nuit, entrée libre.",
+  "conseil": "Le feu est tiré sur la baie : il se voit directement depuis les pontons de l'Estação Náutica.",
+  "source": "Câmara Municipal do Seixal",
+  "url": "https://www.cm-seixal.pt/evento/passagem-de-ano-no-seixal-1",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fim de Ano Azul — réveillon de Setúbal",
+  "genre": "culture",
+  "zone": "PT/region:Lisbonne",
+  "lieux": [
+   "atlantique-guides/osm-pt/Doca de Recreio das Fontaínhas"
+  ],
+  "ville": "Setúbal",
+  "lat": 38.5215,
+  "lon": -8.888,
+  "mois": [
+   12,
+   1
+  ],
+  "quand": "la nuit du 31 décembre",
+  "prochaine": "2026-12-31/2027-01-01",
+  "texte": "Le réveillon de Setúbal se passe sur la Doca dos Pescadores, de 22 h à 3 h : concert d'un groupe pop, feu d'artifice tiré sur le Sado à minuit, puis DJ jusqu'au petit matin ; entrée libre.",
+  "conseil": "Le feu est tiré sur le Sado, juste à côté de la Doca de Recreio ; circulation et stationnement restreints autour du port cette nuit-là.",
+  "source": "Câmara Municipal de Setúbal",
+  "url": "https://www.mun-setubal.pt/fim-ano-azul/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festa do Colete Encarnado",
+  "genre": "festival",
+  "zone": "PT/region:Lisbonne",
+  "lieux": [
+   "atlantique-guides/osm-pt/Porto da Palha"
+  ],
+  "ville": "Vila Franca de Xira",
+  "lat": 38.953,
+  "lon": -8.989,
+  "mois": [
+   7
+  ],
+  "quand": "le premier week-end de juillet, du vendredi au dimanche",
+  "prochaine": "",
+  "texte": "Trois jours de fête du gilet rouge des campinos à Vila Franca de Xira, sur la rive du Tage : lâchers de taureaux dans les rues, défilé des gardians à cheval, corridas, tascas et bals attirent des milliers de visiteurs chaque début juillet.",
+  "conseil": "",
+  "source": "Câmara Municipal de Vila Franca de Xira",
+  "url": "https://coleteencarnado.cm-vfxira.pt/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Cascais Winter Series",
+  "genre": "regate",
+  "zone": "PT/region:Lisbonne",
+  "lieux": [
+   "atlantique-guides/portugal/Cascais"
+  ],
+  "ville": "Cascais",
+  "lat": 38.6915,
+  "lon": -9.418,
+  "mois": [
+   11,
+   12,
+   1,
+   2,
+   3
+  ],
+  "quand": "un week-end par mois de novembre à mars",
+  "prochaine": "2027-01-30/2027-03-06",
+  "texte": "Séries d'hiver du Clube Naval de Cascais pour les quillards de sport (Dragon, J70, SB20, Finn) : une manche par mois sur la baie de Cascais entre novembre et mars, avec des équipages venus de toute l'Europe profiter de l'hiver doux.",
+  "conseil": "Les parcours sont mouillés dans la baie, juste devant la marina : éviter la zone de course le samedi et le dimanche de régate.",
+  "source": "Clube Naval de Cascais",
+  "url": "https://www.cncascais.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "The Ocean Race — escale de Cascais",
+  "genre": "course_au_large",
+  "zone": "PT/region:Lisbonne",
+  "lieux": [
+   "atlantique-guides/portugal/Cascais"
+  ],
+  "ville": "Cascais",
+  "lat": 38.692,
+  "lon": -9.419,
+  "mois": [
+   5,
+   6
+  ],
+  "quand": "fin mai – début juin, douze jours d'escale",
+  "prochaine": "2027-05-26/2027-06-06",
+  "texte": "Cascais redevient ville-étape du tour du monde en équipage The Ocean Race en 2027, après avoir accueilli le départ de The Ocean Race Europe en 2021 : les IMOCA et leurs équipes font escale douze jours dans la baie avant de repartir.",
+  "conseil": "Prévoir une marina de Cascais largement réservée au village de course et des zones réglementées dans la baie le jour du départ.",
+  "source": "Visit Cascais (Câmara Municipal de Cascais)",
+  "url": "https://www.visitcascais.com/en/events/the-ocean-race-2027",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festas do Mar",
+  "genre": "festival",
+  "zone": "PT/region:Lisbonne",
+  "lieux": [
+   "atlantique-guides/portugal/Cascais"
+  ],
+  "ville": "Cascais",
+  "lat": 38.696,
+  "lon": -9.421,
+  "mois": [
+   8
+  ],
+  "quand": "les dix derniers jours d'août",
+  "prochaine": "",
+  "texte": "Dix soirs de concerts gratuits sur la baie de Cascais avec les grands noms de la scène portugaise et lusophone, une seconde scène à la Cidadela, des stands entre le jardin Visconde da Luz et le fort, et pour finir la procession de Nossa Senhora dos Navegantes suivie d'un feu d'artifice.",
+  "conseil": "La scène est dressée sur la plage de la baie : la marina et le mouillage de Cascais sont aux premières loges du feu d'artifice de clôture.",
+  "source": "Time Out Cascais",
+  "url": "https://www.timeout.pt/cascais/pt/noticias/ja-ha-cartaz-para-as-festas-do-mar-2026-072326",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Romaria de São Paio da Torreira",
+  "genre": "fete_patronale",
+  "zone": "PT/region:Région Centre",
+  "lieux": [
+   "atlantique-guides/osm-pt/Porto de Abrigo da Torreira",
+   "atlantique-guides/osm-pt/Cais do Bico",
+   "atlantique-guides/osm-pt/Ancoradouro do Jardim Oudinot",
+   "atlantique-guides/osm-pt/Marina Clube da Gafanha",
+   "atlantique-guides/osm-pt/Marina do Clube de Vela Costa Nova",
+   "atlantique-guides/osm-pt/Associação Náutica da Gafanha da Encarnação"
+  ],
+  "ville": "Torreira",
+  "lat": 40.757,
+  "lon": -8.7035,
+  "mois": [
+   9
+  ],
+  "quand": "autour du 8 septembre",
+  "prochaine": "",
+  "texte": "La grande fête de la ria d'Aveiro : régates de moliceiros à la voile peinte, courses de bateiras et de chinchorros, rusgas de musiciens dans les rues de Torreira la nuit et feux d'artifice tirés sur la ria et sur la mer.",
+  "conseil": "Les régates occupent le plan d'eau devant Torreira ; le petit port de Abrigo est plein de bateaux traditionnels ce week-end-là.",
+  "source": "Município da Murtosa",
+  "url": "https://www.cm-murtosa.pt/p/saopaiodatorreira",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Passagem de Ano — « 2027 é Aqui ! »",
+  "genre": "culture",
+  "zone": "PT/region:Région Centre",
+  "lieux": [
+   "atlantique-guides/portugal/Figueira da Foz"
+  ],
+  "ville": "Figueira da Foz",
+  "lat": 40.15,
+  "lon": -8.869,
+  "mois": [
+   12,
+   1
+  ],
+  "quand": "du 31 décembre aux Rois",
+  "prochaine": "2026-12-31/2027-01-06",
+  "texte": "Programme de fin d'année de Figueira da Foz sur l'Avenida de Espanha, le long de la grande plage : la soirée du réveillon ouvre une semaine d'animations qui se termine le 6 janvier par le grand concert du Nouvel An au CAE.",
+  "conseil": "",
+  "source": "Câmara Municipal da Figueira da Foz",
+  "url": "https://www.cm-figfoz.pt/pages/1012",
+  "confiance": "haute"
+ },
+ {
+  "nom": "São João do Porto",
+  "genre": "festival",
+  "zone": "PT/region:Région Nord",
+  "lieux": [
+   "atlantique-guides/osm-pt/Douro Marina",
+   "atlantique-guides/portugal/Leixões"
+  ],
+  "ville": "Porto",
+  "lat": 41.1405,
+  "lon": -8.611,
+  "mois": [
+   6
+  ],
+  "quand": "la nuit du 23 au 24 juin, festivités tout le mois de juin",
+  "prochaine": "",
+  "texte": "La nuit la plus longue de Porto : toute la ville descend vers le Douro avec marteaux en plastique, basilic et sardines, concerts sur plusieurs scènes, et à minuit un feu d'artifice pyromusical d'un quart d'heure tiré sur le fleuve entre le pont Luís I et le pont da Arrábida.",
+  "conseil": "Le feu se tire au-dessus du Douro à la hauteur de la Ribeira : depuis Douro Marina, à l'embouchure, la vue porte sur l'ensemble du tir.",
+  "source": "Ágora — Cultura e Desporto do Porto",
+  "url": "https://www.agoraporto.pt/entretenimento/festas-de-sao-joao",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Romaria de Nossa Senhora d'Agonia",
+  "genre": "fete_patronale",
+  "zone": "PT/region:Région Nord",
+  "lieux": [
+   "atlantique-guides/osm-pt/Porto de Recreio de Viana do Castelo"
+  ],
+  "ville": "Viana do Castelo",
+  "lat": 41.693,
+  "lon": -8.83,
+  "mois": [
+   8
+  ],
+  "quand": "autour du 20 août, une semaine",
+  "prochaine": "2027-08-15/2027-08-22",
+  "texte": "La fête des pêcheurs de Viana, dont la messe solennelle du 20 août est autorisée depuis 1783 : procession de la Vierge jusqu'à la mer et sur le Lima, tapis de sel colorés dans la Ribeira, cortège ethnographique, fête du costume et des mordomas couvertes d'or, feux d'artifice.",
+  "conseil": "La procession traverse le Lima en bateau et le feu d'artifice est tiré sur le fleuve, face au port de plaisance ; prévoir une marina pleine cette semaine-là.",
+  "source": "Viana Festas (Câmara Municipal de Viana do Castelo)",
+  "url": "https://vianafestas.com/eventos/romaria-dagonia/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Passagem de Ano de Portimão",
+  "genre": "culture",
+  "zone": "PT/region:Algarve",
+  "lieux": [
+   "atlantique-guides/portugal/Portimão",
+   "atlantique-guides/portugal/Lagos"
+  ],
+  "ville": "Portimão",
+  "lat": 37.136,
+  "lon": -8.537,
+  "mois": [
+   12,
+   1
+  ],
+  "quand": "du 31 décembre au 2 janvier",
+  "prochaine": "2026-12-31/2027-01-02",
+  "texte": "Réveillon municipal gratuit sur la zone riveraine de Portimão, à côté du Clube Naval : DJ puis concert dès 22 h, pause à minuit pour le feu d'artifice, reprise du concert, et un second concert le 2 janvier.",
+  "conseil": "La scène est au bord de l'Arade, à deux pas de la marina : le feu d'artifice de minuit se voit depuis les pontons.",
+  "source": "Câmara Municipal de Portimão (Viva Portimão)",
+  "url": "https://vivaportimao.pt/a-nao-perder/evento?idEvento=3348",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festa de Passagem de Ano de Lagos",
+  "genre": "culture",
+  "zone": "PT/region:Algarve",
+  "lieux": [
+   "atlantique-guides/portugal/Lagos",
+   "atlantique-guides/portugal/Portimão"
+  ],
+  "ville": "Lagos",
+  "lat": 37.101,
+  "lon": -8.673,
+  "mois": [
+   12
+  ],
+  "quand": "la nuit du 31 décembre",
+  "prochaine": "2026-12-31/2026-12-31",
+  "texte": "La ville de Lagos fête le Nouvel An sur la Praça do Infante, face à la ria : concert à partir de 22 h 30, feu d'artifice à minuit puis DJ, entrée gratuite.",
+  "conseil": "La place donne sur la Bensafrim, juste en face de la marina : le feu d'artifice se voit depuis les pontons.",
+  "source": "Câmara Municipal de Lagos",
+  "url": "https://www.cm-lagos.pt/municipio/eventos/16355-festa-de-passagem-de-ano-nininho-vaz-maia",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Passagem de Ano em Quarteira",
+  "genre": "culture",
+  "zone": "PT/region:Algarve",
+  "lieux": [
+   "atlantique-guides/portugal/Vilamoura"
+  ],
+  "ville": "Quarteira",
+  "lat": 37.068,
+  "lon": -8.103,
+  "mois": [
+   12
+  ],
+  "quand": "les trois derniers jours de décembre",
+  "prochaine": "2026-12-29/2026-12-31",
+  "texte": "Trois jours de fête de fin d'année au Jardim Filipe Jonas, sur le front de mer de Quarteira : une course nocturne entre Quarteira et Vilamoura le 29, des DJ et des concerts d'artistes portugais les 30 et 31, feu d'artifice à minuit sur la plage.",
+  "conseil": "Le feu est tiré sur le front de mer de Quarteira, visible depuis la marina de Vilamoura et le mouillage devant la plage.",
+  "source": "Câmara Municipal de Loulé",
+  "url": "https://www.cm-loule.pt/pt/noticias/65108/uarteira-prepara-entrada-em-2027-ao-som-de-pedro-abrunhosa-plutonio-e-djs.aspx",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Passagem de Ano de Faro",
+  "genre": "culture",
+  "zone": "PT/region:Algarve",
+  "lieux": [
+   "atlantique-guides/portugal/Culatra"
+  ],
+  "ville": "Faro",
+  "lat": 37.0145,
+  "lon": -7.9345,
+  "mois": [
+   12
+  ],
+  "quand": "la nuit du 31 décembre",
+  "prochaine": "2026-12-31/2026-12-31",
+  "texte": "Faro fête le Nouvel An au Jardim Manuel Bivar, le jardin de la Doca face à la ria Formosa : musique dès 22 h, feu d'artifice à minuit, puis concert électro jusqu'à 1 h 30, entrée libre.",
+  "conseil": "Le feu est tiré au bord de la Doca de Faro ; depuis le mouillage de Culatra, il se voit par-dessus la ria.",
+  "source": "Câmara Municipal de Faro",
+  "url": "https://www.cm-faro.pt/pt/destaques/101781/passagem-de-ano-2026-2027.aspx",
+  "confiance": "haute"
+ },
+ {
+  "nom": "FMM — Festival Músicas do Mundo",
+  "genre": "festival",
+  "zone": "PT/region:Alentejo",
+  "lieux": [
+   "atlantique-guides/portugal/Sines"
+  ],
+  "ville": "Sines",
+  "lat": 37.956,
+  "lon": -8.869,
+  "mois": [
+   7
+  ],
+  "quand": "neuf jours à la mi-juillet",
+  "prochaine": "2027-07-16/2027-07-24",
+  "texte": "Le festival de musiques du monde de Sines investit le château, le front de mer et la plage Vasco da Gama pendant neuf jours de juillet : des dizaines de concerts d'artistes des cinq continents, pour une bonne part gratuits.",
+  "conseil": "Le port de plaisance de Sines et le mouillage de la baie sont très demandés pendant le festival ; les concerts du front de mer s'entendent depuis les pontons.",
+  "source": "FMM Sines (Câmara Municipal de Sines)",
+  "url": "https://www.fmmsines.pt/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "ARC+ — escale de Mindelo",
+  "genre": "course_au_large",
+  "zone": "CV/archipel:Îles de Barlavento/ile:São Vicente",
+  "lieux": [
+   "atlantique-guides/cap-vert/Mindelo"
+  ],
+  "ville": "Mindelo",
+  "lat": 16.8865,
+  "lon": -24.9935,
+  "mois": [
+   11
+  ],
+  "quand": "mi-novembre : arrivées des bateaux partis de Las Palmas, redépart vers la Grenade une dizaine de jours plus tard",
+  "prochaine": "2027-11-07/2027-11-19",
+  "texte": "La variante par le Cap-Vert du rallye transatlantique ARC fait escale à la marina de Mindelo : près de quatre-vingts voiliers arrivent des Canaries en novembre, se reposent une dizaine de jours puis repartent ensemble vers la Grenade.",
+  "conseil": "La marina de Mindelo est réservée en grande partie au rallye pendant l'escale ; les visiteurs de passage mouillent dans la baie ou réservent longtemps à l'avance.",
+  "source": "World Cruising Club",
+  "url": "https://worldcruising.com/events/arc-plus/arc-plus-2027",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Carnaval do Mindelo",
+  "genre": "carnaval",
+  "zone": "CV/archipel:Îles de Barlavento/ile:São Vicente",
+  "lieux": [
+   "atlantique-guides/cap-vert/Mindelo"
+  ],
+  "ville": "Mindelo",
+  "lat": 16.8862,
+  "lon": -24.988,
+  "mois": [
+   2,
+   3
+  ],
+  "quand": "les jours gras, défilé officiel le mardi de Carnaval",
+  "prochaine": "",
+  "texte": "Le carnaval le plus réputé du Cap-Vert, d'inspiration brésilienne : défilés des groupes d'animation le lundi soir dans le « sambódromo » de la Rua de Lisboa, grand défilé officiel des groupes en compétition le mardi gras, Mandingas couverts de suie le dimanche.",
+  "conseil": "",
+  "source": "Inforpress (agence de presse cap-verdienne)",
+  "url": "https://inforpress.cv/en/article-7838",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festival Internacional de Música da Baía das Gatas",
+  "genre": "festival",
+  "zone": "CV/archipel:Îles de Barlavento/ile:São Vicente",
+  "lieux": [
+   "atlantique-guides/cap-vert/Mindelo"
+  ],
+  "ville": "Baía das Gatas",
+  "lat": 16.906,
+  "lon": -24.908,
+  "mois": [
+   8
+  ],
+  "quand": "le premier week-end d'août, quatre jours",
+  "prochaine": "",
+  "texte": "Depuis plus de quarante ans, la plage de Baía das Gatas, au nord-est de São Vicente, accueille un festival de musique en plein air sur quatre jours : têtes d'affiche brésiliennes et cap-verdiennes, campements de festivaliers et foule venue de tout l'archipel.",
+  "conseil": "",
+  "source": "Inforpress (agence de presse cap-verdienne)",
+  "url": "https://inforpress.cv/en/article-10868",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festival da Gamboa",
+  "genre": "festival",
+  "zone": "CV/archipel:Îles de Sotavento/ile:Santiago",
+  "lieux": [
+   "atlantique-guides/cap-vert/Praia"
+  ],
+  "ville": "Praia",
+  "lat": 14.9135,
+  "lon": -23.5125,
+  "mois": [
+   5,
+   6
+  ],
+  "quand": "trois jours en fin de semaine, en mai ou en juin",
+  "prochaine": "",
+  "texte": "Le festival de musique de la ville de Praia se tient sur la plage de Gamboa, sous le plateau : deux nuits de concerts de 22 h à l'aube puis une après-midi dédiée aux jeunes ; la.",
+  "conseil": "La plage de Gamboa borde le mouillage de Praia : nuits très bruyantes à bord pendant le festival.",
+  "source": "Inforpress (agence de presse cap-verdienne)",
+  "url": "https://inforpress.cv/en/article-9321",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Kriol Jazz Festival",
+  "genre": "festival",
+  "zone": "CV/archipel:Îles de Sotavento/ile:Santiago",
+  "lieux": [
+   "atlantique-guides/cap-vert/Praia"
+  ],
+  "ville": "Praia",
+  "lat": 14.9177,
+  "lon": -23.5094,
+  "mois": [
+   4
+  ],
+  "quand": "trois jours en avril",
+  "prochaine": "",
+  "texte": "Festival de jazz et de musiques créoles sur la Praça Luís de Camões, au cœur du Plateau de Praia : trois soirées d'avril mêlant artistes cap-verdiens et invités internationaux ; le festival en est à sa quinzième édition environ.",
+  "conseil": "",
+  "source": "Kriol Jazz Festival (Harmonia)",
+  "url": "https://krioljazzfestival.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festival Nhu Santo Amaro",
+  "genre": "fete_patronale",
+  "zone": "CV/archipel:Îles de Sotavento/ile:Santiago",
+  "lieux": [
+   "atlantique-guides/cap-vert/Tarrafal"
+  ],
+  "ville": "Tarrafal",
+  "lat": 15.277,
+  "lon": -23.7515,
+  "mois": [
+   1
+  ],
+  "quand": "le week-end le plus proche du 15 janvier",
+  "prochaine": "",
+  "texte": "Pour la fête de son saint patron, Santo Amaro Abade, la commune de Tarrafal organise un festival de musique sur deux soirs à la mi-janvier, avec les grands noms de la scène cap-verdienne, qui attire émigrés et touristes dans la baie.",
+  "conseil": "",
+  "source": "Expresso das Ilhas",
+  "url": "https://expressodasilhas.cv/topico/nhu-santo-amaro",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festas do Município e da Bandeira de São Filipe",
+  "genre": "fete_patronale",
+  "zone": "CV/archipel:Îles de Sotavento/ile:Fogo",
+  "lieux": [
+   "atlantique-guides/cap-vert/Vale de Cavaleiros"
+  ],
+  "ville": "São Filipe",
+  "lat": 14.8955,
+  "lon": -24.496,
+  "mois": [
+   4,
+   5
+  ],
+  "quand": "de la fin avril au 1er mai",
+  "prochaine": "",
+  "texte": "La fête de la Bandeira de São Filipe, la plus ancienne de l'île de Fogo, culmine le 1er mai, jour de la commune : concerts d'artistes nationaux et locaux, activités traditionnelles, sport et rassemblements de la diaspora pendant une semaine.",
+  "conseil": "",
+  "source": "Inforpress (agence de presse cap-verdienne)",
+  "url": "https://www.inforpress.cv/en/article-8342",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festival de Atum",
+  "genre": "gastronomie",
+  "zone": "CV/archipel:Îles de Barlavento/ile:São Nicolau",
+  "lieux": [
+   "atlantique-guides/cap-vert/Tarrafal SN"
+  ],
+  "ville": "Tarrafal de São Nicolau",
+  "lat": 16.5667,
+  "lon": -24.355,
+  "mois": [
+   8
+  ],
+  "quand": "le premier week-end d'août",
+  "prochaine": "",
+  "texte": "Fête du thon organisée par la municipalité de Tarrafal de São Nicolau au début d'août : dégustations de thon sur le front de mer du port de pêche et concerts en soirée, un rendez-vous qui prend de l'ampleur d'année en année.",
+  "conseil": "",
+  "source": "Inforpress (agence de presse cap-verdienne)",
+  "url": "https://www.inforpress.cv/en/tarrafal-de-sao-nicolau-tuna-festival-is-getting-bigger-and-more-popular-mayor",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festas de São João Baptista",
+  "genre": "fete_patronale",
+  "zone": "CV/archipel:Îles de Sotavento/ile:Brava",
+  "lieux": [
+   "atlantique-guides/cap-vert/Furna"
+  ],
+  "ville": "Nova Sintra",
+  "lat": 14.8667,
+  "lon": -24.7167,
+  "mois": [
+   6
+  ],
+  "quand": "autour du 24 juin",
+  "prochaine": "",
+  "texte": "La fête du saint patron de la paroisse de Brava, à Nova Sintra au-dessus du port de Furna : barracas de restauration et de musique dressées pour plusieurs jours autour de la Saint-Jean, moment fort du calendrier de l'île.",
+  "conseil": "",
+  "source": "Brava News",
+  "url": "https://brava.news/en/Brava%20City%20Council%20aligns%20preparations%20for%20the%20St.%20John%20the%20Baptist%20festivities%20with%20those%20responsible%20for%20the%20tents",
+  "confiance": "moyenne"
+ }
+]

@@ -1,0 +1,734 @@
+[
+ {
+  "nom": "Journées napoléoniennes d'Ajaccio",
+  "genre": "culture",
+  "zone": "FR/ile:Corse",
+  "lieux": [
+   "mediterranee-guides/corse/Port Tino Rossi (Ajaccio)",
+   "mediterranee-guides/corse/Port Charles Ornano (Ajaccio)"
+  ],
+  "ville": "Ajaccio",
+  "lat": 41.9195,
+  "lon": 8.7385,
+  "mois": [
+   8
+  ],
+  "quand": "du 12 au 15 août, quatre jours",
+  "prochaine": "",
+  "texte": "Pour l'anniversaire de la naissance de Napoléon, troupes de reconstitution françaises et européennes en uniforme installent un bivouac place Campinchi : défilés, revue des troupes, escarmouche, relève de la garde, défilé aux flambeaux depuis la citadelle et conférences dans la vieille ville.",
+  "conseil": "Le centre-ville et les quais du port Tino Rossi sont bondés du 13 au 15 août ; les deux ports d'Ajaccio sont pleins ce week-end, réserver.",
+  "source": "Office de tourisme du Pays d'Ajaccio",
+  "url": "https://www.ajaccio-tourisme.com/journees-napoleoniennes/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Feux d'artifice du 14 juillet et du 15 août à Ajaccio",
+  "genre": "culture",
+  "zone": "FR/ile:Corse",
+  "lieux": [
+   "mediterranee-guides/corse/Port Tino Rossi (Ajaccio)",
+   "mediterranee-guides/corse/Port Charles Ornano (Ajaccio)"
+  ],
+  "ville": "Ajaccio",
+  "lat": 41.9175,
+  "lon": 8.736,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "le 14 juillet à 22 h 30 et le 15 août à 22 h",
+  "prochaine": "",
+  "texte": "Deux feux d'artifice tirés en mer chaque été : celui du 14 juillet au large du port de commerce, celui du 15 août, sonorisé, au large de la plage Saint-François, clôturant les Journées napoléoniennes. Le boulevard Lantivy et le front de mer servent de tribune.",
+  "conseil": "Le tir du 15 août a lieu en mer devant la plage Saint-François, juste au sud du port Tino Rossi : le spectacle se voit du pont ; laisser libre le plan d'eau devant la plage le soir du tir.",
+  "source": "Office de tourisme du Pays d'Ajaccio",
+  "url": "https://www.ajaccio-tourisme.com/les-feux-dartifice-a-ajaccio/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Saint-Érasme, fête des pêcheurs d'Ajaccio",
+  "genre": "fete_patronale",
+  "zone": "FR/ile:Corse",
+  "lieux": [
+   "mediterranee-guides/corse/Port Tino Rossi (Ajaccio)",
+   "mediterranee-guides/corse/Port Charles Ornano (Ajaccio)"
+  ],
+  "ville": "Ajaccio",
+  "lat": 41.9185,
+  "lon": 8.7395,
+  "mois": [
+   6
+  ],
+  "quand": "le 2 juin, animations des pêcheurs les jours précédents",
+  "prochaine": "",
+  "texte": "Chaque 2 juin, la statue du patron des marins quitte l'église des pêcheurs en procession jusqu'au port Tino Rossi, embarque pour une procession en mer, puis le prêtre bénit les barques et une couronne de fleurs est déposée au large. Repas et concerts des associations de pêcheurs les jours précédents.",
+  "conseil": "La procession en mer part du port Tino Rossi en fin de journée : plaisanciers bienvenus dans le cortège, rester à l'écart du chenal au moment de l'embarquement de la statue.",
+  "source": "Office de tourisme du Pays d'Ajaccio",
+  "url": "https://www.ajaccio-tourisme.com/saint-erasme-la-fete-des-pecheurs/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "A Madunnuccia, fête de Notre-Dame de la Miséricorde",
+  "genre": "religieux",
+  "zone": "FR/ile:Corse",
+  "lieux": [
+   "mediterranee-guides/corse/Port Tino Rossi (Ajaccio)",
+   "mediterranee-guides/corse/Port Charles Ornano (Ajaccio)"
+  ],
+  "ville": "Ajaccio",
+  "lat": 41.919,
+  "lon": 8.738,
+  "mois": [
+   3
+  ],
+  "quand": "les 17 et 18 mars",
+  "prochaine": "",
+  "texte": "Depuis 1656, année où la ville se plaça sous la protection de la Vierge pendant la peste, Ajaccio fête sa patronne le 18 mars : veillée aux cierges place Foch le 17 au soir, bougies aux fenêtres, puis messe à la cathédrale et procession de la statue dans les rues.",
+  "conseil": "",
+  "source": "Office de tourisme du Pays d'Ajaccio",
+  "url": "https://www.ajaccio-tourisme.com/a-madunnuccia/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Procession du Christ Noir des Miracles (U Cristu Negru) à Bastia",
+  "genre": "religieux",
+  "zone": "FR/ile:Corse",
+  "lieux": [
+   "mediterranee-guides/corse/Vieux-Port de Bastia",
+   "mediterranee-guides/corse/Port Toga (Bastia)",
+   "mediterranee-guides/corse/Port de Plaisance de Saint-Florent",
+   "mediterranee-guides/osm-fr/Marine de Sisco",
+   "mediterranee-guides/corse/Anse de Lotu"
+  ],
+  "ville": "Bastia",
+  "lat": 42.696,
+  "lon": 9.4515,
+  "mois": [
+   5
+  ],
+  "quand": "le 3 mai, procession en fin de journée",
+  "prochaine": "",
+  "texte": "Le crucifix noir repêché en mer au XVe siècle est honoré chaque 3 mai : messe en langue corse puis messe solennelle à la cathédrale Sainte-Marie, et en fin d'après-midi procession des confréries, des pêcheurs et des fidèles dans la citadelle jusqu'au Vieux-Port, où la mer est bénie.",
+  "conseil": "La bénédiction de la mer a lieu sur le Vieux-Port en début de soirée : quais encombrés, spectacle à suivre depuis le bateau si l'on est à quai.",
+  "source": "Visit Corsica (Agence du tourisme de la Corse)",
+  "url": "https://www.visit-corsica.com/fr/Mon-sejour/Manifestations/Toutes-les-manifestations/PROCESSION-DU-CHRIST-NOIR-DES-MIRACLES",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Rencontres de chants polyphoniques de Calvi",
+  "genre": "festival",
+  "zone": "FR/ile:Corse",
+  "lieux": [
+   "mediterranee-guides/corse/Port Xavier Colonna",
+   "mediterranee-guides/corse/Baie de la Revellata (Cala di l'Alga)",
+   "mediterranee-guides/osm-fr/Port de Sant'Ambroggio",
+   "mediterranee-guides/osm-fr/Port de San Damiano",
+   "mediterranee-guides/corse/Port de L'Île-Rousse"
+  ],
+  "ville": "Calvi",
+  "lat": 42.568,
+  "lon": 8.759,
+  "mois": [
+   9
+  ],
+  "quand": "mi-septembre, six jours",
+  "prochaine": "",
+  "texte": "Festival fondé par l'association U Svegliu Calvese et le groupe A Filetta : une semaine de polyphonies corses et de voix du monde dans la citadelle de Calvi, avec concerts du soir et rencontres en journée.",
+  "conseil": "Hors saison, le port Xavier Colonna et le mouillage de la baie restent accessibles ; les concerts se tiennent dans la citadelle, à deux pas des quais.",
+  "source": "Visit Corsica (Agence du tourisme de la Corse)",
+  "url": "https://www.visit-corsica.com/fr/Mon-sejour/Manifestations/Toutes-les-manifestations/RENCONTRES-DE-CHANTS-POLYPHONIQUES-DE-CALVI",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Semaine sainte et processions des confréries de Bonifacio",
+  "genre": "religieux",
+  "zone": "FR/ile:Corse",
+  "lieux": [
+   "mediterranee-guides/corse/Port de Plaisance de Bonifacio",
+   "mediterranee-guides/corse/Île Piana (Banc de sable de Piantarella)",
+   "mediterranee-guides/osm-fr/Porto di Cavallo",
+   "mediterranee-guides/corse/Cala Giunco (Îles Lavezzi)",
+   "mediterranee-guides/corse/Baie de Figari",
+   "mediterranee-guides/corse/Baie de Rondinara",
+   "mediterranee-guides/corse/Baie de Santa Giulia"
+  ],
+  "ville": "Bonifacio",
+  "lat": 41.3875,
+  "lon": 9.1595,
+  "mois": [
+   3,
+   4
+  ],
+  "quand": "du Jeudi saint à la veillée pascale (dates de Pâques)",
+  "prochaine": "",
+  "texte": "Les cinq confréries de Bonifacio font revivre la Passion : office des ténèbres au son des palmes frappées au sol le Jeudi saint, processions aux flambeaux des châsses le jeudi et le vendredi soir, puis le Vendredi saint des processions circulaires menées par des porte-croix encagoulés entre la haute ville et la Marine.",
+  "conseil": "Les processions descendent jusqu'à la Marine, le long du port : quais fermés par moments le Vendredi saint ; le port reste calme à cette saison.",
+  "source": "Visit Corsica (Agence du tourisme de la Corse)",
+  "url": "https://www.visit-corsica.com/en/Mon-sejour/Manifestations/Toutes-les-manifestations/HOLY-WEEK-IN-BONIFACIO",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Régates Royales de Cannes",
+  "genre": "regate",
+  "zone": "FR/region:Provence-Alpes-Côte d’Azur",
+  "lieux": [
+   "mediterranee-guides/osm-fr/Port de Cannes - Vieux Port",
+   "mediterranee-guides/osm-fr/Port Pierre Canto",
+   "mediterranee-guides/osm-fr/Port Pointe Croisette",
+   "mediterranee-guides/osm-fr/Port du Mourre Rouge",
+   "mediterranee-guides/provence-cote-d-azur/Plateau du Milieu",
+   "mediterranee-guides/osm-fr/Port Saint-Honorat",
+   "mediterranee-guides/osm-fr/Port Camille Rayon",
+   "mediterranee-guides/provence-cote-d-azur/Port Vauban (Antibes)"
+  ],
+  "ville": "Cannes",
+  "lat": 43.549,
+  "lon": 7.017,
+  "mois": [
+   9
+  ],
+  "quand": "dernière semaine de septembre, une semaine",
+  "prochaine": "",
+  "texte": "Organisées depuis près d'un siècle par le Yacht Club de Cannes, les Régates Royales réunissent fin septembre une cinquantaine de Dragons et environ quatre-vingts yachts classiques, dont des centenaires. Les courses se disputent en baie de Cannes et de La Napoule, au large des îles de Lérins ; le village occupe le quai Saint-Pierre.",
+  "conseil": "Le Vieux-Port est occupé par les yachts classiques toute la semaine : places visiteurs rares, se rabattre sur Port Canto ou le mouillage des Lérins ; éviter les zones de course en baie l'après-midi.",
+  "source": "Yacht Club de Cannes",
+  "url": "https://www.regatesroyales.net/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festival de Cannes",
+  "genre": "festival",
+  "zone": "FR/region:Provence-Alpes-Côte d’Azur",
+  "lieux": [
+   "mediterranee-guides/osm-fr/Port de Cannes - Vieux Port",
+   "mediterranee-guides/osm-fr/Port Pierre Canto",
+   "mediterranee-guides/osm-fr/Port Pointe Croisette",
+   "mediterranee-guides/osm-fr/Port du Mourre Rouge",
+   "mediterranee-guides/provence-cote-d-azur/Plateau du Milieu",
+   "mediterranee-guides/osm-fr/Port Saint-Honorat",
+   "mediterranee-guides/osm-fr/Port Camille Rayon",
+   "mediterranee-guides/provence-cote-d-azur/Port Vauban (Antibes)"
+  ],
+  "ville": "Cannes",
+  "lat": 43.551,
+  "lon": 7.0175,
+  "mois": [
+   5
+  ],
+  "quand": "mi-mai, douze jours",
+  "prochaine": "2027-05-11/2027-05-22",
+  "texte": "Le festival international du film occupe le Palais des Festivals, au pied du Vieux-Port, pendant douze jours : montée des marches chaque soir, projections de plage et superyachts à quai le long de la Croisette.",
+  "conseil": "Le Vieux-Port est au pied du Palais : places visiteurs très demandées et prises par les grandes unités, réserver longtemps à l'avance ou préférer Port Canto.",
+  "source": "Festival de Cannes",
+  "url": "https://www.festival-cannes.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festival d'art pyrotechnique de Cannes",
+  "genre": "culture",
+  "zone": "FR/region:Provence-Alpes-Côte d’Azur",
+  "lieux": [
+   "mediterranee-guides/osm-fr/Port de Cannes - Vieux Port",
+   "mediterranee-guides/osm-fr/Port Pierre Canto",
+   "mediterranee-guides/osm-fr/Port Pointe Croisette",
+   "mediterranee-guides/osm-fr/Port du Mourre Rouge",
+   "mediterranee-guides/provence-cote-d-azur/Plateau du Milieu",
+   "mediterranee-guides/osm-fr/Port Saint-Honorat",
+   "mediterranee-guides/osm-fr/Port Camille Rayon",
+   "mediterranee-guides/provence-cote-d-azur/Port Vauban (Antibes)"
+  ],
+  "ville": "Cannes",
+  "lat": 43.547,
+  "lon": 7.023,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "six soirées de début juillet à fin août, dont le 14 juillet et le 15 août, tirs à 22 h",
+  "prochaine": "",
+  "texte": "Compétition internationale de feux d'artifice tirés sur la baie de Cannes face à la Croisette : six soirées entre début juillet et fin août, chaque pays présentant un spectacle musical d'une vingtaine de minutes. Tirs à 22 h, et à 23 h le 14 juillet.",
+  "conseil": "Les feux se tirent sur la baie, face à la Croisette : très bien vus depuis un mouillage au large de la plage ou depuis les Lérins ; respecter le périmètre de sécurité autour de la zone de tir.",
+  "source": "Palais des Festivals et des Congrès de Cannes",
+  "url": "https://www.festival-pyrotechnique-cannes.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Les Voiles d'Antibes",
+  "genre": "regate",
+  "zone": "FR/region:Provence-Alpes-Côte d’Azur",
+  "lieux": [
+   "mediterranee-guides/provence-cote-d-azur/Port Vauban (Antibes)",
+   "mediterranee-guides/osm-fr/Port Camille Rayon",
+   "mediterranee-guides/osm-fr/Port du Mourre Rouge",
+   "mediterranee-guides/osm-fr/Port Pierre Canto",
+   "mediterranee-guides/osm-fr/Port Pointe Croisette",
+   "mediterranee-guides/osm-fr/Port de Cannes - Vieux Port",
+   "mediterranee-guides/provence-cote-d-azur/Plateau du Milieu",
+   "mediterranee-guides/osm-fr/Port Saint-Honorat"
+  ],
+  "ville": "Antibes",
+  "lat": 43.584,
+  "lon": 7.127,
+  "mois": [
+   6
+  ],
+  "quand": "première semaine de juin, cinq jours",
+  "prochaine": "2027-06-02/2027-06-06",
+  "texte": "Rassemblement de yachts de tradition ouvrant la saison méditerranéenne des classiques : régates en baie d'Antibes et village sur l'esplanade du bastion Saint-Jaume, à l'entrée de Port Vauban.",
+  "conseil": "Les yachts classiques occupent les quais autour du bastion Saint-Jaume : places visiteurs réduites à Port Vauban, réserver ; les parcours se courent en baie, devant le port.",
+  "source": "Les Voiles d'Antibes",
+  "url": "https://www.voilesdantibes.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Carnaval de Nice",
+  "genre": "carnaval",
+  "zone": "FR/region:Provence-Alpes-Côte d’Azur",
+  "lieux": [
+   "mediterranee-guides/provence-cote-d-azur/Rade de Villefranche-sur-Mer",
+   "mediterranee-guides/osm-fr/Port de Cap d'Ail",
+   "mediterranee-guides/provence-cote-d-azur/Port Vauban (Antibes)"
+  ],
+  "ville": "Nice",
+  "lat": 43.6975,
+  "lon": 7.27,
+  "mois": [
+   2
+  ],
+  "quand": "trois semaines en février",
+  "prochaine": "2027-02-09/2027-02-28",
+  "texte": "L'un des grands carnavals d'hiver : corsos de chars et grosses têtes place Masséna, batailles de fleurs sur la promenade des Anglais et parades de nuit pendant trois semaines, sur un thème différent chaque année.",
+  "conseil": "Le port de Nice n'a pas de place visiteur ; depuis la rade de Villefranche ou Cap d'Ail, Nice est à dix minutes de train.",
+  "source": "Ville de Nice",
+  "url": "https://www.nicecarnaval.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fête du Citron de Menton",
+  "genre": "festival",
+  "zone": "FR/region:Provence-Alpes-Côte d’Azur",
+  "lieux": [
+   "mediterranee-guides/osm-fr/Port de Cap d'Ail",
+   "mediterranee-guides/provence-cote-d-azur/Rade de Villefranche-sur-Mer"
+  ],
+  "ville": "Menton",
+  "lat": 43.7745,
+  "lon": 7.499,
+  "mois": [
+   2
+  ],
+  "quand": "deux semaines en février",
+  "prochaine": "2027-02-13/2027-02-28",
+  "texte": "Pendant deux semaines, Menton expose des motifs géants d'agrumes dans les jardins Biovès et fait défiler des chars couverts de citrons et d'oranges sur le front de mer ; village des saveurs et expositions au Palais de l'Europe.",
+  "conseil": "",
+  "source": "Ville de Menton",
+  "url": "https://www.fete-du-citron.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Combat naval fleuri de Villefranche-sur-Mer",
+  "genre": "carnaval",
+  "zone": "FR/region:Provence-Alpes-Côte d’Azur",
+  "lieux": [
+   "mediterranee-guides/provence-cote-d-azur/Rade de Villefranche-sur-Mer",
+   "mediterranee-guides/osm-fr/Port de Cap d'Ail"
+  ],
+  "ville": "Villefranche-sur-Mer",
+  "lat": 43.704,
+  "lon": 7.3115,
+  "mois": [
+   2
+  ],
+  "quand": "un lundi de la seconde quinzaine de février, à 14 h",
+  "prochaine": "2027-02-15/2027-02-15",
+  "texte": "Tradition villefranchoise liée au carnaval : des pointus décorés de fleurs paradent dans le port de la Santé et leurs équipages lancent des fleurs au public massé sur le quai Courbet ; défilé des groupes carnavalesques sur les quais à 13 h 30, combat à 14 h, sous réserve de météo.",
+  "conseil": "Le spectacle se déroule dans le port de la Santé, visible depuis le mouillage de la rade ; quais piétons à partir de 11 h, venir à pied ou en annexe.",
+  "source": "Office de tourisme métropolitain Nice Côte d'Azur",
+  "url": "https://www.explorenicecotedazur.com/evenement/combat-naval-fleuri/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fête de la Saint-Pierre du port de Nice",
+  "genre": "fete_patronale",
+  "zone": "FR/region:Provence-Alpes-Côte d’Azur",
+  "lieux": [
+   "mediterranee-guides/provence-cote-d-azur/Rade de Villefranche-sur-Mer",
+   "mediterranee-guides/osm-fr/Port de Cap d'Ail",
+   "mediterranee-guides/provence-cote-d-azur/Port Vauban (Antibes)"
+  ],
+  "ville": "Nice",
+  "lat": 43.6955,
+  "lon": 7.2865,
+  "mois": [
+   6
+  ],
+  "quand": "un samedi soir de fin juin",
+  "prochaine": "",
+  "texte": "Les pêcheurs du port Lympia fêtent leur patron un samedi soir de fin juin : messe à Notre-Dame-du-Port, procession avec fifres et tambours jusqu'au quai Entrecasteaux, embarquement de la statue et cortège de bateaux avec dépôt de gerbe en mer, puis embrasement d'une barque vers 21 h 30 et bal.",
+  "conseil": "Le cortège de bateaux et l'embrasement de la barque se passent dans le port de Nice, à 2 M de la rade de Villefranche : s'y rendre par la route ou le train.",
+  "source": "Ville de Nice",
+  "url": "https://www.nice.fr/agenda/fete-de-la-saint-pierre/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Semaine olympique française de Hyères",
+  "genre": "regate",
+  "zone": "FR/region:Provence-Alpes-Côte d’Azur",
+  "lieux": [
+   "mediterranee-guides/provence-cote-d-azur/Port d'Hyères (Port Saint-Pierre)",
+   "mediterranee-guides/osm-fr/Port de la Madrague de Giens",
+   "mediterranee-guides/osm-fr/Port Des Salettes",
+   "mediterranee-guides/provence-cote-d-azur/Baie de la Courtade"
+  ],
+  "ville": "Hyères",
+  "lat": 43.082,
+  "lon": 6.1583,
+  "mois": [
+   4
+  ],
+  "quand": "seconde quinzaine d'avril, une semaine",
+  "prochaine": "2027-04-17/2027-04-24",
+  "texte": "Grande régate internationale des séries olympiques organisée par la Fédération française de voile dans la rade de Hyères depuis plus de cinquante ans : dériveurs, planches, kites et quillards de plusieurs dizaines de nations, départs du port Saint-Pierre et courses entre la presqu'île de Giens et Porquerolles.",
+  "conseil": "Le port Saint-Pierre est pris par les flottes et leurs remorques : places visiteurs très réduites ; zones de course balisées dans la rade et vers Porquerolles, à contourner en journée.",
+  "source": "Fédération française de voile",
+  "url": "https://sof.ffvoile.fr/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Les Voiles de Saint-Tropez",
+  "genre": "regate",
+  "zone": "FR/region:Provence-Alpes-Côte d’Azur",
+  "lieux": [
+   "mediterranee-guides/provence-cote-d-azur/Port de Saint-Tropez",
+   "mediterranee-guides/osm-fr/Port Grimaud"
+  ],
+  "ville": "Saint-Tropez",
+  "lat": 43.2723,
+  "lon": 6.6369,
+  "mois": [
+   9,
+   10
+  ],
+  "quand": "de la fin septembre au premier week-end d'octobre, neuf jours",
+  "prochaine": "2027-09-25/2027-10-03",
+  "texte": "Rendez-vous de clôture de la saison organisé par la Société Nautique de Saint-Tropez : quelque 250 voiliers, des classiques centenaires aux maxis modernes, régatent dans le golfe pendant neuf jours, et le port se transforme en village de régate.",
+  "conseil": "Le port est réservé aux concurrents : aucune place visiteur, mouillages du golfe et des Canebiers très encombrés ; se replier sur Port Grimaud ou Sainte-Maxime et éviter la zone de départ devant la ville le matin.",
+  "source": "Société Nautique de Saint-Tropez",
+  "url": "https://www.lesvoilesdesaint-tropez.fr/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Bravades de Saint-Tropez",
+  "genre": "fete_patronale",
+  "zone": "FR/region:Provence-Alpes-Côte d’Azur",
+  "lieux": [
+   "mediterranee-guides/provence-cote-d-azur/Port de Saint-Tropez",
+   "mediterranee-guides/osm-fr/Port Grimaud"
+  ],
+  "ville": "Saint-Tropez",
+  "lat": 43.272,
+  "lon": 6.6393,
+  "mois": [
+   5
+  ],
+  "quand": "les 16, 17 et 18 mai",
+  "prochaine": "2027-05-16/2027-05-18",
+  "texte": "Depuis le XVe siècle, les Tropéziens honorent leur saint patron en armes : trois jours de processions du buste de saint Torpes, de salves de tromblons et de mousquets tirées par les bravadeurs sur le port et dans les ruelles, en uniformes de marins et de mousquetaires. La Société Nautique court une régate des Bravades le 17 mai.",
+  "conseil": "Le port est très demandé ces trois jours ; les salves se tirent sur les quais et devant la capitainerie, fenêtres fermées conseillées pour les bateaux à quai.",
+  "source": "Saint-Tropez Tourisme",
+  "url": "https://cotedazurfrance.com/offers/les-bravades-de-saint-tropez-saint-tropez-en-6220474/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Loro Piana Giraglia à Saint-Tropez",
+  "genre": "regate",
+  "zone": "FR/region:Provence-Alpes-Côte d’Azur",
+  "lieux": [
+   "mediterranee-guides/provence-cote-d-azur/Port de Saint-Tropez",
+   "mediterranee-guides/osm-fr/Port Grimaud"
+  ],
+  "ville": "Saint-Tropez",
+  "lat": 43.273,
+  "lon": 6.638,
+  "mois": [
+   6
+  ],
+  "quand": "mi-juin, une semaine : régates côtières puis départ de la course au large",
+  "prochaine": "",
+  "texte": "Classique méditerranéenne née en 1953 : après trois jours de régates côtières dans le golfe de Saint-Tropez, la flotte des maxis et des IRC s'élance pour une course au large qui contourne le rocher de la Giraglia, à la pointe du cap Corse, avant de rallier l'Italie.",
+  "conseil": "Les maxis remplissent le port pendant la semaine ; le départ du large est donné devant Saint-Tropez, zone à éviter ce matin-là.",
+  "source": "Société Nautique de Saint-Tropez",
+  "url": "https://www.societe-nautique-saint-tropez.fr/en/events",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fiesta des Suds",
+  "genre": "festival",
+  "zone": "FR/region:Provence-Alpes-Côte d’Azur",
+  "lieux": [
+   "mediterranee-guides/provence-cote-d-azur/Vieux-Port de Marseille",
+   "mediterranee-guides/osm-fr/Port du Grand Méjean",
+   "mediterranee-guides/provence-cote-d-azur/Calanque d'En-Vau",
+   "mediterranee-guides/provence-cote-d-azur/Port de Cassis"
+  ],
+  "ville": "Marseille",
+  "lat": 43.2965,
+  "lon": 5.362,
+  "mois": [
+   10
+  ],
+  "quand": "début octobre, quatre jours",
+  "prochaine": "2027-10-07/2027-10-10",
+  "texte": "Festival de musiques du monde et de musiques actuelles né en 1992 : quatre soirées de concerts en plein air sur l'esplanade du J4, entre le Mucem et le fort Saint-Jean, à l'entrée du Vieux-Port.",
+  "conseil": "Les concerts se tiennent sur l'esplanade du J4, à la sortie du Vieux-Port : on les entend depuis les pannes du quai du Port ; pas d'effet sur les places.",
+  "source": "Fiesta des Suds",
+  "url": "https://www.fiestadessuds.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Marseille fête la mer",
+  "genre": "festival",
+  "zone": "FR/region:Provence-Alpes-Côte d’Azur",
+  "lieux": [
+   "mediterranee-guides/provence-cote-d-azur/Vieux-Port de Marseille",
+   "mediterranee-guides/osm-fr/Port du Grand Méjean",
+   "mediterranee-guides/provence-cote-d-azur/Calanque d'En-Vau",
+   "mediterranee-guides/provence-cote-d-azur/Port de Cassis"
+  ],
+  "ville": "Marseille",
+  "lat": 43.295,
+  "lon": 5.374,
+  "mois": [
+   10
+  ],
+  "quand": "un dimanche de mi-octobre, de 10 h à 18 h",
+  "prochaine": "",
+  "texte": "Journée gratuite organisée par la Ville de Marseille sur tout le littoral, du Vieux-Port à la Corniche : embarquements en barquette traditionnelle, sorties en voilier avec le centre municipal de voile, parade nautique des barquettes le long de la Corniche l'après-midi et stands sur la biodiversité marine.",
+  "conseil": "Le quai d'Honneur du Vieux-Port accueille l'escale principale et les embarquements : agitation sur le plan d'eau du port le matin.",
+  "source": "Provence Tourisme (myprovence.fr), pour la Ville de Marseille",
+  "url": "https://www.myprovence.fr/agenda/spectacle/marseille/marseille-fete-la-mer-escale-4-vieux-port",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Les Voiles de Cassis",
+  "genre": "regate",
+  "zone": "FR/region:Provence-Alpes-Côte d’Azur",
+  "lieux": [
+   "mediterranee-guides/provence-cote-d-azur/Port de Cassis",
+   "mediterranee-guides/provence-cote-d-azur/Calanque d'En-Vau",
+   "mediterranee-guides/provence-cote-d-azur/Vieux-Port de Marseille"
+  ],
+  "ville": "Cassis",
+  "lat": 43.2141,
+  "lon": 5.5361,
+  "mois": [
+   5
+  ],
+  "quand": "un week-end de la seconde quinzaine de mai, trois jours",
+  "prochaine": "",
+  "texte": "Régate de printemps courue au pied du cap Canaille : parcours côtiers entre les calanques et la baie de Cassis pendant trois jours, bateaux à quai dans le petit port.",
+  "conseil": "Le port de Cassis est petit et plein ce week-end : pas de place visiteur, mouiller dans les calanques voisines (hors interdictions estivales).",
+  "source": "Office de tourisme de Cassis",
+  "url": "https://www.ot-cassis.com/vivez/evenements/les-grands-evenements/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fêtes de la mer de Cassis (Saint-Jean et Saint-Pierre)",
+  "genre": "fete_patronale",
+  "zone": "FR/region:Provence-Alpes-Côte d’Azur",
+  "lieux": [
+   "mediterranee-guides/provence-cote-d-azur/Port de Cassis",
+   "mediterranee-guides/provence-cote-d-azur/Calanque d'En-Vau",
+   "mediterranee-guides/provence-cote-d-azur/Vieux-Port de Marseille"
+  ],
+  "ville": "Cassis",
+  "lat": 43.2145,
+  "lon": 5.537,
+  "mois": [
+   6
+  ],
+  "quand": "fin juin, du vendredi au dimanche autour de la Saint-Pierre",
+  "prochaine": "",
+  "texte": "Les pêcheurs de Cassis fêtent la Saint-Jean et la Saint-Pierre sur trois jours fin juin : messe, procession de la statue jusqu'au port, bénédiction des bateaux en mer et repas sur les quais.",
+  "conseil": "Bénédiction des bateaux en mer le dimanche matin : le port est bondé et les plaisanciers peuvent se joindre au cortège.",
+  "source": "Office de tourisme de Cassis",
+  "url": "https://www.ot-cassis.com/vivez/evenements/les-grands-evenements/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Feux d'artifice du 14 juillet et du 15 août à Cassis",
+  "genre": "culture",
+  "zone": "FR/region:Provence-Alpes-Côte d’Azur",
+  "lieux": [
+   "mediterranee-guides/provence-cote-d-azur/Port de Cassis",
+   "mediterranee-guides/provence-cote-d-azur/Calanque d'En-Vau",
+   "mediterranee-guides/provence-cote-d-azur/Vieux-Port de Marseille"
+  ],
+  "ville": "Cassis",
+  "lat": 43.213,
+  "lon": 5.538,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "le 14 juillet et le 15 août",
+  "prochaine": "",
+  "texte": "Deux feux d'artifice tirés chaque été depuis le port de Cassis, au pied du cap Canaille, pour la fête nationale et pour le 15 août, avec bal et animations sur les quais.",
+  "conseil": "Le feu se voit depuis le mouillage de la baie de Cassis, devant la plage ; le port est complet ces deux soirs.",
+  "source": "Office de tourisme de Cassis",
+  "url": "https://www.ot-cassis.com/vivez/evenements/les-grands-evenements/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Fête des vins de Bandol",
+  "genre": "gastronomie",
+  "zone": "FR/region:Provence-Alpes-Côte d’Azur",
+  "lieux": [
+   "mediterranee-guides/osm-fr/Port de Bandol"
+  ],
+  "ville": "Bandol",
+  "lat": 43.135,
+  "lon": 5.754,
+  "mois": [
+   12
+  ],
+  "quand": "premier week-end de décembre, samedi et dimanche",
+  "prochaine": "",
+  "texte": "Les vignerons de l'appellation Bandol descendent sur le port le premier week-end de décembre : dégustations des rouges de mourvèdre et des rosés des domaines sur les quais, ateliers, tombola des commerçants et menus spéciaux dans les restaurants du port.",
+  "conseil": "Les stands occupent les quais du port : accès aux pannes maintenu mais quais très fréquentés le samedi.",
+  "source": "Office de tourisme de Bandol",
+  "url": "https://www.bandoltourisme.fr/bandol/temps-forts/la-fete-des-vins-de-bandol/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Jazz à Porquerolles",
+  "genre": "festival",
+  "zone": "FR/region:Provence-Alpes-Côte d’Azur/archipel:Îles d’Hyères/ile:Porquerolles",
+  "lieux": [
+   "mediterranee-guides/provence-cote-d-azur/Baie de la Courtade",
+   "mediterranee-guides/osm-fr/Port de la Madrague de Giens",
+   "mediterranee-guides/provence-cote-d-azur/Port d'Hyères (Port Saint-Pierre)",
+   "mediterranee-guides/osm-fr/Port Des Salettes",
+   "mediterranee-guides/provence-cote-d-azur/Anse de Port-Man"
+  ],
+  "ville": "Porquerolles",
+  "lat": 43.001,
+  "lon": 6.203,
+  "mois": [
+   7
+  ],
+  "quand": "autour du 14 juillet, cinq soirs",
+  "prochaine": "",
+  "texte": "Festival de jazz installé au fort Sainte-Agathe, au-dessus du village de Porquerolles : cinq soirées de concerts en plein air face à la rade de Hyères, porté par une association locale.",
+  "conseil": "Le mouillage de la Courtade et le port de Porquerolles sont au plus plein de l'année la semaine du 14 juillet : arriver tôt le matin ou mouiller au large ; concerts le soir au fort, à dix minutes à pied du port.",
+  "source": "Association Jazz à Porquerolles",
+  "url": "https://www.jazzaporquerolles.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Corso fleuri du Lavandou",
+  "genre": "culture",
+  "zone": "FR/region:Provence-Alpes-Côte d’Azur/archipel:Îles d’Hyères/ile:Port-Cros",
+  "lieux": [
+   "mediterranee-guides/provence-cote-d-azur/Anse de Port-Man",
+   "mediterranee-guides/provence-cote-d-azur/Port d'Hyères (Port Saint-Pierre)"
+  ],
+  "ville": "Le Lavandou",
+  "lat": 43.137,
+  "lon": 6.368,
+  "mois": [
+   3
+  ],
+  "quand": "un dimanche de mi-mars",
+  "prochaine": "2027-03-14/2027-03-14",
+  "texte": "Défilé de chars fleuris et de groupes musicaux sur le front de mer du Lavandou, un dimanche de mars, qui clôt la saison des corsos du littoral varois avec bataille de fleurs entre chars et public.",
+  "conseil": "",
+  "source": "Office de tourisme du Lavandou",
+  "url": "https://www.ot-lelavandou.fr/agenda-fetes-animations-lelavandou/corso-fleuri-du-lavandou/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fête de la Saint-Pierre du Lavandou",
+  "genre": "fete_patronale",
+  "zone": "FR/region:Provence-Alpes-Côte d’Azur/archipel:Îles d’Hyères/ile:Port-Cros",
+  "lieux": [
+   "mediterranee-guides/provence-cote-d-azur/Anse de Port-Man",
+   "mediterranee-guides/provence-cote-d-azur/Port d'Hyères (Port Saint-Pierre)"
+  ],
+  "ville": "Le Lavandou",
+  "lat": 43.1375,
+  "lon": 6.37,
+  "mois": [
+   6
+  ],
+  "quand": "autour du 29 juin : messe à 10 h 30, procession vers le port à 11 h 30, bénédiction en mer à midi",
+  "prochaine": "",
+  "texte": "Pêcheurs, SNSM et plaisanciers du Lavandou fêtent chaque année saint Pierre : messe à l'église Saint-Louis, procession jusqu'au port avec le groupe folklorique et les bravadeurs de Vidauban, bénédiction des bateaux en mer à midi depuis les vedettes de l'île d'Or, puis réception de la prud'homie.",
+  "conseil": "La bénédiction se fait en mer devant le port vers midi : les bateaux de plaisance sont invités à suivre le cortège.",
+  "source": "Office de tourisme du Lavandou",
+  "url": "https://www.ot-lelavandou.fr/uk/agenda-fetes-animations-lelavandou/fete-de-la-saint-pierre/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Escale à Sète",
+  "genre": "festival",
+  "zone": "FR/region:Occitanie",
+  "lieux": [
+   "mediterranee-guides/osm-fr/IGY Sète Marina"
+  ],
+  "ville": "Sète",
+  "lat": 43.4035,
+  "lon": 3.699,
+  "mois": [
+   4
+  ],
+  "quand": "mi-avril des années paires, une semaine",
+  "prochaine": "2028-04-11/2028-04-17",
+  "texte": "Fête des traditions maritimes organisée tous les deux ans : grands voiliers et vieux gréements de toute la Méditerranée et de l'Atlantique amarrés dans les canaux et le port, parades, chants de marins, métiers de la mer et joutes.",
+  "conseil": "Les quais et une partie des canaux sont réservés aux voiliers invités pendant la semaine : la marina est pleine, réserver des mois à l'avance ; parade d'entrée et de sortie des grands voiliers à surveiller devant le port.",
+  "source": "Escale à Sète",
+  "url": "https://escaleasete.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fête votive du Grau-du-Roi",
+  "genre": "fete_patronale",
+  "zone": "FR/region:Occitanie",
+  "lieux": [
+   "mediterranee-guides/osm-fr/Halte Nautique du Grau du Roi"
+  ],
+  "ville": "Le Grau-du-Roi",
+  "lat": 43.5375,
+  "lon": 4.136,
+  "mois": [
+   9
+  ],
+  "quand": "dix jours à la mi-septembre",
+  "prochaine": "",
+  "texte": "Fête votive camarguaise née en 1946 : dix jours d'abrivados et de bandidos lâchés depuis le pont tournant, encierros à la Plagette, courses camarguaises aux arènes, tournoi de joutes sur le canal et défis dans le bassin du port de pêche, bals place de la République.",
+  "conseil": "Les taureaux sont lâchés chaque jour depuis le pont tournant : quais du canal fermés pendant les abrivados ; joutes sur le canal et dans le port de pêche, halte nautique très demandée.",
+  "source": "Office de tourisme Le Grau-du-Roi Port Camargue",
+  "url": "https://letsgrau.com/actualites/la-fete-votive-du-grau-du-roi/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fête de la Saint-Pierre et des pêcheurs du Grau-du-Roi",
+  "genre": "fete_patronale",
+  "zone": "FR/region:Occitanie",
+  "lieux": [
+   "mediterranee-guides/osm-fr/Halte Nautique du Grau du Roi"
+  ],
+  "ville": "Le Grau-du-Roi",
+  "lat": 43.533,
+  "lon": 4.137,
+  "mois": [
+   6
+  ],
+  "quand": "troisième week-end de juin, du vendredi au dimanche",
+  "prochaine": "",
+  "texte": "Les pêcheurs graulens fêtent saint Pierre un week-end de juin : tournoi de joutes sur chariots sur le front de mer, hommage aux marins disparus avec dépôt de gerbes au môle rive gauche, bénédiction des bateaux sur le canal du Nouveau Port le vendredi soir, puis joutes et festivités tout le week-end.",
+  "conseil": "La bénédiction des bateaux a lieu sur le canal du Nouveau Port le vendredi vers 19 h 30 : trafic du chenal perturbé ce soir-là.",
+  "source": "Objectif Sud (presse locale)",
+  "url": "https://www.objectifsud.fr/actualites/grau-du-roi-joutes-recueillement-et-benediction-des-bateaux-pour-ouvrir-la-fete-de-la-saint-pierre-165762.php",
+  "confiance": "moyenne"
+ }
+]

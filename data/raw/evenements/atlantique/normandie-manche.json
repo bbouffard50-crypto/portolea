@@ -1,0 +1,1002 @@
+[
+ {
+  "nom": "Rolex Fastnet Race – arrivée à Cherbourg",
+  "genre": "course_au_large",
+  "zone": "FR/region:Normandie",
+  "lieux": [
+   "atlantique-guides/normandie/Cherbourg – Port Chantereyne",
+   "atlantique-guides/osm-fr/Port de Tourlaville",
+   "atlantique-guides/osm-fr/Port de Querqueville",
+   "atlantique-guides/osm-fr/Port du Cap Levy",
+   "atlantique-guides/osm-fr/Port Pignot",
+   "atlantique-guides/normandie/Omonville-la-Rogue"
+  ],
+  "ville": "Cherbourg-en-Cotentin",
+  "lat": 49.648,
+  "lon": -1.623,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "fin juillet des années impaires, pendant la semaine qui suit le départ de Cowes",
+  "prochaine": "",
+  "texte": "Course au large de référence, courue depuis un siècle et les années impaires : départ de Cowes, tour du rocher du Fastnet et arrivée à Cherbourg-en-Cotentin, où un village accueille pendant une semaine une flotte de plus de 400 bateaux.",
+  "conseil": "Port Chantereyne est réservé en grande partie à la flotte de course cette semaine-là : prévenir le port à l'avance ou prévoir une autre escale ; forte circulation de voiliers à l'approche de la grande rade.",
+  "source": "Royal Ocean Racing Club",
+  "url": "https://www.rolexfastnetrace.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Drheam Cup – Grand Prix de France de course au large",
+  "genre": "course_au_large",
+  "zone": "FR/region:Normandie",
+  "lieux": [
+   "atlantique-guides/normandie/Cherbourg – Port Chantereyne",
+   "atlantique-guides/osm-fr/Port de Tourlaville",
+   "atlantique-guides/osm-fr/Port de Querqueville",
+   "atlantique-guides/osm-fr/Port du Cap Levy",
+   "atlantique-guides/osm-fr/Port Pignot",
+   "atlantique-guides/normandie/Omonville-la-Rogue"
+  ],
+  "ville": "Cherbourg-en-Cotentin",
+  "lat": 49.647,
+  "lon": -1.621,
+  "mois": [
+   7
+  ],
+  "quand": "deuxième semaine de juillet des années paires, village de quatre jours puis départ en grande rade",
+  "prochaine": "",
+  "texte": "Course au large bisannuelle réunissant une centaine de bateaux, des IMOCA aux voiliers de croisière en équipage ou en double, avec un village ouvert au public sur la plage Verte de Cherbourg avant le départ donné dans la grande rade.",
+  "conseil": "Le départ est donné en grande rade de Cherbourg un dimanche matin : éviter la ligne de départ et prévoir une place à Chantereyne quelques jours avant.",
+  "source": "Drheam Cup",
+  "url": "https://www.drheam-cup.com/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Les Art'Zimutés",
+  "genre": "festival",
+  "zone": "FR/region:Normandie",
+  "lieux": [
+   "atlantique-guides/osm-fr/Port de Tourlaville",
+   "atlantique-guides/normandie/Cherbourg – Port Chantereyne",
+   "atlantique-guides/osm-fr/Port de Querqueville",
+   "atlantique-guides/osm-fr/Port du Cap Levy",
+   "atlantique-guides/osm-fr/Port Pignot"
+  ],
+  "ville": "Cherbourg-en-Cotentin",
+  "lat": 49.646,
+  "lon": -1.57,
+  "mois": [
+   6
+  ],
+  "quand": "quatre jours fin juin",
+  "prochaine": "2027-06-23/2027-06-26",
+  "texte": "Festival de musiques actuelles organisé par une association cherbourgeoise active depuis la fin des années 1990, sur quatre jours sur la Plage Verte, en bord de mer à Cherbourg, avec des têtes d'affiche et des groupes émergents.",
+  "conseil": "",
+  "source": "Musiques en Herbe",
+  "url": "https://www.lesartzimutes.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Les Traversées Tatihou",
+  "genre": "festival",
+  "zone": "FR/region:Normandie",
+  "lieux": [
+   "atlantique-guides/normandie/Rade de Saint-Vaast – Tatihou",
+   "atlantique-guides/normandie/Saint-Vaast-la-Hougue",
+   "atlantique-guides/normandie/Barfleur",
+   "atlantique-guides/normandie/Îles Saint-Marcouf"
+  ],
+  "ville": "Saint-Vaast-la-Hougue",
+  "lat": 49.59,
+  "lon": -1.238,
+  "mois": [
+   8
+  ],
+  "quand": "cinq jours début ou mi-août, calés sur les grandes marées",
+  "prochaine": "2027-08-03/2027-08-07",
+  "texte": "Festival des musiques du large sur l'île Tatihou, face à Saint-Vaast-la-Hougue : le public rejoint les concerts à pied à marée basse, au rythme des marées, et près de 19 000 festivaliers se pressent sur cinq jours.",
+  "conseil": "La rade de Saint-Vaast et le port sont très fréquentés pendant le festival ; attention aux groupes de piétons qui traversent l'estran vers Tatihou à basse mer.",
+  "source": "Département de la Manche",
+  "url": "https://traversees-tatihou.manche.fr/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Carnaval de Granville",
+  "genre": "carnaval",
+  "zone": "FR/region:Normandie",
+  "lieux": [
+   "atlantique-guides/normandie/Granville – port de Hérel",
+   "atlantique-guides/osm-fr/La Conchée (Sud)",
+   "atlantique-guides/osm-fr/Les Huguenans",
+   "atlantique-guides/osm-fr/Port Marie",
+   "atlantique-guides/normandie/Îles Chausey – le Sound",
+   "atlantique-guides/osm-fr/Anse à la Truelle",
+   "atlantique-guides/osm-fr/Port Homard"
+  ],
+  "ville": "Granville",
+  "lat": 48.838,
+  "lon": -1.596,
+  "mois": [
+   2,
+   3
+  ],
+  "quand": "cinq jours autour de Mardi gras, du vendredi au mardi",
+  "prochaine": "2027-02-05/2027-02-09",
+  "texte": "Carnaval inscrit au patrimoine culturel immatériel de l'humanité, né des départs des terre-neuvas : quatre cavalcades d'une cinquantaine de chars satiriques, bals et concerts sous chapiteau, et environ 180 000 visiteurs dans la ville haute et le port.",
+  "conseil": "Ville saturée et hébergements complets ; le port de Hérel reste calme en hiver mais les cavalcades passent sur les quais.",
+  "source": "Comité du Carnaval de Granville",
+  "url": "https://www.carnaval-de-granville.fr/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Toute la mer sur un plateau",
+  "genre": "gastronomie",
+  "zone": "FR/region:Normandie",
+  "lieux": [
+   "atlantique-guides/normandie/Granville – port de Hérel",
+   "atlantique-guides/osm-fr/La Conchée (Sud)",
+   "atlantique-guides/osm-fr/Les Huguenans",
+   "atlantique-guides/osm-fr/Port Marie",
+   "atlantique-guides/normandie/Îles Chausey – le Sound",
+   "atlantique-guides/osm-fr/Anse à la Truelle",
+   "atlantique-guides/osm-fr/Port Homard"
+  ],
+  "ville": "Granville",
+  "lat": 48.836,
+  "lon": -1.6,
+  "mois": [
+   10
+  ],
+  "quand": "premier week-end d'octobre, le samedi et le dimanche de 10 h à 18 h",
+  "prochaine": "",
+  "texte": "Fête des coquillages et crustacés de la baie de Granville-Chausey à la halle à marée du port de pêche, qui ouvre la saison de la coquille Saint-Jacques : vente et dégustation des produits débarqués, accès libre.",
+  "conseil": "La halle à marée est à deux pas du port de plaisance de Hérel : escale gourmande sans contrainte particulière.",
+  "source": "Office de tourisme Granville Terre et Mer",
+  "url": "https://en.tourisme-granville-terre-mer.com/immerse/during-highlights/all-the-sea-on-a-plateau-shellfish-festival/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Les Sorties de Bain",
+  "genre": "festival",
+  "zone": "FR/region:Normandie",
+  "lieux": [
+   "atlantique-guides/normandie/Granville – port de Hérel",
+   "atlantique-guides/osm-fr/La Conchée (Sud)",
+   "atlantique-guides/osm-fr/Les Huguenans",
+   "atlantique-guides/osm-fr/Port Marie",
+   "atlantique-guides/normandie/Îles Chausey – le Sound",
+   "atlantique-guides/osm-fr/Anse à la Truelle",
+   "atlantique-guides/osm-fr/Port Homard"
+  ],
+  "ville": "Granville",
+  "lat": 48.8378,
+  "lon": -1.599,
+  "mois": [
+   7
+  ],
+  "quand": "quatre jours début juillet",
+  "prochaine": "2027-07-01/2027-07-04",
+  "texte": "Festival des arts de la rue qui transforme Granville en scène à ciel ouvert pendant quatre jours : compagnies programmées et spectacles off dans les rues, sur les places et le long du port, au début de l'été.",
+  "conseil": "",
+  "source": "Festival Sorties de Bain",
+  "url": "https://www.sortiesdebain.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "D-Day Festival Normandy",
+  "genre": "culture",
+  "zone": "FR/region:Normandie",
+  "lieux": [
+   "atlantique-guides/normandie/Port-en-Bessin-Huppain",
+   "atlantique-guides/normandie/Courseulles-sur-Mer"
+  ],
+  "ville": "Arromanches-les-Bains",
+  "lat": 49.34,
+  "lon": -0.622,
+  "mois": [
+   5,
+   6
+  ],
+  "quand": "deux semaines autour du 6 juin",
+  "prochaine": "",
+  "texte": "Chaque année depuis 2007, une centaine de rendez-vous commémoratifs sur les plages du Débarquement autour du 6 juin : défilés de véhicules d'époque, parachutages, bals et concerts années 40, camps de reconstitution et feux d'artifice.",
+  "conseil": "Ports du Bessin et de la Côte de Nacre très demandés début juin ; feux d'artifice visibles du large à Arromanches et sur les plages voisines.",
+  "source": "Office de tourisme de Bayeux Intercom",
+  "url": "https://www.bayeux-bessin-tourisme.com/fr/grands-evenements/d-day-festival-normandy",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Le Goût du Large",
+  "genre": "gastronomie",
+  "zone": "FR/region:Normandie",
+  "lieux": [
+   "atlantique-guides/normandie/Port-en-Bessin-Huppain"
+  ],
+  "ville": "Port-en-Bessin-Huppain",
+  "lat": 49.347,
+  "lon": -0.756,
+  "mois": [
+   11
+  ],
+  "quand": "un week-end début novembre",
+  "prochaine": "",
+  "texte": "Fête de la coquille Saint-Jacques sur les quais de Port-en-Bessin : menus coquille dans les restaurants du port, vieux gréements à quai, animations et festival de musiques maritimes sous chapiteau place Seurat, accès gratuit.",
+  "conseil": "Les quais du bassin sont occupés par la fête et les vieux gréements ce week-end-là : se renseigner au port pour une place.",
+  "source": "Office de tourisme de Bayeux Intercom",
+  "url": "https://www.bayeux-bessin-tourisme.com/fr/grands-evenements/festival-le-gout-du-large",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fête de la coquille Saint-Jacques de Ouistreham",
+  "genre": "gastronomie",
+  "zone": "FR/region:Normandie",
+  "lieux": [
+   "atlantique-guides/normandie/Ouistreham",
+   "atlantique-guides/normandie/Dives-sur-Mer – Port-Guillaume",
+   "atlantique-guides/normandie/Caen – bassin Saint-Pierre",
+   "atlantique-guides/normandie/Courseulles-sur-Mer"
+  ],
+  "ville": "Ouistreham",
+  "lat": 49.28,
+  "lon": -0.25,
+  "mois": [
+   10
+  ],
+  "quand": "un week-end mi-octobre",
+  "prochaine": "",
+  "texte": "Rendez-vous d'automne sur le port de Ouistreham autour de la coquille Saint-Jacques de la baie de Seine, au début de la saison de pêche : vente directe des pêcheurs, dégustations et animations sur les quais.",
+  "conseil": "",
+  "source": "Normandie Tourisme",
+  "url": "https://www.normandie-tourisme.fr/temps-fort/fetes-de-la-coquille-saint-jacques/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Fête de la coquille Saint-Jacques de Courseulles",
+  "genre": "gastronomie",
+  "zone": "FR/region:Normandie",
+  "lieux": [
+   "atlantique-guides/normandie/Courseulles-sur-Mer",
+   "atlantique-guides/normandie/Ouistreham",
+   "atlantique-guides/normandie/Caen – bassin Saint-Pierre"
+  ],
+  "ville": "Courseulles-sur-Mer",
+  "lat": 49.333,
+  "lon": -0.46,
+  "mois": [
+   11
+  ],
+  "quand": "un week-end fin novembre",
+  "prochaine": "",
+  "texte": "Fête de la coquille Saint-Jacques sur le port de Courseulles-sur-Mer, l'un des ports coquilliers de la Côte de Nacre : vente directe à la criée, dégustations, animations sur les quais pendant un week-end de novembre.",
+  "conseil": "",
+  "source": "Normandie Tourisme",
+  "url": "https://www.normandie-tourisme.fr/temps-fort/fetes-de-la-coquille-saint-jacques/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Coquille Saint-Jacques en fête à Grandcamp-Maisy",
+  "genre": "gastronomie",
+  "zone": "FR/region:Normandie",
+  "lieux": [
+   "atlantique-guides/normandie/Grandcamp-Maisy",
+   "atlantique-guides/normandie/Isigny-sur-Mer",
+   "atlantique-guides/normandie/Îles Saint-Marcouf",
+   "atlantique-guides/normandie/Carentan"
+  ],
+  "ville": "Grandcamp-Maisy",
+  "lat": 49.389,
+  "lon": -1.048,
+  "mois": [
+   11
+  ],
+  "quand": "un week-end fin novembre",
+  "prochaine": "",
+  "texte": "Fête de la coquille Saint-Jacques sur le port de Grandcamp-Maisy, port de pêche de la baie des Veys, pendant un week-end de fin novembre : vente des pêcheurs, dégustations et animations autour du bassin.",
+  "conseil": "",
+  "source": "Normandie Tourisme",
+  "url": "https://www.normandie-tourisme.fr/temps-fort/fetes-de-la-coquille-saint-jacques/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festival Beauregard",
+  "genre": "festival",
+  "zone": "FR/region:Normandie",
+  "lieux": [
+   "atlantique-guides/normandie/Caen – bassin Saint-Pierre",
+   "atlantique-guides/normandie/Ouistreham",
+   "atlantique-guides/normandie/Courseulles-sur-Mer"
+  ],
+  "ville": "Hérouville-Saint-Clair",
+  "lat": 49.213,
+  "lon": -0.329,
+  "mois": [
+   6,
+   7
+  ],
+  "quand": "cinq jours fin juin – début juillet",
+  "prochaine": "2027-06-30/2027-07-04",
+  "texte": "Grand festival de musiques actuelles organisé depuis 2009 dans le parc d'un château du XIXe siècle à Hérouville-Saint-Clair, aux portes de Caen et à quelques kilomètres du canal de Ouistreham : cinq jours de concerts avec des têtes d'affiche internationales.",
+  "conseil": "",
+  "source": "Festival Beauregard",
+  "url": "https://www.festivalbeauregard.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fête des Marins de Honfleur",
+  "genre": "fete_patronale",
+  "zone": "FR/region:Normandie",
+  "lieux": [
+   "atlantique-guides/normandie/Honfleur",
+   "atlantique-guides/normandie/Deauville-Trouville",
+   "atlantique-guides/normandie/Le Havre",
+   "atlantique-guides/normandie/Port-Deauville"
+  ],
+  "ville": "Honfleur",
+  "lat": 49.42,
+  "lon": 0.233,
+  "mois": [
+   5,
+   6
+  ],
+  "quand": "week-end de Pentecôte, du samedi au lundi",
+  "prochaine": "",
+  "texte": "Tradition vieille de plus de 150 ans : la ville se pavoise, les bateaux sortent du port en cortège le dimanche pour la bénédiction de la mer dans l'estuaire, puis le lundi une procession de maquettes de bateaux fleuries monte vers la chapelle Notre-Dame-de-Grâce.",
+  "conseil": "Le Vieux Bassin et l'avant-port sont pleins et animés tout le week-end de Pentecôte ; le dimanche après-midi, les bateaux pavoisés sortent en défilé dans le chenal.",
+  "source": "Office de tourisme de Honfleur",
+  "url": "https://www.ot-honfleur.fr/temps-fort/fete-des-marins/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "14 juillet à Honfleur",
+  "genre": "fete_nationale",
+  "zone": "FR/region:Normandie",
+  "lieux": [
+   "atlantique-guides/normandie/Honfleur",
+   "atlantique-guides/normandie/Deauville-Trouville",
+   "atlantique-guides/normandie/Le Havre",
+   "atlantique-guides/normandie/Port-Deauville"
+  ],
+  "ville": "Honfleur",
+  "lat": 49.42,
+  "lon": 0.233,
+  "mois": [
+   7
+  ],
+  "quand": "le 14 juillet",
+  "prochaine": "2027-07-14/2027-07-14",
+  "texte": "Fête nationale à la mode honfleuraise : cérémonie du matin place Sorel, jeux maritimes traditionnels dans le Vieux Bassin au cours de la journée et feu d'artifice le soir sur le port.",
+  "conseil": "Feu d'artifice tiré sur le port, visible depuis le Vieux Bassin et l'avant-port.",
+  "source": "Office de tourisme de Honfleur",
+  "url": "https://www.ot-honfleur.fr/temps-fort/celebrer-le-14-juillet-a-honfleur/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fête de la Coquille et de la Pêche de Honfleur",
+  "genre": "gastronomie",
+  "zone": "FR/region:Normandie",
+  "lieux": [
+   "atlantique-guides/normandie/Honfleur",
+   "atlantique-guides/normandie/Deauville-Trouville",
+   "atlantique-guides/normandie/Le Havre",
+   "atlantique-guides/normandie/Port-Deauville"
+  ],
+  "ville": "Honfleur",
+  "lat": 49.42,
+  "lon": 0.233,
+  "mois": [
+   10
+  ],
+  "quand": "un week-end d'octobre",
+  "prochaine": "",
+  "texte": "Fête de la pêche honfleuraise sur les quais du port un week-end d'octobre : coquilles Saint-Jacques et produits de la pêche vendus par les marins, dégustations et animations autour du Vieux Bassin, entrée libre.",
+  "conseil": "",
+  "source": "Office de tourisme de Honfleur",
+  "url": "https://www.ot-honfleur.fr/temps-fort/fete-de-la-coquille-et-de-la-peche/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festival du Cinéma Américain de Deauville",
+  "genre": "festival",
+  "zone": "FR/region:Normandie",
+  "lieux": [
+   "atlantique-guides/normandie/Port-Deauville",
+   "atlantique-guides/normandie/Deauville-Trouville",
+   "atlantique-guides/normandie/Honfleur",
+   "atlantique-guides/normandie/Dives-sur-Mer – Port-Guillaume",
+   "atlantique-guides/normandie/Le Havre"
+  ],
+  "ville": "Deauville",
+  "lat": 49.36,
+  "lon": 0.07,
+  "mois": [
+   9
+  ],
+  "quand": "dix jours début septembre",
+  "prochaine": "2027-09-03/2027-09-12",
+  "texte": "Festival de cinéma consacré aux productions américaines, installé à Deauville depuis les années 1970 : dix jours de projections au CID et sur la plage, tapis rouge et cabines des Planches baptisées au nom des stars invitées.",
+  "conseil": "Port-Deauville et le bassin Morny sont très demandés pendant le festival ; réserver.",
+  "source": "Festival du Cinéma Américain de Deauville",
+  "url": "https://www.festival-deauville.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Marché de la coquille Saint-Jacques de Trouville",
+  "genre": "gastronomie",
+  "zone": "FR/region:Normandie",
+  "lieux": [
+   "atlantique-guides/normandie/Deauville-Trouville",
+   "atlantique-guides/normandie/Port-Deauville",
+   "atlantique-guides/normandie/Honfleur",
+   "atlantique-guides/normandie/Le Havre",
+   "atlantique-guides/normandie/Dives-sur-Mer – Port-Guillaume"
+  ],
+  "ville": "Trouville-sur-Mer",
+  "lat": 49.366,
+  "lon": 0.082,
+  "mois": [
+   12
+  ],
+  "quand": "un week-end début décembre",
+  "prochaine": "",
+  "texte": "Marché dédié à la coquille Saint-Jacques sur les quais de Trouville-sur-Mer, port de pêche de la Côte Fleurie, un week-end de début décembre : vente directe des pêcheurs et dégustations face à la poissonnerie.",
+  "conseil": "",
+  "source": "Normandie Tourisme",
+  "url": "https://www.normandie-tourisme.fr/temps-fort/fetes-de-la-coquille-saint-jacques/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Transat Café L'Or Le Havre Normandie – départ",
+  "genre": "course_au_large",
+  "zone": "FR/region:Normandie",
+  "lieux": [
+   "atlantique-guides/normandie/Le Havre",
+   "atlantique-guides/normandie/Honfleur",
+   "atlantique-guides/normandie/Port-Deauville",
+   "atlantique-guides/normandie/Deauville-Trouville"
+  ],
+  "ville": "Le Havre",
+  "lat": 49.487,
+  "lon": 0.116,
+  "mois": [
+   10,
+   11
+  ],
+  "quand": "fin octobre – début novembre des années impaires, village d'une dizaine de jours puis départ",
+  "prochaine": "2027-10-31/2027-10-31",
+  "texte": "Transat en double courue les années impaires depuis Le Havre vers les Antilles : le village de course s'installe sur les quais du bassin Paul Vatine face aux Docks Vauban avec les IMOCA, Ocean Fifty, Class40 et Ultim, avant le départ donné au large de la plage.",
+  "conseil": "Le bassin Paul Vatine est réquisitionné par la flotte de course ; le jour du départ, nombreux spectateurs sur l'eau et zone de départ à éviter devant Le Havre.",
+  "source": "Transat Café L'Or",
+  "url": "https://www.transatcafelor.org/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Un Été au Havre",
+  "genre": "culture",
+  "zone": "FR/region:Normandie",
+  "lieux": [
+   "atlantique-guides/normandie/Le Havre",
+   "atlantique-guides/normandie/Honfleur",
+   "atlantique-guides/normandie/Port-Deauville",
+   "atlantique-guides/normandie/Deauville-Trouville"
+  ],
+  "ville": "Le Havre",
+  "lat": 49.493,
+  "lon": 0.107,
+  "mois": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "quand": "de fin juin à mi-septembre",
+  "prochaine": "",
+  "texte": "Parcours d'art contemporain né en 2017 pour les 500 ans de la ville et du port : chaque été, de nouvelles œuvres monumentales sont installées dans les rues, sur le front de mer et autour des bassins, en accès libre.",
+  "conseil": "",
+  "source": "Un Été au Havre",
+  "url": "https://www.uneteauhavre.fr/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festival international de cerfs-volants de Dieppe",
+  "genre": "festival",
+  "zone": "FR/region:Normandie",
+  "lieux": [
+   "atlantique-guides/normandie/Dieppe"
+  ],
+  "ville": "Dieppe",
+  "lat": 49.928,
+  "lon": 1.08,
+  "mois": [
+   9
+  ],
+  "quand": "neuf jours mi-septembre, les années impaires",
+  "prochaine": "2027-09-11/2027-09-19",
+  "texte": "Tous les deux ans, plus de 200 cerfs-volistes venus d'une trentaine de pays envahissent les huit hectares de pelouses du front de mer de Dieppe pendant neuf jours : démonstrations, cerfs-volants géants et vols de nuit.",
+  "conseil": "Le ciel au-dessus de la plage est occupé par les cerfs-volants ; spectacle visible depuis l'avant-port et le bassin.",
+  "source": "Office de tourisme de Dieppe",
+  "url": "https://www.dieppetourisme.com/agenda/festival-international-de-cerfs-volants/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Foire aux harengs et à la coquille Saint-Jacques de Dieppe",
+  "genre": "gastronomie",
+  "zone": "FR/region:Normandie",
+  "lieux": [
+   "atlantique-guides/normandie/Dieppe"
+  ],
+  "ville": "Dieppe",
+  "lat": 49.926,
+  "lon": 1.085,
+  "mois": [
+   11
+  ],
+  "quand": "troisième week-end de novembre",
+  "prochaine": "",
+  "texte": "La plus ancienne des fêtes du hareng de la côte : les restaurateurs sortent leurs grils sur les quais Henri IV, du Carénage et Duquesne, brochettes de hareng et de coquilles, concours d'énucléage, défilé de la confrérie et feu d'artifice le samedi soir.",
+  "conseil": "Les quais du bassin Duquesne et du Carénage sont fermés à la circulation et bondés ; feu d'artifice du samedi soir visible depuis le port.",
+  "source": "Office de tourisme de Dieppe",
+  "url": "https://www.dieppetourisme.com/agenda/foire-aux-harengs-et-a-la-coquille-saint-jacques/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fête de la Mer de Dieppe",
+  "genre": "fete_patronale",
+  "zone": "FR/region:Normandie",
+  "lieux": [
+   "atlantique-guides/normandie/Dieppe"
+  ],
+  "ville": "Dieppe",
+  "lat": 49.928,
+  "lon": 1.083,
+  "mois": [
+   6
+  ],
+  "quand": "un week-end début juin",
+  "prochaine": "",
+  "texte": "Dieppe célèbre la mer un week-end de début juin, en même temps que la Fête du nautisme : animations sur les quais du port et sur le front de mer, initiations aux sports nautiques et hommage aux gens de mer.",
+  "conseil": "",
+  "source": "Office de tourisme de Dieppe",
+  "url": "https://www.dieppetourisme.com/agenda/temps-forts-2026/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Feu d'artifice du 13 juillet à Dieppe",
+  "genre": "culture",
+  "zone": "FR/region:Normandie",
+  "lieux": [
+   "atlantique-guides/normandie/Dieppe"
+  ],
+  "ville": "Dieppe",
+  "lat": 49.93,
+  "lon": 1.08,
+  "mois": [
+   7
+  ],
+  "quand": "le 13 juillet au soir",
+  "prochaine": "",
+  "texte": "Feu d'artifice de la fête nationale tiré la veille du 14 juillet depuis le front de mer de Dieppe, dans la grande anse entre les falaises, suivi d'un bal populaire.",
+  "conseil": "Feu d'artifice visible depuis l'avant-port et le bassin de plaisance.",
+  "source": "Office de tourisme de Dieppe",
+  "url": "https://www.dieppetourisme.com/agenda/temps-forts-2026/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "La Harengade du Tréport",
+  "genre": "gastronomie",
+  "zone": "FR/region:Normandie",
+  "lieux": [
+   "atlantique-guides/normandie/Le Tréport"
+  ],
+  "ville": "Le Tréport",
+  "lat": 50.06,
+  "lon": 1.376,
+  "mois": [
+   11
+  ],
+  "quand": "un week-end début novembre",
+  "prochaine": "",
+  "texte": "Fête du hareng sur les quais du Tréport, port de pêche de la Bresle : harengs grillés et fumés, étals des pêcheurs et animations sur le port pendant un week-end de novembre, quand les bancs de harengs longent la côte.",
+  "conseil": "",
+  "source": "Normandie Tourisme",
+  "url": "https://www.normandie-tourisme.fr/temps-fort/fetes-du-hareng/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Fête du hareng de Saint-Valery-en-Caux",
+  "genre": "gastronomie",
+  "zone": "FR/region:Normandie",
+  "lieux": [
+   "atlantique-guides/normandie/Saint-Valery-en-Caux"
+  ],
+  "ville": "Saint-Valery-en-Caux",
+  "lat": 49.869,
+  "lon": 0.711,
+  "mois": [
+   11
+  ],
+  "quand": "un week-end fin novembre",
+  "prochaine": "",
+  "texte": "Fête du hareng autour du bassin de Saint-Valery-en-Caux un week-end de fin novembre : harengs grillés sur les quais, vente des pêcheurs et animations sur le port de la Côte d'Albâtre.",
+  "conseil": "",
+  "source": "Normandie Tourisme",
+  "url": "https://www.normandie-tourisme.fr/temps-fort/fetes-du-hareng/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Fête du hareng de Fécamp",
+  "genre": "gastronomie",
+  "zone": "FR/region:Normandie",
+  "lieux": [
+   "atlantique-guides/normandie/Fécamp"
+  ],
+  "ville": "Fécamp",
+  "lat": 49.762,
+  "lon": 0.364,
+  "mois": [
+   11
+  ],
+  "quand": "dernier week-end de novembre",
+  "prochaine": "",
+  "texte": "Fécamp, ancien port morutier et harenguier, fête le hareng sur les quais du port le dernier week-end de novembre : village de grillades, vente de poisson par les pêcheurs, repas, concerts et élection de la reine du hareng.",
+  "conseil": "",
+  "source": "Normandie Tourisme",
+  "url": "https://www.normandie-tourisme.fr/temps-fort/fetes-du-hareng/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "La Côte d'Opale fête la Mer à Boulogne-sur-Mer",
+  "genre": "festival",
+  "zone": "FR/region:Hauts-de-France",
+  "lieux": [
+   "atlantique-guides/hauts-de-france/Boulogne-sur-Mer"
+  ],
+  "ville": "Boulogne-sur-Mer",
+  "lat": 50.727,
+  "lon": 1.598,
+  "mois": [
+   7
+  ],
+  "quand": "du jeudi au dimanche à la mi-juillet, les années paires",
+  "prochaine": "",
+  "texte": "Tous les deux ans, Boulogne-sur-Mer réunit vieux gréements et bateaux traditionnels dans son port : village maritime des jardins de Nausicaá au bassin Napoléon le long des quais Gambetta et des Paquebots, sorties en mer, dégustations, ateliers et visites de bateaux, accès gratuit.",
+  "conseil": "Les quais Gambetta et des Paquebots sont occupés par les gréements et le village ; se renseigner au port de plaisance pour une place.",
+  "source": "Communauté d'agglomération du Boulonnais",
+  "url": "https://www.agglo-boulonnais.fr/a-votre-service/se-divertir/les-grands-rendez-vous/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fête du Hareng Roi d'Étaples",
+  "genre": "gastronomie",
+  "zone": "FR/region:Hauts-de-France",
+  "lieux": [
+   "atlantique-guides/hauts-de-france/Étaples – Le Touquet"
+  ],
+  "ville": "Étaples-sur-Mer",
+  "lat": 50.515,
+  "lon": 1.635,
+  "mois": [
+   11
+  ],
+  "quand": "un week-end mi-novembre",
+  "prochaine": "",
+  "texte": "Depuis plus de trente ans, Étaples fête le hareng roi sur le port départemental, au bord de la baie de Canche : dégustations de harengs fumés, grillés et marinés, village de jeux et chants de marins, concert et hommage aux marins disparus au calvaire, 10 000 à 15 000 visiteurs.",
+  "conseil": "",
+  "source": "Festivals en France (agrégateur)",
+  "url": "https://www.festivalenfrance.com/festival/fete-du-hareng-roi-detaples",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Carnaval de Dunkerque",
+  "genre": "carnaval",
+  "zone": "FR/region:Hauts-de-France",
+  "lieux": [
+   "atlantique-guides/hauts-de-france/Dunkerque – Bassin du Commerce",
+   "atlantique-guides/hauts-de-france/Dunkerque – Bassin de la Marine",
+   "atlantique-guides/hauts-de-france/Dunkerque – Port du Grand Large"
+  ],
+  "ville": "Dunkerque",
+  "lat": 51.038,
+  "lon": 2.377,
+  "mois": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "quand": "de janvier à avril, bals le samedi soir et bandes le dimanche, le lundi et le Mardi gras",
+  "prochaine": "",
+  "texte": "Carnaval hérité des fêtes données aux marins avant leur départ pour la pêche à Islande : pendant trois mois, les masquelours en clet'che défilent en bandes derrière les fifres, forêts de parapluies et chahut dans les rues, avec un sommet la semaine de Mardi gras.",
+  "conseil": "Centre-ville saturé les jours de bande ; les bassins du Commerce et de la Marine sont au cœur de la fête.",
+  "source": "Office de tourisme de Dunkerque",
+  "url": "https://www.dunkerque-tourisme.fr/decouvrir/top-10-des-evenements/le-carnaval-de-dunkerque/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Dunkerque fête la mer",
+  "genre": "festival",
+  "zone": "FR/region:Hauts-de-France",
+  "lieux": [
+   "atlantique-guides/hauts-de-france/Dunkerque – Bassin de la Marine",
+   "atlantique-guides/hauts-de-france/Dunkerque – Bassin du Commerce",
+   "atlantique-guides/hauts-de-france/Dunkerque – Port du Grand Large"
+  ],
+  "ville": "Dunkerque",
+  "lat": 51.0375,
+  "lon": 2.372,
+  "mois": [
+   6
+  ],
+  "quand": "un week-end début juin, du vendredi au dimanche",
+  "prochaine": "",
+  "texte": "Trois jours de fête maritime sur le quai de la Citadelle : visites de grands voiliers comme le Belem ou la Duchesse Anne, sorties en mer, villages des métiers de la mer et des sports nautiques, concerts et dégustations, la plupart des animations gratuites.",
+  "conseil": "Quai de la Citadelle et bassin de la Marine occupés par les voiliers invités ; prévoir une place au Grand Large.",
+  "source": "Office de tourisme de Dunkerque",
+  "url": "https://www.dunkerque-tourisme.fr/decouvrir/top-10-des-evenements/dunkerque-fete-la-mer/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festival La Bonne Aventure",
+  "genre": "festival",
+  "zone": "FR/region:Hauts-de-France",
+  "lieux": [
+   "atlantique-guides/hauts-de-france/Dunkerque – Bassin du Commerce",
+   "atlantique-guides/hauts-de-france/Dunkerque – Port du Grand Large",
+   "atlantique-guides/hauts-de-france/Dunkerque – Bassin de la Marine"
+  ],
+  "ville": "Malo-les-Bains (Dunkerque)",
+  "lat": 51.045,
+  "lon": 2.4,
+  "mois": [
+   6
+  ],
+  "quand": "une dizaine de jours mi-juin",
+  "prochaine": "",
+  "texte": "Festival gratuit de musiques actuelles sur la digue et la plage de Malo-les-Bains : concerts, DJ sets, installations artistiques et parcours secrets vers des concerts surprises rejoints à pied, à vélo ou en bus.",
+  "conseil": "",
+  "source": "Office de tourisme de Dunkerque",
+  "url": "https://www.dunkerque-tourisme.fr/decouvrir/top-10-des-evenements/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Du Son sur les Flots",
+  "genre": "festival",
+  "zone": "FR/region:Hauts-de-France",
+  "lieux": [
+   "atlantique-guides/hauts-de-france/Gravelines – Bassin Vauban"
+  ],
+  "ville": "Grand-Fort-Philippe",
+  "lat": 50.999,
+  "lon": 2.11,
+  "mois": [
+   9
+  ],
+  "quand": "premier week-end de septembre, du vendredi soir au dimanche",
+  "prochaine": "",
+  "texte": "Festival gratuit de musiques et de gastronomie maritimes au Fort Filip, sur les quais de l'Aa à Grand-Fort-Philippe : concerts, chorale de chants de marins, banquet de la mer servi par les restaurateurs, championnat d'épluchage de bigorneaux et initiation à la yole.",
+  "conseil": "",
+  "source": "Les Agitateurs Public",
+  "url": "https://www.agitateurspublic.com/du-son-sur-les-flots-2026",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festival de cerfs-volants de Grand-Fort-Philippe",
+  "genre": "culture",
+  "zone": "FR/region:Hauts-de-France",
+  "lieux": [
+   "atlantique-guides/hauts-de-france/Gravelines – Bassin Vauban"
+  ],
+  "ville": "Grand-Fort-Philippe",
+  "lat": 51.005,
+  "lon": 2.105,
+  "mois": [
+   8
+  ],
+  "quand": "un week-end début août",
+  "prochaine": "",
+  "texte": "Week-end familial sur la plage de Grand-Fort-Philippe, à l'embouchure de l'Aa, où des cerfs-volants gonflables de près de trente mètres occupent le ciel au-dessus de la mer.",
+  "conseil": "Spectacle visible depuis le chenal de l'Aa et le large.",
+  "source": "Office de tourisme de Dunkerque",
+  "url": "https://www.dunkerque-tourisme.fr/decouvrir/top-10-des-evenements/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festival de l'Oiseau et de la Nature",
+  "genre": "culture",
+  "zone": "FR/region:Hauts-de-France",
+  "lieux": [
+   "atlantique-guides/hauts-de-france/Saint-Valery-sur-Somme",
+   "atlantique-guides/hauts-de-france/Le Crotoy"
+  ],
+  "ville": "Saint-Valery-sur-Somme",
+  "lat": 50.183,
+  "lon": 1.63,
+  "mois": [
+   4
+  ],
+  "quand": "neuf jours mi-avril",
+  "prochaine": "2027-04-17/2027-04-25",
+  "texte": "Neuf jours consacrés aux oiseaux de la baie de Somme : sorties guidées dans la baie et les mollières autour de Saint-Valery et du Crotoy, cinéma animalier et expositions photo, sur réservation.",
+  "conseil": "",
+  "source": "Office de tourisme Baie de Somme",
+  "url": "https://www.tourisme-baiedesomme.fr/temps-fort/festival-de-loiseau-2026/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Liberation Day – Saint-Pierre-Port",
+  "genre": "fete_nationale",
+  "zone": "GG",
+  "lieux": [
+   "atlantique-guides/osm-gg/Victoria Marina",
+   "atlantique-guides/osm-gg/Saint-Sampson Harbour",
+   "atlantique-guides/osm-gg/Beaucette Marina",
+   "atlantique-guides/osm-gg/Havre Gosselin",
+   "atlantique-guides/osm-gg/Creux Harbour"
+  ],
+  "ville": "Saint-Pierre-Port",
+  "lat": 49.456,
+  "lon": -2.535,
+  "mois": [
+   5
+  ],
+  "quand": "le 9 mai",
+  "prochaine": "",
+  "texte": "Fête nationale de Guernesey commémorant la libération de 1945 : défilé militaire du White Rock à l'église de la Ville, cavalcade d'une centaine de véhicules d'époque sur le front de mer, scènes musicales sur Albert Pier et North Beach, entrée libre à Castle Cornet et feu d'artifice tiré de La Vallette.",
+  "conseil": "Front de mer et jetées de Saint-Pierre-Port fermés à la circulation et noirs de monde ; feu d'artifice visible depuis Victoria Marina et le mouillage de la rade.",
+  "source": "Liberation Day Guernsey (States of Guernsey)",
+  "url": "https://www.liberationday.gg/event-programme",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Seafront Sundays – Saint-Pierre-Port",
+  "genre": "culture",
+  "zone": "GG",
+  "lieux": [
+   "atlantique-guides/osm-gg/Victoria Marina",
+   "atlantique-guides/osm-gg/Saint-Sampson Harbour",
+   "atlantique-guides/osm-gg/Beaucette Marina",
+   "atlantique-guides/osm-gg/Havre Gosselin",
+   "atlantique-guides/osm-gg/Creux Harbour"
+  ],
+  "ville": "Saint-Pierre-Port",
+  "lat": 49.456,
+  "lon": -2.535,
+  "mois": [
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "quand": "quelques dimanches entre avril et août, de 10 h à 16 h",
+  "prochaine": "",
+  "texte": "Certains dimanches d'été, le front de mer de Saint-Pierre-Port se ferme à la circulation et devient un marché : artisans, producteurs locaux, boissons et restauration, avec des journées « Eat Drink And Be Local » dédiées aux produits de l'île.",
+  "conseil": "Marché à deux pas de Victoria Marina ; consulter le calendrier publié au printemps.",
+  "source": "Visit Guernsey",
+  "url": "https://www.visitguernsey.com/experiences/events/seafront-sundays",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Alderney Week",
+  "genre": "festival",
+  "zone": "GG",
+  "lieux": [
+   "atlantique-guides/osm-gg/Braye Harbour",
+   "atlantique-guides/normandie/Goury"
+  ],
+  "ville": "Aurigny (Alderney)",
+  "lat": 49.72,
+  "lon": -2.2,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "une semaine fin juillet – début août, du samedi au samedi",
+  "prochaine": "2027-07-31/2027-08-07",
+  "texte": "Semaine de fête communautaire et carnavalesque d'Aurigny, la plus grande des îles Anglo-Normandes : plus de 70 rendez-vous, concerts, défilés costumés et soirées, clôturés le dernier samedi par la procession aux flambeaux.",
+  "conseil": "Braye Harbour est au plus fort de sa fréquentation cette semaine-là : arriver tôt pour une bouée visiteur.",
+  "source": "Alderney Week / Visit Alderney",
+  "url": "https://www.visitalderney.com/events/alderney-week-2027/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Liberation Day – Saint-Hélier",
+  "genre": "fete_nationale",
+  "zone": "JE",
+  "lieux": [
+   "atlantique-guides/osm-je/St Helier Marina",
+   "atlantique-guides/osm-je/La Rocque Harbour",
+   "atlantique-guides/osm-je/Gorey Harbour",
+   "atlantique-guides/osm-je/Saint Brelade's Bay",
+   "atlantique-guides/osm-je/St Catherine"
+  ],
+  "ville": "Saint-Hélier",
+  "lat": 49.183,
+  "lon": -2.108,
+  "mois": [
+   5
+  ],
+  "quand": "le 9 mai",
+  "prochaine": "",
+  "texte": "Fête nationale de Jersey commémorant la fin de l'occupation en 1945 : cérémonies, reconstitutions et concerts centrés sur Liberation Square, face au port de Saint-Hélier, avec animations toute la journée en ville.",
+  "conseil": "Liberation Square et les abords du port sont fermés et bondés toute la journée.",
+  "source": "Visit Jersey",
+  "url": "https://www.jersey.com/inspire-me/inspiration/upcoming-events-in-jersey-2026/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Jersey Boat Show",
+  "genre": "festival",
+  "zone": "JE",
+  "lieux": [
+   "atlantique-guides/osm-je/St Helier Marina",
+   "atlantique-guides/osm-je/La Rocque Harbour",
+   "atlantique-guides/osm-je/Saint Brelade's Bay",
+   "atlantique-guides/osm-je/Gorey Harbour",
+   "atlantique-guides/osm-je/St Catherine"
+  ],
+  "ville": "Saint-Hélier",
+  "lat": 49.181,
+  "lon": -2.112,
+  "mois": [
+   5
+  ],
+  "quand": "trois jours début mai, du samedi au lundi férié",
+  "prochaine": "2027-05-01/2027-05-03",
+  "texte": "Salon nautique à flot organisé par Ports of Jersey dans la marina de Saint-Hélier : yachts et bateaux à moteur à quai, stands sur New North Quay et Albert Pier, concerts et restauration, le plus grand événement gratuit des îles Anglo-Normandes.",
+  "conseil": "St Helier Marina accueille les bateaux exposés ce week-end-là ; se renseigner auprès du port pour une place visiteur.",
+  "source": "Ports of Jersey",
+  "url": "https://www.jerseyboatshow.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Jersey Battle of Flowers",
+  "genre": "festival",
+  "zone": "JE",
+  "lieux": [
+   "atlantique-guides/osm-je/St Helier Marina",
+   "atlantique-guides/osm-je/Saint Brelade's Bay",
+   "atlantique-guides/osm-je/La Rocque Harbour",
+   "atlantique-guides/osm-je/Gorey Harbour",
+   "atlantique-guides/osm-je/St Catherine"
+  ],
+  "ville": "Saint-Hélier",
+  "lat": 49.187,
+  "lon": -2.125,
+  "mois": [
+   8
+  ],
+  "quand": "deux jours mi-août, défilé de jour le vendredi et parade nocturne le samedi",
+  "prochaine": "2027-08-13/2027-08-14",
+  "texte": "Victoria Avenue, le long de la baie de Saint-Aubin, devient une arène florale : chars décorés de fleurs fraîches en parade de jour, puis parade illuminée au clair de lune le lendemain soir, entrée libre depuis peu.",
+  "conseil": "Victoria Avenue est fermée et le front de la baie de Saint-Aubin très fréquenté ; la parade est visible depuis le mouillage de la baie.",
+  "source": "Jersey Battle of Flowers",
+  "url": "https://battle.je/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Gorey Fête",
+  "genre": "festival",
+  "zone": "JE",
+  "lieux": [
+   "atlantique-guides/osm-je/Gorey Harbour",
+   "atlantique-guides/osm-je/St Catherine",
+   "atlantique-guides/osm-je/La Rocque Harbour",
+   "atlantique-guides/osm-je/St Helier Marina",
+   "atlantique-guides/osm-je/Saint Brelade's Bay"
+  ],
+  "ville": "Gorey",
+  "lat": 49.198,
+  "lon": -2.022,
+  "mois": [
+   8
+  ],
+  "quand": "un vendredi soir fin août",
+  "prochaine": "",
+  "texte": "Fête caritative de la paroisse de Saint-Martin sur la jetée et le port de Gorey, au pied du château de Mont Orgueil : déguisements, musique live et feu d'artifice tiré vers 22 h 30 depuis une barge dans la baie de Grouville.",
+  "conseil": "Feu d'artifice tiré d'une barge dans la baie de Grouville, visible depuis le port de Gorey et le mouillage ; routes fermées autour du port la veille et le lendemain.",
+  "source": "Parish of St Martin",
+  "url": "https://stmartin.je/gorey-fete-21st-august-2026/",
+  "confiance": "haute"
+ }
+]

@@ -10,7 +10,10 @@ de chaque mouillage et port, pour choisir la saison d'une escale au-delà de la 
   `ville`, `lat`/`lon` (site de l'événement, repère), `mois` (« 7;8 »), `quand` (phrase courte), `prochaine` (« AAAA-MM-JJ/AAAA-MM-JJ »
   quand les dates sont publiées), `texte` (rédigé par Portolea), `conseil` (effet sur le mouillage), `source`, `url`, `confiance`, `date`, `relu`.
 - Base : `db/migrations/003_evenements.sql` (`evenement`, `evenement_place`, lecture publique des lignes relues).
-- Collecte : recherche web par région (brief dans la session du 25/11/2026), JSON par région → `python3 etl/calendrier.py <json...>`.
+- Collecte : recherche web par région (brief dans la session du 25/11/2026 ; hors Antilles, 17 groupes le 22/12/2026), JSON par région
+  dans `data/raw/evenements/<bassin>/` (versionné) → `python3 etl/calendrier.py <json...>`. L'emprise contrôlée est celle du bassin du
+  dossier (sinon du bassin qui contient le site, D101) ; lieux et zones sont ceux du site entier. Les textes n'écrivent jamais
+  une édition datée (« la 25e édition s'est tenue en 2026 ») : les dates vont dans `prochaine`.
   Le script contrôle genre, mois, emprise, zone ; rattache les escales à ≤ 10 M du site (`evenements.RAYON`, 8 au plus) ;
   fusionne les doublons ; garde les colonnes éditées par le fondateur (texte, conseil, quand, prochaine, relu, nom, genre, mois).
   Confiance haute ou moyenne → `relu = oui` (publié) ; faible → `non` (attend le fondateur). Sans JSON, le script recomplète les lieux.

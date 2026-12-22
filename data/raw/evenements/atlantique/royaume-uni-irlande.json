@@ -1,0 +1,958 @@
+[
+ {
+  "nom": "Cowes Week",
+  "genre": "regate",
+  "zone": "GB/ile:Île de Wight",
+  "lieux": [
+   "atlantique-guides/angleterre/Cowes",
+   "atlantique-guides/osm-gb/Island Harbour Marina",
+   "atlantique-guides/angleterre/Beaulieu River",
+   "atlantique-guides/angleterre/Newtown Creek",
+   "atlantique-guides/osm-gb/Hamble Point Marina",
+   "atlantique-guides/osm-gb/Port Hamble",
+   "atlantique-guides/osm-gb/Swanwick Marina",
+   "atlantique-guides/osm-gb/Haslar Marina"
+  ],
+  "ville": "Cowes",
+  "lat": 50.7619,
+  "lon": -1.2955,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "première semaine d'août, huit jours",
+  "prochaine": "2027-07-31/2027-08-06",
+  "texte": "Huit jours de régates dans le Solent devant Cowes, avec plusieurs dizaines de classes de quillards et de dériveurs au départ chaque jour depuis la ligne du Royal Yacht Squadron. Le dernier soir, un feu d'artifice tiré depuis le front de mer clôt la semaine.",
+  "conseil": "Les marinas de Cowes et de la rivière Medina sont complètes des semaines à l'avance ; les zones de départ au large de Cowes sont à éviter en journée. Le feu d'artifice se voit depuis le mouillage de Cowes Roads.",
+  "source": "Cowes Week Ltd",
+  "url": "https://www.cowesweek.co.uk/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Round the Island Race",
+  "genre": "regate",
+  "zone": "GB/ile:Île de Wight",
+  "lieux": [
+   "atlantique-guides/angleterre/Cowes",
+   "atlantique-guides/osm-gb/Island Harbour Marina",
+   "atlantique-guides/angleterre/Newtown Creek",
+   "atlantique-guides/angleterre/Yarmouth",
+   "atlantique-guides/angleterre/Beaulieu River",
+   "atlantique-guides/osm-gb/Hamble Point Marina",
+   "atlantique-guides/osm-gb/Port Hamble",
+   "atlantique-guides/osm-gb/Haslar Marina"
+  ],
+  "ville": "Cowes",
+  "lat": 50.7619,
+  "lon": -1.2955,
+  "mois": [
+   6,
+   7
+  ],
+  "quand": "un samedi de fin juin ou début juillet",
+  "prochaine": "2027-07-10/2027-07-10",
+  "texte": "Course d'un jour autour de l'île de Wight organisée par l'Island Sailing Club : plusieurs centaines de voiliers partent de Cowes à l'aube par vagues successives, passent les Needles puis St Catherine's Point et reviennent par le Solent oriental.",
+  "conseil": "Toute la côte de l'île est zone de course ce samedi-là ; les marinas de Cowes sont pleines la veille et le soir de l'arrivée. Depuis Yarmouth ou Newtown Creek, le passage de la flotte vers les Needles se voit en matinée.",
+  "source": "Island Sailing Club",
+  "url": "https://roundtheisland.org.uk/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Rolex Fastnet Race (départ)",
+  "genre": "course_au_large",
+  "zone": "GB/ile:Île de Wight",
+  "lieux": [
+   "atlantique-guides/angleterre/Cowes",
+   "atlantique-guides/osm-gb/Island Harbour Marina",
+   "atlantique-guides/angleterre/Beaulieu River",
+   "atlantique-guides/angleterre/Newtown Creek",
+   "atlantique-guides/osm-gb/Hamble Point Marina",
+   "atlantique-guides/osm-gb/Port Hamble",
+   "atlantique-guides/angleterre/Yarmouth",
+   "atlantique-guides/osm-gb/Haslar Marina"
+  ],
+  "ville": "Cowes",
+  "lat": 50.7619,
+  "lon": -1.2955,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "fin juillet ou début août, les années impaires",
+  "prochaine": "2027-07-24/2027-07-24",
+  "texte": "Départ de la grande course au large du Royal Ocean Racing Club : la flotte quitte la ligne du Royal Yacht Squadron à Cowes, descend le Solent vers les Needles, contourne le phare du Fastnet au sud de l'Irlande et rallie Cherbourg après 695 milles.",
+  "conseil": "Le Solent occidental est encombré par la flotte et les bateaux spectateurs le jour du départ ; les marinas de Cowes et de Hamble sont pleines la semaine précédente.",
+  "source": "Royal Ocean Racing Club",
+  "url": "https://www.rolexfastnetrace.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Isle of Wight Festival",
+  "genre": "festival",
+  "zone": "GB/ile:Île de Wight",
+  "lieux": [
+   "atlantique-guides/osm-gb/Island Harbour Marina",
+   "atlantique-guides/angleterre/Cowes",
+   "atlantique-guides/angleterre/Newtown Creek",
+   "atlantique-guides/angleterre/Beaulieu River",
+   "atlantique-guides/angleterre/Yarmouth"
+  ],
+  "ville": "Newport",
+  "lat": 50.7045,
+  "lon": -1.292,
+  "mois": [
+   6
+  ],
+  "quand": "troisième week-end de juin, quatre jours",
+  "prochaine": "2027-06-17/2027-06-20",
+  "texte": "Grand festival de rock et de pop sur quatre jours à Seaclose Park, en bord de Medina à Newport, à quelques encablures en amont d'Island Harbour. Plusieurs scènes, camping et des dizaines de milliers de festivaliers venus du continent par les ferries.",
+  "conseil": "Ferries et marinas de Cowes et de la Medina très chargés ce week-end ; Island Harbour Marina est à portée de marche du site.",
+  "source": "Isle of Wight Festival",
+  "url": "https://isleofwightfestival.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Yarmouth Gaffers Regatta",
+  "genre": "regate",
+  "zone": "GB/ile:Île de Wight",
+  "lieux": [
+   "atlantique-guides/angleterre/Yarmouth",
+   "atlantique-guides/angleterre/Newtown Creek",
+   "atlantique-guides/angleterre/Beaulieu River",
+   "atlantique-guides/angleterre/Cowes"
+  ],
+  "ville": "Yarmouth",
+  "lat": 50.7068,
+  "lon": -1.5033,
+  "mois": [
+   5
+  ],
+  "quand": "week-end de fin mai, quatre jours",
+  "prochaine": "2027-05-28/2027-05-31",
+  "texte": "Rassemblement de voiliers à gréement aurique dans le port de Yarmouth, avec des régates sur un parcours dans le Solent occidental, des concerts et des stands tenus par les associations locales sur le quai.",
+  "conseil": "Le port de Yarmouth est réservé en grande partie aux vieux gréements ce week-end : prévoir Newtown Creek ou Lymington en repli.",
+  "source": "Wightlink (agenda de l'île de Wight)",
+  "url": "https://www.wightlink.co.uk/explorer/yarmouth-gaffers-regatta",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Southampton International Boat Show",
+  "genre": "festival",
+  "zone": "GB/region:Hampshire",
+  "lieux": [
+   "atlantique-guides/osm-gb/Town Quay Marina",
+   "atlantique-guides/osm-gb/Ocean Village Marina",
+   "atlantique-guides/osm-gb/Hythe Marina Village",
+   "atlantique-guides/osm-gb/Hamble Point Marina",
+   "atlantique-guides/osm-gb/Port Hamble",
+   "atlantique-guides/osm-gb/Swanwick Marina",
+   "atlantique-guides/angleterre/Beaulieu River",
+   "atlantique-guides/angleterre/Cowes"
+  ],
+  "ville": "Southampton",
+  "lat": 50.896,
+  "lon": -1.409,
+  "mois": [
+   9
+  ],
+  "quand": "mi-septembre, une semaine",
+  "prochaine": "2027-09-18/2027-09-25",
+  "texte": "Salon nautique à flot de Mayflower Park, sur les quais de Southampton : une marina éphémère est montée dans la rade pour présenter plusieurs centaines de bateaux à l'eau, avec essais en mer et village d'exposants à terre. Environ cent mille visiteurs par an.",
+  "conseil": "Town Quay et Ocean Village sont à portée de marche du salon ; les marinas de la rade affichent complet la semaine du salon et le trafic d'essais est dense dans Southampton Water.",
+  "source": "British Marine (Southampton International Boat Show)",
+  "url": "https://www.southamptonboatshow.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Hamble Winter Series",
+  "genre": "regate",
+  "zone": "GB/region:Hampshire",
+  "lieux": [
+   "atlantique-guides/osm-gb/Port Hamble",
+   "atlantique-guides/osm-gb/Hamble Point Marina",
+   "atlantique-guides/osm-gb/Swanwick Marina",
+   "atlantique-guides/osm-gb/Ocean Village Marina",
+   "atlantique-guides/osm-gb/Hythe Marina Village",
+   "atlantique-guides/osm-gb/Town Quay Marina",
+   "atlantique-guides/angleterre/Cowes",
+   "atlantique-guides/osm-gb/Haslar Marina"
+  ],
+  "ville": "Hamble",
+  "lat": 50.858,
+  "lon": -1.312,
+  "mois": [
+   10,
+   11
+  ],
+  "quand": "les dimanches d'octobre à mi-novembre",
+  "prochaine": "2027-10-03/2027-11-14",
+  "texte": "Série de régates d'arrière-saison organisée par le Hamble River Sailing Club : six dimanches de courses pour quillards IRC et monotypes dans le Solent central, au départ de l'embouchure de la rivière Hamble.",
+  "conseil": "Les pontons visiteurs de la Hamble sont très demandés le samedi soir en octobre ; zone de course au large de Hamble Point le dimanche.",
+  "source": "Hamble River Sailing Club",
+  "url": "https://www.hamblewinterseries.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Victorious Festival",
+  "genre": "festival",
+  "zone": "GB/region:Hampshire",
+  "lieux": [
+   "atlantique-guides/osm-gb/Haslar Marina",
+   "atlantique-guides/osm-gb/Port Solent",
+   "atlantique-guides/osm-gb/Northney Marina",
+   "atlantique-guides/angleterre/Cowes",
+   "atlantique-guides/osm-gb/Hamble Point Marina"
+  ],
+  "ville": "Southsea",
+  "lat": 50.782,
+  "lon": -1.09,
+  "mois": [
+   8
+  ],
+  "quand": "dernier week-end d'août, trois jours",
+  "prochaine": "2027-08-27/2027-08-29",
+  "texte": "Festival de musique sur trois jours sur le Southsea Common, la grande pelouse en bord de mer à l'entrée de Portsmouth Harbour, face au Solent. Plusieurs scènes en plein air, des têtes d'affiche pop et rock et des dizaines de milliers de spectateurs chaque jour.",
+  "conseil": "Depuis Haslar Marina, le site est de l'autre côté de l'entrée du port, accessible par le ferry de Gosport ; la musique s'entend depuis les pontons et le mouillage de Spithead.",
+  "source": "Victorious Festival",
+  "url": "https://www.victoriousfestival.co.uk/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Bike Nights on Poole Quay (Dream Machines)",
+  "genre": "fete_hebdo",
+  "zone": "GB/region:Bournemouth, Christchurch et Poole",
+  "lieux": [
+   "atlantique-guides/osm-gb/Salterns Marina"
+  ],
+  "ville": "Poole",
+  "lat": 50.712,
+  "lon": -1.9865,
+  "mois": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "quand": "tous les mardis soir d'avril à septembre, de 17 h 30 à 21 h",
+  "prochaine": "",
+  "texte": "Rassemblement hebdomadaire de motos sur le quai de Poole : des centaines de machines s'alignent le long du bassin du Poole Quay Boat Haven pendant que les pubs et cafés du quai servent en terrasse jusqu'à la nuit.",
+  "conseil": "Le quai est fermé à la circulation et très animé le mardi soir ; Salterns Marina est à quelques minutes en taxi, ou se mettre au Poole Quay Boat Haven pour être au cœur de l'événement.",
+  "source": "Poole Tourism (BCP Council)",
+  "url": "https://www.pooletourism.com/whats-on/poole-dream-machines-p2392293",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Poole Harbour Festival",
+  "genre": "festival",
+  "zone": "GB/region:Bournemouth, Christchurch et Poole",
+  "lieux": [
+   "atlantique-guides/osm-gb/Salterns Marina"
+  ],
+  "ville": "Poole",
+  "lat": 50.714,
+  "lon": -1.982,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "dernier week-end de juillet, trois jours",
+  "prochaine": "2027-07-30/2027-08-01",
+  "texte": "Festival de musique familial sur trois jours en bord de rade à Poole : une soixantaine de groupes en plein air, animations pour les enfants et camping sur place, à deux pas du quai et du centre-ville.",
+  "conseil": "",
+  "source": "Poole Harbour Festival",
+  "url": "https://www.pooleharbourfestival.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Brighton Festival",
+  "genre": "festival",
+  "zone": "GB/region:East Sussex",
+  "lieux": [
+   "atlantique-guides/osm-gb/Brighton Marina (Outer Harbour)"
+  ],
+  "ville": "Brighton",
+  "lat": 50.8236,
+  "lon": -0.138,
+  "mois": [
+   5
+  ],
+  "quand": "tout le mois de mai, trois semaines",
+  "prochaine": "2027-05-01/2027-05-23",
+  "texte": "Festival pluridisciplinaire de trois semaines dans toute la ville : théâtre, danse, musique, cirque et arts de la rue dans une centaine de lieux, du Brighton Dome aux plages, avec une parade d'enfants dans les rues le premier samedi.",
+  "conseil": "Hébergements et restaurants pleins les week-ends de mai ; Brighton Marina est à vingt minutes de bus du centre.",
+  "source": "Brighton Dome & Brighton Festival",
+  "url": "http://brightonfestival.org/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Brighton & Hove Pride",
+  "genre": "festival",
+  "zone": "GB/region:East Sussex",
+  "lieux": [
+   "atlantique-guides/osm-gb/Brighton Marina (Outer Harbour)"
+  ],
+  "ville": "Brighton",
+  "lat": 50.839,
+  "lon": -0.147,
+  "mois": [
+   8
+  ],
+  "quand": "premier week-end d'août",
+  "prochaine": "",
+  "texte": "Une des plus grandes marches des fiertés d'Europe : parade dans les rues depuis le front de mer le samedi, puis concerts payants à Preston Park et fête de rue dans le quartier de St James's Street tout le week-end.",
+  "conseil": "Ville saturée ce week-end (transports, hébergements) ; prévoir d'être amarré avant le vendredi.",
+  "source": "Brighton & Hove Pride",
+  "url": "https://www.brighton-pride.org/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Eastbourne International Airshow (Airbourne)",
+  "genre": "culture",
+  "zone": "GB/region:East Sussex",
+  "lieux": [
+   "atlantique-guides/osm-gb/Sovereign Harbour"
+  ],
+  "ville": "Eastbourne",
+  "lat": 50.766,
+  "lon": 0.287,
+  "mois": [
+   8
+  ],
+  "quand": "mi-août, quatre jours du jeudi au dimanche",
+  "prochaine": "2027-08-12/2027-08-15",
+  "texte": "Meeting aérien gratuit sur quatre jours au-dessus de la baie d'Eastbourne : avions de chasse, avions historiques et patrouilles acrobatiques évoluent le long d'une ligne de deux milles devant le front de mer, avec un feu d'artifice en soirée.",
+  "conseil": "Une zone d'exclusion est mise en place devant la plage pendant les vols ; depuis Sovereign Harbour, le spectacle se voit depuis le môle ou depuis le large hors de la zone interdite.",
+  "source": "Visit Eastbourne (Eastbourne Borough Council)",
+  "url": "https://www.visiteastbourne.com/airshow",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Port of Dartmouth Royal Regatta",
+  "genre": "regate",
+  "zone": "GB/region:Devon",
+  "lieux": [
+   "atlantique-guides/angleterre/Dartmouth"
+  ],
+  "ville": "Dartmouth",
+  "lat": 50.3514,
+  "lon": -3.579,
+  "mois": [
+   8
+  ],
+  "quand": "dernière semaine d'août, du samedi au samedi",
+  "prochaine": "2027-08-21/2027-08-28",
+  "texte": "Régate royale sur la Dart dont l'origine remonte à 1822 : une semaine de courses de quillards, de dériveurs et de gigs à l'aviron sur la rivière et en baie, avec fête foraine sur les quais, concerts et grand feu d'artifice le dernier samedi soir.",
+  "conseil": "Le port et les corps-morts de Dartmouth sont saturés toute la semaine ; une partie de la rivière est fermée pendant les courses d'aviron et le feu d'artifice se voit depuis les mouillages de Kingswear.",
+  "source": "Port of Dartmouth Royal Regatta",
+  "url": "https://www.dartmouthregatta.co.uk/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Dart Music Festival",
+  "genre": "festival",
+  "zone": "GB/region:Devon",
+  "lieux": [
+   "atlantique-guides/angleterre/Dartmouth"
+  ],
+  "ville": "Dartmouth",
+  "lat": 50.3514,
+  "lon": -3.579,
+  "mois": [
+   5
+  ],
+  "quand": "mi-mai, du vendredi au dimanche",
+  "prochaine": "2027-05-14/2027-05-16",
+  "texte": "Festival de musique gratuit sur trois jours dans une dizaine de lieux de Dartmouth, des pubs au Royal Avenue Gardens : plus d'une centaine de concerts de folk, jazz, blues et rock, le tout financé par des dons depuis sa création en 1998.",
+  "conseil": "Pontons visiteurs très demandés ce week-end de mai ; réserver auprès de l'autorité portuaire.",
+  "source": "Dart Music Festival",
+  "url": "https://www.dartmusicfestival.co.uk/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Brixham Pirate Festival",
+  "genre": "festival",
+  "zone": "GB/region:Devon",
+  "lieux": [
+   "atlantique-guides/angleterre/Dartmouth"
+  ],
+  "ville": "Brixham",
+  "lat": 50.397,
+  "lon": -3.513,
+  "mois": [
+   5
+  ],
+  "quand": "premier week-end de mai (bank holiday), trois jours",
+  "prochaine": "2027-05-01/2027-05-03",
+  "texte": "Fête gratuite et associative sur le port de pêche de Brixham, née en 2002 : des milliers de visiteurs déguisés en pirates, concerts de shanties sous l'ancienne criée, combats à l'épée et tirs de canon, campements d'histoire vivante et parade des équipages.",
+  "conseil": "Le port de Brixham est à une heure de mer de Dartmouth ; ses pontons visiteurs sont complets ce week-end.",
+  "source": "Brixham Pirate Festival",
+  "url": "https://www.brixhampiratesfestival.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Salcombe Town Regatta",
+  "genre": "regate",
+  "zone": "GB/region:Devon",
+  "lieux": [
+   "atlantique-guides/angleterre/Salcombe"
+  ],
+  "ville": "Salcombe",
+  "lat": 50.238,
+  "lon": -3.77,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "fin juillet – début août, une semaine",
+  "prochaine": "2027-07-31/2027-08-07",
+  "texte": "Semaine de fête sur l'estuaire de Salcombe : régates de voiliers, courses d'aviron et de radeaux, traversée à la nage du port, course à pied et danse florale dans les rues, avec de nombreux jeux pour les enfants sur les plages.",
+  "conseil": "Corps-morts et mouillages de l'estuaire pleins toute la semaine ; les horaires des épreuves suivent la marée.",
+  "source": "Salcombe Town Regatta",
+  "url": "https://salcombetownregatta.org/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "British Firework Championships",
+  "genre": "culture",
+  "zone": "GB/region:Devon",
+  "lieux": [
+   "atlantique-guides/angleterre/Plymouth",
+   "atlantique-guides/osm-gb/Sutton Harbour Marina"
+  ],
+  "ville": "Plymouth",
+  "lat": 50.364,
+  "lon": -4.142,
+  "mois": [
+   8
+  ],
+  "quand": "deux soirs de mi-août",
+  "prochaine": "",
+  "texte": "Championnat national de pyrotechnie au-dessus de Plymouth Sound : chaque soir, trois sociétés tirent tour à tour un spectacle de dix minutes depuis la digue de Mount Batten, face au Hoe, à partir de la tombée de la nuit.",
+  "conseil": "Spectacle visible depuis Sutton Harbour, Queen Anne's Battery et le mouillage de Cattewater ; une zone d'exclusion entoure la digue de Mount Batten en soirée et le Sound est encombré de bateaux spectateurs.",
+  "source": "British Firework Championships",
+  "url": "https://www.britishfireworks.co.uk/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fowey Royal Regatta",
+  "genre": "regate",
+  "zone": "GB/region:Cornouailles",
+  "lieux": [
+   "atlantique-guides/angleterre/Fowey"
+  ],
+  "ville": "Fowey",
+  "lat": 50.336,
+  "lon": -4.635,
+  "mois": [
+   8
+  ],
+  "quand": "troisième semaine d'août, du dimanche au samedi",
+  "prochaine": "2027-08-15/2027-08-21",
+  "texte": "Semaine de régates et de carnaval sur l'estuaire de Fowey : courses des Troys, quillards construits uniquement ici, procession de carnaval, concerts quotidiens sur Town Quay, défilé de dinghies aux flambeaux et feux d'artifice sur la rivière. Un pasty géant arrive de Polruan en bateau.",
+  "conseil": "Corps-morts de Fowey complets toute la semaine, le port organise des bouées supplémentaires ; les feux d'artifice se voient depuis le mouillage.",
+  "source": "Fowey Town Council (fowey.co.uk)",
+  "url": "https://www.fowey.co.uk/what-s-on/fowey-regatta-and-carnival-week",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Falmouth Week",
+  "genre": "regate",
+  "zone": "GB/region:Cornouailles",
+  "lieux": [
+   "atlantique-guides/angleterre/Falmouth"
+  ],
+  "ville": "Falmouth",
+  "lat": 50.154,
+  "lon": -5.068,
+  "mois": [
+   8
+  ],
+  "quand": "deuxième semaine d'août, dix jours",
+  "prochaine": "2027-08-06/2027-08-15",
+  "texte": "Grande semaine de voile du sud-ouest de l'Angleterre : régates en rade de Carrick Roads et en baie de Falmouth organisées par les clubs de l'estuaire, parade de carnaval le premier samedi, marché et carrousel sur The Moor et grand chapiteau de concerts sur le front de mer.",
+  "conseil": "Marinas et corps-morts de l'estuaire pleins ; zones de course en Carrick Roads et en baie à éviter en journée.",
+  "source": "Falmouth Week",
+  "url": "https://www.falmouthweek.co.uk/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Falmouth Classics",
+  "genre": "regate",
+  "zone": "GB/region:Cornouailles",
+  "lieux": [
+   "atlantique-guides/angleterre/Falmouth"
+  ],
+  "ville": "Falmouth",
+  "lat": 50.154,
+  "lon": -5.068,
+  "mois": [
+   6
+  ],
+  "quand": "mi-juin, du vendredi au dimanche",
+  "prochaine": "",
+  "texte": "Rassemblement de bateaux classiques né en 1987 : deux jours de régates en Carrick Roads et en baie pour des voiliers de trois à cinquante mètres, dont les Falmouth Working Boats, parade des bateaux traditionnels devant le port et village maritime sur les quais.",
+  "conseil": "Se tient le même week-end que le festival de shanties : l'estuaire est bondé, réserver un corps-mort ou une place à la marina.",
+  "source": "Falmouth Classics Association",
+  "url": "https://www.falmouthclassics.org.uk/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Falmouth International Sea Shanty Festival",
+  "genre": "festival",
+  "zone": "GB/region:Cornouailles",
+  "lieux": [
+   "atlantique-guides/angleterre/Falmouth"
+  ],
+  "ville": "Falmouth",
+  "lat": 50.154,
+  "lon": -5.068,
+  "mois": [
+   6
+  ],
+  "quand": "troisième week-end de juin, du vendredi au dimanche",
+  "prochaine": "2027-06-18/2027-06-20",
+  "texte": "Festival gratuit de chants de marins : plus de quatre-vingts groupes venus de Grande-Bretagne et d'Europe chantent sur les quais, dans les pubs et sur des scènes en plein air, en même temps que le rassemblement de bateaux classiques dans l'estuaire.",
+  "conseil": "Week-end le plus chargé de l'année à Falmouth : les marinas et le Falmouth Haven affichent complet.",
+  "source": "Falmouth International Sea Shanty Festival",
+  "url": "https://www.falmouthseashanty.co.uk/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Golowan Festival et Mazey Day",
+  "genre": "festival",
+  "zone": "GB/region:Cornouailles",
+  "lieux": [
+   "atlantique-guides/angleterre/Newlyn"
+  ],
+  "ville": "Penzance",
+  "lat": 50.1185,
+  "lon": -5.537,
+  "mois": [
+   6
+  ],
+  "quand": "dix jours autour de la Saint-Jean, fin juin",
+  "prochaine": "",
+  "texte": "Fête de la Saint-Jean ravivée à Penzance : dix jours de parades, de théâtre de rue et de concerts, avec la procession aux flambeaux, le feu d'artifice sur le port la veille de Mazey Day, puis les grands défilés d'enfants et de géants dans les rues et la fête du quai le dimanche.",
+  "conseil": "Newlyn est à vingt minutes à pied de Penzance ; le feu d'artifice de Mazey Eve se voit depuis le bassin de Newlyn.",
+  "source": "Golowan Festival",
+  "url": "https://www.golowanfestival.org/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "West Highland Yachting Week (Tobermory)",
+  "genre": "regate",
+  "zone": "GB/region:Écosse",
+  "lieux": [
+   "atlantique-guides/osm-gb/Tobermory"
+  ],
+  "ville": "Tobermory",
+  "lat": 56.623,
+  "lon": -6.064,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "fin juillet – début août, une semaine",
+  "prochaine": "2027-07-31/2027-08-06",
+  "texte": "Semaine de régates itinérante des Hébrides intérieures, née après-guerre : la flotte enchaîne courses côtières et étapes de passage depuis Craobh et Oban jusqu'à Tobermory, où les derniers jours de courses dans le Sound of Mull se terminent sur le front de mer coloré.",
+  "conseil": "Le port de Tobermory et ses corps-morts sont saturés les derniers jours de la semaine ; le Sound of Mull est zone de course.",
+  "source": "West Highland Yachting Week",
+  "url": "https://www.whyw.co.uk/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "West Highland Yachting Week (départ de Craobh)",
+  "genre": "regate",
+  "zone": "GB/region:Écosse",
+  "lieux": [
+   "atlantique-guides/osm-gb/Craobh Marina"
+  ],
+  "ville": "Craobh Haven",
+  "lat": 56.2113,
+  "lon": -5.5568,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "fin juillet – début août, premiers jours de la semaine",
+  "prochaine": "2027-07-31/2027-08-06",
+  "texte": "Craobh Marina accueille le rassemblement et les premières courses de la semaine de régates des Hébrides intérieures, avant la course de passage vers Oban puis Tobermory : la marina se remplit de quillards de course et de croiseurs venus de toute la Clyde.",
+  "conseil": "Craobh Marina complète le week-end d'ouverture ; les eaux autour de Shuna et Luing sont zone de course.",
+  "source": "West Highland Yachting Week",
+  "url": "https://www.whyw.co.uk/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Hebridean Celtic Festival (HebCelt)",
+  "genre": "festival",
+  "zone": "GB/region:Écosse",
+  "lieux": [
+   "atlantique-guides/osm-gb/Stornoway Marina",
+   "atlantique-guides/osm-gb/Newton Marina"
+  ],
+  "ville": "Stornoway",
+  "lat": 58.211,
+  "lon": -6.393,
+  "mois": [
+   7
+  ],
+  "quand": "mi-juillet, quatre jours",
+  "prochaine": "2027-07-14/2027-07-17",
+  "texte": "Festival de musique celtique et folk créé en 1997 dans le parc du château de Lews, face au port de Stornoway : grand chapiteau, concerts en ville et dans les pubs, avec des artistes gaéliques, écossais et irlandais.",
+  "conseil": "Le festival est à dix minutes à pied de la marina ; les pontons et les hébergements de Stornoway sont pris d'assaut cette semaine.",
+  "source": "Hebridean Celtic Festival",
+  "url": "https://www.hebceltfest.com/news",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Cowal Highland Gathering",
+  "genre": "culture",
+  "zone": "GB/region:Écosse",
+  "lieux": [
+   "atlantique-guides/osm-gb/Holy Loch Marina"
+  ],
+  "ville": "Dunoon",
+  "lat": 55.95,
+  "lon": -4.93,
+  "mois": [
+   8
+  ],
+  "quand": "dernier week-end d'août, du jeudi au samedi",
+  "prochaine": "2027-08-26/2027-08-28",
+  "texte": "Grands jeux des Highlands de Dunoon : trois jours de compétitions de pipe bands, de cornemuse solo, de danse et d'épreuves de force dans le stade, avec le défilé des pipe bands dans les rues le samedi soir. Environ vingt mille visiteurs.",
+  "conseil": "Holy Loch Marina est à quelques kilomètres de Dunoon ; les ferries de la Clyde et les hébergements sont chargés ce week-end.",
+  "source": "Cowal Highland Gathering",
+  "url": "https://www.cowalgathering.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Mull Rally",
+  "genre": "culture",
+  "zone": "GB/region:Écosse",
+  "lieux": [
+   "atlantique-guides/osm-gb/Tobermory"
+  ],
+  "ville": "Tobermory",
+  "lat": 56.623,
+  "lon": -6.064,
+  "mois": [
+   10
+  ],
+  "quand": "un week-end d'octobre",
+  "prochaine": "",
+  "texte": "Rallye automobile sur routes fermées à travers l'île de Mull, organisé par le Mull Car Club : les spéciales de nuit et de jour empruntent les routes côtières, et le parc d'assistance et l'ambiance se concentrent à Tobermory.",
+  "conseil": "Routes de l'île fermées par tronçons pendant les spéciales ; les hébergements de Tobermory sont complets ce week-end.",
+  "source": "Mull Car Club",
+  "url": "https://www.mullrally.org/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Ceòlas Uibhist (école d'été)",
+  "genre": "festival",
+  "zone": "GB/region:Écosse",
+  "lieux": [
+   "atlantique-guides/osm-gb/Cala Loch Baghasdail"
+  ],
+  "ville": "Dalabrog (South Uist)",
+  "lat": 57.159,
+  "lon": -7.39,
+  "mois": [
+   7
+  ],
+  "quand": "première semaine de juillet",
+  "prochaine": "2027-07-04/2027-07-09",
+  "texte": "Semaine de musique et de culture gaélique à South Uist : cours de cornemuse, de violon, de chant et de danse au centre Cnoc Soilleir de Dalabrog, et chaque soir concerts, cèilidhs et conférences ouverts à tous dans les salles du sud de l'île.",
+  "conseil": "Dalabrog est à quelques kilomètres de la marina de Lochboisdale ; hébergements rares cette semaine.",
+  "source": "Ceòlas Uibhist",
+  "url": "https://www.ceolas.co.uk/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Skye Highland Games",
+  "genre": "culture",
+  "zone": "GB/region:Écosse",
+  "lieux": [
+   "atlantique-guides/osm-gb/Portree Harbour"
+  ],
+  "ville": "Portree",
+  "lat": 57.413,
+  "lon": -6.193,
+  "mois": [
+   8
+  ],
+  "quand": "premier mercredi d'août",
+  "prochaine": "2027-08-04/2027-08-04",
+  "texte": "Jeux des Highlands de l'île de Skye sur la colline du Lump, qui domine le port de Portree : lancer de tronc et de pierre, courses, danse et concours de cornemuse, dans une arène naturelle en plein air à quelques pas des quais.",
+  "conseil": "Portree très fréquenté ce jour-là ; le site des jeux surplombe directement le mouillage.",
+  "source": "Skye Highland Games",
+  "url": "https://www.skye-highland-games.co.uk/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Dún Laoghaire Regatta",
+  "genre": "regate",
+  "zone": "IE/region:Comté de Dublin",
+  "lieux": [
+   "atlantique-guides/irlande/Dún Laoghaire",
+   "atlantique-guides/osm-ie/Bray Harbour",
+   "atlantique-guides/osm-ie/Malahide Marina Centre"
+  ],
+  "ville": "Dún Laoghaire",
+  "lat": 53.296,
+  "lon": -6.133,
+  "mois": [
+   7
+  ],
+  "quand": "deuxième semaine de juillet, du jeudi au dimanche, les années impaires",
+  "prochaine": "2027-07-08/2027-07-11",
+  "texte": "Plus grande régate d'Irlande, organisée tous les deux ans par les quatre clubs du port de Dún Laoghaire : jusqu'à trois cents voiliers d'une vingtaine de classes courent sur sept zones en baie de Dublin, avec animations sur les quais chaque soir.",
+  "conseil": "La marina et les clubs de Dún Laoghaire sont complets ; la baie de Dublin est couverte de zones de course en journée.",
+  "source": "Dún Laoghaire Regatta (Dublin Bay Regattas Ltd)",
+  "url": "https://dlregatta.org/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Régates du Dublin Bay Sailing Club",
+  "genre": "fete_hebdo",
+  "zone": "IE/region:Comté de Dublin",
+  "lieux": [
+   "atlantique-guides/irlande/Dún Laoghaire",
+   "atlantique-guides/osm-ie/Bray Harbour",
+   "atlantique-guides/osm-ie/Malahide Marina Centre"
+  ],
+  "ville": "Dún Laoghaire",
+  "lat": 53.296,
+  "lon": -6.133,
+  "mois": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   11,
+   12
+  ],
+  "quand": "tous les samedis pendant la saison d'été, et série d'hiver en novembre et décembre",
+  "prochaine": "",
+  "texte": "Le Dublin Bay Sailing Club fait courir chaque samedi d'été plusieurs classes de quillards et de dériveurs en baie de Dublin au départ de Dún Laoghaire, puis une série d'hiver de novembre à mi-décembre.",
+  "conseil": "Zones de course au large de Dún Laoghaire le samedi après-midi ; les pontons des clubs sont animés en fin de journée.",
+  "source": "Dublin Bay Sailing Club",
+  "url": "https://dbsc.ie/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Bray Air Display",
+  "genre": "culture",
+  "zone": "IE/region:Comté de Wicklow",
+  "lieux": [
+   "atlantique-guides/osm-ie/Bray Harbour",
+   "atlantique-guides/irlande/Dún Laoghaire"
+  ],
+  "ville": "Bray",
+  "lat": 53.203,
+  "lon": -6.098,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "un samedi de fin juillet ou début août",
+  "prochaine": "",
+  "texte": "Meeting aérien au-dessus de la baie de Bray : patrouilles, avions historiques et hélicoptères évoluent devant la promenade du front de mer, qui attire une foule considérable, dans le cadre des festivités d'été de la ville.",
+  "conseil": "Zone d'exclusion maritime devant la plage pendant les vols ; le spectacle se voit du large ou depuis le port de Bray.",
+  "source": "Bray Municipal District (bray.ie)",
+  "url": "https://www.bray.ie/summer2026",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Cork Week",
+  "genre": "regate",
+  "zone": "IE/region:Comté de Cork",
+  "lieux": [
+   "atlantique-guides/irlande/Crosshaven / Cork Harbour"
+  ],
+  "ville": "Crosshaven",
+  "lat": 51.803,
+  "lon": -8.299,
+  "mois": [
+   7
+  ],
+  "quand": "deuxième semaine de juillet, les années paires",
+  "prochaine": "",
+  "texte": "Grande régate biennale du Royal Cork Yacht Club, le plus ancien yacht-club du monde : une semaine de courses pour plusieurs classes de quillards à l'entrée du port de Cork et en mer, avec un village de régate très animé sur les pontons de Crosshaven.",
+  "conseil": "La marina de Crosshaven et les corps-morts de l'Owenabue sont pleins ; zones de course à l'entrée du port.",
+  "source": "Royal Cork Yacht Club",
+  "url": "https://www.corkweek.ie/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Cork Harbour Festival et Ocean to City",
+  "genre": "festival",
+  "zone": "IE/region:Comté de Cork",
+  "lieux": [
+   "atlantique-guides/irlande/Crosshaven / Cork Harbour"
+  ],
+  "ville": "Crosshaven",
+  "lat": 51.803,
+  "lon": -8.299,
+  "mois": [
+   6
+  ],
+  "quand": "première quinzaine de juin, dix jours",
+  "prochaine": "2027-06-05/2027-06-14",
+  "texte": "Dix jours de fête maritime autour du port de Cork, avec une centaine de rendez-vous dans la ville et les villages du port : sorties sur l'eau, concerts, expositions, et la grande course d'aviron Ocean to City, où des dizaines d'embarcations traditionnelles remontent le port jusqu'aux quais de Cork.",
+  "conseil": "",
+  "source": "Cork Harbour Festival",
+  "url": "https://www.corkharbourfestival.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Kinsale Gourmet Festival (Mad Hatters Taste of Kinsale)",
+  "genre": "gastronomie",
+  "zone": "IE/region:Comté de Cork",
+  "lieux": [
+   "atlantique-guides/irlande/Kinsale",
+   "atlantique-guides/osm-ie/Kilmacsimon"
+  ],
+  "ville": "Kinsale",
+  "lat": 51.706,
+  "lon": -8.523,
+  "mois": [
+   10
+  ],
+  "quand": "un samedi de début octobre",
+  "prochaine": "",
+  "texte": "Le Kinsale Good Food Circle, association des restaurateurs de la ville, organise une promenade gourmande déguisée sur le thème d'Alice au pays des merveilles : les participants partent d'un hôtel du port et goûtent les plats d'une dizaine de restaurants et producteurs dans plusieurs lieux.",
+  "conseil": "Billets limités et vendus longtemps à l'avance ; restaurants de Kinsale complets ce week-end.",
+  "source": "Kinsale Good Food Circle",
+  "url": "https://kinsalegoodfoodcircle.ie/festivals/kinsale-gourmet-festival",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Baltimore Fiddle Fair",
+  "genre": "festival",
+  "zone": "IE/region:Comté de Cork",
+  "lieux": [
+   "atlantique-guides/irlande/Baltimore"
+  ],
+  "ville": "Baltimore",
+  "lat": 51.484,
+  "lon": -9.374,
+  "mois": [
+   5
+  ],
+  "quand": "début mai, cinq jours",
+  "prochaine": "2027-05-05/2027-05-09",
+  "texte": "Festival de violon traditionnel dans le village de Baltimore, au fond de la baie de Roaringwater : concerts dans les pubs et sous chapiteau, sessions improvisées et ateliers avec des violonistes irlandais, écossais et nord-américains pendant cinq jours.",
+  "conseil": "Les pontons et le mouillage de Baltimore sont très demandés ce week-end de mai.",
+  "source": "Baltimore Fiddle Fair",
+  "url": "https://www.fiddlefair.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Dingle Food Festival",
+  "genre": "gastronomie",
+  "zone": "IE/region:Comté de Kerry",
+  "lieux": [
+   "atlantique-guides/irlande/Dingle"
+  ],
+  "ville": "Dingle",
+  "lat": 52.141,
+  "lon": -10.269,
+  "mois": [
+   10
+  ],
+  "quand": "premier week-end d'octobre",
+  "prochaine": "2027-10-02/2027-10-03",
+  "texte": "Week-end gastronomique dans les rues de Dingle : un parcours de dégustation à tickets conduit de boutique en pub pour goûter produits de la mer et spécialités locales, avec marché de producteurs, ateliers et animations de rue. Plus de dix mille visiteurs.",
+  "conseil": "Marina de Dingle et hébergements pleins ce week-end ; venir en semaine avant le festival.",
+  "source": "Dingle Food Festival",
+  "url": "https://www.dinglefood.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Other Voices Dingle",
+  "genre": "festival",
+  "zone": "IE/region:Comté de Kerry",
+  "lieux": [
+   "atlantique-guides/irlande/Dingle"
+  ],
+  "ville": "Dingle",
+  "lat": 52.141,
+  "lon": -10.269,
+  "mois": [
+   12
+  ],
+  "quand": "un week-end de début décembre",
+  "prochaine": "",
+  "texte": "Festival de musique hivernal filmé pour la télévision dans la petite église St James de Dingle, avec en parallèle un parcours de concerts gratuits dans les pubs de la ville; les têtes d'affiche irlandaises et internationales jouent devant quelques dizaines de spectateurs.",
+  "conseil": "Places pour l'église tirées au sort ; les pubs sont pleins mais la marina est calme en décembre.",
+  "source": "Other Voices",
+  "url": "https://www.othervoices.ie/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Dingle Regatta",
+  "genre": "regate",
+  "zone": "IE/region:Comté de Kerry",
+  "lieux": [
+   "atlantique-guides/irlande/Dingle"
+  ],
+  "ville": "Dingle",
+  "lat": 52.139,
+  "lon": -10.275,
+  "mois": [
+   8
+  ],
+  "quand": "un week-end de mi-août, deux jours",
+  "prochaine": "",
+  "texte": "Régate annuelle du port de Dingle : deux jours de courses d'embarcations traditionnelles à l'aviron disputées par les équipages de la péninsule dans le port, suivies de musique dans les pubs du quai.",
+  "conseil": "Courses dans le port même ; éviter de manœuvrer dans le bassin pendant les épreuves.",
+  "source": "Dingle Peninsula Tourism Alliance",
+  "url": "https://dingle-peninsula.ie/what-s-happening/item/dingle-regatta-regatta-an-daingin.html",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Kilmore Quay Seafood Festival",
+  "genre": "gastronomie",
+  "zone": "IE/region:Comté de Wexford",
+  "lieux": [
+   "atlantique-guides/osm-ie/Kilmore Quay Marina"
+  ],
+  "ville": "Kilmore Quay",
+  "lat": 52.173,
+  "lon": -6.587,
+  "mois": [
+   7
+  ],
+  "quand": "deuxième week-end de juillet, du jeudi au dimanche",
+  "prochaine": "2027-07-08/2027-07-11",
+  "texte": "Fête des produits de la mer dans le village de pêcheurs aux toits de chaume de Kilmore Quay, organisée par les bénévoles de l'association de développement local : dégustations de poissons et de crustacés débarqués sur place, animations familiales et musique sur le port pendant quatre jours.",
+  "conseil": "Marina de Kilmore Quay complète ce week-end ; arriver le mercredi.",
+  "source": "Kilmore Quay Development Association",
+  "url": "https://www.kilmorequayseafoodfestival.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Carlingford Oyster Festival",
+  "genre": "gastronomie",
+  "zone": "IE/region:Comté de Louth",
+  "lieux": [
+   "atlantique-guides/osm-ie/Carlingford Marina"
+  ],
+  "ville": "Carlingford",
+  "lat": 54.043,
+  "lon": -6.187,
+  "mois": [
+   8
+  ],
+  "quand": "un long week-end d'août",
+  "prochaine": "",
+  "texte": "Fête de l'huître dans le village médiéval de Carlingford, au bord du lough : stands d'huîtres du lough servies avec pain brun et bière, musique traditionnelle, défilés et concours, à quelques centaines de mètres de la marina.",
+  "conseil": "",
+  "source": "Go-to-Ireland (agenda des festivals)",
+  "url": "https://www.go-to-ireland.com/festivals/the-carlingford-oyster-festival/",
+  "confiance": "faible"
+ }
+]
