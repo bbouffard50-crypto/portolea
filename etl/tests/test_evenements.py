@@ -48,6 +48,43 @@ class Normaliser(unittest.TestCase):
         self.assertEqual(etl.normaliser(dict(REGATE, zone=None), D, LIEUX)["zone"], CARRIACOU)
 
 
+class ParBassin(unittest.TestCase):
+    """D101/D109 : l'emprise contrôlée est celle du bassin du dossier du JSON, sinon celle du bassin qui contient le site."""
+    FUNCHAL = dict(REGATE, nom="Festa do Vinho", genre="festival", zone="PT/region:Madère", ville="Funchal", lat=32.65, lon=-16.91, mois=[9],
+                   quand="fin août – début septembre")
+    LIEUX_PT = [{"ext_key": "a/Funchal", "zone_key": "PT/region:Madère", "type": "port_marina", "nom": "Funchal", "lat": 32.645, "lon": -16.91}]
+    D_PT = {"lieux": LIEUX_PT, "par_cle": {"PT/region:Madère": {}}}
+
+    def test_bassin_du_site(self):
+        self.assertEqual(etl.bassin_du_site(32.65, -16.91), "atlantique")
+        self.assertEqual(etl.bassin_du_site(32.65, -16.91, "atlantique"), "atlantique")
+        self.assertIsNone(etl.bassin_du_site(32.65, -16.91, "antilles"))  # Madère n'est pas aux Antilles
+        self.assertEqual(etl.bassin_du_site(-33.86, 151.2), "pacifique")  # Sydney
+        self.assertEqual(etl.bassin_du_site(-17.5, -149.8, "pacifique"), "pacifique")  # Tahiti, à l'ouest de l'antiméridien
+        self.assertIsNone(etl.bassin_du_site(0.0, -40.0))  # Atlantique équatorial, hors de tout bassin
+
+    def test_normaliser_hors_antilles(self):
+        ligne = etl.normaliser(self.FUNCHAL, self.D_PT, self.LIEUX_PT)
+        self.assertEqual((ligne["zone"], ligne["lieux"], ligne["id"]), ("PT/region:Madère", "a/Funchal", "pt/festa-do-vinho/funchal"))
+        self.assertIsNotNone(etl.normaliser(self.FUNCHAL, self.D_PT, self.LIEUX_PT, "atlantique"))
+        self.assertIsNone(etl.normaliser(self.FUNCHAL, self.D_PT, self.LIEUX_PT, "antilles"))
+        self.assertIsNotNone(etl.normaliser(REGATE, D, LIEUX, "antilles"))  # les Antilles inchangées
+
+    def test_bassin_du_fichier(self):
+        self.assertEqual(etl.bassin_du_fichier(etl.RACINE / "data/raw/evenements/atlantique/madere.json"), "atlantique")
+        self.assertIsNone(etl.bassin_du_fichier(etl.RACINE / "data/raw/evenements/madere.json"))
+
+    def test_run_lit_le_bassin_du_dossier(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dossier = Path(tmp) / "antilles"
+            dossier.mkdir()
+            src = dossier / "madere.json"
+            src.write_text(__import__("json").dumps([self.FUNCHAL]), encoding="utf-8")
+            with mock.patch.object(etl.donnees, "charger", return_value=self.D_PT):
+                lignes, ecartes = etl.run([str(src)], Path(tmp) / "ev.csv")
+            self.assertEqual((lignes, ecartes), ([], ["Festa do Vinho"]))  # un JSON du dossier antilles ne place rien à Madère
+
+
 class Fusionner(unittest.TestCase):
     def test_le_fondateur_garde_ses_colonnes(self):
         ancienne = dict(etl.normaliser(REGATE, D, LIEUX), texte="Texte relu par le fondateur", relu="non", url="")

@@ -1,4 +1,7 @@
 # État du projet
+- 22/12 Mise en production sur le « go » du fondateur (bourse aux équipiers : « stop », reste sur dev) : calendrier des événements D127 et D134
+  (664 événements hors Antilles, traductions reprises de deployer-dev) et 75 mouillages de Croatie et d'Occitanie, composés sur le tag prod ;
+  ports de Méditerranée française déjà en production (lot 4581501 identique sur prod). Fiches nouvelles en ligne seulement si elles passent D130.
 
 Historique complet des lots : `docs/STATUS-historique.md` (chercher par date ou Dxxx, ne pas lire en entier). État au 17/12/2026.
 

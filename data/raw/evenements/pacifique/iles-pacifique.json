@@ -1,0 +1,903 @@
+[
+ {
+  "nom": "Heiva i Tahiti",
+  "genre": "festival",
+  "zone": "PF/archipel:Îles de la Société",
+  "lieux": [
+   "pacifique-guides/osm-pf/Marina de Papeete",
+   "pacifique-guides/osm-pf/TECHNIMARINE",
+   "pacifique-guides/osm-pf/Yacht Club Tahiti",
+   "pacifique-guides/osm-pf/Marina Taïna"
+  ],
+  "ville": "Papeete",
+  "lat": -17.5355,
+  "lon": -149.5667,
+  "mois": [
+   7
+  ],
+  "quand": "en juillet, environ trois semaines",
+  "prochaine": "",
+  "texte": "Le grand rendez-vous annuel de la culture mā'ohi sur la place To'atā, face au port de Papeete : soirées de chants et de danses des groupes de toute la Polynésie, percussions, concours de sports traditionnels, artisanat et courses de va'a.",
+  "conseil": "Papeete est très animée en juillet ; les soirées à To'atā se rejoignent à pied depuis la marina de Papeete.",
+  "source": "Heiva i Tahiti (Te Fare Tauhiti Nui)",
+  "url": "https://www.heiva.org/fr/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "FIFO – Festival international du film documentaire océanien",
+  "genre": "festival",
+  "zone": "PF/archipel:Îles de la Société",
+  "lieux": [
+   "pacifique-guides/osm-pf/Marina de Papeete",
+   "pacifique-guides/osm-pf/TECHNIMARINE",
+   "pacifique-guides/osm-pf/Yacht Club Tahiti",
+   "pacifique-guides/osm-pf/Marina Taïna"
+  ],
+  "ville": "Papeete",
+  "lat": -17.534,
+  "lon": -149.568,
+  "mois": [
+   2
+  ],
+  "quand": "dix jours début février",
+  "prochaine": "2027-02-05/2027-02-14",
+  "texte": "Festival de documentaires consacré aux peuples du Pacifique, organisé depuis 2004 à la Maison de la Culture de Papeete, sur le front de mer de Paofai : projections en compétition, rencontres avec les réalisateurs et séances en plein air.",
+  "conseil": "La Maison de la Culture est à quelques minutes à pied de la marina de Papeete.",
+  "source": "FIFO Tahiti",
+  "url": "https://www.fifotahiti.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Tahiti Moorea Sailing Rendez-vous (départ de Papeete)",
+  "genre": "regate",
+  "zone": "PF/archipel:Îles de la Société",
+  "lieux": [
+   "pacifique-guides/osm-pf/Marina de Papeete",
+   "pacifique-guides/osm-pf/TECHNIMARINE",
+   "pacifique-guides/osm-pf/Yacht Club Tahiti",
+   "pacifique-guides/osm-pf/Marina Taïna"
+  ],
+  "ville": "Papeete",
+  "lat": -17.5398,
+  "lon": -149.5706,
+  "mois": [
+   6,
+   7
+  ],
+  "quand": "trois jours fin juin ou début juillet",
+  "prochaine": "2027-07-02/2027-07-05",
+  "texte": "Rassemblement amical des voiliers de passage à Tahiti, créé il y a une vingtaine d'années : une traversée en flotte de Papeete vers Moorea, suivie de jeux et sports polynésiens et de rencontres avec les habitants dans les jardins d'Opunohu.",
+  "conseil": "Les équipages locaux peuvent embarquer pour la traversée ; inscription auprès des organisateurs avant la date, le nombre de bateaux est limité.",
+  "source": "Tahiti Moorea Sailing Rendez-vous",
+  "url": "https://www.tahiti-moorea-sailing-rdv.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Tahiti Moorea Sailing Rendez-vous (arrivée à Moorea)",
+  "genre": "regate",
+  "zone": "PF/archipel:Îles de la Société",
+  "lieux": [
+   "pacifique-guides/osm-pf/Marina de Papetoai",
+   "pacifique-guides/osm-pf/Marina de Vaiare"
+  ],
+  "ville": "Opunohu, Moorea",
+  "lat": -17.505,
+  "lon": -149.85,
+  "mois": [
+   6,
+   7
+  ],
+  "quand": "trois jours fin juin ou début juillet",
+  "prochaine": "2027-07-02/2027-07-05",
+  "texte": "Arrivée de la flotte du rassemblement Tahiti–Moorea au fond de la baie d'Opunohu, au pied du mont Rotui : deux journées de sports traditionnels, danses et repas partagés avec les familles de Moorea.",
+  "conseil": "La baie d'Opunohu est pleine de voiliers ce week-end-là ; arriver tôt pour mouiller près de la plage.",
+  "source": "Tahiti Moorea Sailing Rendez-vous",
+  "url": "https://www.tahiti-moorea-sailing-rdv.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Hawaiki Nui Va'a (départ de Huahine)",
+  "genre": "regate",
+  "zone": "PF/archipel:Îles de la Société",
+  "lieux": [
+   "pacifique-guides/osm-pf/Marina de Faie"
+  ],
+  "ville": "Fare, Huahine",
+  "lat": -16.708,
+  "lon": -151.023,
+  "mois": [
+   10,
+   11
+  ],
+  "quand": "fin octobre – début novembre, trois jours de course",
+  "prochaine": "",
+  "texte": "Première étape de la grande course de pirogues V6 des Îles Sous-le-Vent : des dizaines d'équipages s'élancent de Huahine pour rallier Raiatea en haute mer, suivis par une armada de bateaux accompagnateurs.",
+  "conseil": "Le lagon et la passe de Fare sont encombrés le matin du départ ; rester à l'écart de la ligne et des bateaux suiveurs.",
+  "source": "Hawaiki Nui Va'a",
+  "url": "https://www.hawaikinuivaa.pf/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Hawaiki Nui Va'a (étapes de Raiatea et Taha'a)",
+  "genre": "regate",
+  "zone": "PF/archipel:Îles de la Société",
+  "lieux": [
+   "pacifique-guides/osm-pf/Marina Uturoa",
+   "pacifique-guides/osm-pf/Apooiti"
+  ],
+  "ville": "Uturoa, Raiatea",
+  "lat": -16.728,
+  "lon": -151.44,
+  "mois": [
+   10,
+   11
+  ],
+  "quand": "fin octobre – début novembre, trois jours de course",
+  "prochaine": "",
+  "texte": "Course de pirogues à six rameurs en trois étapes entre Huahine, Raiatea, Taha'a et Bora Bora : les équipages arrivent à Uturoa le premier soir, repartent le lendemain vers Taha'a dans une ambiance de fête sur les quais.",
+  "conseil": "Quais d'Uturoa et plan d'eau très fréquentés à l'arrivée et au départ des étapes ; les mouillages du lagon entre Raiatea et Taha'a sont traversés par la course.",
+  "source": "Hawaiki Nui Va'a",
+  "url": "https://www.hawaikinuivaa.pf/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Tahiti Pearl Regatta",
+  "genre": "regate",
+  "zone": "PF/archipel:Îles de la Société",
+  "lieux": [
+   "pacifique-guides/osm-pf/Marina Uturoa",
+   "pacifique-guides/osm-pf/Apooiti"
+  ],
+  "ville": "Uturoa, Raiatea",
+  "lat": -16.728,
+  "lon": -151.44,
+  "mois": [
+   5
+  ],
+  "quand": "une semaine en mai",
+  "prochaine": "",
+  "texte": "Régate de croisière organisée depuis le début des années 2000 au départ de Raiatea : plusieurs jours de manches dans le lagon partagé avec Taha'a et vers Bora Bora, avec soirées polynésiennes à terre pour les équipages.",
+  "conseil": "Les voiliers de location et les participants remplissent les marinas d'Uturoa et d'Apooiti cette semaine-là.",
+  "source": "Yacht Club de Raiatea (via l'agrégateur Carnifest)",
+  "url": "https://www.carnifest.com/tahiti-pearl-regatta-2027/",
+  "confiance": "faible"
+ },
+ {
+  "nom": "Matava'a o te Henua Enana – Festival des arts des Marquises",
+  "genre": "festival",
+  "zone": "PF/archipel:Îles Marquises",
+  "lieux": [
+   "pacifique-guides/osm-pf/Baie de Taiohae",
+   "pacifique-guides/osm-pf/Hakatea",
+   "pacifique-guides/osm-pf/Teavauua"
+  ],
+  "ville": "Taiohae, Nuku Hiva",
+  "lat": -8.911,
+  "lon": -140.099,
+  "mois": [
+   12
+  ],
+  "quand": "tous les deux ans, trois jours, île hôte tournante entre les six îles habitées",
+  "prochaine": "",
+  "texte": "Grand festival des arts marquisiens né en 1986 : trois jours de danses, de tambours pahu, de tatouage, de sculpture et de fours traditionnels réunissant jusqu'à 1 600 participants. Il se tient à Taiohae quand Nuku Hiva est l'île hôte.",
+  "conseil": "Quand Nuku Hiva accueille le festival, la baie de Taiohae se remplit de voiliers et de bateaux inter-îles ; hébergements complets.",
+  "source": "Tahiti Tourisme",
+  "url": "https://tahititourisme.pf/en-pf/islands-and-archipelagos/marquesas-islands/feel-the-mana-at-the-marquesas-islands-arts-festival/",
+  "confiance": "faible"
+ },
+ {
+  "nom": "New Caledonia Groupama Race",
+  "genre": "course_au_large",
+  "zone": "NC/ile:Grande Terre",
+  "lieux": [
+   "pacifique-guides/nouvelle-caledonie/Port Moselle",
+   "pacifique-guides/osm-nc/Port Garnier",
+   "pacifique-guides/osm-nc/Marina de Boulari"
+  ],
+  "ville": "Nouméa",
+  "lat": -22.2771,
+  "lon": 166.4389,
+  "mois": [
+   6
+  ],
+  "quand": "mi-juin, départ et arrivée à Nouméa",
+  "prochaine": "",
+  "texte": "Course au large autour de la Grande Terre, 654 milles avec passages obligés au phare Amédée, au cap N'Dua et aux Bélep : une vingtaine d'équipages partent de Nouméa et y reviennent après plusieurs jours de mer.",
+  "conseil": "Départ et arrivée devant Nouméa ; Port Moselle est plein d'équipages la semaine de la course.",
+  "source": "New Caledonia Groupama Race",
+  "url": "https://www.groupamarace.nc/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Nouméa Féerie",
+  "genre": "culture",
+  "zone": "NC/ile:Grande Terre",
+  "lieux": [
+   "pacifique-guides/nouvelle-caledonie/Port Moselle",
+   "pacifique-guides/osm-nc/Port Garnier",
+   "pacifique-guides/osm-nc/Marina de Boulari"
+  ],
+  "ville": "Nouméa",
+  "lat": -22.276,
+  "lon": 166.444,
+  "mois": [
+   12,
+   1
+  ],
+  "quand": "du 12 décembre au 1er janvier",
+  "prochaine": "2026-12-12/2027-01-01",
+  "texte": "Festivités de fin d'année dans le centre de Nouméa : spectacles de lumière chaque soir sur la place des Cocotiers, marché de Noël artisanal place de la Marne, concerts gratuits au kiosque à musique et arrivée du père Noël le 24 décembre.",
+  "conseil": "La place des Cocotiers est à dix minutes à pied de Port Moselle.",
+  "source": "Ville de Nouméa",
+  "url": "https://www.noumea.nc/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Feu d'artifice du Nouvel An",
+  "genre": "culture",
+  "zone": "NC/region:Province Sud",
+  "lieux": [
+   "pacifique-guides/osm-nc/Port Garnier",
+   "pacifique-guides/nouvelle-caledonie/Port Moselle",
+   "pacifique-guides/osm-nc/Marina de Boulari"
+  ],
+  "ville": "Nouméa",
+  "lat": -22.29,
+  "lon": 166.465,
+  "mois": [
+   1
+  ],
+  "quand": "le 1er janvier",
+  "prochaine": "",
+  "texte": "Feu d'artifice d'une vingtaine de minutes tiré sur les rives de la baie de Sainte-Marie pour le passage à la nouvelle année, qui clôt les festivités de Nouméa Féerie.",
+  "conseil": "Visible depuis les mouillages de la baie de Sainte-Marie et de l'Anse Vata.",
+  "source": "Ville de Nouméa",
+  "url": "https://www.noumea.nc/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Retraite aux flambeaux et Fête nationale",
+  "genre": "fete_nationale",
+  "zone": "NC/ile:Grande Terre",
+  "lieux": [
+   "pacifique-guides/nouvelle-caledonie/Port Moselle",
+   "pacifique-guides/osm-nc/Port Garnier",
+   "pacifique-guides/osm-nc/Marina de Boulari"
+  ],
+  "ville": "Nouméa",
+  "lat": -22.276,
+  "lon": 166.444,
+  "mois": [
+   7
+  ],
+  "quand": "le 13 juillet au soir et le 14 juillet",
+  "prochaine": "",
+  "texte": "La veille du 14 juillet, un défilé aux flambeaux traverse le centre de Nouméa en soirée, suivi des cérémonies et animations de la Fête nationale le lendemain.",
+  "conseil": "",
+  "source": "Ville de Nouméa",
+  "url": "https://www.noumea.nc/sites/default/files/presses-2026/07/111-ip-retraite-aux-flambeaux-13-juillet-2026.pdf",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Fête du cerf et de la crevette",
+  "genre": "gastronomie",
+  "zone": "NC/region:Province Sud",
+  "lieux": [
+   "pacifique-guides/osm-nc/Marina de Port Ouenghi"
+  ],
+  "ville": "Boulouparis",
+  "lat": -21.865,
+  "lon": 166.04,
+  "mois": [
+   5
+  ],
+  "quand": "un week-end de mai",
+  "prochaine": "",
+  "texte": "Fête communale de Boulouparis autour des deux produits de la région : dégustations de cerf et de crevettes, stands des éleveurs et producteurs, animations et spectacles dans le village sur deux jours.",
+  "conseil": "",
+  "source": "Mairie de Boulouparis",
+  "url": "https://www.boulouparis.nc/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fête de l'igname nouvelle",
+  "genre": "fete_patronale",
+  "zone": "NC/ile:Île des Pins",
+  "lieux": [
+   "pacifique-guides/nouvelle-caledonie/Baie de Kuto"
+  ],
+  "ville": "Vao, Île des Pins",
+  "lat": -22.663,
+  "lon": 167.488,
+  "mois": [
+   3
+  ],
+  "quand": "le 19 mars (Saint-Joseph)",
+  "prochaine": "",
+  "texte": "Chaque 19 mars, jour de la Saint-Joseph, les clans kunié célèbrent la première récolte d'igname à Vao : présentation coutumière des ignames à la chefferie, messe et repas partagé.",
+  "conseil": "",
+  "source": "Les Nouvelles calédoniennes",
+  "url": "https://www.lnc.nc/article/sud/ile-des-pins/la-fete-de-l-igname-sera-bien-le-19-mars",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Fiji Regatta Week",
+  "genre": "regate",
+  "zone": "FJ/archipel:Îles Mamanuca/ile:Malolo Lailai",
+  "lieux": [
+   "pacifique-guides/fidji/Musket Cove"
+  ],
+  "ville": "Musket Cove, Malolo Lailai",
+  "lat": -17.7765,
+  "lon": 177.1865,
+  "mois": [
+   9
+  ],
+  "quand": "une semaine mi-septembre",
+  "prochaine": "",
+  "texte": "Semaine de régate organisée depuis plus de quarante ans par le yacht club de Musket Cove : tour de Malolo, course du banc de sable, régates de Hobie Cat, journée des pirates à Beachcomber et soirées de remise des prix.",
+  "conseil": "Les bouées et la marina de Musket Cove sont complètes ; les voiliers en transit vers la Nouvelle-Zélande s'y retrouvent nombreux.",
+  "source": "Pantaenius (sponsor titre) / Musket Cove Yacht Club",
+  "url": "https://www.pantaenius.com/au-en/insights/journal/article/pantaenius-fiji-regatta-week-2026-a-south-pacific-celebration-for-cruising-sailors/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Fest'Napuan",
+  "genre": "festival",
+  "zone": "VU/ile:Éfaté",
+  "lieux": [
+   "pacifique-guides/vanuatu/Port Vila",
+   "pacifique-guides/osm-vu/Shark Bay"
+  ],
+  "ville": "Port Vila",
+  "lat": -17.7395,
+  "lon": 168.3155,
+  "mois": [
+   9,
+   10
+  ],
+  "quand": "quatre jours en septembre ou octobre",
+  "prochaine": "",
+  "texte": "Le plus grand festival de musique gratuit du Vanuatu, au parc Saralana sur le front de mer de Port Vila : plusieurs soirées de groupes mélanésiens et invités du Pacifique, à deux pas du mouillage.",
+  "conseil": "Le parc Saralana domine le mouillage de Port Vila : les concerts s'entendent du bateau.",
+  "source": "Vanuatu Tourism Office",
+  "url": "https://www.vanuatu.travel/things-to-do/events",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Malekula Canoe Festival",
+  "genre": "festival",
+  "zone": "VU/region:Malampa",
+  "lieux": [
+   "pacifique-guides/osm-vu/Vao Landing"
+  ],
+  "ville": "Atchin, Malekula",
+  "lat": -15.95,
+  "lon": 167.33,
+  "mois": [
+   12
+  ],
+  "quand": "deux à trois jours juste avant Noël",
+  "prochaine": "",
+  "texte": "Rassemblement communautaire sur l'îlot d'Atchin, au nord-est de Malekula : courses de pirogues traditionnelles, danses coutumières, cuisine locale et artisanat.",
+  "conseil": "",
+  "source": "Vanuatu Tourism Office",
+  "url": "https://www.vanuatu.travel/things-to-do/events/event/79-malekula-canoe-festival",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Te Maeva Nui",
+  "genre": "fete_nationale",
+  "zone": "CK/ile:Rarotonga",
+  "lieux": [
+   "pacifique-guides/iles-cook/Avatiu Harbour"
+  ],
+  "ville": "Avarua, Rarotonga",
+  "lat": -21.208,
+  "lon": -159.778,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "fin juillet – début août, autour du 4 août",
+  "prochaine": "2027-07-23/2027-08-04",
+  "texte": "Célébrations de l'autonomie des Îles Cook : pendant deux semaines, les équipes de chaque île s'affrontent en danses et percussions à l'auditorium national d'Avarua, avec défilé de chars et journées artisanales.",
+  "conseil": "Le port d'Avatiu accueille les bateaux des îles extérieures venus pour la fête ; places à quai limitées.",
+  "source": "Cook Islands Tourism",
+  "url": "https://www.cookislands.travel/events",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Vaka Eiva",
+  "genre": "regate",
+  "zone": "CK/ile:Rarotonga",
+  "lieux": [
+   "pacifique-guides/iles-cook/Avatiu Harbour"
+  ],
+  "ville": "Avarua, Rarotonga",
+  "lat": -21.205,
+  "lon": -159.776,
+  "mois": [
+   11
+  ],
+  "quand": "une semaine fin novembre",
+  "prochaine": "",
+  "texte": "Festival de pirogues à balancier créé en 2004 : plusieurs centaines de rameurs des Îles Cook, de Nouvelle-Zélande, d'Australie et de Tahiti pour des courses de sprint et de distance au départ du port d'Avarua, avec une course autour de l'île.",
+  "conseil": "Le port d'Avarua et ses abords sont occupés par les pirogues et les bateaux suiveurs pendant les courses.",
+  "source": "Cook Islands Tourism",
+  "url": "https://www.cookislands.travel/events",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Constitution Day (Pule Fakamotu)",
+  "genre": "fete_nationale",
+  "zone": "NU",
+  "lieux": [
+   "pacifique-guides/niue/Alofi"
+  ],
+  "ville": "Alofi",
+  "lat": -19.054,
+  "lon": -169.919,
+  "mois": [
+   10
+  ],
+  "quand": "la semaine du 19 octobre",
+  "prochaine": "",
+  "texte": "Niue fête chaque année son autonomie du 19 octobre : lever des drapeaux, remise des distinctions nationales, journées d'exposition des villages, festival de musique en plein air et concert culturel à Alofi.",
+  "conseil": "",
+  "source": "Gouvernement de Niue",
+  "url": "https://gov.nu/media-releases/niue-celebrates-51-years-of-self-governing",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Measina Festival (ex-Teuila Festival)",
+  "genre": "festival",
+  "zone": "WS/ile:Upolu",
+  "lieux": [
+   "pacifique-guides/samoa/Apia Harbour"
+  ],
+  "ville": "Apia",
+  "lat": -13.83,
+  "lon": -171.76,
+  "mois": [
+   8,
+   9
+  ],
+  "quand": "une semaine fin août – début septembre",
+  "prochaine": "",
+  "texte": "Festival national des arts et de la culture samoane, né en 1991 : spectacles chaque soir devant le palais du gouvernement, danses siva et couteaux de feu, concours de jeunes, élection de Miss Samoa, kilikiti et courses de pirogues paopao et fautasi dans le port.",
+  "conseil": "Les courses de pirogues ont lieu dans le port d'Apia ; animation nocturne sur le front de mer.",
+  "source": "TTG Media (presse) d'après la Samoa Tourism Authority",
+  "url": "https://www.ttgmedia.com/noticeboard/samoas-flagship-cultural-festival-returns-under-new-name-2026",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Fiafia night du Tanoa Tusitala",
+  "genre": "fete_hebdo",
+  "zone": "WS/ile:Upolu",
+  "lieux": [
+   "pacifique-guides/samoa/Apia Harbour"
+  ],
+  "ville": "Apia",
+  "lat": -13.829,
+  "lon": -171.77,
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "quand": "tous les mercredis soir",
+  "prochaine": "",
+  "texte": "Soirée de danses et chants samoans avec dîner buffet chaque mercredi à l'hôtel Tanoa Tusitala, à Sogi, sur le front de mer d'Apia; le même hôtel propose un groupe live le vendredi soir.",
+  "conseil": "À cinq minutes à pied de la marina d'Apia.",
+  "source": "Samoa Tourism Authority",
+  "url": "https://www.samoa.travel/whats-on/weekly-events/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Flag Day",
+  "genre": "fete_nationale",
+  "zone": "AS/ile:Tutuila",
+  "lieux": [
+   "pacifique-guides/samoa-americaines/Pago Pago"
+  ],
+  "ville": "Pago Pago",
+  "lat": -14.279,
+  "lon": -170.69,
+  "mois": [
+   4
+  ],
+  "quand": "le 17 avril",
+  "prochaine": "",
+  "texte": "Fête territoriale des Samoa américaines : course de fautasi, les longues pirogues de village à plusieurs dizaines de rameurs, dans le port de Pago Pago, puis cérémonies, danses et défilés au stade des Vétérans.",
+  "conseil": "Le plan d'eau du port est fermé à la navigation pendant la course de fautasi ; rester au mouillage.",
+  "source": "American Samoa Visitors Bureau",
+  "url": "https://www.visitamericansamoa.org/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Tisa's Tattoo Festival",
+  "genre": "festival",
+  "zone": "AS/ile:Tutuila",
+  "lieux": [
+   "pacifique-guides/samoa-americaines/Pago Pago"
+  ],
+  "ville": "Alega, Tutuila",
+  "lat": -14.27,
+  "lon": -170.61,
+  "mois": [
+   10
+  ],
+  "quand": "en octobre",
+  "prochaine": "",
+  "texte": "Festival du tatouage traditionnel organisé depuis 1993 sur la plage d'Alega, sur la côte sud de Tutuila : démonstrations de tatau au peigne, danses et musique sur une scène face à la mer.",
+  "conseil": "",
+  "source": "Tisa's Barefoot Bar",
+  "url": "https://www.tisasbarefootbar.com/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Independence Day",
+  "genre": "fete_nationale",
+  "zone": "SB/ile:Guadalcanal",
+  "lieux": [
+   "pacifique-guides/iles-salomon/Point Cruz"
+  ],
+  "ville": "Honiara",
+  "lat": -9.4335,
+  "lon": 159.968,
+  "mois": [
+   7
+  ],
+  "quand": "le 7 juillet",
+  "prochaine": "",
+  "texte": "Anniversaire de l'indépendance des Salomon : service d'action de grâce à la cathédrale, puis lever des couleurs et défilé de chars dans Honiara, fanfare de la police, danses traditionnelles et rassemblement de plusieurs milliers de personnes au stade national.",
+  "conseil": "",
+  "source": "Gouvernement des Îles Salomon",
+  "url": "https://solomons.gov.sb/?p=67850",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Vava'u Blue Water Festival",
+  "genre": "regate",
+  "zone": "TO/archipel:Vavaʻu",
+  "lieux": [
+   "pacifique-guides/tonga/Neiafu",
+   "pacifique-guides/osm-to/Lolo 'o Halaevalu"
+  ],
+  "ville": "Neiafu, Vava'u",
+  "lat": -18.6528,
+  "lon": -173.9842,
+  "mois": [
+   9,
+   10
+  ],
+  "quand": "fin septembre – début octobre, une semaine",
+  "prochaine": "",
+  "texte": "Semaine organisée par l'association touristique de Vava'u pour les voiliers de passage avant la descente vers la Nouvelle-Zélande : régate Whangarei–Vava'u Challenge, soirées à la marina et séances sur la météo, la route et les formalités néo-zélandaises.",
+  "conseil": "Les bouées de Neiafu sont toutes occupées ; c'est le moment où la flotte de croisière du Pacifique se regroupe.",
+  "source": "Vava'u Tourist Association",
+  "url": "https://www.vavau.to/bluewaterfestival.html",
+  "confiance": "faible"
+ },
+ {
+  "nom": "Transpac – arrivée à Honolulu",
+  "genre": "course_au_large",
+  "zone": "US/region:Hawaï/ile:Oahu",
+  "lieux": [
+   "pacifique-guides/hawai/Ala Wai Boat Harbor",
+   "pacifique-guides/osm-us/Hickam Harbor",
+   "pacifique-guides/osm-us/Kapilina Marina",
+   "pacifique-guides/osm-us/Hawaii Kai Marina",
+   "pacifique-guides/osm-us/Makani Kai"
+  ],
+  "ville": "Honolulu",
+  "lat": 21.2842,
+  "lon": -157.8442,
+  "mois": [
+   7
+  ],
+  "quand": "juillet des années impaires, arrivées étalées sur une à deux semaines",
+  "prochaine": "",
+  "texte": "Course au large de Los Angeles à Honolulu courue les années impaires depuis plus d'un siècle : les bateaux franchissent la ligne au large de Diamond Head puis rejoignent le port d'Ala Wai, où chaque arrivée est fêtée de jour comme de nuit.",
+  "conseil": "Ala Wai est réservé en grande partie aux concurrents pendant les arrivées ; demander une place bien à l'avance ou prévoir un autre port.",
+  "source": "Transpacific Yacht Club",
+  "url": "https://www.transpacyc.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Pacific Cup – arrivée à Kaneohe",
+  "genre": "course_au_large",
+  "zone": "US/region:Hawaï",
+  "lieux": [
+   "pacifique-guides/osm-us/Makani Kai",
+   "pacifique-guides/hawai/Ala Wai Boat Harbor",
+   "pacifique-guides/osm-us/Hawaii Kai Marina"
+  ],
+  "ville": "Kaneohe",
+  "lat": 21.42,
+  "lon": -157.789,
+  "mois": [
+   7
+  ],
+  "quand": "juillet des années paires, arrivées étalées sur une à deux semaines",
+  "prochaine": "",
+  "texte": "Course au large de San Francisco à Kaneohe, sur la côte au vent d'Oahu, courue les années paires : les bateaux franchissent la passe de la baie de Kaneohe et sont accueillis au Kaneohe Yacht Club pour une semaine de fête.",
+  "conseil": "La baie de Kaneohe et le yacht club sont pleins pendant les arrivées.",
+  "source": "Pacific Cup Yacht Club",
+  "url": "https://www.pacificcup.org/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Aloha Festivals",
+  "genre": "festival",
+  "zone": "US/region:Hawaï/ile:Oahu",
+  "lieux": [
+   "pacifique-guides/hawai/Ala Wai Boat Harbor",
+   "pacifique-guides/osm-us/Hawaii Kai Marina",
+   "pacifique-guides/osm-us/Hickam Harbor",
+   "pacifique-guides/osm-us/Kapilina Marina",
+   "pacifique-guides/osm-us/Makani Kai"
+  ],
+  "ville": "Waikiki, Honolulu",
+  "lat": 21.278,
+  "lon": -157.829,
+  "mois": [
+   9
+  ],
+  "quand": "en septembre, trois samedis : investiture de la cour royale, Ho'olaule'a et parade florale",
+  "prochaine": "",
+  "texte": "Fête de la culture hawaïenne à Waikiki depuis 1946 : investiture de la cour royale au Royal Hawaiian, grande fête de rue Ho'olaule'a sur Kalakaua Avenue un samedi soir, puis parade florale avec chars et cavalières pa'u le samedi suivant.",
+  "conseil": "Kalakaua Avenue est fermée à la circulation les soirs de fête ; Waikiki est à vingt minutes à pied d'Ala Wai.",
+  "source": "Aloha Festivals",
+  "url": "https://www.alohafestivals.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Honolulu Festival",
+  "genre": "festival",
+  "zone": "US/region:Hawaï/ile:Oahu",
+  "lieux": [
+   "pacifique-guides/hawai/Ala Wai Boat Harbor",
+   "pacifique-guides/osm-us/Hawaii Kai Marina",
+   "pacifique-guides/osm-us/Hickam Harbor",
+   "pacifique-guides/osm-us/Kapilina Marina",
+   "pacifique-guides/osm-us/Makani Kai"
+  ],
+  "ville": "Waikiki, Honolulu",
+  "lat": 21.278,
+  "lon": -157.829,
+  "mois": [
+   3
+  ],
+  "quand": "premier ou deuxième week-end de mars",
+  "prochaine": "2027-03-05/2027-03-07",
+  "texte": "Trois jours d'échanges culturels entre Hawaï et l'Asie-Pacifique : exposition et artisanat au Hawaii Convention Center, grande parade le dimanche après-midi sur Kalakaua Avenue et feu d'artifice de Nagaoka tiré au-dessus de Waikiki.",
+  "conseil": "Le feu d'artifice de Nagaoka se voit depuis le mouillage et les quais extérieurs d'Ala Wai.",
+  "source": "Honolulu Festival Foundation",
+  "url": "https://www.honolulufestival.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Lantern Floating Hawaii",
+  "genre": "culture",
+  "zone": "US/region:Hawaï/ile:Oahu",
+  "lieux": [
+   "pacifique-guides/hawai/Ala Wai Boat Harbor",
+   "pacifique-guides/osm-us/Hickam Harbor",
+   "pacifique-guides/osm-us/Kapilina Marina",
+   "pacifique-guides/osm-us/Hawaii Kai Marina",
+   "pacifique-guides/osm-us/Makani Kai"
+  ],
+  "ville": "Ala Moana, Honolulu",
+  "lat": 21.29,
+  "lon": -157.847,
+  "mois": [
+   5
+  ],
+  "quand": "Memorial Day, dernier lundi de mai, en fin de journée",
+  "prochaine": "2027-05-31/2027-05-31",
+  "texte": "Cérémonie du souvenir au parc d'Ala Moana le soir du Memorial Day : après une journée d'écriture de messages sous les tentes, des milliers de lanternes sont mises à l'eau au coucher du soleil devant une foule très nombreuse.",
+  "conseil": "Le parc d'Ala Moana jouxte le port d'Ala Wai ; les lanternes dérivent au large de la plage, zone à éviter en soirée.",
+  "source": "Lantern Floating Hawaii (Shinnyo-en)",
+  "url": "https://www.lanternfloatinghawaii.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "King Kamehameha Celebration",
+  "genre": "culture",
+  "zone": "US/region:Hawaï/ile:Oahu",
+  "lieux": [
+   "pacifique-guides/hawai/Ala Wai Boat Harbor",
+   "pacifique-guides/osm-us/Hickam Harbor",
+   "pacifique-guides/osm-us/Kapilina Marina",
+   "pacifique-guides/osm-us/Makani Kai",
+   "pacifique-guides/osm-us/Hawaii Kai Marina"
+  ],
+  "ville": "Honolulu",
+  "lat": 21.3068,
+  "lon": -157.8585,
+  "mois": [
+   6
+  ],
+  "quand": "le 11 juin (dépôt de leis sur la statue) et le samedi suivant (parade florale)",
+  "prochaine": "2027-06-11/2027-06-12",
+  "texte": "Hommage au roi Kamehameha, célébré depuis 1872 : la statue d'Ali'iolani Hale est drapée de longs leis le 11 juin, puis une parade florale avec chars et cavalières pa'u relie le palais Iolani au parc Kapiolani le samedi matin.",
+  "conseil": "",
+  "source": "King Kamehameha Celebration Commission (État d'Hawaï)",
+  "url": "https://sfca.hawaii.gov/resources/king-kamehameha-celebration-commission",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Feu d'artifice du vendredi au Hilton Hawaiian Village",
+  "genre": "fete_hebdo",
+  "zone": "US/region:Hawaï/ile:Oahu",
+  "lieux": [
+   "pacifique-guides/hawai/Ala Wai Boat Harbor",
+   "pacifique-guides/osm-us/Hickam Harbor",
+   "pacifique-guides/osm-us/Hawaii Kai Marina",
+   "pacifique-guides/osm-us/Kapilina Marina",
+   "pacifique-guides/osm-us/Makani Kai"
+  ],
+  "ville": "Waikiki, Honolulu",
+  "lat": 21.283,
+  "lon": -157.837,
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "quand": "tous les vendredis soir",
+  "prochaine": "",
+  "texte": "Chaque vendredi soir, le Hilton Hawaiian Village tire un court feu d'artifice depuis sa plage, à l'extrémité ouest de Waikiki, juste à côté du port d'Ala Wai.",
+  "conseil": "Visible du bassin d'Ala Wai et des bateaux au large de Waikiki ; des bateaux d'excursion se massent devant la plage.",
+  "source": "Hilton Hawaiian Village",
+  "url": "https://www.hiltonhawaiianvillage.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Pipe Masters",
+  "genre": "culture",
+  "zone": "US/region:Hawaï",
+  "lieux": [
+   "pacifique-guides/osm-us/Haleiwa Boat Harbor"
+  ],
+  "ville": "Banzai Pipeline, North Shore",
+  "lat": 21.665,
+  "lon": -158.053,
+  "mois": [
+   12
+  ],
+  "quand": "deux semaines début décembre (période d'attente)",
+  "prochaine": "2027-12-08/2027-12-20",
+  "texte": "Finale du circuit mondial de surf sur la vague de Pipeline, à quelques milles au nord-est de Haleiwa : les meilleurs surfeurs attendent les grosses houles d'hiver pendant une fenêtre de deux semaines, devant une foule massée sur la plage.",
+  "conseil": "Côte nord d'Oahu exposée aux grosses houles en décembre ; Haleiwa est le seul abri et les routes du North Shore sont saturées les jours de compétition.",
+  "source": "World Surf League",
+  "url": "https://www.worldsurfleague.com/events/2027/ct",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Koloa Plantation Days",
+  "genre": "festival",
+  "zone": "US/region:Hawaï",
+  "lieux": [
+   "pacifique-guides/osm-us/Nawiliwili Small Boat Harbor"
+  ],
+  "ville": "Koloa, Kauai",
+  "lat": 21.907,
+  "lon": -159.469,
+  "mois": [
+   7
+  ],
+  "quand": "dix jours fin juillet",
+  "prochaine": "",
+  "texte": "Fête du passé sucrier de la côte sud de Kauai : une dizaine de jours d'animations dans les villages de Koloa et Poipu, avec parade historique dans le vieux Koloa, fête au parc, musique et stands de produits locaux.",
+  "conseil": "",
+  "source": "Koloa Plantation Days",
+  "url": "https://www.koloaplantationdays.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Kona Coffee Cultural Festival",
+  "genre": "gastronomie",
+  "zone": "US/region:Hawaï",
+  "lieux": [
+   "pacifique-guides/osm-us/Honokōhau Small Boat Harbor"
+  ],
+  "ville": "Kailua-Kona",
+  "lat": 19.64,
+  "lon": -155.996,
+  "mois": [
+   11
+  ],
+  "quand": "dix jours début novembre",
+  "prochaine": "2027-11-05/2027-11-14",
+  "texte": "Dix jours autour du café de Kona : parade aux lanternes du quai de Kailua au pavillon Hale Halawai, grande fête Ho'olaule'a, visites de plantations, concours de torréfaction et dégustations.",
+  "conseil": "",
+  "source": "Kona Coffee Cultural Festival",
+  "url": "https://konacoffeefest.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Ironman World Championship",
+  "genre": "culture",
+  "zone": "US/region:Hawaï",
+  "lieux": [
+   "pacifique-guides/osm-us/Honokōhau Small Boat Harbor"
+  ],
+  "ville": "Kailua-Kona",
+  "lat": 19.6395,
+  "lon": -155.997,
+  "mois": [
+   10
+  ],
+  "quand": "un samedi d'octobre",
+  "prochaine": "",
+  "texte": "Championnat du monde de triathlon longue distance couru à Kailua-Kona depuis 1981 : départ à la nage dans la baie de Kailua à l'aube, vélo sur la côte de Kohala et marathon jusqu'à l'arrivée sur Ali'i Drive tard dans la nuit.",
+  "conseil": "La baie de Kailua est fermée aux bateaux le matin de la course ; hébergements et routes de Kona saturés toute la semaine.",
+  "source": "Hawaii Tourism Authority",
+  "url": "https://www.gohawaii.com/islands/hawaii-big-island/events/annual-festivals",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Merrie Monarch Festival",
+  "genre": "festival",
+  "zone": "US/region:Hawaï",
+  "lieux": [
+   "pacifique-guides/osm-us/Wailoa River Small Boat Harbor"
+  ],
+  "ville": "Hilo",
+  "lat": 19.715,
+  "lon": -155.064,
+  "mois": [
+   3,
+   4
+  ],
+  "quand": "la semaine après Pâques",
+  "prochaine": "2027-03-28/2027-04-03",
+  "texte": "La référence du hula depuis les années 1960 : une semaine de spectacles gratuits et d'artisanat à Hilo, trois soirées de compétition entre écoles de hula au stade Edith Kanaka'ole et une parade dans le centre-ville le samedi matin.",
+  "conseil": "Hilo est complet cette semaine-là ; le port de Wailoa est à quelques minutes du stade.",
+  "source": "Merrie Monarch Festival",
+  "url": "https://www.merriemonarch.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "OluKai Ho'olaule'a",
+  "genre": "festival",
+  "zone": "US/region:Hawaï",
+  "lieux": [
+   "pacifique-guides/osm-us/Maalaea Harbor"
+  ],
+  "ville": "Kanaha Beach, Kahului",
+  "lat": 20.9,
+  "lon": -156.445,
+  "mois": [
+   5
+  ],
+  "quand": "un week-end de mai",
+  "prochaine": "",
+  "texte": "Célébration de la culture de l'océan sur la côte nord de Maui : courses de pirogues et de paddle au vent depuis Maliko jusqu'à la plage de Kanaha, musique hawaïenne, ateliers et repas communautaire.",
+  "conseil": "",
+  "source": "Hawaii Tourism Authority",
+  "url": "https://www.gohawaii.com/islands/maui/events/annual-festivals",
+  "confiance": "moyenne"
+ }
+]

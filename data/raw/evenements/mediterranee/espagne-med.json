@@ -1,0 +1,1006 @@
+[
+ {
+  "nom": "Copa del Rey MAPFRE",
+  "genre": "regate",
+  "zone": "ES/region:Îles Baléares",
+  "lieux": [
+   "mediterranee-guides/osm-es/La Llotja",
+   "mediterranee-guides/baleares/Palma",
+   "mediterranee-guides/osm-es/Club Marítim Molinar de Llevant",
+   "mediterranee-guides/osm-es/Cala Nova",
+   "mediterranee-guides/osm-es/Puerto Portals",
+   "mediterranee-guides/osm-es/Club Nàutic Sant Antoni de la Platja",
+   "mediterranee-guides/osm-es/Club Nàutic de s'Arenal",
+   "mediterranee-guides/osm-es/Club Nàutic de Santa Ponça"
+  ],
+  "ville": "Palma",
+  "lat": 39.566,
+  "lon": 2.637,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "fin juillet – début août, une semaine",
+  "prochaine": "",
+  "texte": "Grande semaine de régate de la baie de Palma organisée par le Real Club Náutico de Palma depuis 1982 : plus d'une centaine de voiliers (ORC, monotypes, classiques) courent sur plusieurs ronds devant la ville, avec le roi d'Espagne régulièrement à la barre d'un des bateaux.",
+  "conseil": "Ports de la baie complets (RCNP, Moll Vell, Portals) et ronds de course à éviter en journée entre Palma et Portals ; réserver très longtemps à l'avance.",
+  "source": "Real Club Náutico de Palma",
+  "url": "https://www.regatacopadelrey.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Superyacht Cup Palma",
+  "genre": "regate",
+  "zone": "ES/region:Îles Baléares",
+  "lieux": [
+   "mediterranee-guides/osm-es/La Llotja",
+   "mediterranee-guides/baleares/Palma",
+   "mediterranee-guides/osm-es/Club Marítim Molinar de Llevant",
+   "mediterranee-guides/osm-es/Cala Nova",
+   "mediterranee-guides/osm-es/Puerto Portals",
+   "mediterranee-guides/osm-es/Club Nàutic Sant Antoni de la Platja",
+   "mediterranee-guides/osm-es/Club Nàutic de s'Arenal",
+   "mediterranee-guides/osm-es/Club Nàutic de Santa Ponça"
+  ],
+  "ville": "Palma",
+  "lat": 39.566,
+  "lon": 2.637,
+  "mois": [
+   6
+  ],
+  "quand": "fin juin, quatre jours",
+  "prochaine": "2027-06-23/2027-06-26",
+  "texte": "Régate de superyachts dans la baie de Palma, courue depuis 1996 : une vingtaine de voiliers de plus de 24 m, dont des J Class et des multicoques, s'affrontent sur trois jours de courses, avec un village de régate au Moll Vell.",
+  "conseil": "Grands voiliers visibles depuis le front de mer et la digue du Moll Vell ; rester à l'écart du rond de course dans la baie l'après-midi.",
+  "source": "The Superyacht Cup Palma",
+  "url": "https://www.thesuperyachtcup.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "PalmaVela",
+  "genre": "regate",
+  "zone": "ES/region:Îles Baléares",
+  "lieux": [
+   "mediterranee-guides/osm-es/La Llotja",
+   "mediterranee-guides/baleares/Palma",
+   "mediterranee-guides/osm-es/Club Marítim Molinar de Llevant",
+   "mediterranee-guides/osm-es/Cala Nova",
+   "mediterranee-guides/osm-es/Puerto Portals",
+   "mediterranee-guides/osm-es/Club Nàutic Sant Antoni de la Platja",
+   "mediterranee-guides/osm-es/Club Nàutic de s'Arenal",
+   "mediterranee-guides/osm-es/Club Nàutic de Santa Ponça"
+  ],
+  "ville": "Palma",
+  "lat": 39.566,
+  "lon": 2.637,
+  "mois": [
+   4,
+   5
+  ],
+  "quand": "fin avril – début mai",
+  "prochaine": "2027-04-21/2027-05-03",
+  "texte": "Régate multiclasses d'ouverture de saison du Real Club Náutico de Palma : une centaine d'équipages d'une douzaine de classes (ORC, monotypes, classiques, maxis) courent dans la baie pendant cinq jours, puis La Larga, course au large de plusieurs jours, prend le relais.",
+  "conseil": "Baie de Palma encombrée par les ronds de course en journée ; places visiteurs du RCNP rares cette semaine.",
+  "source": "Real Club Náutico de Palma",
+  "url": "https://www.palmavela.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Trofeo Princesa Sofía Mallorca",
+  "genre": "regate",
+  "zone": "ES/region:Îles Baléares",
+  "lieux": [
+   "mediterranee-guides/osm-es/Club Nàutic de s'Arenal",
+   "mediterranee-guides/osm-es/Club Nàutic Sant Antoni de la Platja",
+   "mediterranee-guides/osm-es/Club Marítim Molinar de Llevant",
+   "mediterranee-guides/baleares/Palma",
+   "mediterranee-guides/osm-es/La Llotja",
+   "mediterranee-guides/osm-es/Cala Nova",
+   "mediterranee-guides/osm-es/Puerto Portals"
+  ],
+  "ville": "Palma / s'Arenal",
+  "lat": 39.5008,
+  "lon": 2.7479,
+  "mois": [
+   3,
+   4
+  ],
+  "quand": "début avril, une semaine",
+  "prochaine": "",
+  "texte": "Grande régate olympique de la baie de Palma, disputée depuis 1968 : plusieurs centaines de bateaux de dix classes olympiques (470, 49er, ILCA, iQFoil, kite, Nacra 17) courent depuis les clubs de s'Arenal, Can Pastilla et Palma, étape du circuit mondial.",
+  "conseil": "Ronds de course balisés sur toute la baie entre s'Arenal et Palma pendant une semaine ; traverser la baie avec attention et éviter les zones de course.",
+  "source": "Trofeo Princesa Sofía Mallorca",
+  "url": "https://www.trofeoprincesasofia.org/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festes de Sant Sebastià",
+  "genre": "fete_patronale",
+  "zone": "ES/region:Îles Baléares",
+  "lieux": [
+   "mediterranee-guides/osm-es/La Llotja",
+   "mediterranee-guides/baleares/Palma",
+   "mediterranee-guides/osm-es/Club Marítim Molinar de Llevant",
+   "mediterranee-guides/osm-es/Cala Nova",
+   "mediterranee-guides/osm-es/Club Nàutic Sant Antoni de la Platja",
+   "mediterranee-guides/osm-es/Puerto Portals",
+   "mediterranee-guides/osm-es/Club Nàutic de s'Arenal",
+   "mediterranee-guides/osm-es/Club Nàutic de Santa Ponça"
+  ],
+  "ville": "Palma",
+  "lat": 39.5686,
+  "lon": 2.6494,
+  "mois": [
+   1
+  ],
+  "quand": "autour du 20 janvier, grande Revetla la veille au soir",
+  "prochaine": "",
+  "texte": "Fête du saint patron de Palma : la nuit du 19 janvier, la Revetla remplit les places du centre de concerts gratuits et de foguerons où chacun grille sobrassada et botifarrons; le 20 janvier est férié, et un fogueró avec correfoc clôt les festivités quelques jours plus tard.",
+  "conseil": "Centre-ville bondé la nuit de la Revetla ; les ports de la baie restent calmes en hiver, soirée à passer à terre.",
+  "source": "Ajuntament de Palma",
+  "url": "https://www.palma.es/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festes de la Patrona (Moros i Cristians)",
+  "genre": "fete_patronale",
+  "zone": "ES/region:Îles Baléares/ile:Majorque",
+  "lieux": [
+   "mediterranee-guides/baleares/Pollença",
+   "mediterranee-guides/osm-es/Alcudiamar",
+   "mediterranee-guides/osm-es/Marina de Bonaire",
+   "mediterranee-guides/osm-es/Port Esportiu de Ca'n Picafort"
+  ],
+  "ville": "Pollença",
+  "lat": 39.8772,
+  "lon": 3.0163,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "dix jours fin juillet, grand jour le 2 août",
+  "prochaine": "",
+  "texte": "Fête de la Mare de Déu dels Àngels à Pollença : dix jours de concerts et de verbenas qui culminent le 2 août avec l'Alborada à l'aube (reprise au Port de Pollença), puis le simulacre de Moros i Cristians dans les rues du village, qui rejoue la défense contre le corsaire Dragut en 1550, et un feu d'artifice près du Pont Romà.",
+  "conseil": "Le simulacre se joue dans le village, à 6 km du port : bus ou taxi depuis Port de Pollença, qui reste animé mais praticable.",
+  "source": "Mallorca Global Mag (programme provisoire de l'Ajuntament de Pollença)",
+  "url": "https://mallorcaglobalmag.es/patrona-pollensa-2026/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Es Firó (Moros i Cristians de Sóller)",
+  "genre": "culture",
+  "zone": "ES/region:Îles Baléares/ile:Majorque",
+  "lieux": [
+   "mediterranee-guides/baleares/Port de Sóller",
+   "mediterranee-guides/osm-es/Caló de s'Estaca",
+   "mediterranee-guides/osm-es/Sa Marina"
+  ],
+  "ville": "Port de Sóller",
+  "lat": 39.796,
+  "lon": 2.69,
+  "mois": [
+   5
+  ],
+  "quand": "le lundi qui suit le deuxième dimanche de mai",
+  "prochaine": "",
+  "texte": "Reconstitution de l'attaque corsaire du 11 mai 1561 : des « Maures » débarquent sur la plage de Port de Sóller, affrontent les « paysans » sur le port puis dans les rues de Sóller, au milieu des pétards, des tracas et des coups de tromblon, dans un vacarme qui dure jusqu'au soir.",
+  "conseil": "Débarquement sur la plage et le quai de Port de Sóller en début d'après-midi : rivage fermé au public pendant la bataille, mouillage très fréquenté, bruit assourdissant.",
+  "source": "Visit Sóller (office de tourisme)",
+  "url": "https://visitsoller.com/fiestas-populares/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festes de Sant Pere du Port de Sóller",
+  "genre": "fete_patronale",
+  "zone": "ES/region:Îles Baléares/ile:Majorque",
+  "lieux": [
+   "mediterranee-guides/baleares/Port de Sóller",
+   "mediterranee-guides/osm-es/Caló de s'Estaca",
+   "mediterranee-guides/osm-es/Sa Marina"
+  ],
+  "ville": "Port de Sóller",
+  "lat": 39.7951,
+  "lon": 2.6885,
+  "mois": [
+   6
+  ],
+  "quand": "autour du 29 juin",
+  "prochaine": "",
+  "texte": "Fête du quartier des pêcheurs de Port de Sóller en l'honneur de saint Pierre, patron des marins : messe et procession le 29 juin, encadrées de plusieurs jours d'animations culturelles et sportives autour du port.",
+  "conseil": "",
+  "source": "Visit Sóller (office de tourisme)",
+  "url": "https://visitsoller.com/fiestas-populares/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festes del Rei En Jaume",
+  "genre": "culture",
+  "zone": "ES/region:Îles Baléares",
+  "lieux": [
+   "mediterranee-guides/osm-es/Club Nàutic de Santa Ponça",
+   "mediterranee-guides/osm-es/Port Adriano",
+   "mediterranee-guides/baleares/Port d'Andratx",
+   "mediterranee-guides/osm-es/Puerto Portals",
+   "mediterranee-guides/osm-es/Cala Nova",
+   "mediterranee-guides/baleares/Palma",
+   "mediterranee-guides/osm-es/La Llotja",
+   "mediterranee-guides/osm-es/Club Marítim Molinar de Llevant"
+  ],
+  "ville": "Santa Ponça",
+  "lat": 39.512,
+  "lon": 2.472,
+  "mois": [
+   9
+  ],
+  "quand": "première quinzaine de septembre, débarquement le week-end",
+  "prochaine": "",
+  "texte": "Fêtes qui commémorent le débarquement de Jacques Ier d'Aragon à Santa Ponça en 1229 : reconstitution du débarquement sur la plage avec des embarcations, bataille entre Maures et Chrétiens, marché médiéval et feu d'artifice en bord de mer.",
+  "conseil": "Plage et plan d'eau devant Santa Ponça occupés par la reconstitution ; mouillage de la baie à éviter ce jour-là.",
+  "source": "Ajuntament de Calvià",
+  "url": "https://www.calvia.com/es/calvia-al-dia/agenda",
+  "confiance": "faible"
+ },
+ {
+  "nom": "Festes de Sant Joan de Ciutadella",
+  "genre": "fete_patronale",
+  "zone": "ES/region:Îles Baléares/ile:Minorque",
+  "lieux": [
+   "mediterranee-guides/baleares/Ciutadella"
+  ],
+  "ville": "Ciutadella",
+  "lat": 40.001,
+  "lon": 3.837,
+  "mois": [
+   6
+  ],
+  "quand": "23 et 24 juin, après le Dia des Be le dimanche précédent",
+  "prochaine": "",
+  "texte": "Fête de la Saint-Jean de Ciutadella, réglée par un protocole ancien : le 23 juin, plus d'une centaine de cavaliers, les caixers, font cabrer leurs chevaux au milieu de la foule lors du Caragol des Born; le 24, les Jocs des Pla, jeux équestres médiévaux, puis un feu d'artifice closent la fête.",
+  "conseil": "Ville saturée de visiteurs venus de toute l'île : port de Ciutadella complet des jours à l'avance, réserver très tôt.",
+  "source": "Agència d'Estratègia Turística de les Illes Balears",
+  "url": "https://www.illesbalears.travel/en/menorca/the-midsummer-fiestas-of-sant-joan-de-ciutadella",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festes de la Mare de Déu de Gràcia",
+  "genre": "fete_patronale",
+  "zone": "ES/region:Îles Baléares",
+  "lieux": [
+   "mediterranee-guides/osm-es/Marina de Menorca",
+   "mediterranee-guides/baleares/Maó"
+  ],
+  "ville": "Maó",
+  "lat": 39.8886,
+  "lon": 4.265,
+  "mois": [
+   9
+  ],
+  "quand": "7 et 8 septembre",
+  "prochaine": "",
+  "texte": "Fêtes patronales de Maó : le soir du 7 septembre, plus d'une centaine de caixers à cheval font le jaleo sur la Plaça de la Constitució noire de monde jusqu'après minuit, suivi d'une verbena; le 8, Dia de Gràcia, est férié et la fête continue dans la ville.",
+  "conseil": "Port de Maó plein et bruyant ces deux nuits ; réserver sa place.",
+  "source": "Menorca.info (presse locale)",
+  "url": "https://www.menorca.info/menorca/vivir-menorca/2024/09/07/2237217/mao-esclata-emocio-amb-primer-jaleo.html",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festes de la Terra",
+  "genre": "fete_patronale",
+  "zone": "ES/region:Îles Baléares/ile:Ibiza",
+  "lieux": [
+   "mediterranee-guides/baleares/Botafoc",
+   "mediterranee-guides/osm-es/Marina Santa Eulalia",
+   "mediterranee-guides/baleares/Sant Antoni",
+   "mediterranee-guides/baleares/S'Espalmador"
+  ],
+  "ville": "Eivissa",
+  "lat": 38.9075,
+  "lon": 1.436,
+  "mois": [
+   8
+  ],
+  "quand": "première quinzaine d'août, grands jours les 5 et 8 août",
+  "prochaine": "",
+  "texte": "Fêtes patronales d'Eivissa autour de Santa Maria de les Neus (5 août) et de Sant Ciriac (8 août), qui commémore la conquête de 1235 : concerts, ball pagès, messe à la cathédrale de Dalt Vila et grand castell de feux d'artifice tiré depuis le passeig de ses Figueretes pour clore la fête.",
+  "conseil": "Feu d'artifice visible depuis le plan d'eau au large de ses Figueretes et Platja d'en Bossa ; Botafoc et le port complets.",
+  "source": "Ajuntament d'Eivissa (programme des fêtes)",
+  "url": "https://www.eivissa.es/documents/34357/944793/festes-de-la-terra-2026V2.pdf",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festes de Sant Bartomeu",
+  "genre": "fete_patronale",
+  "zone": "ES/region:Îles Baléares/ile:Ibiza",
+  "lieux": [
+   "mediterranee-guides/baleares/Sant Antoni",
+   "mediterranee-guides/baleares/Botafoc"
+  ],
+  "ville": "Sant Antoni de Portmany",
+  "lat": 38.981,
+  "lon": 1.303,
+  "mois": [
+   8
+  ],
+  "quand": "autour du 24 août",
+  "prochaine": "",
+  "texte": "Fête patronale de Sant Antoni de Portmany : une semaine d'animations populaires autour du 24 août, qui se termine par un grand feu d'artifice tiré sur la baie depuis le front de mer du port.",
+  "conseil": "Feu d'artifice visible depuis le mouillage de la baie de Sant Antoni ; port complet.",
+  "source": "Ajuntament de Sant Antoni de Portmany",
+  "url": "https://www.santantoni.net/ciutadania/festes",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Ruta de la Sal (arrivée)",
+  "genre": "course_au_large",
+  "zone": "ES/region:Îles Baléares/ile:Ibiza",
+  "lieux": [
+   "mediterranee-guides/baleares/Sant Antoni",
+   "mediterranee-guides/baleares/Botafoc"
+  ],
+  "ville": "Sant Antoni de Portmany",
+  "lat": 38.98,
+  "lon": 1.3,
+  "mois": [
+   3,
+   4
+  ],
+  "quand": "week-end de Pâques",
+  "prochaine": "",
+  "texte": "Course au large de Pâques vers Ibiza : plus d'une centaine de voiliers partent de Dénia, de Port Ginesta et de Port d'Andratx sur des parcours de 100 à 140 milles contournant Formentera et Tagomago, pour arriver dans la baie de Sant Antoni où la flotte se retrouve.",
+  "conseil": "Baie et port de Sant Antoni envahis par la flotte le week-end de Pâques ; arrivées de nuit possibles.",
+  "source": "La Ruta de la Sal",
+  "url": "https://www.larutadelasal.com/en/",
+  "confiance": "faible"
+ },
+ {
+  "nom": "Festes del Primer Diumenge de Maig",
+  "genre": "fete_patronale",
+  "zone": "ES/region:Îles Baléares",
+  "lieux": [
+   "mediterranee-guides/osm-es/Marina Santa Eulalia",
+   "mediterranee-guides/baleares/Botafoc"
+  ],
+  "ville": "Santa Eulària des Riu",
+  "lat": 38.9845,
+  "lon": 1.534,
+  "mois": [
+   4,
+   5
+  ],
+  "quand": "premier dimanche de mai, animations sur plusieurs semaines",
+  "prochaine": "",
+  "texte": "Fêtes patronales de Santa Eulària des Riu : plusieurs semaines d'expositions, de spectacles et de concerts en plein air, avec le dimanche du Primer Diumenge de Maig un défilé de charrettes fleuries et de costumes traditionnels, puis un grand concert gratuit sur la place de la mairie.",
+  "conseil": "",
+  "source": "Visit Santa Eulària des Riu",
+  "url": "https://visitsantaeulalia.com/es/agenda-y-eventos/eventos-culturales",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Processó marítima de la Verge del Carme",
+  "genre": "religieux",
+  "zone": "ES/region:Îles Baléares/ile:Ibiza",
+  "lieux": [
+   "mediterranee-guides/baleares/Botafoc",
+   "mediterranee-guides/osm-es/Marina Santa Eulalia",
+   "mediterranee-guides/baleares/Sant Antoni",
+   "mediterranee-guides/baleares/S'Espalmador"
+  ],
+  "ville": "Eivissa",
+  "lat": 38.9095,
+  "lon": 1.435,
+  "mois": [
+   7
+  ],
+  "quand": "16 juillet",
+  "prochaine": "",
+  "texte": "Fête de la patronne des marins dans le quartier de la Marina d'Eivissa : messe à l'église de Sant Elm, procession jusqu'au port où la Vierge embarque, escortée par une cinquantaine de bateaux, puis concert de la Banda Ciutat d'Eivissa sur la plaça des Martell.",
+  "conseil": "Possibilité de suivre la procession en mer avec son bateau ; trafic dense dans le port en fin d'après-midi.",
+  "source": "Noudiari (presse locale)",
+  "url": "https://www.noudiari.es/local-ibiza/la-patrona-de-los-marineros-vuelve-a-surcar-el-mar-de-eivissa-y-formentera-en-varias-procesiones-maritimas-multitudinarias/",
+  "confiance": "faible"
+ },
+ {
+  "nom": "Processó marítima de la Mare de Déu del Carme",
+  "genre": "religieux",
+  "zone": "ES/region:Îles Baléares/ile:Formentera",
+  "lieux": [
+   "mediterranee-guides/baleares/La Savina",
+   "mediterranee-guides/baleares/S'Espalmador"
+  ],
+  "ville": "La Savina",
+  "lat": 38.734,
+  "lon": 1.415,
+  "mois": [
+   7
+  ],
+  "quand": "16 juillet",
+  "prochaine": "",
+  "texte": "Fête des marins de Formentera : la Vierge du Carmel est portée jusqu'au quai des pêcheurs de La Savina, embarquée sur un bateau et promenée en mer devant le port, suivie des embarcations des pêcheurs et des plaisanciers de l'île.",
+  "conseil": "Procession en mer au départ du quai des pêcheurs de La Savina en fin d'après-midi ; possibilité de suivre avec son bateau.",
+  "source": "Noudiari (presse locale)",
+  "url": "https://www.noudiari.es/local-ibiza/la-patrona-de-los-marineros-vuelve-a-surcar-el-mar-de-eivissa-y-formentera-en-varias-procesiones-maritimas-multitudinarias/",
+  "confiance": "faible"
+ },
+ {
+  "nom": "La Mercè",
+  "genre": "festival",
+  "zone": "ES/region:Catalogne",
+  "lieux": [
+   "mediterranee-guides/espagne-mediterraneenne/Barcelone",
+   "mediterranee-guides/osm-es/Port Olímpic",
+   "mediterranee-guides/osm-es/Port de Badalona"
+  ],
+  "ville": "Barcelone",
+  "lat": 41.3827,
+  "lon": 2.177,
+  "mois": [
+   9
+  ],
+  "quand": "autour du 24 septembre, quatre à cinq jours",
+  "prochaine": "",
+  "texte": "Fête majeure de Barcelone autour du 24 septembre : castellers, correfocs et géants dans la vieille ville, scènes gratuites de musique (BAM, Música Mercè) jusqu'au front de mer et spectacle de drones, avant le piromusical de clôture tiré depuis les plages ou Montjuïc selon les années.",
+  "conseil": "Le piromusical de clôture se voit depuis le Port Olímpic et le plan d'eau devant les plages ; ports très demandés ce week-end.",
+  "source": "Ajuntament de Barcelona",
+  "url": "https://www.barcelona.cat/lamerce/en",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Trofeo Conde de Godó",
+  "genre": "regate",
+  "zone": "ES/region:Catalogne",
+  "lieux": [
+   "mediterranee-guides/espagne-mediterraneenne/Barcelone",
+   "mediterranee-guides/osm-es/Port Olímpic",
+   "mediterranee-guides/osm-es/Port de Badalona"
+  ],
+  "ville": "Barcelone",
+  "lat": 41.3755,
+  "lon": 2.185,
+  "mois": [
+   5
+  ],
+  "quand": "deuxième quinzaine de mai, deux week-ends",
+  "prochaine": "",
+  "texte": "Régate du Real Club Náutico de Barcelona courue depuis 1974 devant les plages de la ville : monotypes J70 un premier week-end, puis flotte ORC le suivant, avec entre les deux la BCN Race, course au large au départ du port.",
+  "conseil": "Ronds de course au large de la Barceloneta et du Port Olímpic ; pontons visiteurs du Port Vell très demandés.",
+  "source": "Real Club Náutico de Barcelona",
+  "url": "https://www.trofeocondegodo.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Carnaval de Sitges",
+  "genre": "carnaval",
+  "zone": "ES/region:Catalogne",
+  "lieux": [
+   "mediterranee-guides/osm-es/Port de la Ginesta"
+  ],
+  "ville": "Sitges",
+  "lat": 41.235,
+  "lon": 1.811,
+  "mois": [
+   2,
+   3
+  ],
+  "quand": "la semaine avant le Carême, du jeudi gras au mercredi des Cendres",
+  "prochaine": "2027-02-04/2027-02-10",
+  "texte": "L'un des grands carnavals de Catalogne : une semaine de bals et de défilés dans les rues de Sitges, avec la Rua de la Disbauxa le dimanche soir et la Rua de l'Extermini le mardi, des dizaines de chars et des milliers de participants costumés, puis l'enterrement de la sardine.",
+  "conseil": "",
+  "source": "Sitges Anytime (office de tourisme)",
+  "url": "https://www.sitgesanytime.com/en/festivities-and-events-calendar",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festa Major de Sant Bartomeu",
+  "genre": "fete_patronale",
+  "zone": "ES/region:Catalogne",
+  "lieux": [
+   "mediterranee-guides/osm-es/Port de la Ginesta"
+  ],
+  "ville": "Sitges",
+  "lat": 41.2345,
+  "lon": 1.812,
+  "mois": [
+   8
+  ],
+  "quand": "23 et 24 août",
+  "prochaine": "2027-08-23/2027-08-24",
+  "texte": "Fête patronale de Sitges : géants, diables, castellers et processions autour de l'église Sant Bartomeu i Santa Tecla sur son promontoire, et grand feu d'artifice tiré de la pointe de l'église au-dessus de la plage dans la nuit du 23 août.",
+  "conseil": "Feu d'artifice visible depuis la mer devant Sitges ; Port de la Ginesta et Aiguadolç pleins.",
+  "source": "Sitges Anytime (office de tourisme)",
+  "url": "https://www.sitgesanytime.com/en/festivities-and-events-calendar",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festival international du film fantastique de Sitges",
+  "genre": "festival",
+  "zone": "ES/region:Catalogne",
+  "lieux": [
+   "mediterranee-guides/osm-es/Port de la Ginesta"
+  ],
+  "ville": "Sitges",
+  "lat": 41.23,
+  "lon": 1.825,
+  "mois": [
+   10
+  ],
+  "quand": "dix jours début octobre",
+  "prochaine": "2027-10-07/2027-10-17",
+  "texte": "Festival international du film fantastique de Catalogne, né en 1968 : dix jours de projections, d'avant-premières et de rencontres avec les équipes de films dans les salles de Sitges, à deux pas de la plage.",
+  "conseil": "",
+  "source": "Sitges Anytime (office de tourisme)",
+  "url": "https://www.sitgesanytime.com/en/festivities-and-events-calendar",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Cantada d'Havaneres de Calella de Palafrugell",
+  "genre": "culture",
+  "zone": "ES/region:Catalogne",
+  "lieux": [
+   "mediterranee-guides/osm-es/Port de Llafranc",
+   "mediterranee-guides/osm-es/Port de Sant Feliu de Guíxols"
+  ],
+  "ville": "Calella de Palafrugell",
+  "lat": 41.886,
+  "lon": 3.182,
+  "mois": [
+   7
+  ],
+  "quand": "premier samedi de juillet",
+  "prochaine": "2027-07-03/2027-07-03",
+  "texte": "Soirée de chants de marins née en 1966 dans une taverne de Calella de Palafrugell : des groupes d'havaneres chantent depuis la plage de Port Bo devant une foule immense installée sur le sable, les terrasses et les bateaux au mouillage, cremat de rhum brûlé à la clé.",
+  "conseil": "Mouillage devant Port Bo et Llafranc saturé de bateaux venus écouter depuis l'eau ; arriver tôt dans la journée, zones de baignade balisées.",
+  "source": "Ajuntament de Palafrugell – Cantada d'Havaneres",
+  "url": "https://www.havanerescalella.cat/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festival de la Porta Ferrada",
+  "genre": "festival",
+  "zone": "ES/region:Catalogne",
+  "lieux": [
+   "mediterranee-guides/osm-es/Port de Sant Feliu de Guíxols"
+  ],
+  "ville": "Sant Feliu de Guíxols",
+  "lat": 41.779,
+  "lon": 3.033,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "de la mi-juillet à la mi-août",
+  "prochaine": "",
+  "texte": "Festival de musique et d'arts de la scène de Sant Feliu de Guíxols, créé en 1958 : plusieurs dizaines de concerts en juillet et août sur l'Espai Port, au bord du quai, au Guíxols Arena et au monastère, avec des têtes d'affiche internationales.",
+  "conseil": "Scène de l'Espai Port au bord du quai : concerts audibles depuis le port de plaisance.",
+  "source": "Festival de la Porta Ferrada",
+  "url": "https://portaferrada.cat/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festa de la Sal",
+  "genre": "culture",
+  "zone": "ES/region:Catalogne",
+  "lieux": [
+   "mediterranee-guides/osm-es/Club Nautic Sant Pere Pescador",
+   "mediterranee-guides/osm-es/Port de l'Estartit"
+  ],
+  "ville": "L'Escala",
+  "lat": 42.125,
+  "lon": 3.13,
+  "mois": [
+   9
+  ],
+  "quand": "troisième samedi de septembre, trois jours",
+  "prochaine": "",
+  "texte": "Fête qui rappelle l'arrivée des bateaux de sel et la vie des familles de pêcheurs-saleurs de l'Escala : barques à voile latine devant la plage du vieux port, salaison d'anchois, danses, cuisine marinière et ateliers, animés par quelque 300 bénévoles pour plus de 10 000 visiteurs.",
+  "conseil": "Barques de voile latine mouillées devant le vieux port ; mouillage de la baie de l'Escala fréquenté ce week-end.",
+  "source": "Ajuntament de l'Escala (agenda Surt de Casa)",
+  "url": "https://surtdecasa.cat/emporda/agenda/2026/xxix-festa-de-la-sal-de-lescala/268735",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Fira de la Gamba de Palamós",
+  "genre": "gastronomie",
+  "zone": "ES/region:Catalogne",
+  "lieux": [
+   "mediterranee-guides/osm-es/Port de Llafranc",
+   "mediterranee-guides/osm-es/Port de Sant Feliu de Guíxols"
+  ],
+  "ville": "Palamós",
+  "lat": 41.844,
+  "lon": 3.128,
+  "mois": [
+   5,
+   6
+  ],
+  "quand": "un samedi de juin, après trois semaines de menus dans les restaurants",
+  "prochaine": "",
+  "texte": "Journée dédiée à la crevette rouge de Palamós sur le port de pêche : dégustations, démonstrations de cuisine et visites de la criée, en clôture de trois semaines de menus de la gamba servis par les restaurants labellisés de la ville.",
+  "conseil": "",
+  "source": "Femturisme (agenda Costa Brava)",
+  "url": "https://femturisme.cat/agenda/fira-de-la-gamba-de-palamos",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festa Major – Bous a la Mar",
+  "genre": "fete_patronale",
+  "zone": "ES/region:Communauté valencienne",
+  "lieux": [
+   "mediterranee-guides/espagne-mediterraneenne/Dénia"
+  ],
+  "ville": "Dénia",
+  "lat": 38.842,
+  "lon": 0.115,
+  "mois": [
+   7
+  ],
+  "quand": "une dizaine de jours autour du deuxième mercredi après la Saint-Pierre",
+  "prochaine": "",
+  "texte": "Festa Major de Dénia en l'honneur de la Santíssima Sang : chaque jour, des vachettes sont lâchées dans une demi-arène montée sur le quai du port et finissent souvent à l'eau avec les coureurs, avant d'être ramenées en barque; défilé de chars des falles et feu d'artifice sur le port le dernier dimanche.",
+  "conseil": "Quai du port de Dénia fermé par l'arène pendant la Festa Major ; feu d'artifice de clôture visible depuis le port de plaisance.",
+  "source": "Dénia Turisme (Ajuntament de Dénia)",
+  "url": "https://denia.net/en/fiesta/festa-major/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fiestas de la Virgen del Carmen",
+  "genre": "religieux",
+  "zone": "ES/region:Communauté valencienne",
+  "lieux": [
+   "mediterranee-guides/espagne-mediterraneenne/Dénia"
+  ],
+  "ville": "Dénia",
+  "lat": 38.844,
+  "lon": 0.112,
+  "mois": [
+   7
+  ],
+  "quand": "16 juillet",
+  "prochaine": "",
+  "texte": "Fête des pêcheurs de Dénia en l'honneur de la Vierge du Carmel : le 16 juillet, procession du port jusqu'à la criée du quartier de Baix la Mar, au cœur du vieux quartier des marins.",
+  "conseil": "",
+  "source": "Dénia Turisme (Ajuntament de Dénia)",
+  "url": "https://www.denia.net/descubre/fiestas/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fallas de València",
+  "genre": "festival",
+  "zone": "ES/region:Communauté valencienne",
+  "lieux": [
+   "mediterranee-guides/espagne-mediterraneenne/Valence",
+   "mediterranee-guides/osm-es/Port Saplaya"
+  ],
+  "ville": "Valence",
+  "lat": 39.4699,
+  "lon": -0.3763,
+  "mois": [
+   3
+  ],
+  "quand": "du 15 au 19 mars, mascletà quotidienne dès le 1er mars",
+  "prochaine": "2027-03-15/2027-03-19",
+  "texte": "Fête du feu de Valence inscrite par l'UNESCO : des centaines de monuments de carton-pâte plantés dans les rues le 15 mars, mascletà à 14 h chaque jour sur la place de la mairie, offrande de fleurs les 17 et 18, et Cremà dans la nuit du 19 mars, où tout brûle.",
+  "conseil": "Ville saturée ; la marina de Valence reste accessible, à 4 km du centre par le tram ; pétards jour et nuit pendant toute la quinzaine.",
+  "source": "Visit València",
+  "url": "https://www.visitvalencia.com/en/fallas",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Semana Santa Marinera",
+  "genre": "religieux",
+  "zone": "ES/region:Communauté valencienne",
+  "lieux": [
+   "mediterranee-guides/espagne-mediterraneenne/Valence",
+   "mediterranee-guides/osm-es/Port Saplaya"
+  ],
+  "ville": "Valence",
+  "lat": 39.47,
+  "lon": -0.328,
+  "mois": [
+   3,
+   4
+  ],
+  "quand": "semaine sainte, du dimanche des Rameaux au dimanche de Pâques",
+  "prochaine": "",
+  "texte": "Semaine sainte des quartiers maritimes du Cabanyal, du Canyamelar et du Grau, voisins de la marina : processions de confréries en costumes, chemin de croix à l'aube sur la plage le Vendredi saint et défilé de la Résurrection le dimanche de Pâques, fête d'intérêt touristique national.",
+  "conseil": "",
+  "source": "Junta Mayor de la Semana Santa Marinera de València",
+  "url": "https://www.semanasantamarinera.org/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Carthagineses y Romanos",
+  "genre": "culture",
+  "zone": "ES/region:Région de Murcie",
+  "lieux": [
+   "mediterranee-guides/espagne-mediterraneenne/Cartagena"
+  ],
+  "ville": "Cartagena",
+  "lat": 37.599,
+  "lon": -0.98,
+  "mois": [
+   9
+  ],
+  "quand": "dix jours dans la seconde quinzaine de septembre",
+  "prochaine": "2027-09-17/2027-09-26",
+  "texte": "Dix jours de reconstitution de la deuxième guerre punique par une cinquantaine de troupes et légions : campement festif, débarquement rappelant la prise de la ville par Scipion en 209 av. J.-C., noces d'Hannibal et Himilce, jour du cirque romain et grand défilé le samedi, fête d'intérêt touristique international.",
+  "conseil": "Le débarquement se joue sur le port, devant les quais de plaisance ; bassin et mouillage très fréquentés ce soir-là.",
+  "source": "Turismo Región de Murcia",
+  "url": "https://www.turismoregiondemurcia.es/en/event/fiestas-de-carthagineses-y-romanos--M425245",
+  "confiance": "haute"
+ },
+ {
+  "nom": "La Mar de Músicas",
+  "genre": "festival",
+  "zone": "ES/region:Région de Murcie",
+  "lieux": [
+   "mediterranee-guides/espagne-mediterraneenne/Cartagena"
+  ],
+  "ville": "Cartagena",
+  "lat": 37.6,
+  "lon": -0.983,
+  "mois": [
+   7
+  ],
+  "quand": "une dizaine de jours dans la deuxième quinzaine de juillet",
+  "prochaine": "",
+  "texte": "Festival de musiques du monde de Cartagena, né en 1995, avec chaque année un pays invité : une dizaine de jours de concerts à l'auditorium du Parque Torres, sur le port et dans la vieille ville, accompagnés d'expositions, de cinéma et de littérature.",
+  "conseil": "Concerts du port audibles depuis les pontons.",
+  "source": "Ayuntamiento de Cartagena",
+  "url": "http://lamardemusicas.cartagena.es/2026/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Semana Santa de Cartagena",
+  "genre": "religieux",
+  "zone": "ES/region:Région de Murcie",
+  "lieux": [
+   "mediterranee-guides/espagne-mediterraneenne/Cartagena"
+  ],
+  "ville": "Cartagena",
+  "lat": 37.601,
+  "lon": -0.987,
+  "mois": [
+   3,
+   4
+  ],
+  "quand": "semaine sainte, dix jours",
+  "prochaine": "",
+  "texte": "Semaine sainte de Carthagène, d'intérêt touristique international depuis 2005 : dix jours de processions de cinq confréries aux pasos illuminés, défilant au pas dans un ordre réglé, avec le lavement des pieds de Pilate et la Rencontre à l'aube comme temps forts.",
+  "conseil": "",
+  "source": "Turismo de Cartagena (Ayuntamiento)",
+  "url": "https://turismo.cartagena.es/fiestas_tradiciones.asp?idioma=2",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Certamen Internacional de Habaneras y Polifonía",
+  "genre": "culture",
+  "zone": "ES/region:Région de Murcie",
+  "lieux": [
+   "mediterranee-guides/espagne-mediterraneenne/Marina de las Dunas"
+  ],
+  "ville": "Torrevieja",
+  "lat": 37.973,
+  "lon": -0.68,
+  "mois": [
+   7
+  ],
+  "quand": "dernière décade de juillet, une semaine",
+  "prochaine": "",
+  "texte": "Concours international de chœurs consacré aux habaneras et à la polyphonie, né en 1955 à Torrevieja, port du sel qui a rapporté ces chants de Cuba : une semaine de soirées chorales avec des ensembles venus du monde entier.",
+  "conseil": "",
+  "source": "Certamen Internacional de Habaneras y Polifonía de Torrevieja",
+  "url": "https://www.habaneras.org/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Feria de Málaga",
+  "genre": "festival",
+  "zone": "ES/region:Andalousie",
+  "lieux": [
+   "mediterranee-guides/espagne-mediterraneenne/Málaga"
+  ],
+  "ville": "Málaga",
+  "lat": 36.719,
+  "lon": -4.42,
+  "mois": [
+   8
+  ],
+  "quand": "mi-août, neuf jours",
+  "prochaine": "",
+  "texte": "Grande foire d'août de Málaga, qui rappelle la prise de la ville en 1487 : feria de jour dans le centre historique, feria de nuit au Real avec casetas et concerts, corridas à la Malagueta, discours d'ouverture sur la plage et feu d'artifice tiré depuis le port.",
+  "conseil": "Feu d'artifice d'ouverture visible depuis les pontons du port et le plan d'eau devant la Malagueta ; ville saturée.",
+  "source": "Turespaña (spain.info)",
+  "url": "https://www.spain.info/en/calendar/feria-malaga/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Feria y Fiestas de Almería",
+  "genre": "festival",
+  "zone": "ES/region:Andalousie",
+  "lieux": [
+   "mediterranee-guides/osm-es/Club Náutico Almería"
+  ],
+  "ville": "Almería",
+  "lat": 36.839,
+  "lon": -2.463,
+  "mois": [
+   8
+  ],
+  "quand": "deuxième quinzaine d'août, une dizaine de jours",
+  "prochaine": "",
+  "texte": "Foire d'Almería en l'honneur de la Virgen del Mar, patronne de la ville : feria de jour avec chiringuitos installés dans le centre, feria de nuit aux casetas, corridas, concours équestres et foire de poterie populaire.",
+  "conseil": "",
+  "source": "Turismo de Almería (Ayuntamiento)",
+  "url": "https://www.turismodealmeria.org/fiestas-y-tradiciones/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Virgen del Carmen de Pescadería",
+  "genre": "religieux",
+  "zone": "ES/region:Andalousie",
+  "lieux": [
+   "mediterranee-guides/osm-es/Club Náutico Almería"
+  ],
+  "ville": "Almería",
+  "lat": 36.83,
+  "lon": -2.475,
+  "mois": [
+   7
+  ],
+  "quand": "16 juillet",
+  "prochaine": "",
+  "texte": "Fête des pêcheurs du quartier de Pescadería à Almería : la Vierge du Carmel, gardée à l'église San Roque, est portée au port de pêche puis embarquée pour une procession en mer le long de la côte de la ville.",
+  "conseil": "Procession maritime au départ du port de pêche, voisin du club nautique ; trafic dense dans l'avant-port en soirée.",
+  "source": "Turismo de Almería (Ayuntamiento)",
+  "url": "https://www.turismodealmeria.org/fiestas-y-tradiciones/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Noche de San Juan",
+  "genre": "culture",
+  "zone": "ES/region:Andalousie",
+  "lieux": [
+   "mediterranee-guides/osm-es/Club Náutico Almería"
+  ],
+  "ville": "Almería",
+  "lat": 36.832,
+  "lon": -2.45,
+  "mois": [
+   6
+  ],
+  "quand": "nuit du 23 juin",
+  "prochaine": "",
+  "texte": "Nuit de la Saint-Jean sur les plages d'Almería : concerts le long de la plage du Palmeral, feux de joie où l'on brûle ses vœux écrits sur papier, bain de minuit et feu d'artifice tiré après minuit depuis l'Espigón de los Gatos, la fête durant jusqu'à l'aube.",
+  "conseil": "Feu d'artifice visible depuis le club nautique et le plan d'eau devant la plage ; plages noires de monde toute la nuit.",
+  "source": "Turismo de Almería (Ayuntamiento)",
+  "url": "https://www.turismodealmeria.org/fiestas-y-tradiciones/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Gibraltar National Day",
+  "genre": "fete_nationale",
+  "zone": "GI",
+  "lieux": [
+   "mediterranee-guides/osm-gi/Marina Bay"
+  ],
+  "ville": "Gibraltar",
+  "lat": 36.144,
+  "lon": -5.353,
+  "mois": [
+   9
+  ],
+  "quand": "10 septembre",
+  "prochaine": "",
+  "texte": "Fête nationale de Gibraltar, qui commémore le référendum de 1967 : Main Street et Casemates Square envahies de rouge et blanc, musique en plein air, rassemblement politique, puis feu d'artifice et spectacle de drones au-dessus de la baie en soirée.",
+  "conseil": "Feu d'artifice visible depuis Marina Bay et Ocean Village, face à la baie ; jour férié, bureaux et chantiers fermés.",
+  "source": "HM Government of Gibraltar",
+  "url": "https://www.gibraltar.gov.gi/press-releases/chief-ministers-national-day-message-2026-6642026-12323",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Tanjazz",
+  "genre": "festival",
+  "zone": "MA/region:Tanger-Tétouan-Al Hoceïma",
+  "lieux": [
+   "mediterranee-guides/maroc-mediterraneen/Tanger"
+  ],
+  "ville": "Tanger",
+  "lat": 35.783,
+  "lon": -5.81,
+  "mois": [
+   9
+  ],
+  "quand": "quatre jours en septembre",
+  "prochaine": "",
+  "texte": "Festival de jazz de Tanger, créé au début des années 2000 : quatre jours de concerts au Palais des Institutions Italiennes et sur plusieurs scènes de la ville, avec des formations marocaines et internationales et des jam sessions nocturnes.",
+  "conseil": "",
+  "source": "Tanjazz",
+  "url": "https://www.tanjazz.org/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festival des Plages Maroc Telecom – M'diq",
+  "genre": "festival",
+  "zone": "MA/region:Tanger-Tétouan-Al Hoceïma",
+  "lieux": [
+   "mediterranee-guides/maroc-mediterraneen/Smir"
+  ],
+  "ville": "M'diq",
+  "lat": 35.685,
+  "lon": -5.325,
+  "mois": [
+   7
+  ],
+  "quand": "fin juillet, une semaine (ouverture de la tournée)",
+  "prochaine": "",
+  "texte": "Scène gratuite du Festival des Plages installée chaque été sur la plage de M'diq : une semaine de concerts du soir (rap, chaâbi, raï, musique amazighe, fusion) qui ouvre la tournée d'un festival itinérant présent dans quatre villes du nord du Maroc.",
+  "conseil": "Corniche et plage de M'diq bondées en soirée, à 5 km de la marina de Smir.",
+  "source": "Medias24 (presse) – Festival des Plages Maroc Telecom",
+  "url": "https://medias24.com/2026/07/18/la-22e-edition-du-festival-des-plages-de-maroc-telecom-du-20-juillet-au-21-aout-1725575/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festival des Plages Maroc Telecom – Tanger",
+  "genre": "festival",
+  "zone": "MA/region:Tanger-Tétouan-Al Hoceïma",
+  "lieux": [
+   "mediterranee-guides/maroc-mediterraneen/Tanger"
+  ],
+  "ville": "Tanger",
+  "lat": 35.78,
+  "lon": -5.81,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "fin juillet – début août, une semaine",
+  "prochaine": "",
+  "texte": "Étape tangéroise du Festival des Plages : une semaine de concerts gratuits en soirée sur une scène dressée en bord de mer, mêlant rap, chaâbi, raï et musique amazighe, devant un public familial venu de toute la région.",
+  "conseil": "",
+  "source": "Medias24 (presse) – Festival des Plages Maroc Telecom",
+  "url": "https://medias24.com/2026/07/18/la-22e-edition-du-festival-des-plages-de-maroc-telecom-du-20-juillet-au-21-aout-1725575/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festival des Plages Maroc Telecom – Al Hoceïma",
+  "genre": "festival",
+  "zone": "MA/region:Tanger-Tétouan-Al Hoceïma",
+  "lieux": [
+   "mediterranee-guides/maroc-mediterraneen/Al Hoceïma"
+  ],
+  "ville": "Al Hoceïma",
+  "lat": 35.248,
+  "lon": -3.93,
+  "mois": [
+   8
+  ],
+  "quand": "deuxième semaine d'août, une semaine",
+  "prochaine": "",
+  "texte": "Étape d'Al Hoceïma du Festival des Plages : une semaine de concerts gratuits en soirée sur une scène installée face à la mer, avec des artistes marocains de rap, chaâbi, reggada et musique amazighe du Rif, devant une foule nombreuse.",
+  "conseil": "Front de mer et plages de la ville bondés en soirée pendant la semaine du festival.",
+  "source": "Medias24 (presse) – Festival des Plages Maroc Telecom",
+  "url": "https://medias24.com/2026/07/18/la-22e-edition-du-festival-des-plages-de-maroc-telecom-du-20-juillet-au-21-aout-1725575/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festival des Plages Maroc Telecom – Saïdia",
+  "genre": "festival",
+  "zone": "MA/region:Tanger-Tétouan-Al Hoceïma",
+  "lieux": [
+   "mediterranee-guides/maroc-mediterraneen/Saïdia"
+  ],
+  "ville": "Saïdia",
+  "lat": 35.09,
+  "lon": -2.23,
+  "mois": [
+   8
+  ],
+  "quand": "deuxième quinzaine d'août, une semaine (clôture de la tournée)",
+  "prochaine": "",
+  "texte": "Dernière étape du Festival des Plages, qui clôt l'été à Saïdia : une semaine de concerts gratuits en soirée sur la plage, avec raï, reggada, rap et musique orientale, au moment où la station balnéaire est la plus fréquentée.",
+  "conseil": "Station saturée fin août ; marina de Saïdia très demandée.",
+  "source": "Medias24 (presse) – Festival des Plages Maroc Telecom",
+  "url": "https://medias24.com/2026/07/18/la-22e-edition-du-festival-des-plages-de-maroc-telecom-du-20-juillet-au-21-aout-1725575/",
+  "confiance": "moyenne"
+ }
+]

@@ -1,0 +1,1141 @@
+[
+ {
+  "nom": "Maxi Yacht Rolex Cup",
+  "genre": "regate",
+  "zone": "IT/region:Sardaigne",
+  "lieux": [
+   "mediterranee-guides/osm-it/Cannigione",
+   "mediterranee-guides/osm-it/Marina di Portisco",
+   "mediterranee-guides/osm-it/Marina di Porto Rotondo",
+   "mediterranee-guides/osm-it/Porto Turistico Palau"
+  ],
+  "ville": "Porto Cervo",
+  "lat": 41.1375,
+  "lon": 9.5355,
+  "mois": [
+   9
+  ],
+  "quand": "début septembre, une semaine",
+  "prochaine": "",
+  "texte": "Une quarantaine de maxis de plus de 18 m se retrouvent à Porto Cervo pour une semaine de régates : parcours côtiers entre les îles de l'archipel de La Maddalena et parcours construits au large du port, sous l'égide du Yacht Club Costa Smeralda et de l'International Maxi Association.",
+  "conseil": "Marina de Porto Cervo réservée à la flotte ; les zones de course traversent les Bouches de Bonifacio et l'archipel de La Maddalena en journée. Portisco, Porto Rotondo ou Cannigione comme solutions de repli.",
+  "source": "Yacht Club Costa Smeralda",
+  "url": "https://www.yccs.it/en/regattas-2026/press/maxi_yacht_rolex_cup-3344/entries_now_open_for_36th_maxi_yacht_rolex_cup-686.html",
+  "confiance": "haute"
+ },
+ {
+  "nom": "YCCS Superyacht Regatta",
+  "genre": "regate",
+  "zone": "IT/region:Sardaigne",
+  "lieux": [
+   "mediterranee-guides/osm-it/Cannigione",
+   "mediterranee-guides/osm-it/Marina di Portisco",
+   "mediterranee-guides/osm-it/Marina di Porto Rotondo",
+   "mediterranee-guides/osm-it/Porto Turistico Palau"
+  ],
+  "ville": "Porto Cervo",
+  "lat": 41.1375,
+  "lon": 9.5355,
+  "mois": [
+   5
+  ],
+  "quand": "fin mai, cinq jours",
+  "prochaine": "2027-05-25/2027-05-29",
+  "texte": "Régate de superyachts à voile organisée par le Yacht Club Costa Smeralda à Porto Cervo en fin de printemps : plusieurs jours de parcours côtiers dans les eaux de la Costa Smeralda, avec les grands voiliers au ponton du club entre deux manches.",
+  "conseil": "Places rares à Porto Cervo cette semaine-là ; les parcours occupent les abords du port et de l'archipel en journée.",
+  "source": "Yacht Club Costa Smeralda",
+  "url": "https://www.yccs.it/en/regattas-2027/yccs_superyacht_regatta-3359.html",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Settimana delle Bocche",
+  "genre": "regate",
+  "zone": "IT/region:Sardaigne",
+  "lieux": [
+   "mediterranee-guides/osm-it/Cannigione",
+   "mediterranee-guides/osm-it/Marina di Portisco",
+   "mediterranee-guides/osm-it/Marina di Porto Rotondo",
+   "mediterranee-guides/osm-it/Porto Turistico Palau"
+  ],
+  "ville": "Porto Cervo",
+  "lat": 41.1375,
+  "lon": 9.5355,
+  "mois": [
+   4,
+   5
+  ],
+  "quand": "fin avril – 1er mai, une semaine",
+  "prochaine": "2027-04-26/2027-05-01",
+  "texte": "Semaine de régates de printemps du Yacht Club Costa Smeralda au départ de Porto Cervo, dans les eaux des Bouches de Bonifacio et de l'archipel de La Maddalena; elle ouvre la saison sportive du club avant les grandes régates d'été.",
+  "conseil": "",
+  "source": "Yacht Club Costa Smeralda",
+  "url": "https://www.yccs.it/en/regattas-2027/settimana_delle_bocche-3358.html",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Girotonno",
+  "genre": "gastronomie",
+  "zone": "IT/region:Sardaigne",
+  "lieux": [
+   "mediterranee-guides/osm-it/Calasetta Porto Turistico"
+  ],
+  "ville": "Carloforte",
+  "lat": 39.1445,
+  "lon": 8.308,
+  "mois": [
+   5,
+   6
+  ],
+  "quand": "fin mai – début juin, quatre à cinq jours (pont du 2 juin)",
+  "prochaine": "",
+  "texte": "Fête du thon rouge sur les quais de Carloforte : concours international de cuisine entre chefs de six pays, découpe du thon en public sur la Banchina Mamma Mahon, village gourmand ouvert midi et soir et concerts gratuits sur la scène du port.",
+  "conseil": "Le port de Carloforte et les quais sont pris par la fête ; Calasetta, en face, reste une escale calme à vingt minutes de traversier.",
+  "source": "Girotonno (Comune di Carloforte)",
+  "url": "https://www.girotonno.it/programma/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festa di San Simplicio",
+  "genre": "fete_patronale",
+  "zone": "IT/region:Sardaigne",
+  "lieux": [
+   "mediterranee-guides/osm-it/Marina della Sacra Famiglia",
+   "mediterranee-guides/osm-it/Marina Costa Corallina",
+   "mediterranee-guides/osm-it/Marina di Porto Rotondo",
+   "mediterranee-guides/osm-it/Marina di Portisco"
+  ],
+  "ville": "Olbia",
+  "lat": 40.9215,
+  "lon": 9.503,
+  "mois": [
+   5
+  ],
+  "quand": "du 12 au 17 mai, autour du 15 mai",
+  "prochaine": "",
+  "texte": "Six jours de fête du saint patron d'Olbia : feu d'artifice sur la mer depuis le môle Brin en ouverture, messe pontificale et procession avec groupes folkloriques le 15 mai, régate à l'aviron des jeunes, sagra des moules au Vermentino et course de chevaux du Palio della Stella pour clore.",
+  "conseil": "Feu d'artifice visible depuis le fond du golfe d'Olbia le soir de l'ouverture.",
+  "source": "Olbia Turismo",
+  "url": "https://www.helloolbia.com/festa-di-san-simplicio/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festa di Sant'Efisio",
+  "genre": "religieux",
+  "zone": "IT/region:Sardaigne",
+  "lieux": [
+   "mediterranee-guides/osm-it/Marina Portus Karalis",
+   "mediterranee-guides/osm-it/Marina Piccola",
+   "mediterranee-guides/osm-it/Marina di Capitana"
+  ],
+  "ville": "Cagliari",
+  "lat": 39.214,
+  "lon": 9.112,
+  "mois": [
+   5
+  ],
+  "quand": "du 1er au 4 mai",
+  "prochaine": "",
+  "texte": "Procession votive qui mène la statue du saint de Cagliari à Nora, à 30 km, et la ramène trois jours plus tard : chars à bœufs fleuris, milliers de figurants en costume traditionnel venus de toute la Sardaigne, cavaliers et tapis de pétales sur la via Roma, face au port.",
+  "conseil": "La via Roma, le long du port, est fermée le matin du 1er mai ; Marina Portus Karalis est aux premières loges.",
+  "source": "Cagliari Turismo (Comune di Cagliari)",
+  "url": "https://cagliariturismo.comune.cagliari.it/",
+  "confiance": "faible"
+ },
+ {
+  "nom": "Festino di Santa Rosalia",
+  "genre": "fete_patronale",
+  "zone": "IT/region:Sicile",
+  "lieux": [
+   "mediterranee-guides/osm-it/La Cala",
+   "mediterranee-guides/osm-it/Porto di Sant'Erasmo",
+   "mediterranee-guides/osm-it/Porto dell'Acquasanta",
+   "mediterranee-guides/osm-it/Porto dell'Arenella",
+   "mediterranee-guides/osm-it/Porto della Bandita",
+   "mediterranee-guides/osm-it/Porto dell'Addaura",
+   "mediterranee-guides/osm-it/Porto di Mondello",
+   "mediterranee-guides/osm-it/Fossa del Gallo"
+  ],
+  "ville": "Palerme",
+  "lat": 38.117,
+  "lon": 13.373,
+  "mois": [
+   7
+  ],
+  "quand": "14 et 15 juillet, avec des spectacles dans toute la première quinzaine de juillet",
+  "prochaine": "",
+  "texte": "Palerme fête sa patronne depuis le XVIIe siècle : le char triomphal descend de la cathédrale à Porta Felice le soir du 14 juillet au milieu de la foule, avant le grand feu d'artifice tiré au Foro Italico, face à la mer; la procession des reliques suit le 15.",
+  "conseil": "Feu d'artifice du 14 au soir visible depuis le mouillage et les ports de la Cala et de Sant'Erasmo ; front de mer fermé à la circulation.",
+  "source": "Comune di Palermo",
+  "url": "https://www.comune.palermo.it/vivere-il-comune/iniziative-per-santa-rosalia/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Palermo-Montecarlo (départ)",
+  "genre": "course_au_large",
+  "zone": "IT/region:Sicile",
+  "lieux": [
+   "mediterranee-guides/osm-it/Porto di Mondello",
+   "mediterranee-guides/osm-it/Fossa del Gallo",
+   "mediterranee-guides/osm-it/Porto dell'Addaura",
+   "mediterranee-guides/osm-it/Porto di Sferracavallo",
+   "mediterranee-guides/osm-it/Porto dell'Arenella",
+   "mediterranee-guides/osm-it/Porto dell'Acquasanta",
+   "mediterranee-guides/osm-it/La Cala",
+   "mediterranee-guides/osm-it/Porto di Sant'Erasmo"
+  ],
+  "ville": "Mondello",
+  "lat": 38.204,
+  "lon": 13.328,
+  "mois": [
+   8
+  ],
+  "quand": "troisième semaine d'août, départ du golfe de Mondello",
+  "prochaine": "2027-08-19/2027-08-24",
+  "texte": "Course au large de quelque 500 milles entre la Sicile et Monaco, organisée par le Circolo della Vela Sicilia avec le Yacht Club de Monaco et le Yacht Club Costa Smeralda : départ dans le golfe de Mondello, passage obligé à Porto Cervo puis remontée vers la Principauté.",
+  "conseil": "Ligne de départ et flotte dans le golfe de Mondello l'après-midi du départ ; le port de Mondello est plein les jours précédents.",
+  "source": "Circolo della Vela Sicilia",
+  "url": "https://www.palermo-montecarlo.it/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festa di Sant'Agata",
+  "genre": "fete_patronale",
+  "zone": "IT/region:Sicile",
+  "lieux": [
+   "mediterranee-guides/osm-it/Porto turistico Rossi",
+   "mediterranee-guides/osm-it/Porto di San Giovanni li Cuti",
+   "mediterranee-guides/osm-it/Porto Ulisse"
+  ],
+  "ville": "Catane",
+  "lat": 37.5022,
+  "lon": 15.0873,
+  "mois": [
+   2,
+   8
+  ],
+  "quand": "du 3 au 5 février (fête d'été le 17 août)",
+  "prochaine": "",
+  "texte": "Trois jours de dévotion à la patronne de Catane : offrande des cierges et défilé des candelore, feu d'artifice sur la piazza Duomo le soir du 3, puis le fercolo d'argent tiré par des milliers de dévots en sac blanc à travers la ville pendant deux nuits.",
+  "conseil": "Centre-ville saturé et circulation coupée ; les ports de plaisance au nord de la ville restent accessibles par la mer.",
+  "source": "Quotidiano di Sicilia (presse)",
+  "url": "https://qds.it/festa-santagata-2027-presentazione-novita/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Rolex Middle Sea Race",
+  "genre": "course_au_large",
+  "zone": "MT/ile:Malte",
+  "lieux": [
+   "mediterranee-guides/malte/Grand Harbour Marina",
+   "mediterranee-guides/malte/Kalkara — Marina",
+   "mediterranee-guides/osm-mt/Laguna Marina",
+   "mediterranee-guides/osm-mt/Excelsior Marina",
+   "mediterranee-guides/osm-mt/Sa Maison Marina",
+   "mediterranee-guides/osm-mt/Manoel Island Yacht Marina",
+   "mediterranee-guides/malte/Msida & Ta' Xbiex — Marina",
+   "mediterranee-guides/osm-mt/Portomaso Marina"
+  ],
+  "ville": "La Valette",
+  "lat": 35.8945,
+  "lon": 14.515,
+  "mois": [
+   10
+  ],
+  "quand": "troisième samedi d'octobre, départ dans Grand Harbour",
+  "prochaine": "",
+  "texte": "Course au large de 606 milles autour de la Sicile, organisée par le Royal Malta Yacht Club : le départ est donné dans Grand Harbour, entre la Saluting Battery et le fort Saint-Ange, sous le canon des remparts de La Valette, avant un tour anti-horaire de la Sicile par Stromboli et Pantelleria.",
+  "conseil": "Grand Harbour fermé au trafic pendant le départ ; marinas de Grand Harbour et de Msida/Ta' Xbiex pleines la semaine précédente, places à réserver.",
+  "source": "Royal Malta Yacht Club",
+  "url": "https://www.rolexmiddlesearace.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Malta Jazz Festival",
+  "genre": "festival",
+  "zone": "MT",
+  "lieux": [
+   "mediterranee-guides/osm-mt/Laguna Marina",
+   "mediterranee-guides/malte/Grand Harbour Marina",
+   "mediterranee-guides/osm-mt/Excelsior Marina",
+   "mediterranee-guides/malte/Kalkara — Marina",
+   "mediterranee-guides/osm-mt/Sa Maison Marina",
+   "mediterranee-guides/osm-mt/Manoel Island Yacht Marina",
+   "mediterranee-guides/malte/Msida & Ta' Xbiex — Marina",
+   "mediterranee-guides/osm-mt/Portomaso Marina"
+  ],
+  "ville": "La Valette",
+  "lat": 35.893,
+  "lon": 14.513,
+  "mois": [
+   7
+  ],
+  "quand": "deuxième semaine de juillet, une semaine",
+  "prochaine": "",
+  "texte": "Concerts de jazz en plein air sur le quai de Ta' Liesse, au pied des remparts de La Valette et face à Grand Harbour, avec des têtes d'affiche internationales en soirée.",
+  "conseil": "Scène visible depuis les bateaux amarrés à Grand Harbour Marina, en face.",
+  "source": "Rus Tourism News (presse, d'après le calendrier Festivals Malta)",
+  "url": "https://www.rustourismnews.com/2026/12/09/malta-unveils-its-2027-festival-calendar-with-year-round-cultural-events/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festa ta' San Lawrenz (Birgu)",
+  "genre": "fete_patronale",
+  "zone": "MT/ile:Malte",
+  "lieux": [
+   "mediterranee-guides/malte/Kalkara — Marina",
+   "mediterranee-guides/malte/Grand Harbour Marina",
+   "mediterranee-guides/osm-mt/Laguna Marina",
+   "mediterranee-guides/osm-mt/Excelsior Marina",
+   "mediterranee-guides/osm-mt/Sa Maison Marina",
+   "mediterranee-guides/osm-mt/Manoel Island Yacht Marina",
+   "mediterranee-guides/malte/Msida & Ta' Xbiex — Marina",
+   "mediterranee-guides/osm-mt/Portomaso Marina"
+  ],
+  "ville": "Birgu",
+  "lat": 35.888,
+  "lon": 14.5225,
+  "mois": [
+   8
+  ],
+  "quand": "10 août et le week-end le plus proche",
+  "prochaine": "",
+  "texte": "Fête du saint patron de Birgu, la cité des chevaliers : façades et rues pavoisées, fanfares, procession de la statue et feux d'artifice tirés au-dessus de Grand Harbour, à quelques mètres de la marina.",
+  "conseil": "Feux d'artifice et fanfares jusqu'à tard autour de Grand Harbour Marina ; nuits bruyantes mais spectacle depuis le pont.",
+  "source": "Malta Info Guide (calendrier des festas)",
+  "url": "https://www.maltainfoguide.com/festi-malta.html",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festa tal-Madonna ta' Pompei (Marsaxlokk)",
+  "genre": "fete_patronale",
+  "zone": "MT/ile:Malte",
+  "lieux": [
+   "mediterranee-guides/malte/Marsaxlokk",
+   "mediterranee-guides/malte/St Thomas Bay",
+   "mediterranee-guides/malte/Marsaskala",
+   "mediterranee-guides/malte/Grand Harbour Marina",
+   "mediterranee-guides/malte/Kalkara — Marina",
+   "mediterranee-guides/osm-mt/Laguna Marina",
+   "mediterranee-guides/osm-mt/Excelsior Marina",
+   "mediterranee-guides/osm-mt/Sa Maison Marina"
+  ],
+  "ville": "Marsaxlokk",
+  "lat": 35.842,
+  "lon": 14.544,
+  "mois": [
+   8
+  ],
+  "quand": "premier dimanche d'août et la semaine qui précède",
+  "prochaine": "",
+  "texte": "Fête patronale du village de pêcheurs de Marsaxlokk : luzzus décorés dans le port, rues tendues de bannières, fanfares et procession de la statue le dimanche soir, suivie de feux d'artifice au-dessus de la baie.",
+  "conseil": "Mouillage de Marsaxlokk animé et bruyant le week-end de la festa ; feux d'artifice visibles du bord.",
+  "source": "Malta Info Guide (calendrier des festas)",
+  "url": "https://www.maltainfoguide.com/festi-malta.html",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festa ta' San Ġiljan (St Julian's)",
+  "genre": "fete_patronale",
+  "zone": "MT",
+  "lieux": [
+   "mediterranee-guides/osm-mt/Portomaso Marina",
+   "mediterranee-guides/malte/St George's Bay",
+   "mediterranee-guides/osm-mt/Manoel Island Yacht Marina",
+   "mediterranee-guides/malte/Msida & Ta' Xbiex — Marina",
+   "mediterranee-guides/osm-mt/Sa Maison Marina",
+   "mediterranee-guides/osm-mt/Excelsior Marina",
+   "mediterranee-guides/osm-mt/Laguna Marina",
+   "mediterranee-guides/malte/Grand Harbour Marina"
+  ],
+  "ville": "St Julian's",
+  "lat": 35.918,
+  "lon": 14.49,
+  "mois": [
+   8
+  ],
+  "quand": "dernier dimanche d'août",
+  "prochaine": "",
+  "texte": "Fête patronale de St Julian's autour de Spinola Bay : église illuminée, fanfares, procession de la statue le dimanche soir et feux d'artifice au-dessus de la baie, au milieu des bars du front de mer.",
+  "conseil": "Feux d'artifice visibles depuis Portomaso et le mouillage de St George's Bay.",
+  "source": "Malta Info Guide (calendrier des festas)",
+  "url": "https://www.maltainfoguide.com/festi-malta.html",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festa tal-Vitorja (Mellieħa)",
+  "genre": "fete_patronale",
+  "zone": "MT/ile:Malte",
+  "lieux": [
+   "mediterranee-guides/malte/Mellieħa Bay — Għadira",
+   "mediterranee-guides/malte/Anchor Bay",
+   "mediterranee-guides/malte/St Paul's Bay — Mistra",
+   "mediterranee-guides/malte/Golden Bay",
+   "mediterranee-guides/malte/Armier Bay",
+   "mediterranee-guides/malte/Paradise Bay",
+   "mediterranee-guides/malte/Ġnejna Bay",
+   "mediterranee-guides/malte/Santa Maria Bay"
+  ],
+  "ville": "Mellieħa",
+  "lat": 35.9567,
+  "lon": 14.362,
+  "mois": [
+   9
+  ],
+  "quand": "8 septembre et le week-end le plus proche",
+  "prochaine": "",
+  "texte": "Le 8 septembre, jour férié de la Victoire, Mellieħa fête sa Vierge : fanfares dans la rue principale, procession de la statue depuis le sanctuaire perché au-dessus de la baie et feux d'artifice tirés sur les hauteurs, visibles de toute la baie de Mellieħa.",
+  "conseil": "Feux d'artifice visibles du mouillage de Mellieħa Bay ; baie très fréquentée ce week-end.",
+  "source": "Malta Info Guide (calendrier des festas)",
+  "url": "https://www.maltainfoguide.com/festi-malta.html",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festa ta' San Ġużepp (Msida)",
+  "genre": "fete_patronale",
+  "zone": "MT/ile:Malte",
+  "lieux": [
+   "mediterranee-guides/malte/Msida & Ta' Xbiex — Marina",
+   "mediterranee-guides/osm-mt/Sa Maison Marina",
+   "mediterranee-guides/osm-mt/Manoel Island Yacht Marina",
+   "mediterranee-guides/osm-mt/Excelsior Marina",
+   "mediterranee-guides/osm-mt/Laguna Marina",
+   "mediterranee-guides/osm-mt/Portomaso Marina",
+   "mediterranee-guides/malte/Grand Harbour Marina",
+   "mediterranee-guides/malte/Kalkara — Marina"
+  ],
+  "ville": "Msida",
+  "lat": 35.895,
+  "lon": 14.486,
+  "mois": [
+   7
+  ],
+  "quand": "troisième dimanche de juillet",
+  "prochaine": "",
+  "texte": "Fête patronale de Msida, dont l'église domine le fond de la crique où s'alignent les pontons de la marina : rues pavoisées, fanfares, procession et feux d'artifice tirés au-dessus de Marsamxett.",
+  "conseil": "Feux d'artifice et fanfares juste au-dessus de la marina de Msida ; soirée bruyante au ponton.",
+  "source": "Malta Info Guide (calendrier des festas)",
+  "url": "https://www.maltainfoguide.com/festi-malta.html",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Notte Bianca",
+  "genre": "culture",
+  "zone": "MT",
+  "lieux": [
+   "mediterranee-guides/osm-mt/Excelsior Marina",
+   "mediterranee-guides/malte/Grand Harbour Marina",
+   "mediterranee-guides/malte/Kalkara — Marina",
+   "mediterranee-guides/osm-mt/Laguna Marina",
+   "mediterranee-guides/osm-mt/Manoel Island Yacht Marina",
+   "mediterranee-guides/osm-mt/Sa Maison Marina",
+   "mediterranee-guides/malte/Msida & Ta' Xbiex — Marina",
+   "mediterranee-guides/osm-mt/Portomaso Marina"
+  ],
+  "ville": "La Valette",
+  "lat": 35.8989,
+  "lon": 14.5146,
+  "mois": [
+   10
+  ],
+  "quand": "premier samedi d'octobre, en soirée",
+  "prochaine": "",
+  "texte": "Une nuit où La Valette ouvre gratuitement ses palais, musées et églises jusqu'au petit matin, avec concerts, spectacles de rue et projections sur les façades de la capitale.",
+  "conseil": "Affluence très forte dans la capitale ; les marinas de Marsamxett sont à dix minutes à pied.",
+  "source": "Rus Tourism News (presse, d'après le calendrier Festivals Malta)",
+  "url": "https://www.rustourismnews.com/2026/12/09/malta-unveils-its-2027-festival-calendar-with-year-round-cultural-events/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festa ta' San Pawl Nawfragu (La Valette)",
+  "genre": "fete_patronale",
+  "zone": "MT",
+  "lieux": [
+   "mediterranee-guides/osm-mt/Excelsior Marina",
+   "mediterranee-guides/osm-mt/Laguna Marina",
+   "mediterranee-guides/malte/Grand Harbour Marina",
+   "mediterranee-guides/osm-mt/Sa Maison Marina",
+   "mediterranee-guides/malte/Kalkara — Marina",
+   "mediterranee-guides/osm-mt/Manoel Island Yacht Marina",
+   "mediterranee-guides/malte/Msida & Ta' Xbiex — Marina",
+   "mediterranee-guides/osm-mt/Portomaso Marina"
+  ],
+  "ville": "La Valette",
+  "lat": 35.8975,
+  "lon": 14.512,
+  "mois": [
+   2
+  ],
+  "quand": "10 février",
+  "prochaine": "",
+  "texte": "Jour férié maltais qui commémore le naufrage de saint Paul sur l'île : fanfares et confettis dans les rues de La Valette, procession de la statue depuis l'église Saint-Paul-Naufragé et feux d'artifice tirés en plein hiver.",
+  "conseil": "",
+  "source": "Malta Info Guide (calendrier des festas)",
+  "url": "https://www.maltainfoguide.com/festi-malta.html",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festa tal-Madonna tal-Karmnu (Gżira)",
+  "genre": "fete_patronale",
+  "zone": "MT",
+  "lieux": [
+   "mediterranee-guides/osm-mt/Manoel Island Yacht Marina",
+   "mediterranee-guides/malte/Msida & Ta' Xbiex — Marina",
+   "mediterranee-guides/osm-mt/Sa Maison Marina",
+   "mediterranee-guides/osm-mt/Excelsior Marina",
+   "mediterranee-guides/osm-mt/Portomaso Marina",
+   "mediterranee-guides/osm-mt/Laguna Marina",
+   "mediterranee-guides/malte/St George's Bay",
+   "mediterranee-guides/malte/Grand Harbour Marina"
+  ],
+  "ville": "Gżira",
+  "lat": 35.906,
+  "lon": 14.493,
+  "mois": [
+   7
+  ],
+  "quand": "deuxième dimanche de juillet",
+  "prochaine": "",
+  "texte": "Fête patronale de Gżira, face à l'île Manoel : église pavoisée sur le front de mer, fanfares le long de la promenade et feux d'artifice au-dessus de Marsamxett le dimanche soir.",
+  "conseil": "Feux d'artifice visibles depuis Manoel Island Yacht Marina et les mouillages de Marsamxett.",
+  "source": "Malta Info Guide (calendrier des festas)",
+  "url": "https://www.maltainfoguide.com/festi-malta.html",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Karnival ta' Nadur",
+  "genre": "carnaval",
+  "zone": "MT/ile:Gozo",
+  "lieux": [
+   "mediterranee-guides/malte/Mġarr — Marina",
+   "mediterranee-guides/malte/Mġarr ix-Xini",
+   "mediterranee-guides/malte/Ramla Bay",
+   "mediterranee-guides/malte/Blue Lagoon",
+   "mediterranee-guides/malte/San Niklaw Bay",
+   "mediterranee-guides/malte/Santa Maria Bay",
+   "mediterranee-guides/malte/Marsalforn",
+   "mediterranee-guides/malte/Paradise Bay"
+  ],
+  "ville": "Nadur",
+  "lat": 36.0375,
+  "lon": 14.2945,
+  "mois": [
+   1,
+   2,
+   3
+  ],
+  "quand": "le week-end de Carnaval (fin janvier à début mars selon l'année), de jour et de nuit",
+  "prochaine": "2027-01-31/2027-01-31",
+  "texte": "Carnaval spontané et grinçant du village de Nadur, sur les hauteurs au-dessus du port de Mġarr : costumes bricolés, masques grotesques et fête de rue qui se prolonge en carnaval de nuit, à l'opposé des défilés officiels de La Valette.",
+  "conseil": "Nadur est à vingt minutes à pied en montée depuis la marina de Mġarr ; nuit agitée dans le village.",
+  "source": "Events in Gozo (Ministry for Gozo) / Nadur Local Council",
+  "url": "https://eventsingozo.com/event/karnival-2027-nadur/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Santa Marija (Victoria)",
+  "genre": "fete_patronale",
+  "zone": "MT/ile:Gozo",
+  "lieux": [
+   "mediterranee-guides/malte/Xlendi",
+   "mediterranee-guides/malte/Marsalforn",
+   "mediterranee-guides/malte/Mġarr ix-Xini",
+   "mediterranee-guides/malte/Dwejra",
+   "mediterranee-guides/malte/Ramla Bay",
+   "mediterranee-guides/malte/Mġarr — Marina",
+   "mediterranee-guides/malte/Blue Lagoon",
+   "mediterranee-guides/malte/San Niklaw Bay"
+  ],
+  "ville": "Victoria",
+  "lat": 36.0445,
+  "lon": 14.2395,
+  "mois": [
+   8
+  ],
+  "quand": "15 août et la semaine qui précède",
+  "prochaine": "",
+  "texte": "Fête de l'Assomption à Victoria, la capitale de Gozo : rues de la vieille ville pavoisées, fanfares, procession de la statue depuis la cathédrale de la Citadelle et feux d'artifice visibles de toute l'île le 15 août au soir.",
+  "conseil": "Feux d'artifice visibles depuis les mouillages de la côte nord de Gozo et depuis Comino ; forte affluence sur les ferries ce jour férié.",
+  "source": "Scene on Gozo (guide des festas)",
+  "url": "https://sceneongozo.com/gozo-village-feasts-guide",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festa tal-Madonna tal-Karmnu (Xlendi)",
+  "genre": "fete_patronale",
+  "zone": "MT/ile:Gozo",
+  "lieux": [
+   "mediterranee-guides/malte/Xlendi",
+   "mediterranee-guides/malte/Dwejra",
+   "mediterranee-guides/malte/Mġarr ix-Xini",
+   "mediterranee-guides/malte/Marsalforn",
+   "mediterranee-guides/malte/Ramla Bay",
+   "mediterranee-guides/malte/Mġarr — Marina",
+   "mediterranee-guides/malte/Blue Lagoon",
+   "mediterranee-guides/malte/San Niklaw Bay"
+  ],
+  "ville": "Xlendi",
+  "lat": 36.0295,
+  "lon": 14.2165,
+  "mois": [
+   9
+  ],
+  "quand": "premier dimanche de septembre",
+  "prochaine": "",
+  "texte": "Petite fête patronale de la crique de Xlendi : bannières tendues au-dessus de la baie, fanfare sur le quai, procession de la statue et feux d'artifice tirés au-dessus de l'anse en fin de soirée.",
+  "conseil": "Mouillage de Xlendi occupé et bruyant ce week-end ; feux d'artifice vus du bateau.",
+  "source": "Scene on Gozo (guide des festas)",
+  "url": "https://sceneongozo.com/gozo-village-feasts-guide",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festa tal-Madonna ta' Loreto (Għajnsielem)",
+  "genre": "fete_patronale",
+  "zone": "MT/ile:Gozo",
+  "lieux": [
+   "mediterranee-guides/malte/Mġarr — Marina",
+   "mediterranee-guides/malte/Mġarr ix-Xini",
+   "mediterranee-guides/malte/Blue Lagoon",
+   "mediterranee-guides/malte/San Niklaw Bay",
+   "mediterranee-guides/malte/Ramla Bay",
+   "mediterranee-guides/malte/Santa Maria Bay",
+   "mediterranee-guides/malte/Marsalforn",
+   "mediterranee-guides/malte/Paradise Bay"
+  ],
+  "ville": "Għajnsielem",
+  "lat": 36.0285,
+  "lon": 14.29,
+  "mois": [
+   8
+  ],
+  "quand": "dernier dimanche d'août",
+  "prochaine": "",
+  "texte": "Fête patronale du village qui domine le port de Mġarr : la grande église néogothique est illuminée, fanfares dans les rues, procession de la statue et feux d'artifice au-dessus du port des ferries.",
+  "conseil": "Feux d'artifice visibles depuis la marina de Mġarr, juste en contrebas.",
+  "source": "Scene on Gozo (guide des festas)",
+  "url": "https://sceneongozo.com/gozo-village-feasts-guide",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Effetto Venezia",
+  "genre": "festival",
+  "zone": "IT/region:Toscane",
+  "lieux": [
+   "mediterranee-guides/osm-it/Circolo Nautico Nazario Sauro",
+   "mediterranee-guides/osm-it/Porto di Ardenza",
+   "mediterranee-guides/osm-it/Porticciolo di Antignano",
+   "mediterranee-guides/osm-it/Porticciolo del Chioma",
+   "mediterranee-guides/osm-it/Porto di Pisa Boccadarno"
+  ],
+  "ville": "Livourne",
+  "lat": 43.552,
+  "lon": 10.307,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "fin juillet – début août, cinq jours",
+  "prochaine": "",
+  "texte": "Pendant cinq soirées, le quartier de la Venezia Nuova, ses canaux médicéens et ses ponts accueillent concerts, théâtre de rue, installations lumineuses, marchés et visites guidées; la fête anime Livourne depuis près de quarante ans.",
+  "conseil": "Quartier des canaux bondé le soir ; les ports de plaisance du sud de la ville (Ardenza, Antignano) sont à quelques minutes en bus.",
+  "source": "Comune di Livorno",
+  "url": "https://www.effettovenezia.it/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Palio Marinaro dell'Argentario",
+  "genre": "regate",
+  "zone": "IT/region:Toscane/archipel:Archipel toscan/ile:Giglio",
+  "lieux": [
+   "mediterranee-guides/italie-tyrrhenienne/Giglio Porto"
+  ],
+  "ville": "Porto Santo Stefano",
+  "lat": 42.4355,
+  "lon": 11.1165,
+  "mois": [
+   8
+  ],
+  "quand": "15 août, avec le Paliotto le 16",
+  "prochaine": "",
+  "texte": "Les quatre quartiers de Porto Santo Stefano s'affrontent à l'aviron devant le piazzale dei Rioni : 4 000 m en dix allers-retours de 400 m, quatre rameurs et un barreur par bateau, après plusieurs jours de dîners de quartier, de cortège historique et de bénédiction des embarcations.",
+  "conseil": "Plan d'eau devant le port fermé à la navigation pendant la course l'après-midi du 15 août ; le port est complet pour le pont.",
+  "source": "Visit Tuscany (Toscana Promozione Turistica)",
+  "url": "https://www.visittuscany.com/en/events/argentario-seafaring-palio/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festa dell'Innamorata",
+  "genre": "culture",
+  "zone": "IT/region:Toscane/archipel:Archipel toscan/ile:Île d'Elbe",
+  "lieux": [
+   "mediterranee-guides/italie-tyrrhenienne/Porto Azzurro",
+   "mediterranee-guides/italie-tyrrhenienne/Portoferraio",
+   "mediterranee-guides/italie-tyrrhenienne/Marina di Campo",
+   "mediterranee-guides/osm-it/Porto di Cavo"
+  ],
+  "ville": "Capoliveri",
+  "lat": 42.7235,
+  "lon": 10.401,
+  "mois": [
+   7
+  ],
+  "quand": "14 juillet au soir",
+  "prochaine": "",
+  "texte": "Cortège historique en costumes d'époque qui descend du centre de Capoliveri jusqu'à la plage de l'Innamorata au coucher du soleil, où la baie s'éclaire de milliers de flambeaux; la Disfida della Ciarpa oppose ensuite les quatre quartiers en barques à l'aviron avant une fête sur la plage.",
+  "conseil": "Mouillage devant la plage de l'Innamorata très recherché ce soir-là pour voir les flambeaux du bateau ; arriver tôt.",
+  "source": "Visit Elba",
+  "url": "https://visitelba.info/en/events/party-in-love-2026/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Sagra del Totano",
+  "genre": "gastronomie",
+  "zone": "IT/region:Toscane/archipel:Archipel toscan/ile:Capraia",
+  "lieux": [
+   "mediterranee-guides/italie-tyrrhenienne/Porto di Capraia"
+  ],
+  "ville": "Capraia Isola",
+  "lat": 43.051,
+  "lon": 9.838,
+  "mois": [
+   10,
+   11
+  ],
+  "quand": "un week-end d'automne, fin octobre ou début novembre",
+  "prochaine": "",
+  "texte": "Concours de pêche au calmar ouvert aux voiliers, aux bateaux à moteur et aux pêcheurs à terre, avec un départ groupé d'une centaine de bateaux devant le port; pesée sur le quai au retour puis dégustation de calmars sous toutes les formes, préparés par la Pro Loco et les restaurants de l'île.",
+  "conseil": "Port de Capraia saturé le week-end de la sagra ; réserver sa place.",
+  "source": "Pro Loco Isola di Capraia",
+  "url": "http://www.isoladicapraia.it/sagra_totano.html",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Palio del Golfo",
+  "genre": "regate",
+  "zone": "IT/region:Ligurie",
+  "lieux": [
+   "mediterranee-guides/osm-it/La Spezia Porto Mirabello Marina"
+  ],
+  "ville": "La Spezia",
+  "lat": 44.103,
+  "lon": 9.827,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "premier dimanche d'août, défilé des borgate le vendredi soir",
+  "prochaine": "",
+  "texte": "Treize bourgs du golfe de La Spezia s'affrontent à l'aviron devant la passeggiata Morin sur des bateaux identiques; la course est précédée, le vendredi, du défilé nocturne des borgate puis, le samedi, de la pesée des équipages, et se termine par un feu d'artifice sur le golfe.",
+  "conseil": "Plan d'eau devant la ville fermé pendant les courses ; feu d'artifice visible depuis Porto Mirabello, à portée de voix de l'arrivée.",
+  "source": "Palio del Golfo – La Spezia",
+  "url": "https://www.paliodelgolfo.it/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Salone Nautico di Genova",
+  "genre": "festival",
+  "zone": "IT/region:Ligurie",
+  "lieux": [
+   "mediterranee-guides/osm-it/Marina Porto Antico",
+   "mediterranee-guides/osm-it/Marina Genova Aeroporto"
+  ],
+  "ville": "Gênes",
+  "lat": 44.396,
+  "lon": 8.956,
+  "mois": [
+   9
+  ],
+  "quand": "troisième semaine de septembre, six jours",
+  "prochaine": "",
+  "texte": "Grand salon nautique à flot et à terre sur le Waterfront di Levante, à l'est du Porto Antico : un millier d'exposants, des centaines de bateaux à essayer en mer et des conférences sur la plaisance, organisés par Confindustria Nautica.",
+  "conseil": "Marinas de Gênes pleines pendant le salon et navette de bateaux d'essai au large de la Foce ; réserver plusieurs semaines à l'avance.",
+  "source": "I Saloni Nautici (Confindustria Nautica)",
+  "url": "https://salonenautico.com/",
+  "confiance": "faible"
+ },
+ {
+  "nom": "Fête nationale monégasque",
+  "genre": "fete_nationale",
+  "zone": "MC",
+  "lieux": [
+   "mediterranee-guides/osm-mc/Port Hercule de Monaco",
+   "mediterranee-guides/osm-mc/Port de Fontvieille",
+   "mediterranee-guides/osm-it/Cala del Forte"
+  ],
+  "ville": "Monaco",
+  "lat": 43.7353,
+  "lon": 7.4262,
+  "mois": [
+   11
+  ],
+  "quand": "19 novembre, spectacle sur le port la veille au soir",
+  "prochaine": "",
+  "texte": "Journée du Prince souverain : la veille au soir, spectacle lumineux et pyrotechnique au-dessus de Port Hercule suivi d'un concert public; le 19, messe à la cathédrale, cérémonie sur la place du Palais et apparition de la famille princière au balcon.",
+  "conseil": "Spectacle du 18 au soir visible depuis les pontons de Port Hercule ; places à quai rares cette semaine.",
+  "source": "Monaco Life (presse)",
+  "url": "https://monacolife.net/whats-happening-in-monaco-for-national-day-on-19th-november/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Primo Cup – Trophée UBS",
+  "genre": "regate",
+  "zone": "MC",
+  "lieux": [
+   "mediterranee-guides/osm-mc/Port Hercule de Monaco",
+   "mediterranee-guides/osm-mc/Port de Fontvieille",
+   "mediterranee-guides/osm-it/Cala del Forte"
+  ],
+  "ville": "Monaco",
+  "lat": 43.734,
+  "lon": 7.429,
+  "mois": [
+   2,
+   3
+  ],
+  "quand": "fin février – début mars",
+  "prochaine": "",
+  "texte": "Régate de monotypes qui ouvre la saison méditerranéenne au Yacht Club de Monaco : plusieurs classes courent sur des parcours construits devant Monte-Carlo, avec les équipages amarrés au pied du club à Port Hercule.",
+  "conseil": "",
+  "source": "Yacht Club de Monaco",
+  "url": "https://www.yacht-club-monaco.mc/en/calendar/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Monaco Classic Week",
+  "genre": "regate",
+  "zone": "MC",
+  "lieux": [
+   "mediterranee-guides/osm-mc/Port Hercule de Monaco",
+   "mediterranee-guides/osm-mc/Port de Fontvieille",
+   "mediterranee-guides/osm-it/Cala del Forte"
+  ],
+  "ville": "Monaco",
+  "lat": 43.7353,
+  "lon": 7.4262,
+  "mois": [
+   9
+  ],
+  "quand": "début septembre, les années impaires",
+  "prochaine": "",
+  "texte": "Rassemblement biennal de yachts classiques, de canots automobiles d'époque et de motor-yachts de tradition au Yacht Club de Monaco : les vieux gréements courent devant la Principauté et s'exposent à quai à Port Hercule entre deux manches.",
+  "conseil": "Port Hercule occupé par la flotte classique la semaine du rassemblement.",
+  "source": "Yacht Club de Monaco",
+  "url": "https://www.yacht-club-monaco.mc/en/calendar/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Palermo-Montecarlo (arrivée)",
+  "genre": "course_au_large",
+  "zone": "MC",
+  "lieux": [
+   "mediterranee-guides/osm-mc/Port Hercule de Monaco",
+   "mediterranee-guides/osm-mc/Port de Fontvieille",
+   "mediterranee-guides/osm-it/Cala del Forte"
+  ],
+  "ville": "Monaco",
+  "lat": 43.7353,
+  "lon": 7.4262,
+  "mois": [
+   8
+  ],
+  "quand": "arrivée à Monaco dans les jours qui suivent le départ de Palerme, troisième semaine d'août",
+  "prochaine": "2027-08-19/2027-08-24",
+  "texte": "Les voiliers partis de Mondello achèvent à Monaco quelque 500 milles de course au large via Porto Cervo; la ligne d'arrivée est mouillée devant le Yacht Club de Monaco, où la flotte s'amarre à Port Hercule.",
+  "conseil": "Arrivées au compte-gouttes de jour comme de nuit devant Port Hercule pendant trois ou quatre jours.",
+  "source": "Circolo della Vela Sicilia",
+  "url": "https://www.palermo-montecarlo.it/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festa di Sant'Andrea Pescatore",
+  "genre": "fete_patronale",
+  "zone": "IT/region:Abruzzes",
+  "lieux": [
+   "mediterranee-guides/osm-it/Marina di Pescara"
+  ],
+  "ville": "Pescara",
+  "lat": 42.4705,
+  "lon": 14.2185,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "dernier dimanche de juillet, du samedi au lundi",
+  "prochaine": "",
+  "texte": "Fête des pêcheurs de Borgo Marino : la statue de saint André embarque sur un chalutier pavoisé dans le port-canal, suivie par une flottille d'une quarantaine de bateaux qui longe la côte jusqu'à Montesilvano pour déposer des couronnes en mer; feu d'artifice sur la mer le lundi soir.",
+  "conseil": "Procession en mer le dimanche matin au départ du port-canal ; feu d'artifice visible depuis Marina di Pescara.",
+  "source": "Eventi e Sagre (agenda)",
+  "url": "https://www.eventiesagre.it/Eventi_Religiosi/1239_Festa+Di+S+andrea+Pescatore.html",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festa della Madonna della Marina",
+  "genre": "fete_patronale",
+  "zone": "IT/region:Marches",
+  "lieux": [
+   "mediterranee-guides/osm-it/Porto di San Benedetto del Tronto"
+  ],
+  "ville": "San Benedetto del Tronto",
+  "lat": 42.957,
+  "lon": 13.889,
+  "mois": [
+   7
+  ],
+  "quand": "dernier week-end de juillet, du vendredi au dimanche",
+  "prochaine": "",
+  "texte": "Fête des marins de San Benedetto : bénédiction des chalutiers le vendredi, messe de l'aube puis Palio velico entre quartiers et procession de la Vierge à travers le port sur un chalutier escorté par la flottille le samedi, procession en ville et feu d'artifice le dimanche soir.",
+  "conseil": "Port de pêche et bassin occupés par la procession le samedi ; feu d'artifice visible depuis le port de plaisance.",
+  "source": "Il Resto del Carlino (presse)",
+  "url": "https://www.ilrestodelcarlino.it/ascoli/cronaca/festa-della-madonna-della-marina-5f355e86",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festival del Mare",
+  "genre": "festival",
+  "zone": "IT/region:Marches",
+  "lieux": [
+   "mediterranee-guides/osm-it/Marina di Porto San Giorgio",
+   "mediterranee-guides/osm-it/Porto di Civitanova Marche"
+  ],
+  "ville": "Porto San Giorgio",
+  "lat": 43.179,
+  "lon": 13.803,
+  "mois": [
+   8
+  ],
+  "quand": "première quinzaine d'août, une dizaine de jours ; procession en mer le 10 août",
+  "prochaine": "",
+  "texte": "Une dizaine de jours autour de la mer à Porto San Giorgio : messe et procession en mer avec chalutiers et vongolare le 10 août, friture de calamars dans la Padella Gigante de la piazza Napoli, concours de brodetto, ateliers sur les filets et concerts chaque soir.",
+  "conseil": "",
+  "source": "Il Resto del Carlino (presse)",
+  "url": "https://www.ilrestodelcarlino.it/fermo/cronaca/vento-in-poppa-per-il-b8313ac4",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Ribiški praznik – Fête des pêcheurs d'Izola",
+  "genre": "fete_patronale",
+  "zone": "SI",
+  "lieux": [
+   "mediterranee-guides/osm-si/Marina Izola / Marina Isola",
+   "mediterranee-guides/slovenie/Marina Koper",
+   "mediterranee-guides/slovenie/Marina Portorož",
+   "mediterranee-guides/slovenie/Piran harbour"
+  ],
+  "ville": "Izola",
+  "lat": 45.539,
+  "lon": 13.6605,
+  "mois": [
+   8
+  ],
+  "quand": "troisième week-end d'août, deux jours",
+  "prochaine": "2027-08-20/2027-08-21",
+  "texte": "Fête des pêcheurs sur le port d'Izola, née dans les années cinquante : poissons grillés et fruits de mer sur les quais, musique, jeux sportifs et régate de vieux bateaux de pêche traditionnels dans la baie.",
+  "conseil": "Port d'Izola très animé et bruyant jusqu'à tard ; la marina reste accessible.",
+  "source": "Visit Izola (Turistično združenje Izola)",
+  "url": "https://www.visitizola.com/en/events/upcoming-events/70th-anniversary-edition-of-the-fishermens-festival",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Izola Spring Cup",
+  "genre": "regate",
+  "zone": "SI",
+  "lieux": [
+   "mediterranee-guides/osm-si/Marina Izola / Marina Isola",
+   "mediterranee-guides/slovenie/Marina Portorož",
+   "mediterranee-guides/slovenie/Marina Koper",
+   "mediterranee-guides/slovenie/Piran harbour"
+  ],
+  "ville": "Izola",
+  "lat": 45.5351,
+  "lon": 13.6533,
+  "mois": [
+   3
+  ],
+  "quand": "dernière semaine de mars, quatre jours",
+  "prochaine": "2027-03-25/2027-03-28",
+  "texte": "Régate de printemps de dériveurs et quillards olympiques organisée à Marina Izola avec le club Burja, l'une des plus relevées de l'Adriatique nord en début de saison.",
+  "conseil": "Marina Izola occupée par les bateaux de course et leurs remorques ; zones de course dans la baie de Koper.",
+  "source": "Visit Izola (Turistično združenje Izola)",
+  "url": "https://www.visitizola.com/en/events/upcoming-events/sailing-regatta-izola-spring-cup",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Praznik oljk, vina in rib – Fête de l'huile, du vin et du poisson",
+  "genre": "gastronomie",
+  "zone": "SI",
+  "lieux": [
+   "mediterranee-guides/osm-si/Marina Izola / Marina Isola",
+   "mediterranee-guides/slovenie/Marina Koper",
+   "mediterranee-guides/slovenie/Marina Portorož",
+   "mediterranee-guides/slovenie/Piran harbour"
+  ],
+  "ville": "Izola",
+  "lat": 45.5375,
+  "lon": 13.66,
+  "mois": [
+   6
+  ],
+  "quand": "deuxième week-end de juin, deux jours",
+  "prochaine": "2027-06-11/2027-06-12",
+  "texte": "Deux jours de dégustation dans la vieille ville d'Izola : huiles d'olive et vins des producteurs istriens, poissons de la baie et petits concerts dans les ruelles et sur les places du centre.",
+  "conseil": "",
+  "source": "Visit Izola (Turistično združenje Izola)",
+  "url": "https://www.visitizola.com/en/events/olives-wine-and-fish-festival",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Solinarski praznik – Fête des sauniers",
+  "genre": "culture",
+  "zone": "SI",
+  "lieux": [
+   "mediterranee-guides/slovenie/Piran harbour",
+   "mediterranee-guides/slovenie/Marina Portorož",
+   "mediterranee-guides/osm-si/Marina Izola / Marina Isola",
+   "mediterranee-guides/slovenie/Marina Koper"
+  ],
+  "ville": "Piran",
+  "lat": 45.5283,
+  "lon": 13.5683,
+  "mois": [
+   4
+  ],
+  "quand": "dernier week-end d'avril, autour de la Saint-Georges",
+  "prochaine": "",
+  "texte": "Piran fête ses salines et son patron saint Georges : cortège sur la place Tartini, procession de la statue, embarquement symbolique de la famille de sauniers qui part en bateau rouvrir les salines de Sečovlje, visites guidées des marais salants, marché et plats au sel.",
+  "conseil": "Navettes gratuites entre Piran, Portorož et les salines ; port de Piran plein le week-end.",
+  "source": "Turistično združenje Portorož",
+  "url": "https://www.portoroz.si/en/gastronomy/culinary-events/saltworks-festival/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Tartini Festival",
+  "genre": "festival",
+  "zone": "SI",
+  "lieux": [
+   "mediterranee-guides/slovenie/Piran harbour",
+   "mediterranee-guides/slovenie/Marina Portorož",
+   "mediterranee-guides/osm-si/Marina Izola / Marina Isola",
+   "mediterranee-guides/slovenie/Marina Koper"
+  ],
+  "ville": "Piran",
+  "lat": 45.5283,
+  "lon": 13.5683,
+  "mois": [
+   8,
+   9
+  ],
+  "quand": "de la fin août au début septembre, deux semaines",
+  "prochaine": "",
+  "texte": "Deux semaines de concerts baroques et classiques dans la ville natale du violoniste Tartini : ouverture dans l'église Saint-Georges au-dessus du port, concerts dans le cloître des Minorites et à la maison Tartini, parfois sur le violon du maître.",
+  "conseil": "",
+  "source": "KD Lib-Art – Tartini Festival",
+  "url": "https://www.tartinifestival.org/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Festa di San Silverio",
+  "genre": "fete_patronale",
+  "zone": "IT/region:Latium/archipel:Îles Pontines/ile:Ponza",
+  "lieux": [
+   "mediterranee-guides/italie-tyrrhenienne/Porto di Ponza / Frontone",
+   "mediterranee-guides/italie-tyrrhenienne/Cala del Porto"
+  ],
+  "ville": "Ponza",
+  "lat": 40.8985,
+  "lon": 12.963,
+  "mois": [
+   6
+  ],
+  "quand": "20 juin, après une neuvaine",
+  "prochaine": "",
+  "texte": "Le saint patron de Ponza est porté le 20 juin sur un brancard en forme de barque couvert d'œillets rouges, à travers le bourg jusqu'au port; la fête rappelle l'exil du pape Silvère sur l'îlot de Palmarola et s'achève par un concert et un feu d'artifice sur le port.",
+  "conseil": "Port de Ponza complet et mouillage encombré autour du 20 juin ; feu d'artifice visible du mouillage.",
+  "source": "Eventi e Sagre (agenda)",
+  "url": "https://www.eventiesagre.it/Eventi_Religiosi/1510_San+Silverio.html",
+  "confiance": "faible"
+ },
+ {
+  "nom": "Festa di Santa Candida",
+  "genre": "fete_patronale",
+  "zone": "IT/region:Latium/archipel:Îles Pontines/ile:Ventotene",
+  "lieux": [
+   "mediterranee-guides/italie-tyrrhenienne/Ventotene"
+  ],
+  "ville": "Ventotene",
+  "lat": 40.7975,
+  "lon": 13.431,
+  "mois": [
+   9
+  ],
+  "quand": "du 10 au 20 septembre, ballons les 19 et 20 au soir",
+  "prochaine": "",
+  "texte": "Dix jours de fête pour la patronne de Ventotene : neuvaine, puis lancement le soir de grands ballons de papier peints à la main, les « pallò », gonflés à l'air chaud sur la place; le 20, la statue descend en procession jusqu'au port et un feu d'artifice sur la mer clôt la fête.",
+  "conseil": "Feu d'artifice et ballons visibles depuis le port et le mouillage de Cala Rossano ; places rares à quai.",
+  "source": "Moveo – Telepass (magazine)",
+  "url": "https://moveo.telepass.com/festa-santa-candida-ventotene-2026/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festa a Mare agli Scogli di Sant'Anna",
+  "genre": "culture",
+  "zone": "IT/region:Campanie/ile:Ischia",
+  "lieux": [
+   "mediterranee-guides/italie-tyrrhenienne/Ischia Porto",
+   "mediterranee-guides/italie-tyrrhenienne/Marina di Procida"
+  ],
+  "ville": "Ischia",
+  "lat": 40.7315,
+  "lon": 13.964,
+  "mois": [
+   7
+  ],
+  "quand": "26 juillet au soir, après trois jours de fête",
+  "prochaine": "",
+  "texte": "Dans la baie de Cartaromana, au pied du Castello Aragonese, des centaines de bateaux venus de tout le golfe de Naples assistent au défilé de barques allégoriques construites par les associations de l'île, puis à l'« incendie » symbolique du château, embrasé de feux de Bengale, et à un feu d'artifice.",
+  "conseil": "Baie de Cartaromana saturée de bateaux dès l'après-midi du 26 ; mouiller tôt ou rester au large du pont ; Ischia Porto et Procida complets.",
+  "source": "Castello Aragonese d'Ischia",
+  "url": "https://castelloaragoneseischia.com/en/news/festa-mare-agli-scogli-di-santanna-feast-sea-near-sant’anna’s-reef",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Festa di San Biagio",
+  "genre": "religieux",
+  "zone": "IT/region:Basilicate",
+  "lieux": [
+   "mediterranee-guides/osm-it/Porto di Maratea"
+  ],
+  "ville": "Maratea",
+  "lat": 39.993,
+  "lon": 15.714,
+  "mois": [
+   5
+  ],
+  "quand": "huit jours, du samedi précédant le premier dimanche de mai au deuxième dimanche de mai",
+  "prochaine": "",
+  "texte": "Huit jours de fête pour le patron de Maratea, dont la basilique sur le mont San Biagio conserve les reliques : la statue descend en procession vers le bourg, séjourne à Maratea Inferiore puis remonte au sanctuaire couverte d'un drap rouge le deuxième dimanche de mai.",
+  "conseil": "",
+  "source": "Maratea.info (AltriTurismi)",
+  "url": "https://www.maratea.info/san_biagio/programma-festa-san-biagio-maratea.html",
+  "confiance": "faible"
+ },
+ {
+  "nom": "Festa della Madonna della Consolazione",
+  "genre": "fete_patronale",
+  "zone": "IT/region:Calabre",
+  "lieux": [
+   "mediterranee-guides/osm-it/Porto di Reggio Calabria"
+  ],
+  "ville": "Reggio de Calabre",
+  "lat": 38.1098,
+  "lon": 15.6437,
+  "mois": [
+   9
+  ],
+  "quand": "du deuxième samedi de septembre au mardi suivant",
+  "prochaine": "",
+  "texte": "Quatre jours de fête pour la patronne de Reggio : la Vierge est portée en procession de l'ermitage jusqu'au Duomo le samedi, suivie de concerts et d'animations dans le centre; le mardi soir, un grand feu d'artifice embrase le détroit de Messine.",
+  "conseil": "Feu d'artifice du mardi visible depuis le port de Reggio et le détroit.",
+  "source": "Turismo Reggio Calabria (Comune)",
+  "url": "https://turismo.reggiocal.it/",
+  "confiance": "moyenne"
+ }
+]

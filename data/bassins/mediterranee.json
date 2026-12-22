@@ -18,6 +18,7 @@
   "regions": [
     {"nom": "Corse", "texte": "Une île de montagne posée en mer : golfes profonds et roches rouges à l’ouest, côte basse et lagunes à l’est, Bonifacio et les Lavezzi au sud. Les abris s’y choisissent selon le vent du jour.", "zones": ["FR/ile:Corse"]},
     {"nom": "Provence et Côte d’Azur", "texte": "De Marseille à Villefranche : calanques, îles d’Hyères et de Lérins, golfes de Saint-Tropez et de Nice, et une suite de grands ports de plaisance.", "zones": ["FR/region:Provence-Alpes-Côte d’Azur", "MC"]},
+    {"nom": "Occitanie", "texte": "Du golfe d’Aigues-Mortes à Cerbère : plages et ports du golfe du Lion, étang de Thau, puis les anses rocheuses de la Côte Vermeille et leurs zones de bouées.", "zones": ["FR/region:Occitanie"]},
     {"nom": "Espagne méditerranéenne", "texte": "De la Costa Brava à l’Andalousie : tramontane en Catalogne, brises thermiques l’été, posidonie protégée partout, marinas nombreuses.", "zones": ["ES/region:Catalogne", "ES/region:Communauté valencienne", "ES/region:Région de Murcie", "ES/region:Andalousie"]},
     {"nom": "Gibraltar", "texte": "Le rocher de Gibraltar, à l’entrée de la Méditerranée.", "zones": ["GI"]},
     {"nom": "Baléares", "texte": "Majorque, Minorque, Ibiza, Formentera et Cabrera : calas, champs de bouées réglementés et mouillage interdit sur posidonie.", "zones": ["ES/region:Îles Baléares"]},

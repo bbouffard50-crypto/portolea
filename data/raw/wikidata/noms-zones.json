@@ -4067,6 +4067,108 @@
   },
   "wikidata": "Q58268"
  },
+ "HR/region:Comitat de Dubrovnik-Neretva/archipel:Îles Élaphites": {
+  "alias": [
+   "Îles Elafit",
+   "Elephites"
+  ],
+  "libelles": {
+   "de": "Elaphiten",
+   "en": "Elaphiti Islands",
+   "fr": "îles Élaphites",
+   "it": "Isole Elafiti",
+   "nl": "Elafieten",
+   "pl": "Archipelag Elaficki"
+  },
+  "wikidata": "Q1324957"
+ },
+ "HR/region:Comitat de Dubrovnik-Neretva/archipel:Îles Élaphites/ile:Koločep": {
+  "alias": [],
+  "libelles": {
+   "de": "Koločep",
+   "en": "Koločep",
+   "es": "Koločep",
+   "fr": "Koločep",
+   "it": "Calamotta",
+   "nl": "Koločep",
+   "pl": "Koločep"
+  },
+  "wikidata": "Q1323805"
+ },
+ "HR/region:Comitat de Dubrovnik-Neretva/archipel:Îles Élaphites/ile:Lopud": {
+  "alias": [],
+  "libelles": {
+   "de": "Lopud",
+   "en": "Lopud",
+   "es": "Lopud",
+   "fr": "Lopud",
+   "it": "Isola di Mezzo",
+   "nl": "Lopud",
+   "pl": "Lopud"
+  },
+  "wikidata": "Q1124698"
+ },
+ "HR/region:Comitat de Dubrovnik-Neretva/archipel:Îles Élaphites/ile:Šipan": {
+  "alias": [],
+  "libelles": {
+   "de": "Šipan",
+   "en": "Šipan",
+   "es": "Šipan",
+   "fr": "Šipan",
+   "it": "Giuppana",
+   "nl": "Šipan",
+   "pl": "Šipan"
+  },
+  "wikidata": "Q391699"
+ },
+ "HR/region:Comitat de Dubrovnik-Neretva/ile:Korčula": {
+  "alias": [
+   "Corcyra Nigra",
+   "Mint of Corcyra Nigra"
+  ],
+  "libelles": {
+   "de": "Korčula",
+   "en": "Korčula",
+   "es": "Korčula",
+   "fr": "Korčula",
+   "it": "Curzola",
+   "nl": "Korčula",
+   "pl": "Korčula"
+  },
+  "wikidata": "Q13289"
+ },
+ "HR/region:Comitat de Dubrovnik-Neretva/ile:Lastovo": {
+  "alias": [
+   "Île de lastovo"
+  ],
+  "libelles": {
+   "de": "Lastovo",
+   "en": "Lastovo",
+   "es": "Lastovo",
+   "fr": "Lastovo",
+   "it": "Lagosta",
+   "nl": "Lastovo",
+   "pl": "Lastovo"
+  },
+  "wikidata": "Q216878"
+ },
+ "HR/region:Comitat de Dubrovnik-Neretva/ile:Mljet": {
+  "alias": [
+   "Île de Mljet",
+   "Melite",
+   "Melita"
+  ],
+  "libelles": {
+   "de": "Mljet",
+   "en": "Mljet",
+   "es": "Mljet",
+   "fr": "Mljet",
+   "it": "Meleda",
+   "nl": "Mljet",
+   "pl": "Mljet"
+  },
+  "wikidata": "Q211306"
+ },
  "HR/region:Comitat de Primorje-Gorski Kotar": {
   "alias": [
    "Primorsko-goranska županija",
@@ -4082,6 +4184,337 @@
    "pl": "Żupania primorsko-gorska"
   },
   "wikidata": "Q58071"
+ },
+ "HR/region:Comitat de Primorje-Gorski Kotar/ile:Cres": {
+  "alias": [],
+  "libelles": {
+   "de": "Cres",
+   "en": "Cres",
+   "es": "Cres",
+   "fr": "Cres",
+   "it": "Cherso",
+   "nl": "Cres",
+   "pl": "Cres"
+  },
+  "wikidata": "Q13282"
+ },
+ "HR/region:Comitat de Primorje-Gorski Kotar/ile:Ilovik": {
+  "alias": [
+   "Otok Ilovik"
+  ],
+  "libelles": {
+   "de": "Ilovik",
+   "en": "Ilovik",
+   "es": "Ilovik",
+   "fr": "Ilovik",
+   "it": "Asinello",
+   "nl": "Ilovik",
+   "pl": "Ilovik"
+  },
+  "wikidata": "Q995061"
+ },
+ "HR/region:Comitat de Primorje-Gorski Kotar/ile:Krk": {
+  "alias": [
+   "Krk Island"
+  ],
+  "libelles": {
+   "de": "Krk",
+   "en": "Krk",
+   "es": "Krk",
+   "fr": "Krk",
+   "it": "Veglia",
+   "nl": "Krk",
+   "pl": "Krk"
+  },
+  "wikidata": "Q6059"
+ },
+ "HR/region:Comitat de Primorje-Gorski Kotar/ile:Lošinj": {
+  "alias": [
+   "Lötzing"
+  ],
+  "libelles": {
+   "de": "Lošinj",
+   "en": "Lošinj",
+   "es": "Lošinj",
+   "fr": "Lošinj",
+   "it": "Lussino",
+   "nl": "Lošinj",
+   "pl": "Lošinj"
+  },
+  "wikidata": "Q461426"
+ },
+ "HR/region:Comitat de Primorje-Gorski Kotar/ile:Rab": {
+  "alias": [
+   "Otok Rab"
+  ],
+  "libelles": {
+   "de": "Rab",
+   "en": "Rab",
+   "es": "Arbe",
+   "fr": "Rab",
+   "it": "Arbe",
+   "nl": "Rab",
+   "pl": "Rab"
+  },
+  "wikidata": "Q13277"
+ },
+ "HR/region:Comitat de Primorje-Gorski Kotar/ile:Susak": {
+  "alias": [
+   "isola Sansego",
+   "Otok Susak"
+  ],
+  "libelles": {
+   "de": "Susak",
+   "en": "Susak",
+   "es": "Susak",
+   "fr": "Susak",
+   "it": "Sansego",
+   "nl": "Susak",
+   "pl": "Susak"
+  },
+  "wikidata": "Q994174"
+ },
+ "HR/region:Comitat de Primorje-Gorski Kotar/ile:Unije": {
+  "alias": [
+   "Otok Unije"
+  ],
+  "libelles": {
+   "de": "Unije",
+   "en": "Unije",
+   "es": "Unije",
+   "fr": "Unije",
+   "it": "Unie",
+   "nl": "Unije",
+   "pl": "Unije"
+  },
+  "wikidata": "Q599986"
+ },
+ "HR/region:Comitat de Split-Dalmatie/archipel:Îles Pakleni": {
+  "alias": [
+   "Îles Paklinski",
+   "Paklinski Islands",
+   "Pakleni Otoci"
+  ],
+  "libelles": {
+   "de": "Pakleni-Inseln",
+   "en": "Pakleni Islands",
+   "fr": "îles Infernales",
+   "it": "Isole Spalmadori",
+   "nl": "Pakleni Eilanden",
+   "pl": "Wyspy Paklińskie"
+  },
+  "wikidata": "Q1268081"
+ },
+ "HR/region:Comitat de Split-Dalmatie/archipel:Îles Pakleni/ile:Sveti Klement": {
+  "alias": [
+   "Sv. Klement"
+  ],
+  "libelles": {
+   "en": "Sveti Klement",
+   "es": "Sveti Klement",
+   "it": "San Clemente",
+   "nl": "Sveti Klement",
+   "pl": "Sveti Klement"
+  },
+  "wikidata": "Q3242951"
+ },
+ "HR/region:Comitat de Split-Dalmatie/ile:Biševo": {
+  "alias": [],
+  "libelles": {
+   "de": "Biševo",
+   "en": "Biševo",
+   "es": "Biševo",
+   "fr": "Biševo",
+   "it": "Busi",
+   "nl": "Biševo",
+   "pl": "Biševo"
+  },
+  "wikidata": "Q879332"
+ },
+ "HR/region:Comitat de Split-Dalmatie/ile:Brač": {
+  "alias": [
+   "Bratz"
+  ],
+  "libelles": {
+   "de": "Brač",
+   "en": "Brač",
+   "es": "Brač",
+   "fr": "Brač",
+   "it": "Brazza",
+   "nl": "Brač",
+   "pl": "Brač"
+  },
+  "wikidata": "Q922"
+ },
+ "HR/region:Comitat de Split-Dalmatie/ile:Hvar": {
+  "alias": [],
+  "libelles": {
+   "de": "Hvar",
+   "en": "Hvar",
+   "es": "Hvar",
+   "fr": "Hvar",
+   "it": "Lesina",
+   "nl": "Hvar",
+   "pl": "Hvar"
+  },
+  "wikidata": "Q6031"
+ },
+ "HR/region:Comitat de Split-Dalmatie/ile:Vis": {
+  "alias": [
+   "Issa"
+  ],
+  "libelles": {
+   "de": "Vis",
+   "en": "Vis",
+   "es": "Vis",
+   "fr": "Vis",
+   "it": "Lissa",
+   "nl": "Vis",
+   "pl": "Vis"
+  },
+  "wikidata": "Q924442"
+ },
+ "HR/region:Comitat de Split-Dalmatie/ile:Šolta": {
+  "alias": [],
+  "libelles": {
+   "de": "Šolta",
+   "en": "Šolta",
+   "es": "Šolta",
+   "fr": "Šolta",
+   "it": "Solta",
+   "nl": "Šolta",
+   "pl": "Šolta"
+  },
+  "wikidata": "Q392225"
+ },
+ "HR/region:Comitat de Zadar/ile:Dugi Otok": {
+  "alias": [
+   "Long Island"
+  ],
+  "libelles": {
+   "de": "Dugi Otok",
+   "en": "Dugi otok",
+   "es": "Isla Dugi",
+   "fr": "Dugi Otok",
+   "it": "Isola Lunga",
+   "nl": "Dugi otok",
+   "pl": "Dugi Otok"
+  },
+  "wikidata": "Q725802"
+ },
+ "HR/region:Comitat de Zadar/ile:Molat": {
+  "alias": [],
+  "libelles": {
+   "de": "Molat",
+   "en": "Molat",
+   "es": "Molat",
+   "fr": "Molat",
+   "it": "Melada",
+   "pl": "Molat (miejscowość)"
+  },
+  "wikidata": "Q12796986"
+ },
+ "HR/region:Comitat de Zadar/ile:Premuda": {
+  "alias": [
+   "Permud"
+  ],
+  "libelles": {
+   "de": "Premuda",
+   "en": "Premuda",
+   "es": "Premuda",
+   "fr": "Premuda",
+   "it": "Premuda",
+   "nl": "Premuda",
+   "pl": "Premuda"
+  },
+  "wikidata": "Q988673"
+ },
+ "HR/region:Comitat de Zadar/ile:Silba": {
+  "alias": [
+   "Otok Silba"
+  ],
+  "libelles": {
+   "de": "Silba",
+   "en": "Silba",
+   "es": "Silba",
+   "fr": "Silba",
+   "it": "Selve",
+   "nl": "Silba",
+   "pl": "Silba"
+  },
+  "wikidata": "Q13294"
+ },
+ "HR/region:Comitat de Zadar/ile:Ugljan": {
+  "alias": [],
+  "libelles": {
+   "de": "Ugljan",
+   "en": "Ugljan",
+   "es": "Ugljan (Preko)",
+   "fr": "Ugljan",
+   "it": "Ugliano",
+   "nl": "Ugljan",
+   "pl": "Ugljan (wieś)"
+  },
+  "wikidata": "Q478792"
+ },
+ "HR/region:Comitat de Šibenik-Knin/archipel:Kornati": {
+  "alias": [
+   "Kornatsko otočje"
+  ],
+  "libelles": {
+   "de": "Kornaten",
+   "en": "Kornati Archipelago",
+   "es": "Kornati",
+   "fr": "archipel des Kornati",
+   "it": "Isole Incoronate",
+   "nl": "Kornaten",
+   "pl": "Kornati"
+  },
+  "wikidata": "Q756987"
+ },
+ "HR/region:Comitat de Šibenik-Knin/archipel:Kornati/ile:Kornat": {
+  "alias": [
+   "Veliki Kornat"
+  ],
+  "libelles": {
+   "de": "Kornat",
+   "en": "Kornat",
+   "es": "Kornat",
+   "fr": "Kornat",
+   "it": "Incoronata",
+   "nl": "Kornat",
+   "pl": "Kornat"
+  },
+  "wikidata": "Q1419113"
+ },
+ "HR/region:Comitat de Šibenik-Knin/ile:Murter": {
+  "alias": [
+   "Île de Murter",
+   "Mortero"
+  ],
+  "libelles": {
+   "de": "Murter",
+   "en": "Murter",
+   "es": "Murter",
+   "fr": "Murter",
+   "it": "Morter",
+   "nl": "Murter",
+   "pl": "Murter"
+  },
+  "wikidata": "Q928983"
+ },
+ "HR/region:Comitat de Šibenik-Knin/ile:Žirje": {
+  "alias": [],
+  "libelles": {
+   "de": "Žirje",
+   "en": "Žirje",
+   "es": "Žirje",
+   "fr": "Žirje",
+   "it": "Zuri",
+   "nl": "Žirje",
+   "pl": "Žirje"
+  },
+  "wikidata": "Q388024"
  },
  "HT": {
   "alias": [

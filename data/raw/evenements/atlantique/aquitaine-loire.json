@@ -1,0 +1,800 @@
+[
+ {
+  "nom": "Francofolies de La Rochelle",
+  "genre": "festival",
+  "zone": "FR/region:Nouvelle-Aquitaine",
+  "lieux": [
+   "atlantique-guides/nouvelle-aquitaine/Vieux-Port de La Rochelle",
+   "atlantique-guides/nouvelle-aquitaine/Port des Minimes",
+   "atlantique-guides/nouvelle-aquitaine/Port du Plomb",
+   "atlantique-guides/nouvelle-aquitaine/Port de Châtelaillon-Plage",
+   "atlantique-guides/nouvelle-aquitaine/Port de La Flotte",
+   "atlantique-guides/nouvelle-aquitaine/Port de l'île d'Aix",
+   "atlantique-guides/nouvelle-aquitaine/Port de Saint-Martin-de-Ré",
+   "atlantique-guides/nouvelle-aquitaine/Fouras – Port Nord"
+  ],
+  "ville": "La Rochelle",
+  "lat": 46.1565,
+  "lon": -1.1545,
+  "mois": [
+   7
+  ],
+  "quand": "mi-juillet, cinq jours",
+  "prochaine": "2027-07-10/2027-07-14",
+  "texte": "Cinq jours de concerts de chanson et de musiques actuelles francophones autour du Vieux-Port : grande scène sur l'esplanade Saint-Jean-d'Acre, face aux tours, et scènes plus petites dans la ville.",
+  "conseil": "Le Vieux-Port et les Minimes sont pleins cette semaine et la ville est bondée le soir : réserver sa place plusieurs semaines à l'avance.",
+  "source": "Francofolies de La Rochelle",
+  "url": "https://www.francofolies.fr/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Grand Pavois La Rochelle",
+  "genre": "festival",
+  "zone": "FR/region:Nouvelle-Aquitaine",
+  "lieux": [
+   "atlantique-guides/nouvelle-aquitaine/Port des Minimes",
+   "atlantique-guides/nouvelle-aquitaine/Vieux-Port de La Rochelle",
+   "atlantique-guides/nouvelle-aquitaine/Port du Plomb",
+   "atlantique-guides/nouvelle-aquitaine/Port de Châtelaillon-Plage",
+   "atlantique-guides/nouvelle-aquitaine/Port de La Flotte",
+   "atlantique-guides/nouvelle-aquitaine/Port de l'île d'Aix",
+   "atlantique-guides/nouvelle-aquitaine/Port de Saint-Martin-de-Ré",
+   "atlantique-guides/nouvelle-aquitaine/Fouras – Port Nord"
+  ],
+  "ville": "La Rochelle",
+  "lat": 46.1455,
+  "lon": -1.166,
+  "mois": [
+   9,
+   10
+  ],
+  "quand": "fin septembre – début octobre, six jours",
+  "prochaine": "2027-09-21/2027-09-26",
+  "texte": "Salon nautique à flot au port des Minimes : plusieurs centaines de bateaux à l'eau et à terre, essais en mer, stands d'équipement et d'électronique, quelque 60 000 visiteurs sur la semaine.",
+  "conseil": "Une partie des pontons des Minimes est réquisitionnée pour les exposants et les places visiteurs sont rares : annoncer son arrivée au port à l'avance ou viser le Vieux-Port.",
+  "source": "Grand Pavois Organisation",
+  "url": "https://www.grand-pavois.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fête du port de pêche de La Rochelle",
+  "genre": "gastronomie",
+  "zone": "FR/region:Nouvelle-Aquitaine",
+  "lieux": [
+   "atlantique-guides/nouvelle-aquitaine/Port des Minimes",
+   "atlantique-guides/nouvelle-aquitaine/Vieux-Port de La Rochelle",
+   "atlantique-guides/nouvelle-aquitaine/Port du Plomb",
+   "atlantique-guides/nouvelle-aquitaine/Port de La Flotte",
+   "atlantique-guides/nouvelle-aquitaine/Port de Châtelaillon-Plage",
+   "atlantique-guides/nouvelle-aquitaine/Port de Saint-Martin-de-Ré",
+   "atlantique-guides/nouvelle-aquitaine/Port de l'île d'Aix",
+   "atlantique-guides/nouvelle-aquitaine/Port de Saint-Denis-d'Oléron"
+  ],
+  "ville": "La Rochelle",
+  "lat": 46.1507,
+  "lon": -1.2047,
+  "mois": [
+   6
+  ],
+  "quand": "un samedi de début juin, de midi à 17 h",
+  "prochaine": "",
+  "texte": "Journée portes ouvertes du port de pêche de Chef de Baie : visite de la criée et des chalutiers, démonstrations de matelotage, vente de poisson frais, grand buffet de produits de la mer et concerts sur le terre-plein.",
+  "conseil": "",
+  "source": "Ville de La Rochelle",
+  "url": "https://www.festivalenfrance.com/festival/fete-du-port-de-peche",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Un violon sur le sable",
+  "genre": "festival",
+  "zone": "FR/region:Nouvelle-Aquitaine",
+  "lieux": [
+   "atlantique-guides/nouvelle-aquitaine/Port de Royan",
+   "atlantique-guides/nouvelle-aquitaine/Port de Saint-Georges-de-Didonne",
+   "atlantique-guides/nouvelle-aquitaine/Port-Médoc",
+   "atlantique-guides/nouvelle-aquitaine/Port de Meschers-sur-Gironde",
+   "atlantique-guides/nouvelle-aquitaine/Port de Mornac-sur-Seudre",
+   "atlantique-guides/nouvelle-aquitaine/Port de Talmont-sur-Gironde",
+   "atlantique-guides/nouvelle-aquitaine/Port de La Palmyre"
+  ],
+  "ville": "Royan",
+  "lat": 45.6195,
+  "lon": -1.018,
+  "mois": [
+   7
+  ],
+  "quand": "dernière décade de juillet, trois soirées de concert sur une dizaine de jours",
+  "prochaine": "2027-07-23/2027-07-31",
+  "texte": "Concerts symphoniques et lyriques gratuits donnés le soir sur la plage de la Grande Conche, à Royan, devant un public installé sur le sable face à la mer; la scène accueille orchestre, solistes et invités de variété.",
+  "conseil": "",
+  "source": "Un violon sur le sable",
+  "url": "https://www.violonsurlesable.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Marathon du Médoc",
+  "genre": "culture",
+  "zone": "FR/region:Nouvelle-Aquitaine",
+  "lieux": [
+   "atlantique-guides/nouvelle-aquitaine/Pauillac",
+   "atlantique-guides/nouvelle-aquitaine/Blaye"
+  ],
+  "ville": "Pauillac",
+  "lat": 45.199,
+  "lon": -0.744,
+  "mois": [
+   9
+  ],
+  "quand": "premier samedi de septembre",
+  "prochaine": "2027-09-04/2027-09-04",
+  "texte": "Marathon déguisé qui part et arrive sur les quais de Pauillac et traverse les châteaux du Médoc, avec ravitaillements et dégustations dans les propriétés, village d'exposants et animations la veille et le lendemain.",
+  "conseil": "Pauillac est saturé ce week-end-là (coureurs et accompagnants) : réserver tôt sa place au port.",
+  "source": "Marathon du Médoc",
+  "url": "https://www.marathondumedoc.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Bordeaux Fête le Vin – Tall Ships Races",
+  "genre": "festival",
+  "zone": "FR/region:Nouvelle-Aquitaine",
+  "lieux": [
+   "atlantique-guides/nouvelle-aquitaine/Bordeaux – quais",
+   "atlantique-guides/nouvelle-aquitaine/Bordeaux – Bassins à flot"
+  ],
+  "ville": "Bordeaux",
+  "lat": 44.842,
+  "lon": -0.57,
+  "mois": [
+   7
+  ],
+  "quand": "début juillet, cinq jours",
+  "prochaine": "2027-07-07/2027-07-11",
+  "texte": "Fête des vins de Bordeaux sur les quais de la Garonne : pavillons de dégustation des appellations, concerts et feux d'artifice; l'escale bordelaise des Tall Ships Races amarre une quarantaine de grands voiliers venus de 14 pays le long des quais.",
+  "conseil": "Les quais sont occupés par les grands voiliers et le trafic sur la Garonne est encadré : se renseigner auprès du port avant de remonter jusqu'à Bordeaux.",
+  "source": "Bordeaux Fête le Vin (Office de tourisme de Bordeaux)",
+  "url": "https://www.bordeaux-fete-le-vin.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fêtes de Bayonne",
+  "genre": "festival",
+  "zone": "FR/region:Nouvelle-Aquitaine",
+  "lieux": [
+   "atlantique-guides/osm-fr/Port Bayonne Anglet",
+   "atlantique-guides/nouvelle-aquitaine/Anglet",
+   "atlantique-guides/nouvelle-aquitaine/Capbreton"
+  ],
+  "ville": "Bayonne",
+  "lat": 43.4929,
+  "lon": -1.4748,
+  "mois": [
+   7
+  ],
+  "quand": "cinq jours dans la seconde quinzaine de juillet",
+  "prochaine": "2027-07-15/2027-07-19",
+  "texte": "Cinq jours et nuits de fête en blanc et rouge dans les rues de Bayonne : cérémonie d'ouverture depuis la mairie, corso, courses d'aviron sur la Nive, parties de pelote, bandas, défilés de géants et bals jusqu'au petit matin.",
+  "conseil": "Le port d'Anglet affiche complet et les bus vers Bayonne sont pris d'assaut : réserver sa place et prévoir la navette ou le vélo.",
+  "source": "Ville de Bayonne",
+  "url": "https://www.fetes.bayonne.fr/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fêtes patronales de la Saint-Jean",
+  "genre": "fete_patronale",
+  "zone": "FR/region:Nouvelle-Aquitaine",
+  "lieux": [
+   "atlantique-guides/nouvelle-aquitaine/Saint-Jean-de-Luz – port de pêche",
+   "atlantique-guides/nouvelle-aquitaine/Ciboure – Larraldenia",
+   "atlantique-guides/osm-fr/La Nivelle - Port",
+   "atlantique-guides/nouvelle-aquitaine/Baie de Saint-Jean-de-Luz",
+   "atlantique-guides/nouvelle-aquitaine/Hendaye"
+  ],
+  "ville": "Saint-Jean-de-Luz",
+  "lat": 43.3886,
+  "lon": -1.6625,
+  "mois": [
+   6
+  ],
+  "quand": "autour du 24 juin, du jeudi au dimanche",
+  "prochaine": "2027-06-24/2027-06-27",
+  "texte": "Fête patronale de Saint-Jean-de-Luz autour de la place Louis-XIV et du port : feu de la Saint-Jean, tamborradas, parties de pelote, fanfares, danses basques, toro de fuego et feu d'artifice sur la baie.",
+  "conseil": "Le feu d'artifice se voit depuis le mouillage de la baie ; le port de Ciboure et la baie sont très fréquentés ce week-end.",
+  "source": "Office de tourisme de Saint-Jean-de-Luz",
+  "url": "https://www.saint-jean-de-luz.com/sit/fetes-patronales-de-la-saint-jean-2/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fête du thon",
+  "genre": "gastronomie",
+  "zone": "FR/region:Nouvelle-Aquitaine",
+  "lieux": [
+   "atlantique-guides/nouvelle-aquitaine/Saint-Jean-de-Luz – port de pêche",
+   "atlantique-guides/nouvelle-aquitaine/Ciboure – Larraldenia",
+   "atlantique-guides/osm-fr/La Nivelle - Port",
+   "atlantique-guides/nouvelle-aquitaine/Baie de Saint-Jean-de-Luz",
+   "atlantique-guides/nouvelle-aquitaine/Hendaye"
+  ],
+  "ville": "Saint-Jean-de-Luz",
+  "lat": 43.387,
+  "lon": -1.665,
+  "mois": [
+   7
+  ],
+  "quand": "un samedi de juillet, de midi à tard dans la nuit",
+  "prochaine": "2027-07-24/2027-07-24",
+  "texte": "Fête du port thonier de Saint-Jean-de-Luz et Ciboure, vieille de plus d'un demi-siècle : les associations locales cuisinent le thon à la plancha et la piperade sur les places Foch et Louis-XIV et sur les quais, avec bandas et concerts.",
+  "conseil": "",
+  "source": "Office de tourisme de Saint-Jean-de-Luz",
+  "url": "https://www.saint-jean-de-luz.com/agenda/les-grands-evenements/fete-du-thon/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fêtes de la Bixintxo",
+  "genre": "fete_patronale",
+  "zone": "FR/region:Nouvelle-Aquitaine",
+  "lieux": [
+   "atlantique-guides/nouvelle-aquitaine/Hendaye",
+   "atlantique-guides/nouvelle-aquitaine/Baie de Saint-Jean-de-Luz",
+   "atlantique-guides/nouvelle-aquitaine/Ciboure – Larraldenia",
+   "atlantique-guides/nouvelle-aquitaine/Saint-Jean-de-Luz – port de pêche",
+   "atlantique-guides/osm-fr/La Nivelle - Port"
+  ],
+  "ville": "Hendaye",
+  "lat": 43.358,
+  "lon": -1.776,
+  "mois": [
+   1
+  ],
+  "quand": "mi-janvier, autour de la Saint-Vincent (22 janvier), une dizaine de jours",
+  "prochaine": "2027-01-15/2027-01-16",
+  "texte": "Fête patronale d'Hendaye en l'honneur de saint Vincent : ouverture avec le défilé du corsaire Pellot et de Neskatxa, tamborrada en costume, tournoi de mus, concours d'omelette pour les enfants et bals dans la ville.",
+  "conseil": "",
+  "source": "Ville d'Hendaye",
+  "url": "https://www.hendaye.fr/fr/evenements/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fêtes de la mer d'Arcachon",
+  "genre": "festival",
+  "zone": "FR/region:Nouvelle-Aquitaine",
+  "lieux": [
+   "atlantique-guides/nouvelle-aquitaine/Arcachon",
+   "atlantique-guides/nouvelle-aquitaine/La Teste-de-Buch",
+   "atlantique-guides/nouvelle-aquitaine/Île aux Oiseaux",
+   "atlantique-guides/nouvelle-aquitaine/Cap Ferret – Bélisaire",
+   "atlantique-guides/nouvelle-aquitaine/La Vigne",
+   "atlantique-guides/nouvelle-aquitaine/Banc d'Arguin"
+  ],
+  "ville": "Arcachon",
+  "lat": 44.661,
+  "lon": -1.166,
+  "mois": [
+   8
+  ],
+  "quand": "14 et 15 août",
+  "prochaine": "",
+  "texte": "Deux jours de fête sur le front de mer d'Arcachon : messe et procession aux flambeaux au Moulleau la veille, messe en plein air place Thiers, pique-nique géant sur la plage, défilé nautique dans le bassin et feu d'artifice tiré sur le front de mer le 15 août au soir.",
+  "conseil": "Le feu d'artifice se voit depuis le plan d'eau devant la ville ; le port et le mouillage d'Arcachon sont pleins le 15 août, arriver la veille au plus tard.",
+  "source": "Office de tourisme d'Arcachon",
+  "url": "https://www.arcachon.com/en/tourism/activities/culture-and-events/the-great-events/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fête du patron de la ville (Arcachon Day)",
+  "genre": "fete_patronale",
+  "zone": "FR/region:Nouvelle-Aquitaine",
+  "lieux": [
+   "atlantique-guides/nouvelle-aquitaine/Arcachon",
+   "atlantique-guides/nouvelle-aquitaine/La Teste-de-Buch",
+   "atlantique-guides/nouvelle-aquitaine/Île aux Oiseaux",
+   "atlantique-guides/nouvelle-aquitaine/Cap Ferret – Bélisaire",
+   "atlantique-guides/nouvelle-aquitaine/La Vigne",
+   "atlantique-guides/nouvelle-aquitaine/Banc d'Arguin"
+  ],
+  "ville": "Arcachon",
+  "lat": 44.659,
+  "lon": -1.168,
+  "mois": [
+   3
+  ],
+  "quand": "25 mars",
+  "prochaine": "",
+  "texte": "Fête du saint patron d'Arcachon le jour de l'Annonciation : messe à la basilique Notre-Dame, procession jusqu'à la Croix de la Mer sur le front de mer, puis bénédiction de la mer et des bateaux.",
+  "conseil": "",
+  "source": "Office de tourisme d'Arcachon",
+  "url": "https://www.arcachon.com/en/tourism/activities/culture-and-events/the-great-events/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fête de la mer au Canon",
+  "genre": "festival",
+  "zone": "FR/region:Nouvelle-Aquitaine",
+  "lieux": [
+   "atlantique-guides/nouvelle-aquitaine/La Vigne",
+   "atlantique-guides/nouvelle-aquitaine/Île aux Oiseaux",
+   "atlantique-guides/nouvelle-aquitaine/Cap Ferret – Bélisaire",
+   "atlantique-guides/nouvelle-aquitaine/Arcachon",
+   "atlantique-guides/nouvelle-aquitaine/La Teste-de-Buch",
+   "atlantique-guides/nouvelle-aquitaine/Banc d'Arguin"
+  ],
+  "ville": "Lège-Cap Ferret",
+  "lat": 44.6975,
+  "lon": -1.2255,
+  "mois": [
+   8
+  ],
+  "quand": "le week-end du 15 août, trois jours",
+  "prochaine": "",
+  "texte": "Fête du village ostréicole du Canon, sur la presqu'île du Cap Ferret : exposition de la SNSM, messe en plein air, défilé nautique dans le bassin le 15 août, régate de voiles traditionnelles le dimanche, bandas, concerts et bals le soir place Ubeda.",
+  "conseil": "Les mouillages entre Le Canon et Bélisaire sont très fréquentés ce week-end ; la régate du dimanche après-midi occupe le plan d'eau devant le village.",
+  "source": "Office de tourisme de Lège-Cap Ferret",
+  "url": "https://www.lege-capferret.com/tempsfort/fete-de-la-mer/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Printemps des vins de Blaye",
+  "genre": "gastronomie",
+  "zone": "FR/region:Nouvelle-Aquitaine",
+  "lieux": [
+   "atlantique-guides/nouvelle-aquitaine/Blaye",
+   "atlantique-guides/nouvelle-aquitaine/Pauillac"
+  ],
+  "ville": "Blaye",
+  "lat": 45.127,
+  "lon": -0.665,
+  "mois": [
+   4
+  ],
+  "quand": "un week-end de début avril",
+  "prochaine": "2027-04-10/2027-04-11",
+  "texte": "Salon de dégustation des vignerons de l'appellation Blaye Côtes de Bordeaux dans la citadelle Vauban, qui domine l'estuaire juste au-dessus du port; un festival électro occupe la citadelle le samedi soir.",
+  "conseil": "",
+  "source": "Syndicat viticole Blaye Côtes de Bordeaux",
+  "url": "https://www.vin-blaye.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fête du port de Meschers",
+  "genre": "festival",
+  "zone": "FR/region:Nouvelle-Aquitaine",
+  "lieux": [
+   "atlantique-guides/nouvelle-aquitaine/Port de Meschers-sur-Gironde",
+   "atlantique-guides/nouvelle-aquitaine/Port de Talmont-sur-Gironde",
+   "atlantique-guides/nouvelle-aquitaine/Port de Saint-Georges-de-Didonne",
+   "atlantique-guides/nouvelle-aquitaine/Port-Médoc",
+   "atlantique-guides/nouvelle-aquitaine/Port de Royan",
+   "atlantique-guides/nouvelle-aquitaine/Port de Mortagne-sur-Gironde",
+   "atlantique-guides/nouvelle-aquitaine/Port de Mornac-sur-Seudre"
+  ],
+  "ville": "Meschers-sur-Gironde",
+  "lat": 45.556,
+  "lon": -0.944,
+  "mois": [
+   8
+  ],
+  "quand": "un dimanche de début août",
+  "prochaine": "",
+  "texte": "Journée de fête sur le port de plaisance de Meschers, au pied des falaises de l'estuaire : animations nautiques, stands des associations du port, restauration et musique sur les quais.",
+  "conseil": "",
+  "source": "Office de tourisme Destination Royan Atlantique",
+  "url": "https://www.royanatlantique.fr/en/agenda/fete-du-port-meschers-sur-gironde/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Fête de la mer de Saint-Martin-de-Ré",
+  "genre": "festival",
+  "zone": "FR/region:Nouvelle-Aquitaine/ile:Île de Ré",
+  "lieux": [
+   "atlantique-guides/nouvelle-aquitaine/Port de Saint-Martin-de-Ré",
+   "atlantique-guides/nouvelle-aquitaine/Port de La Flotte",
+   "atlantique-guides/nouvelle-aquitaine/Port de Loix",
+   "atlantique-guides/nouvelle-aquitaine/Mouillage du Fier d'Ars",
+   "atlantique-guides/nouvelle-aquitaine/Port d'Ars-en-Ré",
+   "atlantique-guides/nouvelle-aquitaine/Port du Plomb",
+   "atlantique-guides/pays-de-la-loire/Port de La Faute-sur-Mer",
+   "atlantique-guides/pays-de-la-loire/Port de L'Aiguillon-sur-Mer"
+  ],
+  "ville": "Saint-Martin-de-Ré",
+  "lat": 46.206,
+  "lon": -1.366,
+  "mois": [
+   8
+  ],
+  "quand": "15 août, toute la journée et en soirée",
+  "prochaine": "",
+  "texte": "Journée de fête sur le quai des Torpilleurs, dans le port de Saint-Martin : baptêmes de plongée, démonstration d'hélitreuillage avec la SNSM, concerts, bal et feu d'artifice tiré sur le port en fin de soirée.",
+  "conseil": "Le port de Saint-Martin affiche complet au 15 août ; le feu d'artifice se voit depuis l'avant-port et le mouillage devant la citadelle.",
+  "source": "Office de tourisme Destination Île de Ré",
+  "url": "https://www.iledere.com/en/organizing-activities-and-leisure/events/sea-festival-fireworks-saint-martin-de-re-en-3589844/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Fête du Coquillage",
+  "genre": "gastronomie",
+  "zone": "FR/region:Nouvelle-Aquitaine/ile:Île de Ré",
+  "lieux": [
+   "atlantique-guides/nouvelle-aquitaine/Port de Saint-Martin-de-Ré",
+   "atlantique-guides/nouvelle-aquitaine/Port de La Flotte",
+   "atlantique-guides/nouvelle-aquitaine/Port de Loix",
+   "atlantique-guides/nouvelle-aquitaine/Mouillage du Fier d'Ars",
+   "atlantique-guides/nouvelle-aquitaine/Port d'Ars-en-Ré",
+   "atlantique-guides/nouvelle-aquitaine/Port du Plomb",
+   "atlantique-guides/pays-de-la-loire/Port de La Faute-sur-Mer",
+   "atlantique-guides/pays-de-la-loire/Port de L'Aiguillon-sur-Mer"
+  ],
+  "ville": "Saint-Martin-de-Ré",
+  "lat": 46.2062,
+  "lon": -1.3672,
+  "mois": [
+   9
+  ],
+  "quand": "dernier samedi de septembre, de midi à 23 h",
+  "prochaine": "",
+  "texte": "Grande dégustation de coquillages de l'île organisée par le Cercle nautique martinais sur le port de Saint-Martin : huîtres, moules, coques, vanets et palourdes, batucada et fanfare dans les rues, tombola et bal le soir.",
+  "conseil": "",
+  "source": "Cercle Nautique Martinais",
+  "url": "https://www.cnm17.fr/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fête du port et de la sardine d'Ars-en-Ré",
+  "genre": "gastronomie",
+  "zone": "FR/region:Nouvelle-Aquitaine/ile:Île de Ré",
+  "lieux": [
+   "atlantique-guides/nouvelle-aquitaine/Port d'Ars-en-Ré",
+   "atlantique-guides/nouvelle-aquitaine/Mouillage du Fier d'Ars",
+   "atlantique-guides/nouvelle-aquitaine/Port de Loix",
+   "atlantique-guides/nouvelle-aquitaine/Port de Saint-Martin-de-Ré",
+   "atlantique-guides/nouvelle-aquitaine/Port de La Flotte"
+  ],
+  "ville": "Ars-en-Ré",
+  "lat": 46.213,
+  "lon": -1.505,
+  "mois": [
+   6
+  ],
+  "quand": "un week-end de mi-juin, deux jours",
+  "prochaine": "",
+  "texte": "Deux jours de fête à la base nautique et sur le port d'Ars, au fond du Fier : sardines grillées, animations nautiques, musique et stands des associations du village.",
+  "conseil": "",
+  "source": "Office de tourisme Destination Île de Ré",
+  "url": "https://www.iledere.com/en/organizing-activities-and-leisure/events-calendar/port-and-sardine-festival-ars-en-re-en-6203767",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Fête de l'huître et du Pineau",
+  "genre": "gastronomie",
+  "zone": "FR/region:Nouvelle-Aquitaine/ile:Île d'Oléron",
+  "lieux": [
+   "atlantique-guides/nouvelle-aquitaine/Port du Château-d'Oléron",
+   "atlantique-guides/nouvelle-aquitaine/Port du Chapus",
+   "atlantique-guides/nouvelle-aquitaine/Port de Marennes",
+   "atlantique-guides/nouvelle-aquitaine/Port de Boyardville",
+   "atlantique-guides/nouvelle-aquitaine/Port de la Cotinière",
+   "atlantique-guides/nouvelle-aquitaine/Fouras – Port Sud",
+   "atlantique-guides/nouvelle-aquitaine/Port de La Tremblade",
+   "atlantique-guides/nouvelle-aquitaine/Port de l'île d'Aix"
+  ],
+  "ville": "Le Château-d'Oléron",
+  "lat": 45.8835,
+  "lon": -1.1935,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "un dimanche soir de mi-juillet et un dimanche soir de mi-août, de 17 h à minuit",
+  "prochaine": "",
+  "texte": "Soirées de dégustation sur le port ostréicole du Château-d'Oléron, entre les cabanes de couleur : huîtres, moules et pineau des Charentes servis par l'association Le Château en fête, orchestre, bal et feu d'artifice en clôture.",
+  "conseil": "Le feu d'artifice de clôture est tiré au-dessus du port, visible depuis le chenal et le mouillage d'attente.",
+  "source": "Le Château en fête (via Festivals en France)",
+  "url": "https://www.festivalenfrance.com/festival/fete-de-lhuitre-et-du-pineau",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Les Escales de Saint-Nazaire",
+  "genre": "festival",
+  "zone": "FR/region:Pays de la Loire",
+  "lieux": [
+   "atlantique-guides/pays-de-la-loire/Saint-Nazaire",
+   "atlantique-guides/pays-de-la-loire/Port de Comberge",
+   "atlantique-guides/pays-de-la-loire/Pornichet",
+   "atlantique-guides/pays-de-la-loire/Port de la Gravette",
+   "atlantique-guides/pays-de-la-loire/Port de la Pointe Saint-Gildas",
+   "atlantique-guides/pays-de-la-loire/La Baule - Le Pouliguen"
+  ],
+  "ville": "Saint-Nazaire",
+  "lat": 47.272,
+  "lon": -2.201,
+  "mois": [
+   7
+  ],
+  "quand": "quatrième week-end de juillet, quatre jours",
+  "prochaine": "2027-07-22/2027-07-25",
+  "texte": "Festival de musiques du monde et de musiques actuelles installé sur l'île du Petit-Maroc, entre le bassin et l'estuaire de la Loire : plusieurs scènes dont la scène du port, nuits électro au Life dans la base sous-marine et grande journée de clôture le dimanche.",
+  "conseil": "Le site du festival jouxte le bassin de plaisance : concerts audibles depuis les pontons, mais accès au port par l'écluse encadré et places rares ce week-end-là.",
+  "source": "Festival Les Escales",
+  "url": "https://www.festival-les-escales.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fête de la mer de Pornic",
+  "genre": "fete_patronale",
+  "zone": "FR/region:Pays de la Loire",
+  "lieux": [
+   "atlantique-guides/pays-de-la-loire/Vieux-Port de Pornic",
+   "atlantique-guides/pays-de-la-loire/Port de la Noëveillard",
+   "atlantique-guides/pays-de-la-loire/Port de Comberge",
+   "atlantique-guides/pays-de-la-loire/Port de la Gravette",
+   "atlantique-guides/pays-de-la-loire/Port de la Pointe Saint-Gildas",
+   "atlantique-guides/pays-de-la-loire/Mouillages du Bois de la Chaise",
+   "atlantique-guides/pays-de-la-loire/Port de Noirmoutier-en-l'Île",
+   "atlantique-guides/pays-de-la-loire/Port de l'Herbaudière"
+  ],
+  "ville": "Pornic",
+  "lat": 47.115,
+  "lon": -2.103,
+  "mois": [
+   8
+  ],
+  "quand": "un dimanche de début août",
+  "prochaine": "",
+  "texte": "Fête des pêcheurs de Pornic organisée par l'association Pornic Port de pêche tradition sur le Vieux-Port et l'esplanade de la Ria : messe traditionnelle le matin, balades en mer, animations pour les familles et concert gratuit le soir.",
+  "conseil": "",
+  "source": "Office de tourisme de Pornic",
+  "url": "https://www.pornic.com/fete-de-la-mer-pornic.html",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fête de la sardine de La Turballe",
+  "genre": "gastronomie",
+  "zone": "FR/region:Pays de la Loire",
+  "lieux": [
+   "atlantique-guides/pays-de-la-loire/La Turballe",
+   "atlantique-guides/pays-de-la-loire/Piriac-sur-Mer",
+   "atlantique-guides/pays-de-la-loire/Le Croisic",
+   "atlantique-guides/osm-fr/Port de Lanséria",
+   "atlantique-guides/pays-de-la-loire/Toul-Ru",
+   "atlantique-guides/pays-de-la-loire/Mesquer",
+   "atlantique-guides/pays-de-la-loire/La Baule - Le Pouliguen",
+   "atlantique-guides/pays-de-la-loire/Pornichet"
+  ],
+  "ville": "La Turballe",
+  "lat": 47.347,
+  "lon": -2.511,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "un samedi de mi-juillet et un samedi de début août, midi et soir",
+  "prochaine": "",
+  "texte": "Sardines grillées servies midi et soir sur le terre-plein de la criée de La Turballe, premier port sardinier de la côte : repas en plein air organisé par le club de football du village, dans une ambiance musicale.",
+  "conseil": "",
+  "source": "Office de tourisme La Baule – Presqu'île de Guérande",
+  "url": "https://www.labaule-guerande.com/en/offers/fete-de-la-sardine-la-turballe-en-6419765/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Fête de la mer du Croisic",
+  "genre": "fete_patronale",
+  "zone": "FR/region:Pays de la Loire",
+  "lieux": [
+   "atlantique-guides/pays-de-la-loire/Le Croisic",
+   "atlantique-guides/pays-de-la-loire/La Turballe",
+   "atlantique-guides/pays-de-la-loire/La Baule - Le Pouliguen",
+   "atlantique-guides/pays-de-la-loire/Piriac-sur-Mer",
+   "atlantique-guides/osm-fr/Port de Lanséria",
+   "atlantique-guides/pays-de-la-loire/Pornichet",
+   "atlantique-guides/pays-de-la-loire/Toul-Ru",
+   "atlantique-guides/pays-de-la-loire/Mesquer"
+  ],
+  "ville": "Le Croisic",
+  "lat": 47.2935,
+  "lon": -2.51,
+  "mois": [
+   8
+  ],
+  "quand": "15 août, à partir du matin, feu d'artifice le soir",
+  "prochaine": "",
+  "texte": "Fête des gens de mer du Croisic le jour de l'Assomption : cérémonie d'hommage aux marins disparus sur le port, orchestre sur les quais dans l'après-midi et feu d'artifice tiré sur le port le soir.",
+  "conseil": "Le feu d'artifice se voit depuis le port et le mouillage du Traict ; le port du Croisic est plein au 15 août.",
+  "source": "Office de tourisme du Croisic",
+  "url": "https://www.tourisme-lecroisic.fr/en/évènement/fete-de-la-mer-a-partir-de-10h/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Vendée Globe",
+  "genre": "course_au_large",
+  "zone": "FR/region:Pays de la Loire",
+  "lieux": [
+   "atlantique-guides/pays-de-la-loire/Port Olona",
+   "atlantique-guides/pays-de-la-loire/Port Bourgenay"
+  ],
+  "ville": "Les Sables-d'Olonne",
+  "lat": 46.497,
+  "lon": -1.793,
+  "mois": [
+   10,
+   11
+  ],
+  "quand": "départ début novembre tous les quatre ans, village ouvert trois semaines avant",
+  "prochaine": "2028-11-12/2028-11-12",
+  "texte": "Tour du monde en solitaire, sans escale et sans assistance : une quarantaine d'IMOCA amarrés à Port Olona pendant trois semaines de village, puis sortie du chenal des Sables devant des centaines de milliers de spectateurs le jour du départ.",
+  "conseil": "Port Olona est réservé aux IMOCA et au village pendant un mois, les places visiteurs sont supprimées ou déplacées ; le chenal et une zone au large sont fermés à la plaisance le jour du départ.",
+  "source": "SAEM Vendée (Vendée Globe)",
+  "url": "https://www.vendeeglobe.org/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Vendée Va'a",
+  "genre": "regate",
+  "zone": "FR/region:Pays de la Loire",
+  "lieux": [
+   "atlantique-guides/pays-de-la-loire/Port Olona",
+   "atlantique-guides/pays-de-la-loire/Port Bourgenay"
+  ],
+  "ville": "Les Sables-d'Olonne",
+  "lat": 46.496,
+  "lon": -1.79,
+  "mois": [
+   5
+  ],
+  "quand": "début mai, cinq jours",
+  "prochaine": "2027-05-05/2027-05-09",
+  "texte": "Course de pirogues polynésiennes à six rameurs : plus de 250 rameurs venus de Polynésie, d'Europe et d'ailleurs s'affrontent sur plusieurs étapes au large des Sables-d'Olonne, avec village polynésien et spectacles de danse sur le port.",
+  "conseil": "",
+  "source": "Vendée Va'a",
+  "url": "https://www.vendeevaa.com/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Mini Atlantique (ex Les Sables – Les Açores – Les Sables)",
+  "genre": "course_au_large",
+  "zone": "FR/region:Pays de la Loire",
+  "lieux": [
+   "atlantique-guides/pays-de-la-loire/Port Olona",
+   "atlantique-guides/pays-de-la-loire/Port Bourgenay"
+  ],
+  "ville": "Les Sables-d'Olonne",
+  "lat": 46.497,
+  "lon": -1.793,
+  "mois": [
+   7,
+   8
+  ],
+  "quand": "départ fin juillet les années paires, retour des Açores en août",
+  "prochaine": "",
+  "texte": "Course en double étape pour Mini 6.50 entre Les Sables-d'Olonne et Horta, aux Açores, et retour : une soixantaine de voiliers de 6,50 m rassemblés à Port Olona une semaine avant le départ, répétition générale de la Mini Transat.",
+  "conseil": "",
+  "source": "Les Sables d'Olonne Vendée Course au Large (via Figaro Nautisme)",
+  "url": "https://figaronautisme.meteoconsult.fr/actus-nautisme-courses/2026-06-24/89768-la-sas-devient-la-mini-atlantique-sans-perdre-son-ame",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Printemps de la sardine",
+  "genre": "gastronomie",
+  "zone": "FR/region:Pays de la Loire",
+  "lieux": [
+   "atlantique-guides/pays-de-la-loire/Port La Vie"
+  ],
+  "ville": "Saint-Gilles-Croix-de-Vie",
+  "lat": 46.696,
+  "lon": -1.94,
+  "mois": [
+   4,
+   5
+  ],
+  "quand": "fin avril – début mai, temps fort un samedi sur le port de pêche",
+  "prochaine": "2027-04-17/2027-04-25",
+  "texte": "Ouverture de la saison de la sardine à Saint-Gilles-Croix-de-Vie : débarque du premier panier sur le port de pêche, défilé de la Confrérie de la sardine avec sonneurs de veuze, grande sardinade sur le quai, visites de bateaux et menus sardine chez les restaurateurs.",
+  "conseil": "",
+  "source": "Office de tourisme du Pays de Saint-Gilles-Croix-de-Vie",
+  "url": "https://www.payssaintgilles-tourisme.fr/temps-fort/le-printemps-de-la-sardine/",
+  "confiance": "haute"
+ },
+ {
+  "nom": "Fête de la mer de L'Herbaudière",
+  "genre": "fete_patronale",
+  "zone": "FR/region:Pays de la Loire/ile:Île de Noirmoutier",
+  "lieux": [
+   "atlantique-guides/pays-de-la-loire/Port de l'Herbaudière",
+   "atlantique-guides/pays-de-la-loire/Port du Morin",
+   "atlantique-guides/pays-de-la-loire/Port de Noirmoutier-en-l'Île",
+   "atlantique-guides/pays-de-la-loire/Mouillages du Bois de la Chaise",
+   "atlantique-guides/pays-de-la-loire/Port de la Pointe Saint-Gildas",
+   "atlantique-guides/pays-de-la-loire/Port de la Gravette",
+   "atlantique-guides/pays-de-la-loire/Port de la Noëveillard",
+   "atlantique-guides/pays-de-la-loire/Vieux-Port de Pornic"
+  ],
+  "ville": "Noirmoutier-en-l'Île",
+  "lat": 47.026,
+  "lon": -2.299,
+  "mois": [
+   8
+  ],
+  "quand": "15 août",
+  "prochaine": "",
+  "texte": "Fête de la mer du port de L'Herbaudière, portée par la station SNSM et la commune : messe en plein air de l'Assomption, procession en mer des canots de sauvetage et des bateaux de pêche, démonstration d'hélitreuillage, concert et feu d'artifice tiré au-dessus du port.",
+  "conseil": "Le port de L'Herbaudière est complet au 15 août ; la procession en mer sort du chenal en milieu d'après-midi et le feu d'artifice se voit depuis le mouillage devant le port.",
+  "source": "SNSM de L'Herbaudière et Ville de Noirmoutier-en-l'Île (via Festivals en France)",
+  "url": "https://www.festivalenfrance.com/festival/fete-de-la-mer-de-noirmoutier",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Régates du Bois de la Chaise",
+  "genre": "regate",
+  "zone": "FR/region:Pays de la Loire/ile:Île de Noirmoutier",
+  "lieux": [
+   "atlantique-guides/pays-de-la-loire/Mouillages du Bois de la Chaise",
+   "atlantique-guides/pays-de-la-loire/Port de Noirmoutier-en-l'Île",
+   "atlantique-guides/pays-de-la-loire/Port du Morin",
+   "atlantique-guides/pays-de-la-loire/Port de l'Herbaudière",
+   "atlantique-guides/pays-de-la-loire/Port de la Noëveillard",
+   "atlantique-guides/pays-de-la-loire/Port de la Pointe Saint-Gildas",
+   "atlantique-guides/pays-de-la-loire/Vieux-Port de Pornic",
+   "atlantique-guides/pays-de-la-loire/Port de la Gravette"
+  ],
+  "ville": "Noirmoutier-en-l'Île",
+  "lat": 47.01,
+  "lon": -2.215,
+  "mois": [
+   8
+  ],
+  "quand": "trois jours à la mi-août, parade le deuxième jour et échouage sur la plage des Dames le dernier",
+  "prochaine": "",
+  "texte": "Rassemblement d'une soixantaine de voiliers traditionnels et classiques, dont plus de cinquante coques en bois, devant le Bois de la Chaise : régates dans la baie de Bourgneuf, parade des bateaux et échouage sur la plage des Dames, 200 équipiers et des milliers de spectateurs sur l'estacade.",
+  "conseil": "Le mouillage du Bois de la Chaise est encombré par la flotte et les spectateurs pendant trois jours ; les bateaux rentrent le soir à L'Herbaudière, qui affiche complet.",
+  "source": "La Chaloupe et Ville de Noirmoutier-en-l'Île (via info.fr)",
+  "url": "https://info.fr/noirmoutier-classic-2026-27e-edition-regates-voiliers-traditionnels/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Noirmoutier Classic",
+  "genre": "regate",
+  "zone": "FR/region:Pays de la Loire/ile:Île de Noirmoutier",
+  "lieux": [
+   "atlantique-guides/pays-de-la-loire/Port de l'Herbaudière",
+   "atlantique-guides/pays-de-la-loire/Port du Morin",
+   "atlantique-guides/pays-de-la-loire/Port de Noirmoutier-en-l'Île",
+   "atlantique-guides/pays-de-la-loire/Mouillages du Bois de la Chaise",
+   "atlantique-guides/pays-de-la-loire/Port de la Pointe Saint-Gildas",
+   "atlantique-guides/pays-de-la-loire/Port de la Gravette",
+   "atlantique-guides/pays-de-la-loire/Port de la Noëveillard",
+   "atlantique-guides/pays-de-la-loire/Vieux-Port de Pornic"
+  ],
+  "ville": "Noirmoutier-en-l'Île",
+  "lat": 47.0255,
+  "lon": -2.2982,
+  "mois": [
+   8
+  ],
+  "quand": "début août, trois jours de régates",
+  "prochaine": "",
+  "texte": "Régate de voiliers classiques et de patrimoine dans la baie de Bourgneuf : Requins, Dragons, Solings, Tofinou et quillards habitables, une cinquantaine à une soixantaine de bateaux inscrits au port de L'Herbaudière la veille du premier départ.",
+  "conseil": "Le port de L'Herbaudière accueille la flotte pendant quatre jours : places visiteurs limitées, réserver.",
+  "source": "Cercle de la Voile du Bois de la Chaize (via info.fr)",
+  "url": "https://info.fr/noirmoutier-classic-2026-27e-edition-regates-voiliers-traditionnels/",
+  "confiance": "moyenne"
+ },
+ {
+  "nom": "Viens dans mon île",
+  "genre": "festival",
+  "zone": "FR/region:Pays de la Loire/ile:Île d'Yeu",
+  "lieux": [
+   "atlantique-guides/pays-de-la-loire/Port-Joinville",
+   "atlantique-guides/pays-de-la-loire/Port de la Meule"
+  ],
+  "ville": "L'Île-d'Yeu",
+  "lat": 46.72,
+  "lon": -2.345,
+  "mois": [
+   8
+  ],
+  "quand": "trois soirées sur une semaine, la deuxième semaine d'août",
+  "prochaine": "2027-08-09/2027-08-13",
+  "texte": "Festival de concerts en plein air dans le fort de Pierre-Levée, la citadelle de l'île d'Yeu, à quelques minutes à pied de Port-Joinville : trois soirées de chanson française, pop et rock, debout et en placement libre.",
+  "conseil": "",
+  "source": "Association Viens Dans Mon Île",
+  "url": "https://www.viens-dans-mon-ile.com/",
+  "confiance": "haute"
+ }
+]
