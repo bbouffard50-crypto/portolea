@@ -7,6 +7,9 @@ Historique complet des lots : `docs/STATUS-historique.md` (chercher par date ou 
 - Pas en prod : globe D109 (attend les points mondiaux du fondateur), D114 (4 bassins par océan), D116 (itinéraire monde), D118 (marées), D119, D120 lot 1.
 
 ## Sur dev, en attente de validation
+- D131 sur dev (22/12, lot 1) : le lot n'avait jamais été commité (`page_lieu.etoffee`, scripts, CSV) ; 1 224 descriptions étoffées valables sur 2 050 fiches port/mouillage,
+  traduites EN/DE/ES/PL (5 758 blocs par langue ; 17 pages omises par langue contre 27 avant) ; 301 lignes re-clées (le script ignorait le repère de carte D115, corrigé).
+  Reste : 587 fiches encore < 400 car. (rédaction Opus + vérification en cours, 4 parties), 258 textes du 18/12 en vérification web ; lot 2 ensuite.
 - Ports de Méditerranée française (18/12, fiches et photos validées par le fondateur, sur dev ; prod sur son oui) : 24 fiches remplies depuis les sites
   officiels 2026 (Cannes ×5 dont Pierre Canto et Saint-Honorat créées, Corse ×7, PACA ×8, Occitanie ×4 ; guide `data/raw/mediterranee/guides/osm-fr.md`),
   15 photos ; Aspretto (militaire) et Pouss' Vague (loueur) retirés. Contient attributs-ports.csv et photos-escales.json : ne pas fusionner dans main avant le oui.

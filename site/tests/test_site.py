@@ -682,7 +682,8 @@ class Fiche(unittest.TestCase):
         self.assertIn('<p class="l-source">À confirmer sur place.</p>', section(schoelcher, "t-services"))  # faits web, sans source (D036)
         self.assertIn('<p class="l-source">À confirmer sur place.</p>', section(schoelcher, "t-voir"))
         rupert = FICHIERS["fr/dominique/prince-rupert-bay/index.html"]  # pays sans collecte web : rubrique vide
-        self.assertIn('<p class="l-vide">Non renseigné. ', section(rupert, "t-voir"))
+        voir = section(rupert, "t-voir")  # D131 : l'histoire du lieu, ou le renvoi à celle de l'île, remplit la rubrique
+        self.assertTrue('<p class="l-vide">Non renseigné. ' in voir or 'class="l-renvoi"' in voir or "Histoire</h3>" in voir)
         self.assertIn('<dd class="n-attributs__vide">Non renseigné</dd>', schoelcher)
         self.assertIn("<strong>Abri non renseigné</strong>", schoelcher)
         self.assertNotIn('class="l-vide"', FICHE)
@@ -702,7 +703,11 @@ class Fiche(unittest.TestCase):
             self.assertNotIn("Position approximative", page)
             self.assertNotIn("Vérifié le", page)
         self.assertNotIn("(Préfecture, secteurs du projet", carbet)  # références des guides : provenance interne
-        self.assertIn("Rade au fond de sable, où l’on mouille", section(carbet, "t-mouillage"))  # D029 : le texte entier, à gauche seulement
+        cle = "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Carbet : Grande Anse et Le Coin"
+        lieu = next(x for x in D["lieux"] if x["ext_key"] == cle)
+        etof = page_lieu.etoffee(fiche_auto.construire(D, lieu, [], [], []), lieu, D["par_cle"][lieu["zone_key"]]["nom"])  # D131
+        debut = etof["texte"].split("\n\n")[0][:40] if etof else "Rade au fond de sable, où l’on mouille"
+        self.assertIn(debut, section(carbet, "t-mouillage"))  # D029 : le texte entier, à gauche seulement
         self.assertIn("Un restaurateur fournirait eau et glace", section(carbet, "t-mouillage"))  # la suite du texte, elle, reste
         self.assertEqual(page_lieu.sans_intro("A b. C d ; E f.", "A b. C d"), "E f.")
         self.assertEqual(page_lieu.sans_intro("Bequia : ancre. Fond.", "Bequia\u202f: ancre."), "Fond.")  # intro typographiée
@@ -1666,7 +1671,10 @@ class FichesAuto(unittest.TestCase):
         self.assertIs(fiche_auto.reecrit(source, {**ligne, "source": "autre"}), source)
         carbet = FICHIERS["fr/martinique/nord-caraibe/le-carbet-grande-anse-et-le-coin/index.html"]
         # D029 : un seul texte, à gauche, lu en entier ; plus d'introduction dans la colonne de droite
-        self.assertIn("Rade au fond de sable, où l’on mouille à l’ancre par mer calme seulement", section(carbet, "t-mouillage"))
+        etof = page_lieu.etoffee(fiche_auto.construire(D, lieu := next(x for x in D["lieux"] if x["ext_key"] == cle), [], [], []), lieu,
+                                 D["par_cle"][lieu["zone_key"]]["nom"])  # D131 : le texte étoffé passe devant
+        attendu = etof["texte"].split("\n\n")[0][:60] if etof else "Rade au fond de sable, où l’on mouille à l’ancre par mer calme seulement"
+        self.assertIn(attendu, section(carbet, "t-mouillage"))
         self.assertNotIn('class="l-bref__resume"', carbet)
         self.assertIn("Zone réglementée : ", carbet)  # les critères restent tirés du guide ; la phrase est réécrite (D036)
 
@@ -1710,7 +1718,8 @@ class FichesAuto(unittest.TestCase):
 
     def test_sections_sans_source_absentes(self):
         dinner = self.page(next(x for x in self.ESCALES if x["nom"] == "Dinner Key Marina"))
-        self.assertNotIn('id="t-voir"', dinner)  # vidéos : validées (videos-escales.json)
+        voir = section(dinner, "t-voir") if 'aria-labelledby="t-voir"' in dinner else None  # vidéos : validées (videos-escales.json) ; D131 : seule l'histoire ou son renvoi
+        self.assertTrue(voir is None or (("l-renvoi" in voir or "Histoire</h3>" in voir) and "lucide" not in voir), (voir or "")[:300])
         self.assertNotIn('href="#voir"', dinner)  # le sommaire ne mène qu'aux sections présentes
         for presente in ("t-mouillage", "t-services", "t-proximite", "t-questions"):
             self.assertIn(f'id="{presente}"', dinner)
@@ -2450,7 +2459,9 @@ class Agenda(unittest.TestCase):
         sans = next(x for x in D["lieux"] if x["type"] in ("mouillage", "port_marina") and x["lat"] is not None
                     and x["ext_key"] not in self.PAR_LIEU)
         page = FICHIERS[D["chemins_lieux"][sans["ext_key"]].strip("/") + "/index.html"]
-        self.assertNotIn('id="agenda"', page)
+        agenda = section(page, "t-agenda") if 'aria-labelledby="t-agenda"' in page else ""  # D131 : sans fête du lieu, renvoi aux fêtes de l'île ou « aucune connue »
+        self.assertNotIn('<tr><th scope="row">', agenda)
+        self.assertTrue("#saison" in agenda or "Aucune fête" in agenda, agenda[:300])
 
     def test_calendrier_du_generateur(self):
         agenda = json.loads(FICHIERS["assets/evenements.json"])
