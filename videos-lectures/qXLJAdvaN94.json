@@ -1,0 +1,21 @@
+{
+ "id": "qXLJAdvaN94",
+ "lieux": {
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Port-Louis : bassin du port / anse de la Guérite / anse du Souffleur": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "paysage",
+     "confiance": "faible",
+     "justification": "Le commentateur parle du littoral de la commune comme « exceptionnel » ; appréciation générale, sans description précise du site.",
+     "url": "https://www.youtube.com/watch?v=qXLJAdvaN94&t=76s",
+     "valeur": "exceptionnel"
+    }
+   ],
+   "raison": "Vidéo consacrée à Port-Louis (Grande-Terre) : plage du Souffleur, restaurants, commerçants, pêcheurs, littoral.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

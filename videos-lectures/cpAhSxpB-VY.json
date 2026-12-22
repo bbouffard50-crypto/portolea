@@ -1,0 +1,35 @@
+{
+ "id": "cpAhSxpB-VY",
+ "lieux": {
+  "caraibes-gps/1.22/Valentines Marina": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_bar",
+     "confiance": "moyenne",
+     "justification": "Bar-grill Rooster Tail situé sur le site, avec bar de piscine ; vidéo d'avis, narration non vérifiée.",
+     "url": "https://www.youtube.com/watch?v=cpAhSxpB-VY&t=150s",
+     "valeur": "sur_place"
+    },
+    {
+     "champ": "svc_ferry",
+     "confiance": "moyenne",
+     "justification": "Quai du gouvernement où accoste le ferry depuis Eleuthera, environ 0,4 km du resort (dit dans la vidéo).",
+     "url": "https://www.youtube.com/watch?v=cpAhSxpB-VY&t=574s",
+     "valeur": "proximite"
+    },
+    {
+     "champ": "accueil",
+     "confiance": "moyenne",
+     "justification": "Arrivée décrite comme un accueil chaleureux du personnel ; repris d'avis de voyageurs cités dans la vidéo.",
+     "url": "https://www.youtube.com/watch?v=cpAhSxpB-VY&t=741s",
+     "valeur": "chaleureux"
+    }
+   ],
+   "raison": "Revue complète du Valentines Resort & Marina à Dunmore Town (Harbour Island) : marina, services, suites, restaurant.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

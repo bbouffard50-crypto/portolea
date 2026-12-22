@@ -1,0 +1,21 @@
+{
+ "id": "_2zacXcZywo",
+ "lieux": {
+  "caraibes-gps/2.43/Cinnamon Bay": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_bar",
+     "confiance": "haute",
+     "justification": "Food truck sur la plage vendant repas et snacks (vidéo de 2024, vu sur place).",
+     "url": "https://www.youtube.com/watch?v=_2zacXcZywo&t=504s",
+     "valeur": "Sur place"
+    }
+   ],
+   "raison": "Décrit la plage de Cinnamon Bay, ses services (food truck, location de matériel), le snorkeling et les ruines ; pas d'information de mouillage.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

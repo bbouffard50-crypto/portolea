@@ -1,0 +1,26 @@
+{
+ "id": "opxL5MQXvJI",
+ "lieux": {
+  "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Port Louis Marina, St George’s, Grenade": {
+   "contradictions": [
+    {
+     "champ": "places",
+     "justification": "Vidéo du 2023-04-27 : le marina annonce 227 places (fiche : 220). Transcription automatique, chiffre à confirmer.",
+     "url": "https://www.youtube.com/watch?v=opxL5MQXvJI&t=124s",
+     "valeur": "227"
+    },
+    {
+     "champ": "longueur_max",
+     "justification": "Vidéo du 2023-04-27 : le marina accueille des bateaux de 10 à 90 m (fiche : 105). Indication indirecte, pas une longueur maximale explicite.",
+     "url": "https://www.youtube.com/watch?v=opxL5MQXvJI&t=124s",
+     "valeur": "90"
+    }
+   ],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [],
+   "raison": "Titre, description et transcription parlent de Port Louis Marina à Grenada (vidéo du 2023-04-27).",
+   "verdict": "ce_lieu"
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "ZFYVA3WVBeY",
+ "lieux": {
+  "caraibes-gps/2.42/Caneel Bay": {
+   "contradictions": [
+    {
+     "champ": "plage",
+     "justification": "Description de la vidéo (2017) : sept plages naturelles sur 170 acres du parc, contre « Petite plage » dans la fiche. Affirmation marketing, non vérifiée.",
+     "url": "https://www.youtube.com/watch?v=ZFYVA3WVBeY",
+     "valeur": "Plusieurs plages naturelles (sept)"
+    }
+   ],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [],
+   "raison": "Titre et description parlent de Caneel Bay Resort, sur ses terres du parc national ; la transcription est inexploitable (onomatopées).",
+   "verdict": "ce_lieu"
+  }
+ }
+}

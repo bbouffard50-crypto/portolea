@@ -1,0 +1,21 @@
+{
+ "id": "iaq3Jc9apeI",
+ "lieux": {
+  "caraibes-gps/1.22/Valentines Marina": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "calme",
+     "confiance": "moyenne",
+     "justification": "Ambiance sociale mais pas bruyante ; soirées le plus souvent calmes et intimes (narration de la vidéo).",
+     "url": "https://www.youtube.com/watch?v=iaq3Jc9apeI&t=110s",
+     "valeur": "calme"
+    }
+   ],
+   "raison": "Présentation du Valentines Resort & Marina sur Harbour Island : marina, restaurant-bar, ambiance calme.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

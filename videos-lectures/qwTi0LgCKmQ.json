@@ -1,0 +1,21 @@
+{
+ "id": "qwTi0LgCKmQ",
+ "lieux": {
+  "osm/w494903704": {
+   "contradictions": [],
+   "date": "2026-12-10",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_laverie_tarif",
+     "confiance": "haute",
+     "justification": "La laverie se paie par carte ou application, selon la vidéo de 2026-04.",
+     "url": "https://www.youtube.com/watch?v=qwTi0LgCKmQ&t=71s",
+     "valeur": "payant"
+    }
+   ],
+   "raison": "Visite complète du resort et de sa marina à Big Pine Key, avec commentaires sur les installations et les tarifs.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

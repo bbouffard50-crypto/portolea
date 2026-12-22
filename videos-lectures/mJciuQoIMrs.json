@@ -1,0 +1,21 @@
+{
+ "id": "mJciuQoIMrs",
+ "lieux": {
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Sainte-Luce, bourg / Corps de Garde / Pointe Borgnèse": {
+   "contradictions": [],
+   "date": "2026-12-13",
+   "modele": "haiku",
+   "propositions": [],
+   "raison": "Titre et description visent Sainte-Luce en Martinique, sans indiquer d'autre lieu ; la transcription est une chanson sur la Martinique sans détail sur le port.",
+   "verdict": "ce_lieu"
+  },
+  "nootic/33c9ac7b": {
+   "contradictions": [],
+   "date": "2026-12-13",
+   "modele": "haiku",
+   "propositions": [],
+   "raison": "Titre et description parlent de Sainte-Luce en Martinique (plages, randonnée, sorties bateau) ; la transcription est surtout musicale, sans info sur le mouillag",
+   "verdict": "ce_lieu"
+  }
+ }
+}

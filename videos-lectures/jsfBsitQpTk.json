@@ -1,0 +1,21 @@
+{
+ "id": "jsfBsitQpTk",
+ "lieux": {
+  "caraibes-gps/3.29/Nonsuch Bay": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_bar",
+     "confiance": "moyenne",
+     "justification": "Un bar (Drift Bar) est décrit au resort de la baie, en formule tout compris ; accès pour les plaisanciers non précisé.",
+     "url": "https://www.youtube.com/watch?v=jsfBsitQpTk&t=218s",
+     "valeur": "Sur place"
+    }
+   ],
+   "raison": "Présentation d'un resort tout compris sur Nonsuch Bay (côte est d'Antigua), avec description du cadre de baie, calme et mangroves.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

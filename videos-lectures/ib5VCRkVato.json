@@ -1,0 +1,21 @@
+{
+ "id": "ib5VCRkVato",
+ "lieux": {
+  "caraibes-gps/3.26/Hermitage Bay": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "eau",
+     "confiance": "moyenne",
+     "justification": "Vidéo de séjour à l'hôtel de la baie, 2026-08-30 : l'auteur, sur la plage, décrit l'eau comme bleue et cristalline.",
+     "url": "https://www.youtube.com/watch?v=ib5VCRkVato&t=356s",
+     "valeur": "cristalline"
+    }
+   ],
+   "raison": "Titre et transcription décrivent un séjour au complexe Hermitage Bay à Antigua, sans mention d'un autre lieu.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "id": "Kq9Ypz3xvFg",
+ "lieux": {
+  "caraibes-gps/2.47/Trellis Bay": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "plage",
+     "confiance": "moyenne",
+     "justification": "Le vidéaste sur place décrit une plage large et dégagée, avec beaucoup de place, et la trouve très belle.",
+     "url": "https://www.youtube.com/watch?v=Kq9Ypz3xvFg&t=1030s",
+     "valeur": "belle"
+    },
+    {
+     "champ": "svc_restaurant",
+     "confiance": "haute",
+     "justification": "Le vidéaste dit sur place qu'il y a un petit bar et un petit restaurant à la plage.",
+     "url": "https://www.youtube.com/watch?v=Kq9Ypz3xvFg&t=1015s",
+     "valeur": "sur_place"
+    },
+    {
+     "champ": "gastronomie",
+     "confiance": "moyenne",
+     "justification": "Des vendeurs sur la plage proposent quesadilla, hot-dog, crevettes et beignets, commandés sur place (vidéo de mars 2024).",
+     "url": "https://www.youtube.com/watch?v=Kq9Ypz3xvFg&t=1362s",
+     "valeur": "gastronomie"
+    },
+    {
+     "champ": "fonds_marins",
+     "confiance": "moyenne",
+     "justification": "En palmes-masque au large de la plage, le vidéaste dit qu'il n'y a pas grand-chose à voir sous l'eau.",
+     "url": "https://www.youtube.com/watch?v=Kq9Ypz3xvFg&t=1120s",
+     "valeur": "pauvres"
+    },
+    {
+     "champ": "profondeur",
+     "confiance": "faible",
+     "justification": "Estimation du nageur, « 15 à 20 ft » (≈4,6–6 m), à vue, sans sondage ; vidéo de mars 2024.",
+     "url": "https://www.youtube.com/watch?v=Kq9Ypz3xvFg&t=1172s",
+     "valeur": "4,6–6"
+    },
+    {
+     "champ": "calme_note",
+     "confiance": "haute",
+     "justification": "Le vidéaste sur place entend des avions de l'aéroport voisin ; il y en a beaucoup, mais pas en continu.",
+     "url": "https://www.youtube.com/watch?v=Kq9Ypz3xvFg&t=1274s",
+     "valeur": "Avions audibles depuis la plage, pas en continu"
+    }
+   ],
+   "raison": "Plage de Beef Island près de l'aéroport, filmée et commentée sur place : bar, restaurant, vendeurs de nourriture et avions.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

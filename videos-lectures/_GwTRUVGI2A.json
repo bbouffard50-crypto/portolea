@@ -1,0 +1,21 @@
+{
+ "id": "_GwTRUVGI2A",
+ "lieux": {
+  "atlantique-guides/cap-vert/Palmeira": {
+   "contradictions": [],
+   "date": "2026-12-18",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "nature",
+     "confiance": "haute",
+     "justification": "Description : principal port commercial de Palmeira, où arrivent carburant et ravitaillement ; port de pêche actif aussi.",
+     "url": "https://www.youtube.com/watch?v=_GwTRUVGI2A",
+     "valeur": "commerce"
+    }
+   ],
+   "raison": "Présente le port de Palmeira, à Sal, décrit comme port commercial et de pêche en activité.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

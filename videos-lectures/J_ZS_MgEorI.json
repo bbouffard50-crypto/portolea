@@ -1,0 +1,42 @@
+{
+ "id": "J_ZS_MgEorI",
+ "lieux": {
+  "osm/n3254873600": {
+   "contradictions": [],
+   "date": "2026-12-10",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_bar",
+     "confiance": "haute",
+     "justification": "Bar de plage sur place, visité par l'auteur ; la cafétéria à l'entrée est aussi mentionnée (vidéo de fin d'été).",
+     "url": "https://www.youtube.com/watch?v=J_ZS_MgEorI&t=123s",
+     "valeur": "sur_place"
+    },
+    {
+     "champ": "svc_restaurant",
+     "confiance": "moyenne",
+     "justification": "Cafétéria de la marina qui sert des repas ; un visiteur juge les portions chères, l'auteur n'a pas consommé.",
+     "url": "https://www.youtube.com/watch?v=J_ZS_MgEorI&t=34s",
+     "valeur": "sur_place"
+    },
+    {
+     "champ": "nuisances",
+     "confiance": "moyenne",
+     "justification": "Un après-midi, odeur forte de l'eau du fleuve et beaucoup de sargasses sur la rive ; baignade impossible ce jour-là.",
+     "url": "https://www.youtube.com/watch?v=J_ZS_MgEorI&t=170s",
+     "valeur": "ponctuelles"
+    },
+    {
+     "champ": "paysage",
+     "confiance": "moyenne",
+     "justification": "L'auteur qualifie la vue sur le fleuve et la plage de très belle, depuis la cafétéria et le bar.",
+     "url": "https://www.youtube.com/watch?v=J_ZS_MgEorI&t=79s",
+     "valeur": "tres_beau"
+    }
+   ],
+   "raison": "Vidéo filmée sur place à la Marina Tarará : installations, cafétéria, bar de plage et playa, avec description et transcription cohérentes.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

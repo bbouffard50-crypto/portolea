@@ -1,0 +1,21 @@
+{
+ "id": "4-ukAia2W8k",
+ "lieux": {
+  "caraibes-gps/1.04/No Name Harbor": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_bar",
+     "confiance": "haute",
+     "justification": "Un intervenant sur place décrit le petit restaurant-bar du lieu, situé dans le parc, lors du tournage.",
+     "url": "https://www.youtube.com/watch?v=4-ukAia2W8k&t=132s",
+     "valeur": "sur_place"
+    }
+   ],
+   "raison": "Vidéo tournée à No Name Harbor à Key Biscayne : bassin, restaurant-bar, phare voisin et tarif de mouillage décrits sur place.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

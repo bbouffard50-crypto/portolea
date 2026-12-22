@@ -1,0 +1,28 @@
+{
+ "id": "87nGvn6t8Uk",
+ "lieux": {
+  "caraibes-gps/2.48/Great Harbour (Jost Van Dyke)": {
+   "contradictions": [
+    {
+     "champ": "places",
+     "justification": "La vidéo estime « probablement » 50 à 70 bouées à Great Harbour, contre 20 places connues ; chiffre approximatif.",
+     "url": "https://www.youtube.com/watch?v=87nGvn6t8Uk&t=156s",
+     "valeur": "50 à 70 (estimation)"
+    }
+   ],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [],
+   "raison": "Parcours cartographique de Jost Van Dyke qui traite explicitement de Great Harbour (bouées, accès, houle du sud).",
+   "verdict": "ce_lieu"
+  },
+  "caraibes-gps/2.48/Little Jost Van Dyke": {
+   "contradictions": [],
+   "date": "2026-12-03",
+   "modele": "haiku",
+   "propositions": [],
+   "raison": "Walkthrough de carte de Jost Van Dyke qui cite explicitement Diamond Cay comme mouillage de nuit possible, sous réserve de la houle.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

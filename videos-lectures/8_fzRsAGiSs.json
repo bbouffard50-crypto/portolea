@@ -1,0 +1,75 @@
+{
+ "id": "8_fzRsAGiSs",
+ "lieux": {
+  "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Prickly Bay et chantiers du sud de Grenade": {
+   "contradictions": [
+    {
+     "champ": "clearance",
+     "justification": "Vidéo de mars 2023 : le bureau douane/immigration de Prickly Bay est fermé depuis le Covid, non rouvert.",
+     "url": "https://www.youtube.com/watch?v=8_fzRsAGiSs&t=688s",
+     "valeur": "Non"
+    },
+    {
+     "champ": "clearance_detail",
+     "justification": "Vidéo de mars 2023 : Port Louis reste le seul endroit du pays pour s'enregistrer à l'entrée.",
+     "url": "https://www.youtube.com/watch?v=8_fzRsAGiSs&t=697s",
+     "valeur": "Port Louis (bureau de Prickly Bay fermé depuis le Covid, selon la vidéo)"
+    },
+    {
+     "champ": "bouees",
+     "justification": "Vidéo de juin 2023 : les bouées sont gérées par un opérateur local qui se réserve en ligne, pas Sugar Mill.",
+     "url": "https://www.youtube.com/watch?v=8_fzRsAGiSs&t=340s",
+     "valeur": "gestionnaire distinct des bouées ; réservation en ligne possible"
+    }
+   ],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_gaz",
+     "confiance": "haute",
+     "justification": "Vidéo de juin 2023 : la blanchisserie du marina de Prickly Bay assure aussi la recharge de gaz GPL, dit sur place.",
+     "url": "https://www.youtube.com/watch?v=8_fzRsAGiSs&t=583s",
+     "valeur": "sur_place"
+    },
+    {
+     "champ": "trajet_annexe",
+     "confiance": "moyenne",
+     "justification": "Description de juin 2023 : Budget Marine à une courte balade en annexe depuis les mouillages.",
+     "url": "https://www.youtube.com/watch?v=8_fzRsAGiSs",
+     "valeur": "court"
+    },
+    {
+     "champ": "prix_montant",
+     "confiance": "haute",
+     "justification": "Vidéo de juin 2023 : une bouée de mouillage est dite à 20 par jour ; le mouillage sur ancre est gratuit.",
+     "url": "https://www.youtube.com/watch?v=8_fzRsAGiSs&t=173s",
+     "valeur": "20"
+    },
+    {
+     "champ": "prix_detail",
+     "confiance": "moyenne",
+     "justification": "Tarifs écrits dans la description de la vidéo de juin 2023 ; devise indiquée seulement par le symbole $.",
+     "url": "https://www.youtube.com/watch?v=8_fzRsAGiSs",
+     "valeur": "Bouée 20 $/jour, 115 $/semaine, 230 $/mois ; ancre gratuite (juin 2023)"
+    },
+    {
+     "champ": "fonds_marins",
+     "confiance": "faible",
+     "justification": "Vidéo de 2023 : pas de bon snorkeling ni de baignade près du mouillage ; niveau déduit de cette phrase.",
+     "url": "https://www.youtube.com/watch?v=8_fzRsAGiSs&t=824s",
+     "valeur": "pauvres"
+    },
+    {
+     "champ": "svc_travel_lift",
+     "confiance": "faible",
+     "justification": "Vidéo de 2023 : chantier de Spice Island sort les bateaux à sec par « boat lift » ; type d'appareil non précisé.",
+     "url": "https://www.youtube.com/watch?v=8_fzRsAGiSs&t=755s",
+     "valeur": "sur_place"
+    }
+   ],
+   "raison": "Décrit Prickly Bay (2023) : bouées, tarifs, gaz, douane, chantier Spice Island.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

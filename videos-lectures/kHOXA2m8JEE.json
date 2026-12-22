@@ -1,0 +1,21 @@
+{
+ "id": "kHOXA2m8JEE",
+ "lieux": {
+  "caraibes-gps/1.05/Elliott Key Harbor": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "calme_note",
+     "confiance": "moyenne",
+     "justification": "Vidéo : conseil d'aller en semaine pour le calme ; week-ends remplis et Columbus Day très fréquenté, sur le sandbar voisin.",
+     "url": "https://www.youtube.com/watch?v=kHOXA2m8JEE&t=31s",
+     "valeur": "En semaine plus calme ; week-ends bien remplis, très gros rassemblement de bateaux à Columbus Day (mouillage voisin)"
+    }
+   ],
+   "raison": "Sandbar de la baie d'Elliott Key, même île et même parc ; la transcription évoque le port (tirant, pas de ferry, mouillage voisin).",
+   "verdict": "ce_lieu"
+  }
+ }
+}

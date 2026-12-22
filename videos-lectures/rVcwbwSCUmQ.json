@@ -1,0 +1,20 @@
+{
+ "id": "rVcwbwSCUmQ",
+ "lieux": {
+  "caraibes-gps/2.50/Oil Nut Bay": {
+   "contradictions": [
+    {
+     "champ": "approche",
+     "justification": "Vidéo de 2023 : chenal entre Saba Rock et Bitter End jugé clairement balisé et facile ; fiche dit délicate, de jour seulement.",
+     "url": "https://www.youtube.com/watch?v=rVcwbwSCUmQ&t=622s",
+     "valeur": "Chenal balisé, facile depuis North Sound (vidéo)"
+    }
+   ],
+   "date": "2026-12-13",
+   "modele": "haiku",
+   "propositions": [],
+   "raison": "Vidéo de plaisance (2023) : arrivée à Oil Nut Bay depuis North Sound, accès au resort en journée payante, snorkeling.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "id": "y39wnUicMmA",
+ "lieux": {
+  "atlantique-guides/cap-vert/Tarrafal": {
+   "contradictions": [],
+   "date": "2026-12-18",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "plage",
+     "confiance": "moyenne",
+     "justification": "Description : plage présentée comme l'une des plus belles du pays (vidéo de 2026), formulation promotionnelle.",
+     "url": "https://www.youtube.com/watch?v=y39wnUicMmA",
+     "valeur": "remarquable"
+    },
+    {
+     "champ": "eau",
+     "confiance": "moyenne",
+     "justification": "Description : eaux décrites comme très claires à Tarrafal (vidéo de 2026), sans mesure ni témoignage sur place.",
+     "url": "https://www.youtube.com/watch?v=y39wnUicMmA",
+     "valeur": "cristalline"
+    },
+    {
+     "champ": "paysage",
+     "confiance": "faible",
+     "justification": "Description : paysages qualifiés de spectaculaires (falaises, volcanisme) ; qualificatif promotionnel de la vidéo de 2026.",
+     "url": "https://www.youtube.com/watch?v=y39wnUicMmA",
+     "valeur": "tres_beau"
+    }
+   ],
+   "raison": "Titre et description consacrés à Tarrafal, Santiago ; vidéo de drone sans parole utile.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

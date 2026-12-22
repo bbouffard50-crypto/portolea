@@ -1,0 +1,55 @@
+{
+ "id": "FlOXY2scJeg",
+ "lieux": {
+  "caraibes-gps/4.01/IGY Rodney Bay Marina": {
+   "contradictions": [
+    {
+     "champ": "frequence",
+     "justification": "La fiche indique 50 Hz seul ; la vidéo dit que le 110 V est en 60 Hz et le 220 V en 50 Hz (vidéo de 2021).",
+     "url": "https://www.youtube.com/watch?v=FlOXY2scJeg&t=277s",
+     "valeur": "50 Hz pour 220 V ; 60 Hz pour 110 V"
+    },
+    {
+     "champ": "longueur_max",
+     "justification": "Le directeur général dit accueillir jusqu'à 265 pieds ; la fiche indique 86,8 m (vidéo de 2021).",
+     "url": "https://www.youtube.com/watch?v=FlOXY2scJeg&t=36s",
+     "valeur": "265 pieds (≈ 80,8 m)"
+    }
+   ],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_tri",
+     "confiance": "haute",
+     "justification": "Le directeur général dit que la marina fait du recyclage sur place (programme de gestion des déchets).",
+     "url": "https://www.youtube.com/watch?v=FlOXY2scJeg&t=307s",
+     "valeur": "sur_place"
+    },
+    {
+     "champ": "svc_location_voiture",
+     "confiance": "haute",
+     "justification": "Il est dit qu'on peut louer une voiture directement dans la marina, auprès d'un loueur installé sur place.",
+     "url": "https://www.youtube.com/watch?v=FlOXY2scJeg&t=346s",
+     "valeur": "sur_place"
+    },
+    {
+     "champ": "svc_electricite",
+     "confiance": "haute",
+     "justification": "Il est dit que des techniciens en électronique sont installés dans la marina.",
+     "url": "https://www.youtube.com/watch?v=FlOXY2scJeg&t=322s",
+     "valeur": "sur_place"
+    },
+    {
+     "champ": "places_visiteurs",
+     "confiance": "faible",
+     "justification": "Déduit : 253 places dont 32 pour les méga-yachts ; le reste est dit réservé aux bateaux de passage (vidéo, date 2021).",
+     "url": "https://www.youtube.com/watch?v=FlOXY2scJeg&t=36s",
+     "valeur": "221"
+    }
+   ],
+   "raison": "Visite du port IGY Rodney Bay Marina : commerces, services, électricité, douane et immigration, chantier et location de voitures.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "id": "c-dODwfC9PM",
+ "lieux": {
+  "osm/w963468881": {
+   "contradictions": [
+    {
+     "champ": "prix_inclus",
+     "justification": "Description (vidéo du 2024-01-03) : électricité facturée 67 cents le kWh, contre 0,50 $ le kWh dans la fiche.",
+     "url": "https://www.youtube.com/watch?v=c-dODwfC9PM",
+     "valeur": "Électricité au compteur à 0,67 $ le kWh"
+    }
+   ],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "sanitaires",
+     "confiance": "moyenne",
+     "justification": "Description (vidéo du 2024-01-03) : douches chaudes, toilettes propres, après un séjour d'une nuit.",
+     "url": "https://www.youtube.com/watch?v=c-dODwfC9PM",
+     "valeur": "corrects"
+    },
+    {
+     "champ": "calme_note",
+     "confiance": "moyenne",
+     "justification": "Description (vidéo du 2024-01-03) : le chenal est une zone sans sillage, amende de 500 $ strictement appliquée.",
+     "url": "https://www.youtube.com/watch?v=c-dODwfC9PM",
+     "valeur": "Chenal en zone sans sillage ; amende de 500 $ pour les contrevenants"
+    }
+   ],
+   "raison": "Description d'un séjour d'une nuit à Browns Marina (Bimini) avec vidéo aérienne du port ; aucune transcription disponible.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

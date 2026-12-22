@@ -1,0 +1,21 @@
+{
+ "id": "eGd7ZU6qd2g",
+ "lieux": {
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Vieux-Fort : Anse Dupuy / pointe du Vieux-Fort": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "eau",
+     "confiance": "moyenne",
+     "justification": "Description (vidéo du 2025-12-12) : eau décrite comme cristalline au pied du phare, snorkeling pratiqué sur place.",
+     "url": "https://www.youtube.com/watch?v=eGd7ZU6qd2g",
+     "valeur": "cristalline"
+    }
+   ],
+   "raison": "Survol du phare de Vieux-Fort avec description du site ; la transcription ne contient que de la musique.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

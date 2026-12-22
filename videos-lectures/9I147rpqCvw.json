@@ -1,0 +1,21 @@
+{
+ "id": "9I147rpqCvw",
+ "lieux": {
+  "caraibes-gps/1.25/Allan’s Cay": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "plage",
+     "confiance": "moyenne",
+     "justification": "Le vidéaste, sur l'île, parle d'une belle plage ; qualificatif subjectif, valeur « Belle plage » retenue.",
+     "url": "https://www.youtube.com/watch?v=9I147rpqCvw&t=54s",
+     "valeur": "belle"
+    }
+   ],
+   "raison": "Tournée sur Allan's Cay : iguanes, nourrissage, snorkeling et plage décrits sur place.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

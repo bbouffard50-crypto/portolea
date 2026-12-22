@@ -1,0 +1,56 @@
+{
+ "id": "kmfUf-u_tp8",
+ "lieux": {
+  "caraibes-gps/2.54/Marina Cay": {
+   "contradictions": [],
+   "date": "2026-12-03",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "calme",
+     "confiance": "haute",
+     "justification": "Description de la vidéo : mouillage « consistently quiet » et peu fréquenté, selon des plaisanciers sur place (2026).",
+     "url": "https://www.youtube.com/watch?v=kmfUf-u_tp8",
+     "valeur": "calme"
+    },
+    {
+     "champ": "calme_note",
+     "confiance": "haute",
+     "justification": "Description : l'ancrage y est décrit comme régulièrement calme et peu fréquenté, par des plaisanciers ayant séjourné (2026).",
+     "url": "https://www.youtube.com/watch?v=kmfUf-u_tp8",
+     "valeur": "Mouillage régulièrement calme et peu fréquenté, selon une vidéo de plaisanciers (2026)."
+    },
+    {
+     "champ": "disponibilite",
+     "confiance": "moyenne",
+     "justification": "Description : l'ancrage est décrit comme peu fréquenté, ce qui suggère de la place ; indirect.",
+     "url": "https://www.youtube.com/watch?v=kmfUf-u_tp8",
+     "valeur": "generalement"
+    },
+    {
+     "champ": "paysage",
+     "confiance": "moyenne",
+     "justification": "Description : « The views are incredible », coucher et lever de soleil cités ; appréciation de l'auteur (2026).",
+     "url": "https://www.youtube.com/watch?v=kmfUf-u_tp8",
+     "valeur": "tres_beau"
+    },
+    {
+     "champ": "activites",
+     "confiance": "haute",
+     "justification": "Transcription : tortues vues en snorkeling autour de l'île et raie aigle observée (vidéo de 2026).",
+     "url": "https://www.youtube.com/watch?v=kmfUf-u_tp8&t=82s",
+     "valeur": "observation"
+    },
+    {
+     "champ": "svc_ferry",
+     "confiance": "moyenne",
+     "justification": "Description : un ferry gratuit relie l'île à Scrub Island Marina (2026) ; service de navette local, pas un ferry inter-îles.",
+     "url": "https://www.youtube.com/watch?v=kmfUf-u_tp8",
+     "valeur": "sur_place"
+    }
+   ],
+   "raison": "Vidéo entièrement consacrée à Marina Cay : titre, description et transcription décrivent le mouillage et l'île.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

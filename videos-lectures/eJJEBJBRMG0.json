@@ -1,0 +1,21 @@
+{
+ "id": "eJJEBJBRMG0",
+ "lieux": {
+  "caraibes-gps/2.10/George Town Harbour": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_bar",
+     "confiance": "haute",
+     "justification": "Le vidéaste passe devant un café-bar dans le secteur du port et y entre pour un café.",
+     "url": "https://www.youtube.com/watch?v=eJJEBJBRMG0&t=377s",
+     "valeur": "Sur place"
+    }
+   ],
+   "raison": "Visite à pied de la zone portuaire de George Town, Grand Cayman, avec commentaires sur le port et ses environs.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

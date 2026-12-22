@@ -1,0 +1,28 @@
+{
+ "id": "q6cuFxO5wQM",
+ "lieux": {
+  "pacifique-guides/australie/Lizard Island": {
+   "contradictions": [],
+   "date": "2026-12-17",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "activites",
+     "confiance": "moyenne",
+     "justification": "Plongée et snorkeling au récif depuis la plage, randonnée au point culminant, croisière au coucher du soleil, sorties en bateau à fond de verre.",
+     "url": "https://www.youtube.com/watch?v=q6cuFxO5wQM&t=19s",
+     "valeur": "plongee; observation; randonnee; excursion"
+    },
+    {
+     "champ": "svc_restaurant",
+     "confiance": "moyenne",
+     "justification": "Restaurant du lodge principal sur l'île, en plus de pique-niques et dîners sur la plage (vidéo du 2026-09-11).",
+     "url": "https://www.youtube.com/watch?v=q6cuFxO5wQM&t=54s",
+     "valeur": "sur_place"
+    }
+   ],
+   "raison": "Présentation d'un resort de Lizard Island (Queensland, Grande Barrière) : même lieu, transcription exploitable.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

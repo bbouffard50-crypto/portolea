@@ -1,0 +1,35 @@
+{
+ "id": "wvmc95pkX9w",
+ "lieux": {
+  "pacifique-guides/australie/Hamilton Island": {
+   "contradictions": [],
+   "date": "2026-12-17",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "activites",
+     "confiance": "haute",
+     "justification": "Vlog sur place : plongée en sortie bateau, sentiers de randonnée sur l'île, excursions en catamaran (vidéo de 2026-09-27).",
+     "url": "https://www.youtube.com/watch?v=wvmc95pkX9w&t=207s",
+     "valeur": "plongee ; randonnee ; excursion"
+    },
+    {
+     "champ": "svc_taxi",
+     "confiance": "haute",
+     "justification": "Le vlogueur prend la navette gratuite de l'île jusqu'au marina (vidéo de 2026-09-27).",
+     "url": "https://www.youtube.com/watch?v=wvmc95pkX9w&t=179s",
+     "valeur": "Sur place"
+    },
+    {
+     "champ": "svc_aeroport",
+     "confiance": "haute",
+     "justification": "L'aéroport est sur l'île : on peut attendre son vol à la plage après l'enregistrement (vidéo de 2026-09-27).",
+     "url": "https://www.youtube.com/watch?v=wvmc95pkX9w&t=875s",
+     "valeur": "Sur place"
+    }
+   ],
+   "raison": "Vlog tourné sur Hamilton Island : randonnées, plongée, excursions en catamaran, navette gratuite et aéroport sur l'île.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

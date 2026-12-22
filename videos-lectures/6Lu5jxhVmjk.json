@@ -1,0 +1,21 @@
+{
+ "id": "6Lu5jxhVmjk",
+ "lieux": {
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Îlets Pigeon / Réserve Cousteau, cœur marin": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "paysage",
+     "confiance": "faible",
+     "justification": "Description (vidéo de 2015) : « la visu n'était pas super, mais le site reste quand même magnifique » ; qualification indirecte.",
+     "url": "https://www.youtube.com/watch?v=6Lu5jxhVmjk",
+     "valeur": "tres_beau"
+    }
+   ],
+   "raison": "Description : plongée aux Îlets Pigeon avec des clubs locaux ; transcription quasi vide, lecture sur la description seule.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

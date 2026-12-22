@@ -1,0 +1,20 @@
+{
+ "id": "ZA5CllS9e78",
+ "lieux": {
+  "caraibes-gps/4.34/Wind Creek Marina": {
+   "contradictions": [
+    {
+     "champ": "aeroport_min",
+     "justification": "Vidéo de 2026 : l'aéroport est à 5 min en voiture, la fiche indique 15 min en taxi. Mode de trajet différent, à vérifier.",
+     "url": "https://www.youtube.com/watch?v=ZA5CllS9e78&t=102s",
+     "valeur": "5 (minutes en voiture, vidéo ; fiche : 15 minutes en taxi)"
+    }
+   ],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [],
+   "raison": "Revue du Renaissance Wind Creek Aruba : le complexe hôtelier et marina du centre d'Oranjestad, avec son accès à l'île privée. Le texte ne décrit pas les places ",
+   "verdict": "ce_lieu"
+  }
+ }
+}

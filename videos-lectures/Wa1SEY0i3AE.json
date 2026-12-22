@@ -1,0 +1,28 @@
+{
+ "id": "Wa1SEY0i3AE",
+ "lieux": {
+  "caraibes-gps/4.09/Pebbles Beach": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "surete_note",
+     "confiance": "moyenne",
+     "justification": "Incident rapporté par un seul vidéaste dans la description ; vidéo du 26 sept. 2026.",
+     "url": "https://www.youtube.com/watch?v=Wa1SEY0i3AE",
+     "valeur": "Un vidéaste signale un homme qui le suit puis l'interpelle au sujet du filmage (vidéo du 26 sept. 2026)"
+    },
+    {
+     "champ": "paysage",
+     "confiance": "moyenne",
+     "justification": "Description du 26 sept. 2026 : vidéaste qui vante la vue et la plage, « parmi les meilleures » de l'île.",
+     "url": "https://www.youtube.com/watch?v=Wa1SEY0i3AE",
+     "valeur": "tres_beau"
+    }
+   ],
+   "raison": "Décrit Pebbles Beach (Carlisle Bay, Bridgetown) : plage, chevaux, eau claire, sans parler de mouillage.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

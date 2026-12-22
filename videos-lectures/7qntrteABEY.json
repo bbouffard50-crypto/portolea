@@ -1,0 +1,28 @@
+{
+ "id": "7qntrteABEY",
+ "lieux": {
+  "caraibes-gps/2.49/The Baths": {
+   "contradictions": [],
+   "date": "2026-12-07",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "affluence_periode",
+     "confiance": "moyenne",
+     "justification": "Vidéo de 2026 : l'auteur anticipe des files plus longues pour les ferries arrivant vers le milieu de la matinée.",
+     "url": "https://www.youtube.com/watch?v=7qntrteABEY&t=292s",
+     "valeur": "Files d'attente longues pour les ferries arrivant en milieu de matinée"
+    },
+    {
+     "champ": "svc_taxi",
+     "confiance": "moyenne",
+     "justification": "Vidéo de 2026 : navette entre le ferry et le parc, départs décrits toutes les ~20 min, prise en charge face au bâtiment du bar.",
+     "url": "https://www.youtube.com/watch?v=7qntrteABEY&t=551s",
+     "valeur": "Sur place"
+    }
+   ],
+   "raison": "Vidéo de visite des Baths depuis Tortola en ferry : transcription exploitable sur les trajets, les tarifs et l'affluence.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

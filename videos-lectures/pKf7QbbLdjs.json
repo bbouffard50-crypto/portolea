@@ -1,0 +1,21 @@
+{
+ "id": "pKf7QbbLdjs",
+ "lieux": {
+  "osm/n2112369014": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "calme_note",
+     "confiance": "moyenne",
+     "justification": "Dit par l'équipage en arrivant dans la baie, par jour de grand vent ; observation ponctuelle.",
+     "url": "https://www.youtube.com/watch?v=pKf7QbbLdjs&t=347s",
+     "valeur": "Protégé à l'intérieur de la baie, agité dehors par le vent"
+    }
+   ],
+   "raison": "Visite de Man-O-War Cay incluant le marina et son restaurant, le champ de bouées et les quais publics.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

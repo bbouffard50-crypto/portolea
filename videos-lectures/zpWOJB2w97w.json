@@ -1,0 +1,21 @@
+{
+ "id": "zpWOJB2w97w",
+ "lieux": {
+  "caraibes-gps/3.02/Little Bay": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "calme_note",
+     "confiance": "moyenne",
+     "justification": "Description de la vidéo (2026-07-14) tournée sur place : coin tranquille, vagues douces contre les rochers, sons naturels seuls.",
+     "url": "https://www.youtube.com/watch?v=zpWOJB2w97w",
+     "valeur": "Coin tranquille, vagues douces contre les rochers"
+    }
+   ],
+   "raison": "Titre et description parlent de Little Bay (petite crique rocheuse, calme) ; aucune transcription, la description seule est utilisée.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

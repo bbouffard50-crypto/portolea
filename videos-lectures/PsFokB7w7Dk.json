@@ -1,0 +1,21 @@
+{
+ "id": "PsFokB7w7Dk",
+ "lieux": {
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Chatham Bay, Union Island": {
+   "contradictions": [],
+   "date": "2026-12-07",
+   "modele": "haiku",
+   "propositions": [],
+   "raison": "Tournage à Union Island, présentée comme centre des Grenadines ; Chatham Bay ni son mouillage ne sont nommés, le lien est l'île seule.",
+   "verdict": "ce_lieu"
+  },
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Richmond Bay / Belmont / Big Sand / Bloody Bay / Anchorage Bay, Union Island": {
+   "contradictions": [],
+   "date": "2026-12-07",
+   "modele": "haiku",
+   "propositions": [],
+   "raison": "Émission sur Union Island et les Grenadines ; Richmond Bay n'y est pas nommée, la baie du spot de kitesurf n'est pas identifiée, et rien ne désigne un autre lie",
+   "verdict": "ce_lieu"
+  }
+ }
+}

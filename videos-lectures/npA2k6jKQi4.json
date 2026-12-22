@@ -1,0 +1,21 @@
+{
+ "id": "npA2k6jKQi4",
+ "lieux": {
+  "mediterranee-guides/osm-es/Port de la Ginesta": {
+   "contradictions": [],
+   "date": "2026-12-20",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "catamarans",
+     "confiance": "moyenne",
+     "justification": "Description : port classé multihull friendly, réservant un nombre de places conséquent aux multicoques de passage (vidéo de mai 2024).",
+     "url": "https://www.youtube.com/watch?v=npA2k6jKQi4",
+     "valeur": "oui"
+    }
+   ],
+   "raison": "Titre, description et transcription parlent de Port Ginesta : salon multicoque tenu dans cette marina, près de Barcelone.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

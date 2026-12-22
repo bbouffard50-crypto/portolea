@@ -1,0 +1,21 @@
+{
+ "id": "9fy6glPgmP4",
+ "lieux": {
+  "mediterranee-guides/albanie/Shëngjin port": {
+   "contradictions": [],
+   "date": "2026-12-20",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "calme",
+     "confiance": "moyenne",
+     "justification": "Description (vidéo du 7 août 2026) : la ville s'anime après le coucher du soleil, promenade animée, musique et lumières.",
+     "url": "https://www.youtube.com/watch?v=9fy6glPgmP4",
+     "valeur": "anime_soir"
+    }
+   ],
+   "raison": "Description et transcription décrivent une promenade nocturne à Shëngjin (Lezhë, Albanie), avec la promenade et les restaurants.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "Y91SMlgAK_Y",
+ "lieux": {
+  "caraibes-gps/1.32/Fernández Bay": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_restaurant",
+     "confiance": "haute",
+     "justification": "Le resort dit servir petit-déjeuner, déjeuner et dîner sur place (vidéo de juin 2024, séjour sur l'île).",
+     "url": "https://www.youtube.com/watch?v=Y91SMlgAK_Y&t=302s",
+     "valeur": "Sur place"
+    },
+    {
+     "champ": "svc_bar",
+     "confiance": "haute",
+     "justification": "Le resort indique avoir un bar sur place avec son propre barman, décrit par le personnel à la plage.",
+     "url": "https://www.youtube.com/watch?v=Y91SMlgAK_Y&t=233s",
+     "valeur": "Sur place"
+    }
+   ],
+   "raison": "Vidéo de séjour à Fernandez Bay (Cat Island) : description et transcription décrivent le resort, sa plage et son restaurant.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

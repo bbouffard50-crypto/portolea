@@ -1,0 +1,20 @@
+{
+ "id": "zrur9jbM-iY",
+ "lieux": {
+  "caraibes-gps/1.07/Bimini Cove Marina": {
+   "contradictions": [
+    {
+     "champ": "approche",
+     "justification": "Vidéo 2024 : l'entrée du chenal mène directement à l'Atlantique et l'accès est jugé facile ; le champ indique une approche délicate, de jour seulement.",
+     "url": "https://www.youtube.com/watch?v=zrur9jbM-iY&t=238s",
+     "valeur": "Facile, entrée directe depuis l'Atlantique"
+    }
+   ],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [],
+   "raison": "Visite détaillée de la marina Bimini Cove : pontons, eau et électricité sur les quais, VHF 68, accès à l'entrée.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

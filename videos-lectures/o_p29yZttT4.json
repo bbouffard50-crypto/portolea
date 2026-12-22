@@ -1,0 +1,21 @@
+{
+ "id": "o_p29yZttT4",
+ "lieux": {
+  "caraibes-gps/2.49/Savannah Bay": {
+   "contradictions": [],
+   "date": "2026-12-13",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "paysage",
+     "confiance": "moyenne",
+     "justification": "Vidéo tournée sur place ; l'auteur qualifie le lieu de spectaculaire (vue par drone), date de la vidéo 2026-06-09.",
+     "url": "https://www.youtube.com/watch?v=o_p29yZttT4&t=7s",
+     "valeur": "exceptionnel"
+    }
+   ],
+   "raison": "Vidéo tournée à Savannah Bay (Virgin Gorda), avec mention de l'entrée de la baie et de la baignade sur place.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

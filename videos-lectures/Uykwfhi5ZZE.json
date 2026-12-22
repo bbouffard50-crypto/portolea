@@ -1,0 +1,35 @@
+{
+ "id": "Uykwfhi5ZZE",
+ "lieux": {
+  "caraibes-gps/2.54/Scrub Island Marina": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "activites",
+     "confiance": "moyenne",
+     "justification": "Vidéo 1 : plongée depuis le resort, randonnée, kayaks et paddle offerts, tours. Vidéo 2 : tournoi de pêche basé au resort.",
+     "url": "https://www.youtube.com/watch?v=Uykwfhi5ZZE",
+     "valeur": "plongee; randonnee; glisse; excursion; peche"
+    },
+    {
+     "champ": "paysage",
+     "confiance": "haute",
+     "justification": "Dit sur place : « beautiful place » ; vues sur l'île décrites comme belles.",
+     "url": "https://www.youtube.com/watch?v=Uykwfhi5ZZE&t=12s",
+     "valeur": "tres_beau"
+    },
+    {
+     "champ": "svc_supermarche",
+     "confiance": "moyenne",
+     "justification": "Le marché du resort est décrit comme cher mais très pratique (basse saison, oct. 2026).",
+     "url": "https://www.youtube.com/watch?v=Uykwfhi5ZZE",
+     "valeur": "Sur place"
+    }
+   ],
+   "raison": "Visite du resort et de la marina de Scrub Island en basse saison (oct. 2026), avec commentaires sur place.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

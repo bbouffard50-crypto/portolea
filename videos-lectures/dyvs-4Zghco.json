@@ -1,0 +1,35 @@
+{
+ "id": "dyvs-4Zghco",
+ "lieux": {
+  "caraibes-gps/2.44/Hurricane Hole": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "capacite",
+     "confiance": "moyenne",
+     "justification": "Décrit comme vaste, avec plusieurs baies à explorer ; aucun nombre de bateaux n'est donné.",
+     "url": "https://www.youtube.com/watch?v=dyvs-4Zghco&t=275s",
+     "valeur": "grande"
+    },
+    {
+     "champ": "fonds_marins",
+     "confiance": "moyenne",
+     "justification": "Récifs coralliens décrits comme beaux le long des affleurements rocheux, près des mangroves.",
+     "url": "https://www.youtube.com/watch?v=dyvs-4Zghco&t=123s",
+     "valeur": "tres_beaux"
+    },
+    {
+     "champ": "affluence",
+     "confiance": "moyenne",
+     "justification": "La description le présente comme un mouillage populaire pour les voiliers pendant la saison des ouragans.",
+     "url": "https://www.youtube.com/watch?v=dyvs-4Zghco",
+     "valeur": "frequente"
+    }
+   ],
+   "raison": "Snorkeling à Hurricane Hole : décrit les baies, la mangrove et les récifs proches.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

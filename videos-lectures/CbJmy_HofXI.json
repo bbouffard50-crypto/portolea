@@ -1,0 +1,35 @@
+{
+ "id": "CbJmy_HofXI",
+ "lieux": {
+  "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Saint-Félix / Pointe de la Saline / Petit-Havre": {
+   "contradictions": [
+    {
+     "champ": "fond",
+     "justification": "L'ancre a été jetée dans l'herbier et le sable, à distance du récif ; la fiche indique roche.",
+     "url": "https://www.youtube.com/watch?v=CbJmy_HofXI&t=21s",
+     "valeur": "sable ; herbier"
+    }
+   ],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "eau",
+     "confiance": "moyenne",
+     "justification": "Plongée décrite dans une eau très limoneuse, avec soleil bas ; visibilité faible (vidéo de la semaine, date non précisée).",
+     "url": "https://www.youtube.com/watch?v=CbJmy_HofXI&t=102s",
+     "valeur": "trouble"
+    },
+    {
+     "champ": "fonds_marins",
+     "confiance": "moyenne",
+     "justification": "Beaucoup de corail et quelques poissons, anémones et poissons-lions vus ; pas le meilleur spot de la semaine.",
+     "url": "https://www.youtube.com/watch?v=CbJmy_HofXI&t=33s",
+     "valeur": "interessants"
+    }
+   ],
+   "raison": "Snorkeling sur le récif près de Saint-Félix ; l'ancrage est mentionné juste à l'est du site.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

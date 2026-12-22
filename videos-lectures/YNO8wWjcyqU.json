@@ -1,0 +1,56 @@
+{
+ "id": "YNO8wWjcyqU",
+ "lieux": {
+  "mediterranee-guides/albanie/Ksamil": {
+   "contradictions": [],
+   "date": "2026-12-20",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "plage",
+     "confiance": "moyenne",
+     "justification": "Le commentaire décrit les plages de Ksamil comme parmi les plus belles de la côte ; formulation générale, non chiffrée.",
+     "url": "https://www.youtube.com/watch?v=YNO8wWjcyqU&t=95s",
+     "valeur": "belle"
+    },
+    {
+     "champ": "eau",
+     "confiance": "moyenne",
+     "justification": "Le commentaire dit que l'eau est inhabituellement claire et peu profonde près des îlots ; date de la vidéo, 2026-03-10.",
+     "url": "https://www.youtube.com/watch?v=YNO8wWjcyqU&t=95s",
+     "valeur": "cristalline"
+    },
+    {
+     "champ": "svc_restaurant",
+     "confiance": "moyenne",
+     "justification": "Le commentaire indique que clubs de plage, restaurants et petits hôtels bordent le rivage.",
+     "url": "https://www.youtube.com/watch?v=YNO8wWjcyqU&t=72s",
+     "valeur": "sur_place"
+    },
+    {
+     "champ": "svc_taxi",
+     "confiance": "moyenne",
+     "justification": "Le commentaire indique que les taxis sont faciles à trouver sur la route côtière, et que des bus locaux circulent souvent.",
+     "url": "https://www.youtube.com/watch?v=YNO8wWjcyqU&t=40s",
+     "valeur": "sur_place"
+    },
+    {
+     "champ": "affluence_periode",
+     "confiance": "moyenne",
+     "justification": "Le commentaire indique que la population passe d'environ 3 000 habitants à un afflux très important de visiteurs en été.",
+     "url": "https://www.youtube.com/watch?v=YNO8wWjcyqU&t=63s",
+     "valeur": "En été, forte affluence de vacanciers ; clubs de plage et restaurants pleins"
+    },
+    {
+     "champ": "activites",
+     "confiance": "moyenne",
+     "justification": "Le commentaire indique que le parc archéologique de Butrint, à environ 4 km au sud, se visite en combinaison avec Ksamil.",
+     "url": "https://www.youtube.com/watch?v=YNO8wWjcyqU&t=106s",
+     "valeur": "visite"
+    }
+   ],
+   "raison": "La vidéo est consacrée à Ksamil : plages, petites îles, village et accès depuis Sarandë, avec une mention de Butrint à proximité.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

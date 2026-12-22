@@ -1,0 +1,35 @@
+{
+ "id": "7mNekMK-YeA",
+ "lieux": {
+  "caraibes-gps/3.15/Île Fourchue": {
+   "contradictions": [
+    {
+     "champ": "longueur_max",
+     "justification": "Le skipper, sur place, dit que le parc marin limite les yachts à 20 m ; la fiche indique 25 m.",
+     "url": "https://www.youtube.com/watch?v=7mNekMK-YeA&t=434s",
+     "valeur": "20"
+    }
+   ],
+   "date": "2026-12-07",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "fond",
+     "confiance": "haute",
+     "justification": "Le skipper, sur place, dit que le fond est surtout de galets, avec quelques zones sableuses ; ancrage sur sable.",
+     "url": "https://www.youtube.com/watch?v=7mNekMK-YeA&t=244s",
+     "valeur": "galets ; sable"
+    },
+    {
+     "champ": "plage",
+     "confiance": "moyenne",
+     "justification": "Le skipper décrit à l'arrivée une petite plage, très agréable.",
+     "url": "https://www.youtube.com/watch?v=7mNekMK-YeA&t=306s",
+     "valeur": "petite"
+    }
+   ],
+   "raison": "Vidéo de navigation vers Île Fourchue depuis Gustavia : mouillage à l'ancre, plage, randonnée et règle de longueur de la réserve.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "unaIT25jIbc",
+ "lieux": {
+  "caraibes-gps/2.46/Nanny Cay Marina": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_gaz",
+     "confiance": "haute",
+     "justification": "Vidéo tournée sur place : on y achète son propane à la station de Nanny Cay, près du ponton de charter.",
+     "url": "https://www.youtube.com/watch?v=unaIT25jIbc&t=44s",
+     "valeur": "sur_place"
+    },
+    {
+     "champ": "svc_taxi",
+     "confiance": "haute",
+     "justification": "Vidéo tournée sur place : une station de taxis se trouve sur le site de Nanny Cay, à côté du distributeur.",
+     "url": "https://www.youtube.com/watch?v=unaIT25jIbc&t=44s",
+     "valeur": "sur_place"
+    }
+   ],
+   "raison": "Présentation à pied du site de Nanny Cay : chantier, station de gaz, taxis, commerces et restauration.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

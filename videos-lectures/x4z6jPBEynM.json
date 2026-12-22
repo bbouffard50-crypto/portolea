@@ -1,0 +1,20 @@
+{
+ "id": "x4z6jPBEynM",
+ "lieux": {
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Fort-de-France, Étang Z’Abricots": {
+   "contradictions": [
+    {
+     "champ": "places",
+     "justification": "La description (vidéo de 2014, inauguration) annonce 340 places ; la fiche indique 330.",
+     "url": "https://www.youtube.com/watch?v=x4z6jPBEynM",
+     "valeur": "340"
+    }
+   ],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [],
+   "raison": "Titre et description parlent de l'Étang Z'Abricots à Fort-de-France ; aucune transcription disponible.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

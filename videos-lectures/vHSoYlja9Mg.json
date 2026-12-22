@@ -1,0 +1,35 @@
+{
+ "id": "vHSoYlja9Mg",
+ "lieux": {
+  "caraibes-gps/1.05.3/Boot Key Harbor": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_eau_quai",
+     "confiance": "haute",
+     "justification": "Un intervenant sur place dit que le marina a une quinzaine de places au ponton avec branchement électrique et eau (vidéo de 2023).",
+     "url": "https://www.youtube.com/watch?v=vHSoYlja9Mg&t=426s",
+     "valeur": "Sur place"
+    },
+    {
+     "champ": "svc_glace",
+     "confiance": "moyenne",
+     "justification": "Glace gratuite mentionnée au marina, liée à un achat de 15 gallons de carburant ; formulation indirecte.",
+     "url": "https://www.youtube.com/watch?v=vHSoYlja9Mg&t=48s",
+     "valeur": "Sur place"
+    },
+    {
+     "champ": "svc_gaz",
+     "confiance": "moyenne",
+     "justification": "Un intervenant dit que le propane se trouve de l'autre côté de la rue du marina, où l'on peut faire remplir les bouteilles.",
+     "url": "https://www.youtube.com/watch?v=vHSoYlja9Mg&t=362s",
+     "valeur": "À proximité (1 à 3 km)"
+    }
+   ],
+   "raison": "Vidéo tournée au Marathon City Marina dans Boot Key Harbor, avec le mouillage, les services du marina et la vie des plaisanciers.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

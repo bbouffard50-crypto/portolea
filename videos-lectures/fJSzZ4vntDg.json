@@ -1,0 +1,21 @@
+{
+ "id": "fJSzZ4vntDg",
+ "lieux": {
+  "atlantique-guides/cap-vert/Tarrafal": {
+   "contradictions": [],
+   "date": "2026-12-18",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "activites",
+     "confiance": "moyenne",
+     "justification": "Description : chapitre consacré à la visite d'un musée lié au camp de Tarrafal (vidéo de 2026).",
+     "url": "https://www.youtube.com/watch?v=fJSzZ4vntDg",
+     "valeur": "visite"
+    }
+   ],
+   "raison": "Description et chapitres nommément Tarrafal (plage, marché municipal, musée) ; transcription essentiellement musicale.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

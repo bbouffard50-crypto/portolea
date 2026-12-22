@@ -1,0 +1,42 @@
+{
+ "id": "e-jJJGCQwTs",
+ "lieux": {
+  "caraibes-gps/4.21/True Blue Bay": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_boulangerie",
+     "confiance": "haute",
+     "justification": "Visite du resort : une boulangerie sur place où les gâteaux et pâtisseries sont faits chaque jour (vidéo de 2026).",
+     "url": "https://www.youtube.com/watch?v=e-jJJGCQwTs&t=933s",
+     "valeur": "sur_place"
+    },
+    {
+     "champ": "svc_glace",
+     "confiance": "haute",
+     "justification": "Visite du resort : de la glace maison est fabriquée sur place chaque jour à la boulangerie (vidéo de 2026).",
+     "url": "https://www.youtube.com/watch?v=e-jJJGCQwTs&t=956s",
+     "valeur": "sur_place"
+    },
+    {
+     "champ": "svc_bar",
+     "confiance": "haute",
+     "justification": "Visite du resort : un bar au bord de la piscine, ouvert chaque jour à 11 h (vidéo de 2026).",
+     "url": "https://www.youtube.com/watch?v=e-jJJGCQwTs&t=629s",
+     "valeur": "sur_place"
+    },
+    {
+     "champ": "calme_note",
+     "confiance": "moyenne",
+     "justification": "Le resort organise un groupe suivi d'un DJ le mercredi soir ; indirect pour le mouillage (vidéo de 2026).",
+     "url": "https://www.youtube.com/watch?v=e-jJJGCQwTs&t=476s",
+     "valeur": "Musique et DJ le mercredi soir au restaurant du resort"
+    }
+   ],
+   "raison": "Visite filmée du True Blue Bay Boutique Resort à Grenade, avec transcription complète sur le resort.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "81M4ATb7zws",
+ "lieux": {
+  "caraibes-gps/4.28/Las Cuevas Bay": {
+   "contradictions": [],
+   "date": "2026-12-07",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "eau",
+     "confiance": "moyenne",
+     "justification": "Description de la vidéo de 2022 : eaux décrites comme cristallines. Non vérifié à l'oral.",
+     "url": "https://www.youtube.com/watch?v=81M4ATb7zws",
+     "valeur": "cristalline"
+    },
+    {
+     "champ": "calme_note",
+     "confiance": "moyenne",
+     "justification": "Description de la vidéo de 2022 : eaux très calmes et apaisantes. Indication écrite par l'auteur, non vérifiée sur place.",
+     "url": "https://www.youtube.com/watch?v=81M4ATb7zws",
+     "valeur": "Eaux décrites comme très calmes, selon la description de la vidéo de 2022"
+    }
+   ],
+   "raison": "Description et drone situés à Las Cuevas Beach, North Coast Road ; eaux décrites comme cristallines et très calmes, aucune parole.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

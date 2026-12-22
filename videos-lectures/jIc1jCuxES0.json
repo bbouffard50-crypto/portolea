@@ -1,0 +1,21 @@
+{
+ "id": "jIc1jCuxES0",
+ "lieux": {
+  "caraibes-gps/1.17/Spanish Cay Marina": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_glace",
+     "confiance": "moyenne",
+     "justification": "Après le paiement à l'entrée de Spanish Cay, l'équipage indique avoir pris de la glace ; le service n'est pas nommé explicitement (vidéo du 31/05/2025).",
+     "url": "https://www.youtube.com/watch?v=jIc1jCuxES0&t=179s",
+     "valeur": "sur_place"
+    }
+   ],
+   "raison": "Escale carburant et achat de glace à la marina de Spanish Cay, sortie de pêche dans les cayes du nord d'Abaco.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

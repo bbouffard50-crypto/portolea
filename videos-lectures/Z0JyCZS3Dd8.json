@@ -1,0 +1,21 @@
+{
+ "id": "Z0JyCZS3Dd8",
+ "lieux": {
+  "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Marina Bas-du-Fort, Le Gosier": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "calme",
+     "confiance": "moyenne",
+     "justification": "Description : « lively nightlife with music » sur le village de la marina ; indirect, pas de constat de soirée sur place.",
+     "url": "https://www.youtube.com/watch?v=Z0JyCZS3Dd8",
+     "valeur": "Animé le soir"
+    }
+   ],
+   "raison": "Titre, description et transcription décrivent la marina Bas-du-Fort (commerces, carburant, eau, horaires du week-end), même si la vidéo la situe à Pointe-à-Pitr",
+   "verdict": "ce_lieu"
+  }
+ }
+}

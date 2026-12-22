@@ -1,0 +1,20 @@
+{
+ "id": "NxgUwLkJqyE",
+ "lieux": {
+  "caraibes-gps/2.27/Isla Catalina": {
+   "contradictions": [
+    {
+     "champ": "plage",
+     "justification": "L'auteur dit que la plage est assez étendue ; la fiche indique « Petite plage ».",
+     "url": "https://www.youtube.com/watch?v=NxgUwLkJqyE&t=815s",
+     "valeur": "Plage étendue"
+    }
+   ],
+   "date": "2026-12-07",
+   "modele": "haiku",
+   "propositions": [],
+   "raison": "Vlog d'une excursion à Isla Catalina depuis La Romana : plage, snorkeling et retour en tour organisé.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

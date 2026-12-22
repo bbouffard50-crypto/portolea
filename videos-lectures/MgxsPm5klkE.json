@@ -1,0 +1,42 @@
+{
+ "id": "MgxsPm5klkE",
+ "lieux": {
+  "mediterranee-guides/chypre/Ayia Napa Marina": {
+   "contradictions": [],
+   "date": "2026-12-20",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_pharmacie",
+     "confiance": "moyenne",
+     "justification": "Le vidéaste montre une pharmacie dans la marina et indique qu'elle est ouverte (vidéo de 2026).",
+     "url": "https://www.youtube.com/watch?v=MgxsPm5klkE&t=962s",
+     "valeur": "Sur place"
+    },
+    {
+     "champ": "svc_bar",
+     "confiance": "faible",
+     "justification": "Un café (coffee shop) est signalé au bout de la marina ; ce n'est pas un bar ou snack explicite (vidéo de 2026).",
+     "url": "https://www.youtube.com/watch?v=MgxsPm5klkE&t=189s",
+     "valeur": "Sur place"
+    },
+    {
+     "champ": "calme",
+     "confiance": "moyenne",
+     "justification": "Le vidéaste dit qu'il y a beaucoup à faire le soir à la marina et qu'il vaut la peine d'y venir (vidéo de 2026).",
+     "url": "https://www.youtube.com/watch?v=MgxsPm5klkE&t=867s",
+     "valeur": "anime_soir"
+    },
+    {
+     "champ": "paysage",
+     "confiance": "moyenne",
+     "justification": "Le vidéaste trouve la marina et ses yachts très beaux (vidéo de 2026).",
+     "url": "https://www.youtube.com/watch?v=MgxsPm5klkE&t=40s",
+     "valeur": "tres_beau"
+    }
+   ],
+   "raison": "Visite complète de l'Ayia Napa Marina : tour, restaurants, spa, parking, plages et villas, en anglais.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

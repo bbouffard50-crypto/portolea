@@ -1,0 +1,28 @@
+{
+ "id": "mns8xu7FrEA",
+ "lieux": {
+  "mediterranee-guides/baleares/S'Espalmador": {
+   "contradictions": [],
+   "date": "2026-12-20",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "plage",
+     "confiance": "moyenne",
+     "justification": "Dit que c’est la plage la plus célèbre de Formentera (environ 500 m de long sur 50 m de large), vidéo du 16/09/2026.",
+     "url": "https://www.youtube.com/watch?v=mns8xu7FrEA&t=168s",
+     "valeur": "remarquable"
+    },
+    {
+     "champ": "eau",
+     "confiance": "moyenne",
+     "justification": "Description : eaux turquoise décrites comme cristallines, dans la description de la vidéo du 16/09/2026.",
+     "url": "https://www.youtube.com/watch?v=mns8xu7FrEA",
+     "valeur": "cristalline"
+    }
+   ],
+   "raison": "Titre, description et transcription décrivent une croisière en catamaran qui fait escale à S’Espalmador, avec la plage.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

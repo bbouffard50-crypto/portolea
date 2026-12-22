@@ -1,0 +1,20 @@
+{
+ "id": "iZicpFgGDjs",
+ "lieux": {
+  "caraibes-gps/2.41/Honeymoon Beach (Water Island)": {
+   "contradictions": [
+    {
+     "champ": "svc_taxi",
+     "justification": "Vidéo du 2024-05-22 : navette gratuite du ferry jusqu'à Honeymoon Beach ; la fiche indique taxi ou bus absent. À vérifier.",
+     "url": "https://www.youtube.com/watch?v=iZicpFgGDjs&t=23s",
+     "valeur": "Sur place (navette gratuite du ferry à la plage)"
+    }
+   ],
+   "date": "2026-12-07",
+   "modele": "haiku",
+   "propositions": [],
+   "raison": "Visite de Water Island : Honeymoon Beach, navette gratuite depuis le ferry, eau calme et sans rochers visibles.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

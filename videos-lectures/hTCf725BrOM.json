@@ -1,0 +1,21 @@
+{
+ "id": "hTCf725BrOM",
+ "lieux": {
+  "osm/w522613051": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "calme",
+     "confiance": "moyenne",
+     "justification": "Le narrateur décrit le port de Nassau comme occupé, avec un quai carburant très fréquenté, en journée.",
+     "url": "https://www.youtube.com/watch?v=hTCf725BrOM&t=528s",
+     "valeur": "anime_jour"
+    }
+   ],
+   "raison": "La description cite « Nassau Harbour Club Marina » et la transcription décrit un avitaillement en gazole au marina.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

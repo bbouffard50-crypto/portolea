@@ -1,0 +1,21 @@
+{
+ "id": "dwANxH9fO08",
+ "lieux": {
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Rivière-Sens, Gourbeyre : marina Sud Ancrage": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [],
+   "raison": "La description nomme la marina de Rivière-Sens (Gourbeyre) et indique qu'on y voit des bateaux ; pas de transcription (aucune parole exploitable).",
+   "verdict": "ce_lieu"
+  },
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Vieux-Fort : Anse Dupuy / pointe du Vieux-Fort": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [],
+   "raison": "Titre sur le trajet vers Vieux-Fort ; pas de description ni de transcription, rien ne désigne un autre lieu.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

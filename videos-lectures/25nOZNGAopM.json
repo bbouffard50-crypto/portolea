@@ -1,0 +1,86 @@
+{
+ "id": "25nOZNGAopM",
+ "lieux": {
+  "caraibes-gps/3.25/Falmouth Harbour": {
+   "contradictions": [
+    {
+     "champ": "longueur_max",
+     "justification": "La vidéo cite 330 ft (≈ 100 m) de longueur max pour les yachts en marina ; la fiche indique 15 m, peut-être pour les bouées.",
+     "url": "https://www.youtube.com/watch?v=25nOZNGAopM&t=48s",
+     "valeur": "100"
+    }
+   ],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "tirant_max",
+     "confiance": "moyenne",
+     "justification": "La vidéo cite une limite de tirant de 20 ft pour les yachts de la marina (≈ 6,1 m, conversion faite).",
+     "url": "https://www.youtube.com/watch?v=25nOZNGAopM&t=48s",
+     "valeur": "6,1"
+    },
+    {
+     "champ": "surete_note",
+     "confiance": "moyenne",
+     "justification": "La vidéo indique que l'accès à la marina inclut une sécurité 24 h/24 ; affirmation de narrateur, non vérifiée sur place.",
+     "url": "https://www.youtube.com/watch?v=25nOZNGAopM&t=25s",
+     "valeur": "Sécurité 24 h/24 incluse à la marina, selon la vidéo"
+    },
+    {
+     "champ": "prix_detail",
+     "confiance": "moyenne",
+     "justification": "Tarifs publiés par la marina au quai, cités par la vidéo du 17/09/2026 ; le tarif d'été n'a pas d'unité dite.",
+     "url": "https://www.youtube.com/watch?v=25nOZNGAopM&t=81s",
+     "valeur": "Quai, hiver : 6,50 $ le pied par jour ; été : 465 $ (unité non précisée, vidéo du 17/09/2026)"
+    }
+   ],
+   "raison": "Présente la marina de Falmouth Harbour : dimensions des quais, limites de tirant, tarifs au quai et sécurité.",
+   "verdict": "ce_lieu"
+  },
+  "caraibes-gps/3.25/Falmouth Harbour Marina": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "longueur_max",
+     "confiance": "haute",
+     "justification": "Vidéo du 2026-09-17 : longueur maximale de navire publiée par l'association professionnelle, 330 ft soit environ 100 m.",
+     "url": "https://www.youtube.com/watch?v=25nOZNGAopM&t=48s",
+     "valeur": "100"
+    },
+    {
+     "champ": "tirant_entree",
+     "confiance": "moyenne",
+     "justification": "Vidéo du 2026-09-17 : limite de tirant d'eau de 20 ft citée pour les navires, convertie en mètres.",
+     "url": "https://www.youtube.com/watch?v=25nOZNGAopM&t=48s",
+     "valeur": "6.1"
+    },
+    {
+     "champ": "prix_inclus",
+     "confiance": "haute",
+     "justification": "Vidéo du 2026-09-17 : postes le long des quais décrits avec eau douce, Wi-Fi fibre et sécurité 24 h incluses.",
+     "url": "https://www.youtube.com/watch?v=25nOZNGAopM&t=25s",
+     "valeur": "Eau douce, Wi-Fi fibre gratuit et sécurité 24 h sur 24 incluses au quai"
+    },
+    {
+     "champ": "svc_eau_quai_tarif",
+     "confiance": "haute",
+     "justification": "Vidéo du 2026-09-17 : l'eau douce est présentée comme incluse dans l'accès aux postes le long des quais.",
+     "url": "https://www.youtube.com/watch?v=25nOZNGAopM&t=25s",
+     "valeur": "compris"
+    },
+    {
+     "champ": "surete_note",
+     "confiance": "haute",
+     "justification": "Vidéo du 2026-09-17 : sécurité 24 h sur 24 citée comme incluse dans l'accès aux postes du quai.",
+     "url": "https://www.youtube.com/watch?v=25nOZNGAopM&t=25s",
+     "valeur": "Sécurité 24 h sur 24 incluse dans l'accès aux postes"
+    }
+   ],
+   "raison": "Vidéo entièrement consacrée à Falmouth Harbour Marina : longueurs maximales, tarifs au quai, services et accès.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

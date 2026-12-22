@@ -1,0 +1,28 @@
+{
+ "id": "GgwPCY6562Y",
+ "lieux": {
+  "caraibes-gps/2.32/Cayo Icacos": {
+   "contradictions": [],
+   "date": "2026-12-14",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "calme_note",
+     "confiance": "moyenne",
+     "justification": "Vidéo de juin 2026 : l'auteur voit beaucoup de charters et de bateaux privés sur la plage en journée, vidéo tournée sur place.",
+     "url": "https://www.youtube.com/watch?v=GgwPCY6562Y&t=944s",
+     "valeur": "Plusieurs charters et bateaux privés, beaucoup de monde en journée"
+    },
+    {
+     "champ": "paysage",
+     "confiance": "moyenne",
+     "justification": "L'auteur juge la vue depuis le haut de l'îlot et l'eau très belles ; avis subjectif, une seule vidéo.",
+     "url": "https://www.youtube.com/watch?v=GgwPCY6562Y&t=1314s",
+     "valeur": "tres_beau"
+    }
+   ],
+   "raison": "Visite à pied des ruines d'une usine de chaux sur Icacos ; passages sur la foule en bateau et l'eau claire, rien sur les fonds ou tarifs.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

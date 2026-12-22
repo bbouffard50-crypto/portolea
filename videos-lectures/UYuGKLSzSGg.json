@@ -1,0 +1,49 @@
+{
+ "id": "UYuGKLSzSGg",
+ "lieux": {
+  "atlantique-guides/osm-es/Puerto Deportivo de San Vicente de la Barquera": {
+   "contradictions": [],
+   "date": "2026-12-18",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "courant",
+     "confiance": "moyenne",
+     "justification": "Le locuteur, sur place, dit que le courant de la rivière est très fort près du pont et de la zone de mouillage.",
+     "url": "https://www.youtube.com/watch?v=UYuGKLSzSGg&t=260s",
+     "valeur": "oui"
+    },
+    {
+     "champ": "courant_detail",
+     "confiance": "moyenne",
+     "justification": "Le locuteur indique que le courant augmente avec les grands coefficients de marée (70 à 103) ; vidéo de 2024.",
+     "url": "https://www.youtube.com/watch?v=UYuGKLSzSGg&t=297s",
+     "valeur": "Courant de rivière fort ; plus fort aux grands coefficients de marée (70 à 103)"
+    },
+    {
+     "champ": "maree",
+     "confiance": "moyenne",
+     "justification": "Le locuteur, sur place, relie grands coefficients (70 à 103), marnage d'environ un mètre et courant plus fort au mouillage.",
+     "url": "https://www.youtube.com/watch?v=UYuGKLSzSGg&t=311s",
+     "valeur": "oui"
+    },
+    {
+     "champ": "disponibilite",
+     "confiance": "moyenne",
+     "justification": "Le jour du tournage (août 2024), le locuteur constate qu'il n'y a pas de place à quai ; un seul constat ponctuel.",
+     "url": "https://www.youtube.com/watch?v=UYuGKLSzSGg&t=110s",
+     "valeur": "complet"
+    },
+    {
+     "champ": "paysage",
+     "confiance": "haute",
+     "justification": "Le locuteur, sur place, qualifie le site de « précieux » et d'endroit idéal, tout en notant son accès difficile.",
+     "url": "https://www.youtube.com/watch?v=UYuGKLSzSGg&t=335s",
+     "valeur": "tres_beau"
+    }
+   ],
+   "raison": "Vidéo tournée sur place au port de San Vicente de la Barquera : mouillage, courant de rivière, absence de place à quai et coefficients de marée.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

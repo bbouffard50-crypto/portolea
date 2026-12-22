@@ -1,0 +1,35 @@
+{
+ "id": "XOXTz09aTXg",
+ "lieux": {
+  "caraibes-gps/1.21/Spanish Wells Harbour": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "surete",
+     "confiance": "moyenne",
+     "justification": "Description : la criminalité y serait quasi inexistante selon les plaisanciers rencontrés ; vidéo de 2023.",
+     "url": "https://www.youtube.com/watch?v=XOXTz09aTXg",
+     "valeur": "aucun"
+    },
+    {
+     "champ": "svc_bar",
+     "confiance": "moyenne",
+     "justification": "Un vlogueur revient d'un happy hour au bar Wreckers à Spanish Wells ; bar cité aussi dans la description.",
+     "url": "https://www.youtube.com/watch?v=XOXTz09aTXg&t=493s",
+     "valeur": "sur_place"
+    },
+    {
+     "champ": "svc_marche",
+     "confiance": "moyenne",
+     "justification": "Marché fermier à Spanish Wells le 2e et 4e samedi du mois, selon le vlogueur (vidéo de 2023).",
+     "url": "https://www.youtube.com/watch?v=XOXTz09aTXg&t=200s",
+     "valeur": "sur_place"
+    }
+   ],
+   "raison": "Description et transcription parlent de Spanish Wells (séjour d'un mois, marché, bars et restaurants).",
+   "verdict": "ce_lieu"
+  }
+ }
+}

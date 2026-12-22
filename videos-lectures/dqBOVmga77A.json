@@ -1,0 +1,21 @@
+{
+ "id": "dqBOVmga77A",
+ "lieux": {
+  "caraibes-gps/2.48/White Bay (Jost Van Dyke)": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "debarque_mouille",
+     "confiance": "moyenne",
+     "justification": "La vidéo indique qu'il n'y a pas de quai à White Bay et que la plupart des visiteurs gagnent la plage à la nage depuis leur bateau.",
+     "url": "https://www.youtube.com/watch?v=dqBOVmga77A&t=38s",
+     "valeur": "oui"
+    }
+   ],
+   "raison": "Vidéo entièrement consacrée à White Bay, Jost Van Dyke, avec transcription et description concordantes.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

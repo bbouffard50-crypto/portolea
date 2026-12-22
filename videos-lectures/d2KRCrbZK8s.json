@@ -1,0 +1,21 @@
+{
+ "id": "d2KRCrbZK8s",
+ "lieux": {
+  "caraibes-gps/2.42/Cruz Bay": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "calme_note",
+     "confiance": "moyenne",
+     "justification": "Description (mai 2024) : l'eau de la plage est en général très calme ; indication sur la plage, pas sur le mouillage.",
+     "url": "https://www.youtube.com/watch?v=d2KRCrbZK8s",
+     "valeur": "Eau généralement très calme, idéale pour la baignade (plage de Great Cruz Bay)"
+    }
+   ],
+   "raison": "Description d'une plage de Great Cruz Bay à St John (même baie que Cruz Bay) ; pas de transcription.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

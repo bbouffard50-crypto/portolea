@@ -1,0 +1,13 @@
+{
+ "id": "Jd62gdRmR38",
+ "lieux": {
+  "pacifique-guides/osm-au/Port Douglas Marina": {
+   "contradictions": [],
+   "date": "2026-12-18",
+   "modele": "haiku",
+   "propositions": [],
+   "raison": "La description cite la marina de Port Douglas et ses bateaux à quai ; la transcription ne contient que des mots sans information utile.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

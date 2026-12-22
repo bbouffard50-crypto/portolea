@@ -1,0 +1,20 @@
+{
+ "id": "NqwOUDS2ZaQ",
+ "lieux": {
+  "caraibes-gps/3.04/Rendezvous Bay": {
+   "contradictions": [
+    {
+     "champ": "plage",
+     "justification": "Description : grande étendue de sable blanc le long de la baie, alors que la fiche indique une petite plage.",
+     "url": "https://www.youtube.com/watch?v=NqwOUDS2ZaQ",
+     "valeur": "longue plage de sable blanc, pas une petite plage"
+    }
+   ],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [],
+   "raison": "Balade filmée sur la plage de Rendezvous Bay ; pas de transcription, seule la description a été lue.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "id": "xsc-S4QuLRg",
+ "lieux": {
+  "osm/w1004992400": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "activites",
+     "confiance": "moyenne",
+     "justification": "Pêche sportive au large, à quelques minutes de la marina ; station de nettoyage du poisson mentionnée (vidéo promotionnelle, 2026-06-13).",
+     "url": "https://www.youtube.com/watch?v=xsc-S4QuLRg&t=129s",
+     "valeur": "peche"
+    }
+   ],
+   "raison": "Présentation d'une copropriété à la marina Blue Marlin Cove à Grand Bahama, nommée dans le titre et la transcription.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

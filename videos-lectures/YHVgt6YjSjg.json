@@ -1,0 +1,35 @@
+{
+ "id": "YHVgt6YjSjg",
+ "lieux": {
+  "mediterranee-guides/albanie/Himarë port": {
+   "contradictions": [],
+   "date": "2026-12-20",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "saison_pleine",
+     "confiance": "haute",
+     "justification": "Tourné en mai : le présentateur dit que la haute saison arrive et que les travaux de préparation sont en cours.",
+     "url": "https://www.youtube.com/watch?v=YHVgt6YjSjg&t=57s",
+     "valeur": "En mai, pas encore la haute saison : travaux de préparation en cours"
+    },
+    {
+     "champ": "activites",
+     "confiance": "moyenne",
+     "justification": "Sentier côtier à pied vers Livadhi, château et vieille ville ; le tour en bateau au départ de Himarë est dans l'autre vidéo.",
+     "url": "https://www.youtube.com/watch?v=YHVgt6YjSjg&t=86s",
+     "valeur": "randonnee ; visite ; excursion"
+    },
+    {
+     "champ": "svc_bar",
+     "confiance": "faible",
+     "justification": "Bars et restaurants sur la promenade au centre de Himarë ; distance par rapport au port non précisée, déduite.",
+     "url": "https://www.youtube.com/watch?v=YHVgt6YjSjg&t=24s",
+     "valeur": "proximite"
+    }
+   ],
+   "raison": "Guide de Himarë : plages, sentier côtier vers Livadhi, vieille ville et château.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

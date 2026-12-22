@@ -1,0 +1,65 @@
+{
+ "id": "2mjGaOCKLPA",
+ "lieux": {
+  "caraibes-gps/1.09/Freeport Harbour": {
+   "contradictions": [
+    {
+     "champ": "nature",
+     "justification": "Vidéo (30/10/2026) : port industriel avec grues et chantiers où accostent des navires de croisière ; aucune mention de plaisance.",
+     "url": "https://www.youtube.com/watch?v=2mjGaOCKLPA&t=7s",
+     "valeur": "Port industriel, escale de paquebots de croisière (Type d’installation)"
+    }
+   ],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_marche",
+     "confiance": "moyenne",
+     "justification": "Vidéo : à quelques minutes à pied du bateau se trouvent le stand de taxis et les étals du marché de paille.",
+     "url": "https://www.youtube.com/watch?v=2mjGaOCKLPA&t=56s",
+     "valeur": "sur_place"
+    }
+   ],
+   "raison": "Titre, description et transcription parlent du port de Freeport (Grand Bahama) où accostent les paquebots de croisière.",
+   "verdict": "ce_lieu"
+  },
+  "osm/n5451943637": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_taxi",
+     "confiance": "moyenne",
+     "justification": "Le guide dit qu'il faut quelques minutes à pied depuis le navire pour atteindre la station de taxis du port.",
+     "url": "https://www.youtube.com/watch?v=2mjGaOCKLPA&t=64s",
+     "valeur": "sur_place"
+    },
+    {
+     "champ": "svc_marche",
+     "confiance": "moyenne",
+     "justification": "Le guide dit qu'il faut quelques minutes à pied depuis le navire pour atteindre les étals du marché de paille.",
+     "url": "https://www.youtube.com/watch?v=2mjGaOCKLPA&t=64s",
+     "valeur": "sur_place"
+    },
+    {
+     "champ": "paysage",
+     "confiance": "moyenne",
+     "justification": "Le guide décrit le quai d'accostage comme un port industriel en activité, entouré de grues et de chantiers navals.",
+     "url": "https://www.youtube.com/watch?v=2mjGaOCKLPA&t=7s",
+     "valeur": "urbain"
+    },
+    {
+     "champ": "activites",
+     "confiance": "moyenne",
+     "justification": "Le guide décrit des excursions organisées au départ du port vers les plages, les grottes et le parc national.",
+     "url": "https://www.youtube.com/watch?v=2mjGaOCKLPA&t=140s",
+     "valeur": "excursion"
+    }
+   ],
+   "raison": "Guide du port de croisière de Freeport (Grand Bahama) : décrit le port, la gare maritime, les taxis et les excursions au départ de là.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

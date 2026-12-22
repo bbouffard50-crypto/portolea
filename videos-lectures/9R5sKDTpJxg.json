@@ -1,0 +1,63 @@
+{
+ "id": "9R5sKDTpJxg",
+ "lieux": {
+  "caraibes-gps/4.25/Saint David’s Harbour": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "prix_montant",
+     "confiance": "haute",
+     "justification": "Bouée de Grenada Marine à 9 US$ la nuit, dit sur place (vidéo de mai 2023).",
+     "url": "https://www.youtube.com/watch?v=9R5sKDTpJxg&t=526s",
+     "valeur": "9"
+    },
+    {
+     "champ": "prix_devise",
+     "confiance": "haute",
+     "justification": "Tarif de bouée annoncé en dollars US (vidéo de mai 2023).",
+     "url": "https://www.youtube.com/watch?v=9R5sKDTpJxg&t=526s",
+     "valeur": "USD"
+    },
+    {
+     "champ": "prix_detail",
+     "confiance": "haute",
+     "justification": "Tarifs relevés en mai 2023 : bouée et laverie (jetons achetés au bureau).",
+     "url": "https://www.youtube.com/watch?v=9R5sKDTpJxg&t=414s",
+     "valeur": "Bouée 9 US$/nuit (05/2023) ; laverie 12 EC$ par lavage ou séchage"
+    },
+    {
+     "champ": "svc_douches",
+     "confiance": "haute",
+     "justification": "Douches et laverie disponibles sur le site, dit lors de la visite.",
+     "url": "https://www.youtube.com/watch?v=9R5sKDTpJxg&t=405s",
+     "valeur": "Sur place"
+    },
+    {
+     "champ": "svc_electricite",
+     "confiance": "haute",
+     "justification": "Spécialistes Raymarine de la marina intervenant sur le bateau au quai.",
+     "url": "https://www.youtube.com/watch?v=9R5sKDTpJxg&t=142s",
+     "valeur": "Sur place"
+    },
+    {
+     "champ": "surete_note",
+     "confiance": "haute",
+     "justification": "Zone du chantier décrite comme sécurisée avec sécurité 24 h/24 (vidéo de mai 2023).",
+     "url": "https://www.youtube.com/watch?v=9R5sKDTpJxg&t=476s",
+     "valeur": "Chantier avec sécurité 24 h/24 et portail sécurisé"
+    },
+    {
+     "champ": "affluence",
+     "confiance": "moyenne",
+     "justification": "Mouillage décrit comme tranquille et peu fréquenté, sans chiffre précis (vidéo de mai 2023).",
+     "url": "https://www.youtube.com/watch?v=9R5sKDTpJxg&t=15s",
+     "valeur": "quelques"
+    }
+   ],
+   "raison": "Vidéo de bord tournée à Saint David's Harbor et chez Grenada Marine : mouillage, bouées, services et chantier.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "id": "68bknzUIuZg",
+ "lieux": {
+  "caraibes-gps/1.12/Boat Harbour Marina": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "paysage",
+     "confiance": "moyenne",
+     "justification": "Le propriétaire qualifie le lieu de « beau » en fin d'entretien ; avis subjectif, vidéo du 2024-07-16.",
+     "url": "https://www.youtube.com/watch?v=68bknzUIuZg&t=261s",
+     "valeur": "tres_beau"
+    }
+   ],
+   "raison": "Entretien en anglais avec le propriétaire du marina sur son histoire, son accès à l'aéroport et ses environs.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

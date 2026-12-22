@@ -1,0 +1,20 @@
+{
+ "id": "wHWwAsa3FGM",
+ "lieux": {
+  "caraibes-gps/4.24/Port Egmont": {
+   "contradictions": [
+    {
+     "champ": "plage",
+     "justification": "Vidéo de 2026 : plage de sable décrite à Mount Egmont Beach, près de Calivigny ; à vérifier si elle est accessible depuis Port Egmont (connu : pas de plage).",
+     "url": "https://www.youtube.com/watch?v=wHWwAsa3FGM&t=488s",
+     "valeur": "Plage de sable visible (Mount Egmont Beach, accès par piste)"
+    }
+   ],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [],
+   "raison": "Balade dans la zone Egmont/Calivigny jusqu'à la plage Mount Egmont, îlot privé visible ; ne décrit ni le mouillage ni les services.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

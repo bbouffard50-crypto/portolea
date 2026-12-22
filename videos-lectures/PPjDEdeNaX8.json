@@ -1,0 +1,56 @@
+{
+ "id": "PPjDEdeNaX8",
+ "lieux": {
+  "osm/w494903704": {
+   "contradictions": [],
+   "date": "2026-12-10",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_essence",
+     "confiance": "moyenne",
+     "justification": "Pompe à carburant sur le ponton de la marina, selon la vidéo de 2025-10 ; type de carburant non précisé.",
+     "url": "https://www.youtube.com/watch?v=PPjDEdeNaX8&t=344s",
+     "valeur": "sur_place"
+    },
+    {
+     "champ": "svc_gaz",
+     "confiance": "moyenne",
+     "justification": "Propane vendu à la station-service juste à côté du camping, selon la vidéo de 2025-10.",
+     "url": "https://www.youtube.com/watch?v=PPjDEdeNaX8&t=302s",
+     "valeur": "proximite"
+    },
+    {
+     "champ": "svc_taxi",
+     "confiance": "haute",
+     "justification": "Arrêt de bus juste sur le site, décrit comme un moyen facile et peu cher de circuler dans les Keys (2025-10).",
+     "url": "https://www.youtube.com/watch?v=PPjDEdeNaX8&t=318s",
+     "valeur": "sur_place"
+    },
+    {
+     "champ": "sanitaires",
+     "confiance": "moyenne",
+     "justification": "Sanitaires décrits comme propres, simples et fonctionnels, selon la vidéo de 2025-10.",
+     "url": "https://www.youtube.com/watch?v=PPjDEdeNaX8&t=279s",
+     "valeur": "corrects"
+    },
+    {
+     "champ": "accueil",
+     "confiance": "moyenne",
+     "justification": "Personnel et visiteurs décrits comme accueillants, selon la vidéo de 2025-10.",
+     "url": "https://www.youtube.com/watch?v=PPjDEdeNaX8&t=512s",
+     "valeur": "bon"
+    },
+    {
+     "champ": "calme",
+     "confiance": "moyenne",
+     "justification": "Marina décrite comme paisible, avec des soirées passées à marcher sur les pontons (2025-10).",
+     "url": "https://www.youtube.com/watch?v=PPjDEdeNaX8&t=353s",
+     "valeur": "calme"
+    }
+   ],
+   "raison": "Visite du Sunshine Key RV Resort & Marina, avec marina, services et points forts et faibles.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

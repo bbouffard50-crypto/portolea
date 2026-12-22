@@ -1,0 +1,35 @@
+{
+ "id": "6m1f9qYCTBU",
+ "lieux": {
+  "caraibes-gps/2.53/Deadman’s Bay": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "calme",
+     "confiance": "moyenne",
+     "justification": "Sur place, la vidéo du 25/04/2026 dit que le lieu est très calme, avec peu de bateaux.",
+     "url": "https://www.youtube.com/watch?v=6m1f9qYCTBU&t=608s",
+     "valeur": "silencieux"
+    },
+    {
+     "champ": "calme_note",
+     "confiance": "moyenne",
+     "justification": "Le narrateur, sur place, décrit le lieu comme très calme avec quelques bateaux seulement.",
+     "url": "https://www.youtube.com/watch?v=6m1f9qYCTBU&t=608s",
+     "valeur": "Très calme, seulement quelques bateaux sur place (vidéo du 25/04/2026)"
+    },
+    {
+     "champ": "paysage",
+     "confiance": "moyenne",
+     "justification": "Sur place, la vidéo du 25/04/2026 qualifie la vue de spectaculaire.",
+     "url": "https://www.youtube.com/watch?v=6m1f9qYCTBU&t=608s",
+     "valeur": "exceptionnel"
+    }
+   ],
+   "raison": "Le titre et la transcription situent la vidéo à Deadman's Bay, Peter Island, où l'équipage mouille et déjeune.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

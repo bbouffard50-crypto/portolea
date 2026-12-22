@@ -1,0 +1,21 @@
+{
+ "id": "Nj3GCSyDMa0",
+ "lieux": {
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Cul-de-Sac du Marin : rade, La Duprey et secteur intérieur": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [],
+   "raison": "Titre seul sur la marina du Marin ; description vide et aucune transcription lisibles.",
+   "verdict": "ce_lieu"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Marin, port de plaisance": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [],
+   "raison": "Le titre nomme la marina du Marin en Martinique ; description et transcription vides sur les deux lectures, donc rien d'autre à extraire.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

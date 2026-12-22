@@ -1,0 +1,20 @@
+{
+ "id": "WKom2ZIaUvg",
+ "lieux": {
+  "caraibes-gps/1.11/Hoffman’s Cay": {
+   "contradictions": [
+    {
+     "champ": "abri_de",
+     "justification": "Le vlogueur dit rester au mouillage de Hoffman's Cay en prévision d'un coup de vent du sud-ouest, qu'il dit protégé ; la fiche indique NE, E, SE.",
+     "url": "https://www.youtube.com/watch?v=WKom2ZIaUvg&t=974s",
+     "valeur": "SO"
+    }
+   ],
+   "date": "2026-12-03",
+   "modele": "haiku",
+   "propositions": [],
+   "raison": "Le vlogueur arrive à Hoffman's Cay, mouille, décrit le trou bleu et y fait un passage annexe. Transcription en anglais, lue.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "id": "Yua8BYjLKug",
+ "lieux": {
+  "osm/w593998193": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_eaux_noires",
+     "confiance": "haute",
+     "justification": "Le gérant dit que la marina dispose d'installations de pompage (pump-out) sur place.",
+     "url": "https://www.youtube.com/watch?v=Yua8BYjLKug&t=74s",
+     "valeur": "sur_place"
+    },
+    {
+     "champ": "amperage",
+     "confiance": "haute",
+     "justification": "Le gérant dit que le courant est disponible en 30 A sur presque toute l'installation (vidéo de 2026-09-10).",
+     "url": "https://www.youtube.com/watch?v=Yua8BYjLKug&t=74s",
+     "valeur": "30 A sur presque tous les postes"
+    },
+    {
+     "champ": "disponibilite",
+     "confiance": "faible",
+     "justification": "Le gérant dit que le taux d'occupation est très élevé et la demande forte, déduction pour la réservation en saison.",
+     "url": "https://www.youtube.com/watch?v=Yua8BYjLKug&t=148s",
+     "valeur": "reserver"
+    }
+   ],
+   "raison": "Titre, description et transcription parlent de Hurricane Hole Superyacht Marina à Nassau Harbor (Paradise Island), avec le gérant sur place.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "id": "fMMXrUAMi7U",
+ "lieux": {
+  "caraibes-gps/4.21/Morne Rouge Bay": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [],
+   "raison": "Le titre nomme Morne Rouge Beach, Grenade ; ni description détaillée ni transcription exploitables.",
+   "verdict": "ce_lieu"
+  },
+  "osm/w481554270": {
+   "contradictions": [],
+   "date": "2026-12-12",
+   "modele": "haiku",
+   "propositions": [],
+   "raison": "Le titre indique « Grenada » (autre île) ; la description et la page ne parlent que de cette plage, sans transcription.",
+   "verdict": "autre_lieu"
+  }
+ }
+}

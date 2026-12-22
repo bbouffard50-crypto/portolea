@@ -1,0 +1,42 @@
+{
+ "id": "nkGdFTrvfq4",
+ "lieux": {
+  "caraibes-gps/1.25/Norman’s Cay Marina": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_essence",
+     "confiance": "haute",
+     "justification": "Vidéo de févr. 2026 : un quai carburant y permet de prendre de l'essence ou du diesel (« gas or diesel »).",
+     "url": "https://www.youtube.com/watch?v=nkGdFTrvfq4&t=75s",
+     "valeur": "sur_place"
+    },
+    {
+     "champ": "svc_restaurant",
+     "confiance": "haute",
+     "justification": "Vidéo de févr. 2026 : deux restaurants sur l'île, dont le Yacht Club ; Macduff's fermé pour travaux à ce moment-là.",
+     "url": "https://www.youtube.com/watch?v=nkGdFTrvfq4&t=84s",
+     "valeur": "sur_place"
+    },
+    {
+     "champ": "svc_supermarche",
+     "confiance": "haute",
+     "justification": "Vidéo de févr. 2026 : petite épicerie sur l'île, produits frais limités, produits d'épicerie variés.",
+     "url": "https://www.youtube.com/watch?v=nkGdFTrvfq4&t=174s",
+     "valeur": "sur_place"
+    },
+    {
+     "champ": "calme_note",
+     "confiance": "moyenne",
+     "justification": "Vidéo de févr. 2026 : l'île est décrite comme assez calme et isolée, sans précision sur le bruit de nuit au mouillage.",
+     "url": "https://www.youtube.com/watch?v=nkGdFTrvfq4&t=18s",
+     "valeur": "Île plutôt calme et isolée, selon une vidéo de févr. 2026"
+    }
+   ],
+   "raison": "Titre et transcription décrivent Norman's Cay (Exumas, Bahamas) : quai, station carburant, restaurants et épicerie sur l'île.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

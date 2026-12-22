@@ -1,0 +1,28 @@
+{
+ "id": "IVz2ks7sTfk",
+ "lieux": {
+  "caraibes-gps/4.41/Klein Curaçao": {
+   "contradictions": [],
+   "date": "2026-12-03",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_bar",
+     "confiance": "haute",
+     "justification": "Le guide dit qu'il y a un bar de plage dans la maison de plage de Klein Curaçao (vidéo de l'opérateur Miss Ann).",
+     "url": "https://www.youtube.com/watch?v=IVz2ks7sTfk&t=98s",
+     "valeur": "Sur place"
+    },
+    {
+     "champ": "svc_douches",
+     "confiance": "haute",
+     "justification": "Le guide dit que la maison de plage de Klein Curaçao dispose de douches et de toilettes, ombragée.",
+     "url": "https://www.youtube.com/watch?v=IVz2ks7sTfk&t=98s",
+     "valeur": "Sur place"
+    }
+   ],
+   "raison": "Excursion en bateau vers Klein Curaçao : maison de plage, phare, épave, snorkeling, barbecue ; décrit le lieu en détail.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

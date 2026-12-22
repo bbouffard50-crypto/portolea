@@ -1,0 +1,35 @@
+{
+ "id": "r0Y1yI9TPYU",
+ "lieux": {
+  "caraibes-gps/3.40/Champagne Beach": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_bar",
+     "confiance": "moyenne",
+     "justification": "La description cite un bar de plage (« beachside bar ») parmi les commodités du site.",
+     "url": "https://www.youtube.com/watch?v=r0Y1yI9TPYU",
+     "valeur": "Sur place"
+    },
+    {
+     "champ": "calme_note",
+     "confiance": "moyenne",
+     "justification": "La description conseille le matin, avant les excursions de croisière, pour une mer calme et une bonne visibilité.",
+     "url": "https://www.youtube.com/watch?v=r0Y1yI9TPYU",
+     "valeur": "Le matin, avant l'arrivée des excursions de croisière : mer plus calme et meilleure visibilité"
+    },
+    {
+     "champ": "affluence_periode",
+     "confiance": "faible",
+     "justification": "La description déconseille l'arrivée en journée après les excursions de croisière ; affluence déduite, non chiffrée.",
+     "url": "https://www.youtube.com/watch?v=r0Y1yI9TPYU",
+     "valeur": "Journée, à l'arrivée des excursions de croisière"
+    }
+   ],
+   "raison": "Titre et description parlent de Champagne Beach, à Dominique, près de Pointe Michel ; transcription presque vide.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

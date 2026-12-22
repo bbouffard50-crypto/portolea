@@ -1,0 +1,35 @@
+{
+ "id": "N5d2MJtd0Xc",
+ "lieux": {
+  "caraibes-gps/4.09/Pebbles Beach": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "calme_note",
+     "confiance": "haute",
+     "justification": "Vlogueur sur place : l'eau de Pebbles Beach est relativement calme ; vidéo du 4 sept. 2026.",
+     "url": "https://www.youtube.com/watch?v=N5d2MJtd0Xc&t=712s",
+     "valeur": "Eau relativement calme selon une vidéo du 4 septembre 2026, tournée le matin"
+    },
+    {
+     "champ": "svc_restaurant",
+     "confiance": "moyenne",
+     "justification": "Beach club voisin sur la plage, qui sert nourriture et boissons ; vidéo du 4 sept. 2026.",
+     "url": "https://www.youtube.com/watch?v=N5d2MJtd0Xc&t=909s",
+     "valeur": "Sur place"
+    },
+    {
+     "champ": "svc_bar",
+     "confiance": "moyenne",
+     "justification": "Même beach club sur place, avec boissons ; vidéo du 4 sept. 2026.",
+     "url": "https://www.youtube.com/watch?v=N5d2MJtd0Xc&t=909s",
+     "valeur": "Sur place"
+    }
+   ],
+   "raison": "Pebbles Beach sur Carlisle Bay : chevaux qui nagent le matin, eau relativement calme, beach club voisin.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

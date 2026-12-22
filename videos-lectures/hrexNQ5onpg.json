@@ -1,0 +1,21 @@
+{
+ "id": "hrexNQ5onpg",
+ "lieux": {
+  "osm/w962279125": {
+   "contradictions": [],
+   "date": "2026-12-11",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "pont",
+     "confiance": "haute",
+     "justification": "Skipper à bord dit avoir passé sous le Channel 5 Bridge à la voile sans problème de hauteur (vidéo de 2024-01-29).",
+     "url": "https://www.youtube.com/watch?v=hrexNQ5onpg&t=19s",
+     "valeur": "Channel 5 Bridge : passage à la voile sous le pont, le voilier passe"
+    }
+   ],
+   "raison": "Titre et description annoncent une sortie vers Marathon Boat Yard ; la transcription confirme le lieu (sortie du voilier à terre).",
+   "verdict": "ce_lieu"
+  }
+ }
+}

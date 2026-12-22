@@ -1,0 +1,28 @@
+{
+ "id": "olVsjsQGqR8",
+ "lieux": {
+  "caraibes-gps/1.22/Romora Bay Marina": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_douches",
+     "confiance": "haute",
+     "justification": "Le gérant de la marina dit, sur place, que les douches sont ouvertes 24 h/24 (vidéo sans date précise, 2025).",
+     "url": "https://www.youtube.com/watch?v=olVsjsQGqR8&t=119s",
+     "valeur": "sur_place"
+    },
+    {
+     "champ": "svc_glace",
+     "confiance": "haute",
+     "justification": "Le gérant de la marina dit, sur place, que la glace est disponible à la marina (vidéo de 2025).",
+     "url": "https://www.youtube.com/watch?v=olVsjsQGqR8&t=135s",
+     "valeur": "sur_place"
+    }
+   ],
+   "raison": "Visite de la marina Romora Bay à Harbour Island avec son gérant sur place ; transcription souvent inintelligible.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "id": "JSEFe5N2AW8",
+ "lieux": {
+  "caraibes-gps/2.40/Benner Bay": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_travel_lift",
+     "confiance": "moyenne",
+     "justification": "Description : un chantier nautique de la lagune est présenté comme ayant la seule cale à élévateur (travel-lift) de St Thomas.",
+     "url": "https://www.youtube.com/watch?v=JSEFe5N2AW8",
+     "valeur": "Sur place"
+    },
+    {
+     "champ": "svc_shipchandler",
+     "confiance": "moyenne",
+     "justification": "Description : un magasin de pièces et accessoires marine est indiqué « à proximité » de la lagune, sans distance précise.",
+     "url": "https://www.youtube.com/watch?v=JSEFe5N2AW8",
+     "valeur": "À proximité (1 à 3 km)"
+    },
+    {
+     "champ": "svc_supermarche",
+     "confiance": "moyenne",
+     "justification": "Description : une épicerie complète est indiquée « à proximité » de la lagune, sans distance précise.",
+     "url": "https://www.youtube.com/watch?v=JSEFe5N2AW8",
+     "valeur": "À proximité (1 à 3 km)"
+    }
+   ],
+   "raison": "Titre et description nomment Benner Bay (St Thomas) ; la transcription est inexploitable (deux lignes de bruit).",
+   "verdict": "ce_lieu"
+  }
+ }
+}

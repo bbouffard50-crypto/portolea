@@ -1,0 +1,21 @@
+{
+ "id": "WdPgYG3mots",
+ "lieux": {
+  "caraibes-gps/2.44/Hurricane Hole": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "paysage",
+     "confiance": "haute",
+     "justification": "Sur place, le vidéaste juge le site très beau après la sortie en kayak.",
+     "url": "https://www.youtube.com/watch?v=WdPgYG3mots&t=345s",
+     "valeur": "tres_beau"
+    }
+   ],
+   "raison": "Kayak dans Hurricane Hole et ses baies, avec passage sur les criques et la baie d'Otter.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

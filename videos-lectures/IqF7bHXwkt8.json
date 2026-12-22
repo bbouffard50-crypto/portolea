@@ -1,0 +1,28 @@
+{
+ "id": "IqF7bHXwkt8",
+ "lieux": {
+  "osm/w965369753": {
+   "contradictions": [],
+   "date": "2026-12-11",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_cale",
+     "confiance": "haute",
+     "justification": "Rampe de mise à l'eau unique, à tour de rôle ; fermée à 18 h. Vidéo de 2023-04-07.",
+     "url": "https://www.youtube.com/watch?v=IqF7bHXwkt8&t=252s",
+     "valeur": "sur_place"
+    },
+    {
+     "champ": "activites",
+     "confiance": "moyenne",
+     "justification": "Sortie pour attraper des homards depuis la marina, avec repérage de structures dans l'eau. Vidéo de 2023-04-07.",
+     "url": "https://www.youtube.com/watch?v=IqF7bHXwkt8&t=2s",
+     "valeur": "peche"
+    }
+   ],
+   "raison": "Titre et transcription désignent Plantation Yacht Harbor (Founders Park, Marathon) ; l'auteur évoque la rampe unique de « cette marina ».",
+   "verdict": "ce_lieu"
+  }
+ }
+}

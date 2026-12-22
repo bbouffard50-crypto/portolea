@@ -1,0 +1,28 @@
+{
+ "id": "uIv6Up3FYsA",
+ "lieux": {
+  "caraibes-gps/3.34/Rendezvous Bay": {
+   "contradictions": [],
+   "date": "2026-12-14",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "calme_note",
+     "confiance": "moyenne",
+     "justification": "Équipage sur place, vidéo du 2024-12-13 : mouillage décrit comme assez calme au moment de la visite.",
+     "url": "https://www.youtube.com/watch?v=uIv6Up3FYsA&t=162s",
+     "valeur": "Mouillé sur la plage de Rendezvous, jugé assez calme lors de la visite (vidéo de décembre 2024)"
+    },
+    {
+     "champ": "paysage",
+     "confiance": "moyenne",
+     "justification": "Plage de Rendezvous décrite par l'équipage comme très belle (vidéo du 2024-12-13), opinion sur place.",
+     "url": "https://www.youtube.com/watch?v=uIv6Up3FYsA&t=162s",
+     "valeur": "tres_beau"
+    }
+   ],
+   "raison": "Vidéo de mouillage au Rendezvous Bay (plage de Rendezvous) avec séquence d'ancrage et description du lieu, datée du 2024-12-13.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

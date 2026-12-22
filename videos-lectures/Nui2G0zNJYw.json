@@ -1,0 +1,28 @@
+{
+ "id": "Nui2G0zNJYw",
+ "lieux": {
+  "osm/n8928610265": {
+   "contradictions": [
+    {
+     "champ": "places",
+     "justification": "Vidéo évoque une marina de « 73 slip » ; fiche indique 74. Transcription automatique, à vérifier.",
+     "url": "https://www.youtube.com/watch?v=Nui2G0zNJYw&t=629s",
+     "valeur": "73"
+    }
+   ],
+   "date": "2026-12-11",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_restaurant",
+     "confiance": "faible",
+     "justification": "Restaurants cités à 1 à 4 min de la marina (en voiture, selon la vidéo) ; équivalence en km déduite.",
+     "url": "https://www.youtube.com/watch?v=Nui2G0zNJYw&t=103s",
+     "valeur": "À proximité (1 à 3 km)"
+    }
+   ],
+   "raison": "Visite complète du resort Marlin Bay et de sa marina à Marathon, avec restaurants voisins et activités nautiques.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

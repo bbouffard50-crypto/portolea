@@ -1,0 +1,20 @@
+{
+ "id": "0CwijjTfyvk",
+ "lieux": {
+  "caraibes-gps/2.27/Isla Saona": {
+   "contradictions": [
+    {
+     "champ": "debarque_mouille",
+     "justification": "Un résident dit qu'avant il fallait se mouiller les pieds, mais qu'on accoste désormais directement sur le muelle. Vidéo de 2025.",
+     "url": "https://www.youtube.com/watch?v=0CwijjTfyvk&t=77s",
+     "valeur": "Non : accès direct au muelle, pieds secs (ancien débarquement dans l'eau)"
+    }
+   ],
+   "date": "2026-12-07",
+   "modele": "haiku",
+   "propositions": [],
+   "raison": "Parle du muelle touristique de Catuano à Isla Saona, avec témoignages de résidents sur place.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

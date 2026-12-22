@@ -1,0 +1,21 @@
+{
+ "id": "7Xj5Y-7hKVs",
+ "lieux": {
+  "caraibes-gps/3.39/Roseau": {
+   "contradictions": [],
+   "date": "2026-12-15",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "calme_note",
+     "confiance": "moyenne",
+     "justification": "Skipper à bord à Roseau : bruits urbains et chiens la nuit, sans gêne majeure. Vidéo de juin 2025.",
+     "url": "https://www.youtube.com/watch?v=7Xj5Y-7hKVs&t=69s",
+     "valeur": "Bruit de la ville et aboiements de chiens la nuit ; nuit jugée correcte"
+    }
+   ],
+   "raison": "Le skipper décrit sa nuit à Roseau (bruit de la ville, chiens) avant de partir vers Les Saintes ; le lieu est montré et nommé.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

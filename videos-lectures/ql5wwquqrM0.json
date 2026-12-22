@@ -1,0 +1,56 @@
+{
+ "id": "ql5wwquqrM0",
+ "lieux": {
+  "mediterranee-guides/osm-hr/Rovinj - Južna luka": {
+   "contradictions": [],
+   "date": "2026-12-20",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "disponibilite",
+     "confiance": "moyenne",
+     "justification": "En été, l'afflux de bateaux de promenade rend difficile l'obtention d'une place au port (vidéo de juin 2024).",
+     "url": "https://www.youtube.com/watch?v=ql5wwquqrM0&t=45s",
+     "valeur": "reserver"
+    },
+    {
+     "champ": "saison_pleine",
+     "confiance": "moyenne",
+     "justification": "Dit qu'en été les excursions touristiques rendent l'amarrage difficile (vidéo de juin 2024).",
+     "url": "https://www.youtube.com/watch?v=ql5wwquqrM0&t=45s",
+     "valeur": "Été : bateaux de promenade, place d'amarrage difficile à trouver"
+    },
+    {
+     "champ": "svc_restaurant",
+     "confiance": "moyenne",
+     "justification": "Tavernes et restaurants signalés à proximité du port, sans distance précisée (vidéo de juin 2024).",
+     "url": "https://www.youtube.com/watch?v=ql5wwquqrM0&t=53s",
+     "valeur": "proximite"
+    },
+    {
+     "champ": "svc_bar",
+     "confiance": "moyenne",
+     "justification": "Bars signalés à proximité du port, sans distance précisée (vidéo de juin 2024).",
+     "url": "https://www.youtube.com/watch?v=ql5wwquqrM0&t=53s",
+     "valeur": "proximite"
+    },
+    {
+     "champ": "svc_gazole",
+     "confiance": "faible",
+     "justification": "Station-service pour le ravitaillement au port Nord, à 0,5 mille ; carburant non précisé, distance proche de 1 km.",
+     "url": "https://www.youtube.com/watch?v=ql5wwquqrM0&t=65s",
+     "valeur": "proximite"
+    },
+    {
+     "champ": "svc_essence",
+     "confiance": "faible",
+     "justification": "Station-service pour le ravitaillement au port Nord, à 0,5 mille ; carburant non précisé, distance proche de 1 km.",
+     "url": "https://www.youtube.com/watch?v=ql5wwquqrM0&t=65s",
+     "valeur": "proximite"
+    }
+   ],
+   "raison": "Vidéo aérienne du port sud de Rovinj ; la transcription décrit ce bassin (abri, postes, saison, services proches).",
+   "verdict": "ce_lieu"
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "4a7CoYDDJas",
+ "lieux": {
+  "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Grand Bay / Jew Bay, Carriacou": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "calme",
+     "confiance": "moyenne",
+     "justification": "Le narrateur, sur place, dit que la partie de l'île est paisible et calme ; sa remarque porte sur la zone en général.",
+     "url": "https://www.youtube.com/watch?v=4a7CoYDDJas&t=104s",
+     "valeur": "calme"
+    },
+    {
+     "champ": "calme_note",
+     "confiance": "moyenne",
+     "justification": "Même passage que « calme » : le narrateur qualifie la zone de paisible et calme, sans mention de nuit ni de mouillage.",
+     "url": "https://www.youtube.com/watch?v=4a7CoYDDJas&t=104s",
+     "valeur": "Partie paisible et calme de l'île selon un vlog de randonnée (janvier 2024)"
+    }
+   ],
+   "raison": "Vlog d'une randonnée qui part de Grand Bay à Carriacou ; le narrateur décrit le village et la baie, en passant.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

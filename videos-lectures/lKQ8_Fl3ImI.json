@@ -1,0 +1,21 @@
+{
+ "id": "lKQ8_Fl3ImI",
+ "lieux": {
+  "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse-Bertrand : Bourg / Porte d’Enfer / Grande Vigie": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "nuisances",
+     "confiance": "faible",
+     "justification": "Le narrateur dit que la côte est semble avoir beaucoup d'algues (sargasses) ; observation d'un seul passage, pas de fréquence établie.",
+     "url": "https://www.youtube.com/watch?v=lKQ8_Fl3ImI&t=148s",
+     "valeur": "frequentes"
+    }
+   ],
+   "raison": "Titre « Anse Bertrand » ; la transcription évoque la côte est, des falaises et un parc national au nord de l'île, sans autre lieu.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

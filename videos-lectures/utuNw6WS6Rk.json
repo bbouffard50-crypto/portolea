@@ -1,0 +1,28 @@
+{
+ "id": "utuNw6WS6Rk",
+ "lieux": {
+  "caraibes-gps/2.43/Maho Bay": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_restaurant",
+     "confiance": "haute",
+     "justification": "Un restaurant est signalé sur la plage, dit par l'intervenant sur place (vidéo de 2025).",
+     "url": "https://www.youtube.com/watch?v=utuNw6WS6Rk&t=106s",
+     "valeur": "sur_place"
+    },
+    {
+     "champ": "svc_glace",
+     "confiance": "haute",
+     "justification": "Une boutique de glaces est signalée sur la plage, dite par l'intervenant sur place (vidéo de 2025).",
+     "url": "https://www.youtube.com/watch?v=utuNw6WS6Rk&t=106s",
+     "valeur": "sur_place"
+    }
+   ],
+   "raison": "Vidéo tournée sur Maho Bay Beach à St John ; la transcription décrit la plage et les services sur place.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

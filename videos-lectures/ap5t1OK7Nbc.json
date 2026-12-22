@@ -1,0 +1,28 @@
+{
+ "id": "ap5t1OK7Nbc",
+ "lieux": {
+  "caraibes-gps/1.06/Bimini Big Game Club Marina": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "accueil",
+     "confiance": "moyenne",
+     "justification": "Le commentateur rapporte que les clients saluent un personnel amical et une ambiance accueillante ; l'aide au poste n'est pas mentionnée.",
+     "url": "https://www.youtube.com/watch?v=ap5t1OK7Nbc&t=743s",
+     "valeur": "chaleureux"
+    },
+    {
+     "champ": "paysage",
+     "confiance": "moyenne",
+     "justification": "Le cadre au bord de l'eau est qualifié de « fantastique » par les avis rapportés ; vues de marina décrites comme photogéniques.",
+     "url": "https://www.youtube.com/watch?v=ap5t1OK7Nbc&t=743s",
+     "valeur": "tres_beau"
+    }
+   ],
+   "raison": "Transcription et description décrivent le Big Game Club Resort & Marina à Alice Town, North Bimini (hébergement, marina, plongée, pêche).",
+   "verdict": "ce_lieu"
+  }
+ }
+}

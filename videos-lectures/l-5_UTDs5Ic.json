@@ -1,0 +1,35 @@
+{
+ "id": "l-5_UTDs5Ic",
+ "lieux": {
+  "caraibes-gps/1.10/Great Harbour Cay Marina": {
+   "contradictions": [
+    {
+     "champ": "abri_bassin",
+     "justification": "Vidéo de février 2026 : le bassin est dit très roulant près de l'entrée, contrairement à « calme par tout temps ».",
+     "url": "https://www.youtube.com/watch?v=l-5_UTDs5Ic&t=129s",
+     "valeur": "Roulis fort près de l'entrée quand il vente"
+    }
+   ],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "calme_note",
+     "confiance": "haute",
+     "justification": "Vidéo de février 2026 : au marina, très roulant près de l'entrée, avec du vent pendant plusieurs jours.",
+     "url": "https://www.youtube.com/watch?v=l-5_UTDs5Ic&t=129s",
+     "valeur": "Roulis près de l'entrée quand il vente"
+    },
+    {
+     "champ": "calme",
+     "confiance": "moyenne",
+     "justification": "Vidéo de février 2026 : repas et musique live au marina, décrits comme un rendez-vous du vendredi.",
+     "url": "https://www.youtube.com/watch?v=l-5_UTDs5Ic&t=282s",
+     "valeur": "anime_soir"
+    }
+   ],
+   "raison": "Arrivée au marina de Great Harbour Cay : roulis près de l'entrée et soirée musicale du vendredi.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

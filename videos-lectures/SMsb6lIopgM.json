@@ -1,0 +1,21 @@
+{
+ "id": "SMsb6lIopgM",
+ "lieux": {
+  "caraibes-gps/2.36/Isla Caja de Muertos": {
+   "contradictions": [],
+   "date": "2026-12-03",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_ferry",
+     "confiance": "faible",
+     "justification": "Le narrateur dit qu'un ferry reliant Ponce à l'île existait « antes » ; aucun service actuel n'est signalé. Déduction.",
+     "url": "https://www.youtube.com/watch?v=SMsb6lIopgM&t=381s",
+     "valeur": "Absent"
+    }
+   ],
+   "raison": "Vidéo entièrement sur Caja de Muertos : accès en bateau, faro, bâtiments abandonnés, plage, absence de services sur l'île.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

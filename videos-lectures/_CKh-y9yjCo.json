@@ -1,0 +1,21 @@
+{
+ "id": "_CKh-y9yjCo",
+ "lieux": {
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Robert, havre / bourg": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [],
+   "raison": "Présente les îlets de la baie du Robert, dont l'îlet Chancel et l'îlet Loup-Garou, près du havre.",
+   "verdict": "ce_lieu"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Robert, marina Jennifer Évasion / Four à Chaux": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [],
+   "raison": "Parle de la baie du Robert et de ses îlets (Madame, Chancel, Loup-garou), sans mentionner la marina elle-même.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

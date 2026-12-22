@@ -1,0 +1,35 @@
+{
+ "id": "Uv-HaaAnFFw",
+ "lieux": {
+  "caraibes-gps/2.17/Bloody Bay": {
+   "contradictions": [],
+   "date": "2026-12-13",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "eau",
+     "confiance": "moyenne",
+     "justification": "Le narrateur décrit les eaux de la baie comme cristallines et calmes ; pas de mesure de qualité d'eau.",
+     "url": "https://www.youtube.com/watch?v=Uv-HaaAnFFw&t=23s",
+     "valeur": "cristalline"
+    },
+    {
+     "champ": "paysage",
+     "confiance": "moyenne",
+     "justification": "Le narrateur qualifie le littoral de belle étendue et le paysage de très beau, sans précision de cadre.",
+     "url": "https://www.youtube.com/watch?v=Uv-HaaAnFFw&t=23s",
+     "valeur": "tres_beau"
+    },
+    {
+     "champ": "calme",
+     "confiance": "moyenne",
+     "justification": "Le narrateur décrit des alentours paisibles et une baie calme ; aucune mention de bruit ni d'animation.",
+     "url": "https://www.youtube.com/watch?v=Uv-HaaAnFFw&t=30s",
+     "valeur": "calme"
+    }
+   ],
+   "raison": "Titre, description et transcription décrivent Bloody Bay sur la côte ouest de la Jamaïque (Westmoreland/Hanover), le même lieu.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "dmrkT_t0Tok",
+ "lieux": {
+  "caraibes-gps/2.53/Great Harbour (Peter Island)": {
+   "contradictions": [
+    {
+     "champ": "svc_restaurant",
+     "justification": "Le restaurant Drunken Pelican est décrit comme situé près du quai du resort, pas à 1 à 3 km.",
+     "url": "https://www.youtube.com/watch?v=dmrkT_t0Tok&t=557s",
+     "valeur": "Sur place"
+    }
+   ],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [],
+   "raison": "Visite d'une journée au Peter Island Resort, avec accostage à la marina du resort et description du site.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

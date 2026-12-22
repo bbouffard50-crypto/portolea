@@ -1,0 +1,21 @@
+{
+ "id": "kJEXvra7vO8",
+ "lieux": {
+  "pacifique-guides/australie/Townsville": {
+   "contradictions": [],
+   "date": "2026-12-18",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "activites",
+     "confiance": "moyenne",
+     "justification": "Vidéo : Castle Hill grimpée à pied, Town Common (observation), fort de Kissing Point, ferry de 20 min vers Magnetic Island.",
+     "url": "https://www.youtube.com/watch?v=kJEXvra7vO8&t=806s",
+     "valeur": "randonnee ; observation ; visite ; excursion"
+    }
+   ],
+   "raison": "Vidéo de présentation de Townsville (Queensland) : ville, littoral, îles et sites proches. Elle ne parle pas du port ni de la marina.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

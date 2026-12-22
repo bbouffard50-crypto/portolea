@@ -1,0 +1,28 @@
+{
+ "id": "-1Au55jvSQY",
+ "lieux": {
+  "caraibes-gps/1.05.4/Bahia Honda Key": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "eau",
+     "confiance": "moyenne",
+     "justification": "Le commentaire décrit les eaux du parc comme cristallines et turquoise (vidéo de la fin 2026, parle sur place).",
+     "url": "https://www.youtube.com/watch?v=-1Au55jvSQY&t=1282s",
+     "valeur": "cristalline"
+    },
+    {
+     "champ": "svc_bar",
+     "confiance": "faible",
+     "justification": "Le vidéaste montre une petite buvette du parc proposant le petit-déjeuner (vidéo d'octobre 2026) ; statut snack déduit.",
+     "url": "https://www.youtube.com/watch?v=-1Au55jvSQY&t=1503s",
+     "valeur": "Sur place"
+    }
+   ],
+   "raison": "Séjour au parc d'État de Bahia Honda (plages, pont ferroviaire, camping) ; une partie se passe au large de Marathon.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

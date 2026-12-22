@@ -1,0 +1,20 @@
+{
+ "id": "LGkmwaFUu8g",
+ "lieux": {
+  "caraibes-gps/1.07/Bimini Cove Marina": {
+   "contradictions": [
+    {
+     "champ": "svc_ferry",
+     "justification": "Vidéo 2024 : le ferry vers North Bimini est à environ un demi-mile du resort, à pied ou en taxi ; le champ indique 1 à 3 km.",
+     "url": "https://www.youtube.com/watch?v=LGkmwaFUu8g&t=458s",
+     "valeur": "À proximité (environ 800 m, un demi-mile)"
+    }
+   ],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [],
+   "raison": "Critique d'un logement au Bimini Cove ; mentionne la marina, le carburant, le ferry et le quartier du South Bimini.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

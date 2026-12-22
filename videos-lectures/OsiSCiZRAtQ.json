@@ -1,0 +1,21 @@
+{
+ "id": "OsiSCiZRAtQ",
+ "lieux": {
+  "osm/n4377810104": {
+   "contradictions": [],
+   "date": "2026-12-10",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "proprete",
+     "confiance": "moyenne",
+     "justification": "Le pêcheur montre du pétrole répandu sur l'eau près du premier quai des supertankers ; constat dans la baie, pas dans un bassin.",
+     "url": "https://www.youtube.com/watch?v=OsiSCiZRAtQ&t=1575s",
+     "valeur": "polluee"
+    }
+   ],
+   "raison": "Pêche sous-marine dans la baie de Matanzas, près des quais de supertankers ; titre et transcription désignent ce secteur, pas un autre endroit.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

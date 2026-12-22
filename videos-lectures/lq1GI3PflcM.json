@@ -1,0 +1,21 @@
+{
+ "id": "lq1GI3PflcM",
+ "lieux": {
+  "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/La Datcha / Anse Tabarin, Le Gosier": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_douches",
+     "confiance": "haute",
+     "justification": "Le vidéaste dit qu'une douche gratuite est présente sur la plage de la Datcha (tournage en novembre).",
+     "url": "https://www.youtube.com/watch?v=lq1GI3PflcM&t=99s",
+     "valeur": "sur_place"
+    }
+   ],
+   "raison": "Décrit la plage de la Datcha au Gosier et l'îlet du Gosier, qui font partie du même secteur que la fiche (La Datcha / Anse Tabarin).",
+   "verdict": "ce_lieu"
+  }
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "id": "hdZBJxaBv6Q",
+ "lieux": {
+  "caraibes-gps/2.25/Cayo Levantado": {
+   "contradictions": [],
+   "date": "2026-12-07",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "eau",
+     "confiance": "moyenne",
+     "justification": "La description (déc. 2025) parle d'« aguas cristalinas » ; indication générale du créateur, non mesurée.",
+     "url": "https://www.youtube.com/watch?v=hdZBJxaBv6Q",
+     "valeur": "cristalline"
+    }
+   ],
+   "raison": "Vidéo tournée à Cayo Levantado (Samaná) : plages, trajet en bateau et visite de l'île.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "id": "Cd_WNlYT-3c",
+ "lieux": {
+  "atlantique-guides/cap-vert/Sal Rei": {
+   "contradictions": [],
+   "date": "2026-12-18",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "activites",
+     "confiance": "moyenne",
+     "justification": "La description recommande une station de surf (Planet Allsports Surf Station) à Sal Rei ; activité déduite, pas décrite directement.",
+     "url": "https://www.youtube.com/watch?v=Cd_WNlYT-3c",
+     "valeur": "glisse"
+    }
+   ],
+   "raison": "Survol de la plage principale de Sal Rei (Boa Vista) ; la description cite des adresses du même village.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "id": "f0mGSAnatp4",
+ "lieux": {
+  "mediterranee-guides/espagne-mediterraneenne/Málaga": {
+   "contradictions": [],
+   "date": "2026-12-18",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "activites",
+     "confiance": "moyenne",
+     "justification": "Vidéo sur la ville : Alcazaba, cathédrale, musée Picasso, espetos et excursions (Caminito del Rey, Ronda, Nerja, Grenade). Indirect, niveau ville.",
+     "url": "https://www.youtube.com/watch?v=f0mGSAnatp4&t=121s",
+     "valeur": "visite; gastronomie; excursion"
+    }
+   ],
+   "raison": "Guide de la ville de Málaga qui cite le port, le centre Pompidou au bord du port et la promenade du port ; le lieu est dans la même ville.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

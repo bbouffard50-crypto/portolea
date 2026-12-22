@@ -1,0 +1,42 @@
+{
+ "id": "lzbyFbpjyjs",
+ "lieux": {
+  "caraibes-gps/2.11/Camana Bay": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_marche",
+     "confiance": "haute",
+     "justification": "Le marché du mercredi à Camana Bay (produits frais, articles locaux) est décrit sur place par la vidéo.",
+     "url": "https://www.youtube.com/watch?v=lzbyFbpjyjs&t=23s",
+     "valeur": "sur_place"
+    },
+    {
+     "champ": "paysage",
+     "confiance": "haute",
+     "justification": "L'auteure, sur place, qualifie le ponton et la baie de « très beaux » ; vue sur l'eau depuis la tour d'observation.",
+     "url": "https://www.youtube.com/watch?v=lzbyFbpjyjs&t=46s",
+     "valeur": "tres_beau"
+    },
+    {
+     "champ": "calme",
+     "confiance": "moyenne",
+     "justification": "Le soir, l'auteure décrit une ambiance paisible, sans bruit de vie nocturne, avec de la fréquentation de promeneurs.",
+     "url": "https://www.youtube.com/watch?v=lzbyFbpjyjs&t=84s",
+     "valeur": "calme"
+    },
+    {
+     "champ": "calme_note",
+     "confiance": "moyenne",
+     "justification": "Décrit l'ambiance nocturne de la baie : calme et promenade, sans nightlife bruyante.",
+     "url": "https://www.youtube.com/watch?v=lzbyFbpjyjs&t=84s",
+     "valeur": "Le soir : ambiance calme et promenade, pas de nightlife ni de bruit ; quelques passants et familles"
+    }
+   ],
+   "raison": "Vidéo tournée à Camana Bay (Grand Cayman) : promenade, commerces, marché du mercredi, vie du soir.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

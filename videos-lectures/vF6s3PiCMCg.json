@@ -1,0 +1,21 @@
+{
+ "id": "vF6s3PiCMCg",
+ "lieux": {
+  "caraibes-gps/1.26/Pirate’s Lair, Warderick Wells": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "calme_note",
+     "confiance": "moyenne",
+     "justification": "Le skipper dit que l'eau est très calme au moment d'attacher le bateau à la bouée ; c'est indirect pour le mouillage.",
+     "url": "https://www.youtube.com/watch?v=vF6s3PiCMCg&t=150s",
+     "valeur": "Eau très calme lors de la prise de bouée au mouillage de Warderick Wells, par beau temps"
+    }
+   ],
+   "raison": "Vidéo tournée au mouillage de Warderick Wells (champ de bouées en fer à cheval), avec prise de bouée et balade en annexe dans le parc.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

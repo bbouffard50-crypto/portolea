@@ -1,0 +1,21 @@
+{
+ "id": "mjBIBJz0FrM",
+ "lieux": {
+  "mediterranee-guides/albanie/Porto Palermo": {
+   "contradictions": [],
+   "date": "2026-12-20",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "eau",
+     "confiance": "moyenne",
+     "justification": "Description de la vidéo (publiée le 2026-06-05) : située au bord d'une baie aux eaux cristallines. Écrit par l'auteur, non vérifié sur place.",
+     "url": "https://www.youtube.com/watch?v=mjBIBJz0FrM",
+     "valeur": "cristalline"
+    }
+   ],
+   "raison": "La description présente le château de Porto Palermo sur la Riviera albanaise ; la transcription ne contient que des paroles de chanson, sans information utile.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

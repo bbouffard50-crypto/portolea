@@ -1,0 +1,21 @@
+{
+ "id": "NjVO0KWDjKM",
+ "lieux": {
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Prêcheur / La Charmeuse": {
+   "contradictions": [],
+   "date": "2026-12-14",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "calme",
+     "confiance": "faible",
+     "justification": "Description : le village est décrit comme tranquille ; il s'agit du village en général, non du mouillage.",
+     "url": "https://www.youtube.com/watch?v=NjVO0KWDjKM",
+     "valeur": "calme"
+    }
+   ],
+   "raison": "Description entièrement consacrée à la commune du Prêcheur (Martinique) ; aucune transcription disponible, seule la description a été lue.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

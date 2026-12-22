@@ -1,0 +1,21 @@
+{
+ "id": "oZKjl3kLL54",
+ "lieux": {
+  "caraibes-gps/3.29/North Sound": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "debarque_mouille",
+     "confiance": "moyenne",
+     "justification": "Séance de plage à Great Bird Island depuis le mouillage, avec baignade et sentier de randonnée sur l'îlot (été 2025).",
+     "url": "https://www.youtube.com/watch?v=oZKjl3kLL54&t=56s",
+     "valeur": "oui"
+    }
+   ],
+   "raison": "Vidéo tournée au mouillage de North Sound, à côté de Great Bird Island, avec exploration des îlots voisins.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

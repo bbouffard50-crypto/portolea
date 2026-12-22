@@ -1,0 +1,21 @@
+{
+ "id": "isyO4qTM6JE",
+ "lieux": {
+  "caraibes-gps/1.05/Black Point Marina": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_restaurant",
+     "confiance": "moyenne",
+     "justification": "Description : un restaurant (Black Point Ocean Grill) est situé à côté de la marina. Vidéo de drone, date 2026-11-07.",
+     "url": "https://www.youtube.com/watch?v=isyO4qTM6JE",
+     "valeur": "Sur place"
+    }
+   ],
+   "raison": "Description en espagnol : vol de drone à Black Point Marina, près de Homestead (sud de Miami-Dade), avec bateaux et restaurant au bord de la marina.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

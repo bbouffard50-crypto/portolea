@@ -1,0 +1,28 @@
+{
+ "id": "rhflMrdg6Xw",
+ "lieux": {
+  "caraibes-gps/2.43/Trunk Bay": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_taxi",
+     "confiance": "haute",
+     "justification": "Taxis d'excursion attendent juste à la sortie de la plage de Trunk Bay, dit sur place (vidéo).",
+     "url": "https://www.youtube.com/watch?v=rhflMrdg6Xw&t=418s",
+     "valeur": "Sur place"
+    },
+    {
+     "champ": "svc_restaurant",
+     "confiance": "moyenne",
+     "justification": "Quelques boutiques alimentaires avec assises à une minute à pied de la plage, non testées par le vidéaste (vidéo).",
+     "url": "https://www.youtube.com/watch?v=rhflMrdg6Xw&t=389s",
+     "valeur": "Sur place"
+    }
+   ],
+   "raison": "Visite de Trunk Bay (St John) en excursion depuis St Thomas : plage, accès, services à terre et vue sur la baie.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

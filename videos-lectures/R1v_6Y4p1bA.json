@@ -1,0 +1,21 @@
+{
+ "id": "R1v_6Y4p1bA",
+ "lieux": {
+  "caraibes-gps/1.05/Black Point Marina": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "maree",
+     "confiance": "haute",
+     "justification": "Un capitaine sur place dit qu’un courant lié aux lâchers du barrage pousse les bateaux vers ou loin du ponton. Vidéo du 2025-01-06.",
+     "url": "https://www.youtube.com/watch?v=R1v_6Y4p1bA&t=624s",
+     "valeur": "Oui, à prendre en compte"
+    }
+   ],
+   "raison": "Titre et description : Black Point Marina à Miami (Floride), rampe de mise à l’eau ; l’hôte parle du courant et du vent au ponton.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

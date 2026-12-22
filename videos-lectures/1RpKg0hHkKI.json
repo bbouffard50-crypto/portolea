@@ -1,0 +1,28 @@
+{
+ "id": "1RpKg0hHkKI",
+ "lieux": {
+  "pacifique-guides/australie/Brisbane": {
+   "contradictions": [],
+   "date": "2026-12-17",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "activites",
+     "confiance": "moyenne",
+     "justification": "Musées gratuits (Queensland Museum), restaurants et brasseries sur les quais, excursions vers Moreton Island et Glass House ; faune du Koala Sanctuary.",
+     "url": "https://www.youtube.com/watch?v=1RpKg0hHkKI&t=359s",
+     "valeur": "visite; gastronomie; excursion; observation; randonnee"
+    },
+    {
+     "champ": "paysage",
+     "confiance": "faible",
+     "justification": "Description : riverfront de Brisbane décrit comme beau, climat tempéré ; qualification générale de la ville, pas du port.",
+     "url": "https://www.youtube.com/watch?v=1RpKg0hHkKI",
+     "valeur": "Très beau"
+    }
+   ],
+   "raison": "Vidéo de visite de Brisbane (ville et rivière), sans mention d'un autre lieu ; décrit la ville où se trouve le port.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

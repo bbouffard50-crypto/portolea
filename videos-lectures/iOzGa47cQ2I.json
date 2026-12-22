@@ -1,0 +1,21 @@
+{
+ "id": "iOzGa47cQ2I",
+ "lieux": {
+  "caraibes-gps/1.27/Staniel Cay Yacht Club": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "accueil",
+     "confiance": "moyenne",
+     "justification": "La narration décrit le personnel et l'ambiance comme accueillants et détendus, sans précision sur l'aide à l'amarrage.",
+     "url": "https://www.youtube.com/watch?v=iOzGa47cQ2I&t=87s",
+     "valeur": "chaleureux"
+    }
+   ],
+   "raison": "Présentation du Staniel Cay Yacht Club : marina, restaurant et environnement de Staniel Cay, sans mention d'un autre lieu.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "bJLlTpy3KL8",
+ "lieux": {
+  "osm/w73928596": {
+   "contradictions": [
+    {
+     "champ": "longueur_max",
+     "justification": "Description (vidéo de mars 2025) : postes à flot pour bateaux jusqu'à 220 pieds, soit environ 67 m ; fiche : 40 m.",
+     "url": "https://www.youtube.com/watch?v=bJLlTpy3KL8",
+     "valeur": "67"
+    }
+   ],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [],
+   "raison": "Description officielle du marina Blue Water Cay (Nassau) : postes à flot, stockage à sec, mise à jour des pontons en février 2025.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

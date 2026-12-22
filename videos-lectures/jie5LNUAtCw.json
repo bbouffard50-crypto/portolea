@@ -1,0 +1,21 @@
+{
+ "id": "jie5LNUAtCw",
+ "lieux": {
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Îlets de Petite-Terre": {
+   "contradictions": [],
+   "date": "2026-12-07",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "nuisances",
+     "confiance": "moyenne",
+     "justification": "Vidéo de juin 2026 : à l'arrivée, quelques sargasses sur l'eau, « pas trop » selon l'auteur. Observation ponctuelle.",
+     "url": "https://www.youtube.com/watch?v=jie5LNUAtCw&t=383s",
+     "valeur": "ponctuelles"
+    }
+   ],
+   "raison": "Vlog d'une excursion en bateau à Petite-Terre : baignades, tortues, plage, repas sur place ; description et transcription le confirment.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

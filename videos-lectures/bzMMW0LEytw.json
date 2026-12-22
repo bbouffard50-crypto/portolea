@@ -1,0 +1,21 @@
+{
+ "id": "bzMMW0LEytw",
+ "lieux": {
+  "caraibes-gps/2.39/Yacht Haven Grande (St Thomas)": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "places",
+     "confiance": "moyenne",
+     "justification": "Description de la vidéo : 48 emplacements (postes) pour yachts, texte promotionnel non prononcé sur place.",
+     "url": "https://www.youtube.com/watch?v=bzMMW0LEytw",
+     "valeur": "48"
+    }
+   ],
+   "raison": "Titre et description parlent de Yacht Haven Grande à Charlotte Amalie ; aucune transcription disponible.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

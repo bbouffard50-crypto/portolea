@@ -1,0 +1,21 @@
+{
+ "id": "4QJzbvtJS84",
+ "lieux": {
+  "caraibes-gps/2.25/Cayo Levantado": {
+   "contradictions": [],
+   "date": "2026-12-07",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "calme_note",
+     "confiance": "moyenne",
+     "justification": "La vidéo (mars 2026) dit que les eaux des petites plages sont souvent calmes grâce à la baie de Samaná.",
+     "url": "https://www.youtube.com/watch?v=4QJzbvtJS84&t=540s",
+     "valeur": "Eaux souvent calmes, protégées par la baie de Samaná (plages de l'île)"
+    }
+   ],
+   "raison": "Revue d'un resort tout compris sur l'île de Cayo Levantado (baie de Samaná), avec passage sur les plages et la baie.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

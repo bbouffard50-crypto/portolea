@@ -1,0 +1,21 @@
+{
+ "id": "4McDaushYlA",
+ "lieux": {
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Robert, havre / bourg": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [],
+   "raison": "Présente le bourg du Robert, son marché, la baie et ses îlets, dont Chancel, Madame et Loup-Garou.",
+   "verdict": "ce_lieu"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Robert, marina Jennifer Évasion / Four à Chaux": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [],
+   "raison": "Présente le bourg du Robert et la baie du Robert avec ses îlets (Chancel, Madame, Grotte, Loup-garou).",
+   "verdict": "ce_lieu"
+  }
+ }
+}

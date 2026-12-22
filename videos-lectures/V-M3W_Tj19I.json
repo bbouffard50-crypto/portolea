@@ -1,0 +1,42 @@
+{
+ "id": "V-M3W_Tj19I",
+ "lieux": {
+  "caraibes-gps/1.23/Hatchet Bay": {
+   "contradictions": [
+    {
+     "champ": "approche",
+     "justification": "Le fiche indique approche de jour seulement ; le vlogueur dit être entré de nuit dans le passage étroit (sept. 2025).",
+     "url": "https://www.youtube.com/watch?v=V-M3W_Tj19I&t=74s",
+     "valeur": "Entrée de nuit (vidéo)"
+    }
+   ],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_poubelles",
+     "confiance": "haute",
+     "justification": "Le vlogueur dit qu'il faut payer 3 pour jeter ses déchets sur place (vidéo de sept. 2025).",
+     "url": "https://www.youtube.com/watch?v=V-M3W_Tj19I&t=468s",
+     "valeur": "sur_place"
+    },
+    {
+     "champ": "svc_bar",
+     "confiance": "moyenne",
+     "justification": "Le vlogueur dit qu'il y a quelques restaurants et de quoi boire, sans grand-chose d'autre à faire (sept. 2025).",
+     "url": "https://www.youtube.com/watch?v=V-M3W_Tj19I&t=516s",
+     "valeur": "sur_place"
+    },
+    {
+     "champ": "affluence",
+     "confiance": "moyenne",
+     "justification": "Le vlogueur décrit le mouillage à son arrivée comme ayant peu de bateaux (sept. 2025).",
+     "url": "https://www.youtube.com/watch?v=V-M3W_Tj19I&t=53s",
+     "valeur": "quelques"
+    }
+   ],
+   "raison": "Vidéo tournée au mouillage de Hatchet Bay : entrée, chantier, restaurant et déchets sur place.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

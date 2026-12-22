@@ -1,0 +1,28 @@
+{
+ "id": "-kmJWLU4McM",
+ "lieux": {
+  "caraibes-gps/2.47/Brewers Bay": {
+   "contradictions": [
+    {
+     "champ": "amarrage",
+     "justification": "Vidéo du 12/07/2026 : « No balls here », on jette l'ancre ; pas de bouée signalée ce jour-là.",
+     "url": "https://www.youtube.com/watch?v=-kmJWLU4McM&t=448s",
+     "valeur": "Bouée (Type de mouillage)"
+    }
+   ],
+   "date": "2026-12-12",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "calme_note",
+     "confiance": "haute",
+     "justification": "Vidéo du 12/07/2026 : skipper sur place, baie décrite comme plus calme, vent encore soutenu mais sans moutons.",
+     "url": "https://www.youtube.com/watch?v=-kmJWLU4McM&t=448s",
+     "valeur": "Baie plus calme que Monkey Point ; vent encore présent, sans moutons"
+    }
+   ],
+   "raison": "Titre et transcription parlent de Brewer's Bay, côté nord de Tortola, avec mouillage à l'ancre.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

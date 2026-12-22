@@ -1,0 +1,20 @@
+{
+ "id": "9Tt-WONge7c",
+ "lieux": {
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Sainte-Anne, Pointe Marin / Les Boucaniers / bourg": {
+   "contradictions": [
+    {
+     "champ": "plage",
+     "justification": "Vidéo du 3 janvier : les intervenants disent que la plage rétrécit, la mer la grignote, et qu'elle n'est pas entretenue. Qualité à vérifier.",
+     "url": "https://www.youtube.com/watch?v=9Tt-WONge7c&t=210s",
+     "valeur": "Belle plage"
+    }
+   ],
+   "date": "2026-12-13",
+   "modele": "haiku",
+   "propositions": [],
+   "raison": "Tournée filmée à Sainte-Anne (Martinique) : bourg, plage, pointe du Club Med et herbiers visibles depuis l'eau, datée du 3 janvier.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

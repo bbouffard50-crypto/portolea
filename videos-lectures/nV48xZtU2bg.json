@@ -1,0 +1,21 @@
+{
+ "id": "nV48xZtU2bg",
+ "lieux": {
+  "caraibes-gps/1.31/Clarence Town Harbour": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "boulangerie",
+     "confiance": "faible",
+     "justification": "Une boulangerie est filmée à pied depuis le quai de Clarence Town ; la distance n'est pas donnée, valeur déduite.",
+     "url": "https://www.youtube.com/watch?v=nV48xZtU2bg&t=208s",
+     "valeur": "proximite"
+    }
+   ],
+   "raison": "Mouillage à Clarence Town sur fond de sable, accès à terre par le quai du gouvernement, boulangerie et bâtiments de sanitaires dans le bourg.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

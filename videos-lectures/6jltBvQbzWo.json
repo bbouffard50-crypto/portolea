@@ -1,0 +1,28 @@
+{
+ "id": "6jltBvQbzWo",
+ "lieux": {
+  "osm/w1572061035": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "calme",
+     "confiance": "moyenne",
+     "justification": "Le narrateur décrit la zone de la marina comme un endroit calme, à côté des navires (visite de mai 2026).",
+     "url": "https://www.youtube.com/watch?v=6jltBvQbzWo&t=117s",
+     "valeur": "calme"
+    },
+    {
+     "champ": "svc_location_voiture",
+     "confiance": "faible",
+     "justification": "Le narrateur dit qu'on peut louer une voiture et des bateaux ici ; l'emplacement exact n'est pas précisé.",
+     "url": "https://www.youtube.com/watch?v=6jltBvQbzWo&t=179s",
+     "valeur": "sur_place"
+    }
+   ],
+   "raison": "Vidéo tournée au village de Fisherman's Village et à la marina de Bimini, qui sont le lieu décrit.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

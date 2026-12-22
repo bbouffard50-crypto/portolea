@@ -1,0 +1,42 @@
+{
+ "id": "L_rmwPdc9ho",
+ "lieux": {
+  "caraibes-gps/1.24/Cape Eleuthera Marina": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_laverie",
+     "confiance": "haute",
+     "justification": "Laverie sur place : quatre machines à laver et sécher, dit le vidéaste (vidéo du 29/07/2026).",
+     "url": "https://www.youtube.com/watch?v=L_rmwPdc9ho&t=297s",
+     "valeur": "sur_place"
+    },
+    {
+     "champ": "svc_laverie_tarif",
+     "confiance": "haute",
+     "justification": "Laverie : 4 $ par lessive, dit sur place (vidéo du 29/07/2026, monnaie non précisée).",
+     "url": "https://www.youtube.com/watch?v=L_rmwPdc9ho&t=320s",
+     "valeur": "payant"
+    },
+    {
+     "champ": "svc_douches",
+     "confiance": "haute",
+     "justification": "Salle de bain avec douche décrite sur place (vidéo du 29/07/2026).",
+     "url": "https://www.youtube.com/watch?v=L_rmwPdc9ho&t=309s",
+     "valeur": "sur_place"
+    },
+    {
+     "champ": "svc_toilettes",
+     "confiance": "moyenne",
+     "justification": "Salle de bain évoquée sur place, sans détail sur les toilettes (vidéo du 29/07/2026).",
+     "url": "https://www.youtube.com/watch?v=L_rmwPdc9ho&t=309s",
+     "valeur": "sur_place"
+    }
+   ],
+   "raison": "Séjour décrit au Cape Eleuthera Marina : laverie, douches et sanitaires évoqués sur place.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

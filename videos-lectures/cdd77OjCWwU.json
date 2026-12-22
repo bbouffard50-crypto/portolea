@@ -1,0 +1,21 @@
+{
+ "id": "cdd77OjCWwU",
+ "lieux": {
+  "caraibes-gps/2.09/Bahía de Santiago de Cuba": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "fond",
+     "confiance": "moyenne",
+     "justification": "Description (texte cité d'ECURED) : fond de pierres et de sable. « Pierres » reste ambigu, seul « sable » est retenu.",
+     "url": "https://www.youtube.com/watch?v=cdd77OjCWwU",
+     "valeur": "sable"
+    }
+   ],
+   "raison": "Vidéo tournée en bateau dans la baie de Santiago de Cuba ; la description parle de la baie elle-même. Pas de transcription disponible.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "id": "-wufN0QRMYc",
+ "lieux": {
+  "mediterranee-guides/osm-es/Port de l'Estartit": {
+   "contradictions": [],
+   "date": "2026-12-20",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "proprete",
+     "confiance": "haute",
+     "justification": "Le narrateur, sur place, dit que tout est très propre dans le port de L'Estartit (vidéo de la côte à l'arrivée, sans date).",
+     "url": "https://www.youtube.com/watch?v=-wufN0QRMYc&t=561s",
+     "valeur": "impeccable"
+    },
+    {
+     "champ": "svc_poubelles",
+     "confiance": "moyenne",
+     "justification": "Le narrateur montre des poubelles dans le port, lors de la visite à pied à L'Estartit.",
+     "url": "https://www.youtube.com/watch?v=-wufN0QRMYc&t=650s",
+     "valeur": "sur_place"
+    },
+    {
+     "champ": "svc_bar",
+     "confiance": "moyenne",
+     "justification": "Le narrateur dit que le bâtiment de la capitainerie de L'Estartit abrite un bar.",
+     "url": "https://www.youtube.com/watch?v=-wufN0QRMYc&t=515s",
+     "valeur": "sur_place"
+    },
+    {
+     "champ": "svc_restaurant",
+     "confiance": "moyenne",
+     "justification": "Le narrateur dit que le bâtiment de la capitainerie de L'Estartit abrite aussi un restaurant.",
+     "url": "https://www.youtube.com/watch?v=-wufN0QRMYc&t=515s",
+     "valeur": "sur_place"
+    },
+    {
+     "champ": "aide_amarrage",
+     "confiance": "moyenne",
+     "justification": "Lors d'un échange VHF avec la capitainerie, il est indiqué qu'une personne viendra donner le poste d'amarrage au bateau.",
+     "url": "https://www.youtube.com/watch?v=-wufN0QRMYc&t=447s",
+     "valeur": "oui"
+    }
+   ],
+   "raison": "Montre l'arrivée au port de L'Estartit, le contact VHF avec la capitainerie, le mouillage et les bureaux du port.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

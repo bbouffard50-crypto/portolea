@@ -1,0 +1,35 @@
+{
+ "id": "MDA4hR3towc",
+ "lieux": {
+  "caraibes-gps/2.14/Errol Flynn Marina": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "calme",
+     "confiance": "moyenne",
+     "justification": "Vidéo à l'entrée du site : le vidéaste dit que cela sonne comme un endroit calme, oiseaux audibles. Date de la vidéo 2026-11-06.",
+     "url": "https://www.youtube.com/watch?v=MDA4hR3towc&t=54s",
+     "valeur": "calme"
+    },
+    {
+     "champ": "calme_note",
+     "confiance": "moyenne",
+     "justification": "Le vidéaste décrit l'entrée calme avec des oiseaux, puis une zone de détente où des gens se posent en voiture.",
+     "url": "https://www.youtube.com/watch?v=MDA4hR3towc&t=54s",
+     "valeur": "Entrée calme, oiseaux audibles ; zone de détente au bord de l'eau, fréquentée par des groupes en voiture"
+    },
+    {
+     "champ": "svc_glace",
+     "confiance": "moyenne",
+     "justification": "Le vidéaste dit qu'on peut acheter jus, nourriture, glace et eau à un petit stand sur place. Date de la vidéo 2026-11-06.",
+     "url": "https://www.youtube.com/watch?v=MDA4hR3towc&t=675s",
+     "valeur": "Sur place"
+    }
+   ],
+   "raison": "Promenade à pied filmée dans le parc et la marina d'Errol Flynn à Port Antonio, avec description et transcription qui en parlent.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

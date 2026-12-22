@@ -1,0 +1,20 @@
+{
+ "id": "WXHpW5ytG2c",
+ "lieux": {
+  "caraibes-gps/3.27/Runaway Bay": {
+   "contradictions": [
+    {
+     "champ": "svc_restaurant",
+     "justification": "Vidéo du 2025-07-06 : le restaurant Mystic est situé directement sur la plage de Runaway Beach, pas à 1 à 3 km.",
+     "url": "https://www.youtube.com/watch?v=WXHpW5ytG2c&t=84s",
+     "valeur": "Sur place"
+    }
+   ],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [],
+   "raison": "Vidéo d'excursion croisière à Runaway Beach : restaurant de plage Mystic, location de transats, lac salé voisin.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

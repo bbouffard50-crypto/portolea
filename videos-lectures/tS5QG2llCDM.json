@@ -1,0 +1,42 @@
+{
+ "id": "tS5QG2llCDM",
+ "lieux": {
+  "osm/w494903704": {
+   "contradictions": [],
+   "date": "2026-12-10",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_poubelles",
+     "confiance": "haute",
+     "justification": "Poubelles disposées partout sur le site, selon la vidéo de 2026-01.",
+     "url": "https://www.youtube.com/watch?v=tS5QG2llCDM&t=472s",
+     "valeur": "sur_place"
+    },
+    {
+     "champ": "svc_restaurant",
+     "confiance": "moyenne",
+     "justification": "Food truck sur le site, avec restauration sur place, selon la vidéo de 2026-01.",
+     "url": "https://www.youtube.com/watch?v=tS5QG2llCDM&t=506s",
+     "valeur": "sur_place"
+    },
+    {
+     "champ": "svc_bar",
+     "confiance": "moyenne",
+     "justification": "Tiki lounge sur place où l'on peut prendre un verre, selon la vidéo de 2026-01 ; une autre vidéo dit le contraire.",
+     "url": "https://www.youtube.com/watch?v=tS5QG2llCDM&t=416s",
+     "valeur": "sur_place"
+    },
+    {
+     "champ": "nuisances",
+     "confiance": "haute",
+     "justification": "Odeurs d'algues par moments, côté plage et maisonnettes, selon le vent, d'après une vidéo de 2026-01.",
+     "url": "https://www.youtube.com/watch?v=tS5QG2llCDM&t=743s",
+     "valeur": "ponctuelles"
+    }
+   ],
+   "raison": "Séjour au Sunshine Key RV Resort and Marina, avec description des services, de la marina et des incidents passés.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

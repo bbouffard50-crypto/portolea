@@ -1,0 +1,21 @@
+{
+ "id": "5o5xJvVcbfY",
+ "lieux": {
+  "osm/w323507973": {
+   "contradictions": [],
+   "date": "2026-12-10",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "activites",
+     "confiance": "moyenne",
+     "justification": "Paddle board dans le parc de Bahia Honda, et observation de pélicans, raies et requin ; vidéo de mars 2026, parc voisin de la marina.",
+     "url": "https://www.youtube.com/watch?v=5o5xJvVcbfY&t=13s",
+     "valeur": "glisse ; nature"
+    }
+   ],
+   "raison": "Décrit le parc d'État de Bahia Honda, sur la même clé que la marina ; la marina elle-même n'est pas montrée.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

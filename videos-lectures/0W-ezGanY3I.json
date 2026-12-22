@@ -1,0 +1,21 @@
+{
+ "id": "0W-ezGanY3I",
+ "lieux": {
+  "caraibes-gps/1.05/Boca Chita Harbor": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "paysage",
+     "confiance": "moyenne",
+     "justification": "Le vidéaste trouve l'eau très belle et claire ce jour-là ; appréciation d'une seule journée, pas du lieu entier.",
+     "url": "https://www.youtube.com/watch?v=0W-ezGanY3I&t=633s",
+     "valeur": "tres_beau"
+    }
+   ],
+   "raison": "Titre et transcription décrivent une visite de Boca Chita Key pendant un séjour de camping en bateau.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "id": "aNdqYIfkv-Y",
+ "lieux": {
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Michel": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "nuisances",
+     "confiance": "moyenne",
+     "justification": "Une personne dit avoir vu des sargasses lors de sa visite, en précisant qu'il pouvait y en avoir beaucoup moins à d'autres moments.",
+     "url": "https://www.youtube.com/watch?v=aNdqYIfkv-Y&t=100s",
+     "valeur": "ponctuelles"
+    },
+    {
+     "champ": "paysage",
+     "confiance": "moyenne",
+     "justification": "La vidéo qualifie la plage de « magnifique » et « splendide », avec eau claire et palmiers ; la description la dit parmi les plus belles de Martinique.",
+     "url": "https://www.youtube.com/watch?v=aNdqYIfkv-Y&t=17s",
+     "valeur": "tres_beau"
+    },
+    {
+     "champ": "svc_glace",
+     "confiance": "moyenne",
+     "justification": "Une personne raconte avoir acheté des glaces à un marchand présent sur la plage le jour de sa visite.",
+     "url": "https://www.youtube.com/watch?v=aNdqYIfkv-Y&t=203s",
+     "valeur": "sur_place"
+    }
+   ],
+   "raison": "Vlog sur la plage de l'Anse Michel : description, palmiers, baignade, sargasses et marchand de glace sur place.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

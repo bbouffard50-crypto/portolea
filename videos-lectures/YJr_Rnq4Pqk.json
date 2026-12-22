@@ -1,0 +1,28 @@
+{
+ "id": "YJr_Rnq4Pqk",
+ "lieux": {
+  "caraibes-gps/3.27/Saint John’s Harbour": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_restaurant",
+     "confiance": "moyenne",
+     "justification": "La vidéo dit que le centre commercial Heritage Key, au bord de l'eau à Saint John's, propose de la nourriture ; restaurants indirects.",
+     "url": "https://www.youtube.com/watch?v=YJr_Rnq4Pqk&t=357s",
+     "valeur": "Sur place"
+    },
+    {
+     "champ": "affluence_periode",
+     "confiance": "moyenne",
+     "justification": "La vidéo décrit une ambiance vive les vendredi et samedi avec les marchés hebdomadaires ; affluence déduite de l'ambiance.",
+     "url": "https://www.youtube.com/watch?v=YJr_Rnq4Pqk&t=51s",
+     "valeur": "Vendredi et samedi : marchés hebdomadaires animés à Saint John's"
+    }
+   ],
+   "raison": "Vidéo sur les attractions de Saint John's (Antigua), capitale et port principal de l'île, dont le marché hebdomadaire et les quartiers de shopping au bord de l'",
+   "verdict": "ce_lieu"
+  }
+ }
+}

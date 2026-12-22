@@ -1,0 +1,28 @@
+{
+ "id": "YuP9gOom7BE",
+ "lieux": {
+  "atlantique-guides/cap-vert/Porto Novo": {
+   "contradictions": [],
+   "date": "2026-12-18",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "activites",
+     "confiance": "moyenne",
+     "justification": "La transcription évoque des marchés locaux, cafés et petits restaurants où goûter la cuisine locale (vidéo du 2026-06-07).",
+     "url": "https://www.youtube.com/watch?v=YuP9gOom7BE&t=64s",
+     "valeur": "marchés et gastronomie"
+    },
+    {
+     "champ": "activites",
+     "confiance": "moyenne",
+     "justification": "La description propose de partir de Porto Novo pour une excursion d'une journée en voiture vers les vallées et la côte nord.",
+     "url": "https://www.youtube.com/watch?v=YuP9gOom7BE",
+     "valeur": "excursions"
+    }
+   ],
+   "raison": "Vidéo entièrement consacrée au port de Porto Novo (terminal de ferry, front de mer, rues, marchés) et à ses environs immédiats.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "id": "OosdljEM_sM",
+ "lieux": {
+  "caraibes-gps/2.52/Benures Bay": {
+   "contradictions": [
+    {
+     "champ": "abri_de",
+     "justification": "Vidéo : la baie au fond de sable est calme, protégée même des vents du nord. La fiche ne liste pas N parmi les secteurs abrités.",
+     "url": "https://www.youtube.com/watch?v=OosdljEM_sM&t=124s",
+     "valeur": "N (vent du nord)"
+    }
+   ],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "saison",
+     "confiance": "moyenne",
+     "justification": "Vidéo : la saison cyclonique correspond à l'été dans la Caraïbe, avec de la houle possible. Dit en fin de vidéo, sans précision de lieu.",
+     "url": "https://www.youtube.com/watch?v=OosdljEM_sM&t=756s",
+     "valeur": "Saison cyclonique (été caribéen) : houle possible"
+    }
+   ],
+   "raison": "La description cite Benures Bay ; la transcription décrit les baies de Norman Island, dont une anse calme à fond de sable qui correspond probablement à Benures.",
+   "verdict": "ce_lieu"
+  },
+  "caraibes-gps/2.52/The Bight (Norman Island)": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "surete",
+     "confiance": "moyenne",
+     "justification": "L'intervenant signale des annexes qui foncent autour des bateaux, la nuit, près du bateau-fête : dangereux. Pas de vol cité.",
+     "url": "https://www.youtube.com/watch?v=OosdljEM_sM&t=580s",
+     "valeur": "vigilance"
+    }
+   ],
+   "raison": "Titre, description et transcription traitent de Norman Island, Bight Bay, et décrivent les bouées payantes du Bight ainsi que le restaurant Pirates.",
+   "verdict": "ce_lieu"
+  },
+  "portolea/ad104fb0": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_restaurant",
+     "confiance": "moyenne",
+     "justification": "Restaurant de Pirates Bight accessible en annexe depuis Privateer Bay, décrit comme proche ; distance non chiffrée (vidéo de janv. 2024).",
+     "url": "https://www.youtube.com/watch?v=OosdljEM_sM&t=611s",
+     "valeur": "proximite"
+    }
+   ],
+   "raison": "Vidéo consacrée à Privateer Bay (Norman Island) : mouillage sur sable, bouées à 40 $, abri et calme décrits.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

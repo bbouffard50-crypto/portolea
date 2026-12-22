@@ -1,0 +1,21 @@
+{
+ "id": "p9xl7hq5iao",
+ "lieux": {
+  "caraibes-gps/3.04/Rendezvous Bay": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_bar",
+     "confiance": "moyenne",
+     "justification": "Coral Beach Club : bar de plage sur place, fermé pour la saison fin août 2026 (vidéo du 04/09/2026).",
+     "url": "https://www.youtube.com/watch?v=p9xl7hq5iao&t=1248s",
+     "valeur": "Sur place"
+    }
+   ],
+   "raison": "Filmée à Rendezvous Bay : baignade, plage et bar de plage Coral Beach Club, en août–septembre 2026.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

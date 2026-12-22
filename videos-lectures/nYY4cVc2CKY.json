@@ -1,0 +1,28 @@
+{
+ "id": "nYY4cVc2CKY",
+ "lieux": {
+  "caraibes-gps/4.18/Sauteurs Bay": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "paysage",
+     "confiance": "moyenne",
+     "justification": "Vlogueur sur place : « stunning view » et paysage montagneux décrit comme très beau, depuis le point de vue au-dessus de Sauteurs.",
+     "url": "https://www.youtube.com/watch?v=nYY4cVc2CKY&t=888s",
+     "valeur": "tres_beau"
+    },
+    {
+     "champ": "svc_marche",
+     "confiance": "haute",
+     "justification": "Vlogueur sur place : marché de Sauteurs montré à pied, vendeurs de légumes et poissonnerie, présents le samedi.",
+     "url": "https://www.youtube.com/watch?v=nYY4cVc2CKY&t=1063s",
+     "valeur": "sur_place"
+    }
+   ],
+   "raison": "Vlog tourné à Sauteurs : centre-ville, marché, poste, terminal de bus, vue depuis le cliff ; parole claire sur place.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

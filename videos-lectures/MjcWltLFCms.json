@@ -1,0 +1,28 @@
+{
+ "id": "MjcWltLFCms",
+ "lieux": {
+  "mediterranee-guides/chypre/Cape Greco — Blue Lagoon": {
+   "contradictions": [],
+   "date": "2026-12-20",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "activites",
+     "confiance": "haute",
+     "justification": "Vidéo tournée sur place : plusieurs sentiers de randonnée à Cape Greco, les chaussures de marche sont recommandées.",
+     "url": "https://www.youtube.com/watch?v=MjcWltLFCms&t=91s",
+     "valeur": "randonnee"
+    },
+    {
+     "champ": "paysage",
+     "confiance": "moyenne",
+     "justification": "Le narrateur juge le site « absolument magnifique » à plusieurs reprises ; appréciation subjective, indirecte.",
+     "url": "https://www.youtube.com/watch?v=MjcWltLFCms&t=208s",
+     "valeur": "tres_beau"
+    }
+   ],
+   "raison": "Transcription et titre décrivent Cape Greco et le lagon bleu (Blue Holes) à l'est de Chypre, près d'Ayia Napa.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

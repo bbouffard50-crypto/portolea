@@ -1,0 +1,21 @@
+{
+ "id": "wZcSNjUSQXM",
+ "lieux": {
+  "caraibes-gps/3.27/Dickenson Bay": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "calme_note",
+     "confiance": "haute",
+     "justification": "L'auteur, sur place, dit que la plage est très calme en septembre, hors saison, un lundi après-midi (vidéo du 2026-09-15).",
+     "url": "https://www.youtube.com/watch?v=wZcSNjUSQXM&t=744s",
+     "valeur": "Très calme en septembre, hors saison, un lundi après-midi ; peu de bruit"
+    }
+   ],
+   "raison": "Promenade filmée à Dickenson Bay : plages, bars, vendeurs, beach clubs et restaurants du lieu.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

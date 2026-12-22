@@ -1,0 +1,21 @@
+{
+ "id": "b9VcKGgnZ5M",
+ "lieux": {
+  "caraibes-gps/1.29/Stocking Island": {
+   "contradictions": [],
+   "date": "2026-12-03",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "svc_bar",
+     "confiance": "moyenne",
+     "justification": "Un bar de plage est présent sur Stocking Island, accessible en bateau ou par water taxi depuis George Town (vidéo, date 2026-05-29).",
+     "url": "https://www.youtube.com/watch?v=b9VcKGgnZ5M&t=618s",
+     "valeur": "Sur place"
+    }
+   ],
+   "raison": "Excursion à pied vers le monument de Stocking Island et visite d'un bar de plage de l'île, accessible seulement en bateau.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

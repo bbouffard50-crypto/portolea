@@ -1,0 +1,13 @@
+{
+ "id": "yFT-YI-rSr4",
+ "lieux": {
+  "mediterranee-guides/osm-hr/Marina Zadar": {
+   "contradictions": [],
+   "date": "2026-12-18",
+   "modele": "haiku",
+   "propositions": [],
+   "raison": "Décrit Zadar en général (port de croisière, vieille ville, navette) sans parler de la marina elle-même ; ne renseigne aucun champ.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

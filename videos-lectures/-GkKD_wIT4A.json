@@ -1,0 +1,21 @@
+{
+ "id": "-GkKD_wIT4A",
+ "lieux": {
+  "caraibes-gps/4.37/No Name Beach": {
+   "contradictions": [],
+   "date": "2026-12-03",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "fond",
+     "confiance": "faible",
+     "justification": "La description parle de « white sandy beaches » ; indirect (plage, pas fond marin explicitement).",
+     "url": "https://www.youtube.com/watch?v=-GkKD_wIT4A",
+     "valeur": "sable"
+    }
+   ],
+   "raison": "Description explicite de No Name Beach à Klein Bonaire ; transcription sans parole utile (musique seule).",
+   "verdict": "ce_lieu"
+  }
+ }
+}

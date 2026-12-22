@@ -1,0 +1,21 @@
+{
+ "id": "Aq5v6n9EWa8",
+ "lieux": {
+  "caraibes-gps/2.44/Great Lameshur Bay": {
+   "contradictions": [],
+   "date": "2026-11-27",
+   "modele": "haiku",
+   "propositions": [
+    {
+     "champ": "fonds_marins",
+     "confiance": "moyenne",
+     "justification": "Snorkeling près de rochers : « lots of coral and there's fish », avec poissons et coraux, dit sur place.",
+     "url": "https://www.youtube.com/watch?v=Aq5v6n9EWa8&t=938s",
+     "valeur": "interessants"
+    }
+   ],
+   "raison": "Mouillage en Great Lameshur Bay depuis un voilier, puis randonnée, snorkeling et plage voisine ; le lieu est décrit.",
+   "verdict": "ce_lieu"
+  }
+ }
+}
