@@ -1,0 +1,2619 @@
+{
+ "_source": "Kit d'images de campagne généré par outils/visuels-zones/generer.mjs le 2026-12-22 depuis portolea.com. alt dans la langue de l'image ; lieux : compte lu sur la page du site ; non_couvertes : zones de groupes sans page sur le site, avec le visuel de remplacement.",
+ "date": "2026-12-22",
+ "images": [
+  {
+   "zone": "antilles",
+   "type": "bassin",
+   "langue": "en",
+   "format": "1080x1080",
+   "fichier": "antilles-en-1080x1080.png",
+   "alt": "Caribbean on Portolea: map of 405 anchorages and 370 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/caribbean/",
+   "nom": "Caribbean",
+   "lieux": {
+    "mouillages": 405,
+    "ports": 370,
+    "total": 775
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "antilles",
+   "type": "bassin",
+   "langue": "en",
+   "format": "1200x630",
+   "fichier": "antilles-en-1200x630.png",
+   "alt": "Caribbean on Portolea: map of 405 anchorages and 370 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/caribbean/",
+   "nom": "Caribbean",
+   "lieux": {
+    "mouillages": 405,
+    "ports": 370,
+    "total": 775
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "antilles",
+   "type": "bassin",
+   "langue": "fr",
+   "format": "1080x1080",
+   "fichier": "antilles-fr-1080x1080.png",
+   "alt": "Antilles sur Portolea : carte de 405 mouillages et 370 ports, guide nautique mondial gratuit",
+   "page_url": "https://portolea.com/fr/antilles/",
+   "nom": "Antilles",
+   "lieux": {
+    "mouillages": 405,
+    "ports": 370,
+    "total": 775
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "antilles",
+   "type": "bassin",
+   "langue": "fr",
+   "format": "1200x630",
+   "fichier": "antilles-fr-1200x630.png",
+   "alt": "Antilles sur Portolea : carte de 405 mouillages et 370 ports, guide nautique mondial gratuit",
+   "page_url": "https://portolea.com/fr/antilles/",
+   "nom": "Antilles",
+   "lieux": {
+    "mouillages": 405,
+    "ports": 370,
+    "total": 775
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "atlantique",
+   "type": "bassin",
+   "langue": "en",
+   "format": "1080x1080",
+   "fichier": "atlantique-en-1080x1080.png",
+   "alt": "Atlantic on Portolea: map of 131 anchorages and 351 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/atlantic/",
+   "nom": "Atlantic",
+   "lieux": {
+    "mouillages": 131,
+    "ports": 351,
+    "total": 482
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "atlantique",
+   "type": "bassin",
+   "langue": "en",
+   "format": "1200x630",
+   "fichier": "atlantique-en-1200x630.png",
+   "alt": "Atlantic on Portolea: map of 131 anchorages and 351 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/atlantic/",
+   "nom": "Atlantic",
+   "lieux": {
+    "mouillages": 131,
+    "ports": 351,
+    "total": 482
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "atlantique",
+   "type": "bassin",
+   "langue": "es",
+   "format": "1080x1080",
+   "fichier": "atlantique-es-1080x1080.png",
+   "alt": "Atlántico en Portolea: mapa de 131 fondeaderos y 351 puertos, guía náutica mundial gratuita",
+   "page_url": "https://portolea.com/es/atlantico/",
+   "nom": "Atlántico",
+   "lieux": {
+    "mouillages": 131,
+    "ports": 351,
+    "total": 482
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "atlantique",
+   "type": "bassin",
+   "langue": "es",
+   "format": "1200x630",
+   "fichier": "atlantique-es-1200x630.png",
+   "alt": "Atlántico en Portolea: mapa de 131 fondeaderos y 351 puertos, guía náutica mundial gratuita",
+   "page_url": "https://portolea.com/es/atlantico/",
+   "nom": "Atlántico",
+   "lieux": {
+    "mouillages": 131,
+    "ports": 351,
+    "total": 482
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "atlantique",
+   "type": "bassin",
+   "langue": "fr",
+   "format": "1080x1080",
+   "fichier": "atlantique-fr-1080x1080.png",
+   "alt": "Atlantique sur Portolea : carte de 131 mouillages et 351 ports, guide nautique mondial gratuit",
+   "page_url": "https://portolea.com/fr/atlantique/",
+   "nom": "Atlantique",
+   "lieux": {
+    "mouillages": 131,
+    "ports": 351,
+    "total": 482
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "atlantique",
+   "type": "bassin",
+   "langue": "fr",
+   "format": "1200x630",
+   "fichier": "atlantique-fr-1200x630.png",
+   "alt": "Atlantique sur Portolea : carte de 131 mouillages et 351 ports, guide nautique mondial gratuit",
+   "page_url": "https://portolea.com/fr/atlantique/",
+   "nom": "Atlantique",
+   "lieux": {
+    "mouillages": 131,
+    "ports": 351,
+    "total": 482
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "atlantique",
+   "type": "bassin",
+   "langue": "pt",
+   "format": "1080x1080",
+   "fichier": "atlantique-pt-1080x1080.png",
+   "alt": "Atlântico no Portolea: mapa de 131 fundeadouros e 351 portos, guia náutico mundial gratuito",
+   "page_url": "https://portolea.com/en/atlantic/",
+   "nom": "Atlântico",
+   "lieux": {
+    "mouillages": 131,
+    "ports": 351,
+    "total": 482
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "atlantique",
+   "type": "bassin",
+   "langue": "pt",
+   "format": "1200x630",
+   "fichier": "atlantique-pt-1200x630.png",
+   "alt": "Atlântico no Portolea: mapa de 131 fundeadouros e 351 portos, guia náutico mundial gratuito",
+   "page_url": "https://portolea.com/en/atlantic/",
+   "nom": "Atlântico",
+   "lieux": {
+    "mouillages": 131,
+    "ports": 351,
+    "total": 482
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "australie",
+   "type": "zone",
+   "langue": "en",
+   "format": "1080x1080",
+   "fichier": "australie-en-1080x1080.png",
+   "alt": "Australia on Portolea: map of 2 anchorages and 33 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/australia/",
+   "nom": "Australia",
+   "lieux": {
+    "mouillages": 2,
+    "ports": 33,
+    "total": 35
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "australie",
+   "type": "zone",
+   "langue": "en",
+   "format": "1200x630",
+   "fichier": "australie-en-1200x630.png",
+   "alt": "Australia on Portolea: map of 2 anchorages and 33 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/australia/",
+   "nom": "Australia",
+   "lieux": {
+    "mouillages": 2,
+    "ports": 33,
+    "total": 35
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "bahamas",
+   "type": "zone",
+   "langue": "en",
+   "format": "1080x1080",
+   "fichier": "bahamas-en-1080x1080.png",
+   "alt": "Bahamas on Portolea: map of 32 anchorages and 69 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/the-bahamas/",
+   "nom": "Bahamas",
+   "lieux": {
+    "mouillages": 32,
+    "ports": 69,
+    "total": 101
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "bahamas",
+   "type": "zone",
+   "langue": "en",
+   "format": "1200x630",
+   "fichier": "bahamas-en-1200x630.png",
+   "alt": "Bahamas on Portolea: map of 32 anchorages and 69 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/the-bahamas/",
+   "nom": "Bahamas",
+   "lieux": {
+    "mouillages": 32,
+    "ports": 69,
+    "total": 101
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "baleares",
+   "type": "zone",
+   "langue": "de",
+   "format": "1080x1080",
+   "fichier": "baleares-de-1080x1080.png",
+   "alt": "Balearen auf Portolea: Karte mit 4 Ankerplätze und 33 Häfen, kostenloser Törnführer weltweit",
+   "page_url": "https://portolea.com/de/spanien/balearische-inseln/",
+   "nom": "Balearen",
+   "lieux": {
+    "mouillages": 4,
+    "ports": 33,
+    "total": 37
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "baleares",
+   "type": "zone",
+   "langue": "de",
+   "format": "1200x630",
+   "fichier": "baleares-de-1200x630.png",
+   "alt": "Balearen auf Portolea: Karte mit 4 Ankerplätze und 33 Häfen, kostenloser Törnführer weltweit",
+   "page_url": "https://portolea.com/de/spanien/balearische-inseln/",
+   "nom": "Balearen",
+   "lieux": {
+    "mouillages": 4,
+    "ports": 33,
+    "total": 37
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "baleares",
+   "type": "zone",
+   "langue": "en",
+   "format": "1080x1080",
+   "fichier": "baleares-en-1080x1080.png",
+   "alt": "Balearic Islands on Portolea: map of 4 anchorages and 33 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/spain/balearic-islands/",
+   "nom": "Balearic Islands",
+   "lieux": {
+    "mouillages": 4,
+    "ports": 33,
+    "total": 37
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "baleares",
+   "type": "zone",
+   "langue": "en",
+   "format": "1200x630",
+   "fichier": "baleares-en-1200x630.png",
+   "alt": "Balearic Islands on Portolea: map of 4 anchorages and 33 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/spain/balearic-islands/",
+   "nom": "Balearic Islands",
+   "lieux": {
+    "mouillages": 4,
+    "ports": 33,
+    "total": 37
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "baleares",
+   "type": "zone",
+   "langue": "es",
+   "format": "1080x1080",
+   "fichier": "baleares-es-1080x1080.png",
+   "alt": "Islas Baleares en Portolea: mapa de 4 fondeaderos y 33 puertos, guía náutica mundial gratuita",
+   "page_url": "https://portolea.com/es/espana/islas-baleares/",
+   "nom": "Islas Baleares",
+   "lieux": {
+    "mouillages": 4,
+    "ports": 33,
+    "total": 37
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "baleares",
+   "type": "zone",
+   "langue": "es",
+   "format": "1200x630",
+   "fichier": "baleares-es-1200x630.png",
+   "alt": "Islas Baleares en Portolea: mapa de 4 fondeaderos y 33 puertos, guía náutica mundial gratuita",
+   "page_url": "https://portolea.com/es/espana/islas-baleares/",
+   "nom": "Islas Baleares",
+   "lieux": {
+    "mouillages": 4,
+    "ports": 33,
+    "total": 37
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "bretagne",
+   "type": "zone",
+   "langue": "en",
+   "format": "1080x1080",
+   "fichier": "bretagne-en-1080x1080.png",
+   "alt": "Brittany on Portolea: map of 66 anchorages and 105 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/france/brittany/",
+   "nom": "Brittany",
+   "lieux": {
+    "mouillages": 66,
+    "ports": 105,
+    "total": 171
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "bretagne",
+   "type": "zone",
+   "langue": "en",
+   "format": "1200x630",
+   "fichier": "bretagne-en-1200x630.png",
+   "alt": "Brittany on Portolea: map of 66 anchorages and 105 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/france/brittany/",
+   "nom": "Brittany",
+   "lieux": {
+    "mouillages": 66,
+    "ports": 105,
+    "total": 171
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "bretagne",
+   "type": "zone",
+   "langue": "fr",
+   "format": "1080x1080",
+   "fichier": "bretagne-fr-1080x1080.png",
+   "alt": "Bretagne sur Portolea : carte de 66 mouillages et 105 ports, guide nautique mondial gratuit",
+   "page_url": "https://portolea.com/fr/france/bretagne/",
+   "nom": "Bretagne",
+   "lieux": {
+    "mouillages": 66,
+    "ports": 105,
+    "total": 171
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "bretagne",
+   "type": "zone",
+   "langue": "fr",
+   "format": "1200x630",
+   "fichier": "bretagne-fr-1200x630.png",
+   "alt": "Bretagne sur Portolea : carte de 66 mouillages et 105 ports, guide nautique mondial gratuit",
+   "page_url": "https://portolea.com/fr/france/bretagne/",
+   "nom": "Bretagne",
+   "lieux": {
+    "mouillages": 66,
+    "ports": 105,
+    "total": 171
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "bvi",
+   "type": "zone",
+   "langue": "en",
+   "format": "1080x1080",
+   "fichier": "bvi-en-1080x1080.png",
+   "alt": "British Virgin Islands on Portolea: map of 24 anchorages and 13 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/british-virgin-islands/",
+   "nom": "British Virgin Islands",
+   "lieux": {
+    "mouillages": 24,
+    "ports": 13,
+    "total": 37
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "bvi",
+   "type": "zone",
+   "langue": "en",
+   "format": "1200x630",
+   "fichier": "bvi-en-1200x630.png",
+   "alt": "British Virgin Islands on Portolea: map of 24 anchorages and 13 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/british-virgin-islands/",
+   "nom": "British Virgin Islands",
+   "lieux": {
+    "mouillages": 24,
+    "ports": 13,
+    "total": 37
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "canaries",
+   "type": "zone",
+   "langue": "en",
+   "format": "1080x1080",
+   "fichier": "canaries-en-1080x1080.png",
+   "alt": "Canary Islands on Portolea: map of 1 anchorage and 23 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/spain/canary-islands/",
+   "nom": "Canary Islands",
+   "lieux": {
+    "mouillages": 1,
+    "ports": 23,
+    "total": 24
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "canaries",
+   "type": "zone",
+   "langue": "en",
+   "format": "1200x630",
+   "fichier": "canaries-en-1200x630.png",
+   "alt": "Canary Islands on Portolea: map of 1 anchorage and 23 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/spain/canary-islands/",
+   "nom": "Canary Islands",
+   "lieux": {
+    "mouillages": 1,
+    "ports": 23,
+    "total": 24
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "canaries",
+   "type": "zone",
+   "langue": "es",
+   "format": "1080x1080",
+   "fichier": "canaries-es-1080x1080.png",
+   "alt": "Islas Canarias en Portolea: mapa de 1 fondeadero y 23 puertos, guía náutica mundial gratuita",
+   "page_url": "https://portolea.com/es/espana/canarias/",
+   "nom": "Islas Canarias",
+   "lieux": {
+    "mouillages": 1,
+    "ports": 23,
+    "total": 24
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "canaries",
+   "type": "zone",
+   "langue": "es",
+   "format": "1200x630",
+   "fichier": "canaries-es-1200x630.png",
+   "alt": "Islas Canarias en Portolea: mapa de 1 fondeadero y 23 puertos, guía náutica mundial gratuita",
+   "page_url": "https://portolea.com/es/espana/canarias/",
+   "nom": "Islas Canarias",
+   "lieux": {
+    "mouillages": 1,
+    "ports": 23,
+    "total": 24
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "capture-fiche",
+   "type": "capture",
+   "langue": "en",
+   "format": "1280x800",
+   "fichier": "capture-fiche-en-1280x800.png",
+   "alt": "Portolea: an anchorage page (shelter, seabed, services, weather)",
+   "page_url": "https://portolea.com/en/martinique/cote-sud/petite-grenade-cul-de-sac-de-petite-grenade/",
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "capture-fiche",
+   "type": "capture",
+   "langue": "fr",
+   "format": "1280x800",
+   "fichier": "capture-fiche-fr-1280x800.png",
+   "alt": "Portolea : fiche d’un mouillage (abri, fond, services, météo)",
+   "page_url": "https://portolea.com/fr/martinique/cote-sud/petite-grenade-cul-de-sac-de-petite-grenade/",
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "capture-zone",
+   "type": "capture",
+   "langue": "en",
+   "format": "1280x800",
+   "fichier": "capture-zone-en-1280x800.png",
+   "alt": "Portolea: Martinique page, anchorages and harbours on the map",
+   "page_url": "https://portolea.com/en/martinique/",
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "capture-zone",
+   "type": "capture",
+   "langue": "fr",
+   "format": "1280x800",
+   "fichier": "capture-zone-fr-1280x800.png",
+   "alt": "Portolea : page de la Martinique, mouillages et ports sur la carte",
+   "page_url": "https://portolea.com/fr/martinique/",
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "corse",
+   "type": "zone",
+   "langue": "de",
+   "format": "1080x1080",
+   "fichier": "corse-de-1080x1080.png",
+   "alt": "Korsika auf Portolea: Karte mit 14 Ankerplätze und 22 Häfen, kostenloser Törnführer weltweit",
+   "page_url": "https://portolea.com/de/frankreich/korsika/",
+   "nom": "Korsika",
+   "lieux": {
+    "mouillages": 14,
+    "ports": 22,
+    "total": 36
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "corse",
+   "type": "zone",
+   "langue": "de",
+   "format": "1200x630",
+   "fichier": "corse-de-1200x630.png",
+   "alt": "Korsika auf Portolea: Karte mit 14 Ankerplätze und 22 Häfen, kostenloser Törnführer weltweit",
+   "page_url": "https://portolea.com/de/frankreich/korsika/",
+   "nom": "Korsika",
+   "lieux": {
+    "mouillages": 14,
+    "ports": 22,
+    "total": 36
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "corse",
+   "type": "zone",
+   "langue": "en",
+   "format": "1080x1080",
+   "fichier": "corse-en-1080x1080.png",
+   "alt": "Corsica on Portolea: map of 14 anchorages and 22 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/france/corsica/",
+   "nom": "Corsica",
+   "lieux": {
+    "mouillages": 14,
+    "ports": 22,
+    "total": 36
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "corse",
+   "type": "zone",
+   "langue": "en",
+   "format": "1200x630",
+   "fichier": "corse-en-1200x630.png",
+   "alt": "Corsica on Portolea: map of 14 anchorages and 22 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/france/corsica/",
+   "nom": "Corsica",
+   "lieux": {
+    "mouillages": 14,
+    "ports": 22,
+    "total": 36
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "corse",
+   "type": "zone",
+   "langue": "fr",
+   "format": "1080x1080",
+   "fichier": "corse-fr-1080x1080.png",
+   "alt": "Corse sur Portolea : carte de 14 mouillages et 22 ports, guide nautique mondial gratuit",
+   "page_url": "https://portolea.com/fr/france/corse/",
+   "nom": "Corse",
+   "lieux": {
+    "mouillages": 14,
+    "ports": 22,
+    "total": 36
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "corse",
+   "type": "zone",
+   "langue": "fr",
+   "format": "1200x630",
+   "fichier": "corse-fr-1200x630.png",
+   "alt": "Corse sur Portolea : carte de 14 mouillages et 22 ports, guide nautique mondial gratuit",
+   "page_url": "https://portolea.com/fr/france/corse/",
+   "nom": "Corse",
+   "lieux": {
+    "mouillages": 14,
+    "ports": 22,
+    "total": 36
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "corse",
+   "type": "zone",
+   "langue": "it",
+   "format": "1080x1080",
+   "fichier": "corse-it-1080x1080.png",
+   "alt": "Corsica su Portolea: mappa di 14 ancoraggi e 22 porti, guida nautica mondiale gratuita",
+   "page_url": "https://portolea.com/en/france/corsica/",
+   "nom": "Corsica",
+   "lieux": {
+    "mouillages": 14,
+    "ports": 22,
+    "total": 36
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "corse",
+   "type": "zone",
+   "langue": "it",
+   "format": "1200x630",
+   "fichier": "corse-it-1200x630.png",
+   "alt": "Corsica su Portolea: mappa di 14 ancoraggi e 22 porti, guida nautica mondiale gratuita",
+   "page_url": "https://portolea.com/en/france/corsica/",
+   "nom": "Corsica",
+   "lieux": {
+    "mouillages": 14,
+    "ports": 22,
+    "total": 36
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "croatie",
+   "type": "zone",
+   "langue": "de",
+   "format": "1080x1080",
+   "fichier": "croatie-de-1080x1080.png",
+   "alt": "Kroatien auf Portolea: Karte mit 27 Häfen, kostenloser Törnführer weltweit",
+   "page_url": "https://portolea.com/de/kroatien/",
+   "nom": "Kroatien",
+   "lieux": {
+    "mouillages": 0,
+    "ports": 27,
+    "total": 27
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "croatie",
+   "type": "zone",
+   "langue": "de",
+   "format": "1200x630",
+   "fichier": "croatie-de-1200x630.png",
+   "alt": "Kroatien auf Portolea: Karte mit 27 Häfen, kostenloser Törnführer weltweit",
+   "page_url": "https://portolea.com/de/kroatien/",
+   "nom": "Kroatien",
+   "lieux": {
+    "mouillages": 0,
+    "ports": 27,
+    "total": 27
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "croatie",
+   "type": "zone",
+   "langue": "en",
+   "format": "1080x1080",
+   "fichier": "croatie-en-1080x1080.png",
+   "alt": "Croatia on Portolea: map of 27 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/croatia/",
+   "nom": "Croatia",
+   "lieux": {
+    "mouillages": 0,
+    "ports": 27,
+    "total": 27
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "croatie",
+   "type": "zone",
+   "langue": "en",
+   "format": "1200x630",
+   "fichier": "croatie-en-1200x630.png",
+   "alt": "Croatia on Portolea: map of 27 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/croatia/",
+   "nom": "Croatia",
+   "lieux": {
+    "mouillages": 0,
+    "ports": 27,
+    "total": 27
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "croatie",
+   "type": "zone",
+   "langue": "hr",
+   "format": "1080x1080",
+   "fichier": "croatie-hr-1080x1080.png",
+   "alt": "Hrvatska na Portolei: karta – 27 luka, besplatni nautički vodič za cijeli svijet",
+   "page_url": "https://portolea.com/en/croatia/",
+   "nom": "Hrvatska",
+   "lieux": {
+    "mouillages": 0,
+    "ports": 27,
+    "total": 27
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "croatie",
+   "type": "zone",
+   "langue": "hr",
+   "format": "1200x630",
+   "fichier": "croatie-hr-1200x630.png",
+   "alt": "Hrvatska na Portolei: karta – 27 luka, besplatni nautički vodič za cijeli svijet",
+   "page_url": "https://portolea.com/en/croatia/",
+   "nom": "Hrvatska",
+   "lieux": {
+    "mouillages": 0,
+    "ports": 27,
+    "total": 27
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "croatie",
+   "type": "zone",
+   "langue": "pl",
+   "format": "1080x1080",
+   "fichier": "croatie-pl-1080x1080.png",
+   "alt": "Chorwacja w Portolea: mapa – 27 portów, bezpłatny przewodnik żeglarski po świecie",
+   "page_url": "https://portolea.com/pl/chorwacja/",
+   "nom": "Chorwacja",
+   "lieux": {
+    "mouillages": 0,
+    "ports": 27,
+    "total": 27
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "croatie",
+   "type": "zone",
+   "langue": "pl",
+   "format": "1200x630",
+   "fichier": "croatie-pl-1200x630.png",
+   "alt": "Chorwacja w Portolea: mapa – 27 portów, bezpłatny przewodnik żeglarski po świecie",
+   "page_url": "https://portolea.com/pl/chorwacja/",
+   "nom": "Chorwacja",
+   "lieux": {
+    "mouillages": 0,
+    "ports": 27,
+    "total": 27
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "ecosse",
+   "type": "zone",
+   "langue": "en",
+   "format": "1080x1080",
+   "fichier": "ecosse-en-1080x1080.png",
+   "alt": "Scotland on Portolea: map of 10 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/united-kingdom/ecosse/",
+   "nom": "Scotland",
+   "lieux": {
+    "mouillages": 0,
+    "ports": 10,
+    "total": 10
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "ecosse",
+   "type": "zone",
+   "langue": "en",
+   "format": "1200x630",
+   "fichier": "ecosse-en-1200x630.png",
+   "alt": "Scotland on Portolea: map of 10 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/united-kingdom/ecosse/",
+   "nom": "Scotland",
+   "lieux": {
+    "mouillages": 0,
+    "ports": 10,
+    "total": 10
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "espagne",
+   "type": "zone",
+   "langue": "en",
+   "format": "1080x1080",
+   "fichier": "espagne-en-1080x1080.png",
+   "alt": "Spain on Portolea: map of 6 anchorages and 112 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/spain/",
+   "nom": "Spain",
+   "lieux": {
+    "mouillages": 6,
+    "ports": 112,
+    "total": 118
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "espagne",
+   "type": "zone",
+   "langue": "en",
+   "format": "1200x630",
+   "fichier": "espagne-en-1200x630.png",
+   "alt": "Spain on Portolea: map of 6 anchorages and 112 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/spain/",
+   "nom": "Spain",
+   "lieux": {
+    "mouillages": 6,
+    "ports": 112,
+    "total": 118
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "espagne",
+   "type": "zone",
+   "langue": "es",
+   "format": "1080x1080",
+   "fichier": "espagne-es-1080x1080.png",
+   "alt": "España en Portolea: mapa de 6 fondeaderos y 112 puertos, guía náutica mundial gratuita",
+   "page_url": "https://portolea.com/es/espana/",
+   "nom": "España",
+   "lieux": {
+    "mouillages": 6,
+    "ports": 112,
+    "total": 118
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "espagne",
+   "type": "zone",
+   "langue": "es",
+   "format": "1200x630",
+   "fichier": "espagne-es-1200x630.png",
+   "alt": "España en Portolea: mapa de 6 fondeaderos y 112 puertos, guía náutica mundial gratuita",
+   "page_url": "https://portolea.com/es/espana/",
+   "nom": "España",
+   "lieux": {
+    "mouillages": 6,
+    "ports": 112,
+    "total": 118
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "floride",
+   "type": "zone",
+   "langue": "en",
+   "format": "1080x1080",
+   "fichier": "floride-en-1080x1080.png",
+   "alt": "Florida on Portolea: map of 5 anchorages and 72 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/united-states/floride/",
+   "nom": "Florida",
+   "lieux": {
+    "mouillages": 5,
+    "ports": 72,
+    "total": 77
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "floride",
+   "type": "zone",
+   "langue": "en",
+   "format": "1200x630",
+   "fichier": "floride-en-1200x630.png",
+   "alt": "Florida on Portolea: map of 5 anchorages and 72 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/united-states/floride/",
+   "nom": "Florida",
+   "lieux": {
+    "mouillages": 5,
+    "ports": 72,
+    "total": 77
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "grece",
+   "type": "zone",
+   "langue": "de",
+   "format": "1080x1080",
+   "fichier": "grece-de-1080x1080.png",
+   "alt": "Griechenland auf Portolea: Karte mit 36 Ankerplätze und 153 Häfen, kostenloser Törnführer weltweit",
+   "page_url": "https://portolea.com/de/griechenland/",
+   "nom": "Griechenland",
+   "lieux": {
+    "mouillages": 36,
+    "ports": 153,
+    "total": 189
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "grece",
+   "type": "zone",
+   "langue": "de",
+   "format": "1200x630",
+   "fichier": "grece-de-1200x630.png",
+   "alt": "Griechenland auf Portolea: Karte mit 36 Ankerplätze und 153 Häfen, kostenloser Törnführer weltweit",
+   "page_url": "https://portolea.com/de/griechenland/",
+   "nom": "Griechenland",
+   "lieux": {
+    "mouillages": 36,
+    "ports": 153,
+    "total": 189
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "grece",
+   "type": "zone",
+   "langue": "en",
+   "format": "1080x1080",
+   "fichier": "grece-en-1080x1080.png",
+   "alt": "Greece on Portolea: map of 36 anchorages and 153 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/greece/",
+   "nom": "Greece",
+   "lieux": {
+    "mouillages": 36,
+    "ports": 153,
+    "total": 189
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "grece",
+   "type": "zone",
+   "langue": "en",
+   "format": "1200x630",
+   "fichier": "grece-en-1200x630.png",
+   "alt": "Greece on Portolea: map of 36 anchorages and 153 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/greece/",
+   "nom": "Greece",
+   "lieux": {
+    "mouillages": 36,
+    "ports": 153,
+    "total": 189
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "grenadines",
+   "type": "zone",
+   "langue": "en",
+   "format": "1080x1080",
+   "fichier": "grenadines-en-1080x1080.png",
+   "alt": "Saint Vincent and the Grenadines on Portolea: map of 37 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/saint-vincent-and-the-grenadines/",
+   "nom": "Saint Vincent and the Grenadines",
+   "lieux": {
+    "mouillages": 30,
+    "ports": 7,
+    "total": 37
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "grenadines",
+   "type": "zone",
+   "langue": "en",
+   "format": "1200x630",
+   "fichier": "grenadines-en-1200x630.png",
+   "alt": "Saint Vincent and the Grenadines on Portolea: map of 37 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/saint-vincent-and-the-grenadines/",
+   "nom": "Saint Vincent and the Grenadines",
+   "lieux": {
+    "mouillages": 30,
+    "ports": 7,
+    "total": 37
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "grenadines",
+   "type": "zone",
+   "langue": "fr",
+   "format": "1080x1080",
+   "fichier": "grenadines-fr-1080x1080.png",
+   "alt": "Saint-Vincent-et-les-Grenadines sur Portolea : carte de 37 ports, guide nautique mondial gratuit",
+   "page_url": "https://portolea.com/fr/saint-vincent-et-les-grenadines/",
+   "nom": "Saint-Vincent-et-les-Grenadines",
+   "lieux": {
+    "mouillages": 30,
+    "ports": 7,
+    "total": 37
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "grenadines",
+   "type": "zone",
+   "langue": "fr",
+   "format": "1200x630",
+   "fichier": "grenadines-fr-1200x630.png",
+   "alt": "Saint-Vincent-et-les-Grenadines sur Portolea : carte de 37 ports, guide nautique mondial gratuit",
+   "page_url": "https://portolea.com/fr/saint-vincent-et-les-grenadines/",
+   "nom": "Saint-Vincent-et-les-Grenadines",
+   "lieux": {
+    "mouillages": 30,
+    "ports": 7,
+    "total": 37
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "guadeloupe",
+   "type": "zone",
+   "langue": "en",
+   "format": "1080x1080",
+   "fichier": "guadeloupe-en-1080x1080.png",
+   "alt": "Guadeloupe on Portolea: map of 39 anchorages and 28 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/guadeloupe/",
+   "nom": "Guadeloupe",
+   "lieux": {
+    "mouillages": 39,
+    "ports": 28,
+    "total": 67
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "guadeloupe",
+   "type": "zone",
+   "langue": "en",
+   "format": "1200x630",
+   "fichier": "guadeloupe-en-1200x630.png",
+   "alt": "Guadeloupe on Portolea: map of 39 anchorages and 28 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/guadeloupe/",
+   "nom": "Guadeloupe",
+   "lieux": {
+    "mouillages": 39,
+    "ports": 28,
+    "total": 67
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "guadeloupe",
+   "type": "zone",
+   "langue": "fr",
+   "format": "1080x1080",
+   "fichier": "guadeloupe-fr-1080x1080.png",
+   "alt": "Guadeloupe sur Portolea : carte de 39 mouillages et 28 ports, guide nautique mondial gratuit",
+   "page_url": "https://portolea.com/fr/guadeloupe/",
+   "nom": "Guadeloupe",
+   "lieux": {
+    "mouillages": 39,
+    "ports": 28,
+    "total": 67
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "guadeloupe",
+   "type": "zone",
+   "langue": "fr",
+   "format": "1200x630",
+   "fichier": "guadeloupe-fr-1200x630.png",
+   "alt": "Guadeloupe sur Portolea : carte de 39 mouillages et 28 ports, guide nautique mondial gratuit",
+   "page_url": "https://portolea.com/fr/guadeloupe/",
+   "nom": "Guadeloupe",
+   "lieux": {
+    "mouillages": 39,
+    "ports": 28,
+    "total": 67
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "irlande",
+   "type": "zone",
+   "langue": "en",
+   "format": "1080x1080",
+   "fichier": "irlande-en-1080x1080.png",
+   "alt": "Ireland on Portolea: map of 11 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/ireland/",
+   "nom": "Ireland",
+   "lieux": {
+    "mouillages": 0,
+    "ports": 11,
+    "total": 11
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "irlande",
+   "type": "zone",
+   "langue": "en",
+   "format": "1200x630",
+   "fichier": "irlande-en-1200x630.png",
+   "alt": "Ireland on Portolea: map of 11 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/ireland/",
+   "nom": "Ireland",
+   "lieux": {
+    "mouillages": 0,
+    "ports": 11,
+    "total": 11
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "italie",
+   "type": "zone",
+   "langue": "en",
+   "format": "1080x1080",
+   "fichier": "italie-en-1080x1080.png",
+   "alt": "Italy on Portolea: map of 1 anchorage and 73 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/italy/",
+   "nom": "Italy",
+   "lieux": {
+    "mouillages": 1,
+    "ports": 73,
+    "total": 74
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "italie",
+   "type": "zone",
+   "langue": "en",
+   "format": "1200x630",
+   "fichier": "italie-en-1200x630.png",
+   "alt": "Italy on Portolea: map of 1 anchorage and 73 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/italy/",
+   "nom": "Italy",
+   "lieux": {
+    "mouillages": 1,
+    "ports": 73,
+    "total": 74
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "italie",
+   "type": "zone",
+   "langue": "it",
+   "format": "1080x1080",
+   "fichier": "italie-it-1080x1080.png",
+   "alt": "Italia su Portolea: mappa di 1 ancoraggio e 73 porti, guida nautica mondiale gratuita",
+   "page_url": "https://portolea.com/en/italy/",
+   "nom": "Italia",
+   "lieux": {
+    "mouillages": 1,
+    "ports": 73,
+    "total": 74
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "italie",
+   "type": "zone",
+   "langue": "it",
+   "format": "1200x630",
+   "fichier": "italie-it-1200x630.png",
+   "alt": "Italia su Portolea: mappa di 1 ancoraggio e 73 porti, guida nautica mondiale gratuita",
+   "page_url": "https://portolea.com/en/italy/",
+   "nom": "Italia",
+   "lieux": {
+    "mouillages": 1,
+    "ports": 73,
+    "total": 74
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "logo",
+   "type": "logo",
+   "langue": null,
+   "format": "1024x1024",
+   "fichier": "logo-1024x1024.png",
+   "alt": "Portolea logo, free worldwide cruising guide",
+   "alt_fr": "Logo Portolea, guide nautique mondial gratuit",
+   "page_url": "https://portolea.com/en/",
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "logo",
+   "type": "logo",
+   "langue": null,
+   "format": "512x512",
+   "fichier": "logo-512x512.png",
+   "alt": "Portolea logo, free worldwide cruising guide",
+   "alt_fr": "Logo Portolea, guide nautique mondial gratuit",
+   "page_url": "https://portolea.com/en/",
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "malte",
+   "type": "zone",
+   "langue": "en",
+   "format": "1080x1080",
+   "fichier": "malte-en-1080x1080.png",
+   "alt": "Malta on Portolea: map of 19 anchorages and 9 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/malta/",
+   "nom": "Malta",
+   "lieux": {
+    "mouillages": 19,
+    "ports": 9,
+    "total": 28
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "malte",
+   "type": "zone",
+   "langue": "en",
+   "format": "1200x630",
+   "fichier": "malte-en-1200x630.png",
+   "alt": "Malta on Portolea: map of 19 anchorages and 9 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/malta/",
+   "nom": "Malta",
+   "lieux": {
+    "mouillages": 19,
+    "ports": 9,
+    "total": 28
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "martinique",
+   "type": "zone",
+   "langue": "en",
+   "format": "1080x1080",
+   "fichier": "martinique-en-1080x1080.png",
+   "alt": "Martinique on Portolea: map of 42 anchorages and 21 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/martinique/",
+   "nom": "Martinique",
+   "lieux": {
+    "mouillages": 42,
+    "ports": 21,
+    "total": 63
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "martinique",
+   "type": "zone",
+   "langue": "en",
+   "format": "1200x630",
+   "fichier": "martinique-en-1200x630.png",
+   "alt": "Martinique on Portolea: map of 42 anchorages and 21 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/martinique/",
+   "nom": "Martinique",
+   "lieux": {
+    "mouillages": 42,
+    "ports": 21,
+    "total": 63
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "martinique",
+   "type": "zone",
+   "langue": "fr",
+   "format": "1080x1080",
+   "fichier": "martinique-fr-1080x1080.png",
+   "alt": "Martinique sur Portolea : carte de 42 mouillages et 21 ports, guide nautique mondial gratuit",
+   "page_url": "https://portolea.com/fr/martinique/",
+   "nom": "Martinique",
+   "lieux": {
+    "mouillages": 42,
+    "ports": 21,
+    "total": 63
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "martinique",
+   "type": "zone",
+   "langue": "fr",
+   "format": "1200x630",
+   "fichier": "martinique-fr-1200x630.png",
+   "alt": "Martinique sur Portolea : carte de 42 mouillages et 21 ports, guide nautique mondial gratuit",
+   "page_url": "https://portolea.com/fr/martinique/",
+   "nom": "Martinique",
+   "lieux": {
+    "mouillages": 42,
+    "ports": 21,
+    "total": 63
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "mediterranee",
+   "type": "bassin",
+   "langue": "de",
+   "format": "1080x1080",
+   "fichier": "mediterranee-de-1080x1080.png",
+   "alt": "Mittelmeer auf Portolea: Karte mit 104 Ankerplätze und 469 Häfen, kostenloser Törnführer weltweit",
+   "page_url": "https://portolea.com/de/mittelmeer/",
+   "nom": "Mittelmeer",
+   "lieux": {
+    "mouillages": 104,
+    "ports": 469,
+    "total": 573
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "mediterranee",
+   "type": "bassin",
+   "langue": "de",
+   "format": "1200x630",
+   "fichier": "mediterranee-de-1200x630.png",
+   "alt": "Mittelmeer auf Portolea: Karte mit 104 Ankerplätze und 469 Häfen, kostenloser Törnführer weltweit",
+   "page_url": "https://portolea.com/de/mittelmeer/",
+   "nom": "Mittelmeer",
+   "lieux": {
+    "mouillages": 104,
+    "ports": 469,
+    "total": 573
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "mediterranee",
+   "type": "bassin",
+   "langue": "en",
+   "format": "1080x1080",
+   "fichier": "mediterranee-en-1080x1080.png",
+   "alt": "Mediterranean on Portolea: map of 104 anchorages and 469 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/mediterranean/",
+   "nom": "Mediterranean",
+   "lieux": {
+    "mouillages": 104,
+    "ports": 469,
+    "total": 573
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "mediterranee",
+   "type": "bassin",
+   "langue": "en",
+   "format": "1200x630",
+   "fichier": "mediterranee-en-1200x630.png",
+   "alt": "Mediterranean on Portolea: map of 104 anchorages and 469 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/mediterranean/",
+   "nom": "Mediterranean",
+   "lieux": {
+    "mouillages": 104,
+    "ports": 469,
+    "total": 573
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "mediterranee",
+   "type": "bassin",
+   "langue": "es",
+   "format": "1080x1080",
+   "fichier": "mediterranee-es-1080x1080.png",
+   "alt": "Mediterráneo en Portolea: mapa de 104 fondeaderos y 469 puertos, guía náutica mundial gratuita",
+   "page_url": "https://portolea.com/es/mediterraneo/",
+   "nom": "Mediterráneo",
+   "lieux": {
+    "mouillages": 104,
+    "ports": 469,
+    "total": 573
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "mediterranee",
+   "type": "bassin",
+   "langue": "es",
+   "format": "1200x630",
+   "fichier": "mediterranee-es-1200x630.png",
+   "alt": "Mediterráneo en Portolea: mapa de 104 fondeaderos y 469 puertos, guía náutica mundial gratuita",
+   "page_url": "https://portolea.com/es/mediterraneo/",
+   "nom": "Mediterráneo",
+   "lieux": {
+    "mouillages": 104,
+    "ports": 469,
+    "total": 573
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "mediterranee",
+   "type": "bassin",
+   "langue": "fr",
+   "format": "1080x1080",
+   "fichier": "mediterranee-fr-1080x1080.png",
+   "alt": "Méditerranée sur Portolea : carte de 104 mouillages et 469 ports, guide nautique mondial gratuit",
+   "page_url": "https://portolea.com/fr/mediterranee/",
+   "nom": "Méditerranée",
+   "lieux": {
+    "mouillages": 104,
+    "ports": 469,
+    "total": 573
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "mediterranee",
+   "type": "bassin",
+   "langue": "fr",
+   "format": "1200x630",
+   "fichier": "mediterranee-fr-1200x630.png",
+   "alt": "Méditerranée sur Portolea : carte de 104 mouillages et 469 ports, guide nautique mondial gratuit",
+   "page_url": "https://portolea.com/fr/mediterranee/",
+   "nom": "Méditerranée",
+   "lieux": {
+    "mouillages": 104,
+    "ports": 469,
+    "total": 573
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "mediterranee",
+   "type": "bassin",
+   "langue": "it",
+   "format": "1080x1080",
+   "fichier": "mediterranee-it-1080x1080.png",
+   "alt": "Mediterraneo su Portolea: mappa di 104 ancoraggi e 469 porti, guida nautica mondiale gratuita",
+   "page_url": "https://portolea.com/en/mediterranean/",
+   "nom": "Mediterraneo",
+   "lieux": {
+    "mouillages": 104,
+    "ports": 469,
+    "total": 573
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "mediterranee",
+   "type": "bassin",
+   "langue": "it",
+   "format": "1200x630",
+   "fichier": "mediterranee-it-1200x630.png",
+   "alt": "Mediterraneo su Portolea: mappa di 104 ancoraggi e 469 porti, guida nautica mondiale gratuita",
+   "page_url": "https://portolea.com/en/mediterranean/",
+   "nom": "Mediterraneo",
+   "lieux": {
+    "mouillages": 104,
+    "ports": 469,
+    "total": 573
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "monde",
+   "type": "monde",
+   "langue": "de",
+   "format": "1080x1080",
+   "fichier": "monde-de-1080x1080.png",
+   "alt": "Portolea, Kostenloser Törnführer für Ankerplätze, Häfen und Marinas weltweit: Jeder Ankerplatz, gemeinsam kartiert. Kostenlos, portolea.com",
+   "page_url": "https://portolea.com/de/",
+   "nom": "Portolea",
+   "lieux": null,
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "monde",
+   "type": "monde",
+   "langue": "de",
+   "format": "1200x630",
+   "fichier": "monde-de-1200x630.png",
+   "alt": "Portolea, Kostenloser Törnführer für Ankerplätze, Häfen und Marinas weltweit: Jeder Ankerplatz, gemeinsam kartiert. Kostenlos, portolea.com",
+   "page_url": "https://portolea.com/de/",
+   "nom": "Portolea",
+   "lieux": null,
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "monde",
+   "type": "monde",
+   "langue": "en",
+   "format": "1080x1080",
+   "fichier": "monde-en-1080x1080.png",
+   "alt": "Portolea, Free cruising guide to anchorages, harbours and marinas worldwide: Every Anchorage, Mapped Together. Free, portolea.com",
+   "page_url": "https://portolea.com/en/",
+   "nom": "Portolea",
+   "lieux": null,
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "monde",
+   "type": "monde",
+   "langue": "en",
+   "format": "1200x630",
+   "fichier": "monde-en-1200x630.png",
+   "alt": "Portolea, Free cruising guide to anchorages, harbours and marinas worldwide: Every Anchorage, Mapped Together. Free, portolea.com",
+   "page_url": "https://portolea.com/en/",
+   "nom": "Portolea",
+   "lieux": null,
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "monde",
+   "type": "monde",
+   "langue": "es",
+   "format": "1080x1080",
+   "fichier": "monde-es-1080x1080.png",
+   "alt": "Portolea, Guía náutica gratuita de fondeaderos, puertos y marinas del mundo: Cada fondeadero, cartografiado entre todos. Gratis, portolea.com",
+   "page_url": "https://portolea.com/es/",
+   "nom": "Portolea",
+   "lieux": null,
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "monde",
+   "type": "monde",
+   "langue": "es",
+   "format": "1200x630",
+   "fichier": "monde-es-1200x630.png",
+   "alt": "Portolea, Guía náutica gratuita de fondeaderos, puertos y marinas del mundo: Cada fondeadero, cartografiado entre todos. Gratis, portolea.com",
+   "page_url": "https://portolea.com/es/",
+   "nom": "Portolea",
+   "lieux": null,
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "monde",
+   "type": "monde",
+   "langue": "fr",
+   "format": "1080x1080",
+   "fichier": "monde-fr-1080x1080.png",
+   "alt": "Portolea, Guide nautique gratuit des mouillages, ports et marinas du monde : Chaque mouillage, cartographié ensemble. Gratuit, portolea.com",
+   "page_url": "https://portolea.com/fr/",
+   "nom": "Portolea",
+   "lieux": null,
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "monde",
+   "type": "monde",
+   "langue": "fr",
+   "format": "1200x630",
+   "fichier": "monde-fr-1200x630.png",
+   "alt": "Portolea, Guide nautique gratuit des mouillages, ports et marinas du monde : Chaque mouillage, cartographié ensemble. Gratuit, portolea.com",
+   "page_url": "https://portolea.com/fr/",
+   "nom": "Portolea",
+   "lieux": null,
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "monde",
+   "type": "monde",
+   "langue": "it",
+   "format": "1080x1080",
+   "fichier": "monde-it-1080x1080.png",
+   "alt": "Portolea, Guida nautica gratuita di ancoraggi, porti e marina nel mondo: Ogni ancoraggio, mappato insieme. Gratuito, portolea.com",
+   "page_url": "https://portolea.com/en/",
+   "nom": "Portolea",
+   "lieux": null,
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "monde",
+   "type": "monde",
+   "langue": "it",
+   "format": "1200x630",
+   "fichier": "monde-it-1200x630.png",
+   "alt": "Portolea, Guida nautica gratuita di ancoraggi, porti e marina nel mondo: Ogni ancoraggio, mappato insieme. Gratuito, portolea.com",
+   "page_url": "https://portolea.com/en/",
+   "nom": "Portolea",
+   "lieux": null,
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "monde",
+   "type": "monde",
+   "langue": "pl",
+   "format": "1080x1080",
+   "fichier": "monde-pl-1080x1080.png",
+   "alt": "Portolea, Bezpłatny przewodnik po kotwicowiskach, portach i marinach świata: Każde kotwicowisko, wspólnie na mapie. Bezpłatnie, portolea.com",
+   "page_url": "https://portolea.com/pl/",
+   "nom": "Portolea",
+   "lieux": null,
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "monde",
+   "type": "monde",
+   "langue": "pl",
+   "format": "1200x630",
+   "fichier": "monde-pl-1200x630.png",
+   "alt": "Portolea, Bezpłatny przewodnik po kotwicowiskach, portach i marinach świata: Każde kotwicowisko, wspólnie na mapie. Bezpłatnie, portolea.com",
+   "page_url": "https://portolea.com/pl/",
+   "nom": "Portolea",
+   "lieux": null,
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "monde",
+   "type": "monde",
+   "langue": "pt",
+   "format": "1080x1080",
+   "fichier": "monde-pt-1080x1080.png",
+   "alt": "Portolea, Guia náutico gratuito de fundeadouros, portos e marinas do mundo: Cada fundeadouro, cartografado em conjunto. Grátis, portolea.com",
+   "page_url": "https://portolea.com/en/",
+   "nom": "Portolea",
+   "lieux": null,
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "monde",
+   "type": "monde",
+   "langue": "pt",
+   "format": "1200x630",
+   "fichier": "monde-pt-1200x630.png",
+   "alt": "Portolea, Guia náutico gratuito de fundeadouros, portos e marinas do mundo: Cada fundeadouro, cartografado em conjunto. Grátis, portolea.com",
+   "page_url": "https://portolea.com/en/",
+   "nom": "Portolea",
+   "lieux": null,
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "panama",
+   "type": "zone",
+   "langue": "en",
+   "format": "1080x1080",
+   "fichier": "panama-en-1080x1080.png",
+   "alt": "Panama on Portolea: map of 13 anchorages, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/panama/",
+   "nom": "Panama",
+   "lieux": {
+    "mouillages": 13,
+    "ports": 0,
+    "total": 13
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "panama",
+   "type": "zone",
+   "langue": "en",
+   "format": "1200x630",
+   "fichier": "panama-en-1200x630.png",
+   "alt": "Panama on Portolea: map of 13 anchorages, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/panama/",
+   "nom": "Panama",
+   "lieux": {
+    "mouillages": 13,
+    "ports": 0,
+    "total": 13
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "panama",
+   "type": "zone",
+   "langue": "es",
+   "format": "1080x1080",
+   "fichier": "panama-es-1080x1080.png",
+   "alt": "Panamá en Portolea: mapa de 13 fondeaderos, guía náutica mundial gratuita",
+   "page_url": "https://portolea.com/es/panama/",
+   "nom": "Panamá",
+   "lieux": {
+    "mouillages": 13,
+    "ports": 0,
+    "total": 13
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "panama",
+   "type": "zone",
+   "langue": "es",
+   "format": "1200x630",
+   "fichier": "panama-es-1200x630.png",
+   "alt": "Panamá en Portolea: mapa de 13 fondeaderos, guía náutica mundial gratuita",
+   "page_url": "https://portolea.com/es/panama/",
+   "nom": "Panamá",
+   "lieux": {
+    "mouillages": 13,
+    "ports": 0,
+    "total": 13
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "polynesie",
+   "type": "zone",
+   "langue": "en",
+   "format": "1080x1080",
+   "fichier": "polynesie-en-1080x1080.png",
+   "alt": "French Polynesia on Portolea: map of 4 anchorages and 16 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/french-polynesia/",
+   "nom": "French Polynesia",
+   "lieux": {
+    "mouillages": 4,
+    "ports": 16,
+    "total": 20
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "polynesie",
+   "type": "zone",
+   "langue": "en",
+   "format": "1200x630",
+   "fichier": "polynesie-en-1200x630.png",
+   "alt": "French Polynesia on Portolea: map of 4 anchorages and 16 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/french-polynesia/",
+   "nom": "French Polynesia",
+   "lieux": {
+    "mouillages": 4,
+    "ports": 16,
+    "total": 20
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "polynesie",
+   "type": "zone",
+   "langue": "fr",
+   "format": "1080x1080",
+   "fichier": "polynesie-fr-1080x1080.png",
+   "alt": "Polynésie française sur Portolea : carte de 4 mouillages et 16 ports, guide nautique mondial gratuit",
+   "page_url": "https://portolea.com/fr/polynesie-francaise/",
+   "nom": "Polynésie française",
+   "lieux": {
+    "mouillages": 4,
+    "ports": 16,
+    "total": 20
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "polynesie",
+   "type": "zone",
+   "langue": "fr",
+   "format": "1200x630",
+   "fichier": "polynesie-fr-1200x630.png",
+   "alt": "Polynésie française sur Portolea : carte de 4 mouillages et 16 ports, guide nautique mondial gratuit",
+   "page_url": "https://portolea.com/fr/polynesie-francaise/",
+   "nom": "Polynésie française",
+   "lieux": {
+    "mouillages": 4,
+    "ports": 16,
+    "total": 20
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "porto-rico",
+   "type": "zone",
+   "langue": "en",
+   "format": "1080x1080",
+   "fichier": "porto-rico-en-1080x1080.png",
+   "alt": "Puerto Rico on Portolea: map of 213 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/puerto-rico/",
+   "nom": "Puerto Rico",
+   "lieux": {
+    "mouillages": 20,
+    "ports": 13,
+    "total": 33
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "porto-rico",
+   "type": "zone",
+   "langue": "en",
+   "format": "1200x630",
+   "fichier": "porto-rico-en-1200x630.png",
+   "alt": "Puerto Rico on Portolea: map of 213 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/puerto-rico/",
+   "nom": "Puerto Rico",
+   "lieux": {
+    "mouillages": 20,
+    "ports": 13,
+    "total": 33
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "porto-rico",
+   "type": "zone",
+   "langue": "es",
+   "format": "1080x1080",
+   "fichier": "porto-rico-es-1080x1080.png",
+   "alt": "Puerto Rico en Portolea: mapa de 213 puertos, guía náutica mundial gratuita",
+   "page_url": "https://portolea.com/es/puerto-rico/",
+   "nom": "Puerto Rico",
+   "lieux": {
+    "mouillages": 20,
+    "ports": 13,
+    "total": 33
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "porto-rico",
+   "type": "zone",
+   "langue": "es",
+   "format": "1200x630",
+   "fichier": "porto-rico-es-1200x630.png",
+   "alt": "Puerto Rico en Portolea: mapa de 213 puertos, guía náutica mundial gratuita",
+   "page_url": "https://portolea.com/es/puerto-rico/",
+   "nom": "Puerto Rico",
+   "lieux": {
+    "mouillages": 20,
+    "ports": 13,
+    "total": 33
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "portugal",
+   "type": "zone",
+   "langue": "en",
+   "format": "1080x1080",
+   "fichier": "portugal-en-1080x1080.png",
+   "alt": "Portugal on Portolea: map of 7 anchorages and 48 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/portugal/",
+   "nom": "Portugal",
+   "lieux": {
+    "mouillages": 7,
+    "ports": 48,
+    "total": 55
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "portugal",
+   "type": "zone",
+   "langue": "en",
+   "format": "1200x630",
+   "fichier": "portugal-en-1200x630.png",
+   "alt": "Portugal on Portolea: map of 7 anchorages and 48 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/portugal/",
+   "nom": "Portugal",
+   "lieux": {
+    "mouillages": 7,
+    "ports": 48,
+    "total": 55
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "portugal",
+   "type": "zone",
+   "langue": "pt",
+   "format": "1080x1080",
+   "fichier": "portugal-pt-1080x1080.png",
+   "alt": "Portugal no Portolea: mapa de 7 fundeadouros e 48 portos, guia náutico mundial gratuito",
+   "page_url": "https://portolea.com/en/portugal/",
+   "nom": "Portugal",
+   "lieux": {
+    "mouillages": 7,
+    "ports": 48,
+    "total": 55
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "portugal",
+   "type": "zone",
+   "langue": "pt",
+   "format": "1200x630",
+   "fichier": "portugal-pt-1200x630.png",
+   "alt": "Portugal no Portolea: mapa de 7 fundeadouros e 48 portos, guia náutico mundial gratuito",
+   "page_url": "https://portolea.com/en/portugal/",
+   "nom": "Portugal",
+   "lieux": {
+    "mouillages": 7,
+    "ports": 48,
+    "total": 55
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "republique-dominicaine",
+   "type": "zone",
+   "langue": "en",
+   "format": "1080x1080",
+   "fichier": "republique-dominicaine-en-1080x1080.png",
+   "alt": "Dominican Republic on Portolea: map of 8 anchorages and 13 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/dominican-republic/",
+   "nom": "Dominican Republic",
+   "lieux": {
+    "mouillages": 8,
+    "ports": 13,
+    "total": 21
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "republique-dominicaine",
+   "type": "zone",
+   "langue": "en",
+   "format": "1200x630",
+   "fichier": "republique-dominicaine-en-1200x630.png",
+   "alt": "Dominican Republic on Portolea: map of 8 anchorages and 13 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/dominican-republic/",
+   "nom": "Dominican Republic",
+   "lieux": {
+    "mouillages": 8,
+    "ports": 13,
+    "total": 21
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "republique-dominicaine",
+   "type": "zone",
+   "langue": "es",
+   "format": "1080x1080",
+   "fichier": "republique-dominicaine-es-1080x1080.png",
+   "alt": "República Dominicana en Portolea: mapa de 8 fondeaderos y 13 puertos, guía náutica mundial gratuita",
+   "page_url": "https://portolea.com/es/republica-dominicana/",
+   "nom": "República Dominicana",
+   "lieux": {
+    "mouillages": 8,
+    "ports": 13,
+    "total": 21
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "republique-dominicaine",
+   "type": "zone",
+   "langue": "es",
+   "format": "1200x630",
+   "fichier": "republique-dominicaine-es-1200x630.png",
+   "alt": "República Dominicana en Portolea: mapa de 8 fondeaderos y 13 puertos, guía náutica mundial gratuita",
+   "page_url": "https://portolea.com/es/republica-dominicana/",
+   "nom": "República Dominicana",
+   "lieux": {
+    "mouillages": 8,
+    "ports": 13,
+    "total": 21
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "royaume-uni",
+   "type": "zone",
+   "langue": "en",
+   "format": "1080x1080",
+   "fichier": "royaume-uni-en-1080x1080.png",
+   "alt": "United Kingdom on Portolea: map of 2 anchorages and 32 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/united-kingdom/",
+   "nom": "United Kingdom",
+   "lieux": {
+    "mouillages": 2,
+    "ports": 32,
+    "total": 34
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "royaume-uni",
+   "type": "zone",
+   "langue": "en",
+   "format": "1200x630",
+   "fichier": "royaume-uni-en-1200x630.png",
+   "alt": "United Kingdom on Portolea: map of 2 anchorages and 32 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/united-kingdom/",
+   "nom": "United Kingdom",
+   "lieux": {
+    "mouillages": 2,
+    "ports": 32,
+    "total": 34
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "saint-martin",
+   "type": "zone",
+   "langue": "en",
+   "format": "1080x1080",
+   "fichier": "saint-martin-en-1080x1080.png",
+   "alt": "Saint-Martin on Portolea: map of 14 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/saint-martin/",
+   "nom": "Saint-Martin",
+   "lieux": {
+    "mouillages": 10,
+    "ports": 4,
+    "total": 14
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "saint-martin",
+   "type": "zone",
+   "langue": "en",
+   "format": "1200x630",
+   "fichier": "saint-martin-en-1200x630.png",
+   "alt": "Saint-Martin on Portolea: map of 14 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/saint-martin/",
+   "nom": "Saint-Martin",
+   "lieux": {
+    "mouillages": 10,
+    "ports": 4,
+    "total": 14
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "saint-martin",
+   "type": "zone",
+   "langue": "fr",
+   "format": "1080x1080",
+   "fichier": "saint-martin-fr-1080x1080.png",
+   "alt": "Saint-Martin sur Portolea : carte de 14 ports, guide nautique mondial gratuit",
+   "page_url": "https://portolea.com/fr/saint-martin/",
+   "nom": "Saint-Martin",
+   "lieux": {
+    "mouillages": 10,
+    "ports": 4,
+    "total": 14
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "saint-martin",
+   "type": "zone",
+   "langue": "fr",
+   "format": "1200x630",
+   "fichier": "saint-martin-fr-1200x630.png",
+   "alt": "Saint-Martin sur Portolea : carte de 14 ports, guide nautique mondial gratuit",
+   "page_url": "https://portolea.com/fr/saint-martin/",
+   "nom": "Saint-Martin",
+   "lieux": {
+    "mouillages": 10,
+    "ports": 4,
+    "total": 14
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "sainte-lucie",
+   "type": "zone",
+   "langue": "en",
+   "format": "1080x1080",
+   "fichier": "sainte-lucie-en-1080x1080.png",
+   "alt": "Saint Lucia on Portolea: map of 11 anchorages and 2 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/saint-lucia/",
+   "nom": "Saint Lucia",
+   "lieux": {
+    "mouillages": 11,
+    "ports": 2,
+    "total": 13
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "sainte-lucie",
+   "type": "zone",
+   "langue": "en",
+   "format": "1200x630",
+   "fichier": "sainte-lucie-en-1200x630.png",
+   "alt": "Saint Lucia on Portolea: map of 11 anchorages and 2 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/saint-lucia/",
+   "nom": "Saint Lucia",
+   "lieux": {
+    "mouillages": 11,
+    "ports": 2,
+    "total": 13
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "sainte-lucie",
+   "type": "zone",
+   "langue": "fr",
+   "format": "1080x1080",
+   "fichier": "sainte-lucie-fr-1080x1080.png",
+   "alt": "Sainte-Lucie sur Portolea : carte de 11 mouillages et 2 ports, guide nautique mondial gratuit",
+   "page_url": "https://portolea.com/fr/sainte-lucie/",
+   "nom": "Sainte-Lucie",
+   "lieux": {
+    "mouillages": 11,
+    "ports": 2,
+    "total": 13
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "sainte-lucie",
+   "type": "zone",
+   "langue": "fr",
+   "format": "1200x630",
+   "fichier": "sainte-lucie-fr-1200x630.png",
+   "alt": "Sainte-Lucie sur Portolea : carte de 11 mouillages et 2 ports, guide nautique mondial gratuit",
+   "page_url": "https://portolea.com/fr/sainte-lucie/",
+   "nom": "Sainte-Lucie",
+   "lieux": {
+    "mouillages": 11,
+    "ports": 2,
+    "total": 13
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "sardaigne",
+   "type": "zone",
+   "langue": "en",
+   "format": "1080x1080",
+   "fichier": "sardaigne-en-1080x1080.png",
+   "alt": "Sardinia on Portolea: map of 22 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/italy/sardinia/",
+   "nom": "Sardinia",
+   "lieux": {
+    "mouillages": 0,
+    "ports": 22,
+    "total": 22
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "sardaigne",
+   "type": "zone",
+   "langue": "en",
+   "format": "1200x630",
+   "fichier": "sardaigne-en-1200x630.png",
+   "alt": "Sardinia on Portolea: map of 22 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/italy/sardinia/",
+   "nom": "Sardinia",
+   "lieux": {
+    "mouillages": 0,
+    "ports": 22,
+    "total": 22
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "sardaigne",
+   "type": "zone",
+   "langue": "it",
+   "format": "1080x1080",
+   "fichier": "sardaigne-it-1080x1080.png",
+   "alt": "Sardegna su Portolea: mappa di 22 porti, guida nautica mondiale gratuita",
+   "page_url": "https://portolea.com/en/italy/sardinia/",
+   "nom": "Sardegna",
+   "lieux": {
+    "mouillages": 0,
+    "ports": 22,
+    "total": 22
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "sardaigne",
+   "type": "zone",
+   "langue": "it",
+   "format": "1200x630",
+   "fichier": "sardaigne-it-1200x630.png",
+   "alt": "Sardegna su Portolea: mappa di 22 porti, guida nautica mondiale gratuita",
+   "page_url": "https://portolea.com/en/italy/sardinia/",
+   "nom": "Sardegna",
+   "lieux": {
+    "mouillages": 0,
+    "ports": 22,
+    "total": 22
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "thailande",
+   "type": "zone",
+   "langue": "en",
+   "format": "1080x1080",
+   "fichier": "thailande-en-1080x1080.png",
+   "alt": "Thailand on Portolea: map of 5 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/thailand/",
+   "nom": "Thailand",
+   "lieux": {
+    "mouillages": 0,
+    "ports": 5,
+    "total": 5
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "thailande",
+   "type": "zone",
+   "langue": "en",
+   "format": "1200x630",
+   "fichier": "thailande-en-1200x630.png",
+   "alt": "Thailand on Portolea: map of 5 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/thailand/",
+   "nom": "Thailand",
+   "lieux": {
+    "mouillages": 0,
+    "ports": 5,
+    "total": 5
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "trinidad",
+   "type": "zone",
+   "langue": "en",
+   "format": "1080x1080",
+   "fichier": "trinidad-en-1080x1080.png",
+   "alt": "Trinidad and Tobago on Portolea: map of 14 anchorages and 6 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/trinidad-and-tobago/",
+   "nom": "Trinidad and Tobago",
+   "lieux": {
+    "mouillages": 14,
+    "ports": 6,
+    "total": 20
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "trinidad",
+   "type": "zone",
+   "langue": "en",
+   "format": "1200x630",
+   "fichier": "trinidad-en-1200x630.png",
+   "alt": "Trinidad and Tobago on Portolea: map of 14 anchorages and 6 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/trinidad-and-tobago/",
+   "nom": "Trinidad and Tobago",
+   "lieux": {
+    "mouillages": 14,
+    "ports": 6,
+    "total": 20
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "turquie",
+   "type": "zone",
+   "langue": "en",
+   "format": "1080x1080",
+   "fichier": "turquie-en-1080x1080.png",
+   "alt": "Turkey on Portolea: map of 6 anchorages and 36 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/turkey/",
+   "nom": "Turkey",
+   "lieux": {
+    "mouillages": 6,
+    "ports": 36,
+    "total": 42
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "turquie",
+   "type": "zone",
+   "langue": "en",
+   "format": "1200x630",
+   "fichier": "turquie-en-1200x630.png",
+   "alt": "Turkey on Portolea: map of 6 anchorages and 36 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/turkey/",
+   "nom": "Turkey",
+   "lieux": {
+    "mouillages": 6,
+    "ports": 36,
+    "total": 42
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "turquie",
+   "type": "zone",
+   "langue": "tr",
+   "format": "1080x1080",
+   "fichier": "turquie-tr-1080x1080.png",
+   "alt": "Portolea'da Türkiye: 6 demir yeri ve 36 liman haritası, ücretsiz dünya çapında seyir rehberi",
+   "page_url": "https://portolea.com/en/turkey/",
+   "nom": "Türkiye",
+   "lieux": {
+    "mouillages": 6,
+    "ports": 36,
+    "total": 42
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "turquie",
+   "type": "zone",
+   "langue": "tr",
+   "format": "1200x630",
+   "fichier": "turquie-tr-1200x630.png",
+   "alt": "Portolea'da Türkiye: 6 demir yeri ve 36 liman haritası, ücretsiz dünya çapında seyir rehberi",
+   "page_url": "https://portolea.com/en/turkey/",
+   "nom": "Türkiye",
+   "lieux": {
+    "mouillages": 6,
+    "ports": 36,
+    "total": 42
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "usvi",
+   "type": "zone",
+   "langue": "en",
+   "format": "1080x1080",
+   "fichier": "usvi-en-1080x1080.png",
+   "alt": "US Virgin Islands on Portolea: map of 16 anchorages and 5 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/united-states-virgin-islands/",
+   "nom": "US Virgin Islands",
+   "lieux": {
+    "mouillages": 16,
+    "ports": 5,
+    "total": 21
+   },
+   "date": "2026-12-22"
+  },
+  {
+   "zone": "usvi",
+   "type": "zone",
+   "langue": "en",
+   "format": "1200x630",
+   "fichier": "usvi-en-1200x630.png",
+   "alt": "US Virgin Islands on Portolea: map of 16 anchorages and 5 harbours, free worldwide cruising guide",
+   "page_url": "https://portolea.com/en/united-states-virgin-islands/",
+   "nom": "US Virgin Islands",
+   "lieux": {
+    "mouillages": 16,
+    "ports": 5,
+    "total": 21
+   },
+   "date": "2026-12-22"
+  }
+ ],
+ "non_couvertes": [
+  {
+   "zone": "USA côte Est",
+   "substitut": "floride",
+   "note": "Le site ne couvre que la Floride (Keys, Miami) : visuel Floride pour les groupes de la côte Est, sinon le visuel monde.",
+   "couverte": false,
+   "fichiers": [
+    "floride-en-1080x1080.png",
+    "floride-en-1200x630.png"
+   ]
+  },
+  {
+   "zone": "Golfe du Mexique",
+   "substitut": "floride",
+   "note": "Seule la Floride est couverte.",
+   "couverte": false,
+   "fichiers": [
+    "floride-en-1080x1080.png",
+    "floride-en-1200x630.png"
+   ]
+  },
+  {
+   "zone": "Grands Lacs",
+   "substitut": "monde",
+   "couverte": false,
+   "fichiers": [
+    "monde-de-1080x1080.png",
+    "monde-de-1200x630.png",
+    "monde-en-1080x1080.png",
+    "monde-en-1200x630.png",
+    "monde-es-1080x1080.png",
+    "monde-es-1200x630.png",
+    "monde-fr-1080x1080.png",
+    "monde-fr-1200x630.png",
+    "monde-it-1080x1080.png",
+    "monde-it-1200x630.png",
+    "monde-pl-1080x1080.png",
+    "monde-pl-1200x630.png",
+    "monde-pt-1080x1080.png",
+    "monde-pt-1200x630.png"
+   ]
+  },
+  {
+   "zone": "Californie",
+   "substitut": "monde",
+   "couverte": false,
+   "fichiers": [
+    "monde-de-1080x1080.png",
+    "monde-de-1200x630.png",
+    "monde-en-1080x1080.png",
+    "monde-en-1200x630.png",
+    "monde-es-1080x1080.png",
+    "monde-es-1200x630.png",
+    "monde-fr-1080x1080.png",
+    "monde-fr-1200x630.png",
+    "monde-it-1080x1080.png",
+    "monde-it-1200x630.png",
+    "monde-pl-1080x1080.png",
+    "monde-pl-1200x630.png",
+    "monde-pt-1080x1080.png",
+    "monde-pt-1200x630.png"
+   ]
+  },
+  {
+   "zone": "Pacifique Nord-Ouest",
+   "substitut": "monde",
+   "couverte": false,
+   "fichiers": [
+    "monde-de-1080x1080.png",
+    "monde-de-1200x630.png",
+    "monde-en-1080x1080.png",
+    "monde-en-1200x630.png",
+    "monde-es-1080x1080.png",
+    "monde-es-1200x630.png",
+    "monde-fr-1080x1080.png",
+    "monde-fr-1200x630.png",
+    "monde-it-1080x1080.png",
+    "monde-it-1200x630.png",
+    "monde-pl-1080x1080.png",
+    "monde-pl-1200x630.png",
+    "monde-pt-1080x1080.png",
+    "monde-pt-1200x630.png"
+   ]
+  },
+  {
+   "zone": "Mexique",
+   "substitut": "monde",
+   "couverte": false,
+   "fichiers": [
+    "monde-de-1080x1080.png",
+    "monde-de-1200x630.png",
+    "monde-en-1080x1080.png",
+    "monde-en-1200x630.png",
+    "monde-es-1080x1080.png",
+    "monde-es-1200x630.png",
+    "monde-fr-1080x1080.png",
+    "monde-fr-1200x630.png",
+    "monde-it-1080x1080.png",
+    "monde-it-1200x630.png",
+    "monde-pl-1080x1080.png",
+    "monde-pl-1200x630.png",
+    "monde-pt-1080x1080.png",
+    "monde-pt-1200x630.png"
+   ]
+  },
+  {
+   "zone": "Brésil",
+   "substitut": "monde",
+   "couverte": false,
+   "fichiers": [
+    "monde-de-1080x1080.png",
+    "monde-de-1200x630.png",
+    "monde-en-1080x1080.png",
+    "monde-en-1200x630.png",
+    "monde-es-1080x1080.png",
+    "monde-es-1200x630.png",
+    "monde-fr-1080x1080.png",
+    "monde-fr-1200x630.png",
+    "monde-it-1080x1080.png",
+    "monde-it-1200x630.png",
+    "monde-pl-1080x1080.png",
+    "monde-pl-1200x630.png",
+    "monde-pt-1080x1080.png",
+    "monde-pt-1200x630.png"
+   ]
+  },
+  {
+   "zone": "Brésil/Portugal",
+   "substitut": "portugal",
+   "note": "Groupes lusophones : le Portugal est couvert, pas le Brésil.",
+   "couverte": false,
+   "fichiers": [
+    "portugal-en-1080x1080.png",
+    "portugal-en-1200x630.png",
+    "portugal-pt-1080x1080.png",
+    "portugal-pt-1200x630.png"
+   ]
+  },
+  {
+   "zone": "Québec",
+   "substitut": "monde",
+   "couverte": false,
+   "fichiers": [
+    "monde-de-1080x1080.png",
+    "monde-de-1200x630.png",
+    "monde-en-1080x1080.png",
+    "monde-en-1200x630.png",
+    "monde-es-1080x1080.png",
+    "monde-es-1200x630.png",
+    "monde-fr-1080x1080.png",
+    "monde-fr-1200x630.png",
+    "monde-it-1080x1080.png",
+    "monde-it-1200x630.png",
+    "monde-pl-1080x1080.png",
+    "monde-pl-1200x630.png",
+    "monde-pt-1080x1080.png",
+    "monde-pt-1200x630.png"
+   ]
+  },
+  {
+   "zone": "Suède",
+   "substitut": "monde",
+   "couverte": false,
+   "fichiers": [
+    "monde-de-1080x1080.png",
+    "monde-de-1200x630.png",
+    "monde-en-1080x1080.png",
+    "monde-en-1200x630.png",
+    "monde-es-1080x1080.png",
+    "monde-es-1200x630.png",
+    "monde-fr-1080x1080.png",
+    "monde-fr-1200x630.png",
+    "monde-it-1080x1080.png",
+    "monde-it-1200x630.png",
+    "monde-pl-1080x1080.png",
+    "monde-pl-1200x630.png",
+    "monde-pt-1080x1080.png",
+    "monde-pt-1200x630.png"
+   ]
+  },
+  {
+   "zone": "Pologne",
+   "substitut": "monde",
+   "couverte": false,
+   "fichiers": [
+    "monde-de-1080x1080.png",
+    "monde-de-1200x630.png",
+    "monde-en-1080x1080.png",
+    "monde-en-1200x630.png",
+    "monde-es-1080x1080.png",
+    "monde-es-1200x630.png",
+    "monde-fr-1080x1080.png",
+    "monde-fr-1200x630.png",
+    "monde-it-1080x1080.png",
+    "monde-it-1200x630.png",
+    "monde-pl-1080x1080.png",
+    "monde-pl-1200x630.png",
+    "monde-pt-1080x1080.png",
+    "monde-pt-1200x630.png"
+   ]
+  },
+  {
+   "zone": "Danemark/Baltique",
+   "substitut": "monde",
+   "couverte": false,
+   "fichiers": [
+    "monde-de-1080x1080.png",
+    "monde-de-1200x630.png",
+    "monde-en-1080x1080.png",
+    "monde-en-1200x630.png",
+    "monde-es-1080x1080.png",
+    "monde-es-1200x630.png",
+    "monde-fr-1080x1080.png",
+    "monde-fr-1200x630.png",
+    "monde-it-1080x1080.png",
+    "monde-it-1200x630.png",
+    "monde-pl-1080x1080.png",
+    "monde-pl-1200x630.png",
+    "monde-pt-1080x1080.png",
+    "monde-pt-1200x630.png"
+   ]
+  },
+  {
+   "zone": "Europe",
+   "substitut": "atlantique",
+   "note": "Groupes européens généralistes : bassin Atlantique ou Méditerranée selon le groupe, sinon monde.",
+   "couverte": false,
+   "fichiers": [
+    "atlantique-en-1080x1080.png",
+    "atlantique-en-1200x630.png",
+    "atlantique-es-1080x1080.png",
+    "atlantique-es-1200x630.png",
+    "atlantique-fr-1080x1080.png",
+    "atlantique-fr-1200x630.png",
+    "atlantique-pt-1080x1080.png",
+    "atlantique-pt-1200x630.png"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+  "_source": "Textes des bandeaux par langue (22/12/2026). Slogans fr/en/de/es/pl : data/campagne/fiches-reseaux.json (linkedin.<lang>.slogan, coupé sur « · ») ; it et pt rédigés ici. Pluriels : formes [1, 2-4, 5+] pour pl et hr, [1, plusieurs] ailleurs, invariable en tr. Gabarits : {zone} {m} {p} {slogan} {devise}.",
+  "mouillages": {
+    "fr": ["mouillage", "mouillages"], "en": ["anchorage", "anchorages"], "de": ["Ankerplatz", "Ankerplätze"], "es": ["fondeadero", "fondeaderos"],
+    "pl": ["kotwicowisko", "kotwicowiska", "kotwicowisk"], "it": ["ancoraggio", "ancoraggi"], "pt": ["fundeadouro", "fundeadouros"],
+    "hr": ["sidrište", "sidrišta", "sidrišta"], "tr": ["demir yeri"]
+  },
+  "ports": {
+    "fr": ["port", "ports"], "en": ["harbour", "harbours"], "de": ["Hafen", "Häfen"], "es": ["puerto", "puertos"],
+    "pl": ["port", "porty", "portów"], "it": ["porto", "porti"], "pt": ["porto", "portos"], "hr": ["luka", "luke", "luka"], "tr": ["liman"]
+  },
+  "guide": {
+    "fr": "Guide nautique mondial gratuit", "en": "Free worldwide cruising guide", "de": "Kostenloser Törnführer weltweit",
+    "es": "Guía náutica mundial gratuita", "pl": "Bezpłatny przewodnik żeglarski po świecie", "it": "Guida nautica mondiale gratuita",
+    "pt": "Guia náutico mundial gratuito", "hr": "Besplatni nautički vodič za cijeli svijet", "tr": "Ücretsiz dünya çapında seyir rehberi"
+  },
+  "slogan": {
+    "it": "Guida nautica gratuita di ancoraggi, porti e marina nel mondo · Ogni ancoraggio, mappato insieme",
+    "pt": "Guia náutico gratuito de fundeadouros, portos e marinas do mundo · Cada fundeadouro, cartografado em conjunto"
+  },
+  "invitation": {
+    "fr": "Gratuit · Ajoutez vos mouillages et vos avis", "en": "Free · Add your anchorages and reviews",
+    "de": "Kostenlos · Teilen Sie Ihre Ankerplätze und Bewertungen", "es": "Gratis · Añada sus fondeaderos y opiniones",
+    "pl": "Bezpłatnie · Dodaj swoje kotwicowiska i opinie", "it": "Gratuito · Aggiungi i tuoi ancoraggi e le tue recensioni",
+    "pt": "Grátis · Partilhe os seus fundeadouros e opiniões"
+  },
+  "alt_zone": {
+    "fr": "{zone} sur Portolea : carte de {m} et {p}, guide nautique mondial gratuit",
+    "en": "{zone} on Portolea: map of {m} and {p}, free worldwide cruising guide",
+    "de": "{zone} auf Portolea: Karte mit {m} und {p}, kostenloser Törnführer weltweit",
+    "es": "{zone} en Portolea: mapa de {m} y {p}, guía náutica mundial gratuita",
+    "pl": "{zone} w Portolea: mapa – {m} i {p}, bezpłatny przewodnik żeglarski po świecie",
+    "it": "{zone} su Portolea: mappa di {m} e {p}, guida nautica mondiale gratuita",
+    "pt": "{zone} no Portolea: mapa de {m} e {p}, guia náutico mundial gratuito",
+    "hr": "{zone} na Portolei: karta – {m} i {p}, besplatni nautički vodič za cijeli svijet",
+    "tr": "Portolea'da {zone}: {m} ve {p} haritası, ücretsiz dünya çapında seyir rehberi"
+  },
+  "alt_monde": {
+    "fr": "Portolea, {slogan} : {devise}. Gratuit, portolea.com", "en": "Portolea, {slogan}: {devise}. Free, portolea.com",
+    "de": "Portolea, {slogan}: {devise}. Kostenlos, portolea.com", "es": "Portolea, {slogan}: {devise}. Gratis, portolea.com",
+    "pl": "Portolea, {slogan}: {devise}. Bezpłatnie, portolea.com", "it": "Portolea, {slogan}: {devise}. Gratuito, portolea.com",
+    "pt": "Portolea, {slogan}: {devise}. Grátis, portolea.com"
+  },
+  "alt_logo": {"fr": "Logo Portolea, guide nautique mondial gratuit", "en": "Portolea logo, free worldwide cruising guide"},
+  "alt_capture": {
+    "zone": {"fr": "Portolea : page de la Martinique, mouillages et ports sur la carte", "en": "Portolea: Martinique page, anchorages and harbours on the map"},
+    "fiche": {"fr": "Portolea : fiche d’un mouillage (abri, fond, services, météo)", "en": "Portolea: an anchorage page (shelter, seabed, services, weather)"}
+  }
+}
