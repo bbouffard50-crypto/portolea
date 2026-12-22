@@ -30,6 +30,13 @@ Historique complet des lots : `docs/STATUS-historique.md` (chercher par date ou 
 - Après lancement : app mobile.
 
 ## Notes de lot récentes
+- 22/12 D134 Calendrier des événements hors Antilles (sur dev, pas en prod) : 664 événements ajoutés, 784 au CSV, 754 publiés, 30 en confiance faible
+  à relire (`relu = non`). Par bassin (événements rattachés à au moins une escale) : Méditerranée 318, Atlantique 223, Antilles 109, Pacifique 92, océan Indien 46 ;
+  zones couvertes : Atlantique 65/76, Méditerranée 94/111, océan Indien 23/41, Pacifique 26/47 (escales avec un événement : 894/1 283).
+  Zones encore vides : petites îles sans source officielle lisible (Hoëdic, Sein, Glénan, Graciosa, Flores, Sal, Boa Vista, Gavdos, Méganissi, Kerkennah, Cabrera,
+  Capri…), atolls des Maldives (seule une page nationale sur l'Aïd), Fidji (fiji.travel bloque les robots), Marquises et Vava'u (confiance faible, à relire),
+  Louisiades (organisateur disparu), Dar es Salaam, Tanga, Krabi, Komodo, Raja Ampat (escales à plus de 10 M de toute fête). Registre de veille : 656 sources (582 suivies).
+  Textes en français seul tant que `etl/traduire.py` n'a pas tourné (une autre session traduisait le 22/12).
 - 22/12 Vidéos du jour : l'agent plantait depuis le 21/12 (KeyError duration) sur une vidéo YouTube sans durée (direct ou à venir) ; `etl/videos.py` l'ignore désormais. État : 2 049 fiches port/mouillage, 765 avec candidates, 1 284 sans — 937 jamais cherchées (quota ≈ 94 recherches/jour, parcours dans l'ordre des chemins arrêté dans « france » ; les deux plantages ont perdu leurs recherches du jour), 347 cherchées sans retenue (286 par le filtre « tous les mots du nom »).
   Correctifs : mots génériques multilingues ignorés (puerto, porto, bahía, luka…), préfixes (« Sarandës » / « Saranda »), tous les mots sauf un à partir de trois, 50 résultats par recherche, second essai sur les autres noms du libellé puis l'île ou l'archipel, `data/review/videos-sans-source.csv` (100 fiches, raison), `VIDEOS_QUOTA` pour une recherche locale. 844 fiches avec candidates ; 1 105 attendent le quota : ≈ 12 jours de workflow quotidien. 17 tests verts.
   22/12 D132 (demande du fondateur) : mémoire par vidéo de l'agent des vidéos (`data/raw/videos/lectures/`, branche `donnees` → `videos-lectures`), seules les vidéos jamais lues partent à l'agent ; ancien cache migré : 375 escales, 533 lectures (506 ce_lieu, 22 autre_lieu, 5 illisibles). 10 tests verts.
