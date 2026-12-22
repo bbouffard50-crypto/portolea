@@ -116,6 +116,67 @@ test("parcours : sans Access rien ; connexion ; page de l'admin ; déconnexion",
   assert.equal((await requete("/api/deconnexion", { methode: "POST", corps: {}, cookie })).headers.get("Set-Cookie").includes("Max-Age=0"), true);
 });
 
+test("robot de vérification : jeton de service Access, sans mot de passe, lecture seule", async () => {
+  const envR = { ...env, ROBOT_ID: "robot.access" };
+  const robot = await jeton(bonneCharge({ email: undefined, common_name: "robot.access" }));
+  assert.equal(await verifierAccess(robot, envR), "robot");
+  assert.equal(await verifierAccess(robot, env), null); // sans ROBOT_ID, aucun robot
+  assert.equal(await verifierAccess(await jeton(bonneCharge({ email: undefined, common_name: "autre.access" })), envR), null);
+  assert.equal(await verifierAccess(await jeton(bonneCharge({ email: undefined, common_name: "robot.access", aud: ["autre"] })), envR), null);
+  const h = (m) => ({ method: m, headers: { "Cf-Access-Jwt-Assertion": robot, Origin: ORIGINE, "Content-Type": "application/json" } });
+  assert.equal(await (await worker.fetch(new Request(ORIGINE + "/", h("GET")), envR)).text(), "ADMIN");
+  assert.equal((await worker.fetch(new Request(ORIGINE + "/api/lieu", { ...h("POST"), body: "{}" }), envR)).status, 403);
+  assert.equal((await worker.fetch(new Request(ORIGINE + "/api/connexion", { ...h("POST"), body: "{}" }), envR)).status, 403);
+  // avec une branche d'essai : les routes GitHub seulement, jamais Supabase, les photos ni la publication
+  const e = (m, b) => ({ ...h(m), headers: { ...h(m).headers, "X-Portolea-Essai": b } });
+  for (const [chemin, b, code] of [["/api/moderation", "", 403], ["/api/construire", "essai-robot-1", 403], ["/api/photo-fiche", "essai-robot-1", 403],
+    ["/api/promouvoir", "essai-robot-1", 403], ["/api/media", "", 403], ["/api/lieu", "main", 403], ["/api/lieu", "essai-robot-../main", 403]]) {
+    assert.equal((await worker.fetch(new Request(ORIGINE + chemin, { ...e("POST", b), body: "{}" }), envR)).status, code, `${chemin} ${b}`);
+  }
+  assert.notEqual((await worker.fetch(new Request(ORIGINE + "/api/lieu", { ...e("POST", "essai-robot-1"), body: "{}" }), envR)).status, 403);
+  // Supabase : seulement le compte de test « recette » ; un autre membre → 400, et rien n'est envoyé à Supabase en écriture
+  const RECETTE = "11111111-1111-1111-1111-111111111111", AUTRE = "22222222-2222-2222-2222-222222222222", ecrits = [], avant = globalThis.fetch;
+  globalThis.fetch = async (u, o = {}) => {
+    u = String(u);
+    if ((o.method || "GET") !== "GET") { ecrits.push(u); return new Response("[{}]"); }
+    if (u.includes("/avis?select=membre_id")) return new Response(JSON.stringify([{ membre_id: u.endsWith("id=eq.1") ? RECETTE : AUTRE }]));
+    if (u.includes(`/users/${RECETTE}`)) return new Response('{"email":"BBouffard50+recette@gmail.com"}');
+    if (u.includes(`/users/${AUTRE}`)) return new Response('{"email":"vrai@membre.org"}');
+    return new Response("[]");
+  };
+  const envS = { ...envR, SUPABASE_URL: "https://sb.exemple", SUPABASE_SERVICE: "s" };
+  const poster = async (chemin, corps) => (await worker.fetch(new Request(ORIGINE + chemin, { ...e("POST", "essai-robot-1"), body: JSON.stringify(corps) }), envS)).status;
+  try {
+    assert.equal(await poster("/api/moderation", { genre: "avis", id: 2, action: "publier" }), 400);
+    assert.equal(await poster("/api/membre", { id: AUTRE, action: "supprimer", confirmation: "x" }), 400);
+    assert.equal(await poster("/api/membre", { id: "pas-un-id", action: "bloquer" }), 400);
+    assert.deepEqual(ecrits, []);
+    assert.equal(await poster("/api/moderation", { genre: "avis", id: 1, action: "refuser", motif: "essai" }), 200);
+    assert.equal(await poster("/api/membre", { id: RECETTE, action: "bloquer" }), 200);
+    assert.equal(ecrits.length, 2);
+    // lire « À valider » ne passe pas par la garde (le robot l'ouvre comme le fondateur)
+    const lu = await worker.fetch(new Request(ORIGINE + "/api/moderation", h("GET")), { ...envS, INSTANTANE: { libelles: {}, fiches: {}, edition: { lieux: [], zones: [] } } });
+    assert.ok(![...ecrits].some((u) => u.includes("reglages")) && lu.status !== 400, `GET /api/moderation : ${lu.status}`);
+  } finally { globalThis.fetch = avant; }
+});
+
+test("branche d'essai : lectures et écritures de main redirigées, écriture sur main impossible", async () => {
+  const { versEssai, ESSAI, github } = await import("./fiches.js");
+  const b = "essai-robot-7";
+  assert.deepEqual(versEssai(b, "/contents/x.json?ref=main", {})[0], `/contents/x.json?ref=${b}`);
+  assert.deepEqual(versEssai(b, "/git/ref/heads/main", {})[0], `/git/ref/heads/${b}`);
+  assert.deepEqual(versEssai(b, "/git/refs/heads/main", { method: "PATCH", body: "{}" })[0], `/git/refs/heads/${b}`);
+  assert.match(versEssai(b, "/contents/x", { method: "PUT", body: '{"content":"x","branch":"main"}' })[1].body, /"branch":"essai-robot-7"/);
+  assert.throws(() => versEssai(b, "/git/refs/heads/mainline", { method: "PATCH", body: "{}" }), /main refusée/);
+  const vus = [], avant = globalThis.fetch;
+  globalThis.fetch = async (u, o) => { vus.push([String(u), o.method || "GET"]); return new Response("{}"); };
+  try {
+    await ESSAI.run(b, () => github({ GITHUB_JETON: "x" }, "/contents/a?ref=main"));
+    await github({ GITHUB_JETON: "x" }, "/contents/a?ref=main"); // hors robot : main, comme avant
+  } finally { globalThis.fetch = avant; }
+  assert.deepEqual(vus.map(([u]) => u.split("/contents/")[1]), [`a?ref=${b}`, "a?ref=main"]);
+});
+
 // ---- Lot 1 : À valider, Avis, Membres, croisés avec admin/moderation.py et admin/membres.py ----
 // Mêmes réponses Supabase des deux côtés ; le Python reçoit un faux moderation.appeler qui lit le même tableau.
 const PYTHON = `

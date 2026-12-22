@@ -271,6 +271,21 @@
           <div id="l-services-lignes" class="a-services"></div>
           <p class="a-aide">« Auto » reprend le site officiel du port, le guide ou OpenStreetMap.</p>
         </fieldset>
+        <fieldset id="l-sources" hidden>
+          <legend>Sources de la fiche</legend>
+          <p class="a-aide">Pages relues par la surveillance des sites (au plus tous les 7 jours après un changement, jusqu’à 56 jours sinon) ; les changements arrivent dans le mail du lundi. La fiche hérite des sources de son île et de son pays.</p>
+          <div id="l-sources-liste" class="a-sources-lieu"></div>
+          <details id="l-sources-ecartees" class="a-sources-lieu" hidden><summary></summary><div></div></details>
+          <div class="a-sources-lieu__ajout">
+            <label>Ajouter une adresse <input id="l-source-url" type="url" inputmode="url" placeholder="https://…" autocomplete="off" maxlength="500"></label>
+            <div class="a-ligne">
+              <label>Genre <select id="l-source-genre"></select></label>
+              <label>Pour <select id="l-source-pour"></select></label>
+            </div>
+            <button type="button" id="l-source-ajouter" class="a-bouton">Ajouter et suivre</button>
+          </div>
+          <p id="l-sources-message" class="a-message" aria-live="polite"></p>
+        </fieldset>
         <label>Publication
           <select id="l-pub">
             <option value="publie">Publié</option>

@@ -54,8 +54,8 @@ jobs:
         run: |
           git config user.name "portolea-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add site/contenu/videos-escales.json data/review/videos-candidats.json data/admin/executions.jsonl \
-            data/review/attributs-ia.csv data/review/attributs-ports-ia.csv data/review/attributs-mouillages.csv data/review/attributs-ports.csv
+          git add site/contenu/videos-escales.json data/review/videos-candidats.json data/review/videos-sans-source.csv \
+            data/admin/executions.jsonl data/review/attributs-ia.csv data/review/attributs-ports-ia.csv data/review/attributs-mouillages.csv data/review/attributs-ports.csv
           git diff --cached --quiet && exit 0
           git commit -qm "Vidéos du jour : choix du fondateur (vidéos, mises à jour de fiche) et vidéos proposées ($(date -u +%Y-%m-%d))"
           contenu=$(git diff --name-only HEAD~1 HEAD -- site/contenu/videos-escales.json data/review/attributs-mouillages.csv data/review/attributs-ports.csv)

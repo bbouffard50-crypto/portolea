@@ -1,260 +1,285 @@
 {
  "sources": {
   "aruba-com-us-calendar-aruba-carnival": {
-   "vu": "2026-12-07",
+   "vu": "2026-12-21",
    "code": 200,
    "echecs": 0,
    "empreinte": "f00e32c480429911c4231406903320b551d8670c1ee6329563e267c43c2c19a5",
    "editions": 1
   },
   "aruba-com-us-calendar-aruba-hi-winds": {
-   "vu": "2026-12-07",
+   "vu": "2026-12-21",
    "code": 200,
    "echecs": 0,
-   "empreinte": "b11bbedf24878e4a1597b95d26b410b434de8f88dbfe2a03c6b7f7812a6a7cf7",
+   "empreinte": "c15ba37469f041de1100a685aa3225dd4dc0f7fe7192c3ea32472cc44f497275",
    "editions": 0,
-   "change": "2026-11-30",
+   "change": "2026-12-21",
    "a_lire": false,
-   "lu_ia": "2026-11-30",
+   "lu_ia": "2026-12-21",
    "lues_ia": []
   },
   "aruba-com-us-calendar-bon-bini-festival": {
-   "vu": "2026-12-07",
+   "vu": "2026-12-21",
    "code": 200,
    "echecs": 0,
-   "empreinte": "7d7ca06a65f042480b98cd9d701c29ccb86057d9c79a2fe3c71c8ba44230b074",
-   "editions": 1
+   "empreinte": "aa23b51597ed426431769a56761b590200eb96dce7d2dbde12571a9fdf613b36",
+   "editions": 1,
+   "change": "2026-12-21",
+   "a_lire": false
   },
   "barbados-org-off-htm": {
-   "vu": "2026-12-07",
+   "vu": "2026-12-21",
    "code": 200,
    "echecs": 0,
-   "empreinte": "13136c1293b68a5125ee5b782b4f0b3903d89df1dc76eec2e5041488030d8bc8",
+   "empreinte": "2ba7f02e159ca0f101b52d54aef585ef6b47c3ac582282dc1f330729568d7c89",
    "editions": 1,
-   "change": "2026-12-07",
+   "change": "2026-12-21",
    "a_lire": false,
-   "lu_ia": "2026-12-07",
+   "lu_ia": "2026-12-21",
    "lues_ia": [
     "Oistins Fish Festival 2027-03-26"
    ]
   },
   "visitbarbados-org-oistins-fish-festival": {
-   "vu": "2026-12-07",
+   "vu": "2026-12-21",
    "code": 200,
    "echecs": 0,
    "empreinte": "9398bba2ebf99f3d8a5578bbb166bc892641cdd1d3b926e399540df5bb464337",
    "editions": 1
   },
   "visitbarbados-org-barbados-sailing-week-2026": {
-   "vu": "2026-12-07",
+   "vu": "2026-12-21",
    "code": 404,
-   "echecs": 3
+   "echecs": 4
   },
   "visitbarbados-org-crop-over-festival-2026": {
-   "vu": "2026-12-07",
+   "vu": "2026-12-21",
    "code": 404,
-   "echecs": 3
+   "echecs": 4
   },
   "visitbarbados-org-the-holetown-festival": {
-   "vu": "2026-12-07",
+   "vu": "2026-12-21",
    "code": 200,
    "echecs": 0,
    "empreinte": "e98833bf5800c38edd4327dbbcd79c3537fb30aa1052adbc5cdaf32d7a46538f",
    "editions": 1
   },
   "curacaonorthseajazz-com-en": {
-   "vu": "2026-12-07",
+   "vu": "2026-12-21",
    "code": 200,
    "echecs": 0,
    "empreinte": "fa716913b8ce3849448c55a591912a8cea0654538813890eae79aabc13acf11a",
    "editions": 0
   },
   "curacao-com-en-event-grand-carnival-parade-gran-marcha-2027": {
-   "vu": "2026-12-07",
+   "vu": "2026-12-21",
    "code": 200,
    "echecs": 0,
    "empreinte": "564e58b0a02383050cdcf149229a9c178ff11246f44caf46245180aa0d98a863",
    "editions": 0
   },
   "curacao-com-en-events": {
-   "vu": "2026-12-07",
+   "vu": "2026-12-21",
    "code": 200,
    "echecs": 0,
    "empreinte": "564e58b0a02383050cdcf149229a9c178ff11246f44caf46245180aa0d98a863",
    "editions": 0
   },
   "soulbeach-net": {
-   "vu": "2026-12-07",
+   "vu": "2026-12-21",
    "code": 200,
    "echecs": 0,
    "empreinte": "16bfc7eac505f8410c698be8fe9d9f39ad5b908ad24453ca9e7c42fdcf55e343",
    "editions": 0
   },
   "grenadasailingweek-com": {
-   "vu": "2026-12-07",
+   "vu": "2026-12-21",
    "code": 403,
-   "echecs": 3
+   "echecs": 4
   },
   "spicemasgrenada-com": {
-   "vu": "2026-12-07",
-   "code": 200,
-   "echecs": 0,
+   "vu": "2026-12-21",
+   "code": 202,
+   "echecs": 1,
    "empreinte": "beb56aab36ea6d11e70412a1d7a88f5de339faead9d024379afe2440f2903893",
    "editions": 0
   },
   "grenadachocolatefest-gd": {
-   "vu": "2026-12-07",
-   "code": 200,
-   "echecs": 0,
+   "vu": "2026-12-21",
+   "code": 202,
+   "echecs": 1,
    "empreinte": "5ca72826b7c364070f19b6e6c2dae00ac927c42fcbd3eb012ff12175e9c95f9a",
    "editions": 0
   },
   "puregrenada-com": {
-   "vu": "2026-12-07",
+   "vu": "2026-12-21",
    "code": 200,
    "echecs": 0,
-   "empreinte": "d43025cb279062c7fd935bd9c0c3a9efa493772c38864c8b434e5e9b014d3cf0",
-   "editions": 0
+   "empreinte": "90421f34d1a5b9c8ade7f83c48bb5fe3b871f14b3716c9599a9b54f6302d1bfc",
+   "editions": 0,
+   "change": "2026-12-21",
+   "a_lire": false,
+   "lu_ia": "2026-12-21",
+   "lues_ia": []
   },
   "puregrenada-com-petite-martinique-whitsuntide-regatta-festival": {
-   "vu": "2026-12-07",
+   "vu": "2026-12-21",
    "code": 200,
    "echecs": 0,
-   "empreinte": "51d3663e0266e46a2a06cf2004bc99b274acf03f3c0fc5d1976cd36dba341364",
+   "empreinte": "12212c5276c360df629e1c38e88a7b3809ba7583db17c20e80ce3bbcaaae4f46",
    "editions": 0,
-   "change": "2026-12-07",
+   "change": "2026-12-21",
    "a_lire": false,
-   "lu_ia": "2026-12-07",
+   "lu_ia": "2026-12-21",
    "lues_ia": []
   },
   "puregrenada-com-product-carriacou-maroon-and-stringband-music-festival": {
-   "vu": "2026-12-07",
+   "vu": "2026-12-21",
    "code": 200,
    "echecs": 0,
-   "empreinte": "176b82de5793392d7b2a289956dc7ef3bed6fc62e94e629b541e2c5eb597a1b5",
+   "empreinte": "0e7c139f0de4e23f8e2704d70b7bda3c399fd591170c7253bfffed86996adf1a",
    "editions": 0,
-   "change": "2026-12-07",
+   "change": "2026-12-21",
    "a_lire": false,
-   "lu_ia": "2026-12-07",
+   "lu_ia": "2026-12-21",
    "lues_ia": []
   },
   "puregrenada-com-product-carriacou-parang-festival": {
-   "vu": "2026-12-07",
+   "vu": "2026-12-21",
    "code": 200,
    "echecs": 0,
-   "empreinte": "4c8821f51adb24aaa6d322816f5d1e284c3e38de6f97e380b6b89145ea1986f2",
+   "empreinte": "d9e70b94de050942963b62c5cfe298d93c87b2be8ba8464a7fe0ee52132625a4",
    "editions": 0,
-   "change": "2026-12-07",
+   "change": "2026-12-21",
    "a_lire": false,
-   "lu_ia": "2026-12-07",
+   "lu_ia": "2026-12-21",
    "lues_ia": []
   },
   "puregrenada-com-wp-json-tribe-events-v1-events": {
-   "vu": "2026-12-07",
+   "vu": "2026-12-21",
    "code": 200,
    "echecs": 0,
    "editions": 0
   },
   "folkresearchcentre-org-host-venues-for-jounen-kweyol-2025": {
-   "vu": "2026-12-07",
-   "code": 200,
-   "echecs": 0,
+   "vu": "2026-12-21",
+   "code": 0,
+   "echecs": 1,
    "empreinte": "efc03c17a5e55399a525fb85539803c42b324848cb9e3770134dd4b4f9c90bae",
    "editions": 0
   },
   "stlucia-org-en-places-to-visit-anse-la-raye": {
-   "vu": "2026-12-07",
+   "vu": "2026-12-21",
    "code": 200,
    "echecs": 0,
-   "empreinte": "cd8eacf718df5d16e598532f8d244dea1fdba811970defb7ce187368a09fd2a7",
-   "editions": 7
+   "empreinte": "84aa3b27dea4ef317185ca40096fe1422dfe25320e58c4ea9406c57da0f17369",
+   "editions": 7,
+   "change": "2026-12-21",
+   "a_lire": false
   },
   "stlucia-org-en-things-to-do-festivals": {
-   "vu": "2026-12-07",
+   "vu": "2026-12-21",
    "code": 200,
    "echecs": 0,
-   "empreinte": "6cf2d7f38a0132eb5bc0f29f4775007bee4db4e173d5dadb4195dbd7d7eee643",
-   "editions": 7
+   "empreinte": "7500556e8bdcaaba41ffc4cbccde0a9361098ab5fc86d69413259d44ee7ae5fd",
+   "editions": 7,
+   "change": "2026-12-21",
+   "a_lire": false
   },
   "worldcruising-com-events-arc-arc-2026": {
-   "vu": "2026-12-07",
+   "vu": "2026-12-21",
    "code": 200,
    "echecs": 0,
-   "empreinte": "b1954353f1b78f93f4193b1bfd76283ca912109eda7d13cb43a3f1044731bbac",
+   "empreinte": "251c06df4fc85cf88afae69826a2326f4366a5c9eabfa8872d039b170bb4f1ce",
    "editions": 1,
-   "change": "2026-12-07",
+   "change": "2026-12-21",
    "a_lire": false,
-   "lu_ia": "2026-12-07",
+   "lu_ia": "2026-12-21",
    "lues_ia": [
-    "Arrivée de l'ARC (Atlantic Rally for Cruisers) 2026-12-19"
+    "Arrivée de l'ARC (Atlantic Rally for Cruisers) 2026-11-22"
    ]
   },
   "govt-lc-flowerfestivals": {
-   "vu": "2026-12-07",
+   "vu": "2026-12-21",
    "code": 307,
-   "echecs": 3
+   "echecs": 4
   },
   "cap-martinique-com": {
-   "vu": "2026-12-07",
+   "vu": "2026-12-21",
    "code": 200,
    "echecs": 0,
-   "empreinte": "c1eca0791c86a1731b0084122b04a5eb822227961a802b4b99b22d556c0ba21d",
+   "empreinte": "d936c1063cad6e6715b027ac3b758447eccd2d853eaab3dc7aca361b0d38cdfc",
    "editions": 0,
-   "change": "2026-12-07",
+   "change": "2026-12-21",
    "a_lire": false,
-   "lu_ia": "2026-12-07",
+   "lu_ia": "2026-12-21",
    "lues_ia": []
   },
   "openagenda-com-nl-plakatak-events-9740218-fete-des-marins-pecheurs-and-de-la-mer": {
-   "vu": "2026-12-07",
+   "vu": "2026-12-21",
    "code": 200,
    "echecs": 0,
    "empreinte": "238c59d3d8b23025390a6f045c48d2457856a163a6420fde5575a8346ac10dc2",
    "editions": 0
   },
   "azmartinique-com-en-events": {
-   "vu": "2026-12-07",
+   "vu": "2026-12-21",
    "code": 200,
    "echecs": 0,
-   "empreinte": "e343ad1e9ad0a9c05995389a835726564eda8f52e09f1d9a5dec852b49f238eb",
-   "editions": 0
-  },
-  "azmartinique-com-en-events-baccha-festival": {
-   "vu": "2026-12-07",
-   "code": 200,
-   "echecs": 0,
-   "empreinte": "3e7b48a7d26ae95c8d28fcb3a70228d449ba3c1288e0e6330079f799d825ed5a",
-   "editions": 0
-  },
-  "azmartinique-com-en-events-titak-jazz": {
-   "vu": "2026-12-07",
-   "code": 200,
-   "echecs": 0,
-   "empreinte": "2dce35763753aff8dca68aec868e8b36bafa00bb6c45d9fdb4eed0d4d236a3af",
-   "editions": 0
-  },
-  "federationdesyolesrondes-org": {
-   "vu": "2026-12-07",
-   "code": 200,
-   "echecs": 0,
-   "empreinte": "dbd8433848c36b70aae7e0e1fe6a01c3001ffb679f3ea7f84f6687543e2d2777",
+   "empreinte": "ecaa88e0a49f3d10908334de274692c46cb6f08691f195956f3c7e7993f8b7a3",
    "editions": 0,
-   "change": "2026-12-07",
+   "change": "2026-12-21",
    "a_lire": false,
-   "lu_ia": "2026-12-07",
+   "lu_ia": "2026-12-21",
    "lues_ia": []
   },
+  "azmartinique-com-en-events-baccha-festival": {
+   "vu": "2026-12-21",
+   "code": 200,
+   "echecs": 0,
+   "empreinte": "ecaa88e0a49f3d10908334de274692c46cb6f08691f195956f3c7e7993f8b7a3",
+   "editions": 0,
+   "change": "2026-12-21",
+   "a_lire": false,
+   "lu_ia": "2026-12-21",
+   "lues_ia": []
+  },
+  "azmartinique-com-en-events-titak-jazz": {
+   "vu": "2026-12-21",
+   "code": 200,
+   "echecs": 0,
+   "empreinte": "ecaa88e0a49f3d10908334de274692c46cb6f08691f195956f3c7e7993f8b7a3",
+   "editions": 0,
+   "change": "2026-12-21",
+   "a_lire": false,
+   "lu_ia": "2026-12-21",
+   "lues_ia": []
+  },
+  "federationdesyolesrondes-org": {
+   "vu": "2026-12-21",
+   "code": 200,
+   "echecs": 0,
+   "empreinte": "b40a1bf7c6d5f8c67f23215da2b36dab5f7566cb98264fcb1ab4b75e8bb3fb79",
+   "editions": 2,
+   "change": "2026-12-21",
+   "a_lire": false,
+   "lu_ia": "2026-12-21",
+   "lues_ia": [
+    "Tour des Yoles 2027-07-25",
+    "Lancement de la saison 2026-12-13"
+   ]
+  },
   "federationdesyolesrondes-org-calendrier": {
-   "vu": "2026-12-07",
+   "vu": "2026-12-21",
    "code": 200,
    "echecs": 0,
    "empreinte": "50ba5a5dc57b6d0df0c6f9711c124579e152c6c3de92a26e5e1f746f51cb3903",
    "editions": 0
   },
   "transatcafelor-org": {
-   "vu": "2026-12-07",
-   "code": 200,
-   "echecs": 0,
+   "vu": "2026-12-21",
+   "code": 0,
+   "echecs": 1,
    "empreinte": "39db137f2594e437afcf697288b659b54ce6dcb23f6a56f7d15d701af22a98a3",
    "editions": 0,
    "change": "2026-12-07",
@@ -263,42 +288,62 @@
    "lues_ia": []
   },
   "visittobago-gov-tt-festivals-events": {
-   "vu": "2026-12-07",
-   "code": 200,
-   "echecs": 0,
+   "vu": "2026-12-21",
+   "code": 202,
+   "echecs": 1,
    "empreinte": "1963575f47b04db65bbca885ccb78bf8c52a6f0895cbef6505f6371974af52e3",
    "editions": 0
   },
   "basilsbar-com-whats-on": {
-   "vu": "2026-12-07",
+   "vu": "2026-12-21",
    "code": 200,
    "echecs": 0,
-   "empreinte": "a59853fc0b6ab5c86dfac92cf5d96f69c64245fc0d18a7e15c2aa0685d3b9f57",
-   "editions": 0
+   "empreinte": "ecaa88e0a49f3d10908334de274692c46cb6f08691f195956f3c7e7993f8b7a3",
+   "editions": 0,
+   "change": "2026-12-21",
+   "a_lire": false,
+   "lu_ia": "2026-12-21",
+   "lues_ia": []
   },
   "bequia-travel-events-html": {
-   "vu": "2026-12-07",
+   "vu": "2026-12-21",
    "code": 200,
    "echecs": 0,
    "empreinte": "59548458ec2e24dee09fcdd215c6fdf5d6f23afc7bb6d0c8ed8787e79314dae8",
    "editions": 4
   },
   "discoversvg-com-island-union-island": {
-   "vu": "2026-12-07",
+   "vu": "2026-12-21",
    "code": 200,
    "echecs": 0,
-   "empreinte": "9a1595d3fe0fa91f0d75ae068aca305a218c3a17bb4441bc105660f75694d1f9",
-   "editions": 0
+   "empreinte": "ecaa88e0a49f3d10908334de274692c46cb6f08691f195956f3c7e7993f8b7a3",
+   "editions": 0,
+   "change": "2026-12-21",
+   "a_lire": false,
+   "lu_ia": "2026-12-21",
+   "lues_ia": []
   },
   "bequiatourism-com-events-htm": {
-   "vu": "2026-12-07",
+   "vu": "2026-12-21",
    "code": 200,
    "echecs": 0,
    "empreinte": "602373c6d97fd3989ff599f8462835838d86dd0d6bbcc65714676494c0cc1441",
    "editions": 0
   }
  },
- "candidats": [],
+ "candidats": [
+  {
+   "source": "federationdesyolesrondes-org",
+   "pays": "MQ",
+   "nom": "Tour des Yoles",
+   "debut": "2027-07-25",
+   "fin": "2027-08-01",
+   "lieu": "",
+   "url": "https://www.federationdesyolesrondes.org/",
+   "statut": null,
+   "publie": "mq/tour-des-yoles/martinique"
+  }
+ ],
  "signalements": [
   {
    "type": "source injoignable",
@@ -336,26 +381,38 @@
     "lc/fete-de-la-rose-fet-lawoz/toute-l-ile-grande-fete-dans-une-commune-hote",
     "lc/fete-de-la-marguerite-fet-lamagwit/toute-l-ile-grande-fete-dans-une-commune-hote"
    ]
-  },
-  {
-   "type": "date à vérifier",
-   "evenement": "lc/arrivee-de-l-arc-atlantic-rally-for-cruisers/igy-rodney-bay-marina-gros-islet",
-   "source": "worldcruising-com-events-arc-arc-2026",
-   "annoncee": "2026-12-09/2026-12-19",
-   "lue_par_gemini": "2026-12-19/2026-12-19"
   }
  ],
- "changements": [],
+ "changements": [
+  {
+   "evenement": "lc/arrivee-de-l-arc-atlantic-rally-for-cruisers/igy-rodney-bay-marina-gros-islet",
+   "avant": "2026-12-09/2026-12-19",
+   "apres": "",
+   "origine": "périmée"
+  },
+  {
+   "evenement": "lc/fete-nationale-et-festival-of-lights/castries",
+   "avant": "2026-12-12/2026-12-13",
+   "apres": "2027-12-12/2027-12-13",
+   "origine": "règle"
+  },
+  {
+   "evenement": "mq/tour-des-yoles/martinique",
+   "avant": "",
+   "apres": "2027-07-25/2027-08-01",
+   "origine": "nouveau"
+  }
+ ],
  "passage": {
-  "date": "2026-12-07",
+  "date": "2026-12-21",
   "sources": 38,
-  "lues": 34,
+  "lues": 29,
   "a_lire": 0,
-  "changements": 0,
-  "candidats": 0,
-  "nouveaux": 0,
-  "signalements": 5,
-  "appels_ia": 9,
+  "changements": 3,
+  "candidats": 1,
+  "nouveaux": 1,
+  "signalements": 4,
+  "appels_ia": 12,
   "arret_ia": null
  }
 }

@@ -6,10 +6,10 @@
 //    cette empreinte, si bien qu'une fuite du secret ne donne pas l'accès.
 // 3. Une session de 12 h : cookie HttpOnly signé (HMAC), lié à l'adresse Access.
 // Secrets (wrangler secret put) : ACCESS_AUD, ACCESS_EQUIPE, ADMIN_COURRIEL, ADMIN_IDENTIFIANT, ADMIN_SEL, ADMIN_EMPREINTE_H,
-// CLE_SESSION ; lot 1 (À valider, Avis, Membres) : SUPABASE_URL, SUPABASE_SERVICE ; lot 2 (fiches) : GITHUB_JETON ; vidéos : YOUTUBE_CLE.
+// CLE_SESSION, ROBOT_ID (Client ID du jeton de service « robot-recette » : entre sans mot de passe, GET seulement) ; lot 1 (À valider, Avis, Membres) : SUPABASE_URL, SUPABASE_SERVICE ; lot 2 (fiches) : GITHUB_JETON ; vidéos : YOUTUBE_CLE.
 
 import INSTANTANE from "./genere/instantane.json" with { type: "json" }; // copier.sh → instantane.py
-import { ErreurSupabase, appeler, file, listerAvis, decider, listerMembres, agirMembre } from "./supabase.js";
+import { ErreurSupabase, appeler, file, listerAvis, decider, listerMembres, agirMembre, duCompteRecette } from "./supabase.js";
 import { photoVersFiche } from "./medias.js";
 import { lire as lireCampagnes } from "./campagnes.js";
 import { lire as lireSorties } from "./sorties.js";
@@ -18,7 +18,8 @@ import { media } from "./medias.js";
 import { construire, mesurer, promouvoir } from "./publier.js";
 import { importerKML, reporter, trace } from "./traces.js";
 import { exporter, importer } from "./echange.js";
-import { ErreurGitHub, etatTexte, prechauffer, lire, modifier, enregistrerLieu, enregistrerZone, enregistrerLignes } from "./fiches.js";
+import { agir as agirSource, lire as lireSourcesLieu } from "./sources_lieu.js";
+import { ESSAI, ErreurGitHub, etatTexte, prechauffer, lire, modifier, enregistrerLieu, enregistrerZone, enregistrerLignes } from "./fiches.js";
 
 prechauffer(INSTANTANE); // au démarrage de l'instance, hors du temps de calcul des requêtes
 
@@ -41,8 +42,9 @@ export const ROUTES = {
   "GET /api/etat": async (env, inst) => json(etatTexte(inst, (await lire(env)).corr)),
   "GET /api/tableau": async (env) => json(await tableau(env)),
   "POST /api/lieu": async (env, inst, e) => {
+    // enregistrerLieuServices rend {k, corr} (commitFichiers), modifier {res, corr} : le robot a trouvé l'écart (18/12)
     const { res, corr } = e.services !== undefined ? await enregistrerLieuServices(env, inst, e, enregistrerLieu, aujourdhui())
-      : await modifier(env, "lieu", (c) => enregistrerLieu(inst, c, e, aujourdhui()));
+      .then((r) => ({ res: r.k, corr: r.corr })) : await modifier(env, "lieu", (c) => enregistrerLieu(inst, c, e, aujourdhui()));
     return json(`{"k":${JSON.stringify(res)},"etat":${etatTexte(inst, corr)}}`);
   },
   "POST /api/zone": async (env, inst, e) => {
@@ -78,9 +80,20 @@ export const ROUTES = {
     const { res, corr } = await modifier(env, "lignes", (c) => enregistrerLignes(inst, c, e, aujourdhui()));
     return json(`{"n":${res},"etat":${etatTexte(inst, corr)},"tableau":${await tableau(env)}}`);
   },
+  // sources d'une fiche (D106, D107) : la sienne, puis celles de ses zones et de son pays ; ajouter, retirer, ne plus suivre
+  "GET /api/sources-lieu": (env, inst, q) => lireSourcesLieu(env, q.getAll("cle")),
+  "POST /api/source-lieu": (env, inst, e) => agirSource(env, inst, e, aujourdhui()),
 };
 
 const DUREE_SESSION = 12 * 3600;
+export const ROBOT = "robot"; // identité du jeton de service : pas un courriel, jamais dans ADMIN_COURRIEL
+// Le robot écrit seulement avec une branche d'essai (en-tête X-Portolea-Essai) et seulement par ces routes : celles qui
+// n'écrivent que sur GitHub (redirigées vers la branche), et deux routes Supabase limitées au compte de test « recette »
+// (duCompteRecette). Jamais la publication du site, ni une photo d'avis vers une fiche.
+export const ROBOT_ECRIT = new Set(["/api/lieu", "/api/zone", "/api/bref", "/api/source-lieu", "/api/lignes", "/api/ecart", "/api/trace",
+  "/api/import", "/api/export", "/api/media", "/api/reporter"]);
+export const ROBOT_RECETTE = new Set(["/api/moderation", "/api/membre"]);
+const BRANCHE_ESSAI = /^essai-robot-[a-z0-9-]{1,40}$/;
 const COOKIE = "__Host-portolea_admin";
 const PUBLICS = new Set(["/tokens.css"]); // la page de connexion en a besoin
 const STATIQUES = new Set(["/campagnes.js", "/admin.js", "/tableaux.js", "/traces.js", "/moderation.js", "/sources.js", "/membres.js",
@@ -137,6 +150,9 @@ export async function verifierAccess(jeton, env, maintenant = Date.now() / 1000)
     const k = await crypto.subtle.importKey("jwk", cle, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
     if (!(await crypto.subtle.verify("RSASSA-PKCS1-v1_5", k, b64url(morceaux[2]), enc.encode(`${morceaux[0]}.${morceaux[1]}`)))) return null;
     const aud = Array.isArray(charge.aud) ? charge.aud : [charge.aud];
+    if (!aud.includes(env.ACCESS_AUD) || charge.iss !== `https://${env.ACCESS_EQUIPE}.cloudflareaccess.com` || !(charge.exp > maintenant)) return null;
+    // Robot de vérification (jeton de service Access « robot-recette ») : pas d'adresse, lecture seule (voir fetch)
+    if (!charge.email && env.ROBOT_ID && egaux(String(charge.common_name || ""), env.ROBOT_ID)) return ROBOT;
     const courriel = String(charge.email || "").toLowerCase();
     const autorises = String(env.ADMIN_COURRIEL || "").toLowerCase().split(",").map((s) => s.trim()).filter(Boolean);
     if (!aud.includes(env.ACCESS_AUD) || charge.iss !== `https://${env.ACCESS_EQUIPE}.cloudflareaccess.com`
@@ -199,6 +215,17 @@ export default {
     const url = new URL(requete.url);
     const courriel = await verifierAccess(requete.headers.get("Cf-Access-Jwt-Assertion"), env).catch(() => null);
     if (!courriel) return repondre(403, { erreur: "Refusé : passez par https://admin.portolea.com (Cloudflare Access)." });
+    const essai = courriel === ROBOT ? requete.headers.get("X-Portolea-Essai") || "" : "";
+    if (courriel === ROBOT && requete.method !== "GET" && !(BRANCHE_ESSAI.test(essai) && (ROBOT_ECRIT.has(url.pathname) || ROBOT_RECETTE.has(url.pathname)))) {
+      return repondre(403, { erreur: "Robot : écriture refusée (branche d'essai, routes GitHub et compte « recette » seulement)." });
+    }
+    if (BRANCHE_ESSAI.test(essai)) return ESSAI.run(essai, () => servir(requete, env, url, courriel));
+    return servir(requete, env, url, courriel);
+  },
+};
+
+async function servir(requete, env, url, courriel) {
+  {
 
     if (requete.method === "POST") {
       // même garde que admin/serveur.py : une page d'un autre site n'envoie ni notre Origin ni du JSON sans requête préalable
@@ -216,7 +243,7 @@ export default {
       }
     }
 
-    const connecte = await sessionValide(env, cookieDe(requete), courriel);
+    const connecte = courriel === ROBOT || await sessionValide(env, cookieDe(requete), courriel);
     if (!connecte) {
       if (requete.method === "GET" && url.pathname === "/") return pageConnexion(env);
       if (requete.method === "GET" && PUBLICS.has(url.pathname)) return statique(env, url.pathname);
@@ -233,6 +260,7 @@ export default {
     if (route) {
       try {
         const entree = requete.method === "POST" ? await requete.json() : url.searchParams;
+        if (courriel === ROBOT && requete.method === "POST" && ROBOT_RECETTE.has(url.pathname)) await duCompteRecette(env, url.pathname, entree);
         const res = await route(env, env.INSTANTANE || INSTANTANE, entree);
         if (res instanceof Response) {
           for (const [k, v] of Object.entries(ENTETES)) res.headers.set(k, v);
@@ -249,5 +277,5 @@ export default {
       return repondre(503, { erreur: "Pas encore disponible dans l'admin en ligne : utilisez l'admin du codespace en attendant (D096)." });
     }
     return repondre(404, { erreur: "Introuvable" });
-  },
-};
+  }
+}

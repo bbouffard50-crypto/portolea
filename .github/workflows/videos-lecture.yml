@@ -1,0 +1,47 @@
+# Lecture des vidéos (D085, D133) : chaque jour, Gemini (palier gratuit, secret GEMINI_API_KEY) regarde les vidéos YouTube validées
+# jamais lues (mémoire par vidéo sur la branche donnees, D132, tirée et poussée par etl/videos_faits.py) et en tire des mises à
+# jour de fiche, que le fondateur valide dans le mail du jour (D093). Plus rien ne tourne sur le Mac. Les vidéos d'un autre lieu
+# sont retirées de site/contenu/videos-escales.json : ce commit déclenche « Publier le contenu » (D094), comme la validation.
+name: Lecture des vidéos
+on:
+  schedule:
+    - cron: "15 9 * * *"   # après « Vidéos du jour » (8 h 30 UTC), qui applique le choix du fondateur
+  workflow_dispatch:
+    inputs:
+      limite:
+        description: "Nombre de vidéos à lire au plus (vide : jusqu'à 7 h de vidéo)"
+        type: string
+        default: ""
+      relancer:
+        description: "Relire même les vidéos déjà lues (essai)"
+        type: boolean
+        default: false
+concurrency:
+  group: videos-lecture
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  lecture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+      - name: "Lire les vidéos jamais lues"
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          git config user.name "portolea-bot"
+          git config user.email "bot@users.noreply.github.com"
+          python3 etl/videos_faits.py ${{ inputs.limite && format('--limite {0}', inputs.limite) || '' }} ${{ inputs.relancer && '--relancer' || '' }}
+      - name: "Garder les propositions sur main"
+        run: |
+          git add data/review/attributs-ia.csv data/review/attributs-ports-ia.csv data/review/videos-contradictions.csv \
+            data/review/videos-retirees.csv site/contenu/videos-escales.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "Lecture des vidéos : mises à jour de fiche proposées ($(date -u +%Y-%m-%d))"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 10; done
+          exit 1

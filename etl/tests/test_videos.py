@@ -53,6 +53,41 @@ class Retenir(unittest.TestCase):
     def test_accents_ignores(self):
         self.assertEqual(len(v.retenir("Sainte-Anne", {"items": [item("a", "Anse à SAINTE ANNE", "2024-01-01")]})), 1)
 
+    def test_mots_generiques_etrangers_ignores(self):
+        self.assertEqual(len(v.retenir("Puerto de Los Cristianos", {"items": [item("a", "Los Cristianos, Tenerife", "2024-01-01")]})), 1)
+        self.assertEqual(len(v.retenir("Porti i Sarandës", {"items": [item("a", "Saranda Beach, Albania", "2024-01-01")]})), 1)
+        self.assertEqual(len(v.retenir("Marina Dársena Varadero", {"items": [item("a", "Marina de Varadero", "2024-01-01")]})), 1)
+
+    def test_mots_faibles_seuls_ne_suffisent_pas(self):
+        self.assertEqual(v.retenir("Secret Harbour Marina", {"items": [item("a", "Fallout 4 secrets", "2024-01-01")]}), [])
+        self.assertEqual(len(v.retenir("Secret Harbour Marina", {"items": [item("a", "Secret Harbour, Grenada", "2024-01-01")]})), 1)
+        self.assertEqual(v.retenir("Port de pêche de Vieux-Bourg", {"items": [item("a", "Vieux-Fort, Guadeloupe", "2024-01-01")]}), [])
+
+    def test_tous_sauf_un_a_partir_de_trois(self):
+        self.assertEqual(len(v.retenir("Empire Marina Bobbin Head", {"items": [item("a", "Holiday Marina | Bobbin Head", "2024-01-01")]})), 1)
+        self.assertEqual(v.retenir("Empire Marina Bobbin Head", {"items": [item("a", "Bobbin lace tutorial", "2024-01-01")]}), [])
+
+    def test_locations_ecartees(self):
+        self.assertEqual(v.retenir("Bogaz", {"items": [item("a", "2 Bedroom Apartment in Bogaz", "2024-01-01")]}), [])
+
+
+class Tentatives(unittest.TestCase):
+    D = {"par_cle": {"BS": {"nom": "Bahamas"}, "BS/archipel:Exumas": {"nom": "Exumas", "niveau": "archipel", "pays": "BS"},
+                     "AU/region:WA": {"nom": "Australie-Occidentale", "niveau": "region", "pays": "AU"}}}
+
+    def test_noms_du_libelle(self):
+        self.assertEqual(v.noms("Conception Island — West Bay"), ["Conception Island", "West Bay"])
+        self.assertEqual(v.noms("Anse de Cacalu (Cala d'Orzu)"), ["Anse de Cacalu", "Cala d'Orzu"])
+        self.assertEqual(v.noms("Cayos Limón (Banedup, Nuinudup)"), ["Cayos Limón", "Banedup", "Nuinudup"])
+        self.assertEqual(v.noms("Funchal"), ["Funchal"])
+
+    def test_nom_puis_autres_noms_puis_ile_ou_archipel(self):
+        res = v.tentatives(self.D, {"nom": "Red Shanks Cay", "zone_key": "BS/archipel:Exumas"})
+        self.assertEqual(res, [("", "Red Shanks Cay Exumas", "Red Shanks Cay"), ("~zone", "Exumas Bahamas", "Exumas")])
+        res = v.tentatives(self.D, {"nom": "Fremantle (Success Harbour)", "zone_key": "AU/region:WA"})
+        self.assertEqual(res, [("", "Fremantle Australie-Occidentale", "Fremantle"),
+                               ("~1", "Success Harbour Australie-Occidentale", "Success Harbour")])  # pas de région : trop large
+
 
 class Valider(unittest.TestCase):
     def test_escale_toute_ecartee_n_est_plus_proposee(self):
@@ -86,7 +121,7 @@ class QuotaEpuise(unittest.TestCase):
             cache.mkdir()
             (cache / "Gamma.json").write_text(json.dumps(details))
             with mock.patch.object(v, "CACHE", cache), mock.patch.object(v, "SORTIE", sortie), \
-                    mock.patch.object(v, "appel", appel), mock.patch.object(v, "cle", lambda: "k"), \
+                    mock.patch.object(v, "SANS_SOURCE", Path(dossier) / "s.csv"), mock.patch.object(v, "appel", appel), mock.patch.object(v, "cle", lambda: "k"), \
                     mock.patch.object(v.donnees, "charger", lambda: {"par_cle": {"z": {"nom": "Z"}}}), \
                     mock.patch.object(v.fiche_auto, "escales", lambda d, r: escales), \
                     mock.patch.object(v.fiche_auto, "nom_fiche", lambda d, l: l["ext_key"]):

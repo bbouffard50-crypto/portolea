@@ -1,0 +1,2 @@
+# Les PNG (54 Mo) ne sont pas versionnés : `node outils/visuels-zones/generer.mjs` les régénère.
+*.png

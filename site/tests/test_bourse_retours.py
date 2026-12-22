@@ -29,7 +29,7 @@ PUBLIER = page_equipiers.publier(CONFIG)
 
 class Textes(unittest.TestCase):
     def test_libelle_de_l_entete(self):
-        self.assertIn('href="/fr/equipiers/" title="Bourse aux équipiers">{{icone:users}}<span>Bourse aux équipiers</span>', GABARIT)
+        self.assertIn('href="/fr/equipiers/" title="Bourse aux équipiers">{{icone:ship-wheel}}<span>Bourse aux équipiers</span>', GABARIT)
         self.assertNotIn("<span>Équipiers</span>", GABARIT)
 
     def test_aucune_promesse_de_gratuite(self):

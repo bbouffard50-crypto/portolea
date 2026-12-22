@@ -37,6 +37,7 @@ HORIZON = 168  # heures de prévision de houle (7 jours, comme GFS sur PacIOOS)
 MARGE = 1.0  # degrés autour des escales d'un bassin : plus que DISTANCE_MAX
 DISTANCE_MAX = 60  # km : au-delà, aucune maille de mer n'est assez proche pour parler de l'escale
 NOEUDS = 1.943844  # m/s → nœuds
+ESSAIS = 5  # téléchargements : un serveur en panne passagère ne fait plus échouer la relève
 ECART_TERRE = 1.5  # K : au-dessus, la température de surface varie avec le jour, c'est de la terre
 
 # Fuseau de chaque pays (heure affichée sur la fiche).
@@ -112,19 +113,20 @@ def telecharger(url, octets=None):
     entetes = {"User-Agent": AGENT}
     if octets:
         entetes["Range"] = f"bytes={octets[0]}-{'' if octets[1] is None else octets[1]}"
-    for essai in range(3):
+    # PacIOOS et la NOAA tombent parfois plusieurs minutes (délai dépassé, 503) : 5 essais espacés de 1, 2, 4 puis 8 min.
+    for essai in range(ESSAIS):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=entetes), timeout=300) as r:
                 return r.read()
         except urllib.error.HTTPError as ex:
             if ex.code == 404:
                 return None
-            if essai == 2:
+            if essai == ESSAIS - 1:
                 raise
         except OSError:
-            if essai == 2:
+            if essai == ESSAIS - 1:
                 raise
-        time.sleep(30)
+        time.sleep(60 * 2 ** essai)
 
 
 def fichier_vagues(cycle, f):

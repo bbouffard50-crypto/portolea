@@ -74,6 +74,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .a-message--erreur { color: var(--danger); }
 .a-services { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espace-1) var(--espace-2); }
 .a-services span { grid-column: 1 / -1; margin-top: var(--espace-1); font-weight: 600; }
+.a-sources-lieu { display: flex; flex-direction: column; gap: var(--espace-2); }
+.a-sources-lieu__titre { margin: var(--espace-2) 0 0; font-size: 15px; }
+.a-sources-lieu__ligne { display: flex; flex-direction: column; gap: 2px; padding-bottom: var(--espace-2); border-bottom: 1px solid var(--trait); }
+.a-sources-lieu__ligne a { color: var(--large); font-weight: 600; overflow-wrap: anywhere; }
+.a-sources-lieu__actions { display: flex; flex-wrap: wrap; gap: var(--espace-2); margin-top: var(--espace-1); }
+.a-sources-lieu summary { cursor: pointer; font-weight: 600; }
+.a-sources-lieu__ajout { display: flex; flex-direction: column; gap: var(--espace-2); }
 
 .a-bandeau { position: fixed; left: 50%; bottom: var(--espace-5); transform: translateX(-50%); margin: 0; padding: var(--espace-3) var(--espace-4);
   border-radius: var(--rayon-m, 8px); background: var(--reglement); color: var(--sur-large); font-weight: 600; box-shadow: var(--ombre-1); }

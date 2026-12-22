@@ -7,6 +7,7 @@ les icônes et le trait de côte sont dans le dépôt.
 import base64
 import gzip
 import hashlib
+import html
 import json
 import re
 import shutil
@@ -446,17 +447,17 @@ class Accueil(unittest.TestCase):
 
     def test_poids(self):
         # La fiche porte les repères de sa carte, icônes comprises : une fois compressée, elle reste légère.
-        for chemin, maximum in (("fr/index.html", 94),  # 17/12 : vivier de 15 mouillages du monde, 5 visibles par jour ≈ 9 Ko (91,6 Ko avec la bourse)
-                                ("fr/grenade/carriacou/tyrrel-bay/index.html", 156),  # D126 : « Bourse aux équipiers » au menu, à l’en-tête et en titre (155,3 Ko)  # D114 + D115 : cinq bassins au menu du téléphone et au pied, repère marina voisin (154,2 Ko)  # D099 : + module « Faire sa clearance ici » ≈ 4,5 Ko (151,5 Ko)  # D092 : vidéos en <bdi>, libellé du lien par aria-labelledby ≈ +60 o par vidéo (147,0 Ko)  # 28/11 : + prochaines éditions datées par la veille D073 (145,2 Ko)  # 27/11 : + agenda daté (Event) et date de mise à jour ≈ 1 Ko (143,9 Ko)  # 26/11 : + sélecteur de langue et menus ≈ 0,7 Ko (142,7 Ko ; 30,5 Ko compressée, sous 31)  # D060 lot B : + « Carte des Antilles » au menu du téléphone et au pied ≈ 0,4 Ko  # D060 : + menu du téléphone dans l'en-tête (7 icônes) ≈ 3 Ko  # D042 : + panneau d’avis et de suggestion ≈ 9,5 Ko (fiche à 123,3 Ko avant)
+        for chemin, maximum in (("fr/index.html", 98),  # 22/12 : côte atlantique française + bourse (96,3 Ko)  # 17/12 : vivier de 15 mouillages du monde, 5 visibles par jour ≈ 9 Ko (91,6 Ko avec la bourse)
+                                ("fr/grenade/carriacou/tyrrel-bay/index.html", 157),  # 22/12 : D126 + D114/D115 réunis (156,2 Ko)  # D126 : « Bourse aux équipiers » au menu, à l’en-tête et en titre (155,3 Ko)  # D114 + D115 : cinq bassins au menu du téléphone et au pied, repère marina voisin (154,2 Ko)  # D099 : + module « Faire sa clearance ici » ≈ 4,5 Ko (151,5 Ko)  # D092 : vidéos en <bdi>, libellé du lien par aria-labelledby ≈ +60 o par vidéo (147,0 Ko)  # 28/11 : + prochaines éditions datées par la veille D073 (145,2 Ko)  # 27/11 : + agenda daté (Event) et date de mise à jour ≈ 1 Ko (143,9 Ko)  # 26/11 : + sélecteur de langue et menus ≈ 0,7 Ko (142,7 Ko ; 30,5 Ko compressée, sous 31)  # D060 lot B : + « Carte des Antilles » au menu du téléphone et au pied ≈ 0,4 Ko  # D060 : + menu du téléphone dans l'en-tête (7 icônes) ≈ 3 Ko  # D042 : + panneau d’avis et de suggestion ≈ 9,5 Ko (fiche à 123,3 Ko avant)
                                 ("assets/site.css", 114),  # D125 + D126 : « préparer » par bassin (≈ 1,6 Ko) et bourse (en-tête, formulaire), 113,0 Ko  # recette 16/12 : signalement (D121) et image du globe sur téléphone (B7) ≈ 1,1 Ko (110,3 Ko)  # D109 : carte du monde, bouton « Me localiser » et point de position ≈ 1,4 Ko (109,2 Ko)  # D099 : + module « Faire sa clearance ici » ≈ 2,9 Ko (107,2 Ko)  # D088 : + invitation à créer un compte ≈ 1,3 Ko (104,3 Ko)  # 03/12 : en-tête du téléphone sur une ligne et hauteurs de la carte dès le premier affichage (103,03 Ko)  # 26/11 : + illustration du fondateur en héros de l’accueil (100,7 Ko), héros plein cadre (102,0 Ko)  # D045 : + liste classée ≈ 1 Ko, + lecteur vidéo en fenêtre ≈ 1,6 Ko, + qui sommes-nous en modules pleine largeur ≈ 2,9 Ko ; D060 : accueil en cartes-photo, menu du téléphone, pages guide ≈ +5 Ko (≈ 1 Ko compressé) ; D060 lot B : + carte des Antilles ≈ 1,5 Ko
                                 ("assets/accueil.js", 4),  # D060 : plus que la recherche
-                                ("assets/site.js", 14),  # D102 : le noyau (textes, client Supabase, modale) ; D120 lot 8 : chemins traduits de la bourse
+                                ("assets/site.js", 15),  # 22/12 : noyau de main + chemins traduits de la bourse (14,1 Ko)  # D102 : le noyau (textes, client Supabase, modale) ; D120 lot 8 : chemins traduits de la bourse
                                 ("assets/lieu.js", 19),  # D120 lot 8 : annonces de « Embarquer ici » ≈ 0,6 Ko ; D088 : + invitation à créer un compte ≈ 1,9 Ko (17,1 Ko)  # + lecteur vidéo en fenêtre ≈ 0,9 Ko
                                 ("assets/carte.js", 7),  # 27/11 : + lecture du fond par plages d'octets ≈ 0,9 Ko (6,4 Ko)
                                 ("assets/zone.js", 7)):  # 19/12 : îles détourées sur la carte d'un pays (Madère, Açores) ≈ 0,9 Ko (6,2 Ko)
             self.assertLess(len(FICHIERS[chemin].encode("utf-8")) / 1024, maximum, chemin)
         self.assertLess(len(gzip.compress(FICHE.encode("utf-8"))) / 1024, 34)  # D114 + D115 : bassins au menu, repère marina voisin (33,1 Ko)  # D099 : + module « Faire sa clearance ici » (32,7 Ko)  # 27/11 : + agenda daté et date de mise à jour (31,1 Ko)  # D060 lot B : lien « Carte des Antilles » au menu et au pied (30,0 Ko)
-        self.assertLess(len(gzip.compress(PAGE.encode("utf-8"))) / 1024, 22)  # D060 : accueil court, sans carte ni guide ; 17/12 : vivier des mieux notés du monde (20,5)
+        self.assertLess(len(gzip.compress(PAGE.encode("utf-8"))) / 1024, 24)  # 22/12 : côte atlantique française + bourse (23,7)  # D060 : accueil court, sans carte ni guide ; 17/12 : vivier des mieux notés du monde (20,5)
 
 
 def graphe(page):
@@ -559,7 +560,7 @@ class Fiche(unittest.TestCase):
         """D036 : aucune page ne nomme une source (site, guide, avis), hors crédits exigés par les licences : fond de carte
         © OpenStreetMap (légende de la carte, pied de page) et crédits photo ; les titres de vidéos restent ceux de leur auteur."""
         # D120 : la bourse nomme les groupes où le membre partage son annonce et le post qu'il colle, pas une source de données
-        BOURSE = r"\w\w/(?:" + "|".join({"equipiers", *i18n.PREFIXES_TRADUITS["equipiers"].values()}) + ")/"
+        BOURSE = r"\w\w/(?:" + "|".join({"equipiers", "regates", *i18n.PREFIXES_TRADUITS["equipiers"].values(), *i18n.PREFIXES_TRADUITS["regates"].values()}) + ")/"  # 22/12 : les pages de régate lient la bourse avec la clé du lieu (depart=osm/…)
         import referentiel
         motif = re.compile(referentiel.SOURCES_CITEES + r"|d[’']après les guides|selon (?:un|des|les) (?:avis|témoignages?|guides?)"
                            r"|Passage «", re.I)
@@ -1648,7 +1649,7 @@ class FichesAuto(unittest.TestCase):
         return FICHIERS[D["chemins_lieux"][lieu["ext_key"]].strip("/") + "/index.html"]
 
     def test_une_page_par_escale(self):
-        self.assertEqual(len(self.ESCALES), 1942)  # 75 mouillages de Croatie et d’Occitanie (recherche du 18/12) ; 224 escales de Crète, Grèce, Chypre, Malte, Tunisie, Slovénie, Monténégro et Albanie (recherche du 17/12, 31 doublons de D122 écartés) ; 585 escales OpenStreetMap validées par le fondateur (D122, 16/12, Caen et La Roche-Bernard écartées le 17/12), 68 de Bretagne nord, du Cotentin et des îles Anglo-Normandes (17/12) ; 184 escales de l'Atlantique, de la Méditerranée élargie, de l'océan Indien et du Pacifique (D112, 15/12) ; 13 escales de San Blas, Panama (D110, 15/12) ; Clifton – Bougainvilla Dock (Union Island) ajouté (15/12) ; 39 escales de Corse et de la Côte d'Azur (D109, 15/12) ; doublon OSM de Marina Casa de Campo archivé, Tyrell Bay Marina placée (13/12) ; 48 îles sans escale pourvues (D084, 03/12) ; The Baths (Virgin Gorda) ajoutée (D084, 03/12) ; osm/w375459494 archivé par le fondateur dans l'admin en ligne (28/11) ; lieux archivés par le fondateur dans l'admin (27/11, Guadeloupe surtout, Sainte-Luce) ; Privateer Bay (Norman Island) ajoutée par le fondateur (26/11) ; D047 (25/11) ; Anse Mabouyas retirée (interdit), Tobago Cays, Palm Island et PSV en mouillages (25/11) : repères de baie requalifiés, escales OpenStreetMap ; 292 la veille ; Salt Whistle Bay et Petite Martinique placées (D040)
+        self.assertEqual(len(self.ESCALES), 2125)  # 22/12 : main (côte atlantique française, Méditerranée orientale) + 75 mouillages de Croatie et d’Occitanie (recherche du 18/12) ; 224 escales de Crète, Grèce, Chypre, Malte, Tunisie, Slovénie, Monténégro et Albanie (recherche du 17/12, 31 doublons de D122 écartés) ; 585 escales OpenStreetMap validées par le fondateur (D122, 16/12, Caen et La Roche-Bernard écartées le 17/12), 68 de Bretagne nord, du Cotentin et des îles Anglo-Normandes (17/12) ; 184 escales de l'Atlantique, de la Méditerranée élargie, de l'océan Indien et du Pacifique (D112, 15/12) ; 13 escales de San Blas, Panama (D110, 15/12) ; Clifton – Bougainvilla Dock (Union Island) ajouté (15/12) ; 39 escales de Corse et de la Côte d'Azur (D109, 15/12) ; doublon OSM de Marina Casa de Campo archivé, Tyrell Bay Marina placée (13/12) ; 48 îles sans escale pourvues (D084, 03/12) ; The Baths (Virgin Gorda) ajoutée (D084, 03/12) ; osm/w375459494 archivé par le fondateur dans l'admin en ligne (28/11) ; lieux archivés par le fondateur dans l'admin (27/11, Guadeloupe surtout, Sainte-Luce) ; Privateer Bay (Norman Island) ajoutée par le fondateur (26/11) ; D047 (25/11) ; Anse Mabouyas retirée (interdit), Tobago Cays, Palm Island et PSV en mouillages (25/11) : repères de baie requalifiés, escales OpenStreetMap ; 292 la veille ; Salt Whistle Bay et Petite Martinique placées (D040)
         for lieu in self.ESCALES:
             self.assertIn(D["chemins_lieux"][lieu["ext_key"]].strip("/") + "/index.html", FICHIERS)
 
@@ -1729,7 +1730,7 @@ class FichesAuto(unittest.TestCase):
             page = self.page(lieu)
             titre = re.search(r"<title>([^<]*)</title>", page).group(1)
             description = re.search(r'<meta name="description" content="([^"]*)"', page).group(1)
-            self.assertLessEqual(len(titre), 60 + 6, titre)  # entités HTML comprises
+            self.assertLessEqual(len(html.unescape(titre)), 60, titre)  # texte affiché (deux apostrophes : Port du Château-d'Oléron (Île d'Oléron))
             self.assertLessEqual(len(description.replace("&amp;", "&").replace("&#x27;", "'")), 160, description)
 
     def test_apercus_limites(self):
@@ -1958,6 +1959,38 @@ class Meteo(unittest.TestCase):
                 (Path(dossier) / "grenade/carriacou/tyrrel-bay.json").write_text('{"pas":[]}', encoding="utf-8")
                 self.assertIn('<script type="application/json" data-meteo-donnees>{"pas":[]}</script>',
                               page_lieu.bloc_meteo(URL_FICHE, True))
+
+
+class PaysAPlusieursBassins(unittest.TestCase):
+    """D114 : un pays à deux côtes (France, Espagne, Maroc) a une seule page, qui montre les zones de chaque bassin sous son nom."""
+
+    @classmethod
+    def setUpClass(cls):
+        import classement
+        import page_zone
+        par_bassin = {b["cle"]: (donnees.vue(D, b), classement.VIDE) for b in donnees.bassin.tous()}
+        cls.pages = []
+        for v, r in par_bassin.values():
+            cls.pages += page_zone.construire(v, set(D["chemins_lieux"].values()), r, par_bassin)
+
+    def zones(self, relatif):
+        c = next(p for p in self.pages if p["relatif"] == relatif)["contenu"]
+        return re.findall(r'z-bassin">([^<]+)', c), re.findall(r'h-ile__nom"><a href="[^"]+">([^<]+)', c)
+
+    def test_une_seule_page_par_chemin(self):
+        relatifs = [p["relatif"] for p in self.pages]
+        self.assertEqual(len(relatifs), len(set(relatifs)))
+
+    def test_france_bretagne_et_corse(self):
+        bassins, zones = self.zones("/fr/france/")
+        self.assertEqual(bassins, ["Atlantique", "Méditerranée"])
+        self.assertIn("Bretagne", zones)
+        self.assertIn("Corse", zones)
+
+    def test_espagne_deux_cotes(self):
+        bassins, zones = self.zones("/fr/espagne/")
+        self.assertEqual(bassins, ["Atlantique", "Méditerranée"])
+        self.assertTrue({"Galice", "Îles Canaries", "Catalogne", "Îles Baléares"} <= set(zones))
 
 
 class PagesDePays(unittest.TestCase):

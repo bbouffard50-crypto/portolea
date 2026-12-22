@@ -1,0 +1,3048 @@
+{
+ "type": "FeatureCollection",
+ "name": "portolea_loire_gironde",
+ "metadata": {
+  "basin": "atlantique",
+  "region": "France, de la Loire à la Gironde",
+  "schema_version": "1.2.0",
+  "coordinate_system": "WGS84",
+  "generated_at": "2026-12-18",
+  "coordinates": "OpenStreetMap objects (ODbL) when coordinate_precision = verified_area. Landmarks, not approach waypoints.",
+  "facts": "Each fact of `faits` in the session's research files carries its source URL; see data/review/attributs-*-ia.csv (source web)."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "fr-la-port-de-la-noeveillard",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.1138,
+     47.109
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Loire-Atlantique",
+    "name": "Pornic – Port de la Noëveillard",
+    "local_name": "Port de la Noëveillard",
+    "entity_level": "spot",
+    "type": "marina",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "wind_protection_basis": "enclosed_basin",
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "capacity_estimate": 900,
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "confirmed"
+    },
+    "hazards": [
+     "At high tidal coefficients keep to the channel leading line, close to the red buoys; mind chart datum."
+    ],
+    "hazards_sources": [
+     "https://www.loire-atlantique-nautisme.fr/pornic/acces-marees"
+    ],
+    "rules": [
+     {
+      "text": "Ne pas rejeter les eaux usées dans le port ; pompe eaux noires sur demande.",
+      "url": "https://www.loire-atlantique-nautisme.fr/sites/default/files/mediatheque/GUIDE%20escale%20fran%C3%A7ais%20-%20%C3%A0%20imprimer%20(1).pdf"
+     }
+    ],
+    "contacts": {
+     "site": "https://www.loire-atlantique-nautisme.fr/pornic",
+     "telephone": "+33 2 40 82 05 40",
+     "email": "portspornic@la-nautisme.fr",
+     "vhf": "9",
+     "url": "https://www.loire-atlantique-nautisme.fr/pornic/votre-escale-pornic"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "w38028291",
+    "sources": [
+     "https://participer.loire-atlantique.fr/rails/active_storage/blobs/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBb3dUIiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--eca1090983931e05644925d81d00de122091dec1/pornic-la-noeveillard-dossier-concertation.pdf",
+     "https://www.loire-atlantique-nautisme.fr/pornic/acces-marees",
+     "https://www.loire-atlantique-nautisme.fr/pornic/equipements-services-aux-ports-de-pornic",
+     "https://www.loire-atlantique-nautisme.fr/pornic/votre-escale-pornic",
+     "https://www.loire-atlantique-nautisme.fr/sites/default/files/mediatheque/GUIDE%20escale%20fran%C3%A7ais%20-%20%C3%A0%20imprimer%20(1).pdf",
+     "https://www.loire-atlantique-nautisme.fr/sites/default/files/mediatheque/Tarifs%202026%20-La%20No%C3%ABveillard%20et%20la%20Ria.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-la-vieux-port-de-pornic",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.1008,
+     47.1146
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Loire-Atlantique",
+    "name": "Pornic – La Ria",
+    "local_name": "Vieux-Port de Pornic",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "wind_protection_basis": "inferred_from_coast_orientation",
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "capacity_estimate": 30,
+    "services": {
+     "water": "confirmed",
+     "fuel": "unreliable",
+     "electricity": "confirmed",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Drying harbour: access only around high water; daily access times are indicative."
+    ],
+    "hazards_sources": [
+     "https://www.loire-atlantique-nautisme.fr/pornic/acces-marees"
+    ],
+    "rules": [],
+    "contacts": {
+     "site": "https://www.loire-atlantique-nautisme.fr/pornic",
+     "telephone": "+33 2 40 82 42 26",
+     "email": "portspornic@la-nautisme.fr",
+     "vhf": "9",
+     "url": "https://en.pornic.com/port-of-la-ria.html"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "n13327788921",
+    "sources": [
+     "https://en.pornic.com/port-of-la-ria.html",
+     "https://www.loire-atlantique-nautisme.fr/pornic/acces-marees",
+     "https://www.loire-atlantique-nautisme.fr/sites/default/files/mediatheque/GUIDE%20escale%20fran%C3%A7ais%20-%20%C3%A0%20imprimer%20(1).pdf",
+     "https://www.loire-atlantique-nautisme.fr/sites/default/files/mediatheque/Tarifs%202026%20-La%20No%C3%ABveillard%20et%20la%20Ria.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-la-port-de-la-gravette",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.212,
+     47.1582
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Loire-Atlantique",
+    "name": "La Plaine-sur-Mer – La Gravette",
+    "local_name": "Port de la Gravette",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "wind_protection_basis": "inferred_from_coast_orientation",
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "capacity_estimate": 290,
+    "services": {
+     "water": "unreliable",
+     "fuel": "none",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "confirmed",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Drying harbour: entry within about 4 h either side of high water; max draught 2 m."
+    ],
+    "hazards_sources": [
+     "https://www.lesportsdeloireatlantique.fr/upload/docs/application/pdf/2025-12/livret_usagers_lpsm_1.pdf"
+    ],
+    "rules": [
+     {
+      "text": "Liste d'attente : inscription via contrat@ports.loire-atlantique.fr (frais 11 €).",
+      "url": "https://www.lesportsdeloireatlantique.fr/44/nos-ports/port-de-la-gravette-a-la-plaine-sur-mer/ports_9350"
+     }
+    ],
+    "contacts": {
+     "site": "https://www.lesportsdeloireatlantique.fr/44/nos-ports/port-de-la-gravette-a-la-plaine-sur-mer/ports_9350",
+     "telephone": "+33 9 64 43 98 17",
+     "email": "laplainesurmer@ports.loire-atlantique.fr",
+     "vhf": "9",
+     "url": "https://www.lesportsdeloireatlantique.fr/upload/docs/application/pdf/2025-12/livret_usagers_lpsm_1.pdf"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "w633258100",
+    "sources": [
+     "https://admin-rando.loire-atlantique.fr/api/fr/touristiccontents/189653/port-de-gravette.pdf",
+     "https://www.lesportsdeloireatlantique.fr/44/nos-ports/port-de-la-gravette-a-la-plaine-sur-mer/ports_9350",
+     "https://www.lesportsdeloireatlantique.fr/upload/docs/application/pdf/2025-11/tarifs.2026_gravette_cormier_lpsm.pdf",
+     "https://www.lesportsdeloireatlantique.fr/upload/docs/application/pdf/2025-12/livret_usagers_lpsm_1.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-la-port-de-comberge",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.1656,
+     47.175
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Loire-Atlantique",
+    "name": "Saint-Michel-Chef-Chef – Comberge",
+    "local_name": "Port de Comberge",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "tolerable",
+     "W": "exposed",
+     "NW": "tolerable"
+    },
+    "wind_protection_basis": "inferred_from_coast_orientation",
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "tolerable",
+     "W": "exposed",
+     "NW": "tolerable"
+    },
+    "capacity_estimate": 138,
+    "services": {
+     "water": "unreliable",
+     "fuel": "none",
+     "electricity": "unreliable",
+     "groceries": "unreliable",
+     "taverna": "unreliable",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Drying harbour for boats up to 10 m only."
+    ],
+    "hazards_sources": [
+     "https://www.lesportsdeloireatlantique.fr/44/nos-ports/port-de-comberge-a-saint-michel-chef-chef/ports_9472"
+    ],
+    "rules": [],
+    "contacts": {
+     "site": "https://www.lesportsdeloireatlantique.fr/44/nos-ports/port-de-comberge-a-saint-michel-chef-chef/ports_9472",
+     "telephone": "+33 2 28 53 31 27",
+     "email": "stmichelchefchef@ports.loire-atlantique.fr",
+     "vhf": "",
+     "url": "https://www.lesportsdeloireatlantique.fr/44/nos-ports/port-de-comberge-a-saint-michel-chef-chef/ports_9472"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "w224622046",
+    "sources": [
+     "https://admin-rando.loire-atlantique.fr/api/fr/touristiccontents/186094/port-de-comberge.pdf",
+     "https://www.lesportsdeloireatlantique.fr/44/nos-ports/port-de-comberge-a-saint-michel-chef-chef/ports_9472",
+     "https://www.lesportsdeloireatlantique.fr/upload/docs/application/pdf/2025-11/tarifs.2026.comberge_smcc.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-la-port-de-la-pointe-saint-gildas",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.2437,
+     47.1382
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Loire-Atlantique",
+    "name": "Préfailles – Anse du Boucau",
+    "local_name": "Port de la Pointe Saint-Gildas",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "wind_protection_basis": "inferred_from_coast_orientation",
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "capacity_estimate": 288,
+    "services": {
+     "water": "unreliable",
+     "fuel": "none",
+     "electricity": "unreliable",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "unreliable"
+    },
+    "hazards": [
+     "Drying mooring area: max draught 1.30 m, access conditions set for tidal coefficients below 70."
+    ],
+    "hazards_sources": [
+     "https://www.lesportsdeloireatlantique.fr/upload/docs/application/pdf/2025-12/livret_usagers_pref_1.pdf"
+    ],
+    "rules": [
+     {
+      "text": "Port fermé du 16 novembre au 28 février.",
+      "url": "https://www.lesportsdeloireatlantique.fr/44/nos-ports/port-de-la-pointe-saint-gildas-a-prefailles/ports_8357"
+     }
+    ],
+    "contacts": {
+     "site": "https://www.lesportsdeloireatlantique.fr/44/nos-ports/port-de-la-pointe-saint-gildas-a-prefailles/ports_8357",
+     "telephone": "+33 9 71 26 14 08",
+     "email": "prefailles@ports.loire-atlantique.fr",
+     "vhf": "9",
+     "url": "https://www.lesportsdeloireatlantique.fr/upload/docs/application/pdf/2025-12/livret_usagers_pref_1.pdf"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "w666413390",
+    "sources": [
+     "https://admin-rando.loire-atlantique.fr/api/fr/touristiccontents/189448/port-de-la-pointe-saint-gildas.pdf",
+     "https://www.lesportsdeloireatlantique.fr/44/nos-ports/port-de-la-pointe-saint-gildas-a-prefailles/ports_8357",
+     "https://www.lesportsdeloireatlantique.fr/upload/docs/application/pdf/2025-11/tarifs.2026_la_pointe_st_gildas_prefailles_.pdf",
+     "https://www.lesportsdeloireatlantique.fr/upload/docs/application/pdf/2025-12/livret_usagers_pref_1.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-no-port-de-l-herbaudiere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.2979,
+     47.0252
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Île de Noirmoutier",
+    "name": "L'Herbaudière (Noirmoutier)",
+    "local_name": "Port de l'Herbaudière",
+    "entity_level": "spot",
+    "type": "marina",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "wind_protection_basis": "enclosed_basin",
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "capacity_estimate": 574,
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "",
+     "taverna": "confirmed",
+     "repair": "confirmed"
+    },
+    "hazards": [],
+    "hazards_sources": [],
+    "rules": [
+     {
+      "text": "Tout navire plus large que la norme de sa catégorie paie le tarif de sa longueur multiplié par 1,5.",
+      "url": "https://www.port-herbaudiere.fr/wp-content/uploads/2026/03/TARIFS-Escales-Locations-2026.pdf"
+     },
+     {
+      "text": "Forfait « déjeuner » en été (12h-15h) : 5 € (< 10 m) ou 10 € (> 10 m).",
+      "url": "https://www.port-herbaudiere.fr/wp-content/uploads/2026/03/TARIFS-Escales-Locations-2026.pdf"
+     }
+    ],
+    "contacts": {
+     "site": "https://www.port-herbaudiere.fr/fr/",
+     "telephone": "+33 2 51 39 05 05",
+     "email": "accueil@portherbau.com",
+     "vhf": "",
+     "url": "https://www.port-herbaudiere.fr/fr/le-port/la-capitainerie/"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "w259312542",
+    "sources": [
+     "https://www.ile-noirmoutier.com/fr/explorer-l-ile/le-port-de-lherbaudiere",
+     "https://www.port-herbaudiere.fr/fr/equipements-et-services/",
+     "https://www.port-herbaudiere.fr/fr/le-port/accueil/",
+     "https://www.port-herbaudiere.fr/fr/le-port/la-capitainerie/",
+     "https://www.port-herbaudiere.fr/wp-content/uploads/2026/03/TARIFS-Escales-Locations-2026.pdf",
+     "https://www.vendee.fr/amenager-et-preserver-leur-cadre-de-vie/valoriser-les-ports-et-le-littoral/les-ports"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-no-port-de-noirmoutier-en-l-ile",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.2447,
+     46.9991
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Île de Noirmoutier",
+    "name": "Port de Noirmoutier (étier du Moulin)",
+    "local_name": "Port de Noirmoutier-en-l'Île",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "bottom_types": [
+     "mud"
+    ],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "wind_protection_basis": "enclosed_basin",
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "capacity_estimate": 130,
+    "services": {
+     "water": "",
+     "fuel": "",
+     "electricity": "",
+     "groceries": "",
+     "taverna": "",
+     "repair": ""
+    },
+    "hazards": [
+     "Drying harbour in a narrow tidal creek: boats take the ground at low water."
+    ],
+    "hazards_sources": [
+     "https://www.ville-noirmoutier.fr/le-port-et-les-mouillages/"
+    ],
+    "rules": [
+     {
+      "text": "Priorité aux locations à l'année pour l'attribution des emplacements.",
+      "url": "https://www.ville-noirmoutier.fr/wp-content/uploads/2024/02/tarifs-Port-2026.pdf"
+     },
+     {
+      "text": "Accueil spécifique et tarifs réduits pour les bateaux traditionnels et monuments historiques.",
+      "url": "https://www.ville-noirmoutier.fr/le-port-et-les-mouillages/"
+     }
+    ],
+    "contacts": {
+     "site": "https://www.ville-noirmoutier.fr/le-port-et-les-mouillages/",
+     "telephone": "+33 2 51 26 03 36",
+     "email": "port.mouillages@ville-noirmoutier.fr",
+     "vhf": "",
+     "url": "https://www.ville-noirmoutier.fr/wp-content/uploads/2022/12/Carte-mouillages-2026.pdf-1.pdf"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "n4404359268",
+    "sources": [
+     "https://www.vendee.fr/amenager-et-preserver-leur-cadre-de-vie/valoriser-les-ports-et-le-littoral/les-ports",
+     "https://www.ville-noirmoutier.fr/le-port-et-les-mouillages/",
+     "https://www.ville-noirmoutier.fr/wp-content/uploads/2022/12/Carte-mouillages-2026.pdf-1.pdf",
+     "https://www.ville-noirmoutier.fr/wp-content/uploads/2024/02/tarifs-Port-2026.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-no-port-du-morin",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.2902,
+     46.9833
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Île de Noirmoutier",
+    "name": "Port de Morin (L'Épine)",
+    "local_name": "Port du Morin",
+    "entity_level": "spot",
+    "type": "marina",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "wind_protection_basis": "enclosed_basin",
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "capacity_estimate": 850,
+    "services": {
+     "water": "confirmed",
+     "fuel": "",
+     "electricity": "confirmed",
+     "groceries": "",
+     "taverna": "confirmed",
+     "repair": "confirmed"
+    },
+    "hazards": [
+     "Approach past the Chaussée des Boeufs reefs (W cardinal buoys Les Boeufs, Réaumur; S cardinal Le Bavard).",
+     "Drying harbour, draught about 0.8 m; legs unreliable."
+    ],
+    "hazards_sources": [
+     "https://portdemorin.fr/",
+     "https://portdemorin.fr/"
+    ],
+    "rules": [],
+    "contacts": {
+     "site": "https://portdemorin.fr/",
+     "telephone": "+33 2 51 35 81 26",
+     "email": "portmorin@lepine-iledenoirmoutier.fr",
+     "vhf": "",
+     "url": "https://portdemorin.fr/la-capitainerie/"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "w706474067",
+    "sources": [
+     "http://portdemorin.fr/wp-content/uploads/2012/12/TARIFS-PORT-2026-valid%C3%A9s-CM-d%C3%A9cembre-2025-et-mis-en-ligne-page-1.jpg",
+     "https://portdemorin.fr/",
+     "https://portdemorin.fr/la-capitainerie/",
+     "https://www.ile-noirmoutier.com/en/morin-port"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-no-mouillages-du-bois-de-la-chaise",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.2142,
+     47.0094
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Île de Noirmoutier",
+    "name": "ZMEL du Bois de la Chaize (Anse Rouge, Souzeaux, Dames, Sableaux)",
+    "local_name": "Mouillages du Bois de la Chaise",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "exposed",
+     "SE": "tolerable",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "wind_protection_basis": "inferred_from_coast_orientation",
+    "swell_protection": {
+     "N": "tolerable",
+     "NE": "tolerable",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "tolerable"
+    },
+    "capacity_estimate": 202,
+    "services": {
+     "water": "",
+     "fuel": "",
+     "electricity": "",
+     "groceries": "",
+     "taverna": "",
+     "repair": ""
+    },
+    "hazards": [],
+    "hazards_sources": [],
+    "rules": [
+     {
+      "text": "Vitesse limitée à 5 nœuds dans la bande des 300 m.",
+      "url": "https://www.ville-noirmoutier.fr/wp-content/uploads/2022/12/reglement-interieur-ZMEL.pdf"
+     },
+     {
+      "text": "Mouiller sa propre ancre sur une bouée est interdit ; amarre obligatoire sur la chaîne mère.",
+      "url": "https://www.ville-noirmoutier.fr/wp-content/uploads/2022/12/reglement-interieur-ZMEL.pdf"
+     },
+     {
+      "text": "Réservation obligatoire ; tarifs doublés en cas d'occupation non autorisée.",
+      "url": "https://www.ville-noirmoutier.fr/wp-content/uploads/2024/02/Tarifs-mouillages-2026.pdf"
+     },
+     {
+      "text": "Rejets d'eaux grises et noires interdits, carénage interdit sur la plage.",
+      "url": "https://www.ville-noirmoutier.fr/wp-content/uploads/2022/12/reglement-interieur-ZMEL.pdf"
+     }
+    ],
+    "contacts": {
+     "site": "https://www.ville-noirmoutier.fr/le-port-et-les-mouillages/",
+     "telephone": "+33 2 51 26 03 36",
+     "email": "port.mouillages@ville-noirmoutier.fr",
+     "vhf": "",
+     "url": "https://www.ville-noirmoutier.fr/wp-content/uploads/2022/12/Carte-mouillages-2026.pdf-1.pdf"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "n6200853578",
+    "sources": [
+     "https://www.ville-noirmoutier.fr/wp-content/uploads/2022/12/Carte-mouillages-2026.pdf-1.pdf",
+     "https://www.ville-noirmoutier.fr/wp-content/uploads/2022/12/reglement-interieur-ZMEL.pdf",
+     "https://www.ville-noirmoutier.fr/wp-content/uploads/2024/02/Tarifs-mouillages-2026.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-yeu-port-joinville",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.345,
+     46.7258
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Île d'Yeu",
+    "name": "Port de plaisance de l'Île d'Yeu",
+    "local_name": "Port-Joinville",
+    "entity_level": "spot",
+    "type": "marina",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "wind_protection_basis": "enclosed_basin",
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "capacity_estimate": 658,
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "confirmed"
+    },
+    "hazards": [
+     "Heavy summer traffic; watch for passenger ferries entering and leaving.",
+     "Check the height of tide in the entrance channel before entering."
+    ],
+    "hazards_sources": [
+     "https://www.portjoinville.com/fr/escale-port-plaisance-ile-yeu",
+     "https://www.portjoinville.com/fr/escale-port-plaisance-ile-yeu"
+    ],
+    "rules": [
+     {
+      "text": "Vitesse maximale 4 nœuds dans les passes, chenaux, avant-ports et bassins.",
+      "url": "https://www.portjoinville.com/fr/reglementation"
+     },
+     {
+      "text": "Du 1er mai au 31 août, 7h-21h : 3 feux rouges fixes interdisent la sortie du bassin quand un navire de plus de 25 m manœuvre dans le chenal.",
+      "url": "https://www.portjoinville.com/fr/reglementation"
+     },
+     {
+      "text": "Mouillage interdit dans les passes, chenaux et plans d'eau portuaires non prévus à cet effet.",
+      "url": "https://www.portjoinville.com/fr/reglementation"
+     },
+     {
+      "text": "Affaler les voiles hors du port ; se présenter au bureau du port dès l'amarrage.",
+      "url": "https://www.portjoinville.com/fr/escale-port-plaisance-ile-yeu"
+     }
+    ],
+    "contacts": {
+     "site": "https://www.portjoinville.com/",
+     "telephone": "+33 2 51 58 38 11",
+     "email": "",
+     "vhf": "9",
+     "url": "https://www.ile-yeu.fr/venir-a-l-ile-d-yeu/le-port-de-plaisance"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "w1395263503",
+    "sources": [
+     "https://www.ile-yeu.fr/venir-a-l-ile-d-yeu/le-port-de-plaisance",
+     "https://www.portjoinville.com/fr/entretenir-bateau-ile-d-yeu",
+     "https://www.portjoinville.com/fr/escale-port-plaisance-ile-yeu",
+     "https://www.portjoinville.com/fr/reglementation",
+     "https://www.portjoinville.com/upload/images/FR_Tarifs_journee_2026.png",
+     "https://www.vendee.fr/amenager-et-preserver-leur-cadre-de-vie/valoriser-les-ports-et-le-littoral/les-ports"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-yeu-port-de-la-meule",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.3452,
+     46.6943
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Île d'Yeu",
+    "name": "Port de la Meule",
+    "local_name": "Port de la Meule",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "exposed",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "wind_protection_basis": "inferred_from_coast_orientation",
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "tolerable",
+     "S": "exposed",
+     "SW": "tolerable",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "capacity_estimate": 75,
+    "services": {
+     "water": "",
+     "fuel": "",
+     "electricity": "",
+     "groceries": "",
+     "taverna": "",
+     "repair": ""
+    },
+    "hazards": [
+     "Small drying cove between cliffs; only small boats can enter."
+    ],
+    "hazards_sources": [
+     "https://www.vendee.fr/amenager-et-preserver-leur-cadre-de-vie/valoriser-les-ports-et-le-littoral/les-ports"
+    ],
+    "rules": [],
+    "contacts": {
+     "site": "",
+     "telephone": "",
+     "email": "",
+     "vhf": "",
+     "url": ""
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "r2063793",
+    "sources": [
+     "https://www.vendee.fr/amenager-et-preserver-leur-cadre-de-vie/valoriser-les-ports-et-le-littoral/les-ports"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-ve-port-la-vie",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.9388,
+     46.6935
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Vendée",
+    "name": "Port de Saint-Gilles-Croix-de-Vie",
+    "local_name": "Port La Vie",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": {
+     "min": 3,
+     "max": null
+    },
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "wind_protection_basis": "enclosed_basin",
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "capacity_estimate": 1000,
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "",
+     "taverna": "confirmed",
+     "repair": "confirmed"
+    },
+    "hazards": [],
+    "hazards_sources": [],
+    "rules": [
+     {
+      "text": "Bateau de passage quittant après 16 h : supplément de 50 % du tarif journalier.",
+      "url": "https://www.portlavie.fr/images/port-la-vie/pdf/Tarifs%20Passage%202026.pdf"
+     },
+     {
+      "text": "Escale de jour de plus d'une heure facturée 50 % du tarif journalier.",
+      "url": "https://www.portlavie.fr/images/port-la-vie/pdf/Tarifs%20Passage%202026.pdf"
+     }
+    ],
+    "contacts": {
+     "site": "https://www.portlavie.fr/",
+     "telephone": "+33 2 51 55 30 83",
+     "email": "",
+     "vhf": "9",
+     "url": "https://www.portlavie.fr/contact"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "w1485688335",
+    "sources": [
+     "https://www.portlavie.fr/contact",
+     "https://www.portlavie.fr/images/port-la-vie/pdf/Tarifs%20Passage%202026.pdf",
+     "https://www.portlavie.fr/presentation",
+     "https://www.vendee.fr/amenager-et-preserver-leur-cadre-de-vie/valoriser-les-ports-et-le-littoral/les-ports"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-ve-port-olona",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.7919,
+     46.5023
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Vendée",
+    "name": "Les Sables-d'Olonne",
+    "local_name": "Port Olona",
+    "entity_level": "spot",
+    "type": "marina",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "wind_protection_basis": "enclosed_basin",
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "capacity_estimate": 1400,
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "",
+     "taverna": "",
+     "repair": ""
+    },
+    "hazards": [],
+    "hazards_sources": [],
+    "rules": [],
+    "contacts": {
+     "site": "https://www.lessablesdolonne.fr/portail-nautique/",
+     "telephone": "+33 2 51 32 51 16",
+     "email": "contact@portolona.fr",
+     "vhf": "9",
+     "url": "https://www.lessablesdolonne.fr/portail-nautique/equipements-et-installations/"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "w746333082",
+    "sources": [
+     "https://www.lessablesdolonne.fr/portail-nautique/equipements-et-installations/",
+     "https://www.lessablesdolonne.fr/portail-nautique/services/",
+     "https://www.vendee.fr/amenager-et-preserver-leur-cadre-de-vie/valoriser-les-ports-et-le-littoral/les-ports"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-ve-port-bourgenay",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.6781,
+     46.4399
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Vendée",
+    "name": "Talmont-Saint-Hilaire",
+    "local_name": "Port Bourgenay",
+    "entity_level": "spot",
+    "type": "marina",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "wind_protection_basis": "enclosed_basin",
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "capacity_estimate": 650,
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "",
+     "taverna": "confirmed",
+     "repair": ""
+    },
+    "hazards": [],
+    "hazards_sources": [],
+    "rules": [
+     {
+      "text": "Port engagé dans la démarche Ports Propres depuis 2023.",
+      "url": "https://ports-vendeegrandlittoral.fr/port-bourgenay/"
+     }
+    ],
+    "contacts": {
+     "site": "https://ports-vendeegrandlittoral.fr/port-bourgenay/",
+     "telephone": "+33 2 51 22 20 36",
+     "email": "ports@vendeegrandlittoral.fr",
+     "vhf": "9",
+     "url": "https://ports-vendeegrandlittoral.fr/port-bourgenay/"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "w136604520",
+    "sources": [
+     "https://ports-vendeegrandlittoral.fr/port-bourgenay/",
+     "https://ports-vendeegrandlittoral.fr/wp-content/uploads/2026/12/TARIFS-PORT-BOURGENAY-2027_page-0001-scaled.jpg"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-ve-port-de-jard-sur-mer",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.582,
+     46.4082
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Vendée",
+    "name": "Port de Jard-sur-Mer",
+    "local_name": "Port de Jard-sur-Mer",
+    "entity_level": "spot",
+    "type": "marina",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "wind_protection_basis": "enclosed_basin",
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "capacity_estimate": 408,
+    "services": {
+     "water": "confirmed",
+     "fuel": "",
+     "electricity": "",
+     "groceries": "",
+     "taverna": "",
+     "repair": ""
+    },
+    "hazards": [
+     "Islattes rocks, marked April-September by a starboard buoy about 35 m from the 038° leading line; also Roche Brunette.",
+     "No lights: avoid night entry. Access 2 h either side of high water, draught under 1.5 m."
+    ],
+    "hazards_sources": [
+     "https://ports-vendeegrandlittoral.fr/port-de-jard-sur-mer-2/",
+     "https://ports-vendeegrandlittoral.fr/port-de-jard-sur-mer-2/"
+    ],
+    "rules": [
+     {
+      "text": "Port situé dans le Parc naturel marin de l'estuaire de la Gironde et de la mer des Pertuis ; certifié Ports Propres depuis 2024.",
+      "url": "https://ports-vendeegrandlittoral.fr/port-de-jard-sur-mer-2/"
+     }
+    ],
+    "contacts": {
+     "site": "https://ports-vendeegrandlittoral.fr/port-de-jard-sur-mer-2/",
+     "telephone": "+33 6 85 43 60 52",
+     "email": "ports@vendeegrandlittoral.fr",
+     "vhf": "9",
+     "url": "https://ports-vendeegrandlittoral.fr/port-de-jard-sur-mer-2/"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "w501393246",
+    "sources": [
+     "https://ports-vendeegrandlittoral.fr/port-de-jard-sur-mer-2/",
+     "https://ports-vendeegrandlittoral.fr/wp-content/uploads/2026/12/TARIFS-PORT-JARD-SUR-MER-2027_page-0001-scaled.jpg"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-ve-port-de-l-aiguillon-sur-mer",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.3135,
+     46.3335
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Vendée",
+    "name": "Rive droite du Lay, L'Aiguillon-la-Presqu'île",
+    "local_name": "Port de L'Aiguillon-sur-Mer",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "bottom_types": [
+     "mud"
+    ],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "wind_protection_basis": "enclosed_basin",
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "capacity_estimate": 215,
+    "services": {
+     "water": "",
+     "fuel": "",
+     "electricity": "",
+     "groceries": "",
+     "taverna": "",
+     "repair": ""
+    },
+    "hazards": [
+     "Drying estuary berths in soft mud; heavy silting in the Lay estuary."
+    ],
+    "hazards_sources": [
+     "https://www.laiguillonlapresquile.fr/ma-ville/le-port/"
+    ],
+    "rules": [],
+    "contacts": {
+     "site": "https://www.laiguillonlapresquile.fr/ma-ville/le-port/",
+     "telephone": "+33 6 77 78 47 26",
+     "email": "leport@laiguillonlapresquile.fr",
+     "vhf": "",
+     "url": "https://www.laiguillonlapresquile.fr/wp-content/uploads/2026/01/TARIFS-PORT-2026-format-A4.pdf"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "w1485697871",
+    "sources": [
+     "https://www.laiguillonlapresquile.fr/ma-ville/le-port/",
+     "https://www.laiguillonlapresquile.fr/wp-content/uploads/2026/01/TARIFS-PORT-2026-format-A4.pdf",
+     "https://www.vendee.fr/amenager-et-preserver-leur-cadre-de-vie/valoriser-les-ports-et-le-littoral/les-ports"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-ve-port-de-la-faute-sur-mer",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.3053,
+     46.3231
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Vendée",
+    "name": "Rive gauche du Lay, L'Aiguillon-la-Presqu'île",
+    "local_name": "Port de La Faute-sur-Mer",
+    "entity_level": "spot",
+    "type": "marina",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "wind_protection_basis": "enclosed_basin",
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "capacity_estimate": 60,
+    "services": {
+     "water": "",
+     "fuel": "",
+     "electricity": "",
+     "groceries": "",
+     "taverna": "",
+     "repair": ""
+    },
+    "hazards": [
+     "About 30 minutes up the buoyed Lay river from the channel entrance."
+    ],
+    "hazards_sources": [
+     "https://www.vendee.fr/amenager-et-preserver-leur-cadre-de-vie/valoriser-les-ports-et-le-littoral/les-ports"
+    ],
+    "rules": [],
+    "contacts": {
+     "site": "https://www.laiguillonlapresquile.fr/ma-ville/le-port/",
+     "telephone": "+33 2 51 97 03 92",
+     "email": "leport@laiguillonlapresquile.fr",
+     "vhf": "",
+     "url": "https://www.laiguillonlapresquile.fr/ma-ville/le-port/"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "w1485702827",
+    "sources": [
+     "https://www.laiguillonlapresquile.fr/ma-ville/le-port/",
+     "https://www.laiguillonlapresquile.fr/wp-content/uploads/2026/01/TARIFS-PORT-2026-format-A4.pdf",
+     "https://www.vendee.fr/amenager-et-preserver-leur-cadre-de-vie/valoriser-les-ports-et-le-littoral/les-ports"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-cm-port-de-marans",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.0,
+     46.3167
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Charente-Maritime",
+    "name": "Marans – port départemental",
+    "local_name": "Port de Marans",
+    "entity_level": "spot",
+    "type": "marina",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "wind_protection_basis": "enclosed_basin",
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "capacity_estimate": 180,
+    "services": {
+     "water": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "confirmed"
+    },
+    "hazards": [],
+    "hazards_sources": [],
+    "rules": [],
+    "contacts": {
+     "site": "https://la.charente-maritime.fr/ports-plaisance/marans",
+     "telephone": "+33 5 46 01 02 99",
+     "email": "port.marans@charente-maritime.fr",
+     "vhf": "",
+     "url": "https://la.charente-maritime.fr/ports-plaisance/marans"
+    },
+    "coordinate_precision": "approx",
+    "osm": "",
+    "sources": [
+     "https://la.charente-maritime.fr/ports-plaisance/marans",
+     "https://la.charente-maritime.fr/sites/charente_maritime/files/2026-01/marans-tarifs-2026.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-cm-port-du-plomb",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.2007,
+     46.2022
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Charente-Maritime",
+    "name": "Le Plomb (L'Houmeau / Nieul-sur-Mer)",
+    "local_name": "Port du Plomb",
+    "entity_level": "spot",
+    "type": "marina",
+    "capacity_estimate": 90,
+    "services": {
+     "water": "confirmed",
+     "electricity": "confirmed",
+     "taverna": "confirmed"
+    },
+    "hazards": [],
+    "hazards_sources": [],
+    "rules": [],
+    "contacts": {
+     "site": "https://la.charente-maritime.fr/ports-plaisance/plomb",
+     "telephone": "+33 6 84 94 57 62",
+     "email": "port.leplomb@charente-maritime.fr",
+     "vhf": "",
+     "url": "https://la.charente-maritime.fr/ports-plaisance/plomb"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "w519104138",
+    "sources": [
+     "https://la.charente-maritime.fr/ports-plaisance/plomb",
+     "https://la.charente-maritime.fr/sites/charente_maritime/files/2026-01/le-plomb-tarifs-plaisance_2026.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-cm-port-des-minimes",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.1661,
+     46.1468
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Charente-Maritime",
+    "name": "Port de plaisance de La Rochelle – Les Minimes",
+    "local_name": "Port des Minimes",
+    "entity_level": "spot",
+    "type": "marina",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "wind_protection_basis": "enclosed_basin",
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "capacity_estimate": 4700,
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "repair": "confirmed"
+    },
+    "hazards": [],
+    "hazards_sources": [],
+    "rules": [],
+    "contacts": {
+     "site": "https://www.portlarochelle.com/",
+     "telephone": "+33 5 46 44 41 20",
+     "email": "capitainerie@portlarochelle.com",
+     "vhf": "9",
+     "url": "https://www.portlarochelle.com/bassins-et-services/"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "w741789648",
+    "sources": [
+     "https://www.portlarochelle.com/bassins-et-services/",
+     "https://www.portlarochelle.com/hauteur-deau/",
+     "https://www.portlarochelle.com/wp-content/uploads/2026/12/Guide-2027.pdf",
+     "https://www.portlarochelle.com/wp-content/uploads/2026/12/Tarifs-2027.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-cm-vieux-port-de-la-rochelle",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.1508,
+     46.1565
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Charente-Maritime",
+    "name": "Bassin des Yachts / Bassin des Chalutiers",
+    "local_name": "Vieux-Port de La Rochelle",
+    "entity_level": "spot",
+    "type": "marina",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "wind_protection_basis": "enclosed_basin",
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "capacity_estimate": 365,
+    "services": {
+     "water": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "confirmed",
+     "taverna": "confirmed"
+    },
+    "hazards": [],
+    "hazards_sources": [],
+    "rules": [],
+    "contacts": {
+     "site": "https://www.portlarochelle.com/",
+     "telephone": "+33 5 46 44 41 20",
+     "email": "vieuxport@portlarochelle.com",
+     "vhf": "9",
+     "url": "https://www.portlarochelle.com/wp-content/uploads/2026/12/Guide-2027.pdf"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "r8726718",
+    "sources": [
+     "https://www.portlarochelle.com/hauteur-deau/",
+     "https://www.portlarochelle.com/wp-content/uploads/2026/12/Guide-2027.pdf",
+     "https://www.portlarochelle.com/wp-content/uploads/2026/12/Tarifs-2027.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-re-port-de-saint-martin-de-re",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.3671,
+     46.2064
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Île de Ré",
+    "name": "Port de Saint-Martin-de-Ré",
+    "local_name": "Port de Saint-Martin-de-Ré",
+    "entity_level": "spot",
+    "type": "marina",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "wind_protection_basis": "enclosed_basin",
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "capacity_estimate": 220,
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "confirmed"
+    },
+    "hazards": [
+     "Entrance difficult in strong NW and NE winds.",
+     "Cuttlefish pot lines in the approaches from 1 March to 30 May."
+    ],
+    "hazards_sources": [
+     "https://la.charente-maritime.fr/ports-plaisance/saint-martin-de-re",
+     "https://la.charente-maritime.fr/ports-plaisance/saint-martin-de-re"
+    ],
+    "rules": [
+     {
+      "text": "Vitesse limitée à 3 nœuds dans le port ; voile interdite dans l'enceinte portuaire.",
+      "url": "https://la.charente-maritime.fr/sites/charente_maritime/files/2022-02/ST-MARTIN-reglement-police-exploitation.pdf"
+     },
+     {
+      "text": "Mouillage interdit dans les chenaux et plans d'eau du port, sauf zones désignées.",
+      "url": "https://la.charente-maritime.fr/sites/charente_maritime/files/2022-02/ST-MARTIN-reglement-police-exploitation.pdf"
+     },
+     {
+      "text": "Navires de plus de 14 m : prévenir le bureau du port 24 h avant l'arrivée ; déclaration d'escale à l'arrivée.",
+      "url": "https://la.charente-maritime.fr/ports-plaisance/saint-martin-de-re"
+     }
+    ],
+    "contacts": {
+     "site": "https://la.charente-maritime.fr/ports-plaisance/saint-martin-de-re",
+     "telephone": "+33 5 46 09 26 69",
+     "email": "port.saintmartindere@charente-maritime.fr",
+     "vhf": "9",
+     "url": "https://la.charente-maritime.fr/ports-plaisance/saint-martin-de-re"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "r4216227",
+    "sources": [
+     "https://la.charente-maritime.fr/ports-plaisance/saint-martin-de-re",
+     "https://la.charente-maritime.fr/sites/charente_maritime/files/2022-02/ST-MARTIN-reglement-police-exploitation.pdf",
+     "https://la.charente-maritime.fr/sites/charente_maritime/files/2026-01/horaires-ecluses-saint-martin-2026.pdf",
+     "https://la.charente-maritime.fr/sites/charente_maritime/files/2026-01/tarifs-saint-martin-2026.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-re-port-de-la-flotte",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.323,
+     46.1882
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Île de Ré",
+    "name": "La Flotte-en-Ré",
+    "local_name": "Port de La Flotte",
+    "entity_level": "spot",
+    "type": "marina",
+    "capacity_estimate": 180,
+    "services": {
+     "water": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "confirmed",
+     "taverna": "confirmed"
+    },
+    "hazards": [],
+    "hazards_sources": [],
+    "rules": [
+     {
+      "text": "Service de rade vers les mouillages de Mérindot et La Clavette : 1 aller-retour par jour, 2 personnes au plus.",
+      "url": "https://la.charente-maritime.fr/sites/charente_maritime/files/2026-01/la-flotte-tarifs-plaisance-2026.pdf"
+     }
+    ],
+    "contacts": {
+     "site": "https://la.charente-maritime.fr/ports-plaisance/la-flotte",
+     "telephone": "+33 5 46 09 67 66",
+     "email": "port.laflotte@charente-maritime.fr",
+     "vhf": "9",
+     "url": "https://la.charente-maritime.fr/ports-plaisance/la-flotte"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "w820178340",
+    "sources": [
+     "https://la.charente-maritime.fr/ports-plaisance/la-flotte",
+     "https://la.charente-maritime.fr/sites/charente_maritime/files/2026-01/la-flotte-tarifs-plaisance-2026.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-re-port-d-ars-en-re",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.5084,
+     46.2151
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Île de Ré",
+    "name": "Bassins de la Criée et de la Prée",
+    "local_name": "Port d'Ars-en-Ré",
+    "entity_level": "spot",
+    "type": "marina",
+    "bottom_types": [
+     "mud"
+    ],
+    "capacity_estimate": 550,
+    "services": {
+     "water": "confirmed",
+     "electricity": "confirmed"
+    },
+    "hazards": [
+     "Strong tidal streams at the Fier d'Ars entrance at springs.",
+     "Shifting sand bar in the access channel; highest point of the channel dries to about 2.6 m."
+    ],
+    "hazards_sources": [
+     "https://www.port-ars-en-re.com/informations-pratiques/",
+     "https://www.port-ars-en-re.com/fonctionnement/"
+    ],
+    "rules": [
+     {
+      "text": "Pass-Ports Escales accepté sauf en juillet et août.",
+      "url": "https://www.port-ars-en-re.com/fonctionnement/"
+     }
+    ],
+    "contacts": {
+     "site": "https://www.port-ars-en-re.com/",
+     "telephone": "+33 5 46 29 25 10",
+     "email": "port@arsenre.fr",
+     "vhf": "9",
+     "url": "https://www.port-ars-en-re.com/fonctionnement/"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "w65014572",
+    "sources": [
+     "https://www.port-ars-en-re.com/fonctionnement/",
+     "https://www.port-ars-en-re.com/informations-pratiques/",
+     "https://www.port-ars-en-re.com/wp-content/uploads/2025/12/Tarifs-Ponton-2026.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-re-mouillage-du-fier-d-ars-pointe-de-la-patache",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.4868,
+     46.2188
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Île de Ré",
+    "name": "Fier d'Ars",
+    "local_name": "Mouillage du Fier d'Ars (pointe de la Patache)",
+    "entity_level": "spot",
+    "type": "anchorage",
+    "wind_protection": {
+     "N": "exposed",
+     "NE": "exposed",
+     "E": "tolerable",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "wind_protection_basis": "inferred_from_coast_orientation",
+    "swell_protection": {
+     "N": "exposed",
+     "NE": "tolerable",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "tolerable",
+     "NW": "exposed"
+    },
+    "hazards": [
+     "Strong tidal streams in the Fier d'Ars entrance at springs."
+    ],
+    "hazards_sources": [
+     "https://www.port-ars-en-re.com/informations-pratiques/"
+    ],
+    "rules": [],
+    "contacts": {
+     "site": "https://www.port-ars-en-re.com/",
+     "telephone": "+33 5 46 29 25 10",
+     "email": "port@arsenre.fr",
+     "vhf": "9",
+     "url": "https://www.port-ars-en-re.com/fonctionnement/"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "r9313905",
+    "sources": [
+     "https://www.port-ars-en-re.com/fonctionnement/",
+     "https://www.port-ars-en-re.com/informations-pratiques/"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-re-port-de-loix",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.4392,
+     46.2158
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Île de Ré",
+    "name": "Loix-en-Ré",
+    "local_name": "Port de Loix",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "capacity_estimate": 40,
+    "hazards": [],
+    "hazards_sources": [],
+    "rules": [],
+    "contacts": {
+     "site": "https://la.charente-maritime.fr/ports-plaisance/loix",
+     "telephone": "+33 5 46 09 26 69",
+     "email": "port.saintmartindere@charente-maritime.fr",
+     "vhf": "",
+     "url": "https://la.charente-maritime.fr/ports-plaisance/loix"
+    },
+    "coordinate_precision": "approx",
+    "osm": "",
+    "sources": [
+     "https://la.charente-maritime.fr/ports-plaisance/loix",
+     "https://la.charente-maritime.fr/sites/charente_maritime/files/2026-01/loix-tarifs-plaisance.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-cm-port-de-chatelaillon-plage",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.0936,
+     46.0606
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Charente-Maritime",
+    "name": "Port de Châtelaillon-Plage",
+    "local_name": "Port de Châtelaillon-Plage",
+    "entity_level": "spot",
+    "type": "marina",
+    "capacity_estimate": 210,
+    "services": {
+     "taverna": "confirmed"
+    },
+    "hazards": [
+     "Rocky flat (banche) just west of the harbour entrance."
+    ],
+    "hazards_sources": [
+     "https://la.charente-maritime.fr/ports-plaisance/ports-chatelaillon-plage-boucholeurs"
+    ],
+    "rules": [],
+    "contacts": {
+     "site": "https://la.charente-maritime.fr/ports-plaisance/ports-chatelaillon-plage-boucholeurs",
+     "telephone": "+33 6 21 38 02 12",
+     "email": "ports.chatelaillon@charente-maritime.fr",
+     "vhf": "9",
+     "url": "https://la.charente-maritime.fr/ports-plaisance/ports-chatelaillon-plage-boucholeurs"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "w320411608",
+    "sources": [
+     "https://la.charente-maritime.fr/ports-plaisance/ports-chatelaillon-plage-boucholeurs",
+     "https://la.charente-maritime.fr/sites/charente_maritime/files/2026-01/chatelaillon-tarifs-plaisance-2026.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-aix-port-de-l-ile-d-aix",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.1744,
+     46.0099
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Île d'Aix",
+    "name": "Mouillages de la Rade (Anse des Anglais)",
+    "local_name": "Port de l'île d'Aix",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "capacity_estimate": 100,
+    "services": {
+     "water": "confirmed",
+     "electricity": "confirmed"
+    },
+    "hazards": [],
+    "hazards_sources": [],
+    "rules": [
+     {
+      "text": "Quai de l'Acadie : nuitées interdites en juillet-août, sur autorisation le reste de l'année ; réservé aux navires de moins de 7 m.",
+      "url": "https://la.charente-maritime.fr/sites/charente_maritime/files/2026-01/aix-tarifs-plaisance-2026.pdf"
+     },
+     {
+      "text": "Île classée : rester sur les cheminements dans les dunes, ne pas cueillir la flore, rapporter ses déchets sur le continent.",
+      "url": "https://agglo-rochefortocean.fr/sites/default/files/Mediatheque/SITE-CARO/pratique/Nautisme%20et%20sports/Naviguez%20pratique/Cap%20sur%20la%20Charente%202026_V3.pdf"
+     }
+    ],
+    "contacts": {
+     "site": "https://la.charente-maritime.fr/ports-plaisance/port-lile-daix",
+     "telephone": "+33 6 21 38 02 12",
+     "email": "ports.fouras-aix@charente-maritime.fr",
+     "vhf": "9",
+     "url": "https://la.charente-maritime.fr/ports-plaisance/port-lile-daix"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "n2400391441",
+    "sources": [
+     "https://agglo-rochefortocean.fr/sites/default/files/Mediatheque/SITE-CARO/pratique/Nautisme%20et%20sports/Naviguez%20pratique/Cap%20sur%20la%20Charente%202026_V3.pdf",
+     "https://la.charente-maritime.fr/ports-plaisance/port-lile-daix",
+     "https://la.charente-maritime.fr/sites/charente_maritime/files/2026-01/aix-tarifs-plaisance-2026.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-cm-fouras-port-nord",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.0984,
+     45.9964
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Charente-Maritime",
+    "name": "Fouras-les-Bains, port Nord",
+    "local_name": "Fouras – Port Nord",
+    "entity_level": "spot",
+    "type": "mooring_field",
+    "capacity_estimate": 140,
+    "hazards": [],
+    "hazards_sources": [],
+    "rules": [],
+    "contacts": {
+     "site": "https://la.charente-maritime.fr/ports-plaisance/fouras-nord-sud-et-la-fumee",
+     "telephone": "+33 6 21 38 02 12",
+     "email": "ports.fouras-aix@charente-maritime.fr",
+     "vhf": "9",
+     "url": "https://la.charente-maritime.fr/ports-plaisance/fouras-nord-sud-et-la-fumee"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "w739489852",
+    "sources": [
+     "https://la.charente-maritime.fr/ports-plaisance/fouras-nord-sud-et-la-fumee",
+     "https://la.charente-maritime.fr/sites/charente_maritime/files/2026-01/fouras-tarifs-plaisance-2026.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-cm-fouras-port-sud",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.0951,
+     45.9837
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Charente-Maritime",
+    "name": "Fouras-les-Bains, port Sud (fort Vauban)",
+    "local_name": "Fouras – Port Sud",
+    "entity_level": "spot",
+    "type": "marina",
+    "capacity_estimate": 80,
+    "services": {
+     "water": "confirmed",
+     "electricity": "confirmed"
+    },
+    "hazards": [],
+    "hazards_sources": [],
+    "rules": [],
+    "contacts": {
+     "site": "https://la.charente-maritime.fr/ports-plaisance/fouras-nord-sud-et-la-fumee",
+     "telephone": "+33 6 21 38 02 12",
+     "email": "ports.fouras-aix@charente-maritime.fr",
+     "vhf": "9",
+     "url": "https://la.charente-maritime.fr/ports-plaisance/fouras-nord-sud-et-la-fumee"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "n3638405101",
+    "sources": [
+     "https://agglo-rochefortocean.fr/sites/default/files/Mediatheque/SITE-CARO/pratique/Nautisme%20et%20sports/Naviguez%20pratique/Cap%20sur%20la%20Charente%202026_V3.pdf",
+     "https://la.charente-maritime.fr/ports-plaisance/fouras-nord-sud-et-la-fumee",
+     "https://la.charente-maritime.fr/sites/charente_maritime/files/2026-01/fouras-tarifs-plaisance-2026.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-cm-port-de-plaisance-de-rochefort",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.9577,
+     45.944
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Charente-Maritime",
+    "name": "Bassins Bougainville et Lapérousse",
+    "local_name": "Port de plaisance de Rochefort",
+    "entity_level": "spot",
+    "type": "marina",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "wind_protection_basis": "enclosed_basin",
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SW": "protected",
+     "W": "protected",
+     "NW": "protected"
+    },
+    "capacity_estimate": 300,
+    "services": {
+     "water": "confirmed",
+     "electricity": "confirmed",
+     "repair": "confirmed"
+    },
+    "hazards": [
+     "Commercial ship traffic on the Charente up to Rochefort and Tonnay-Charente; strong tidal streams."
+    ],
+    "hazards_sources": [
+     "https://la.charente-maritime.fr/ports-plaisance/port-des-barques"
+    ],
+    "rules": [
+     {
+      "text": "Charente (arrêté préfectoral 16-1212 du 30/06/2016) : vitesse maximale 12 nœuds ; ne jamais gêner les navires de commerce ni ceux de plus de 45 m.",
+      "url": "https://agglo-rochefortocean.fr/sites/default/files/Mediatheque/SITE-CARO/pratique/Nautisme%20et%20sports/Naviguez%20pratique/Cap%20sur%20la%20Charente%202026_V3.pdf"
+     },
+     {
+      "text": "Charente : mouillage interdit hors des zones prévues ; navigation de nuit interdite aux voiliers et engins non motorisés ; navigation interdite par brume si les berges ne sont pas visibles.",
+      "url": "https://agglo-rochefortocean.fr/sites/default/files/Mediatheque/SITE-CARO/pratique/Nautisme%20et%20sports/Naviguez%20pratique/Cap%20sur%20la%20Charente%202026_V3.pdf"
+     }
+    ],
+    "contacts": {
+     "site": "https://www.ville-rochefort.fr/plaisance-et-nautisme",
+     "telephone": "+33 5 46 88 88 50",
+     "email": "port.plaisance@ville-rochefort.fr",
+     "vhf": "9",
+     "url": "https://www.ville-rochefort.fr/plaisance-et-nautisme"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "r20240171",
+    "sources": [
+     "https://agglo-rochefortocean.fr/sites/default/files/Mediatheque/SITE-CARO/pratique/Nautisme%20et%20sports/Naviguez%20pratique/Cap%20sur%20la%20Charente%202026_V3.pdf",
+     "https://la.charente-maritime.fr/ports-plaisance/port-des-barques",
+     "https://www.ville-rochefort.fr/plaisance-et-nautisme",
+     "https://www.ville-rochefort.fr/sites/default/files/Mediatheque/Services/Tourisme/Plaisance%20et%20nautisme/2026/TARIFS_%202026_%2028-01-2026.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-ol-port-de-saint-denis-d-oleron",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.3704,
+     46.0366
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Île d'Oléron",
+    "name": "Port de plaisance de Saint-Denis",
+    "local_name": "Port de Saint-Denis-d'Oléron",
+    "entity_level": "spot",
+    "type": "marina",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SO": "protected",
+     "O": "protected",
+     "NO": "protected"
+    },
+    "wind_protection_basis": "enclosed_basin",
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SO": "protected",
+     "O": "protected",
+     "NO": "protected"
+    },
+    "capacity_estimate": 730,
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "",
+     "taverna": "",
+     "repair": ""
+    },
+    "hazards": [
+     "Natural sill in the access channel at 1.5 m above chart datum: compute tide window with draft plus 0.5 m margin"
+    ],
+    "hazards_sources": [
+     "https://www.port-oleron.com/escale-acces-nautique/"
+    ],
+    "rules": [
+     {
+      "text": "Vitesse maximale 3 nœuds dans le bassin, 5 nœuds dans le chenal d'accès",
+      "url": "https://www.port-oleron.com/wp-content/uploads/2026/04/TARIFS-2026-Portrait-Web.pdf"
+     },
+     {
+      "text": "Ponton visiteurs A réservé aux escales de moins de 7 nuits",
+      "url": "https://www.port-oleron.com/capitainerie-pontons/"
+     }
+    ],
+    "contacts": {
+     "site": "https://www.port-oleron.com/",
+     "telephone": "+33 5 46 47 97 97",
+     "email": "accueil@port-oleron.com",
+     "vhf": "9",
+     "url": "https://www.port-oleron.com/escale-acces-nautique/"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "r2118215",
+    "sources": [
+     "https://www.port-oleron.com/",
+     "https://www.port-oleron.com/capitainerie-pontons/",
+     "https://www.port-oleron.com/escale-acces-nautique/",
+     "https://www.port-oleron.com/wp-content/uploads/2026/04/TARIFS-2026-Portrait-Web.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-ol-port-du-douhet",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.3231,
+     46.0009
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Île d'Oléron",
+    "name": "Port du Douhet",
+    "local_name": "Port du Douhet",
+    "entity_level": "spot",
+    "type": "marina",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SO": "protected",
+     "O": "protected",
+     "NO": "protected"
+    },
+    "wind_protection_basis": "enclosed_basin",
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SO": "protected",
+     "O": "protected",
+     "NO": "protected"
+    },
+    "capacity_estimate": 290,
+    "services": {
+     "water": "confirmed",
+     "fuel": "",
+     "electricity": "confirmed",
+     "groceries": "",
+     "taverna": "",
+     "repair": ""
+    },
+    "hazards": [
+     "Sill-limited basins: access around half tide for 1.5 m draft"
+    ],
+    "hazards_sources": [
+     "https://la.charente-maritime.fr/ports-plaisance/port-du-douhet"
+    ],
+    "rules": [
+     {
+      "text": "Amarrage gratuit moins de 2 h au ponton d'attente, au-delà facturé à la nuitée",
+      "url": "https://la.charente-maritime.fr/sites/charente_maritime/files/2026-01/boyardville-douhet-tarifs-plaisance-2026.pdf"
+     }
+    ],
+    "contacts": {
+     "site": "https://la.charente-maritime.fr/ports-plaisance/port-du-douhet",
+     "telephone": "+33 7 70 28 31 16",
+     "email": "port-ledouhet@charente-maritime.fr",
+     "vhf": "9",
+     "url": "https://la.charente-maritime.fr/ports-plaisance/port-du-douhet"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "w71516665",
+    "sources": [
+     "https://la.charente-maritime.fr/ports-plaisance/port-du-douhet",
+     "https://la.charente-maritime.fr/sites/charente_maritime/files/2026-01/boyardville-douhet-tarifs-plaisance-2026.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-ol-port-de-boyardville",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.2407,
+     45.9674
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Île d'Oléron",
+    "name": "Chenal de La Perrotine",
+    "local_name": "Port de Boyardville",
+    "entity_level": "spot",
+    "type": "marina",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SO": "protected",
+     "O": "protected",
+     "NO": "protected"
+    },
+    "wind_protection_basis": "enclosed_basin",
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SO": "protected",
+     "O": "protected",
+     "NO": "protected"
+    },
+    "capacity_estimate": 190,
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "",
+     "taverna": "confirmed",
+     "repair": "confirmed"
+    },
+    "hazards": [
+     "Approach is tricky in strong easterly wind"
+    ],
+    "hazards_sources": [
+     "https://la.charente-maritime.fr/ports-plaisance/port-boyardville"
+    ],
+    "rules": [
+     {
+      "text": "Ponton d'attente gratuit moins de 2 h, au-delà tarif nuitée",
+      "url": "https://la.charente-maritime.fr/sites/charente_maritime/files/2026-01/boyardville-douhet-tarifs-plaisance-2026.pdf"
+     }
+    ],
+    "contacts": {
+     "site": "https://la.charente-maritime.fr/ports-plaisance/port-boyardville",
+     "telephone": "+33 7 89 04 02 51",
+     "email": "port-boyardville@charente-maritime.fr",
+     "vhf": "9",
+     "url": "https://la.charente-maritime.fr/ports-plaisance/port-boyardville"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "w55867231",
+    "sources": [
+     "https://la.charente-maritime.fr/ports-plaisance/port-boyardville",
+     "https://la.charente-maritime.fr/sites/charente_maritime/files/2026-01/boyardville-douhet-tarifs-plaisance-2026.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-ol-port-du-chateau-d-oleron",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.1931,
+     45.884
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Île d'Oléron",
+    "name": "Avant-port et port du Pâté",
+    "local_name": "Port du Château-d'Oléron",
+    "entity_level": "spot",
+    "type": "marina",
+    "capacity_estimate": 161,
+    "services": {
+     "water": "",
+     "fuel": "confirmed",
+     "electricity": "",
+     "groceries": "",
+     "taverna": "",
+     "repair": ""
+    },
+    "hazards": [],
+    "hazards_sources": [],
+    "rules": [],
+    "contacts": {
+     "site": "https://la.charente-maritime.fr/ports-plaisance/chateau-doleron",
+     "telephone": "+33 6 76 97 70 22",
+     "email": "ports.oleron@charente-maritime.fr",
+     "vhf": "",
+     "url": "https://la.charente-maritime.fr/ports-plaisance/chateau-doleron"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "w38417010",
+    "sources": [
+     "https://la.charente-maritime.fr/ports-plaisance/chateau-doleron",
+     "https://la.charente-maritime.fr/sites/charente_maritime/files/2026-01/le-chateau-tarifs-plaisance-2026.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-ol-port-de-la-cotiniere",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.3275,
+     45.9132
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Île d'Oléron",
+    "name": "Port de la Cotinière",
+    "local_name": "Port de la Cotinière",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "swell_protection": {
+     "SO": "exposed",
+     "O": "exposed"
+    },
+    "services": {
+     "water": "confirmed",
+     "fuel": "none",
+     "electricity": "confirmed",
+     "groceries": "confirmed",
+     "taverna": "",
+     "repair": "confirmed"
+    },
+    "hazards": [
+     "Difficult and dangerous entrance in WSW swell and wind; spring tidal streams over 2.5 kn"
+    ],
+    "hazards_sources": [
+     "https://la.charente-maritime.fr/ports-plaisance/la-cotiniere"
+    ],
+    "rules": [
+     {
+      "text": "Port de pêche : entrée des plaisanciers autorisée pour réparation ou abri, visiteurs sur demande",
+      "url": "https://la.charente-maritime.fr/ports-plaisance/la-cotiniere"
+     }
+    ],
+    "contacts": {
+     "site": "https://la.charente-maritime.fr/ports-plaisance/la-cotiniere",
+     "telephone": "+33 5 46 76 42 42",
+     "email": "port@cotiniere.fr",
+     "vhf": "",
+     "url": "https://la.charente-maritime.fr/ports-plaisance/la-cotiniere"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "w122072987",
+    "sources": [
+     "https://la.charente-maritime.fr/ports-plaisance/la-cotiniere"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-cm-port-du-chapus",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.1682,
+     45.8558
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Charente-Maritime",
+    "name": "Bourcefranc-le-Chapus",
+    "local_name": "Port du Chapus",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "capacity_estimate": 17,
+    "services": {
+     "water": "",
+     "fuel": "confirmed",
+     "electricity": "",
+     "groceries": "",
+     "taverna": "confirmed",
+     "repair": ""
+    },
+    "hazards": [],
+    "hazards_sources": [],
+    "rules": [],
+    "contacts": {
+     "site": "https://la.charente-maritime.fr/ports-du-chapus-et-du-chenal-merignac-bourcefranc-chapus",
+     "telephone": "+33 6 47 37 92 95",
+     "email": "ports.bourcefranc@charente-maritime.fr",
+     "vhf": "9",
+     "url": "https://la.charente-maritime.fr/ports-du-chapus-et-du-chenal-merignac-bourcefranc-chapus"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "w136604524",
+    "sources": [
+     "https://la.charente-maritime.fr/ports-du-chapus-et-du-chenal-merignac-bourcefranc-chapus"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-cm-port-de-la-tremblade",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.1388,
+     45.7672
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Charente-Maritime",
+    "name": "Bassin à flot de La Tremblade",
+    "local_name": "Port de La Tremblade",
+    "entity_level": "spot",
+    "type": "marina",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SO": "protected",
+     "O": "protected",
+     "NO": "protected"
+    },
+    "wind_protection_basis": "enclosed_basin",
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SO": "protected",
+     "O": "protected",
+     "NO": "protected"
+    },
+    "capacity_estimate": 114,
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "",
+     "taverna": "confirmed",
+     "repair": "confirmed"
+    },
+    "hazards": [
+     "High-voltage power line across the channel at L'Audouine: max air draft 15.2 m"
+    ],
+    "hazards_sources": [
+     "https://ports-estuaire-seudre.fr/bassin-a-flot-de-la-tremblade"
+    ],
+    "rules": [
+     {
+      "text": "Réservation obligatoire pour tout amarrage d'un navire de plaisance",
+      "url": "https://www.royanatlantique.fr/en/ports/ports-of-the-tremblade-channel-of-the-workshop-oyster-channel-of-the-new-road-and-basin-afloat-the-tremblade/"
+     }
+    ],
+    "contacts": {
+     "site": "https://ports-estuaire-seudre.fr/",
+     "telephone": "",
+     "email": "",
+     "vhf": "",
+     "url": "https://ports-estuaire-seudre.fr/bassin-a-flot-de-la-tremblade"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "w1064389601",
+    "sources": [
+     "https://ports-estuaire-seudre.fr/bassin-a-flot-de-la-tremblade",
+     "https://ports-estuaire-seudre.fr/wp-content/uploads/2026/09/Grilles-de-tarifs-2026-1.pdf",
+     "https://www.royanatlantique.fr/en/ports/ports-of-the-tremblade-channel-of-the-workshop-oyster-channel-of-the-new-road-and-basin-afloat-the-tremblade/"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-cm-port-de-marennes",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.1111,
+     45.8192
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Charente-Maritime",
+    "name": "Bassin à flot de Marennes – La Cayenne",
+    "local_name": "Port de Marennes",
+    "entity_level": "spot",
+    "type": "marina",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SO": "protected",
+     "O": "protected",
+     "NO": "protected"
+    },
+    "wind_protection_basis": "enclosed_basin",
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SO": "protected",
+     "O": "protected",
+     "NO": "protected"
+    },
+    "capacity_estimate": 148,
+    "services": {
+     "water": "confirmed",
+     "fuel": "unreliable",
+     "electricity": "confirmed",
+     "groceries": "confirmed",
+     "taverna": "",
+     "repair": "confirmed"
+    },
+    "hazards": [
+     "Power line at the lock: max air draft 19 m"
+    ],
+    "hazards_sources": [
+     "https://ports-estuaire-seudre.fr/marennes-bassin-a-flots"
+    ],
+    "rules": [
+     {
+      "text": "Chenal de La Cayenne : 240 appontements de plaisance, sans borne eau/électricité ; places visiteurs seulement au bassin à flot",
+      "url": "https://ports-estuaire-seudre.fr/marennes-la-cayenne"
+     }
+    ],
+    "contacts": {
+     "site": "https://ports-estuaire-seudre.fr/",
+     "telephone": "",
+     "email": "",
+     "vhf": "",
+     "url": "https://ports-estuaire-seudre.fr/marennes-bassin-a-flots"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "w177680385",
+    "sources": [
+     "https://ports-estuaire-seudre.fr/marennes-bassin-a-flots",
+     "https://ports-estuaire-seudre.fr/marennes-la-cayenne",
+     "https://ports-estuaire-seudre.fr/wp-content/uploads/2026/09/Grilles-de-tarifs-2026-1.pdf"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-cm-port-de-mornac-sur-seudre",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.0269,
+     45.7115
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Charente-Maritime",
+    "name": "Port de Mornac-sur-Seudre",
+    "local_name": "Port de Mornac-sur-Seudre",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "capacity_estimate": 44,
+    "services": {
+     "water": "confirmed",
+     "fuel": "none",
+     "electricity": "confirmed",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": ""
+    },
+    "hazards": [],
+    "hazards_sources": [],
+    "rules": [],
+    "contacts": {
+     "site": "https://ports-estuaire-seudre.fr/",
+     "telephone": "",
+     "email": "",
+     "vhf": "",
+     "url": "https://www.royanatlantique.fr/en/ports/port-of-mornac-sur-seudre-mornac-sur-seudre/"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "n2582178891",
+    "sources": [
+     "https://ports-estuaire-seudre.fr/mornac%e2%80%91sur%e2%80%91seudre-mornac",
+     "https://www.royanatlantique.fr/en/ports/port-of-mornac-sur-seudre-mornac-sur-seudre/"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-cm-port-de-la-palmyre",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.1839,
+     45.6843
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Charente-Maritime",
+    "name": "Port de Bonne Anse",
+    "local_name": "Port de La Palmyre",
+    "entity_level": "spot",
+    "type": "marina",
+    "capacity_estimate": 330,
+    "services": {
+     "water": "confirmed",
+     "fuel": "",
+     "electricity": "confirmed",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": ""
+    },
+    "hazards": [
+     "Shifting sandbanks in Bonne Anse bay; night or bad-weather arrival strongly discouraged",
+     "Gironde mouth: tidal streams 3–5 kn at big coefficients, breaking seas on the banks (La Mauvaise, Cordouan)"
+    ],
+    "hazards_sources": [
+     "https://www.port-royan.com/bonne-anse-port.html",
+     "https://www.port-royan.com/bonne-anse-infos-nautiques.html"
+    ],
+    "rules": [
+     {
+      "text": "Vitesse limitée à 3 nœuds dans le port",
+      "url": "https://www.port-royan.com/bonne-anse-port.html"
+     },
+     {
+      "text": "Bateaux de moins de 15 m et tirant d'eau maximal 1,50 m",
+      "url": "https://www.port-royan.com/bonne-anse-port.html"
+     }
+    ],
+    "contacts": {
+     "site": "https://www.port-royan.com/bonne-anse-port.html",
+     "telephone": "+33 5 46 22 44 31",
+     "email": "contact@port-la-palmyre.com",
+     "vhf": "9",
+     "url": "https://www.port-royan.com/bonne-anse-port.html"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "w136604647",
+    "sources": [
+     "https://www.port-royan.com/PDFs/stationnement-bateaux-TARIFS-2026-PORT-DE-BONNE-ANSE.pdf",
+     "https://www.port-royan.com/bonne-anse-infos-nautiques.html",
+     "https://www.port-royan.com/bonne-anse-port.html",
+     "https://www.port-royan.com/bonne-anse-services-port.html"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-cm-port-de-royan",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.0279,
+     45.62
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Charente-Maritime",
+    "name": "Port de Royan",
+    "local_name": "Port de Royan",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": {
+     "min": 2.3,
+     "max": null
+    },
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SO": "protected",
+     "O": "protected",
+     "NO": "protected"
+    },
+    "wind_protection_basis": "source",
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SO": "protected",
+     "O": "protected",
+     "NO": "protected"
+    },
+    "capacity_estimate": 1000,
+    "services": {
+     "water": "confirmed",
+     "fuel": "confirmed",
+     "electricity": "confirmed",
+     "groceries": "confirmed",
+     "taverna": "confirmed",
+     "repair": "confirmed"
+    },
+    "hazards": [
+     "Gironde mouth: strong tidal streams (3–5 kn at big coefficients), wind-against-tide chop, shifting sandbanks",
+     "Banc de la Mauvaise impassable in westerly swell; Cordouan plateau dries with sudden breakers"
+    ],
+    "hazards_sources": [
+     "https://www.port-royan.com/infos-nautiques.html",
+     "https://www.port-royan.com/infos-nautiques.html"
+    ],
+    "rules": [
+     {
+      "text": "Vitesse limitée à 3 nœuds dans le port",
+      "url": "https://www.port-royan.com/port-de-royan.html"
+     },
+     {
+      "text": "Acte de francisation et attestation d'assurance exigés à l'arrivée",
+      "url": "https://www.port-royan.com/port-de-royan.html"
+     }
+    ],
+    "contacts": {
+     "site": "https://www.port-royan.com/port-de-royan.html",
+     "telephone": "+33 5 46 38 72 22",
+     "email": "contact@port-royan.com",
+     "vhf": "9",
+     "url": "https://www.port-royan.com/port-de-royan.html"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "r2954160",
+    "sources": [
+     "https://www.port-royan.com/PDFs/tarifs-mouillages-Royan-2026.pdf",
+     "https://www.port-royan.com/bonne-anse-services-port.html",
+     "https://www.port-royan.com/infos-nautiques.html",
+     "https://www.port-royan.com/port-de-royan.html",
+     "https://www.port-royan.com/services-port-royan.html"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-cm-port-de-saint-georges-de-didonne",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.0066,
+     45.5987
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Charente-Maritime",
+    "name": "Port de Vallières",
+    "local_name": "Port de Saint-Georges-de-Didonne",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "capacity_estimate": 60,
+    "services": {
+     "water": "confirmed",
+     "fuel": "",
+     "electricity": "confirmed",
+     "groceries": "",
+     "taverna": "",
+     "repair": ""
+    },
+    "hazards": [],
+    "hazards_sources": [],
+    "rules": [],
+    "contacts": {
+     "site": "https://www.saintgeorgesdedidonne.fr/port-de-plaisance/",
+     "telephone": "+33 5 46 05 99 99",
+     "email": "",
+     "vhf": "",
+     "url": "https://www.royanatlantique.fr/en/ports/port-of-vallieres-saint-georges-de-didonne/"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "w374717309",
+    "sources": [
+     "https://www.royanatlantique.fr/en/ports/port-of-vallieres-saint-georges-de-didonne/",
+     "https://www.saintgeorgesdedidonne.fr/port-de-plaisance/"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-cm-port-de-meschers-sur-gironde",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.9453,
+     45.5546
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Charente-Maritime",
+    "name": "Port de Meschers-sur-Gironde",
+    "local_name": "Port de Meschers-sur-Gironde",
+    "entity_level": "spot",
+    "type": "marina",
+    "depth_range_m": {
+     "min": 2,
+     "max": null
+    },
+    "bottom_types": [
+     "mud"
+    ],
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SO": "protected",
+     "O": "protected",
+     "NO": "protected"
+    },
+    "wind_protection_basis": "enclosed_basin",
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SO": "protected",
+     "O": "protected",
+     "NO": "protected"
+    },
+    "capacity_estimate": 239,
+    "services": {
+     "water": "confirmed",
+     "fuel": "unreliable",
+     "electricity": "confirmed",
+     "groceries": "",
+     "taverna": "",
+     "repair": ""
+    },
+    "hazards": [
+     "Narrow channel (8 m); frequent groundings on mud right of the entrance; strong cross-currents at the unlit port-hand mark"
+    ],
+    "hazards_sources": [
+     "https://www.meschers.com/port-capitainerie/"
+    ],
+    "rules": [
+     {
+      "text": "Navires de moins de 10 m et tirant d'eau inférieur à 1,80 m",
+      "url": "https://www.meschers.com/port-capitainerie/"
+     }
+    ],
+    "contacts": {
+     "site": "https://www.meschers.com/port-capitainerie/",
+     "telephone": "+33 5 46 02 56 89",
+     "email": "capitainerie@meschers.fr",
+     "vhf": "",
+     "url": "https://www.meschers.com/port-capitainerie/"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "w374717290",
+    "sources": [
+     "https://www.meschers.com/port-capitainerie/"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-cm-port-de-talmont-sur-gironde",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.9059,
+     45.5355
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Charente-Maritime",
+    "name": "Port de Talmont-sur-Gironde",
+    "local_name": "Port de Talmont-sur-Gironde",
+    "entity_level": "spot",
+    "type": "town_quay",
+    "hazards": [],
+    "hazards_sources": [],
+    "rules": [],
+    "contacts": {
+     "site": "",
+     "telephone": "",
+     "email": "",
+     "vhf": "",
+     "url": "https://www.royanatlantique.fr/en/ports/port-of-talmont-sur-gironde-talmont-sur-gironde/"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "w499460816",
+    "sources": [
+     "https://www.royanatlantique.fr/en/ports/port-of-talmont-sur-gironde-talmont-sur-gironde/"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "fr-cm-port-de-mortagne-sur-gironde",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.796,
+     45.4758
+    ]
+   },
+   "properties": {
+    "basin": "atlantique",
+    "sub_basin": "loire_gironde",
+    "island": "Charente-Maritime",
+    "name": "Port de Mortagne-sur-Gironde",
+    "local_name": "Port de Mortagne-sur-Gironde",
+    "entity_level": "spot",
+    "type": "marina",
+    "wind_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SO": "protected",
+     "O": "protected",
+     "NO": "protected"
+    },
+    "wind_protection_basis": "enclosed_basin",
+    "swell_protection": {
+     "N": "protected",
+     "NE": "protected",
+     "E": "protected",
+     "SE": "protected",
+     "S": "protected",
+     "SO": "protected",
+     "O": "protected",
+     "NO": "protected"
+    },
+    "capacity_estimate": 150,
+    "services": {
+     "water": "confirmed",
+     "fuel": "",
+     "electricity": "confirmed",
+     "groceries": "",
+     "taverna": "",
+     "repair": ""
+    },
+    "hazards": [],
+    "hazards_sources": [],
+    "rules": [
+     {
+      "text": "Navire n'ayant pas signalé son arrivée : frais de dossier forfaitaires de 150 €",
+      "url": "https://www.mortagne-sur-gironde.fr/documents/d/mortagne-sur-gironde-1/tarifs2026-png?download=true"
+     }
+    ],
+    "contacts": {
+     "site": "https://www.mortagne-sur-gironde.fr/le-port",
+     "telephone": "+33 6 43 48 91 93",
+     "email": "capitainerie@mortagne-sur-gironde.fr",
+     "vhf": "",
+     "url": "https://www.mortagne-sur-gironde.fr/le-port"
+    },
+    "coordinate_precision": "verified_area",
+    "osm": "w108385423",
+    "sources": [
+     "https://www.mortagne-sur-gironde.fr/documents/d/mortagne-sur-gironde-1/tarifs2026-png?download=true",
+     "https://www.mortagne-sur-gironde.fr/le-port",
+     "https://www.royanatlantique.fr/en/ports/port-of-mortagne-sur-gironde-mortagne-sur-gironde/"
+    ]
+   }
+  }
+ ]
+}

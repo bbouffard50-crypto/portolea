@@ -2,6 +2,7 @@
 name = "portolea-admin"
 main = "worker.js"
 compatibility_date = "2025-06-01"
+compatibility_flags = ["nodejs_als"]  # AsyncLocalStorage : branche d'essai du robot, propre à chaque requête
 workers_dev = false      # seule adresse : admin.portolea.com, derrière Cloudflare Access
 preview_urls = false
 routes = [{ pattern = "admin.portolea.com", custom_domain = true }]

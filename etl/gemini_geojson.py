@@ -47,6 +47,29 @@ ZONES = {
     ("FR", "Presqu'île de Crozon"): ("Bretagne", "Bretagne", "", ""), ("FR", "Archipel des Glénan"): ("Bretagne", "Bretagne", "Archipel des Glénan", ""),
     ("FR", "Île de Groix"): ("Bretagne", "Bretagne", "", "Île de Groix"), ("FR", "Belle-Île-en-Mer"): ("Bretagne", "Bretagne", "", "Belle-Île-en-Mer"),
     ("FR", "Golfe du Morbihan"): ("Bretagne", "Bretagne", "", ""),
+    ("FR", "Morbihan"): ("Bretagne", "Bretagne", "", ""), ("FR", "Île de Batz"): ("Bretagne", "Bretagne", "", "Île de Batz"),
+    ("FR", "Ouessant"): ("Bretagne", "Bretagne", "", "Ouessant"), ("FR", "Molène"): ("Bretagne", "Bretagne", "Archipel de Molène", "Molène"),
+    ("FR", "Île de Sein"): ("Bretagne", "Bretagne", "", "Île de Sein"), ("FR", "Houat"): ("Bretagne", "Bretagne", "", "Houat"),
+    ("FR", "Hoëdic"): ("Bretagne", "Bretagne", "", "Hoëdic"), ("FR", "Île-aux-Moines"): ("Bretagne", "Bretagne", "", "Île-aux-Moines"),
+    ("FR", "Île d'Arz"): ("Bretagne", "Bretagne", "", "Île-d'Arz"),
+    ("FR", "Loire-Atlantique nord"): ("Pays de la Loire", "Pays de la Loire", "", ""),  # rive nord de la Loire (recherche bretagne.geojson)
+    # Recherche du 18/12 (data/raw/atlantique/recherche/loire-charente.geojson) : de la Loire à la Gironde
+    ("FR", "Loire-Atlantique"): ("Pays de la Loire", "Pays de la Loire", "", ""), ("FR", "Vendée"): ("Pays de la Loire", "Pays de la Loire", "", ""),
+    ("FR", "Île de Noirmoutier"): ("Pays de la Loire", "Pays de la Loire", "", "Île de Noirmoutier"),
+    ("FR", "Île d'Yeu"): ("Pays de la Loire", "Pays de la Loire", "", "Île d'Yeu"),
+    ("FR", "Charente-Maritime"): ("Nouvelle-Aquitaine", "Nouvelle-Aquitaine", "", ""),
+    ("FR", "Île de Ré"): ("Nouvelle-Aquitaine", "Nouvelle-Aquitaine", "", "Île de Ré"),
+    ("FR", "Île d'Aix"): ("Nouvelle-Aquitaine", "Nouvelle-Aquitaine", "", "Île d'Aix"),
+    ("FR", "Île d'Oléron"): ("Nouvelle-Aquitaine", "Nouvelle-Aquitaine", "", "Île d'Oléron"),
+    # Manche, de Dunkerque à Chausey (recherche du 18/12, data/raw/atlantique/recherche/manche-normandie.geojson)
+    ("FR", "Nord"): ("Hauts-de-France", "Hauts-de-France", "", ""), ("FR", "Pas-de-Calais"): ("Hauts-de-France", "Hauts-de-France", "", ""),
+    ("FR", "Somme"): ("Hauts-de-France", "Hauts-de-France", "", ""), ("FR", "Seine-Maritime"): ("Normandie", "Normandie", "", ""),
+    ("FR", "Calvados"): ("Normandie", "Normandie", "", ""), ("FR", "Manche"): ("Normandie", "Normandie", "", ""),
+    ("FR", "Îles Chausey"): ("Normandie", "Normandie", "Îles Chausey", ""),
+    # Gironde → Pays basque (recherche du 18/12, data/raw/atlantique/recherche/gironde-basque.geojson)
+    ("FR", "Gironde"): ("Nouvelle-Aquitaine", "Nouvelle-Aquitaine", "", ""),
+    ("FR", "Bassin d'Arcachon"): ("Nouvelle-Aquitaine", "Nouvelle-Aquitaine", "", ""), ("FR", "Landes"): ("Nouvelle-Aquitaine", "Nouvelle-Aquitaine", "", ""),
+    ("FR", "Pyrénées-Atlantiques"): ("Nouvelle-Aquitaine", "Nouvelle-Aquitaine", "", ""),
     ("GB", "Devon"): ("Angleterre", "Devon", "", ""), ("GB", "Cornwall"): ("Angleterre", "Cornouailles", "", ""),
     ("GB", "Hampshire"): ("Angleterre", "Hampshire", "", ""), ("GB", "Île de Wight"): ("Angleterre", "", "", "Île de Wight"),
     ("IE", "Cork"): ("Irlande", "Comté de Cork", "", ""), ("IE", "Dublin"): ("Irlande", "Comté de Dublin", "", ""),
@@ -282,7 +305,10 @@ def convertir(features, b):
         p = x["properties"]
         pays = pays_de(x)
         lon, lat = x["geometry"]["coordinates"]
-        if bassin.du_lieu(pays, lat, lon) != b["cle"]:  # un pays à cheval sur deux bassins : la position tranche
+        # Un pays à cheval sur deux bassins : la position tranche, sauf si le lieu nomme lui-même un bassin de son pays (fichiers de
+        # recherche : la côte atlantique au sud de 46,5° N tombe dans le cadre de la Méditerranée ; les fichiers Gemini n'en nomment aucun)
+        nomme = p.get("basin") if p.get("basin") in bassin.par_pays().get(pays, []) else None
+        if (nomme or bassin.du_lieu(pays, lat, lon)) != b["cle"]:
             continue
         cle = (pays, p.get("island") or "")
         if cle not in ZONES:

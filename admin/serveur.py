@@ -50,6 +50,7 @@ import proposition  # noqa: E402
 import page_lieu  # noqa: E402
 import services_port  # noqa: E402
 import services_ports  # noqa: E402
+import sources_lieu  # noqa: E402
 import sources as collectes  # noqa: E402  (sources() plus bas : zones et lieux des sources)
 import publications  # noqa: E402
 import campagnes  # noqa: E402
@@ -323,6 +324,13 @@ def enregistrer_bref(entree):
     if cle_connue(cle)["type"] == "port_marina":
         return {"relus": attributs_ports.enregistrer({cle: valeurs})}
     return {"relus": attributs_mouillages.enregistrer({cle: valeurs})}
+
+
+def agir_source(entree):
+    """Ajouter, retirer, ne plus suivre une adresse source d'une fiche ou d'une zone (sources_lieu.py)."""
+    zones, lieux = imp.load()
+    return sources_lieu.agir(entree, {z["ext_key"]: {**z, "nom": donnees.nom_zone(z)} for z in zones},
+                             {x["ext_key"]: x for x in lieux})
 
 
 def cle_connue(cle):
@@ -959,6 +967,8 @@ class Admin(http.server.BaseHTTPRequestHandler):
                 return self.repondre(503, {"erreur": str(err)})
         if url.path == "/api/sources":  # vue « Sources » : collectes, derniers passages, pages touchées, planification
             return self.repondre(200, collectes.mesurer(donnees.charger()))
+        if url.path == "/api/sources-lieu":  # sources d'une fiche : la sienne, puis celles de ses zones et de son pays
+            return self.repondre(200, {"sources": sources_lieu.lire(parse_qs(url.query).get("cle", []))})
         if url.path == "/api/publications":  # vue « Publications » : ce poste, dev, prod, constructions en cours (D095)
             return self.repondre(200, publications.mesurer(SITE, "force" in parse_qs(url.query)))
         if url.path == "/api/sorties":  # vue « Clics » (D119) : l'espace KV SORTIES n'est lu que par l'admin en ligne
@@ -1011,7 +1021,7 @@ class Admin(http.server.BaseHTTPRequestHandler):
                    "/api/services": lambda e: enregistrer_services(cle_connue(e.get("k"))["ext_key"], e.get("services") or {}) or {},
                    "/api/bref": enregistrer_bref,
                    "/api/moderation": decider_moderation, "/api/ecart": arbitrer, "/api/membre": membres.agir,
-                   "/api/photo-fiche": photo_vers_fiche,
+                   "/api/photo-fiche": photo_vers_fiche, "/api/source-lieu": agir_source,
                    "/api/reporter": proposition.reporter, "/api/completer": proposition.completer,
                    "/api/promouvoir": publications.promouvoir}
         action = actions.get(urlsplit(self.path).path)

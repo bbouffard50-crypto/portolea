@@ -280,6 +280,23 @@ export async function listerMembres(env, maintenant = Date.now()) {
   };
 }
 
+/** Le compte de test « recette » (docs/RECETTE.md, recette/connexion.py, réglage compte_recette de 021 : la clé de service ne lit
+ * pas reglages). Le robot de l'admin (worker.js, ROBOT_RECETTE) ne décide que sur lui : ses avis, photos, suggestions et
+ * signalements, et son compte. Sinon RangeError, rien n'est écrit. */
+export const RECETTE = "bbouffard50+recette@gmail.com";
+export async function duCompteRecette(env, chemin, e) {
+  let membre = String(e.id || "");
+  if (chemin === "/api/moderation") {
+    const id = Number.parseInt(e.id, 10);
+    const [ligne] = TABLES[e.genre] && Number.isFinite(id) ? (await appeler(env, `/rest/v1/${TABLES[e.genre]}?select=membre_id&id=eq.${id}`)) || [] : [];
+    membre = (ligne && ligne.membre_id) || "";
+  }
+  const u = /^[0-9a-f-]{36}$/.test(membre) ? await appeler(env, `/auth/v1/admin/users/${membre}`) : null;
+  if (!u || String(u.email || "").toLowerCase() !== RECETTE) {
+    throw new RangeError("Robot : seulement les contenus et le compte de test « recette ».");
+  }
+}
+
 /** {id, action : bloquer | debloquer | supprimer, confirmation?} → {id, action} (= membres.agir()). */
 export async function agirMembre(env, e) {
   const id = String(e.id || ""), action = e.action;
