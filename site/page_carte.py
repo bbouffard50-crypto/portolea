@@ -1,7 +1,7 @@
 """Page « Carte » (D060, lot B ; D101 ; D109) : /fr/carte/, la carte du monde.
 
 Une barre fine (H1, une phrase), puis la carte MapLibre sur toute la hauteur de l'écran (carte-zones.js) : le globe et la Terre
-photographiée par la NASA (assets/carte/terre.pmtiles, etl/terre.py ; D135 : relief et fonds marins, plus de nuages), les bassins nommés ; en zoomant, le fond
+photographiée par la NASA (assets/carte/terre.pmtiles, etl/terre.py ; D136 : relief et fonds marins, plus de nuages), les bassins nommés ; en zoomant, le fond
 mondial (monde.pmtiles, etl/fond_carte.py monde), puis le fond de chaque bassin et ses zones, pays de loin et îles de près ; un
 clic ou un toucher sur un nom ouvre sa page. Un bassin autre que le courant garde son adresse (/fr/<bassin>/carte/) : la même
 carte, ouverte sur lui. Sous la carte, pour les robots et le clavier, l'annuaire des régions de tous les bassins

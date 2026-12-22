@@ -1,4 +1,4 @@
-/* Portolea — la carte du monde (/fr/carte/, D060 lot B, D109, D134) : le globe, la Terre photographiée par la NASA (relief et fonds
+/* Portolea — la carte du monde (/fr/carte/, D060 lot B, D109, D136) : le globe, la Terre photographiée par la NASA (relief et fonds
    marins, sur le ciel étoilé de la page), les bassins nommés avec leur nombre d'escales, une lente rotation jusqu'au premier geste ;
    en zoomant, la carte vectorielle du monde puis le fond de chaque bassin et ses zones, pays de loin et îles de près.
    Le survol allume un nom, un clic ou un toucher ouvre la page de la zone. Les mouillages et les ports de l'index de recherche

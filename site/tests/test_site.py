@@ -1157,7 +1157,7 @@ class Carte(unittest.TestCase):
         self.assertIn('<h1 class="m-titre">Carte des mouillages et des ports</h1>', page)
         self.assertIn("<title>Carte des mouillages et des ports | Portolea</title>", page)
         self.assertIn('<div class="m-plan" data-fond="/assets/carte/monde.pmtiles" data-terre="/assets/carte/terre.pmtiles" '
-                      'data-polices="/assets/carte/polices/" role="region"', page)  # le globe, sans cadre (D135 : plus de nuages)
+                      'data-polices="/assets/carte/polices/" role="region"', page)  # le globe, sans cadre (D136 : plus de nuages)
         publies = donnees.bassins_publies(D)
         self.assertGreaterEqual(len(publies), 2)
         for b in publies:  # chaque bassin publié : son fond et ses zones, lus par carte-zones.js
@@ -1171,7 +1171,7 @@ class Carte(unittest.TestCase):
                       'srcset="/assets/carte/globe-ordi-960.webp"><img class="m-plan__globe" src="/assets/carte/globe-640.webp"', page)
         for image in ("globe-640", "globe-960", "globe-ordi-960"):
             self.assertIn(f"assets/carte/{image}.webp", build.binaires())
-        self.assertIn("assets/carte/etoiles.svg", build.binaires())  # D135 : le ciel étoilé derrière le globe, fond CSS de .m-plan
+        self.assertIn("assets/carte/etoiles.svg", build.binaires())  # D136 : le ciel étoilé derrière le globe, fond CSS de .m-plan
         # Les escales de l'index sur la carte : deux filtres (un repère de chaque genre en légende) et les images des repères.
         self.assertIn('<div class="m-filtres" role="group" aria-label="Montrer sur la carte">', page)
         for t, c in (("mouillage", "ancre"), ("port", "port")):

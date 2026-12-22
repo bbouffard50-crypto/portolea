@@ -4,7 +4,7 @@ Usage : .venv/bin/python etl/terre.py
   Télécharge deux images équirectangulaires de Wikimedia Commons (les serveurs de la NASA coupent la connexion aux robots),
   les projette en Web Mercator et les découpe en tuiles WebP de 256 px, écrites en PMTiles dans site/assets/carte/ :
     terre.pmtiles   la Terre vue de l'espace, relief et fonds marins (Blue Marble Next Generation + topographie + bathymétrie,
-                    NASA, domaine public, 3 600 px sur Commons), zooms 0 à 4 (1,5 Mo) ; plus de nuages (D135)
+                    NASA, domaine public, 3 600 px sur Commons), zooms 0 à 4 (1,5 Mo) ; plus de nuages (D136)
     globe-640.webp, globe-960.webp, globe-ordi-960.webp  la première vue du globe, image fixe montrée avant MapLibre (recette B7)
     etoiles.svg     le ciel étoilé derrière le globe (fond CSS de .m-plan)
   --affiche : refait seulement ces images (et le ciel) à partir de terre.pmtiles.
