@@ -321,5 +321,7 @@ def index_recherche(d, publiees=(), zones_carte=None, extras=None):
             item["a"] = [x.strip() for x in lieu["autres_noms"].split(";") if x.strip()]
         if lieu["lat"] is not None:
             item["la"], item["lo"] = round(lieu["lat"], 5), round(lieu["lon"], 5)
+            if lieu["type"] in reperes.PAR_DEFAUT:
+                item["r"] = reperes.cle(lieu)  # repère de carte (D112) : la carte du monde pose les escales de l'index
         items.append(item)
     return items

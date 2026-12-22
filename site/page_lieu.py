@@ -913,7 +913,14 @@ def etoffee(fiche, lieu, zone_nom):
     r = _ETOFFEES["index"].get(lieu["ext_key"])
     if lieu.get("description") or not r or r.get("relu", "").strip() == "non" or not r.get("texte", "").strip():
         return None
-    return r if r["source"] == textes_uniques.empreinte(texte_publie(fiche, lieu, zone_nom)) else None
+    return r if a_jour(r, fiche, lieu, zone_nom) else None
+
+
+def a_jour(r, fiche, lieu, zone_nom):
+    """Une ligne étoffée vaut tant que le texte qu'elle remplace n'a pas changé (empreinte `source`). Sans passage de guide,
+    ce texte n'est que le résumé automatique (« Un quai de Madère. ») : un autre nom de zone ou de repère ne le contredit pas,
+    la ligne reste valable (22/12 : 322 lignes perdues pour « port » devenu « quai »)."""
+    return not fiche.get("guide") or r["source"] == textes_uniques.empreinte(texte_publie(fiche, lieu, zone_nom))
 
 
 def zone_qui_a(d, lieu, cle):
