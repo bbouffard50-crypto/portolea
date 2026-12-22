@@ -428,7 +428,7 @@ class Accueil(unittest.TestCase):
                                 ("assets/site.js", 13),  # D102 : le noyau (textes, client Supabase, modale)
                                 ("assets/lieu.js", 18),  # D088 : + invitation à créer un compte ≈ 1,9 Ko (17,1 Ko)  # + lecteur vidéo en fenêtre ≈ 0,9 Ko
                                 ("assets/carte.js", 7),  # 27/11 : + lecture du fond par plages d'octets ≈ 0,9 Ko (6,4 Ko)
-                                ("assets/zone.js", 6)):
+                                ("assets/zone.js", 7)):  # 19/12 : îles détourées sur la carte d'un pays (Madère, Açores) ≈ 0,9 Ko (6,2 Ko)
             self.assertLess(len(FICHIERS[chemin].encode("utf-8")) / 1024, maximum, chemin)
         self.assertLess(len(gzip.compress(FICHE.encode("utf-8"))) / 1024, 34)  # D114 + D115 : bassins au menu, repère marina voisin (33,1 Ko)  # D099 : + module « Faire sa clearance ici » (32,7 Ko)  # 27/11 : + agenda daté et date de mise à jour (31,1 Ko)  # D060 lot B : lien « Carte des Antilles » au menu et au pied (30,0 Ko)
         self.assertLess(len(gzip.compress(PAGE.encode("utf-8"))) / 1024, 23)  # 19/12 : côte atlantique française (22,5) ; D060 : accueil court, sans carte ni guide ; 17/12 : vivier des mieux notés du monde (20,5)

@@ -52,6 +52,14 @@
     carte.on('style.load', function () {
       var calcule = getComputedStyle(figure);
       var c = function (nom) { return calcule.getPropertyValue('--' + nom).trim(); };
+      // Vue d'un pays entier : Madère ou les Açores n'y font que quelques pixels, les repères semblaient en pleine mer.
+      // Un liseré couleur terre, bordé d'un trait clair, grossit les îles tant que la carte est dézoomée ; il s'efface au zoom 8.
+      var etiquette = carte.getStyle().layers.find(function (l) { return l.type === 'symbol'; });
+      var lisere = ['interpolate', ['linear'], ['zoom'], 3, 14, 6, 8, 8, 0];
+      carte.addLayer({ id: 'iles-bord', type: 'line', source: 'protomaps', 'source-layer': 'earth', maxzoom: 8,
+        paint: { 'line-color': c('trait-fort'), 'line-width': 1.5, 'line-gap-width': lisere } }, etiquette && etiquette.id);
+      carte.addLayer({ id: 'iles', type: 'line', source: 'protomaps', 'source-layer': 'earth', maxzoom: 8,
+        paint: { 'line-color': c('sable'), 'line-width': lisere } }, etiquette && etiquette.id);
       var attente = cles.length;
       function pret() {
         if (--attente > 0 || carte.getSource('escales')) return;
@@ -59,7 +67,7 @@
         // Vue large : les repères seuls ; à partir du zoom 10, leur nom dessous quand il a la place.
         carte.addLayer({ id: 'escales', type: 'symbol', source: 'escales', layout: {
           'icon-image': ['step', ['zoom'], ['concat', ['get', 't'], '-s'], 9.5, ['get', 't']],
-          'icon-size': ['interpolate', ['linear'], ['zoom'], 7, 0.7, 12, 1, 15, 1.2],
+          'icon-size': ['interpolate', ['linear'], ['zoom'], 4, 0.35, 7, 0.7, 12, 1, 15, 1.2],
           'icon-allow-overlap': true, 'icon-ignore-placement': true, 'symbol-sort-key': ['get', 'p'],
           'text-field': ['step', ['zoom'], '', 10, ['get', 'n']], 'text-font': ['Noto Sans Medium'], 'text-size': 12,
           'text-offset': [0, 1.2], 'text-anchor': 'top', 'text-optional': true, 'text-max-width': 9 },
