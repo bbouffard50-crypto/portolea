@@ -1007,7 +1007,8 @@ svg.n-repere--liste { width: 22px; height: 22px; flex: none; vertical-align: mid
 .m-barre { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--espace-3); padding-block: var(--espace-2); }
 .n-scope .m-titre { font: 650 22px/32px var(--font-display); letter-spacing: -0.01em; }
 .m-phrase { font-size: 15px; line-height: 22px; color: var(--encre-douce); }
-.m-plan { position: relative; flex: 1; border-top: 1px solid var(--trait); background: #000; }  /* l'espace autour du globe, de jour comme de nuit */
+/* L'espace autour du globe, de jour comme de nuit : un ciel étoilé (etl/terre.py) sur un dégradé sombre ; la toile de la carte est transparente hors du globe. */
+.m-plan { position: relative; flex: 1; border-top: 1px solid var(--trait); background: url(/assets/carte/etoiles.svg) center / cover no-repeat, radial-gradient(ellipse at 50% 42%, #10283a 0%, #071521 48%, #02070c 100%); }
 .m-plan__bassins { display: none; }  /* lus par carte-zones.js ; les mêmes bassins sont dans l'annuaire */
 .maplibregl-ctrl-geolocate .maplibregl-ctrl-icon { --icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v3M12 19v3M2 12h3M19 12h3'/%3E%3C/svg%3E"); }
 .maplibregl-ctrl-geolocate-waiting .maplibregl-ctrl-icon { animation: m-localiser 1s linear infinite alternate; }
@@ -1024,7 +1025,11 @@ svg.n-repere--liste { width: 22px; height: 22px; flex: none; vertical-align: mid
 }
 @media (scripting: none) { .m-plan { height: 96px; } }
 .m-plan__vue { position: absolute; inset: 0; }
-.m-plan__attente { position: absolute; top: 50%; left: 50%; max-width: calc(100% - 32px); padding: 8px 14px; border-radius: var(--rayon-pilule); background: var(--surface); box-shadow: var(--ombre-1); font-size: 14px; line-height: 20px; color: var(--encre-douce); text-align: center; transform: translate(-50%, -50%); }
+.m-plan__attente { position: absolute; top: 50%; left: 50%; z-index: 2; display: grid; gap: 6px; width: 260px; max-width: calc(100% - 32px); padding: 14px 18px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: var(--rayon-m); background: rgba(6, 19, 29, 0.74); backdrop-filter: blur(6px); box-shadow: var(--ombre-1); font-size: 14px; line-height: 20px; color: #e9f1f5; text-align: left; transform: translate(-50%, -50%); }
+.m-attente__texte { font-weight: 600; font-size: 15px; }
+.m-attente__etape { min-height: 18px; font-size: 13px; line-height: 18px; color: #a5bac6; }
+.m-attente__barre { display: block; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.16); overflow: hidden; }
+.m-attente__jauge { display: block; width: 0; height: 100%; border-radius: 2px; background: #62c3e3; transition: width 0.5s ease; }
 .m-plan--prete > .m-plan__attente, .s-page:not(.js) .m-plan > .m-plan__attente { display: none; }
 .m-plan__globe { position: absolute; top: 50%; left: 50%; width: 277px; max-width: none; height: auto; transform: translate(-50%, -50%); pointer-events: none; transition: opacity 0.4s, visibility 0s 0.4s; }  /* image fixe du globe, puis MapLibre (recette B7) */
 .m-plan--prete .m-plan__globe { opacity: 0; visibility: hidden; }
@@ -1032,6 +1037,19 @@ svg.n-repere--liste { width: 22px; height: 22px; flex: none; vertical-align: mid
 .m-plan:not(.m-plan--charge) > .m-plan__affiche ~ .m-plan__attente, .m-plan--charge > .m-plan__geste, .s-page:not(.js) .m-plan__geste { display: none; }
 @media (min-width: 900px) { .m-plan__globe { width: 591px; } .m-plan__geste { display: none; } }
 @media (scripting: none) { .m-plan__affiche { display: none; } }
+/* Teintes de la carte du monde (carte-zones.js) : une eau et une terre plus franches que sur les fiches, un trait de côte. */
+.m-plan { --m-eau: #c3dde9; --m-terre: #f2e9cf; --m-cote: #6a93a8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .m-plan { --m-eau: #0e2b3a; --m-terre: #37464f; --m-cote: #8fb1c2; } }
+[data-theme="dark"] .m-plan { --m-eau: #0e2b3a; --m-terre: #37464f; --m-cote: #8fb1c2; }
+.m-filtres { position: absolute; top: 10px; left: 10px; z-index: 1; display: none; flex-wrap: wrap; gap: 6px; max-width: calc(100% - 110px); }
+.m-plan--prete .m-filtres { display: flex; }
+.n-scope .m-filtre { min-height: 36px; padding: 0 12px 0 6px; border-color: transparent; box-shadow: var(--ombre-1); }
+.n-scope .m-filtre .n-repere__svg { width: 22px; height: 22px; }
+.n-scope .m-filtre[aria-pressed="true"] { border-color: var(--large); }
+.n-scope .m-filtre[aria-pressed="false"] { color: var(--encre-douce); }
+.n-scope .m-filtre[aria-pressed="false"] .n-repere__svg { opacity: 0.45; }
+.l-repere__ou { font-size: 13px; line-height: 18px; color: var(--encre-douce); }
+.l-repere__note { font-weight: 600; }
 .m-annuaire .s-section__tete { max-width: none; }
 .m-annuaire .s-section__chapo { max-width: var(--mesure); }
 

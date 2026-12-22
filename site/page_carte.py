@@ -1,7 +1,7 @@
 """Page « Carte » (D060, lot B ; D101 ; D109) : /fr/carte/, la carte du monde.
 
 Une barre fine (H1, une phrase), puis la carte MapLibre sur toute la hauteur de l'écran (carte-zones.js) : le globe et la Terre
-photographiée par la NASA (assets/carte/terre.pmtiles, nuages.pmtiles, etl/terre.py), les bassins nommés ; en zoomant, le fond
+photographiée par la NASA (assets/carte/terre.pmtiles, etl/terre.py ; D136 : relief et fonds marins, plus de nuages), les bassins nommés ; en zoomant, le fond
 mondial (monde.pmtiles, etl/fond_carte.py monde), puis le fond de chaque bassin et ses zones, pays de loin et îles de près ; un
 clic ou un toucher sur un nom ouvre sa page. Un bassin autre que le courant garde son adresse (/fr/<bassin>/carte/) : la même
 carte, ouverte sur lui. Sous la carte, pour les robots et le clavier, l'annuaire des régions de tous les bassins
@@ -12,6 +12,7 @@ import json
 
 import donnees
 import page_zone
+import reperes
 from composants import SITE_URL, e, json_ld, noeuds_site
 from page_accueil import bloc_regions
 
@@ -91,6 +92,19 @@ def zones(d):
     return o
 
 
+def filtres():
+    """Mouillages et ports, à montrer ou cacher (carte-zones.js) ; un repère de chaque genre en guise de légende."""
+    return ('<div class="m-filtres" role="group" aria-label="Montrer sur la carte">'
+            + "".join(f'<button class="n-filtre m-filtre" type="button" data-filtre="{t}" aria-pressed="true">{reperes.svg(c, 22)}{nom}</button>'
+                      for t, c, nom in (("mouillage", "ancre", "Mouillages"), ("port", "port", "Ports")))
+            + "</div>")
+
+
+def icones():
+    """Les repères de carte (D112), images des escales posées par carte-zones.js : tous les genres, l'index en a de chaque."""
+    return json.dumps(reperes.images(), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
 # La première vue du globe en image fixe (etl/terre.py), à la place du globe de MapLibre et à sa taille (carte-zones.js l'ajuste
 # à la hauteur de la carte) : rien à attendre pour la voir. Sur un petit écran, MapLibre ne se charge qu'au premier geste (recette B7 :
 # Lighthouse mobile 70, le calcul de la bibliothèque) ; sur ordinateur, tout de suite, et l'image s'efface quand le globe est dessiné.
@@ -119,10 +133,12 @@ def construire(d, vues=None):
         '<p class="m-phrase">Le globe, puis le détail&nbsp;: zoomez sur un bassin, un pays, une île&nbsp;; un clic sur un nom ouvre sa page.</p>',
         "</div>",
         f'<div class="m-plan" data-fond="/assets/carte/monde.pmtiles" data-terre="/assets/carte/terre.pmtiles" '
-        f'data-nuages="/assets/carte/nuages.pmtiles" data-polices="/assets/carte/polices/"{cadre} '
+        f'data-polices="/assets/carte/polices/"{cadre} '
         f'role="region" aria-label="{titre_} : le globe, puis les pays et les îles ; un clic sur un nom ouvre la page de la destination">',
         '<div class="m-plan__vue"></div>', *([AFFICHE] if globe else []),
+        filtres(),
         f'<ul class="m-plan__bassins">{"".join(lien_bassin(x) for x in bassins)}</ul>',
+        f'<script type="application/json" data-icones>{icones()}</script>',
         '<p class="m-plan__attente" aria-hidden="true">Chargement de la carte…</p>',
         '<noscript><p class="m-plan__attente">La carte a besoin de JavaScript. Les destinations sont listées ci-dessous.</p></noscript>',
         "</div>", "</div>",
