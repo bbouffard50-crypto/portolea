@@ -6097,6 +6097,26 @@
   }
  ],
  "mediterranee-guides/espagne-mediterraneenne/Valence": [],
+ "mediterranee-guides/osm-al/Porti i Sarandës": [
+  {
+   "chaine": "Dazzling SannaSayana",
+   "date": "2026-11-21",
+   "duree": 20,
+   "format": "short",
+   "id": "zs6DrasE8Ms",
+   "langue": "en",
+   "titre": "Saranda Beach 🏖️ crystal clear Blue water #travel #albania #sarandaBeach #sarande #ksamil #travel"
+  },
+  {
+   "chaine": "Reborn Abroad",
+   "date": "2026-10-05",
+   "duree": 25,
+   "format": "short",
+   "id": "6n6OaACjrd4",
+   "langue": "en",
+   "titre": "Saranda Albania 🇦🇱 #saranda #sarandë #ksmil #vlore #albania #expat #consulting"
+  }
+ ],
  "mediterranee-guides/osm-es/Port Olímpic": [
   {
    "chaine": "There And-Back",
@@ -6417,6 +6437,7 @@
    "titre": "Into the Mystic - Ep. #56 - Man O War Cay"
   }
  ],
+ "osm/n2147951720": [],
  "osm/n2184482246": [],
  "osm/n2287910827": [
   {
@@ -6591,6 +6612,7 @@
   }
  ],
  "osm/n3447269396": [],
+ "osm/n3500087393": [],
  "osm/n355216885": [],
  "osm/n3766966878": [
   {
@@ -6623,6 +6645,17 @@
    "id": "OsiSCiZRAtQ",
    "langue": "es",
    "titre": "Pesca en la  BAHÍA  de  MATANZA CUBA  🇨🇺 .BASE SUPER  TANQUERO ."
+  }
+ ],
+ "osm/n4509681294": [
+  {
+   "chaine": "Now Go See It",
+   "date": "2026-04-16",
+   "duree": 584,
+   "format": "video",
+   "id": "7xnsxkvXxQg",
+   "langue": "en",
+   "titre": "Things To Do in Aruba From a Cruise Ship | Oranjestad on Your Own"
   }
  ],
  "osm/n4595645711": [
@@ -6720,8 +6753,13 @@
   }
  ],
  "osm/n776042247": [],
+ "osm/n821820182": [],
  "osm/n821820418": [],
+ "osm/n823359745": [],
+ "osm/n823738205": [],
+ "osm/n823743587": [],
  "osm/n823750387": [],
+ "osm/n824994306": [],
  "osm/n8922857152": [
   {
    "chaine": "AlexandraMartinTV",
@@ -6811,6 +6849,28 @@
    "titre": "Fisherman's Village | Virgin Voyages Cruise Stop"
   }
  ],
+ "osm/w198597067": [
+  {
+   "chaine": "RoutesAndReefs",
+   "date": "2026-08-30",
+   "duree": 77,
+   "format": "video",
+   "id": "8g9ic0fD_Ec",
+   "langue": "en",
+   "titre": "Elbow Cay Lighthouse tour: hand-cranked kerosene beacon, 101 steps"
+  }
+ ],
+ "osm/w198597091": [
+  {
+   "chaine": "Jacked Up Fishing",
+   "date": "2026-07-27",
+   "duree": 760,
+   "format": "video",
+   "id": "iBMuaoE29Cw",
+   "langue": "en",
+   "titre": "COST OF GOING TO THE BAHAMAS IN 2026!  220 Mile Trip All The Way To Hopetown Elbow Cay Bahamas"
+  }
+ ],
  "osm/w198597383": [
   {
    "chaine": "Chris Frambes",
@@ -6822,6 +6882,7 @@
    "titre": "Sea Spray Resort & Marina - Elbow Cay, Bahamas"
   }
  ],
+ "osm/w198922418": [],
  "osm/w198944754": [
   {
    "chaine": "Kerry Sullivan Real Estate",
@@ -6858,6 +6919,7 @@
    "titre": "Ocean Reef Marina Dock | Key Largo Yachting | Drone And Photo"
   }
  ],
+ "osm/w387226789": [],
  "osm/w396013568": [],
  "osm/w435578463": [
   {
@@ -7225,6 +7287,35 @@
    "titre": "FREMANTLE Walkthrough: Where Old Meets New - Western Australia"
   }
  ],
+ "pacifique-guides/australie/Fremantle (Success Harbour)": [
+  {
+   "chaine": "The Faded Coast",
+   "date": "2026-11-02",
+   "duree": 2155,
+   "format": "video",
+   "id": "QxOk06oExoA",
+   "langue": "en",
+   "titre": "The Rise and Fall of Australia's Port City: Fremantle"
+  },
+  {
+   "chaine": "KookFishing",
+   "date": "2026-02-22",
+   "duree": 1151,
+   "format": "video",
+   "id": "nc_0VBmprYY",
+   "langue": "en",
+   "titre": "North Mole Bonito CRAZINESS!! - Fremantle Western Australia Fishing"
+  },
+  {
+   "chaine": "Kami Creative",
+   "date": "2025-08-15",
+   "duree": 180,
+   "format": "video",
+   "id": "_mxKAkTgOv4",
+   "langue": "en",
+   "titre": "FREMANTLE PERTH | MARKETS, HARBOUR & FOOD 🇦🇺 [4K]"
+  }
+ ],
  "pacifique-guides/australie/Hamilton Island": [
   {
    "chaine": "Forgotten Australia",
@@ -7300,6 +7391,7 @@
   }
  ],
  "pacifique-guides/osm-au/Bluewater Marina": [],
+ "pacifique-guides/osm-au/Empire Marina Bobbin Head": [],
  "pacifique-guides/osm-au/Fisherman's Wharf Marina": [],
  "pacifique-guides/osm-au/Hastings Marina": [],
  "pacifique-guides/osm-au/Hope Harbour Marina": [
