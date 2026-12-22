@@ -27,6 +27,7 @@ import i18n  # noqa: E402
 import attributs_mouillage  # noqa: E402
 import page_accueil  # noqa: E402
 import page_lieu  # noqa: E402
+import reperes as reperes_carte  # noqa: E402  (un helper `reperes(page)` porte déjà ce nom plus bas)
 import page_zone  # noqa: E402
 import passages  # noqa: E402
 import services_port  # noqa: E402
@@ -423,7 +424,7 @@ class Accueil(unittest.TestCase):
         # La fiche porte les repères de sa carte, icônes comprises : une fois compressée, elle reste légère.
         for chemin, maximum in (("fr/index.html", 92),  # 19/12 : côte atlantique française (90,7 Ko)
                                 ("fr/grenade/carriacou/tyrrel-bay/index.html", 155),  # D114 + D115 : cinq bassins au menu du téléphone et au pied, repère marina voisin (154,2 Ko)  # D099 : + module « Faire sa clearance ici » ≈ 4,5 Ko (151,5 Ko)  # D092 : vidéos en <bdi>, libellé du lien par aria-labelledby ≈ +60 o par vidéo (147,0 Ko)  # 28/11 : + prochaines éditions datées par la veille D073 (145,2 Ko)  # 27/11 : + agenda daté (Event) et date de mise à jour ≈ 1 Ko (143,9 Ko)  # 26/11 : + sélecteur de langue et menus ≈ 0,7 Ko (142,7 Ko ; 30,5 Ko compressée, sous 31)  # D060 lot B : + « Carte des Antilles » au menu du téléphone et au pied ≈ 0,4 Ko  # D060 : + menu du téléphone dans l'en-tête (7 icônes) ≈ 3 Ko  # D042 : + panneau d’avis et de suggestion ≈ 9,5 Ko (fiche à 123,3 Ko avant)
-                                ("assets/site.css", 111),  # recette 16/12 : signalement (D121) et image du globe sur téléphone (B7) ≈ 1,1 Ko (110,3 Ko)  # D109 : carte du monde, bouton « Me localiser » et point de position ≈ 1,4 Ko (109,2 Ko)  # D099 : + module « Faire sa clearance ici » ≈ 2,9 Ko (107,2 Ko)  # D088 : + invitation à créer un compte ≈ 1,3 Ko (104,3 Ko)  # 03/12 : en-tête du téléphone sur une ligne et hauteurs de la carte dès le premier affichage (103,03 Ko)  # 26/11 : + illustration du fondateur en héros de l’accueil (100,7 Ko), héros plein cadre (102,0 Ko)  # D045 : + liste classée ≈ 1 Ko, + lecteur vidéo en fenêtre ≈ 1,6 Ko, + qui sommes-nous en modules pleine largeur ≈ 2,9 Ko ; D060 : accueil en cartes-photo, menu du téléphone, pages guide ≈ +5 Ko (≈ 1 Ko compressé) ; D060 lot B : + carte des Antilles ≈ 1,5 Ko
+                                ("assets/site.css", 114),  # D136 : carte du monde (jauge, filtres, fond étoilé) ≈ 2,5 Ko (112,8 Ko)  # recette 16/12 : signalement (D121) et image du globe sur téléphone (B7) ≈ 1,1 Ko (110,3 Ko)  # D109 : carte du monde, bouton « Me localiser » et point de position ≈ 1,4 Ko (109,2 Ko)  # D099 : + module « Faire sa clearance ici » ≈ 2,9 Ko (107,2 Ko)  # D088 : + invitation à créer un compte ≈ 1,3 Ko (104,3 Ko)  # 03/12 : en-tête du téléphone sur une ligne et hauteurs de la carte dès le premier affichage (103,03 Ko)  # 26/11 : + illustration du fondateur en héros de l’accueil (100,7 Ko), héros plein cadre (102,0 Ko)  # D045 : + liste classée ≈ 1 Ko, + lecteur vidéo en fenêtre ≈ 1,6 Ko, + qui sommes-nous en modules pleine largeur ≈ 2,9 Ko ; D060 : accueil en cartes-photo, menu du téléphone, pages guide ≈ +5 Ko (≈ 1 Ko compressé) ; D060 lot B : + carte des Antilles ≈ 1,5 Ko
                                 ("assets/accueil.js", 4),  # D060 : plus que la recherche
                                 ("assets/site.js", 14),  # D135 : + enregistrement du service worker ≈ 0,4 Ko (13,2 Ko)  # D102 : le noyau (textes, client Supabase, modale)
                                 ("assets/lieu.js", 18),  # D088 : + invitation à créer un compte ≈ 1,9 Ko (17,1 Ko)  # + lecteur vidéo en fenêtre ≈ 0,9 Ko
@@ -1124,20 +1125,30 @@ class Carte(unittest.TestCase):
         self.assertIn('<h1 class="m-titre">Carte des mouillages et des ports</h1>', page)
         self.assertIn("<title>Carte des mouillages et des ports | Portolea</title>", page)
         self.assertIn('<div class="m-plan" data-fond="/assets/carte/monde.pmtiles" data-terre="/assets/carte/terre.pmtiles" '
-                      'data-nuages="/assets/carte/nuages.pmtiles" data-polices="/assets/carte/polices/" role="region"', page)  # le globe, sans cadre
+                      'data-polices="/assets/carte/polices/" role="region"', page)  # le globe, sans cadre (D136 : plus de nuages)
         publies = donnees.bassins_publies(D)
         self.assertGreaterEqual(len(publies), 2)
         for b in publies:  # chaque bassin publié : son fond et ses zones, lus par carte-zones.js
             self.assertRegex(page, rf'data-bassin="{b["cle"]}" data-fond="/assets/carte/{b["fond"]}\.pmtiles" '
                                    rf'data-zones="/assets/zones(-{b["cle"]})?\.json\?v=[0-9a-f]{{8}}"')
             self.assertIn(f"assets/carte/{b['fond']}.pmtiles", build.binaires())
-        for fond in ("monde", "terre", "nuages"):
+        for fond in ("monde", "terre"):
             self.assertIn(f"assets/carte/{fond}.pmtiles", build.binaires())
         # Recette B7 : le globe en image fixe d'abord (LCP), MapLibre au premier geste sur téléphone ; une image par écran.
         self.assertIn('<div class="m-plan__vue"></div>\n<picture class="m-plan__affiche"><source media="(min-width: 900px)" '
                       'srcset="/assets/carte/globe-ordi-960.webp"><img class="m-plan__globe" src="/assets/carte/globe-640.webp"', page)
         for image in ("globe-640", "globe-960", "globe-ordi-960"):
             self.assertIn(f"assets/carte/{image}.webp", build.binaires())
+        self.assertIn("assets/carte/etoiles.svg", build.binaires())  # D136 : le ciel étoilé derrière le globe, fond CSS de .m-plan
+        # Les escales de l'index sur la carte : deux filtres (un repère de chaque genre en légende) et les images des repères.
+        self.assertIn('<div class="m-filtres" role="group" aria-label="Montrer sur la carte">', page)
+        for t, c in (("mouillage", "ancre"), ("port", "port")):
+            self.assertIn(f'<button class="n-filtre m-filtre" type="button" data-filtre="{t}" aria-pressed="true">'
+                          f'<svg class="n-repere__svg" width="22" height="22" viewBox="0 0 64 64" aria-hidden="true" focusable="false">'
+                          f'<use href="/assets/reperes.svg#{c}-s"/></svg>', page)
+        icones = json.loads(re.search(r'<script type="application/json" data-icones>(.*?)</script>', page, re.S).group(1))
+        self.assertEqual(set(icones), {f"{c}{v}" for c in reperes_carte.CLES for v in ("", "-s")})
+        self.assertTrue(all(i.startswith('<svg xmlns="http://www.w3.org/2000/svg"') for i in icones.values()))
         for script in ("carte.js", "carte-zones.js"):
             self.assertRegex(page, rf'<script src="/assets/{re.escape(script)}\?v=[0-9a-f]{{8}}" defer></script>')
         regions = sum(len(donnees.destinations(donnees.vue(D, b))) for b in publies)
@@ -1480,6 +1491,11 @@ class Recherche(unittest.TestCase):
         zones = [i["u"] for i in index if i["t"] == "zone"]
         self.assertEqual(len(zones), len(set(zones)))
         self.assertTrue(any("la" in i for i in index))
+        escales = [i for i in index if i["t"] in ("mouillage", "port") and "la" in i]
+        self.assertGreaterEqual(len(escales), 500)
+        for i in escales:  # la carte du monde pose chaque escale avec son repère (D112) ; sa famille suit les attributs,
+            self.assertIn(i["r"], reperes_carte.CLES)  # pas le type (D115 : un port « sur bouées », un mouillage « à quai »)
+        self.assertFalse(any("r" in i for i in index if i["t"] in ("zone", "chantier", "repere")))
 
     def test_mini_fiche_des_zones(self):
         # La carte de l'accueil montre, au survol d'une zone : drapeau, pavillon, mouillages, ports, monnaie, langues.
