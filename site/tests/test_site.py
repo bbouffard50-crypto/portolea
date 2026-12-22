@@ -27,6 +27,7 @@ import i18n  # noqa: E402
 import attributs_mouillage  # noqa: E402
 import page_accueil  # noqa: E402
 import page_lieu  # noqa: E402
+import reperes as reperes_carte  # noqa: E402  (un helper `reperes(page)` porte déjà ce nom plus bas)
 import page_zone  # noqa: E402
 import passages  # noqa: E402
 import services_port  # noqa: E402
@@ -1124,20 +1125,30 @@ class Carte(unittest.TestCase):
         self.assertIn('<h1 class="m-titre">Carte des mouillages et des ports</h1>', page)
         self.assertIn("<title>Carte des mouillages et des ports | Portolea</title>", page)
         self.assertIn('<div class="m-plan" data-fond="/assets/carte/monde.pmtiles" data-terre="/assets/carte/terre.pmtiles" '
-                      'data-nuages="/assets/carte/nuages.pmtiles" data-polices="/assets/carte/polices/" role="region"', page)  # le globe, sans cadre
+                      'data-polices="/assets/carte/polices/" role="region"', page)  # le globe, sans cadre (D136 : plus de nuages)
         publies = donnees.bassins_publies(D)
         self.assertGreaterEqual(len(publies), 2)
         for b in publies:  # chaque bassin publié : son fond et ses zones, lus par carte-zones.js
             self.assertRegex(page, rf'data-bassin="{b["cle"]}" data-fond="/assets/carte/{b["fond"]}\.pmtiles" '
                                    rf'data-zones="/assets/zones(-{b["cle"]})?\.json\?v=[0-9a-f]{{8}}"')
             self.assertIn(f"assets/carte/{b['fond']}.pmtiles", build.binaires())
-        for fond in ("monde", "terre", "nuages"):
+        for fond in ("monde", "terre"):
             self.assertIn(f"assets/carte/{fond}.pmtiles", build.binaires())
         # Recette B7 : le globe en image fixe d'abord (LCP), MapLibre au premier geste sur téléphone ; une image par écran.
         self.assertIn('<div class="m-plan__vue"></div>\n<picture class="m-plan__affiche"><source media="(min-width: 900px)" '
                       'srcset="/assets/carte/globe-ordi-960.webp"><img class="m-plan__globe" src="/assets/carte/globe-640.webp"', page)
         for image in ("globe-640", "globe-960", "globe-ordi-960"):
             self.assertIn(f"assets/carte/{image}.webp", build.binaires())
+        self.assertIn("assets/carte/etoiles.svg", build.binaires())  # D136 : le ciel étoilé derrière le globe, fond CSS de .m-plan
+        # Les escales de l'index sur la carte : deux filtres (un repère de chaque genre en légende) et les images des repères.
+        self.assertIn('<div class="m-filtres" role="group" aria-label="Montrer sur la carte">', page)
+        for t, c in (("mouillage", "ancre"), ("port", "port")):
+            self.assertIn(f'<button class="n-filtre m-filtre" type="button" data-filtre="{t}" aria-pressed="true">'
+                          f'<svg class="n-repere__svg" width="22" height="22" viewBox="0 0 64 64" aria-hidden="true" focusable="false">'
+                          f'<use href="/assets/reperes.svg#{c}-s"/></svg>', page)
+        icones = json.loads(re.search(r'<script type="application/json" data-icones>(.*?)</script>', page, re.S).group(1))
+        self.assertEqual(set(icones), {f"{c}{v}" for c in reperes_carte.CLES for v in ("", "-s")})
+        self.assertTrue(all(i.startswith('<svg xmlns="http://www.w3.org/2000/svg"') for i in icones.values()))
         for script in ("carte.js", "carte-zones.js"):
             self.assertRegex(page, rf'<script src="/assets/{re.escape(script)}\?v=[0-9a-f]{{8}}" defer></script>')
         regions = sum(len(donnees.destinations(donnees.vue(D, b))) for b in publies)
@@ -1480,6 +1491,11 @@ class Recherche(unittest.TestCase):
         zones = [i["u"] for i in index if i["t"] == "zone"]
         self.assertEqual(len(zones), len(set(zones)))
         self.assertTrue(any("la" in i for i in index))
+        escales = [i for i in index if i["t"] in ("mouillage", "port") and "la" in i]
+        self.assertGreaterEqual(len(escales), 500)
+        for i in escales:  # la carte du monde pose chaque escale avec son repère (D112) ; sa famille suit les attributs,
+            self.assertIn(i["r"], reperes_carte.CLES)  # pas le type (D115 : un port « sur bouées », un mouillage « à quai »)
+        self.assertFalse(any("r" in i for i in index if i["t"] in ("zone", "chantier", "repere")))
 
     def test_mini_fiche_des_zones(self):
         # La carte de l'accueil montre, au survol d'une zone : drapeau, pavillon, mouillages, ports, monnaie, langues.
