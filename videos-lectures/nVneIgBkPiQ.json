@@ -3,11 +3,36 @@
  "lieux": {
   "mediterranee-guides/albanie/Grama Bay": {
    "contradictions": [],
-   "date": "2026-12-21",
-   "modele": "haiku",
-   "propositions": [],
-   "raison": "Vidéo non lue : aucune étape du script Chrome n'a été exécutée.",
-   "verdict": "illisible"
+   "date": "2026-12-22",
+   "modele": "gemini-3.5-flash-lite",
+   "propositions": [
+    {
+     "champ": "eau",
+     "confiance": "haute",
+     "justification": "L'eau transparente et claire est visible tout au long de la video dans la baignade.",
+     "seconde": 5,
+     "url": "https://www.youtube.com/watch?v=nVneIgBkPiQ&t=5s",
+     "valeur": "cristalline"
+    },
+    {
+     "champ": "plage",
+     "confiance": "haute",
+     "justification": "La plage de galets blancs est clairement visible et frequentée par des estivants.",
+     "seconde": 110,
+     "url": "https://www.youtube.com/watch?v=nVneIgBkPiQ&t=110s",
+     "valeur": "belle"
+    },
+    {
+     "champ": "paysage",
+     "confiance": "haute",
+     "justification": "La baie est entourée de falaises rocheuses et de collines verdoyantes.",
+     "seconde": 210,
+     "url": "https://www.youtube.com/watch?v=nVneIgBkPiQ&t=210s",
+     "valeur": "exceptionnel"
+    }
+   ],
+   "raison": "La video presente des vues aeriennes et des details sur Grama Bay en Albanie.",
+   "verdict": "ce_lieu"
   }
  }
 }
