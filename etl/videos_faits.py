@@ -109,13 +109,16 @@ def appeler(cle, video, doss, modele=MODELE):
     corps = {"contents": [{"role": "user", "parts": [{"file_data": {"file_uri": video["url"]}}, {"text": texte}]}],
              "generationConfig": {"responseMimeType": "application/json", "responseSchema": SCHEMA, "temperature": 0,
                                   "maxOutputTokens": 2048}}
-    res = subprocess.run(["curl", "-sS", "-m", "300", "-H", "Content-Type: application/json", "-H", f"x-goog-api-key: {cle}",
-                          "-w", "\n%{http_code}", "--data-binary", "@-", veille_gemini.URL.format(modele)],
-                         input=json.dumps(corps, ensure_ascii=False), capture_output=True, text=True)
-    corps_rep, _, code = res.stdout.rpartition("\n")
-    if code.strip() != "200":
-        raise RuntimeError(f"HTTP {code.strip() or 'réseau'}")
-    return json.loads(json.loads(corps_rep)["candidates"][0]["content"]["parts"][0]["text"])
+    for essai in (1, 2):
+        res = subprocess.run(["curl", "-sS", "-m", "300", "-H", "Content-Type: application/json", "-H", f"x-goog-api-key: {cle}",
+                              "-w", "\n%{http_code}", "--data-binary", "@-", veille_gemini.URL.format(modele)],
+                             input=json.dumps(corps, ensure_ascii=False), capture_output=True, text=True)
+        corps_rep, _, code = res.stdout.rpartition("\n")
+        if code.strip() == "200":
+            return json.loads(json.loads(corps_rep)["candidates"][0]["content"]["parts"][0]["text"])
+        if essai == 1 and code.strip() in ("500", "503"):  # Gemini surchargé (fréquent sur les vidéos) : un second essai après une pause
+            time.sleep(PAUSE_S * 6)
+    raise RuntimeError(f"HTTP {code.strip() or 'réseau'}")
 
 
 def reponse_de(video, rep):
