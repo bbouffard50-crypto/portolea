@@ -211,7 +211,7 @@ def a_rediger(d, bassin=None, nom=None):
     """Les fiches courtes sans texte étoffé à jour, le bassin courant (Antilles) d'abord."""
     faites = lire()
     res = [(l, f, p) for l, f, p in fiches(d) if len(p) < SEUIL
-           and not (faites.get(l["ext_key"]) and faites[l["ext_key"]]["source"] == tu.empreinte(p))
+           and not (faites.get(l["ext_key"]) and page_lieu.a_jour(faites[l["ext_key"]], f, l, d["par_cle"][l["zone_key"]]["nom"]))
            and (not bassin or donnees.bassin_du_lieu(d, l) == bassin) and (not nom or nom.lower() in l["nom"].lower())]
     return sorted(res, key=lambda x: donnees.bassin_du_lieu(d, x[0]) != donnees.B["cle"])
 

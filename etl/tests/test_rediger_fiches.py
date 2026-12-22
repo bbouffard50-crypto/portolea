@@ -69,9 +69,11 @@ class Ecriture(unittest.TestCase):
                 self.assertIn("<strong>1745</strong>", page_lieu.bloc_histoire(r, None))
                 self.assertIsNone(page_lieu.etoffee(fiche, {**lieu, "description": "Texte du fondateur."}, zone))
             with mock.patch.object(page_lieu, "TEXTES_FICHES", sortie), mock.patch.dict(page_lieu._ETOFFEES, clear=True):
-                ligne["source"] = "autre"  # le texte publié a changé depuis : la ligne est caduque
+                ligne["source"] = "autre"  # le texte publié a changé depuis
                 page_lieu._ETOFFEES["index"] = {lieu["ext_key"]: ligne}
-                self.assertIsNone(page_lieu.etoffee(fiche, lieu, zone))
+                self.assertIsNotNone(page_lieu.etoffee(fiche, lieu, zone))  # sans passage de guide : un résumé automatique, la ligne reste
+                with mock.patch.object(page_lieu, "texte_publie", lambda *a: "Le passage des guides, modifié."):
+                    self.assertIsNone(page_lieu.etoffee({**fiche, "guide": {"colonnes": []}}, lieu, zone))  # caduque
 
 
 class Renvois(unittest.TestCase):
