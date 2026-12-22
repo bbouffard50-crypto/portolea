@@ -592,25 +592,28 @@ def bascule(texte, lg, versions, publiees=None):
 def racine(site, publiees):
     """La page x-default à la racine : choix de langue, en anglais, vers les accueils publiés."""
     langues = [lg for lg in LANGUES if f"/{lg}/" in publiees]
-    b = bassin.courant()
-    guide, etendue = f"nautical guide {b['complement']['en']['de']}", b["etendue"]["en"]  # la page racine est en anglais
-    return "\n".join([
+    return "\n".join([  # la page racine est en anglais ; le site est mondial (D114), pas un seul bassin
         "<!doctype html>", '<html lang="en">', "<head>", '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
-        f"<title>Portolea — {guide}</title>",
-        f'<meta name="description" content="Anchorages, ports and marinas {etendue}: seabed, shelter, rules and '
-        'services ashore. Choose your language.">',
+        "<title>Portolea — cruising guide: anchorages, ports and marinas</title>",
+        '<meta name="description" content="Free worldwide cruising guide: anchorages, ports and marinas, with the seabed, '
+        'the shelter, the rules and the services ashore. Choose your language.">',
         f'<link rel="canonical" href="{site}/">',
         *(f'<link rel="alternate" hreflang="{lg}" href="{site}/{lg}/">' for lg in langues),
         f'<link rel="alternate" hreflang="x-default" href="{site}/">',
+        '<link rel="manifest" href="/assets/marque/manifest.webmanifest">',  # D135 : l'adresse racine est déclarable aux annuaires PWA
         '<link rel="stylesheet" href="/assets/site.css">', "</head>", "<body>",
         '<div class="n-scope s-page"><main id="contenu"><div class="s-contenu"><section class="s-section">',
         '<h1 class="t-h1">Portolea</h1>',
-        f'<p class="t-lead">{guide[:1].upper()}{guide[1:]}, {etendue}: anchorages, ports and marinas, with the '
+        '<p class="t-lead">A free cruising guide written by sailors, worldwide: anchorages, ports and marinas, with the '
         "seabed, the shelter, the rules and the services ashore.</p>",
         '<h2 class="t-h2">Choose your language</h2>', '<ul class="s-pied__liens">',
         *(f'  <li><a href="/{lg}/" lang="{lg}" hreflang="{lg}">{NOMS[lg]}</a></li>' for lg in langues),
-        "</ul>", "</section></div></main></div>", "</body>", "</html>", ""])
+        "</ul>", "</section></div></main></div>",
+        # D135 : le service worker, sans site.js (13 Ko pour un choix de langue) ; script en ligne haché par build.securite()
+        "<script>if ('serviceWorker' in navigator) addEventListener('load', function () { "
+        "navigator.serviceWorker.register('/sw.js').catch(function () {}); });</script>",
+        "</body>", "</html>", ""])
 
 
 def chemin_de(fichier_html):
