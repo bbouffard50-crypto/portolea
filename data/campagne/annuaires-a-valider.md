@@ -40,7 +40,12 @@ Aucun compte n'a été créé ; l'état des soumissions est au §0 et dans la co
 ## 3. Ce que je soumets seul après ton oui (pas de compte)
 Launching Next, StartupStash, Horaire-marée (formulaire), Zeilen / Varen / Watersport Startpagina (formulaire de contact), Zeilersforum.nl (formulaire de l'association).
 
-## 4. En attente d'une modification du site (ton oui, puis un petit lot)
+## 4. Prérequis techniques en production le 22/12 (D135) : 4 fiches validées le soir (« Oui, les 4 »)
+Service worker, manifest (description EN, captures) et `taginfo.json` sont sur portolea.com. Les 4 fiches sont sur la page de validation (`annuaires-a-valider.html`, régénérée : seules ces 4 ont une case). Les annuaires PWA reçoivent `https://portolea.com/en/` : la racine est une page de choix de langue sans manifest ni script, et leurs vérificateurs lisent le HTML de l'URL déclarée.
+
+Fait le 22/12 soir : PWA Directory (formulaire envoyé, n° 1 414 de la file gratuite, ~30 jours, réponse à benoit@portolea.com), Taginfo Projects (PR taginfo/taginfo-projects#321), awesome-pwa (PR hemanth/awesome-pwa#789). PWAStore : le robot ne vérifie que l'origine portolea.com et échoue sur le manifest absent de la racine ; à relancer quand la nouvelle racine (session Site, commit b4814f5) est en production.
+
+Ancien tableau des prérequis :
 | Annuaire | Prérequis |
 |---|---|
 | PWA Directory, awesome-pwa | un service worker (le site n'en a pas) |
