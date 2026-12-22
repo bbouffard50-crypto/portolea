@@ -5,6 +5,7 @@ Usage : python3 etl/rediger_iles.py                 toutes les zones sans texte 
         python3 etl/rediger_iles.py --limite 5        s'arrêter après 5 zones interrogées
         python3 etl/rediger_iles.py --essai           affiche le dossier de la première zone sans rien appeler
         python3 etl/rediger_iles.py --modele haiku    modèle (défaut : sonnet ; haiku inventait trop, relecture du 26/11)
+        python3 etl/rediger_iles.py --histoire        ajoute seulement frise et fêtes aux pages qui ont un texte sans frise (D131)
         python3 etl/rediger_iles.py --refaire         récrit aussi les textes déjà rédigés par l'agent (D059), jamais les autres
 
 Pour chaque zone : un dossier (nom, niveau, pays, zone parente, escales publiées et ce que les guides en disent) est soumis à
@@ -39,7 +40,7 @@ import page_zone  # noqa: E402
 import textes_uniques as tu  # noqa: E402
 from completer_ia import CACHE, DELAI, PAUSE, lire_reponse, trouver_cli  # noqa: E402
 
-NIVEAUX = ("ile", "archipel", "region", "pays")  # pages de zone complètes : les pays des nouveaux bassins aussi
+NIVEAUX = ("ile", "archipel", "region", "pays")  # D131 : les pays des nouveaux bassins aussi
 TYPES = {"mouillage": "mouillage", "port_marina": "port ou marina", "plongee": "plongée"}  # sinon : point d’intérêt
 GUIDE_MAX, ESCALES_MAX, TOURS = 6000, 40, 24
 LONGUEURS = {"paragraphe": 900, "titre": 60, "arriver": 400, "date": 40, "fait": 220, "evenement": 240, "nom": 80}
@@ -369,6 +370,95 @@ def run(nom=None, limite=None, essai=False, modele="sonnet", appel=None, refaire
     return ecrites
 
 
+# ---- Histoire seule (D131) : pages qui ont leur texte mais pas de frise ----
+
+SCHEMA_HISTOIRE = {"type": "object", "additionalProperties": False, "required": ["histoire", "evenements"],
+                   "properties": {k: SCHEMA["properties"][k] for k in ("histoire", "evenements", "sources", "remarque")}}
+CONSIGNE_HISTOIRE = ("\n\nCette page a déjà son texte, ci-dessous : ne le réécris pas. Rédige seulement les champs histoire (2 à 5 "
+                     "paires, faits établis du lieu, de ses premiers habitants à aujourd'hui) et evenements (0 à 3 fêtes ou régates "
+                     "annuelles sûres), avec les mêmes règles ; une liste vide si rien n'est établi.\nTexte de la page :\n")
+
+
+def sans_histoire(d, nom=None):
+    """[(zone, lieux)] des zones dont la page a un texte (de n'importe qui) mais pas de frise d'histoire."""
+    return [(z, ici) for z, ici in zones(d, nom, tous=True)
+            if fichier(d, z).exists() and "histoire" not in json.loads(fichier(d, z).read_text(encoding="utf-8"))]
+
+
+def defauts_histoire(c, sources):
+    """Les défauts de la seule frise et des fêtes (defauts() sur une page minimale, filtrés)."""
+    page = {"nom_article": "x", "description": ["x", "x"], "arriver": [["x", "x"]], "histoire": c.get("histoire", []),
+            "evenements": c.get("evenements", [])}
+    return [x for x in defauts(page, sources) if x.startswith(("histoire", "evenements"))]
+
+
+def completer_histoire(nom=None, limite=None, modele="sonnet", appel=None):
+    d = donnees.charger()
+    passages = fiche_auto.passages()
+    cli = trouver_cli() if appel is None else "test"
+    cwd = tempfile.mkdtemp(prefix="portolea-iles-")
+    cibles = sans_histoire(d, nom)
+    ecrites, interroges = 0, 0
+    for i, (z, escales) in enumerate(cibles, 1):
+        f = fichier(d, z)
+        page = json.loads(f.read_text(encoding="utf-8"))
+        doss = dossier(d, z, escales, passages)
+        texte = ("Dossier de la zone :\n" + json.dumps(doss, ensure_ascii=False) + CONSIGNE_HISTOIRE
+                 + json.dumps({k: v for k, v in page.items() if not k.startswith("_")}, ensure_ascii=False))
+        sources = sources_guide(doss)
+        cache = CACHE / f"zone-histoire-{f.stem}.json"
+        h = empreinte([doss, page.get("description")], modele)
+        reponse = None
+        if cache.exists():
+            j = json.loads(cache.read_text(encoding="utf-8"))
+            if j.get("empreinte") == h and j.get("verifie"):
+                reponse = j["reponse"]
+        if reponse is None:
+            if limite is not None and interroges >= limite:
+                break
+            interroges += 1
+            try:
+                reponse = appeler(cli, texte, modele, cwd, schema=SCHEMA_HISTOIRE) if appel is None else appel(texte)
+                if (err := defauts_histoire(reponse, sources)):
+                    reponse = appeler(cli, a_corriger(texte, reponse, err), modele, cwd, schema=SCHEMA_HISTOIRE) if appel is None else appel(texte)
+                faux = []
+                if not defauts_histoire(reponse, sources) and (reponse.get("histoire") or reponse.get("evenements")):
+                    t = a_verifier(reponse, doss)
+                    faux = erreurs_de_fait(appeler(cli, t, modele, cwd, VERIFICATEUR, SCHEMA_VERIF) if appel is None else appel(t))
+                    if faux:
+                        reponse = appeler(cli, a_corriger(texte, reponse, faux), modele, cwd, schema=SCHEMA_HISTOIRE) if appel is None else appel(texte)
+                        t = a_verifier(reponse, doss)
+                        faux = erreurs_de_fait(appeler(cli, t, modele, cwd, VERIFICATEUR, SCHEMA_VERIF) if appel is None else appel(t)) \
+                            if not defauts_histoire(reponse, sources) else []
+                reponse["_faux"] = faux
+            except Exception as e:  # noqa: BLE001
+                print(f"[{i}/{len(cibles)}] {z['nom']} : échec ({str(e)[:200]})")
+                continue
+            CACHE.mkdir(parents=True, exist_ok=True)
+            cache.write_text(json.dumps({"empreinte": h, "date": date.today().isoformat(), "modele": modele, "reponse": reponse,
+                                         "verifie": not reponse["_faux"] and not defauts_histoire(reponse, sources)},
+                                        ensure_ascii=False, indent=1), encoding="utf-8")
+            time.sleep(PAUSE if appel is None else 0)
+        err = defauts_histoire(reponse, sources) + reponse.get("_faux", [])
+        if err or not reponse.get("histoire"):
+            print(f"[{i}/{len(cibles)}] {z['nom']} : " + (f"refusé ({' ; '.join(err)[:300]})" if err else "aucun fait d'histoire établi"))
+            continue
+        brut = f.read_text(encoding="utf-8")
+        page = json.loads(brut)
+        if "histoire" in page:  # écrite entre-temps
+            continue
+        page["histoire"] = [[_typo(a), _typo(b)] for a, b in reponse["histoire"]]
+        if reponse.get("evenements") and not page.get("evenements"):
+            page["evenements"] = [{"mois": sorted(set(x["mois"])), "nom": _typo(x["nom"]), "texte": _typo(x["texte"])} for x in reponse["evenements"]]
+        page["_note"] = (page.get("_note", "") + f" Histoire ajoutée par l'agent (D131, {date.today().isoformat()}, {modele}), vérifiée par un second agent.").strip()
+        retrait = 2 if brut.startswith('{\n  "') else 1
+        f.write_text(json.dumps(page, ensure_ascii=False, indent=retrait) + "\n", encoding="utf-8")
+        ecrites += 1
+        print(f"[{i}/{len(cibles)}] {z['nom']} : {len(page['histoire'])} dates, {len(reponse.get('evenements', []))} fêtes")
+    print(f"\n{ecrites} frises ajoutées ({interroges} zones interrogées sur {len(cibles)})")
+    return ecrites
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(line_buffering=True)
     args = sys.argv[1:]
@@ -382,4 +472,7 @@ if __name__ == "__main__":
         return defaut
 
     zone_, limite_, modele_ = option("--zone"), option("--limite"), option("--modele", "sonnet")
+    if "--histoire" in args:
+        completer_histoire(zone_, int(limite_) if limite_ else None, modele_)
+        sys.exit()
     run(zone_, limite=int(limite_) if limite_ else None, essai="--essai" in args, modele=modele_, refaire="--refaire" in args)

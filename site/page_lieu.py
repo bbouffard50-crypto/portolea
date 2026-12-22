@@ -24,6 +24,7 @@ attributs_mouillage (guides < web < fiche rédigée < fondateur).
 import base64
 import csv
 import functools
+import html
 import json
 import math
 import os
@@ -889,6 +890,60 @@ def texte_unique(texte):
     return f'<div class="l-guide">{corps}</div>'
 
 
+# ---------- Textes étoffés (D131) : description trop courte récrite, histoire du lieu, renvois à l'île ----------
+
+TEXTES_FICHES = donnees.RACINE / "data/review/descriptions-fiches.csv"
+_ETOFFEES = {}
+
+
+def texte_publie(fiche, lieu, zone_nom):
+    """Le texte brut de la rubrique « Le mouillage / Le port » sans texte étoffé : ce que etl/rediger_fiches.py a récrit."""
+    corps = bloc_guide(fiche, zone_nom, lieu.get("description") or ("" if fiche.get("guide") else fiche["resume"]), entier=True)["mouillage"]
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", corps))).strip()
+
+
+def etoffee(fiche, lieu, zone_nom):
+    """La ligne de data/review/descriptions-fiches.csv du lieu, ou None : jamais sur une description du fondateur (admin),
+    ni refusée (relu = non), ni quand le texte qu'elle récrit a changé depuis (empreinte de `source`)."""
+    if "index" not in _ETOFFEES:
+        _ETOFFEES["index"] = {}
+        if TEXTES_FICHES.exists():
+            with TEXTES_FICHES.open(encoding="utf-8", newline="") as f:
+                _ETOFFEES["index"] = {r["lieu"]: r for r in csv.DictReader(f)}
+    r = _ETOFFEES["index"].get(lieu["ext_key"])
+    if lieu.get("description") or not r or r.get("relu", "").strip() == "non" or not r.get("texte", "").strip():
+        return None
+    return r if r["source"] == textes_uniques.empreinte(texte_publie(fiche, lieu, zone_nom)) else None
+
+
+def zone_qui_a(d, lieu, cle):
+    """(nom, chemin) de la zone la plus proche du lieu (île, puis archipel…) dont la page a `cle` (histoire, evenements)."""
+    for z in reversed(ancetres(d, lieu["zone_key"])):
+        chemin = d["chemins"].get(z["ext_key"], "")
+        f = Path(__file__).resolve().parent / "contenu/zones" / (chemin.strip("/").split("/", 1)[-1].replace("/", "-") + ".json")
+        if chemin.count("/") > 2 and f.exists() and json.loads(f.read_text(encoding="utf-8")).get(cle):
+            return z["nom"], chemin
+    return None
+
+
+def bloc_histoire(r, ile):
+    """Les faits d'histoire du lieu lui-même ; sans eux, un renvoi à la frise de son île (demande du fondateur, 17/12)."""
+    faits = json.loads(r["histoire"]) if r and r.get("histoire") else []
+    if faits:
+        return ('<div class="l-guide"><h3 class="t-h3">Histoire</h3><ul class="l-puces">'
+                + "".join(f"<li><strong>{e(quand)}</strong> : {e(fait)}</li>" for quand, fait in faits) + "</ul></div>")
+    if ile:
+        return f'<p class="l-renvoi">L’histoire {e(fiche_auto.de(ile[0]))} se lit sur <a href="{ile[1]}#histoire">sa page</a>.</p>'
+    return ""
+
+
+def bloc_sans_agenda(ile):
+    """Aucun événement rattaché au lieu : ceux de son île, ou la mention qu'aucun n'est connu (demande du fondateur, 17/12)."""
+    if ile:
+        return f'<p class="l-renvoi">Les fêtes et régates {e(fiche_auto.de(ile[0]))} sont sur <a href="{ile[1]}#saison">sa page</a>.</p>'
+    return '<p class="l-renvoi">Aucune fête, régate ou festival annuel connu à proximité.</p>'
+
+
 def bloc_guide(fiche, zone, unique=None, entier=False):
     """Fiche automatique : le passage des guides réparti par thème (D018) et, replié, le texte de son secteur.
 
@@ -1723,6 +1778,8 @@ def construire(d, nom, fiche=None, apercu=True, classement_=None):
     faits_web = attributs_mouillage.web_rubriques().get(lieu["ext_key"], {}) if attributs is not None else {}
     questions = faq_mouillage(fiche, lieu, abrites, exposes, proches, zone_nom, rubriques) if attributs is not None else fiche["faq"]
     agenda = agenda_du_lieu(lieu["ext_key"])
+    etof = etoffee(fiche, lieu, zone["nom"])  # D131
+    histoire = bloc_histoire(etof, zone_qui_a(d, lieu, "histoire"))
 
     icones.ensure_files(icones_du_modele(modele) | {"shield", "navigation", "triangle-alert", "chevron-down", "radio",
                         "phone", "message-circle", "play", "chevron-right", "info", "copy", "bookmark", "share-2", "route",
@@ -1784,7 +1841,7 @@ def construire(d, nom, fiche=None, apercu=True, classement_=None):
     def rendre(apercu):
         figure = bloc_carte(fiche, lieu, points, vue, pointes, apercu, plan, regl, ais=relatif.strip("/").split("/", 1)[1] + ".json")
         # D029 : un seul texte, à gauche ; sans guide ni description, le résumé y passe (port compris depuis le 25/11)
-        guide = bloc_guide(fiche, zone["nom"], lieu.get("description") or ("" if fiche.get("guide") else fiche["resume"]), entier=True)
+        guide = bloc_guide(fiche, zone["nom"], lieu.get("description") or (etof or {}).get("texte") or ("" if fiche.get("guide") else fiche["resume"]), entier=True)
         a_voir = bloc_a_voir(d, lieu, fiche, dims, apercu)
         voisins_ = bloc_voisins(d, lieu, proches, classement_["notes"])
         aucun = "" if voisins_ else f"<p>Aucun autre mouillage ou port répertorié à moins de {RAYON} milles.</p>"
@@ -1810,10 +1867,10 @@ def construire(d, nom, fiche=None, apercu=True, classement_=None):
                              or (vide("Commerces, restaurants et transports à terre restent à décrire.") if attributs is not None or a_port is not None else "")),
             "voir": section("voir", f"Histoire, à voir, à faire{du_lieu}",
                             (bloc_activites_mouillage(fiche, attributs) if attributs is not None else bloc_activites(fiche.get("activites")))
-                            + ((a_voir and f'<ul class="l-voir">{a_voir}</ul>') + bloc_web(faits_web.get("voir"))
+                            + ((a_voir and f'<ul class="l-voir">{a_voir}</ul>') + bloc_web(faits_web.get("voir")) + histoire
                                or (vide("Histoire, culture et lieux à voir autour de la baie restent à décrire.") if attributs is not None else "")),
                             "Histoire, culture et activités autour de la baie. Distances à vol d’oiseau." if a_voir else ""),
-            "agenda": section("agenda", "Quand venir : régates, fêtes et festivals", bloc_agenda(lieu, agenda),
+            "agenda": section("agenda", "Quand venir : régates, fêtes et festivals", bloc_agenda(lieu, agenda) or bloc_sans_agenda(zone_qui_a(d, lieu, "evenements")),
                               "Ce qui se passe à terre ou sur l’eau autour de ce lieu, pour choisir la saison de l’escale." if agenda else ""),
             "affiliation": bloc_affiliation(choisies, zone["nom"], affiliation["mention"]),
             "proximite": section("proximite", "Mouillages et ports à proximité",
