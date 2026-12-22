@@ -1,4 +1,7 @@
 # État du projet
+- 22/12 Mise en production sur le « go » du fondateur (bourse aux équipiers : « stop », reste sur dev) : calendrier des événements D127 et D134
+  (664 événements hors Antilles, traductions reprises de deployer-dev) et 75 mouillages de Croatie et d'Occitanie, composés sur le tag prod ;
+  ports de Méditerranée française déjà en production (lot 4581501 identique sur prod). Fiches nouvelles en ligne seulement si elles passent D130.
 
 - 22/12 D136 Carte du monde (validée par le fondateur sur l'aperçu local, sur dev) : les mouillages et les ports de l'index sur le globe (grappes comptées, repères D112, bulle, deux filtres qui suivent le repère), côtes et îles marquées, teintes jour/nuit, noms de zones écartés des grappes ; globe refait (Blue Marble relief et fonds marins sans nuages, ciel étoilé, halo d'atmosphère, rotation lente jusqu'au premier geste, nombre d'escales par bassin) ; jauge de chargement par étapes ; l'image fixe B7 refaite depuis la nouvelle photo.
   Fichiers : `site/assets/carte-zones.js`, `site/page_carte.py`, `site/donnees.py` (clé `r` de l'index), `site/assets/site.css`, `etl/terre.py` (+ `terre.pmtiles` republié, `globe-*.webp`, `etoiles.svg` ; `nuages.pmtiles` abandonné), tests `Carte.test_page`, `Recherche.test_index`. Reste : traduire les libellés FR du script et des filtres (`etl/traduire.py`).

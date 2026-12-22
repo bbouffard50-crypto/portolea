@@ -389,7 +389,7 @@ class Accueil(unittest.TestCase):
         menu = re.search(r'<details class="s-menu">(.*?)</details>', entete, re.S).group(1)
         bassins = [donnees.bassin.chemin(b, "fr") for b in donnees.bassins_publies(D)]  # D114 : cinq bassins
         self.assertEqual(re.findall(r'href="([^"]+)"', menu), bassins + ["/fr/carte/", "/fr/itineraires/nouveau/", "/fr/preparer-sa-croisiere/",
-                                                                         "/fr/qui-sommes-nous/", "/fr/contact/", "/fr/compte/inscription/"])
+                                                                         "/fr/calendrier/", "/fr/qui-sommes-nous/", "/fr/contact/", "/fr/compte/inscription/"])  # D127
         liens = [h for h in re.findall(r'href="([^"]+)"', entete.split("<nav")[0]) if h != "/en/"]  # D043 : lien EN dès que l'accueil anglais est publié
         self.assertEqual(liens, ["/fr/"])
         self.assertIn('href="/fr/compte/connexion/">Se connecter</a>', entete)
