@@ -186,6 +186,30 @@ const essais = JSON.parse(process.argv[1]);
 
 
 @unittest.skipUnless(chrome(), "Chrome absent (variable CHROME)")
+class Racine(unittest.TestCase):
+    """La page racine (choix de langue, i18n.racine) : déclarable aux annuaires PWA, et mondiale comme le reste du site."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(RACINE / "etl"))
+        import i18n
+        cls.page = i18n.racine("https://portolea.example", {"/fr/", "/en/"})
+
+    def test_manifest_et_worker(self):
+        self.assertIn('<link rel="manifest" href="/assets/marque/manifest.webmanifest">', self.page)
+        scripts = re.findall(r"<script>(.*?)</script>", self.page, re.S)  # la même expression que build.securite() : haché dans la CSP
+        self.assertEqual(len(scripts), 1)
+        self.assertIn("navigator.serviceWorker.register('/sw.js')", scripts[0])
+        self.assertIn("'serviceWorker' in navigator", scripts[0])
+        self.assertNotIn("site.js", self.page)
+
+    def test_mondiale(self):
+        for mot in ("Caribbean", "Antilles", "Miami", "Venezuela"):
+            self.assertNotIn(mot, self.page)
+        self.assertIn("<title>Portolea — cruising guide: anchorages, ports and marinas</title>", self.page)
+        self.assertIn('hreflang="x-default" href="https://portolea.example/"', self.page)
+
+
 class ChromeSansEcran(unittest.TestCase):
     def test_enregistre_sans_erreur(self):
         """Une page qui charge site.js enregistre /sw.js ; le worker s'active (navigator.serviceWorker.ready) et sert
