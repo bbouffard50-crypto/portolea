@@ -69,8 +69,10 @@ Réponds :
   d'un autre endroit (autre île, autre pays, homonyme) ; « illisible » si tu n'as pas pu la lire. raison : une phrase courte.
 - propositions (seulement si le verdict est « ce_lieu ») : des champs de « manquants » que la vidéo renseigne explicitement, dit
   ou écrit (« on a mouillé par 5 m sur du sable », « la bouée coûte 30 EC$ »). Exactement une valeur permise (plusieurs séparées
-  par « ; » pour un champ « multi ») ; pour un champ texte, 120 caractères au plus, des faits. Rien de tes connaissances, rien de
-  ce que tu supposes des images : seulement ce que la vidéo dit ou écrit. seconde : le moment de la vidéo qui le dit.
+  par « ; » pour un champ « multi ») ; pour un champ texte, 120 caractères au plus, des faits. Rien de tes connaissances. Pour
+  les champs qui décrivent ce qui se voit (eau, plage, paysage, fréquentation), ce que la vidéo montre clairement compte aussi ;
+  pour tout le reste (profondeur, fond, abri, prix, services, règles…), seulement ce qui est dit ou écrit, jamais une supposition
+  d'après l'image. seconde : le moment de la vidéo qui le dit ou le montre.
   confiance : « haute » si c'est dit clairement par quelqu'un sur place, « moyenne » si c'est indirect, « faible » si c'est déduit.
 - contradictions : quand la vidéo dit clairement autre chose qu'une valeur de « connu » (champ de « connu », valeur que dit la
   vidéo, dans le format du champ si possible, seconde).
@@ -359,9 +361,10 @@ def run(lieu=None, limite=None, essai=False, relancer=False, modele=MODELE, appe
             time.sleep(PAUSE_S if appel is None else 0)
         reponse = recomposer(cle, [v["id"] for v in lues])
         props, c, hors = verifier(reponse, doss, lues, cibles_)
+        dates = {v["id"]: (lecture(cle, v["id"]) or {}).get("date") or aujourdhui for v in lues}  # une ligne garde la date de sa lecture
         traites[l["type"]].add(cle)
-        nouvelles[l["type"]] += [{"lieu": cle, "date": aujourdhui, **p} for p in props]
-        contras += [{"lieu": cle, "nom": doss["nom"], "date": aujourdhui, **x} for x in c]
+        nouvelles[l["type"]] += [{"lieu": cle, "date": dates.get(video_de(p["url"]), aujourdhui), **p} for p in props]
+        contras += [{"lieu": cle, "nom": doss["nom"], "date": dates.get(video_de(x["url"]), aujourdhui), **x} for x in c]
         titres = {v["id"]: v.get("titre", "") for v in lues}
         retirees += [{"lieu": cle, "nom": doss["nom"], "titre": titres[x["id"]], "date": aujourdhui, **x} for x in hors]
         compte.update(p["champ"] for p in props)
