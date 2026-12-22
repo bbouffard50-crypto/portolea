@@ -216,7 +216,7 @@ Historique complet des lots : `docs/STATUS-historique.md` (chercher par date ou 
   Zones encore vides : petites îles sans source officielle lisible (Hoëdic, Sein, Glénan, Graciosa, Flores, Sal, Boa Vista, Gavdos, Méganissi, Kerkennah, Cabrera,
   Capri…), atolls des Maldives (seule une page nationale sur l'Aïd), Fidji (fiji.travel bloque les robots), Marquises et Vava'u (confiance faible, à relire),
   Louisiades (organisateur disparu), Dar es Salaam, Tanga, Krabi, Komodo, Raja Ampat (escales à plus de 10 M de toute fête). Registre de veille : 656 sources (582 suivies).
-  Textes en français seul tant que `etl/traduire.py` n'a pas tourné (une autre session traduisait le 22/12).
+  Traductions EN/DE/ES/PL faites le 22/12 (≈4 400 blocs par langue, 77 refusés par le contrôle restent en français : `data/review/traductions-defauts.csv`).
 - 18-19/12 Pages de zone niveau Martinique (validées par le fondateur le 18/12, branche textes-zones-riches, non fusionnée) : `etl/rediger_zones.py` (Opus rédige, Sonnet vérifie, refus si fait faux) ; 232 zones hors Antilles, traduites EN/DE/ES/PL. Restent : Îles Loyauté et 9 zones refusées, Bretagne/Normandie/France et îles atlantiques (données pas encore sur main).
 - 18/12 D129 : le moteur d'itinéraire ne fait plus dormir dans un port de commerce fermé aux plaisanciers (nature `commerce` et visiteurs `non` : fondateur, sinon IA non écartée, sinon auto ; 19 lieux, dont Saint-Nazaire).
   `itineraire_donnees.ports_commerce` → drapeau `cm`, `refusNuit` dans `itineraire.js` ; test `test_pas_de_nuit_dans_un_port_de_commerce` (Basse-Terre refusé, Rivière-Sens accepté, Grand-Bourg gardé).
