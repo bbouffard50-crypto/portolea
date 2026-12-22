@@ -533,6 +533,9 @@ def evaluer(a, avis=None, genre="mouillage"):
             "confiance": "elevee" if part >= 0.75 else "moyenne" if part >= 0.5 else "estimee", "part_connue": round(part, 2),
             "plafond": plafond, "groupes": groupes, "criteres": crit, "nuit": nuit(a, notes) if mouillage else None, "usages": usages,
             "adapte": adapte, "deconseille": deconseille, "debutant": debutant, "nb_avis": len(avis),
+            # D137 : usage réel pour le classement : halte de jour déclarée (fondateur ou guide), amarrage jamais confirmé
+            "halte_jour": mouillage and a.get("nuit") == "jour",
+            "amarrage_incertain": mouillage and bool(a.get("amarrage")) and all(m.endswith("?") for m in str(a["amarrage"]).split(";")),
             "avis_officiel": {"niveau": officiel["niveau"], "libelle": officiel["libelle"]} if officiel else None}
 
 

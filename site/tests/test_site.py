@@ -717,7 +717,7 @@ class Fiche(unittest.TestCase):
         self.assertRegex(section(bequia, "t-mouillage"), r'<div class="l-guide"><p>[^<]{80,}')  # D029 : texte entier à gauche
         self.assertNotIn("l-bref__resume", bequia)  # et rien à droite
         self.assertEqual(page_lieu.sans_references("Ancre ([Préf](https://x), [Ti](https://y)). Eau (puits)."), "Ancre. Eau (puits).")
-        self.assertEqual(section(FICHE, "t-bref").count("n-rose__secteur--abrite"), 3)
+        self.assertEqual(section(FICHE, "t-bref").count("n-rose__secteur--abrite"), 5)  # 22/12 : abri de NNW à S, relevé sur place (retours Facebook)
         faq = section(FICHE, "t-questions")
         self.assertIn("Combien coûte une nuit à Tyrrel Bay", faq)
         self.assertNotIn("demandez au gestionnaire", faq)  # la réponse rédigée (theme prix) remplace la commune
@@ -727,7 +727,7 @@ class Fiche(unittest.TestCase):
 
     def test_meteo_croisee_avec_l_abri(self):
         meteo = re.search(r'<section class="l-meteo"[^>]*>', FICHE).group(0)
-        self.assertIn(' data-abri="NE;E;SE"', meteo)  # secteurs abrités de la fiche rédigée
+        self.assertIn(' data-abri="N;NE;E;SE;S"', meteo)  # secteurs abrités de la fiche rédigée (22/12 : abri de NNW à S)
         self.assertIn("data-meteo-abri", FICHE)
         self.assertIn("T('secteur abrité')", FICHIERS["assets/meteo.js"])
 
@@ -1665,7 +1665,7 @@ class FichesAuto(unittest.TestCase):
         return FICHIERS[D["chemins_lieux"][lieu["ext_key"]].strip("/") + "/index.html"]
 
     def test_une_page_par_escale(self):
-        self.assertEqual(len(self.ESCALES), 2125)  # 22/12 : main (côte atlantique française, Méditerranée orientale) + 75 mouillages de Croatie et d’Occitanie (recherche du 18/12) ; 224 escales de Crète, Grèce, Chypre, Malte, Tunisie, Slovénie, Monténégro et Albanie (recherche du 17/12, 31 doublons de D122 écartés) ; 585 escales OpenStreetMap validées par le fondateur (D122, 16/12, Caen et La Roche-Bernard écartées le 17/12), 68 de Bretagne nord, du Cotentin et des îles Anglo-Normandes (17/12) ; 184 escales de l'Atlantique, de la Méditerranée élargie, de l'océan Indien et du Pacifique (D112, 15/12) ; 13 escales de San Blas, Panama (D110, 15/12) ; Clifton – Bougainvilla Dock (Union Island) ajouté (15/12) ; 39 escales de Corse et de la Côte d'Azur (D109, 15/12) ; doublon OSM de Marina Casa de Campo archivé, Tyrell Bay Marina placée (13/12) ; 48 îles sans escale pourvues (D084, 03/12) ; The Baths (Virgin Gorda) ajoutée (D084, 03/12) ; osm/w375459494 archivé par le fondateur dans l'admin en ligne (28/11) ; lieux archivés par le fondateur dans l'admin (27/11, Guadeloupe surtout, Sainte-Luce) ; Privateer Bay (Norman Island) ajoutée par le fondateur (26/11) ; D047 (25/11) ; Anse Mabouyas retirée (interdit), Tobago Cays, Palm Island et PSV en mouillages (25/11) : repères de baie requalifiés, escales OpenStreetMap ; 292 la veille ; Salt Whistle Bay et Petite Martinique placées (D040)
+        self.assertEqual(len(self.ESCALES), 2127)  # 22/12 : Linton Bay et Portobelo (côte de Colón, Panama, retours Facebook) ; 22/12 : main (côte atlantique française, Méditerranée orientale) + 75 mouillages de Croatie et d’Occitanie (recherche du 18/12) ; 224 escales de Crète, Grèce, Chypre, Malte, Tunisie, Slovénie, Monténégro et Albanie (recherche du 17/12, 31 doublons de D122 écartés) ; 585 escales OpenStreetMap validées par le fondateur (D122, 16/12, Caen et La Roche-Bernard écartées le 17/12), 68 de Bretagne nord, du Cotentin et des îles Anglo-Normandes (17/12) ; 184 escales de l'Atlantique, de la Méditerranée élargie, de l'océan Indien et du Pacifique (D112, 15/12) ; 13 escales de San Blas, Panama (D110, 15/12) ; Clifton – Bougainvilla Dock (Union Island) ajouté (15/12) ; 39 escales de Corse et de la Côte d'Azur (D109, 15/12) ; doublon OSM de Marina Casa de Campo archivé, Tyrell Bay Marina placée (13/12) ; 48 îles sans escale pourvues (D084, 03/12) ; The Baths (Virgin Gorda) ajoutée (D084, 03/12) ; osm/w375459494 archivé par le fondateur dans l'admin en ligne (28/11) ; lieux archivés par le fondateur dans l'admin (27/11, Guadeloupe surtout, Sainte-Luce) ; Privateer Bay (Norman Island) ajoutée par le fondateur (26/11) ; D047 (25/11) ; Anse Mabouyas retirée (interdit), Tobago Cays, Palm Island et PSV en mouillages (25/11) : repères de baie requalifiés, escales OpenStreetMap ; 292 la veille ; Salt Whistle Bay et Petite Martinique placées (D040)
         for lieu in self.ESCALES:
             self.assertIn(D["chemins_lieux"][lieu["ext_key"]].strip("/") + "/index.html", FICHIERS)
 
