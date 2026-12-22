@@ -1,4 +1,4 @@
-"""D133 : ce que les annuaires PWA et Taginfo exigent. Manifest (description anglaise, captures, catégories), taginfo.json
+"""D135 : ce que les annuaires PWA et Taginfo exigent. Manifest (description anglaise, captures, catégories), taginfo.json
 (format Taginfo Projects, chaque clé des requêtes Overpass de l'ETL), service worker (fichiers statiques seuls, page hors
 ligne, enregistré depuis site.js sans casser les harnais Node). Sans construction du site ; Chrome sans écran si présent."""
 import http.server

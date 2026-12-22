@@ -1,4 +1,4 @@
-/* Portolea — service worker (D133). Il ne touche qu'aux fichiers statiques du site : feuilles, scripts et index liés avec
+/* Portolea — service worker (D135). Il ne touche qu'aux fichiers statiques du site : feuilles, scripts et index liés avec
    leur version (?v=…), polices, marque et bibliothèques de carte ; tout le reste (pages, données, météo, API, photos,
    fonds de carte) va au réseau sans passer par lui. Une page demandée sans réseau reçoit /hors-ligne/. La version vient
    du build : un site republié change le fichier, donc le worker, qui efface alors l'ancien cache. Servi à la racine

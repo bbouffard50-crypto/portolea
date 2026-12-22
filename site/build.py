@@ -424,9 +424,9 @@ def assembler():
     gabarit = gabarit.replace('data-index="/assets/recherche.json"', f'data-index="/assets/recherche.json?v={version}"')
     gabarit = gabarit.replace('data-evenements="/assets/evenements.json"', f'data-evenements="/assets/evenements.json?v={version}"')
     page_compte.VERSION = version  # sa feuille est liée depuis le contenu, avec la même version
-    fichiers["sw.js"] = (ICI / "assets/sw.js").read_text(encoding="utf-8").replace("__VERSION__", version)  # D133 : à la racine (portée /)
-    fichiers["hors-ligne/index.html"] = (ICI / "pages/hors-ligne.html").read_text(encoding="utf-8")  # D133 : servie sans réseau
-    fichiers["taginfo.json"] = taginfo.document(SITE_URL)  # D133 : tags OSM lus par l'ETL (Taginfo Projects)
+    fichiers["sw.js"] = (ICI / "assets/sw.js").read_text(encoding="utf-8").replace("__VERSION__", version)  # D135 : à la racine (portée /)
+    fichiers["hors-ligne/index.html"] = (ICI / "pages/hors-ligne.html").read_text(encoding="utf-8")  # D135 : servie sans réseau
+    fichiers["taginfo.json"] = taginfo.document(SITE_URL)  # D135 : tags OSM lus par l'ETL (Taginfo Projects)
 
     tete = [f"<style>\n{polices_integrees(styles)}</style>"]
     apercus = {page["relatif"]: f"{page['nom']}.html" for page in pages if page.get("contenu_apercu", True) is not None}

@@ -1,4 +1,4 @@
-"""taginfo.json (D133) : les tags OpenStreetMap que l'ETL lit, au format Taginfo Projects
+"""taginfo.json (D135) : les tags OpenStreetMap que l'ETL lit, au format Taginfo Projects
 (https://wiki.openstreetmap.org/wiki/Taginfo/Projects), publié à la racine du site. Descriptions courtes, en anglais.
 Chaque entrée : (clé, valeurs ou None pour « toute valeur », description). Les requêtes Overpass vivent dans
 etl/completer_web.py, escales_osm.py, georef_osm.py, points_osm.py, plan_port.py, reglementation.py, sources_reference.py."""
