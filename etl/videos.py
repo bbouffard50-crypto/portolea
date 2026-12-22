@@ -72,6 +72,8 @@ def retenir(nom, details):
     """Les vidéos dont le titre cite tous les mots de l'escale, de la plus récente à la plus ancienne."""
     res, vus = [], set()
     for v in sorted(details.get("items", []), key=lambda v: v["snippet"]["publishedAt"], reverse=True):
+        if "duration" not in v.get("contentDetails", {}):
+            continue  # direct ou vidéo à venir : pas de durée
         duree = secondes(v["contentDetails"]["duration"])
         titre = v["snippet"]["title"]
         if not (15 <= duree <= 2400) or not mots(nom) <= mots(titre) or IMMOBILIER.search(titre) or titre.lower() in vus:
