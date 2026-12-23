@@ -5045,6 +5045,39 @@
    }
   ]
  },
+ "caraibes-gps/1.34/Port Nelson": {
+  "fiche": "bahamas-rum-cay-port-nelson",
+  "nom": "Port Nelson",
+  "videos": [
+   {
+    "id": "V9QWOCPItIY",
+    "format": "video",
+    "titre": "New Rum Cay Airport Terminal Commissioned",
+    "langue": "en",
+    "chaine": "The ZNS Network",
+    "date": "2026-12-18",
+    "duree": 122
+   },
+   {
+    "id": "1eQSkz9CiDc",
+    "format": "video",
+    "titre": "Rum Cay Airport Officially Opened",
+    "langue": "en",
+    "chaine": "The ZNS Network",
+    "date": "2026-12-17",
+    "duree": 87
+   },
+   {
+    "id": "ido5EtVwQC4",
+    "format": "short",
+    "titre": "Rum Cay, Bahamas | The Caribbean’s Best Kept Secret | Rum Cay Club Beachfront Collection",
+    "langue": "en",
+    "chaine": "Rum Cay Beachfront Colelction",
+    "date": "2026-10-26",
+    "duree": 53
+   }
+  ]
+ },
  "caraibes-gps/1.34/San Salvador Island": {
   "fiche": "bahamas-san-salvador-island-port",
   "nom": "Riding Rock Marina",
@@ -5324,6 +5357,72 @@
    }
   ]
  },
+ "caraibes-gps/1.26/Pirate’s Lair, Warderick Wells": {
+  "fiche": "bahamas-warderick-wells-cay-pirates-lair-warderick-wells",
+  "nom": "Pirate’s Lair",
+  "videos": [
+   {
+    "id": "AI3Qsnv-M08",
+    "format": "video",
+    "titre": "Warderick Wells: Whale Beach to Warden Station",
+    "langue": "en",
+    "chaine": "SV Serenity (Chris & Lisa)",
+    "date": "2026-12-21",
+    "duree": 82
+   },
+   {
+    "id": "3brGQeF0tp8",
+    "format": "video",
+    "titre": "Sailing the Bahamas — Exumas, Warderick Wells through Georgetown to Nassau, June 2023",
+    "langue": "en",
+    "chaine": "SV FishyBiz",
+    "date": "2026-12-20",
+    "duree": 2051
+   },
+   {
+    "id": "TyE81hqgllk",
+    "format": "short",
+    "titre": "Exploring the not-so-Hidden Blowholes at Warderick Wells",
+    "langue": "en",
+    "chaine": "SV Serenity (Chris & Lisa)",
+    "date": "2026-12-18",
+    "duree": 60
+   }
+  ]
+ },
+ "caraibes-gps/4.08/Bridgetown Deep Water Harbour": {
+  "fiche": "barbade-bridgetown-deep-water-harbour",
+  "nom": "Bridgetown Deep Water Harbour",
+  "videos": [
+   {
+    "id": "qGYtCG1RoHk",
+    "format": "video",
+    "titre": "A Night Walk Around Sheraton Mall In Barbados 🇧🇧 2",
+    "langue": "en",
+    "chaine": "Danroyd's Barbados Travel Vlogs",
+    "date": "2026-12-23",
+    "duree": 1564
+   },
+   {
+    "id": "jVS130wYQKg",
+    "format": "video",
+    "titre": "Barbados Prime Minister, Mia Mottley at the UN",
+    "langue": "en",
+    "chaine": "Tafarixafrik",
+    "date": "2026-12-22",
+    "duree": 157
+   },
+   {
+    "id": "4XWtOufMg4U",
+    "format": "video",
+    "titre": "Lynt's Bakery introduces healthier options to Barbadians",
+    "langue": "en",
+    "chaine": "Caribbean Broadcasting Corporation",
+    "date": "2026-12-21",
+    "duree": 161
+   }
+  ]
+ },
  "caraibes-gps/4.08/Careenage": {
   "fiche": "barbade-careenage",
   "nom": "Careenage",
@@ -5519,6 +5618,39 @@
     "chaine": "Twinman2dworld",
     "date": "2026-01-29",
     "duree": 171
+   }
+  ]
+ },
+ "osm/n2397309843": {
+  "fiche": "barbade-shallow-draft",
+  "nom": "Shallow Draft",
+  "videos": [
+   {
+    "id": "qGYtCG1RoHk",
+    "format": "video",
+    "titre": "A Night Walk Around Sheraton Mall In Barbados 🇧🇧 2",
+    "langue": "en",
+    "chaine": "Danroyd's Barbados Travel Vlogs",
+    "date": "2026-12-23",
+    "duree": 1564
+   },
+   {
+    "id": "jVS130wYQKg",
+    "format": "video",
+    "titre": "Barbados Prime Minister, Mia Mottley at the UN",
+    "langue": "en",
+    "chaine": "Tafarixafrik",
+    "date": "2026-12-22",
+    "duree": 157
+   },
+   {
+    "id": "RAJqEV6YTNY",
+    "format": "short",
+    "titre": "RIHANNA ENJOYS THE BEAUTY OF BARBADOS! 🇧🇧🌴❤ #rihanna #love #celebritynews #fashion",
+    "langue": "en",
+    "chaine": "Twintwin17 TV",
+    "date": "2026-12-18",
+    "duree": 19
    }
   ]
  },
@@ -6581,6 +6713,129 @@
    }
   ]
  },
+ "mediterranee-guides/croatie/Uvala Mezuporat": {
+  "fiche": "croatie-bisevo-uvala-mezuporat",
+  "nom": "Uvala Mezuporat",
+  "videos": [
+   {
+    "id": "KmFlnQ3-qaw",
+    "format": "short",
+    "titre": "No Filter: Inside Croatia's Glowing Blue Cave (Biševo Island)",
+    "langue": "en",
+    "chaine": "AidenChen",
+    "date": "2026-12-16",
+    "duree": 19
+   },
+   {
+    "id": "yAuiHLYZKqw",
+    "format": "video",
+    "titre": "Go to Biševo, wait about an hour, and hop on an even smaller boat to a small cave opening seen here",
+    "langue": "en",
+    "chaine": "Giggles K",
+    "date": "2026-11-14",
+    "duree": 180
+   },
+   {
+    "id": "kQkyj08lSwQ",
+    "format": "video",
+    "titre": "Lie Flat to Enter Croatia's Glowing Blue Cave on Biševo",
+    "langue": "en",
+    "chaine": "Fuelled To Roam",
+    "date": "2026-11-07",
+    "duree": 62
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Uvala Lučice": {
+  "fiche": "croatie-brac-uvala-lucice",
+  "nom": "Uvala Lučice",
+  "videos": [
+   {
+    "id": "gJrIAINtWd0",
+    "format": "short",
+    "titre": "Milna-uvala Lučice",
+    "langue": "sr",
+    "chaine": "bubilins",
+    "date": "2024-01-17",
+    "duree": 46
+   },
+   {
+    "id": "29ZJ8q-LMi8",
+    "format": "video",
+    "titre": "Uvala Lučice - Brač (Milna) CROATIA / house #forsale / #adriaINgroup  Denis Hlapcic & Mirta Steficic",
+    "langue": "hr",
+    "chaine": "Denis Hlapcic - adriaINgroup Real Estate Croatia",
+    "date": "2023-06-28",
+    "duree": 275
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Uvala Osibova": {
+  "fiche": "croatie-brac-uvala-osibova",
+  "nom": "Uvala Osibova",
+  "videos": [
+   {
+    "id": "RLSMmM4Hnws",
+    "format": "short",
+    "titre": "Osibova - Milna, Brač. Golden, peacful place in Croatia 🇭🇷",
+    "langue": "hr",
+    "chaine": "Argon",
+    "date": "2026-10-12",
+    "duree": 20
+   },
+   {
+    "id": "pHY4wKg12Wc",
+    "format": "short",
+    "titre": "Još nije gotovo na Braču: Gore bungalovi u uvali Osibova, vatra bi se mogla opet proširiti",
+    "langue": "hr",
+    "chaine": "24sata",
+    "date": "2026-09-13",
+    "duree": 47
+   },
+   {
+    "id": "K0t8gNmo3WE",
+    "format": "video",
+    "titre": "Ferry Cruise from Bol to Split 🌊 | Must-Do Scenic Adriatic Journey via Šolta, Uvala Osibova, Milna",
+    "langue": "en",
+    "chaine": "PrideCZ",
+    "date": "2025-04-30",
+    "duree": 1205
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Uvala Krušćica": {
+  "fiche": "croatie-cres-uvala-kruscica",
+  "nom": "Uvala Krušćica",
+  "videos": [
+   {
+    "id": "KCzxTjG9rSc",
+    "format": "video",
+    "titre": "Uvala Krušćica na otoku Cres🇭🇷 Beach Kruscica #croatia",
+    "langue": "en",
+    "chaine": "Bart Creator",
+    "date": "2024-07-24",
+    "duree": 77
+   },
+   {
+    "id": "kwjrFlp21dU",
+    "format": "short",
+    "titre": "UVALA KRUŠĆICA, OTOK CRES🥰🇭🇷",
+    "langue": "en",
+    "chaine": "NESI Videos",
+    "date": "2024-05-17",
+    "duree": 15
+   },
+   {
+    "id": "zN1Zb7YLPBU",
+    "format": "video",
+    "titre": "Kruscica Beach #Croatia #Cres #Cherso #Croazia #djifpv #djifpvdrone #gopro #fpv #fpvdrone",
+    "langue": "it",
+    "chaine": "DAV4K",
+    "date": "2023-07-29",
+    "duree": 61
+   }
+  ]
+ },
  "mediterranee-guides/osm-hr/Marina Zadar": {
   "fiche": "croatie-dalmatie-du-nord-marina-zadar",
   "nom": "Marina Zadar",
@@ -6611,6 +6866,426 @@
     "chaine": "KroatienJuwelen ",
     "date": "2024-08-29",
     "duree": 60
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Luka Telašćica": {
+  "fiche": "croatie-dugi-otok-luka-telascica",
+  "nom": "Luka Telašćica",
+  "videos": [
+   {
+    "id": "Q330bE_N8uE",
+    "format": "video",
+    "titre": "Lodní výlet z Kukljice do přírodního parku Telašćica⚓️",
+    "langue": "cs",
+    "chaine": "Dovolená v Chorvatsku",
+    "date": "2026-06-25",
+    "duree": 192
+   },
+   {
+    "id": "9sN2InGPInc",
+    "format": "video",
+    "titre": "4K Croatia /  Telaščica / Chorvátsko",
+    "langue": "en",
+    "chaine": "walodya",
+    "date": "2026-05-28",
+    "duree": 699
+   },
+   {
+    "id": "Sm834LZDROE",
+    "format": "video",
+    "titre": "Segeltörn Kroatien | Zu Besuch im Naturpark Telašćica mit einer Rangerin",
+    "langue": "de",
+    "chaine": "ARCD Auto-und Reiseclub Deutschland e. V.",
+    "date": "2026-05-04",
+    "duree": 84
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Uvala Brbišćica": {
+  "fiche": "croatie-dugi-otok-uvala-brbiscica",
+  "nom": "Uvala Brbišćica",
+  "videos": [
+   {
+    "id": "ogt0DHvIWiI",
+    "format": "video",
+    "titre": "A Surprise Date… Underwater! | Croatia, Dugi Otok 🇭🇷",
+    "langue": "en",
+    "chaine": "Lookin for freedom",
+    "date": "2026-12-19",
+    "duree": 507
+   },
+   {
+    "id": "LI6EEK6G8cM",
+    "format": "video",
+    "titre": "Shore Fishing on Dugi Otok, Croatia",
+    "langue": "en",
+    "chaine": "saltyfish",
+    "date": "2026-12-12",
+    "duree": 725
+   },
+   {
+    "id": "6ybagvIoIXo",
+    "format": "video",
+    "titre": "Croatia Has REAL Sandy Beaches?! Sakarun & Dugi Otok Family Camping Trip",
+    "langue": "en",
+    "chaine": "Royal Croatian Tours",
+    "date": "2026-11-15",
+    "duree": 849
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Uvala Mir": {
+  "fiche": "croatie-dugi-otok-uvala-mir",
+  "nom": "Uvala Mir",
+  "videos": [
+   {
+    "id": "ogt0DHvIWiI",
+    "format": "video",
+    "titre": "A Surprise Date… Underwater! | Croatia, Dugi Otok 🇭🇷",
+    "langue": "en",
+    "chaine": "Lookin for freedom",
+    "date": "2026-12-19",
+    "duree": 507
+   },
+   {
+    "id": "LI6EEK6G8cM",
+    "format": "video",
+    "titre": "Shore Fishing on Dugi Otok, Croatia",
+    "langue": "en",
+    "chaine": "saltyfish",
+    "date": "2026-12-12",
+    "duree": 725
+   },
+   {
+    "id": "6ybagvIoIXo",
+    "format": "video",
+    "titre": "Croatia Has REAL Sandy Beaches?! Sakarun & Dugi Otok Family Camping Trip",
+    "langue": "en",
+    "chaine": "Royal Croatian Tours",
+    "date": "2026-11-15",
+    "duree": 849
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Uvala Sakarun": {
+  "fiche": "croatie-dugi-otok-uvala-sakarun",
+  "nom": "Uvala Sakarun",
+  "videos": [
+   {
+    "id": "6ybagvIoIXo",
+    "format": "video",
+    "titre": "Croatia Has REAL Sandy Beaches?! Sakarun & Dugi Otok Family Camping Trip",
+    "langue": "en",
+    "chaine": "Royal Croatian Tours",
+    "date": "2026-11-15",
+    "duree": 849
+   },
+   {
+    "id": "0owxEA8JARY",
+    "format": "video",
+    "titre": "Rajski Sakarun & Veli Rat u 4K – Dugi Otok DJI dronom",
+    "langue": "hr",
+    "chaine": "CasualTaJesus",
+    "date": "2025-06-27",
+    "duree": 213
+   },
+   {
+    "id": "B4oHj7Pu6Sk",
+    "format": "video",
+    "titre": "Хорватія. Неймовірний Sakarun. Uvala Sabuša. печера JNA. Nin.  Адріатичне море. Croatia Ч4. День 12.",
+    "langue": "uk",
+    "chaine": "Iryna Danyliuk. Подорожі та життя в Польщі",
+    "date": "2025-04-22",
+    "duree": 535
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Uvala Tripuljak": {
+  "fiche": "croatie-dugi-otok-uvala-tripuljak",
+  "nom": "Uvala Tripuljak",
+  "videos": [
+   {
+    "id": "ogt0DHvIWiI",
+    "format": "video",
+    "titre": "A Surprise Date… Underwater! | Croatia, Dugi Otok 🇭🇷",
+    "langue": "en",
+    "chaine": "Lookin for freedom",
+    "date": "2026-12-19",
+    "duree": 507
+   },
+   {
+    "id": "LI6EEK6G8cM",
+    "format": "video",
+    "titre": "Shore Fishing on Dugi Otok, Croatia",
+    "langue": "en",
+    "chaine": "saltyfish",
+    "date": "2026-12-12",
+    "duree": 725
+   },
+   {
+    "id": "6ybagvIoIXo",
+    "format": "video",
+    "titre": "Croatia Has REAL Sandy Beaches?! Sakarun & Dugi Otok Family Camping Trip",
+    "langue": "en",
+    "chaine": "Royal Croatian Tours",
+    "date": "2026-11-15",
+    "duree": 849
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Zaljev Pantera": {
+  "fiche": "croatie-dugi-otok-zaljev-pantera",
+  "nom": "Zaljev Pantera",
+  "videos": [
+   {
+    "id": "ogt0DHvIWiI",
+    "format": "video",
+    "titre": "A Surprise Date… Underwater! | Croatia, Dugi Otok 🇭🇷",
+    "langue": "en",
+    "chaine": "Lookin for freedom",
+    "date": "2026-12-19",
+    "duree": 507
+   },
+   {
+    "id": "LI6EEK6G8cM",
+    "format": "video",
+    "titre": "Shore Fishing on Dugi Otok, Croatia",
+    "langue": "en",
+    "chaine": "saltyfish",
+    "date": "2026-12-12",
+    "duree": 725
+   },
+   {
+    "id": "6ybagvIoIXo",
+    "format": "video",
+    "titre": "Croatia Has REAL Sandy Beaches?! Sakarun & Dugi Otok Family Camping Trip",
+    "langue": "en",
+    "chaine": "Royal Croatian Tours",
+    "date": "2026-11-15",
+    "duree": 849
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Uvala Dubovica": {
+  "fiche": "croatie-hvar-uvala-dubovica",
+  "nom": "Uvala Dubovica",
+  "videos": [
+   {
+    "id": "-rVxXgi1vQE",
+    "format": "video",
+    "titre": "Red rocks on Hvar island , jumps in sea water , swim N59 Uvala Piŝćena , Lučisće near Dubovica",
+    "langue": "hr",
+    "chaine": "Valentyn and Snowboard & Mountains & Adventures",
+    "date": "2026-09-09",
+    "duree": 166
+   },
+   {
+    "id": "06vm19Cvefo",
+    "format": "video",
+    "titre": "Otvorena cesta Sveta Nedelja-Dubovica na otoku Hvaru",
+    "langue": "hr",
+    "chaine": "HRT vijesti",
+    "date": "2026-06-29",
+    "duree": 128
+   },
+   {
+    "id": "IYoELXANl5o",
+    "format": "video",
+    "titre": "Dubovica Beach, Hvar Island — One of Croatia's Most Beautiful Beaches",
+    "langue": "en",
+    "chaine": "Croatia Hidden Gems",
+    "date": "2024-06-18",
+    "duree": 148
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Uvala Pokonji dol": {
+  "fiche": "croatie-hvar-uvala-pokonji-dol",
+  "nom": "Uvala Pokonji dol",
+  "videos": [
+   {
+    "id": "oeRBA2TFc1c",
+    "format": "video",
+    "titre": "Best 7 Day Croatia Itinerary — Split, Hvar & Dubrovnik (2026 Travel Guide)",
+    "langue": "en",
+    "chaine": "BarJacks Travel",
+    "date": "2026-09-17",
+    "duree": 394
+   },
+   {
+    "id": "LLzc-e8JXug",
+    "format": "video",
+    "titre": "Top 10 Best Things to do in Hvar Island, Croatia - Travel Guide 2026",
+    "langue": "en",
+    "chaine": "Travel Insights",
+    "date": "2026-07-26",
+    "duree": 485
+   },
+   {
+    "id": "GMObkk5tiIM",
+    "format": "video",
+    "titre": "Hvar Has Changed... Is It Still Worth Visiting in 2026?",
+    "langue": "en",
+    "chaine": "Rated by Robbie",
+    "date": "2026-07-10",
+    "duree": 338
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Uvala Veliki Pokrivenik": {
+  "fiche": "croatie-hvar-uvala-veliki-pokrivenik",
+  "nom": "Uvala Veliki Pokrivenik",
+  "videos": [
+   {
+    "id": "cpM8TiJ6a84",
+    "format": "video",
+    "titre": "Wyspa Hvar Objazd Zatoki Veliki Pokrivenik",
+    "langue": "en",
+    "chaine": "Piotrek CyclingMyWorld",
+    "date": "2025-07-22",
+    "duree": 1076
+   },
+   {
+    "id": "YWjfgW6_5Rg",
+    "format": "video",
+    "titre": "Veliki Pokrivenik Beach | Hvar Island |  Croatia 8k 📽️",
+    "langue": "en",
+    "chaine": "LIVE ON HOLIDAY",
+    "date": "2024-07-12",
+    "duree": 91
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Stipanska uvala": {
+  "fiche": "croatie-iles-pakleni-stipanska-uvala",
+  "nom": "Stipanska uvala",
+  "videos": [
+   {
+    "id": "q7WZzQcwAeM",
+    "format": "short",
+    "titre": "Hvar, Croatia: the old town, the fortress and the Pakleni Islands, when to go",
+    "langue": "en",
+    "chaine": "Lokacia",
+    "date": "2026-12-20",
+    "duree": 25
+   },
+   {
+    "id": "qJwbQttNPsg",
+    "format": "short",
+    "titre": "PAKLENI ISLANDS SUNSET RUN #hvar #croatia #goldenhour",
+    "langue": "id",
+    "chaine": "KNA AI",
+    "date": "2026-12-20",
+    "duree": 30
+   },
+   {
+    "id": "knfrQA21Gn8",
+    "format": "video",
+    "titre": "Hvar, Croatia — Fortica Fortress, Old Town Harbour and Pakleni Islands!",
+    "langue": "en",
+    "chaine": "A Heart For Traveling",
+    "date": "2026-12-18",
+    "duree": 91
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Ždrilca": {
+  "fiche": "croatie-iles-pakleni-zdrilca",
+  "nom": "Ždrilca",
+  "videos": [
+   {
+    "id": "Fk-AahngDcY",
+    "format": "short",
+    "titre": "Golden hour over Hvar’s harbor and Pakleni Islands 🌅 | Split-Dalmatia County",
+    "langue": "en",
+    "chaine": "Tourific",
+    "date": "2026-12-02",
+    "duree": 19
+   },
+   {
+    "id": "lqBoz6SNmmA",
+    "format": "short",
+    "titre": "Hell’s Islands or Paradise?📍 Pakleni Islands,Croatia جزرالجحيم 🤯لماذا و هي اشبه بالجنة",
+    "langue": "ar",
+    "chaine": "Aya_travel_lifestyle",
+    "date": "2026-09-18",
+    "duree": 16
+   },
+   {
+    "id": "Z3tAc9jAjms",
+    "format": "short",
+    "titre": "Three Islands. One Unforgettable Day. | Bol, Hvar & Pakleni Islands with Condor Yachting",
+    "langue": "hr",
+    "chaine": "Condor Yachting",
+    "date": "2026-08-29",
+    "duree": 59
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Ilovik – Sveti Petar": {
+  "fiche": "croatie-ilovik-ilovik-sveti-petar",
+  "nom": "Ilovik – Sveti Petar",
+  "videos": [
+   {
+    "id": "tFNrB2omg8s",
+    "format": "video",
+    "titre": "Departure with ferry ILOVIK from Dominče, Korčula Island, Croatia 4.10.2026 (Jadrolinija)",
+    "langue": "hr",
+    "chaine": "Bruto Neto",
+    "date": "2026-12-15",
+    "duree": 132
+   },
+   {
+    "id": "tjyeCc4Fa_c",
+    "format": "video",
+    "titre": "Ringing the bell on Ilovik for John Borriello",
+    "langue": "en",
+    "chaine": "Debbie Fetterman",
+    "date": "2026-11-17",
+    "duree": 259
+   },
+   {
+    "id": "uwKmnPhmhN0",
+    "format": "video",
+    "titre": "Zaliv Mala Draga na otoku Ilovik, raj za ljubitelje miru",
+    "langue": "sl",
+    "chaine": "eNavtika Si",
+    "date": "2026-09-19",
+    "duree": 175
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Široka uvala": {
+  "fiche": "croatie-ist-siroka-uvala",
+  "nom": "Široka uvala",
+  "videos": [
+   {
+    "id": "jUfuJZwxqBE",
+    "format": "video",
+    "titre": "JULIJANA IST AUSGEWANDERT! 🇭🇷 Mein neues Leben in Kroatien ☀️ begleitet vom ORF 🎥 ",
+    "langue": "de",
+    "chaine": "Juli | Model, Life & Travel",
+    "date": "2026-12-20",
+    "duree": 916
+   },
+   {
+    "id": "ZNRRrGqQL9s",
+    "format": "short",
+    "titre": "Kroatien ist günstiger, nur nicht beim Einkaufen. Warum?",
+    "langue": "de",
+    "chaine": "Abenteuer Auswandern",
+    "date": "2026-12-14",
+    "duree": 25
+   },
+   {
+    "id": "2rKyY72R0zA",
+    "format": "video",
+    "titre": "Kroatiens neue Maut: Grün oder Gelb? Das ist für 2027 geplant",
+    "langue": "de",
+    "chaine": "DerBrate",
+    "date": "2026-12-04",
+    "duree": 80
    }
   ]
  },
@@ -6716,6 +7391,267 @@
    }
   ]
  },
+ "mediterranee-guides/croatie/Uvala Polje": {
+  "fiche": "croatie-istrie-uvala-polje",
+  "nom": "Uvala Polje",
+  "videos": [
+   {
+    "id": "IiMgi8MsKpU",
+    "format": "short",
+    "titre": "Polje Beach, Kamenjak Nature Park, Croatia",
+    "langue": "en",
+    "chaine": "Nore Films",
+    "date": "2025-07-23",
+    "duree": 48
+   },
+   {
+    "id": "dhpvM02HqBo",
+    "format": "video",
+    "titre": "Plaża Pinižule + Marina Uvala Polje - Premantura, Kamenjak, Medulin - Chorwacja, Istria - DJI Mini 2",
+    "langue": "pl",
+    "chaine": "radarus88",
+    "date": "2023-12-13",
+    "duree": 67
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Uvala Portić": {
+  "fiche": "croatie-istrie-uvala-portic",
+  "nom": "Uvala Portić",
+  "videos": [
+   {
+    "id": "rjfhE5nd8PI",
+    "format": "short",
+    "titre": "Uvala Portić – Skrivena uvala / Hidden Bay / Versteckte Bucht 🌊 #shorts",
+    "langue": "de",
+    "chaine": "VN Solutions",
+    "date": "2025-06-21",
+    "duree": 60
+   },
+   {
+    "id": "xxnaY-2blzY",
+    "format": "video",
+    "titre": "Uvala Portić – Uvala za mir i uživanje / Calm Bay Escape / Ruhige Naturbucht 🌊🌿",
+    "langue": "de",
+    "chaine": "VN Solutions",
+    "date": "2025-06-21",
+    "duree": 170
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Uvala Donje Čelo": {
+  "fiche": "croatie-kolocep-uvala-donje-celo",
+  "nom": "Uvala Donje Čelo",
+  "videos": [
+   {
+    "id": "OAf6ik5XCWA",
+    "format": "video",
+    "titre": "Why Koločep Island is Croatia's Best Kept Secret | 4K Walking Tour",
+    "langue": "en",
+    "chaine": "Travel Tube 4K ",
+    "date": "2026-11-24",
+    "duree": 753
+   },
+   {
+    "id": "XFMhAbKhKEQ",
+    "format": "short",
+    "titre": "Turquoise Waters & Pine Forests of Koločep Island, Croatia 🇭🇷🏝️🌊 #Shorts",
+    "langue": "en",
+    "chaine": "Leo Zovko",
+    "date": "2026-11-18",
+    "duree": 60
+   },
+   {
+    "id": "urT7DAuDTMI",
+    "format": "video",
+    "titre": "Best Day Trip from Dubrovnik? 🇭🇷⛵ Exploring Koločep Island, Croatia! 🏝️🌊",
+    "langue": "en",
+    "chaine": "Leo Zovko",
+    "date": "2026-11-16",
+    "duree": 115
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Uvala Pupnatska Luka": {
+  "fiche": "croatie-korcula-uvala-pupnatska-luka",
+  "nom": "Uvala Pupnatska Luka",
+  "videos": [
+   {
+    "id": "mKsaEZHahJA",
+    "format": "video",
+    "titre": "PUPNATSKA LUKA 4K: Najljepša skrivena uvala otoka Korčule iz zraka | 4K Drone ",
+    "langue": "hr",
+    "chaine": "Korkyra ",
+    "date": "2026-10-04",
+    "duree": 454
+   },
+   {
+    "id": "7XqNRseit3E",
+    "format": "short",
+    "titre": "NAJBOLJA JANJETINA IZ PUPNATA OTOK KORČULA",
+    "langue": "hr",
+    "chaine": "TRAVEL - PUTOVANJA / Tadej Sluga",
+    "date": "2026-08-18",
+    "duree": 50
+   },
+   {
+    "id": "OHYwnUVcEJ0",
+    "format": "short",
+    "titre": "Croatia Korcula's beach Pupnatska Luka Beach",
+    "langue": "en",
+    "chaine": "Viv W.",
+    "date": "2025-08-26",
+    "duree": 46
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Uvala Vrulje": {
+  "fiche": "croatie-kornat-uvala-vrulje",
+  "nom": "Uvala Vrulje",
+  "videos": [
+   {
+    "id": "FPOC9KPVaPo",
+    "format": "short",
+    "titre": "Anchorage near the Uvala Vrulje, Kornati Island, Croatia, 2026",
+    "langue": "en",
+    "chaine": "Смех под парусом",
+    "date": "2026-08-09",
+    "duree": 58
+   },
+   {
+    "id": "KPz9BWL_JuU",
+    "format": "short",
+    "titre": "Plaža Male Vrulje Vodice",
+    "langue": "hr",
+    "chaine": "CRO tech traveler",
+    "date": "2024-03-30",
+    "duree": 15
+   },
+   {
+    "id": "87MPy90z1M0",
+    "format": "video",
+    "titre": "Kornati Vrulje dji",
+    "langue": "de",
+    "chaine": "Richie Carpe Diem",
+    "date": "2023-07-30",
+    "duree": 345
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Ravni Žakan / Kameni Žakan": {
+  "fiche": "croatie-kornati-ravni-zakan-kameni-zakan",
+  "nom": "Ravni Žakan",
+  "videos": [
+   {
+    "id": "GgQDww6QYuk",
+    "format": "short",
+    "titre": "Croatia's Closest Thing to Wilderness Sailing: Kornati to Krka | myCroatianCharter",
+    "langue": "en",
+    "chaine": "MyCroatianCharter",
+    "date": "2026-11-05",
+    "duree": 38
+   },
+   {
+    "id": "TDOIgKqXhkE",
+    "format": "video",
+    "titre": "Kornati Islands, Croatia | SwimTrek Trip Diary",
+    "langue": "en",
+    "chaine": "SwimTrek",
+    "date": "2026-10-08",
+    "duree": 97
+   },
+   {
+    "id": "FnPtlcYSFdE",
+    "format": "video",
+    "titre": "Kornati National Park & Telašćica 🇭🇷 | Full Day Boat Trip in Croatia",
+    "langue": "en",
+    "chaine": "Mr.Haitch",
+    "date": "2026-09-29",
+    "duree": 161
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Uvala Lavsa": {
+  "fiche": "croatie-kornati-uvala-lavsa",
+  "nom": "Uvala Lavsa",
+  "videos": [
+   {
+    "id": "GgQDww6QYuk",
+    "format": "short",
+    "titre": "Croatia's Closest Thing to Wilderness Sailing: Kornati to Krka | myCroatianCharter",
+    "langue": "en",
+    "chaine": "MyCroatianCharter",
+    "date": "2026-11-05",
+    "duree": 38
+   },
+   {
+    "id": "TDOIgKqXhkE",
+    "format": "video",
+    "titre": "Kornati Islands, Croatia | SwimTrek Trip Diary",
+    "langue": "en",
+    "chaine": "SwimTrek",
+    "date": "2026-10-08",
+    "duree": 97
+   },
+   {
+    "id": "FnPtlcYSFdE",
+    "format": "video",
+    "titre": "Kornati National Park & Telašćica 🇭🇷 | Full Day Boat Trip in Croatia",
+    "langue": "en",
+    "chaine": "Mr.Haitch",
+    "date": "2026-09-29",
+    "duree": 161
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Uvala Lojena": {
+  "fiche": "croatie-kornati-uvala-lojena",
+  "nom": "Uvala Lojena",
+  "videos": [
+   {
+    "id": "c0ojFYWhpuQ",
+    "format": "short",
+    "titre": "Lojena Beach, Levrnaka Island, Kornati National Park and Salt Lake, Telascica Natural Park",
+    "langue": "en",
+    "chaine": "inZadar",
+    "date": "2023-05-10",
+    "duree": 24
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Luka Sveta Fuska": {
+  "fiche": "croatie-krk-luka-sveta-fuska",
+  "nom": "Luka Sveta Fuska",
+  "videos": [
+   {
+    "id": "M_5RMPfwaBY",
+    "format": "short",
+    "titre": "Baška, Krk Island, Croatia 🇭🇷 4K",
+    "langue": "hr",
+    "chaine": "FollowMyBackpack",
+    "date": "2026-12-18",
+    "duree": 60
+   },
+   {
+    "id": "11S_emopcuE",
+    "format": "short",
+    "titre": "🇭🇷 Krk Island – Pure Adriatic Magic! 🌊☀️ #shorts (Croatia moments #10)",
+    "langue": "hu",
+    "chaine": "S-FM Tours",
+    "date": "2026-09-04",
+    "duree": 20
+   },
+   {
+    "id": "qCEwMiYF6cA",
+    "format": "video",
+    "titre": "Fishing Expedition around Krk Island CROATIA",
+    "langue": "en",
+    "chaine": "Rybak Markus",
+    "date": "2026-08-14",
+    "duree": 1155
+   }
+  ]
+ },
  "mediterranee-guides/osm-hr/ACI Marina Supetarska Draga": {
   "fiche": "croatie-kvarner-aci-marina-supetarska-draga",
   "nom": "ACI Marina Supetarska Draga",
@@ -6794,6 +7730,807 @@
     "chaine": "Walk with me Adriatic",
     "date": "2026-04-15",
     "duree": 636
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Luka Velji Lago": {
+  "fiche": "croatie-lastovo-luka-velji-lago",
+  "nom": "Luka Velji Lago",
+  "videos": [
+   {
+    "id": "v3hGW4pVMpc",
+    "format": "video",
+    "titre": "Sailing Route from Dubrovnik, Croatia | Lopud, Mljet, Lastovo, Korčula, Ston | Dubrovnik Classic",
+    "langue": "en",
+    "chaine": "Danielis Yachting",
+    "date": "2026-11-26",
+    "duree": 387
+   },
+   {
+    "id": "P6tXV3AIF0g",
+    "format": "short",
+    "titre": "Clear Turquoise Sea on Lastovo Island, Croatia 🌊 #Shorts",
+    "langue": "en",
+    "chaine": "Adriatic Ambience",
+    "date": "2026-11-23",
+    "duree": 16
+   },
+   {
+    "id": "GZ7ll_gn2_8",
+    "format": "video",
+    "titre": "7-Day Sailing Route from Split, Croatia | Brač, Hvar, Pakleni, Lastovo, Vis & Šolta | East and away",
+    "langue": "en",
+    "chaine": "Danielis Yachting",
+    "date": "2026-11-11",
+    "duree": 428
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Skrivena Luka": {
+  "fiche": "croatie-lastovo-skrivena-luka",
+  "nom": "Skrivena Luka",
+  "videos": [
+   {
+    "id": "X6Q0uIIqBbM",
+    "format": "video",
+    "titre": "Skrivena Luka, Lastovo: Porto Rosso – jak wygląda postój przy restauracji?",
+    "langue": "pl",
+    "chaine": "Bryg Szkolenia Czartery Rejsy",
+    "date": "2026-02-08",
+    "duree": 937
+   },
+   {
+    "id": "lipN58u-ml8",
+    "format": "video",
+    "titre": "Lastovo, skriveni biser koji želi ostati skriven",
+    "langue": "en",
+    "chaine": "Croatia Full Of Life",
+    "date": "2023-09-21",
+    "duree": 249
+   },
+   {
+    "id": "nxWt6dvweaM",
+    "format": "video",
+    "titre": "Restaurant SKRIVENA LUKA Lastovo",
+    "langue": "en",
+    "chaine": "Top Destinations Croatia",
+    "date": "2023-05-09",
+    "duree": 86
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Uvala Zaklopatica": {
+  "fiche": "croatie-lastovo-uvala-zaklopatica",
+  "nom": "Uvala Zaklopatica",
+  "videos": [
+   {
+    "id": "SAVwBJLESuA",
+    "format": "video",
+    "titre": "Sailing Croatia 2024, Lastovo, Uvala Zaklopatica",
+    "langue": "pl",
+    "chaine": "Sunday Sailor",
+    "date": "2026-06-20",
+    "duree": 180
+   },
+   {
+    "id": "VvCC01zMvlk",
+    "format": "video",
+    "titre": "Ostrov Lastovo - Uvala Korita a Zaklopatica, 10.6.2025",
+    "langue": "cs",
+    "chaine": "Vladimír Lízal",
+    "date": "2025-11-09",
+    "duree": 140
+   },
+   {
+    "id": "b_5bUZ52PHI",
+    "format": "short",
+    "titre": "Lastovo, Croatia Uvala Zaklopatica 4K 2025 #shorts  #Lastovo #Zaklopatica #Croatia #LastovoIsland",
+    "langue": "en",
+    "chaine": "Andi Vukman",
+    "date": "2025-08-27",
+    "duree": 37
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Uvala Šunj": {
+  "fiche": "croatie-lopud-uvala-sunj",
+  "nom": "Uvala Šunj",
+  "videos": [
+   {
+    "id": "WjEgl2r0dCc",
+    "format": "video",
+    "titre": "Šunj , 25.06.2026.",
+    "langue": "hr",
+    "chaine": "Igor Legaz",
+    "date": "2026-06-25",
+    "duree": 436
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Uvala Balvanida": {
+  "fiche": "croatie-losinj-uvala-balvanida",
+  "nom": "Uvala Balvanida",
+  "videos": [
+   {
+    "id": "fd3l-Bvi9Wo",
+    "format": "video",
+    "titre": "2024-08-19 Losinj - Balvanida trail",
+    "langue": "hr",
+    "chaine": "ZeGeNik",
+    "date": "2024-09-04",
+    "duree": 847
+   },
+   {
+    "id": "4ON9JCfah-w",
+    "format": "video",
+    "titre": "Balvanida and some... FPV Lošinj 2023",
+    "langue": "en",
+    "chaine": "AVA",
+    "date": "2023-08-25",
+    "duree": 134
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Uvala Čikat": {
+  "fiche": "croatie-losinj-uvala-cikat",
+  "nom": "Uvala Čikat",
+  "videos": [
+   {
+    "id": "4e9v0BDN0hE",
+    "format": "video",
+    "titre": "Advent at campsite Čikat",
+    "langue": "en",
+    "chaine": "Camping Cres Losinj",
+    "date": "2026-10-29",
+    "duree": 116
+   },
+   {
+    "id": "JFTHhi_XFhg",
+    "format": "short",
+    "titre": "This Water in Croatia 😍 | Čikat, Lošinj Island",
+    "langue": "hr",
+    "chaine": "QuietTrail4K",
+    "date": "2026-08-21",
+    "duree": 24
+   },
+   {
+    "id": "hwIafxzd8cY",
+    "format": "video",
+    "titre": "⭐️⭐️⭐️⭐️⭐️ Camping Cikat bei Mali Losinj in Kroatien - toller Aquapark und für jeden was dabei, aber",
+    "langue": "de",
+    "chaine": "CAMPER4EVER",
+    "date": "2026-07-23",
+    "duree": 1177
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Uvala Krivica": {
+  "fiche": "croatie-losinj-uvala-krivica",
+  "nom": "Uvala Krivica",
+  "videos": [
+   {
+    "id": "cWyCHTQX_KQ",
+    "format": "video",
+    "titre": "Scenic hiking to Plijeski, Krivica and Balvanida bay island Losinj",
+    "langue": "sr",
+    "chaine": "Walk with me Adriatic",
+    "date": "2026-05-02",
+    "duree": 922
+   },
+   {
+    "id": "EuA_eK6AlIY",
+    "format": "video",
+    "titre": "Krivica ❤️",
+    "langue": "it",
+    "chaine": "Giacomo Favarin",
+    "date": "2025-07-12",
+    "duree": 97
+   },
+   {
+    "id": "loAMGucpPaE",
+    "format": "short",
+    "titre": "Buchten Krivica Pieska Balvanida von oben #kroatien #croatia #cove #travel",
+    "langue": "de",
+    "chaine": "Globetrotter Steven",
+    "date": "2025-06-28",
+    "duree": 16
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Luka Okuklje": {
+  "fiche": "croatie-mljet-luka-okuklje",
+  "nom": "Luka Okuklje",
+  "videos": [
+   {
+    "id": "fVjO6gLFvSw",
+    "format": "video",
+    "titre": "Flight from Prožurska Luka to Okuklje Mljet",
+    "langue": "hr",
+    "chaine": "Miha B.",
+    "date": "2025-07-02",
+    "duree": 1207
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Luka Polače": {
+  "fiche": "croatie-mljet-luka-polace",
+  "nom": "Luka Polače",
+  "videos": [
+   {
+    "id": "BbVh9lgwGmE",
+    "format": "video",
+    "titre": "Sailing from Sipanska Luka to Polace, Miljan Calypso",
+    "langue": "en",
+    "chaine": "Sailing Stray Kitty ",
+    "date": "2025-03-07",
+    "duree": 65
+   },
+   {
+    "id": "KvXwJq2Tk9o",
+    "format": "video",
+    "titre": "MLJET, Polače-građevinsko zemljište 308 m2 s pogledom na more-OPUS NEKRETNINE",
+    "langue": "hr",
+    "chaine": "Opus Nekretnine",
+    "date": "2024-11-07",
+    "duree": 86
+   },
+   {
+    "id": "wWRq_v9vMsQ",
+    "format": "video",
+    "titre": "Sailing Polače, Mljet Croatia",
+    "langue": "en",
+    "chaine": "Fly Sail Repeat",
+    "date": "2024-06-06",
+    "duree": 97
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Luka Saplunara": {
+  "fiche": "croatie-mljet-luka-saplunara",
+  "nom": "Luka Saplunara",
+  "videos": [
+   {
+    "id": "7MXkA_O7obs",
+    "format": "video",
+    "titre": "Mljet - South Side of Paradise (1)-(Island Mljet)-Sobra-Saplunara",
+    "langue": "hr",
+    "chaine": "Adventure Catcher",
+    "date": "2023-09-24",
+    "duree": 175
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Prožurska Luka": {
+  "fiche": "croatie-mljet-prozurska-luka",
+  "nom": "Prožurska Luka",
+  "videos": [
+   {
+    "id": "foTyILRwWWM",
+    "format": "short",
+    "titre": "Sea Cages on #mljet , Prožurska Luka 2026 #island #sea #croatia",
+    "langue": "en",
+    "chaine": "Travel with Stefan 🚁📸",
+    "date": "2026-10-03",
+    "duree": 17
+   },
+   {
+    "id": "MFbwHM0Hbw0",
+    "format": "video",
+    "titre": "Mljet, Croatia - Prozurska Luka, aerial footage",
+    "langue": "hr",
+    "chaine": "Jox4343",
+    "date": "2026-06-15",
+    "duree": 109
+   },
+   {
+    "id": "fVjO6gLFvSw",
+    "format": "video",
+    "titre": "Flight from Prožurska Luka to Okuklje Mljet",
+    "langue": "hr",
+    "chaine": "Miha B.",
+    "date": "2025-07-02",
+    "duree": 1207
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Uvala Pomena": {
+  "fiche": "croatie-mljet-uvala-pomena",
+  "nom": "Uvala Pomena",
+  "videos": [
+   {
+    "id": "v9IODlzHGR4",
+    "format": "video",
+    "titre": "Mljet, (Polace,poluotok,Pomena,Malo i Veliko jezero,Spilja,Soline),3.04.2025.",
+    "langue": "hr",
+    "chaine": "Ferrum1953",
+    "date": "2025-04-09",
+    "duree": 744
+   },
+   {
+    "id": "BCigGkck_Fs",
+    "format": "short",
+    "titre": "POMENA MLJET",
+    "langue": "hr",
+    "chaine": "Vik Dani",
+    "date": "2024-06-21",
+    "duree": 37
+   },
+   {
+    "id": "zS5rinqMLT8",
+    "format": "video",
+    "titre": "Mljet, Pomena-kuca s okucnicom, prvi red do mora- Opus nekretnine-PRODANO",
+    "langue": "hr",
+    "chaine": "Opus Nekretnine",
+    "date": "2024-04-30",
+    "duree": 314
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Brguljski zaljev": {
+  "fiche": "croatie-molat-brguljski-zaljev",
+  "nom": "Brguljski zaljev",
+  "videos": [
+   {
+    "id": "1rR8B553zks",
+    "format": "video",
+    "titre": "Obalna baterija JNA Bonaster (Bonastar) otok Molat",
+    "langue": "pl",
+    "chaine": "alpinistyczne prace, enduro i podróże",
+    "date": "2026-11-30",
+    "duree": 354
+   },
+   {
+    "id": "9OlYVyWuKzM",
+    "format": "video",
+    "titre": "Lost Place ,Dies sind Fotos der Artilleriebatterie und der Befestigungsanlage auf der Insel Molat",
+    "langue": "zx",
+    "chaine": "Horst Watter",
+    "date": "2026-10-01",
+    "duree": 338
+   },
+   {
+    "id": "oAdORRDBrso",
+    "format": "video",
+    "titre": "Paseo por Isla Molat, Croacia (Parte 2)",
+    "langue": "es",
+    "chaine": "Un weón weando",
+    "date": "2026-09-19",
+    "duree": 1643
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Uvala Kosirina": {
+  "fiche": "croatie-murter-uvala-kosirina",
+  "nom": "Uvala Kosirina",
+  "videos": [
+   {
+    "id": "522QeDowWmw",
+    "format": "video",
+    "titre": "Beach Walk to Velika Doca Cove from Kosirina | Quiet FKK Beach & Crystal Water",
+    "langue": "en",
+    "chaine": "VISIT CROATIA",
+    "date": "2026-12-20",
+    "duree": 417
+   },
+   {
+    "id": "sDxontP18A4",
+    "format": "short",
+    "titre": "Kosirina, Otok Murter📍#shorts #shortvideo #short #shortsfeed #travel #summer2026 #croatia",
+    "langue": "hr",
+    "chaine": "Natura Therapy ",
+    "date": "2026-08-13",
+    "duree": 26
+   },
+   {
+    "id": "E_695ZbHycM",
+    "format": "short",
+    "titre": "#shorts #croatia #travelshorts ,#kosirina#nature",
+    "langue": "en",
+    "chaine": "ZA 10",
+    "date": "2026-08-03",
+    "duree": 18
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Luka Krijal": {
+  "fiche": "croatie-premuda-luka-krijal",
+  "nom": "Luka Krijal",
+  "videos": [
+   {
+    "id": "NLqxYQLVFMw",
+    "format": "video",
+    "titre": "Otok Premuda! #istrazivanje #urbex #avantura #abandoned #abandonedplaces",
+    "langue": "hr",
+    "chaine": "Terra Croatia",
+    "date": "2026-12-20",
+    "duree": 93
+   },
+   {
+    "id": "07O7AHXKoB0",
+    "format": "video",
+    "titre": "Premuda: la isla de 40 habitantes donde nacieron los abuelos de mi marido 🇭🇷 #mujeresquelideran",
+    "langue": "es",
+    "chaine": "El corazón del líder Susana Cardozo ",
+    "date": "2026-12-02",
+    "duree": 120
+   },
+   {
+    "id": "qfpdTJVr6VU",
+    "format": "video",
+    "titre": "Katedrala Premuda, Croatia",
+    "langue": "en",
+    "chaine": "Scuba Diving Lyndon",
+    "date": "2026-09-25",
+    "duree": 97
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Kamporska draga": {
+  "fiche": "croatie-rab-kamporska-draga",
+  "nom": "Kamporska draga",
+  "videos": [
+   {
+    "id": "LBfasLVF3rc",
+    "format": "short",
+    "titre": "Two Landscapes, One Photo | Kamenjak, Rab",
+    "langue": "en",
+    "chaine": "PLANET UNTOLD TX",
+    "date": "2026-12-17",
+    "duree": 48
+   },
+   {
+    "id": "fEbuSLOB8w4",
+    "format": "short",
+    "titre": "Why the Ferry to Rab Makes You Check Your Ticket",
+    "langue": "en",
+    "chaine": "PLANET UNTOLD TX",
+    "date": "2026-12-16",
+    "duree": 42
+   },
+   {
+    "id": "_7xhV2OzteY",
+    "format": "video",
+    "titre": "Rab, Croatia | The Island That Tricks You From the Ferry",
+    "langue": "en",
+    "chaine": "PLANET UNTOLD TX",
+    "date": "2026-12-16",
+    "duree": 488
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Sidrište Sveti Ante": {
+  "fiche": "croatie-silba-sidriste-sveti-ante",
+  "nom": "Sidrište Sveti Ante",
+  "videos": [
+   {
+    "id": "JSsLFPuY7Yg",
+    "format": "short",
+    "titre": "Silba Looks Fake in the Adriatic",
+    "langue": "en",
+    "chaine": "Secret Latitudes",
+    "date": "2026-12-16",
+    "duree": 45
+   },
+   {
+    "id": "vORQwznI1q8",
+    "format": "short",
+    "titre": "Silba Looks Fake on a Budget",
+    "langue": "en",
+    "chaine": "Secret Latitudes",
+    "date": "2026-12-11",
+    "duree": 40
+   },
+   {
+    "id": "qf0K8lau6Pk",
+    "format": "video",
+    "titre": "Arrival of catamaran SILBA in Crikvenica, Croatia 30.8.2026 (Jadrolinija)",
+    "langue": "hr",
+    "chaine": "Bruto Neto",
+    "date": "2026-08-30",
+    "duree": 230
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Šipanska Luka": {
+  "fiche": "croatie-sipan-sipanska-luka",
+  "nom": "Šipanska Luka",
+  "videos": [
+   {
+    "id": "x8CBzGtSEEk",
+    "format": "video",
+    "titre": "Slow Island Life in Šipanska Luka, Croatia 🇭🇷⚓ | 4K #Shorts",
+    "langue": "en",
+    "chaine": "Leo Zovko",
+    "date": "2026-12-17",
+    "duree": 79
+   },
+   {
+    "id": "Rlj6jy-KClk",
+    "format": "short",
+    "titre": "OTOK ŠIPAN - SUĐURAĐ - AVGUST 2026.",
+    "langue": "sr",
+    "chaine": "Srce lutajuće",
+    "date": "2026-12-12",
+    "duree": 58
+   },
+   {
+    "id": "n_CXejSe8dI",
+    "format": "short",
+    "titre": "OTOK ŠIPAN - PLAŽA PRIJEŽBA - ŠIPANSKA LUKA",
+    "langue": "sr",
+    "chaine": "Srce lutajuće",
+    "date": "2026-12-11",
+    "duree": 24
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Uvala Nečujam": {
+  "fiche": "croatie-solta-uvala-necujam",
+  "nom": "Uvala Nečujam",
+  "videos": [
+   {
+    "id": "SM7D9lE4q5Y",
+    "format": "short",
+    "titre": "Sunset at Island Solta - Uvala Necujam #gosailingbehappy #segelschulenamaste #croatia",
+    "langue": "en",
+    "chaine": "Segelschule Namaste",
+    "date": "2025-10-15",
+    "duree": 27
+   },
+   {
+    "id": "ig-kmAsjUBk",
+    "format": "video",
+    "titre": "Mala Maslinica, Nečujam, Šolta Island, Croatia",
+    "langue": "hr",
+    "chaine": "Kangaroo Stu",
+    "date": "2025-08-17",
+    "duree": 170
+   },
+   {
+    "id": "xwe21Ud0Zsg",
+    "format": "video",
+    "titre": "Croatia, Šolta island - Nečujam",
+    "langue": "hr",
+    "chaine": "Bruno",
+    "date": "2025-08-06",
+    "duree": 132
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Uvala Šešula": {
+  "fiche": "croatie-solta-uvala-sesula",
+  "nom": "Uvala Šešula",
+  "videos": [
+   {
+    "id": "54tlMeDICwM",
+    "format": "video",
+    "titre": "Šolta (Croatia) - A Walk Through the Island",
+    "langue": "en",
+    "chaine": "Sid Kathirvel",
+    "date": "2026-12-05",
+    "duree": 559
+   },
+   {
+    "id": "XPnSMnwgkUY",
+    "format": "video",
+    "titre": "OTOK ŠOLTA DAN 1",
+    "langue": "en",
+    "chaine": "JURIĆI",
+    "date": "2026-11-05",
+    "duree": 135
+   },
+   {
+    "id": "mx6Ps1PTL_8",
+    "format": "short",
+    "titre": "Maslinica, Šolta Island, Croatia – Harbour & Adriatic Sea | HomeRent  #travel #homerent #croatia",
+    "langue": "en",
+    "chaine": "HomeRent",
+    "date": "2026-10-29",
+    "duree": 15
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Uvala Bok": {
+  "fiche": "croatie-susak-uvala-bok",
+  "nom": "Uvala Bok",
+  "videos": [
+   {
+    "id": "d1lBy7UdQtE",
+    "format": "video",
+    "titre": "Susak, uvala Bok",
+    "langue": "hr",
+    "chaine": "Roland Roli",
+    "date": "2023-09-21",
+    "duree": 85
+   },
+   {
+    "id": "jX4ZfTU8IFQ",
+    "format": "video",
+    "titre": "Unbelievable Beach Scenes Around the World: Mali Bok, Croatia WOW!Orlec",
+    "langue": "zx",
+    "chaine": "© SashM",
+    "date": "2023-06-12",
+    "duree": 490
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Uvala Vinogradišće": {
+  "fiche": "croatie-sveti-klement-uvala-vinogradisce",
+  "nom": "Uvala Vinogradišće",
+  "videos": [
+   {
+    "id": "0z5CdZFbamA",
+    "format": "short",
+    "titre": "#Croatia #Hvar #Delve #Fortica #Dubrovnik #Jerolim #Marinkovac #sveti #Klement #Ston #Lokrum #usa",
+    "langue": "en",
+    "chaine": "Air travel bargain ",
+    "date": "2025-12-14",
+    "duree": 16
+   },
+   {
+    "id": "vDjsTgOsT44",
+    "format": "video",
+    "titre": "Croatia 25  Auf Richtung Hvar und Marina Palmizana auf der Pakleni Insel Sveti Klement",
+    "langue": "de",
+    "chaine": "Rainer W. Aquamarin II",
+    "date": "2025-10-05",
+    "duree": 337
+   },
+   {
+    "id": "PWKp95gFFFo",
+    "format": "short",
+    "titre": "Koszt bojki w Sveti Klement (Paklinski otoci). #sailinglife #sailingcroatia",
+    "langue": "pl",
+    "chaine": "Prawieidealna",
+    "date": "2025-09-25",
+    "duree": 28
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Uvala Vela Sabuša": {
+  "fiche": "croatie-ugljan-uvala-vela-sabusa",
+  "nom": "Uvala Vela Sabuša",
+  "videos": [
+   {
+    "id": "NW3iN6uXCZI",
+    "format": "video",
+    "titre": "Falkensteiner Residences Senia - Inside This Stunning Hotel | Ugljan, Croatia🌟",
+    "langue": "en",
+    "chaine": "TripToHotelsReview",
+    "date": "2026-12-05",
+    "duree": 112
+   },
+   {
+    "id": "03AFKehQVD0",
+    "format": "short",
+    "titre": "Ugljan 🇭🇷",
+    "langue": "hr",
+    "chaine": "Braja Brajko",
+    "date": "2026-11-05",
+    "duree": 60
+   },
+   {
+    "id": "mUvk4I5s4nM",
+    "format": "short",
+    "titre": "Ugljan,Otok Ugljan 🇭🇷",
+    "langue": "hr",
+    "chaine": "Braja Brajko",
+    "date": "2026-11-05",
+    "duree": 60
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Uvala Maračol": {
+  "fiche": "croatie-unije-uvala-maracol",
+  "nom": "Uvala Maračol",
+  "videos": [
+   {
+    "id": "cN2UaeLVsHM",
+    "format": "short",
+    "titre": "Baia di Maracol",
+    "langue": "it",
+    "chaine": "TheZeta58",
+    "date": "2026-04-29",
+    "duree": 29
+   },
+   {
+    "id": "nafxGt2crHA",
+    "format": "short",
+    "titre": "MARAČOL BuoyField - Unije Island - Croatia",
+    "langue": "en",
+    "chaine": "BUOYFRIEND - Sailor's Best Friend",
+    "date": "2024-09-28",
+    "duree": 59
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Luka Rukavac": {
+  "fiche": "croatie-vis-luka-rukavac",
+  "nom": "Luka Rukavac",
+  "videos": [
+   {
+    "id": "u7U4ewrFstU",
+    "format": "video",
+    "titre": "Chorwacja, na sprzedaż nowo wybudowany dom w Rukavac",
+    "langue": "pl",
+    "chaine": "Lechu podróżuje",
+    "date": "2024-06-13",
+    "duree": 196
+   },
+   {
+    "id": "WKS-CZmYWjU",
+    "format": "video",
+    "titre": "Apartament na wyspie Vis Rukavac 👍",
+    "langue": "pl",
+    "chaine": "Lechu podróżuje",
+    "date": "2024-06-09",
+    "duree": 386
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Uvala Stončica": {
+  "fiche": "croatie-vis-uvala-stoncica",
+  "nom": "Uvala Stončica",
+  "videos": [
+   {
+    "id": "T0Dhq8ykkhQ",
+    "format": "short",
+    "titre": "Stončica Bay in the Off-Season (Vis island) - Pure paradise ✨ Crystal Blue Waters & Starry Nights",
+    "langue": "en",
+    "chaine": "Vissija - Creative island living, Vis island (Cro)",
+    "date": "2026-12-19",
+    "duree": 17
+   },
+   {
+    "id": "gVDcEjGiqIo",
+    "format": "video",
+    "titre": "Blue Vis (3)- (Island Vis)-Rukavac-Milna-Stončica-City ​​of Vis)- Split",
+    "langue": "hr",
+    "chaine": "Adventure Catcher",
+    "date": "2023-05-26",
+    "duree": 134
+   },
+   {
+    "id": "iAAfco2cuS0",
+    "format": "short",
+    "titre": "STONČICA BAY | One of the most beautiful sandy beaches of island Vis #shorts #croatia #vis",
+    "langue": "en",
+    "chaine": "Wonders",
+    "date": "2023-04-02",
+    "duree": 36
+   }
+  ]
+ },
+ "mediterranee-guides/croatie/Stupica Vela": {
+  "fiche": "croatie-zirje-stupica-vela",
+  "nom": "Stupica Vela",
+  "videos": [
+   {
+    "id": "NDsyCw0ZvwI",
+    "format": "video",
+    "titre": "Nie przepadam za tą zatoką. Vela Stupica wyspa Żyrie #wyspy #chorwacja #zatoka #zagle #katamaran",
+    "langue": "pl",
+    "chaine": "Bryg Szkolenia Czartery Rejsy",
+    "date": "2026-09-01",
+    "duree": 115
+   },
+   {
+    "id": "f1Cl3f5n66o",
+    "format": "video",
+    "titre": "Zirje Croacia / Vela Stupica",
+    "langue": "es",
+    "chaine": "Sailing in the Paradise",
+    "date": "2026-08-20",
+    "duree": 147
+   },
+   {
+    "id": "XJYF3xLuKC8",
+    "format": "short",
+    "titre": "Restaurant: Vela Stupica",
+    "langue": "hr",
+    "chaine": "Cooco-man",
+    "date": "2026-08-14",
+    "duree": 15
    }
   ]
  },
@@ -6986,6 +8723,39 @@
    }
   ]
  },
+ "osm/w1234189657": {
+  "fiche": "cuba-base-de-pesca-deportiva-luis-salgado",
+  "nom": "Base de Pesca Deportiva \"Luis Salgado\"",
+  "videos": [
+   {
+    "id": "ZrezTbn9D-w",
+    "format": "video",
+    "titre": "Trump & Rubio Take MASSIVE Step Toward War With Cuba",
+    "langue": "en",
+    "chaine": "The Young Turks",
+    "date": "2026-12-23",
+    "duree": 764
+   },
+   {
+    "id": "8kWPAGtSfuA",
+    "format": "video",
+    "titre": "CUBA",
+    "langue": "es",
+    "chaine": "Cuba Indriany Vlogs",
+    "date": "2026-12-23",
+    "duree": 2219
+   },
+   {
+    "id": "-T4cDGJqrgs",
+    "format": "video",
+    "titre": "Cuba president vows ‘Hell on Earth’ as US plans possible military op",
+    "langue": "en",
+    "chaine": "CNN",
+    "date": "2026-12-21",
+    "duree": 923
+   }
+  ]
+ },
  "osm/n4408093795": {
   "fiche": "cuba-base-de-pesca-varadero",
   "nom": "Base de Pesca Varadero",
@@ -7016,6 +8786,72 @@
     "chaine": "Locovery Channel. VARADERO PESCA Y PLAYA",
     "date": "2025-09-21",
     "duree": 55
+   }
+  ]
+ },
+ "osm/n3666487431": {
+  "fiche": "cuba-base-de-pesca",
+  "nom": "Base de Pesca",
+  "videos": [
+   {
+    "id": "ZrezTbn9D-w",
+    "format": "video",
+    "titre": "Trump & Rubio Take MASSIVE Step Toward War With Cuba",
+    "langue": "en",
+    "chaine": "The Young Turks",
+    "date": "2026-12-23",
+    "duree": 764
+   },
+   {
+    "id": "8kWPAGtSfuA",
+    "format": "video",
+    "titre": "CUBA",
+    "langue": "es",
+    "chaine": "Cuba Indriany Vlogs",
+    "date": "2026-12-23",
+    "duree": 2219
+   },
+   {
+    "id": "c8e-kCR_XeU",
+    "format": "video",
+    "titre": "‘There Will Be Casualties’ If Trump Launches Invasion Of Cuba | William LeoGrande",
+    "langue": "en",
+    "chaine": "Times Radio",
+    "date": "2026-12-22",
+    "duree": 619
+   }
+  ]
+ },
+ "osm/n3469561195": {
+  "fiche": "cuba-cayo-coco-marina-gaviota-bautista",
+  "nom": "Marina Gaviota Bautista",
+  "videos": [
+   {
+    "id": "5OT1GYnw2do",
+    "format": "video",
+    "titre": "Cuba, Cayo Coco, Diciembre 2026. Hoteles cerrados. Vlog01.",
+    "langue": "es",
+    "chaine": "Julio Frozen Diver",
+    "date": "2026-12-15",
+    "duree": 235
+   },
+   {
+    "id": "12RRrY14PiM",
+    "format": "short",
+    "titre": "Cayo Coco y Cayo Guillermo 🇨🇺 Dos paraísos, un mismo sueño 😍 #viajes #playa #viral #shorts #viral",
+    "langue": "es",
+    "chaine": "Destinos de Ensueño",
+    "date": "2026-12-12",
+    "duree": 20
+   },
+   {
+    "id": "moi1jIQphEM",
+    "format": "video",
+    "titre": "It's Food Time, Memories Flamenco, Cayo Coco, Cuba",
+    "langue": "en",
+    "chaine": "My Trips",
+    "date": "2026-12-01",
+    "duree": 195
    }
   ]
  },
@@ -7118,6 +8954,72 @@
    }
   ]
  },
+ "osm/n3291957080": {
+  "fiche": "cuba-club-nautico-internacional-hemingway-de-la-habana",
+  "nom": "Club Nautico Internacional Hemingway de La Habana",
+  "videos": [
+   {
+    "id": "ZrezTbn9D-w",
+    "format": "video",
+    "titre": "Trump & Rubio Take MASSIVE Step Toward War With Cuba",
+    "langue": "en",
+    "chaine": "The Young Turks",
+    "date": "2026-12-23",
+    "duree": 764
+   },
+   {
+    "id": "8kWPAGtSfuA",
+    "format": "video",
+    "titre": "CUBA",
+    "langue": "es",
+    "chaine": "Cuba Indriany Vlogs",
+    "date": "2026-12-23",
+    "duree": 2219
+   },
+   {
+    "id": "c8e-kCR_XeU",
+    "format": "video",
+    "titre": "‘There Will Be Casualties’ If Trump Launches Invasion Of Cuba | William LeoGrande",
+    "langue": "en",
+    "chaine": "Times Radio",
+    "date": "2026-12-22",
+    "duree": 619
+   }
+  ]
+ },
+ "osm/w352388306": {
+  "fiche": "cuba-darsena",
+  "nom": "Dársena",
+  "videos": [
+   {
+    "id": "ZrezTbn9D-w",
+    "format": "video",
+    "titre": "Trump & Rubio Take MASSIVE Step Toward War With Cuba",
+    "langue": "en",
+    "chaine": "The Young Turks",
+    "date": "2026-12-23",
+    "duree": 764
+   },
+   {
+    "id": "8kWPAGtSfuA",
+    "format": "video",
+    "titre": "CUBA",
+    "langue": "es",
+    "chaine": "Cuba Indriany Vlogs",
+    "date": "2026-12-23",
+    "duree": 2219
+   },
+   {
+    "id": "-T4cDGJqrgs",
+    "format": "video",
+    "titre": "Cuba president vows ‘Hell on Earth’ as US plans possible military op",
+    "langue": "en",
+    "chaine": "CNN",
+    "date": "2026-12-21",
+    "duree": 923
+   }
+  ]
+ },
  "caraibes-gps/2.08/Golfo de Guacanayabo": {
   "fiche": "cuba-golfo-de-guacanayabo",
   "nom": "Golfo de Guacanayabo",
@@ -7148,6 +9050,39 @@
     "chaine": "Amancio, cultura y más.....",
     "date": "2023-09-13",
     "duree": 52
+   }
+  ]
+ },
+ "osm/n5465481321": {
+  "fiche": "cuba-isla-de-la-juventud-base-nautica-pesca-fly-avaloncuba",
+  "nom": "Base Náutica Pesca Fly Avaloncuba",
+  "videos": [
+   {
+    "id": "82yRQoRQdpc",
+    "format": "video",
+    "titre": "Vivir en la Isla de la Juventud | La isla de piratas y presos famosos de Cuba | 4K",
+    "langue": "es",
+    "chaine": "Kenny Tran",
+    "date": "2026-12-05",
+    "duree": 1626
+   },
+   {
+    "id": "T4RR5DxfNJI",
+    "format": "video",
+    "titre": "La Isla de la Juventud hablaba inglés y casi no queda en Cuba",
+    "langue": "es",
+    "chaine": "Planeta Wow",
+    "date": "2026-12-03",
+    "duree": 162
+   },
+   {
+    "id": "Eg5fCK9jQAU",
+    "format": "video",
+    "titre": "20 Datos Sobre la ISLA DE LA JUVENTUD, la Isla de CUBA Hecha de Un Mármol Que Nació en México",
+    "langue": "es",
+    "chaine": "LATAM Escondida",
+    "date": "2026-12-02",
+    "duree": 1423
    }
   ]
  },
