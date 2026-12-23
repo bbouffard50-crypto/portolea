@@ -1,7 +1,8 @@
 /* Portolea — cinéma 3D : la scène. Branche ciel, mer, vent et bateau dans la carte MapLibre (couches personnalisées) et leur
    donne le contexte `c` (CONTRAT.md ; choix et mesures : scene/RAPPORT.md). creer(carte, options) → null sans WebGL2 ;
    regler(etat) à chaque image ou changement (sans etat.temps : horloge réelle ; etat.taillePx : le pion ; etat.lisser === false :
-   aucun lissage, l'image ne dépend que de etat), qui rend la longueur du pion (px CSS) ; soleil() ; pret() ; retirer(). Null aussi
+   aucun lissage, l'image ne dépend que de etat ; etat.heureSuivie : l'appelant fait avancer l'heure lui-même, aucun saut n'est
+   fondu), qui rend la longueur du pion (px CSS) ; soleil() ; pret() ; retirer(). Null aussi
    sans couche color-relief, si le bateau ne se crée pas ou si la création lève : la carte est alors rendue intacte, la page reste
    en 2D. */
 (function () {
@@ -10,7 +11,7 @@
   var NS = 48, LARGE = '#124f8c', PALIERS = [1, 0.5, 0], T = 'EXT_disjoint_timer_query_webgl2';
   // Ciel sous la carte ; mer, ombres, brume, voile après toutes les couches drapées sur le relief (une seule pile de textures : la
   // mer lit la carte peinte pour ne rien poser sur la terre), sous les noms ; bateau au-dessus de tout.
-  var PASSES = [['ciel', 'ciel'], ['mer', 'mer'], ['vent', 'ombres'], ['brume', 'brume'], ['ciel', 'voile'], ['bateau', 'bateau']];
+  var PASSES = [['ciel', 'ciel'], ['mer', 'mer'], ['vent', 'ombres'], ['brume', 'brume'], ['ciel', 'voile'], ['ciel', 'lumieres'], ['bateau', 'bateau']];
   // Pendant le cinéma : routes (zigzags sur le relief) et frontières effacées par la peinture, sans transition (le relief garde en
   // texture la première image d'une transition) ; la nuit, noms clairs sur halo d'encre ; au-delà de 76°, noms de pays, d'îles et
   // de régions effacés (ils flotteraient sur l'horizon).
@@ -95,7 +96,8 @@ void main() {
     var c = { passe: '', mvp: new Float32Array(16), mvpInverse: new Float32Array(16), camera: [0, 0, 0], origine: [0, 0], vitesseMonde: [0, 0],
       temps: 0, taille: [1, 1], dpr: 1, mpp: 1, echelle: 1, qualite: qualiteFixe == null ? 1 : qualiteFixe, soleil: null, vent: { dir: 90, force: 0 },
       bateau: { x: 0, y: 0, cap: 0, type: 'cata', longueur: 12.8, echelle: 1, vitesse: 0, moteur: false, auPort: false, ferlage: 0 },
-      sillage: new Float32Array(NS * 3), sillageN: 0, heure: 12, brume: [1, 2, 1, 0, 0], pas: 1 / 60, derive: [0, 0], brouillard: B.f };
+      sillage: new Float32Array(NS * 3), sillageN: 0, heure: 12, brume: [1, 2, 1, 0, 0], pas: 1 / 60, derive: [0, 0], brouillard: B.f,
+      merc: [0, 0, 1], lumieres: null };   // merc : Mercator du bateau et échelle ; lumieres : villes éclairées la nuit (page)
     var L = new Float64Array(16), I = new Float64Array(16), piles = 1, image = 0, retouches = {}, brumee = false, px = taillePx;
     var ox = 0, oy = 0, k = 1, lat = 0, lng0 = null, tPrec = null, vitesseSure = false, t0 = performance.now(), horloge = true, sol = [NaN, NaN, NaN];
     var tImage = 0, moy = 16, cout = 0, lent = 0, vite = 0, tMontee = -1e9, niveau = 0, voulu = 0, tVoulu = 0, tBaisse = 0, tChange = -1e9, base = 0, vaine = 0, enChaine = false;
@@ -193,8 +195,10 @@ void main() {
       // (zoom ±1,5 — l'escale en fait 1,3 —, largeur de la vue) ou 2 min sans surcharge. Sans cela, la qualité battrait sans fin sur un GPU juste.
       if (mini && (Math.abs(z - zMini) > 1.5 || carte.transform.width !== wMini || maintenant - tLent > 120000)) mini = 0;
       if (m > haut) { lent += d; vite = 0; tLent = maintenant; } else if (m < bas) { vite += d; lent = 0; } else lent = vite = 0;
-      if (lent > 1000 && niveau < max && !vaine && maintenant - tChange > 1500) {   // la mesure a eu le temps de suivre le palier précédent
-        voulu = niveau + 1; tVoulu = maintenant;
+      // la mesure a eu le temps de suivre le palier précédent (0,7 s sous forte surcharge, sinon 1,5 s). Une surcharge de plus du
+      // double va droit au palier 3 : la densité est le vrai levier (de la qualité 1 à 0, la scène ne gagne que 0,5 à 1 ms)
+      if (lent > 1000 && niveau < max && !vaine && maintenant - tChange > (m > 1.5 * haut ? 700 : 1500)) {
+        voulu = m > 2 * haut && niveau < 3 && max >= 3 ? 3 : niveau + 1; tVoulu = maintenant;
         if (maintenant - tMontee < 10000) { mini = voulu; zMini = z; wMini = carte.transform.width; }
       }
       if (vite > 1200 && niveau > mini) { voulu = m < 0.5 * bas ? Math.max(mini, Math.min(base, niveau - 1)) : niveau - 1; tVoulu = maintenant; }
@@ -314,6 +318,8 @@ void main() {
       carte.getLayersOrder().forEach(function (id, i, o) {
         var t = carte.getLayer(id).type;
         if (TRAITS.test(id) && t === 'line') { retoucher(id, 'line-opacity-transition', SEC); retoucher(id, 'line-opacity', 0); }
+        // les noms de pays, en grandes capitales au premier plan, se posaient sur le bandeau (la page les montre en tampons)
+        if (id === 'places_country') retoucher(id, 'visibility', 'none');
         if (t === 'symbol') symboles.push(id);
         if (t === 'fill' && /^water/.test(id) && dessous && carte.getLayer(sous)) { eaux.push([id, o[i + 1]]); retoucher(id, 'fill-opacity-transition', SEC); }
         if (t === 'fill' && /^water/.test(id) && !dessous) retoucher(id, 'fill-opacity-transition', SEC);
@@ -360,6 +366,7 @@ void main() {
         if (!vivante) return px;
         etat = e; horloge = e.temps == null; t = horloge ? (performance.now() - t0) / 1000 : e.temps;
         lat = b.lat; ox = (b.lng + 180) / 360; oy = mercY(b.lat); k = 1 / (TOUR * Math.cos(b.lat * RAD));
+        c.merc[0] = ox; c.merc[1] = oy; c.merc[2] = k; c.lumieres = e.lumieres || null;
         // le pion : taillePx (de l'état, sinon de creer), mais 22 % du petit côté de la vue au plus, sans descendre sous 80 px
         px = Math.min(e.taillePx || taillePx * (0.73 + 0.27 * Math.min(1, Math.max(0, (carte.getZoom() - 9) / 1.2))), Math.max(80, 0.22 * Math.min(carte.transform.width, carte.transform.height)));
         lv = px * TOUR * Math.cos(b.lat * RAD) / (512 * Math.pow(2, carte.getZoom()));   // bateau à l'écran (m)
@@ -377,7 +384,7 @@ void main() {
         c.origine[0] = X; c.origine[1] = Y; tPrec = t;
         // L'heure : un saut (escale suivante, autre jour) se fond en 2,5 s par le plus court chemin ; l'avance continue passe telle quelle.
         h = e.heure;
-        if (doux && hCible === hCible && dt > 0 && dt < 0.5 && Math.abs(((h - hCible) % 24 + 36) % 24 - 12) > 0.25) {
+        if (doux && !e.heureSuivie && hCible === hCible && dt > 0 && dt < 0.5 && Math.abs(((h - hCible) % 24 + 36) % 24 - 12) > 0.25) {
           hDecal = ((c.heure - h) % 24 + 36) % 24 - 12; tDecal = t;
         }
         hCible = h;
@@ -403,7 +410,7 @@ void main() {
         }
         if (!carte.style || !carte.style._loaded) { finSillage(e, ox, oy, k, lv); return px; }   // style en rechargement (perte du contexte)
         // noms clairs la nuit, noms d'îles effacés en forte inclinaison (avec hystérésis : pas de va-et-vient)
-        x = !!c.soleil && c.soleil.nuit > (nocturne ? 0.45 : 0.55);
+        x = !!c.soleil && c.soleil.nuit > (nocturne ? 0.1 : 0.2);   // dès le coucher : au crépuscule, les noms sombres viraient au rose
         if (x !== nocturne) { nocturne = x; symboles.forEach(function (id) { var q; for (q in NUIT) retoucher(id, q, x ? NUIT[q] : undefined); }); }
         x = carte.getPitch() > (incline ? 74 : 76);
         if (x !== incline) { incline = x; HAUTS.forEach(function (id) { retoucher(id, 'text-opacity', x ? 0 : undefined); }); }
