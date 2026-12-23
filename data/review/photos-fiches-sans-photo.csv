@@ -300,7 +300,6 @@ atlantique-guides/osm-es/Porto Deportivo de Ribadeo,espagne-galice-porto-deporti
 atlantique-guides/osm-es/Porto Deportivo de Viveiro,espagne-galice-porto-deportivo-de-viveiro,Porto Deportivo de Viveiro,port_marina,43.667467,-7.594817,0
 atlantique-guides/osm-es/Porto do Freixo,espagne-galice-porto-do-freixo,Porto do Freixo,port_marina,42.7952,-8.945043,0
 atlantique-guides/osm-es/Real Club Náutico Portosín,espagne-galice-real-club-nautico-portosin,Real Club Náutico Portosín,port_marina,42.763445,-8.944824,0
-atlantique-guides/galice/Sanxenxo,espagne-galice-sanxenxo,Sanxenxo,port_marina,42.3981,-8.8041,2
 atlantique-guides/galice/Vigo,espagne-galice-vigo,Vigo,port_marina,42.2416,-8.7243,0
 atlantique-guides/canaries/Las Palmas,espagne-grande-canarie-las-palmas,Las Palmas,port_marina,28.141,-15.4142,0
 mediterranee-guides/baleares/Botafoc,espagne-ibiza-botafoc,Botafoc,port_marina,38.9152,1.4417,0
@@ -446,10 +445,8 @@ atlantique-guides/bretagne/Penfret,france-archipel-des-glenan-penfret,Penfret,mo
 atlantique-guides/bretagne/Aber Benoît,france-bretagne-aber-benoit,Aber Benoît,mouillage,48.576,-4.6,1
 atlantique-guides/bretagne/Aber Wrac'h,france-bretagne-aber-wrac-h,Aber Wrac'h,port_marina,48.599,-4.5612,1
 atlantique-guides/bretagne/Anse des Sévignés,france-bretagne-anse-des-sevignes,Anse des Sévignés,mouillage,48.669,-2.285,2
-atlantique-guides/bretagne/Arradon,france-bretagne-arradon,Arradon,mouillage,47.6155,-2.829,2
 atlantique-guides/bretagne/Beg-Meil,france-bretagne-beg-meil,Beg-Meil,mouillage,47.86,-3.9815,2
 atlantique-guides/bretagne/Bénodet,france-bretagne-benodet,Bénodet,port_marina,47.8814,-4.1164,3
-atlantique-guides/bretagne/Bertheaume,france-bretagne-bertheaume,Bertheaume,mouillage,48.3403,-4.6979,2
 atlantique-guides/bretagne/Brest - Marina du Château,france-bretagne-brest-marina-du-chateau,Brest - Marina du Château,port_marina,48.379,-4.4894,3
 atlantique-guides/bretagne/Brest / Moulin Blanc,france-bretagne-brest-moulin-blanc,Brest,port_marina,48.3938,-4.4313,3
 atlantique-guides/bretagne/Brignogan,france-bretagne-brignogan,Brignogan,mouillage,48.6745,-4.321,3
@@ -490,7 +487,6 @@ atlantique-guides/bretagne/Morlaix,france-bretagne-morlaix,Morlaix,port_marina,4
 atlantique-guides/osm-fr/Mouillage de la Palud,france-bretagne-mouillage-de-la-palud,Mouillage de la Palud,mouillage,48.697567,-3.637583,2
 atlantique-guides/osm-fr/Nantouar,france-bretagne-nantouar,Nantouar,mouillage,48.804333,-3.397833,3
 atlantique-guides/bretagne/Penpoull,france-bretagne-penpoull,Penpoull,mouillage,48.6835,-3.967,3
-atlantique-guides/bretagne/Perros-Guirec,france-bretagne-perros-guirec,Perros-Guirec,port_marina,48.81,-3.4372,2
 atlantique-guides/osm-fr/Plage de Trestraou,france-bretagne-plage-de-trestraou,Plage de Trestraou,mouillage,48.819633,-3.4547,2
 atlantique-guides/bretagne/Ploumanac'h,france-bretagne-ploumanac-h,Ploumanac'h,port_marina,48.829,-3.4905,2
 atlantique-guides/bretagne/Pont-Aven,france-bretagne-pont-aven,Pont-Aven,port_marina,47.854,-3.747,3
@@ -565,10 +561,8 @@ mediterranee-guides/corse/Port de Taverna,france-corse-port-de-taverna,Port de T
 mediterranee-guides/osm-fr/Port Jean-Baptiste Tomi,france-corse-port-jean-baptiste-tomi,Port Jean-Baptiste Tomi,port_marina,41.707385,8.794679,2
 mediterranee-guides/corse/Port Toga (Bastia),france-corse-port-toga-bastia,Port Toga (Bastia),port_marina,42.7117,9.4556,3
 mediterranee-guides/corse/Port Xavier Colonna,france-corse-port-xavier-colonna,Port Xavier Colonna,port_marina,42.5641,8.7572,3
-mediterranee-guides/corse/Vieux-Port de Bastia,france-corse-vieux-port-de-bastia,Vieux-Port de Bastia,port_marina,42.6955,9.4512,2
 atlantique-guides/hauts-de-france/Boulogne-sur-Mer,france-hauts-de-france-boulogne-sur-mer,Boulogne-sur-Mer,port_marina,50.7239,1.5994,2
 atlantique-guides/hauts-de-france/Calais – Bassin de l'Ouest,france-hauts-de-france-calais-bassin-de-l-ouest,Calais – Bassin de l'Ouest,port_marina,50.9607,1.8421,3
-atlantique-guides/hauts-de-france/Dunkerque – Bassin du Commerce,france-hauts-de-france-dunkerque-bassin-du-commerce,Dunkerque – Bassin du Commerce,port_marina,51.0405,2.3767,2
 atlantique-guides/hauts-de-france/Dunkerque – Port du Grand Large,france-hauts-de-france-dunkerque-port-du-grand-large,Dunkerque – Port du Grand Large,port_marina,51.0462,2.3728,2
 atlantique-guides/hauts-de-france/Étaples – Le Touquet,france-hauts-de-france-etaples-le-touquet,Étaples – Le Touquet,port_marina,50.5142,1.6338,3
 atlantique-guides/hauts-de-france/Gravelines – Bassin Vauban,france-hauts-de-france-gravelines-bassin-vauban,Gravelines – Bassin Vauban,port_marina,50.9856,2.1196,3
@@ -590,7 +584,6 @@ atlantique-guides/pays-de-la-loire/Mouillages du Bois de la Chaise,france-ile-de
 atlantique-guides/pays-de-la-loire/Port de Noirmoutier-en-l'Île,france-ile-de-noirmoutier-port-de-noirmoutier-en-l-ile,Port de Noirmoutier-en-l'Île,port_marina,46.9984,-2.2408,3
 atlantique-guides/nouvelle-aquitaine/Mouillage du Fier d'Ars,france-ile-de-re-mouillage-du-fier-d-ars,Mouillage du Fier d'Ars,mouillage,46.2188,-1.4868,1
 atlantique-guides/nouvelle-aquitaine/Port d'Ars-en-Ré,france-ile-de-re-port-d-ars-en-re,Port d'Ars-en-Ré,port_marina,46.2146,-1.509,3
-atlantique-guides/nouvelle-aquitaine/Port de Loix,france-ile-de-re-port-de-loix,Port de Loix,mouillage,46.2155,-1.4387,2
 atlantique-guides/nouvelle-aquitaine/Port de Saint-Martin-de-Ré,france-ile-de-re-port-de-saint-martin-de-re,Port de Saint-Martin-de-Ré,port_marina,46.2064,-1.3679,3
 atlantique-guides/bretagne/Île de Sein,france-ile-de-sein-mouillage,Île de Sein,mouillage,48.0385,-4.8505,3
 mediterranee-guides/provence-cote-d-azur/Plateau du Milieu,france-iles-de-lerins-plateau-du-milieu,Plateau du Milieu,mouillage,43.5133,7.0469,3
@@ -607,7 +600,6 @@ atlantique-guides/normandie/Honfleur,france-normandie-honfleur,Honfleur,port_mar
 atlantique-guides/normandie/Îles Saint-Marcouf,france-normandie-iles-saint-marcouf,Îles Saint-Marcouf,mouillage,49.4972,-1.1454,3
 atlantique-guides/normandie/Isigny-sur-Mer,france-normandie-isigny-sur-mer,Isigny-sur-Mer,port_marina,49.321,-1.1022,3
 atlantique-guides/osm-fr/La Conchée (Sud),france-normandie-la-conchee-sud,La Conchée (Sud),mouillage,48.87457,-1.75321,2
-atlantique-guides/normandie/Le Havre,france-normandie-le-havre,Le Havre,port_marina,49.4893,0.0919,2
 atlantique-guides/normandie/Le Tréport,france-normandie-le-treport,Le Tréport,port_marina,50.0601,1.3765,3
 atlantique-guides/osm-fr/Les Huguenans,france-normandie-les-huguenans,Les Huguenans,mouillage,48.871656,-1.767501,2
 atlantique-guides/normandie/Omonville-la-Rogue,france-normandie-omonville-la-rogue,Omonville-la-Rogue,mouillage,49.7058,-1.8346,3
@@ -615,16 +607,13 @@ atlantique-guides/normandie/Ouistreham,france-normandie-ouistreham,Ouistreham,po
 atlantique-guides/osm-fr/Port de Querqueville,france-normandie-port-de-querqueville,Port de Querqueville,port_marina,49.669313,-1.68029,2
 atlantique-guides/osm-fr/Port de Tourlaville,france-normandie-port-de-tourlaville,Port de Tourlaville,port_marina,49.652074,-1.58522,2
 atlantique-guides/osm-fr/Port du Cap Levy,france-normandie-port-du-cap-levy,Port du Cap Levy,port_marina,49.687493,-1.47317,2
-atlantique-guides/osm-fr/Port du Havre-Antifer,france-normandie-port-du-havre-antifer,Port du Havre-Antifer,port_marina,49.659102,0.133854,2
 atlantique-guides/osm-fr/Port du Houguet,france-normandie-port-du-houguet,Port du Houguet,port_marina,49.658822,-1.885586,1
-atlantique-guides/normandie/Port-en-Bessin-Huppain,france-normandie-port-en-bessin-huppain,Port-en-Bessin-Huppain,port_marina,49.3493,-0.7559,2
 atlantique-guides/osm-fr/Port Homard,france-normandie-port-homard,Port Homard,mouillage,48.8715,-1.834937,2
 atlantique-guides/osm-fr/Port Marie,france-normandie-port-marie,Port Marie,mouillage,48.86981,-1.825109,2
 atlantique-guides/osm-fr/Port Pignot,france-normandie-port-pignot,Port Pignot,port_marina,49.693936,-1.461708,3
 atlantique-guides/osm-fr/Port Racine,france-normandie-port-racine,Port Racine,port_marina,49.712182,-1.896818,2
 atlantique-guides/normandie/Portbail,france-normandie-portbail,Portbail,port_marina,49.3298,-1.7054,3
 atlantique-guides/normandie/Rade de Saint-Vaast – Tatihou,france-normandie-rade-de-saint-vaast-tatihou,Rade de Saint-Vaast – Tatihou,mouillage,49.5913,-1.2444,3
-atlantique-guides/normandie/Saint-Vaast-la-Hougue,france-normandie-saint-vaast-la-hougue,Saint-Vaast-la-Hougue,port_marina,49.5877,-1.2622,2
 atlantique-guides/nouvelle-aquitaine/Anglet,france-nouvelle-aquitaine-anglet,Anglet,port_marina,43.5254,-1.5073,3
 atlantique-guides/nouvelle-aquitaine/Banc d'Arguin,france-nouvelle-aquitaine-banc-d-arguin,Banc d'Arguin,mouillage,44.5849,-1.2446,3
 atlantique-guides/nouvelle-aquitaine/Blaye,france-nouvelle-aquitaine-blaye,Blaye,port_marina,45.1249,-0.666,3
@@ -638,7 +627,6 @@ atlantique-guides/nouvelle-aquitaine/Fouras – Port Sud,france-nouvelle-aquitai
 atlantique-guides/nouvelle-aquitaine/Hendaye,france-nouvelle-aquitaine-hendaye,Hendaye,port_marina,43.3694,-1.7843,3
 atlantique-guides/osm-fr/La Nivelle - Port,france-nouvelle-aquitaine-la-nivelle-port,La Nivelle - Port,port_marina,43.382089,-1.657609,2
 atlantique-guides/nouvelle-aquitaine/La Vigne,france-nouvelle-aquitaine-la-vigne,La Vigne,port_marina,44.6746,-1.2388,3
-atlantique-guides/osm-fr/Port Bayonne Anglet,france-nouvelle-aquitaine-port-bayonne-anglet,Port Bayonne Anglet,port_marina,43.522267,-1.495902,2
 atlantique-guides/nouvelle-aquitaine/Port de Châtelaillon-Plage,france-nouvelle-aquitaine-port-de-chatelaillon-plage,Port de Châtelaillon-Plage,port_marina,46.0616,-1.0944,3
 atlantique-guides/nouvelle-aquitaine/Port de La Palmyre,france-nouvelle-aquitaine-port-de-la-palmyre,Port de La Palmyre,port_marina,45.6846,-1.1837,3
 atlantique-guides/nouvelle-aquitaine/Port de La Tremblade,france-nouvelle-aquitaine-port-de-la-tremblade,Port de La Tremblade,port_marina,45.7676,-1.1373,3
@@ -708,7 +696,6 @@ mediterranee-guides/iles-ioniennes/Poros harbour,grece-cephalonie-poros-harbour,
 mediterranee-guides/iles-ioniennes/Sami port,grece-cephalonie-sami-port,Sami port,port_marina,38.2535,20.6482,3
 mediterranee-guides/iles-ioniennes/Agios Stefanos bay,grece-corfou-agios-stefanos-bay,Agios Stefanos bay,mouillage,39.7662,19.95,2
 mediterranee-guides/iles-ioniennes/Kalami bay,grece-corfou-kalami-bay,Kalami bay,mouillage,39.7419,19.9359,3
-mediterranee-guides/iles-ioniennes/Kassiopi harbour,grece-corfou-kassiopi-harbour,Kassiopi harbour,port_marina,39.7906,19.9228,2
 mediterranee-guides/iles-ioniennes/Mandraki Harbour,grece-corfou-mandraki-harbour,Mandraki Harbour,port_marina,39.6247,19.9284,3
 mediterranee-guides/osm-gr/Cleopatra Marina,grece-cote-ionienne-cleopatra-marina,Cleopatra Marina,port_marina,38.949097,20.763155,2
 mediterranee-guides/osm-gr/Kerentzas,grece-cote-ionienne-kerentzas,Kerentzas,port_marina,39.21666,20.482846,2
@@ -721,13 +708,10 @@ mediterranee-guides/crete/Agia Galini harbour,grece-crete-ile-agia-galini-harbou
 mediterranee-guides/crete/Agia Roumeli ferry pier,grece-crete-ile-agia-roumeli-ferry-pier,Agia Roumeli ferry pier,port_marina,35.2283,23.9604,2
 mediterranee-guides/crete/Arvi harbour,grece-crete-ile-arvi-harbour,Arvi harbour,port_marina,34.9909,25.4543,2
 mediterranee-guides/crete/Chania — Nea Chora fishing harbour,grece-crete-ile-chania-nea-chora-fishing-harbour,Chania — Nea Chora fishing harbour,port_marina,35.516,24.0082,3
-mediterranee-guides/crete/Chrysi island — boat landing,grece-crete-ile-chrysi-island-boat-landing,Chrysi island — boat landing,mouillage,34.8705,25.7214,2
 mediterranee-guides/crete/Dia island — south coves,grece-crete-ile-dia-island-south-coves,Dia island — south coves,mouillage,35.4405,25.1899,2
-mediterranee-guides/crete/Falasarna harbour,grece-crete-ile-falasarna-harbour,Falasarna harbour,mouillage,35.4785,23.5678,2
 mediterranee-guides/crete/Finikas Bay,grece-crete-ile-finikas-bay,Finikas Bay,mouillage,35.199,24.0719,3
 mediterranee-guides/crete/Frangokastello harbour,grece-crete-ile-frangokastello-harbour,Frangokastello harbour,mouillage,35.1798,24.2315,3
 mediterranee-guides/crete/Georgioupoli — Almyros river mouth,grece-crete-ile-georgioupoli-almyros-river-mouth,Georgioupoli — Almyros river mouth,mouillage,35.366,24.2626,3
-mediterranee-guides/crete/Imeri Gramvousa,grece-crete-ile-imeri-gramvousa,Imeri Gramvousa,mouillage,35.6063,23.5789,2
 mediterranee-guides/crete/Kalyves harbour,grece-crete-ile-kalyves-harbour,Kalyves harbour,port_marina,35.4525,24.1786,3
 mediterranee-guides/crete/Kolymvari harbour,grece-crete-ile-kolymvari-harbour,Kolymvari harbour,port_marina,35.5458,23.7799,3
 mediterranee-guides/crete/Loutro,grece-crete-ile-loutro,Loutro,mouillage,35.1992,24.0817,2
@@ -745,14 +729,11 @@ mediterranee-guides/crete/Sougia harbour,grece-crete-ile-sougia-harbour,Sougia h
 mediterranee-guides/crete/Stavros cove,grece-crete-ile-stavros-cove,Stavros cove,mouillage,35.5916,24.0967,2
 mediterranee-guides/crete/Tsoutsouros harbour,grece-crete-ile-tsoutsouros-harbour,Tsoutsouros harbour,port_marina,34.9847,25.2865,2
 mediterranee-guides/osm-gr/Bali Marina,grece-crete-bali-marina,Bali Marina,port_marina,35.413615,24.783875,2
-mediterranee-guides/osm-gr/Marina of Agios Nikolaos,grece-crete-marina-of-agios-nikolaos,Marina of Agios Nikolaos,port_marina,35.186371,25.718358,2
 mediterranee-guides/osm-gr/Marina of Ierapetra,grece-crete-marina-of-ierapetra,Marina of Ierapetra,port_marina,35.003236,25.736356,2
 mediterranee-guides/osm-gr/Myrtos Marina,grece-crete-myrtos-marina,Myrtos Marina,port_marina,35.003417,25.587701,2
-mediterranee-guides/osm-gr/Yachthafen Chania,grece-crete-yachthafen-chania,Yachthafen Chania,port_marina,35.519206,24.020853,2
 mediterranee-guides/osm-gr/Alieytiko katafygio Ermoupolis (Karnagio),grece-cyclades-et-dodecanese-alieytiko-katafygio-ermoupolis-karnagio,Alieytiko katafygio Ermoupolis (Karnagio),port_marina,37.436007,24.93674,3
 mediterranee-guides/osm-gr/Alieytiko katafygio Foinika,grece-cyclades-et-dodecanese-alieytiko-katafygio-foinika,Alieytiko katafygio Foinika,port_marina,37.397436,24.876311,2
 mediterranee-guides/osm-gr/Korthiou,grece-cyclades-et-dodecanese-korthiou,Korthiou,port_marina,37.776737,24.953577,2
-mediterranee-guides/osm-gr/Kos Harbour,grece-cyclades-et-dodecanese-kos-harbour,Kos Harbour,port_marina,36.895844,27.288087,2
 mediterranee-guides/osm-gr/Limin Loutra,grece-cyclades-et-dodecanese-limin-loutra,Limin Loutra,port_marina,37.442531,24.426018,3
 mediterranee-guides/osm-gr/Lipsi Marina,grece-cyclades-et-dodecanese-lipsi-marina,Lipsi Marina,port_marina,37.294712,26.767153,2
 mediterranee-guides/osm-gr/Livádhi,grece-cyclades-et-dodecanese-livadhi,Livádhi,port_marina,37.142424,24.515697,2
@@ -789,7 +770,6 @@ mediterranee-guides/osm-gr/Old Town Marine (NAOK),grece-iles-ioniennes-old-town-
 mediterranee-guides/osm-gr/Roda Marine,grece-iles-ioniennes-roda-marine,Roda Marine,port_marina,39.791789,19.791397,3
 mediterranee-guides/iles-ioniennes/Frikes harbour,grece-ithaque-frikes-harbour,Frikes harbour,port_marina,38.459,20.665,2
 mediterranee-guides/iles-ioniennes/Vathy harbour (Ithaca),grece-ithaque-vathy-harbour-ithaca,Vathy harbour (Ithaca),port_marina,38.3661,20.715,2
-mediterranee-guides/dodecanese/Karpathos — Diafani harbour,grece-karpathos-karpathos-diafani-harbour,Karpathos — Diafani harbour,port_marina,35.7557,27.2136,2
 mediterranee-guides/dodecanese/Karpathos — Pigadia port,grece-karpathos-karpathos-pigadia-port,Karpathos — Pigadia port,port_marina,35.5093,27.2133,3
 mediterranee-guides/dodecanese/Karpathos — Tristomo bay,grece-karpathos-karpathos-tristomo-bay,Karpathos — Tristomo bay,mouillage,35.8225,27.216,2
 mediterranee-guides/dodecanese/Kasos — Fry harbour,grece-kassos-kasos-fry-harbour,Kasos — Fry harbour,port_marina,35.419,26.9265,3
@@ -812,7 +792,6 @@ mediterranee-guides/peloponnese/Kyparissi harbour,grece-peloponnese-kyparissi-ha
 mediterranee-guides/peloponnese/Monemvasia harbour,grece-peloponnese-monemvasia-harbour,Monemvasia harbour,port_marina,36.6833,23.039,2
 mediterranee-guides/peloponnese/Plaka harbour,grece-peloponnese-plaka-harbour,Plaka harbour,port_marina,37.146,22.8933,2
 mediterranee-guides/golfe-saronique/Russian Bay,grece-poros-russian-bay,Russian Bay,mouillage,37.5181,23.4333,2
-mediterranee-guides/dodecanese/Lindos bay,grece-rhodes-lindos-bay,Lindos bay,mouillage,36.0962,28.0878,2
 mediterranee-guides/dodecanese/Mandraki Harbour,grece-rhodes-mandraki-harbour,Mandraki Harbour,port_marina,36.4491,28.2266,2
 mediterranee-guides/dodecanese/Rhodes Marina,grece-rhodes-rhodes-marina,Rhodes Marina,port_marina,36.4342,28.2386,3
 mediterranee-guides/cyclades/Kamares port,grece-siphnos-kamares-port,Kamares port,port_marina,36.9903,24.674,2
@@ -825,7 +804,6 @@ mediterranee-guides/osm-gr/Molos,grece-sporades-et-golfe-pagasetique-molos,Molos
 mediterranee-guides/osm-gr/Ormos Katavathra,grece-sporades-et-golfe-pagasetique-ormos-katavathra,Ormos Katavathra,port_marina,39.18476,23.444652,2
 mediterranee-guides/osm-gr/Volos,grece-sporades-et-golfe-pagasetique-volos,Volos,port_marina,39.360441,22.942421,3
 mediterranee-guides/dodecanese/Gialos harbour,grece-symi-gialos-harbour,Gialos harbour,port_marina,36.616,27.8368,2
-mediterranee-guides/dodecanese/Panormitis bay,grece-symi-panormitis-bay,Panormitis bay,mouillage,36.5502,27.8447,2
 mediterranee-guides/iles-ioniennes/Agios Nikolaos harbour,grece-zante-agios-nikolaos-harbour,Agios Nikolaos harbour,port_marina,37.907,20.7058,3
 caraibes-gps/4.20/Beauséjour Bay,grenade-beausejour-bay,Beauséjour Bay,mouillage,12.09792,-61.75409,3
 guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Anse La Roche,grenade-carriacou-anse-la-roche,Anse La Roche,mouillage,12.518358,-61.4479032,2
@@ -980,7 +958,6 @@ caraibes-gps/2.46/Wickham’s Cay,iles-vierges-britanniques-tortola-wickhams-cay
 caraibes-gps/2.50/Leverick Bay,iles-vierges-britanniques-virgin-gorda-leverick-bay,Leverick Bay,mouillage,18.50002,-64.38289,2
 caraibes-gps/2.50/Oil Nut Bay,iles-vierges-britanniques-virgin-gorda-oil-nut-bay,Oil Nut Bay,mouillage,18.50151,-64.3298,3
 caraibes-gps/2.49/Savannah Bay,iles-vierges-britanniques-virgin-gorda-savannah-bay,Savannah Bay,mouillage,18.46642,-64.42207,1
-caraibes-gps/2.49/The Baths,iles-vierges-britanniques-virgin-gorda-the-baths,The Baths,mouillage,18.42915,-64.4455,2
 caraibes-gps/2.49/Virgin Gorda Yacht Harbour,iles-vierges-britanniques-virgin-gorda-virgin-gorda-yacht-harbour,Virgin Gorda Yacht Harbour,port_marina,18.44988,-64.43659,0
 ocean-indien-guides/osm-id/Blue Corner,indonesie-bali-blue-corner,Blue Corner,port_marina,-8.100424,114.520509,3
 ocean-indien-guides/osm-id/Coral Garden,indonesie-bali-coral-garden,Coral Garden,port_marina,-8.091259,114.522072,2
@@ -1007,7 +984,6 @@ mediterranee-guides/osm-it/Marina di Pescara,italie-abruzzes-marina-di-pescara,M
 mediterranee-guides/osm-it/Porto di Vasto,italie-abruzzes-porto-di-vasto,Porto di Vasto,port_marina,42.17434,14.711258,3
 mediterranee-guides/osm-it/Porto Turistico Portorose,italie-abruzzes-porto-turistico-portorose,Porto Turistico Portorose,port_marina,42.655605,14.036233,3
 mediterranee-guides/osm-it/Porto di Reggio Calabria,italie-calabre-porto-di-reggio-calabria,Porto di Reggio Calabria,port_marina,38.121951,15.650298,3
-mediterranee-guides/italie-tyrrhenienne/Giglio Porto,italie-giglio-giglio-porto,Giglio Porto,port_marina,42.3598,10.9213,2
 mediterranee-guides/italie-tyrrhenienne/Marina di Campo,italie-ile-d-elbe-marina-di-campo,Marina di Campo,mouillage,42.747,10.2401,3
 mediterranee-guides/italie-tyrrhenienne/Portoferraio,italie-ile-d-elbe-portoferraio,Portoferraio,port_marina,42.8128,10.3306,3
 mediterranee-guides/italie-tyrrhenienne/Ischia Porto,italie-ischia-ischia-porto,Ischia Porto,port_marina,40.7451,13.9419,3
@@ -1019,7 +995,6 @@ mediterranee-guides/osm-it/Porto di Civitanova Marche,italie-marches-porto-di-ci
 mediterranee-guides/osm-it/Porto di Numana,italie-marches-porto-di-numana,Porto di Numana,port_marina,43.509598,13.625539,2
 mediterranee-guides/osm-it/Porto di San Benedetto del Tronto,italie-marches-porto-di-san-benedetto-del-tronto,Porto di San Benedetto del Tronto,port_marina,42.956282,13.887882,2
 mediterranee-guides/italie-tyrrhenienne/Cala del Porto,italie-palmarola-cala-del-porto,Cala del Porto,mouillage,40.9416,12.8548,1
-mediterranee-guides/italie-tyrrhenienne/Porto di Ponza / Frontone,italie-ponza-porto-di-ponza-frontone,Porto di Ponza,port_marina,40.8962,12.9618,2
 mediterranee-guides/osm-it/Acquatica,italie-sardaigne-acquatica,Acquatica,port_marina,40.560963,8.311623,3
 mediterranee-guides/osm-it/Cala Gonone,italie-sardaigne-cala-gonone,Cala Gonone,port_marina,40.282756,9.638816,3
 mediterranee-guides/osm-it/Cannigione,italie-sardaigne-cannigione,Cannigione,port_marina,41.107018,9.444355,2
@@ -1035,7 +1010,6 @@ mediterranee-guides/osm-it/Marina Piccola,italie-sardaigne-marina-piccola,Marina
 mediterranee-guides/osm-it/Marina Portus Karalis,italie-sardaigne-marina-portus-karalis,Marina Portus Karalis,port_marina,39.211606,9.112601,3
 mediterranee-guides/osm-it/Porto di San Teodoro,italie-sardaigne-porto-di-san-teodoro,Porto di San Teodoro,port_marina,40.780009,9.67657,2
 mediterranee-guides/osm-it/Porto Turistico Palau,italie-sardaigne-porto-turistico-palau,Porto Turistico Palau,port_marina,41.179481,9.385538,3
-mediterranee-guides/osm-it/Porto turistico,italie-sardaigne-porto-turistico,Porto turistico,port_marina,41.236009,9.194454,2
 mediterranee-guides/osm-it/Fossa del Gallo,italie-sicile-fossa-del-gallo,Fossa del Gallo,port_marina,38.215757,13.32336,3
 mediterranee-guides/osm-it/La Cala,italie-sicile-la-cala,La Cala,port_marina,38.121203,13.369803,3
 mediterranee-guides/osm-it/Porticciolo San Vito,italie-sicile-porticciolo-san-vito,Porticciolo San Vito,port_marina,37.643534,12.601431,3
@@ -1301,7 +1275,6 @@ atlantique-guides/osm-pt/Porto Velho,portugal-acores-porto-velho,Porto Velho,por
 atlantique-guides/portugal/Sines,portugal-alentejo-sines,Sines,port_marina,37.9503,-8.8656,0
 atlantique-guides/portugal/Culatra,portugal-algarve-culatra,Culatra,mouillage,36.9949,-7.8264,0
 atlantique-guides/portugal/Lagos,portugal-algarve-lagos,Lagos,port_marina,37.1069,-8.6643,2
-atlantique-guides/portugal/Portimão,portugal-algarve-portimao,Portimão,port_marina,37.1131,-8.5297,2
 atlantique-guides/osm-pt/Ancoradouro do Jardim Oudinot,portugal-centre-du-portugal-ancoradouro-do-jardim-oudinot,Ancoradouro do Jardim Oudinot,port_marina,40.643879,-8.731324,0
 atlantique-guides/osm-pt/Associação Náutica da Gafanha da Encarnação,portugal-centre-du-portugal-associacao-nautica-da-gafanha-da-encarnacao,Associação Náutica da Gafanha da Encarnação,port_marina,40.613446,-8.738669,0
 atlantique-guides/osm-pt/Cais do Bico,portugal-centre-du-portugal-cais-do-bico,Cais do Bico,port_marina,40.728988,-8.646294,0
