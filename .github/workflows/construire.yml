@@ -38,7 +38,7 @@ jobs:
       BRANCHE: ${{ inputs.cible == 'prod' && 'main' || 'dev' }}
       EMPREINTE: ${{ inputs.cible == 'prod' && 'publie.txt' || 'publie-dev.txt' }}
       CONTENU: >-
-        site/contenu/videos-escales.json site/contenu/photos-escales.json data/admin/corrections.json
+        site/contenu/videos-escales.json site/contenu/photos-escales.json site/contenu/photos/index.json data/admin/corrections.json
         data/review/attributs-mouillages.csv data/review/attributs-ports.csv
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
