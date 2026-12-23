@@ -148,15 +148,20 @@ async function geste(nom, script, id, fichier, contient, attendu = true) {
     [m.split("|")[1], erreurs.slice(avant).join(" ; "), fichier && dansFichier !== attendu ? `${fichier} ${attendu ? "sans" : "avec encore"} « ${contient} »` : ""].filter(Boolean).join(" ; "));
 }
 
-async function enregistrements() {
+/** Branche d'essai du robot : créée avant la première fiche ouverte, car la fiche lit ses médias par /api/media (POST),
+    que le Worker n'accorde au robot que sur cette branche. */
+async function ouvrirBranche() {
   const main = JSON.parse(gh(`repos/${DEPOT}/git/ref/heads/main`)).object.sha;
   BRANCHE = `essai-robot-${Date.now()}`;
   gh("-X", "POST", `repos/${DEPOT}/git/refs`, "-f", `ref=refs/heads/${BRANCHE}`, "-f", `sha=${main}`);
-  const sourcesAvant = CSV_SOURCES.map((c) => brut(c, BRANCHE));
   await cdp("Network.setExtraHTTPHeaders", { headers: { ...jeton(), "X-Portolea-Essai": BRANCHE } });
   await cdp("Page.navigate", { url: `${BASE}/` });
   await attendre("typeof E !== 'undefined' && E !== null && E.lieux.length > 0", 60000);
   erreurs.length = 0;
+}
+
+async function enregistrements() {
+  const sourcesAvant = CSV_SOURCES.map((c) => brut(c, BRANCHE));
   await evaluer("window.confirm = () => true; document.getElementById('voir-carte').click()");
   const marque = `[robot ${BRANCHE}]`, url = `https://essai-robot.example/${BRANCHE}`;
   const k = await evaluer(`(async () => { const x = E.lieux.find(l => l.pub === 'publie' && l.type === 'port_marina'); await ouvrirLieu(parCle[x.k], true); return x.k; })()`);
@@ -391,13 +396,14 @@ try {
   if (!entre) throw new Error("arrêt : l'admin ne s'est pas ouverte");
   for (const vue of VUES) {
     const avant = erreurs.length;
-    await evaluer(`document.getElementById('voir-${vue}').click()`);
+    await evaluer(`document.querySelector('[data-vue="${vue}"]').click()`);
     const ok = await attendre(`(() => { const v = document.getElementById('vue-${vue}'); return v && !v.hidden && v.innerText.trim().length > 40; })()`, 20000);
     await pause(1500); // les appels /api/ de la vue
     await capture(`vue-${vue}`);
     verifier(`vue ${vue}`, ok && erreurs.length === avant, erreurs.slice(avant).join(" ; ") || (ok ? "" : "vide"));
   }
   // une fiche avec ses sources (bloc « Sources de la fiche »)
+  if (!LECTURE) await ouvrirBranche();
   await evaluer("document.getElementById('voir-carte').click()");
   const avant = erreurs.length;
   const fiche = await evaluer(`(async () => {
@@ -408,7 +414,8 @@ try {
   await evaluer("document.getElementById('l-sources').scrollIntoView()");
   await capture("fiche-sources");
   const nb = await evaluer("document.querySelectorAll('#l-sources-liste .a-sources-lieu__ligne').length");
-  verifier(`fiche « ${fiche} » et ses sources`, sources && erreurs.length === avant, erreurs.slice(avant).join(" ; ") || `${nb} sources`);
+  const nouvelles = erreurs.slice(avant).filter((e) => !(LECTURE && /403 \/api\/media/.test(e))); // en lecture seule, les médias ne sont pas lus
+  verifier(`fiche « ${fiche} » et ses sources`, sources && !nouvelles.length, nouvelles.join(" ; ") || `${nb} sources`);
   if (!LECTURE) await enregistrements();
 } catch (err) {
   verifier("robot", false, err.message);

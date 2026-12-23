@@ -1,7 +1,7 @@
 # État du projet
-- 23/12 Admin simplifiée (D137, 31 choix du fondateur) sur la branche `claude/admin-simple-924bbe`, pas déployée : six entrées (Aujourd'hui,
+- 23/12 Admin simplifiée (D137, 31 choix du fondateur) déployée sur admin.portolea.com le 23/12 sur le « Oui, déploie » du fondateur (robot VERT 50/50), branche `claude/admin-simple-924bbe` : six entrées (Aujourd'hui,
   Fiches, Communauté, Publier, Campagne, Outils), fiche unique à sections, menu bas sur téléphone, mots du quotidien ; tests admin verts.
-  À faire : « oui » du fondateur → `copier.sh` + `wrangler deploy` + `robot_admin.mjs` ; page Concurrents (session admin-concurrents) ; ligne « photos à valider » sans API.
+  À faire : fusion dans main ; page Concurrents (session admin-concurrents) ; ligne « photos à valider » sans API.
 - 22/12 Mise en production sur le « go » du fondateur (bourse aux équipiers : « stop », reste sur dev) : calendrier des événements D127 et D134
   (664 événements hors Antilles, traductions reprises de deployer-dev) et 75 mouillages de Croatie et d'Occitanie, composés sur le tag prod ;
   ports de Méditerranée française déjà en production (lot 4581501 identique sur prod). Fiches nouvelles en ligne seulement si elles passent D130.
