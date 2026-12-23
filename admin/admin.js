@@ -148,6 +148,24 @@ function rappeler() { // des changements attendent le site d'essai : bouton et e
   $('voir-publier').classList.add('a-menu__rappel');
 }
 
+// ---- Sections dépliables d'une fiche (lieu ou zone) : titre, état court en gris, Identité ouverte par défaut ----
+
+function etatSection(id, texte) { $(id).querySelector('summary small').textContent = texte; }
+
+function deplier(form, section) { // Identité dépliée, les autres repliées, sauf celle demandée (ou la liste à garder après un enregistrement)
+  const ouvertes = Array.isArray(section) ? section : ['identite', section];
+  for (const d of $(form).querySelectorAll('.a-fiche__section')) d.open = ouvertes.includes(d.dataset.section);
+  if (typeof section === 'string') $(form).querySelector(`[data-section="${section}"]`).scrollIntoView({ block: 'start' });
+}
+
+const sectionsOuvertes = form => [...$(form).querySelectorAll('.a-fiche__section[open]')].map(d => d.dataset.section);
+
+function casesActivites(conteneur, choisies) {
+  conteneur.replaceChildren(...E.activites.map(([c, libelle]) => el('label', {},
+    el('input', { type: 'checkbox', value: c, checked: choisies.includes(c) ? '' : null }), libelle)));
+}
+const activitesCochees = conteneur => [...conteneur.querySelectorAll('input:checked')].map(i => i.value);
+
 // ---- Lieu ----
 
 const typeChoisi = () => $('l-type').selectedOptions[0]?.dataset.type;
@@ -155,6 +173,7 @@ const typeChoisi = () => $('l-type').selectedOptions[0]?.dataset.type;
 function aidePosition() {
   $('l-aide-position').textContent = $('l-coord').value === 'nc' ? 'Cliquez sur la carte pour placer ce lieu.'
     : 'Glissez le repère magenta sur la carte, ou saisissez des degrés décimaux (ex. 14.4711 et -60.8702).';
+  etatSection('l-sec-position', { ok: 'position vérifiée', approx: 'à vérifier', nc: 'inconnue' }[$('l-coord').value]);
 }
 
 function placerRepere(centrer) {
@@ -267,14 +286,16 @@ function afficherSources(x, sources) {
     const siennes = sources.filter(s => s.cle === k && s.statut !== 'ecarte');
     liste.append(el('h3', { class: 'a-sources-lieu__titre' }, `${titre} (${siennes.length})`), ...siennes.map(ligneSource));
   }
-  const plus = sources.filter(s => s.statut === 'ecarte');
+  const plus = sources.filter(s => s.statut === 'ecarte'), n = sources.length - plus.length;
+  etatSection('l-sec-sources', `${n} site${n > 1 ? 's' : ''} suivi${n > 1 ? 's' : ''}`);
   ecartees.hidden = !plus.length;
   ecartees.firstElementChild.textContent = `Plus suivies (${plus.length})`;
   ecartees.lastElementChild.append(...plus.map(ligneSource));
 }
 
 async function sourcesLieu(x) {
-  $('l-sources').hidden = !x.k;
+  $('l-sources').hidden = $('l-sec-sources').hidden = !x.k;
+  etatSection('l-sec-sources', '');
   $('l-sources-liste').replaceChildren();
   $('l-sources-ecartees').hidden = true;
   $('l-sources-message').textContent = '';
@@ -302,15 +323,16 @@ async function agirSource(corps) {
   } catch (err) { message('l-sources', err.message, true); }
 }
 
-async function ouvrirLieu(x, centrer) {
+async function ouvrirLieu(x, centrer, section) { // section : celle à déplier en plus d'Identité ('medias', 'pratique'…)
   if (!abandonner()) return;
   arreterAjout();
   ouvert = { genre: 'lieu', x };
   sale = false;
   montrer('lieu');
   $('l-titre').textContent = x.k ? x.nom : 'Nouveau point';
-  $('l-cle').textContent = x.k ? `Clé : ${x.k}${x.modifie_le ? ` · modifié le ${dateFr(x.modifie_le)}` : ''}`
-    : 'Créé en brouillon : il n’apparaît sur le site qu’une fois publié.';
+  $('l-cle').textContent = x.k ? [E.libelles[x.type], ou(x), x.modifie_le ? `dernière modification le ${dateFr(x.modifie_le)}` : null, `clé ${x.k}`]
+    .filter(Boolean).join(' · ') : 'Créé en brouillon : il n’apparaît sur le site qu’une fois publié.';
+  $('l-sec-medias').hidden = !x.k;
   $('l-nom').value = x.nom;
   const types = E.types.map(([libelle, type]) => [libelle, type, `${libelle} — ${E.libelles[type]}`]);
   if (!E.types.some(([libelle]) => libelle === x.sous_type)) {
@@ -329,11 +351,15 @@ async function ouvrirLieu(x, centrer) {
   majPolygone();
   $('l-pub').value = x.pub;
   $('l-note').value = x.note;
+  $('l-description').value = x.description || '';
+  casesActivites($('l-activites'), x.activites || []);
+  etatSection('l-sec-texte', x.description ? 'votre texte' : 'texte tiré des guides');
   $('l-voir').hidden = !x.url;
   if (x.url) $('l-voir').href = E.site + x.url;
   aidePosition();
   placerRepere(centrer);
-  await Promise.all([servicesPort(x), sourcesLieu(x)]);
+  deplier('form-lieu', section);
+  await Promise.all([servicesPort(x), sourcesLieu(x), garnirFiche(x, 'lieu')]);
 }
 
 function lePlusProche(lat, lon) {
@@ -374,10 +400,12 @@ function arreterAjout() {
 
 async function enregistrerLieu(e) {
   e.preventDefault();
+  const avant = ouvert.x, ouvertes = sectionsOuvertes('form-lieu');
   const corps = { k: ouvert.x.k, nom: $('l-nom').value, sous_type: $('l-type').value, zone_key: $('l-zone').value,
     lat: $('l-lat').value.replace(',', '.'), lon: $('l-lon').value.replace(',', '.'), coord_status: $('l-coord').value,
     statut_publication: $('l-pub').value, note: $('l-note').value, nature_repere: $('l-nature').value,
     zone: [...polygones, ...(polygone.length >= 3 ? [polygone] : [])] };
+  const texte = { description: $('l-description').value, activites: activitesCochees($('l-activites')) }; // api/lignes, après api/lieu
   dessin = false;
   if (!$('l-services').hidden) {
     corps.services = Object.fromEntries([...$('l-services-lignes').querySelectorAll('select')].map(s => [s.id.slice(2), s.value]));
@@ -389,7 +417,14 @@ async function enregistrerLieu(e) {
     sale = false;
     charger(r.etat);
     rappeler();
-    await ouvrirLieu(parCle[r.k], false);
+    // description et activités passent par api/lignes (le tableau d'édition en série), avec les valeurs que la fiche vient d'écrire
+    if (texte.description !== (avant.description || '') || JSON.stringify(texte.activites) !== JSON.stringify(avant.activites || [])) {
+      const r2 = await api('api/lignes', { lieux: [{ ...origine('lieu', r.k), ...texte }], zones: [] });
+      T = r2.tableau;
+      tFrais = true;
+      charger(r2.etat);
+    }
+    await ouvrirLieu(parCle[r.k], false, ouvertes);
     message('l', 'Enregistré. « Mettre à jour le site d’essai » (Publier) le fera apparaître sur le site.');
   } catch (err) {
     message('l', err.message, true);
@@ -407,7 +442,7 @@ function cadrer(k) { // k vide : tous les lieux, dans tous les bassins (D114)
   carte.fitBounds(b, { padding: 60, maxZoom: 13 });
 }
 
-function ouvrirZone(z) {
+function ouvrirZone(z, section) {
   if (!abandonner()) return;
   arreterAjout();
   ouvert = { genre: 'zone', x: z };
@@ -427,20 +462,32 @@ function ouvrirZone(z) {
   $('z-parent').value = z.parent || '';
   $('z-parent').disabled = pays;
   $('z-texte').value = z.texte;
+  casesActivites($('z-activites'), z.activites || []);
+  etatSection('z-sec-texte', z.texte ? 'votre texte' : 'vide');
   $('z-voir').href = E.site + z.url;
+  deplier('form-zone', section);
+  garnirFiche(z, 'zone');
   cadrer(z.k);
 }
 
 async function enregistrerZone(e) {
   e.preventDefault();
+  const avant = ouvert.x, ouvertes = sectionsOuvertes('form-zone');
   const bouton = e.submitter;
   bouton.disabled = true;
   try {
+    const activites = activitesCochees($('z-activites'));
     const r = await api('api/zone', { k: ouvert.x.k, nom: $('z-nom').value, parent: $('z-parent').value, texte: $('z-texte').value });
     sale = false;
     charger(r.etat);
     rappeler();
-    ouvrirZone(zones[r.k]);
+    if (JSON.stringify(activites) !== JSON.stringify(avant.activites || [])) { // les activités passent par api/lignes
+      const r2 = await api('api/lignes', { lieux: [], zones: [{ ...origine('zone', r.k), activites }] });
+      T = r2.tableau;
+      tFrais = true;
+      charger(r2.etat);
+    }
+    ouvrirZone(zones[r.k], ouvertes);
     message('z', 'Enregistré. « Mettre à jour le site d’essai » (Publier) le fera apparaître sur le site.');
   } catch (err) {
     message('z', err.message, true);
@@ -634,6 +681,12 @@ $('l-source-ajouter').addEventListener('click', () => agirSource({ action: 'ajou
   url: $('l-source-url').value, genre: $('l-source-genre').value }));
 $('l-source-url').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('l-source-ajouter').click(); } });
 for (const f of ['form-lieu', 'form-zone']) $(f).addEventListener('input', () => { sale = true; });
+for (const id of ['bloc-medias', 'l-pratique']) $(id).addEventListener('input', e => e.stopPropagation()); // s'enregistrent seuls (tableaux.js)
+for (const f of ['form-lieu', 'form-zone']) $(f).addEventListener('keydown', e => { // Entrée dans ces champs ne soumet pas la fiche
+  if (e.key !== 'Enter' || !e.target.matches('input') || !e.target.closest('#bloc-medias, #l-pratique')) return;
+  e.preventDefault();
+  if (e.target.id === 'dm-lien') $('dm-video').click();
+});
 $('form-lieu').addEventListener('submit', enregistrerLieu);
 $('form-zone').addEventListener('submit', enregistrerZone);
 $('l-type').addEventListener('change', () => { $('l-services').hidden = typeChoisi() !== 'port_marina' || !E.services.length; });
@@ -657,8 +710,9 @@ for (const o of document.querySelectorAll('.a-onglets--section')) {
 $('menu-plus').addEventListener('click', () => {
   const ouvert = $('menu').classList.toggle('a-menu--ouvert');
   $('menu-plus').setAttribute('aria-expanded', String(ouvert));
+  $('outils').open = ouvert;  // sur téléphone, la feuille montre la liste Outils à plat (son résumé est caché)
 });
-document.addEventListener('click', e => { if (!e.target.closest('#outils')) $('outils').open = false; });
+document.addEventListener('click', e => { if (!e.target.closest('#outils, #menu-plus')) $('outils').open = false; });
 for (const [id, surCarte] of [['fiches-liste', false], ['fiches-carte', true]]) {
   $(id).addEventListener('click', () => { // téléphone : la liste ou la carte, pas les deux
     $('section-fiches').classList.toggle('a-fiches--carte', surCarte);

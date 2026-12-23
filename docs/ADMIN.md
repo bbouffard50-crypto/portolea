@@ -1,5 +1,20 @@
 # Outil d’administration (D004, validé)
 
+## Admin simplifiée (D137, 23/12/2026)
+Six entrées de menu, les écrans d'expert derrière « Outils » ; la page et ses scripts changent, pas les API ni les données.
+- **Aujourd'hui** (`accueil.js`, page d'ouverture) : avis à relire, photos à valider, lieux et corrections proposés, signalements, avis qui
+  contredisent une fiche ; état du site (changements pas encore sur portolea.com, vérification automatique, bouton Publier) ; sites sources en
+  retard, annuaires à faire par le fondateur, envois de la campagne du jour, photos envoyées en cours de publication. Une ligne à zéro : « rien à faire ».
+- **Fiches** (`vue-carte`, admin.js) : liste (recherche, pays, type, publication) et carte ; une fiche = sections dépliables Identité, Position,
+  Photos et vidéos, Texte (description, activités), Infos pratiques (l'ancien « En bref » et les services du port), Sources, Note interne ;
+  « Enregistrer » collant en bas. Photos, vidéos et infos pratiques s'enregistrent aussitôt, le reste avec « Enregistrer ».
+- **Communauté** : À traiter (`vue-moderation`, l'ancien « À valider », avec en bas les avis qui contredisent une fiche), Avis (historique par statut), Membres (deux filtres).
+- **Publier** (`vue-publications`) : portolea.com et le site d'essai, « Mettre à jour le site d'essai » (`construire`) et « Publier sur portolea.com » (`p-promouvoir`), historique sous « Détails ».
+- **Campagne** : Envois, Annuaires, Concurrents (place réservée), Clics vers les partenaires.
+- **Outils ▾** : tableau d'édition en série (`vue-tableaux`), importer / exporter des fiches (fenêtre `d-import`), tracés Google Earth à rattacher, surveillance des sites sources (`vue-sources`), ajouter un point sur la carte, se déconnecter.
+Chaque écran garde `vue-<nom>` et `voir-<nom>` et se recharge à l'événement `<nom>` que `basculer()` émet à chaque ouverture. Téléphone : le menu passe en bas
+(Aujourd'hui, Fiches, Communauté, Publier, Plus), les tableaux `a-table--cartes` deviennent des cartes. Le reste de ce document décrit les écrans un à un.
+
 ## Version locale (D015, en service)
 Double-clic sur `Administrer Portolea.command` (ou `python3 site/serveur.py admin`) : l'admin s'ouvre sur http://localhost:8000/admin/, servie par le serveur du site (`python3 admin/serveur.py` la sert seule sur 8003). Identifiant et mot de passe (10 caractères au moins) se choisissent à la première ouverture ; empreinte PBKDF2 dans `data/admin/acces.json` (hors Git), à supprimer pour en changer. Session de 12 h (cookie HttpOnly), perdue au redémarrage du serveur ; 5 essais manqués par minute au plus.
 - **Tableaux** (vue d'ouverture) : Îles et zones, Ports et marinas, Mouillages ; colonnes nom, point GPS (pas pour les îles),

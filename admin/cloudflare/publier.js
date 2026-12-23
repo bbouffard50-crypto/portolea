@@ -111,12 +111,12 @@ async function executions(env) {
 
 export function blocages(dev, prod, pv, runs, enAttente) { // publications.blocages : pourquoi « Mettre en production » reste éteint
   if (!dev) return ["Aucune version connue sur dev.portolea.com."];
-  if (prod && dev.sha === prod.sha) return ["La production porte déjà ce que montre dev : rien à mettre en production."];
+  if (prod && dev.sha === prod.sha) return ["portolea.com porte déjà ce que montre le site d'essai : rien à publier."];
   // dev en retard sur la production (son commit y est déjà)
-  if (prod && Array.isArray(enAttente) && !enAttente.length) return [`La production contient déjà la version ${dev.court} de dev : rien à mettre en production.`];
+  if (prod && Array.isArray(enAttente) && !enAttente.length) return [`portolea.com contient déjà la version ${dev.court} du site d'essai : rien à publier.`];
   const raisons = [];
-  if (!pv) raisons.push(`La recette de la version ${dev.court} n'est pas faite (aucun procès-verbal).`);
-  else if (pv.verdict !== "VERT") raisons.push(`La recette de la version ${dev.court} n'est pas verte (${pv.fichier}).`);
+  if (!pv) raisons.push(`La vérification automatique de la version ${dev.court} n'est pas faite.`);
+  else if (pv.verdict !== "VERT") raisons.push(`La vérification automatique de la version ${dev.court} n'est pas verte (${pv.fichier}).`);
   for (const x of runs || []) if ((x.etat === "en cours" || x.etat === "en file") && x.cible !== "dev") raisons.push(`« ${x.nom} » est ${x.etat} : attendre sa fin.`);
   return raisons;
 }
@@ -148,7 +148,7 @@ export async function promouvoir(env, e) {
   const m = await mesurer(env);
   if (m.blocages.length) throw erreur(m.blocages[0]);
   const sha = m.dev.commit.sha;
-  if (e.sha !== sha) throw erreur("Dev a changé depuis l'affichage : rafraîchir et relire avant de mettre en production.");
+  if (e.sha !== sha) throw erreur("Le site d'essai a changé depuis l'affichage : relire la page avant de publier.");
   await pousserBranche(env, "promouvoir", sha, true); // une branche déjà sur ce commit ne relancerait rien
   return { ok: true, commit: sha.slice(0, 7) };
 }

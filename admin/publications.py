@@ -118,14 +118,14 @@ def blocages(dev, prod, pv, runs, en_attente=None):
     if not dev:
         return ["Aucune version connue sur dev.portolea.com."]
     if prod and dev["sha"] == prod["sha"]:
-        return ["La production porte déjà ce que montre dev : rien à mettre en production."]
+        return ["portolea.com porte déjà ce que montre le site d'essai : rien à publier."]
     if prod and en_attente == []:  # dev en retard sur la production (son commit y est déjà)
-        return [f"La production contient déjà la version {dev['court']} de dev : rien à mettre en production."]
+        return [f"portolea.com contient déjà la version {dev['court']} du site d'essai : rien à publier."]
     raisons = []
     if not pv:
-        raisons.append(f"La recette de la version {dev['court']} n'est pas faite (aucun procès-verbal).")
+        raisons.append(f"La vérification automatique de la version {dev['court']} n'est pas faite.")
     elif pv["verdict"] != "VERT":
-        raisons.append(f"La recette de la version {dev['court']} n'est pas verte ({pv['fichier']}).")
+        raisons.append(f"La vérification automatique de la version {dev['court']} n'est pas verte ({pv['fichier']}).")
     for x in runs or []:
         if x["etat"] in ("en cours", "en file") and x["cible"] != "dev":
             raisons.append(f"« {x['nom']} » est {x['etat']} : attendre sa fin.")
@@ -181,7 +181,7 @@ def promouvoir(entree):
         raise ValueError(e["blocages"][0])
     sha = e["dev"]["commit"]["sha"]
     if entree.get("sha") != sha:
-        raise ValueError("Dev a changé depuis l'affichage : rafraîchir et relire avant de mettre en production.")
+        raise ValueError("Le site d'essai a changé depuis l'affichage : relire la page avant de publier.")
     git("push", "-q", "origin", ":refs/heads/promouvoir")  # une branche déjà sur ce commit ne relancerait rien
     if git("push", "-q", "origin", f"{sha}:refs/heads/promouvoir") is None:
         raise ValueError("La poussée vers GitHub a échoué : rien n'est lancé.")

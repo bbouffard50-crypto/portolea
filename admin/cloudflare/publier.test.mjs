@@ -53,7 +53,7 @@ test("Mettre en production : seulement sur recette verte du commit de dev, branc
   let f = faux();
   try {
     const m = await P.mesurer(f.env);
-    assert.deepEqual(m.blocages, ["La recette de la version ddddddd n'est pas faite (aucun procès-verbal)."]);
+    assert.deepEqual(m.blocages, ["La vérification automatique de la version ddddddd n'est pas faite."]);
     await assert.rejects(P.promouvoir(f.env, { sha: DEV }), /pas faite/);
     assert.ok(!f.appels.some((a) => a.includes("promouvoir")));
   } finally { f.fin(); }
@@ -68,7 +68,7 @@ test("Mettre en production : seulement sur recette verte du commit de dev, branc
   } finally { f.fin(); }
   f = faux({ pv: "VERT", branches: { promouvoir: DEV } });
   try {
-    await assert.rejects(P.promouvoir(f.env, { sha: "autre" }), /Dev a changé/);
+    await assert.rejects(P.promouvoir(f.env, { sha: "autre" }), /Le site d'essai a changé/);
     assert.deepEqual(await P.promouvoir(f.env, { sha: DEV }), { ok: true, commit: "ddddddd" });
     assert.equal(f.branches.promouvoir, DEV);
     const i = f.appels.indexOf("DELETE /git/refs/heads/promouvoir");

@@ -35,7 +35,7 @@ function gh(...a) { // le réseau coupe parfois (connection reset) : trois essai
 const brut = (chemin, ref) => gh("-H", "Accept: application/vnd.github.raw+json", `repos/${DEPOT}/contents/${chemin}?ref=${ref}`);
 const RACINE = new URL("../../", import.meta.url).pathname;
 const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const VUES = ["tableaux", "carte", "avis", "moderation", "sources", "membres", "publications", "campagnes", "sorties", "annuaires"];
+const VUES = ["accueil", "tableaux", "carte", "avis", "moderation", "sources", "membres", "publications", "campagnes", "sorties", "annuaires", "concurrents"];
 
 function jeton() {
   const env = { ...process.env };
@@ -176,8 +176,7 @@ async function enregistrements() {
   await evaluer(`(() => { const z = E.zones.find(z => z.niveau !== 'pays'); ouvrirZone(zones[z.k]); })()`);
   await geste("zone : texte enregistré", `$('z-texte').value += '\\n\\n${marque}'; $('form-zone').requestSubmit($('form-zone').querySelector('[type=submit]'))`, "z-message",
     "data/admin/corrections.json", marque);
-  // « En bref » d'un mouillage (vue Tableaux) : une remarque ajoutée dans le premier champ de texte libre
-  await evaluer("document.getElementById('voir-tableaux').click()");
+  // « Infos pratiques » d'un mouillage (section de la fiche) : une remarque ajoutée dans le premier champ de texte libre
   const champ = await evaluer(`(async () => {
     const x = E.lieux.find(l => l.pub === 'publie' && l.type === 'mouillage');
     await ouvrirBref(x.k);
@@ -190,7 +189,6 @@ async function enregistrements() {
   else await geste(`En bref : champ « ${champ} » enregistré`, "document.getElementById('db-enregistrer').click()", "db-message",
     champ.startsWith("desc_") ? "data/review/descriptions.csv" : "data/review/attributs-mouillages.csv", marque);
   await capture("en-bref-enregistre");
-  await evaluer("document.getElementById('d-bref').close()");
   await autresEnregistrements(marque);
   const surMain = ["data/admin/corrections.json", "data/admin/arbitrages.json", "site/contenu/photos-escales.json", "site/contenu/videos-escales.json", "data/review/attributs-mouillages.csv", "data/review/descriptions.csv", ...CSV_SOURCES].filter((c) => { try { return brut(c, "main").includes(BRANCHE); } catch { return false; } });
   verifier("main n'a pas été touché", !surMain.length, surMain.join(", "));
@@ -212,10 +210,10 @@ async function autresEnregistrements(marque) {
   await capture("tableaux-enregistre");
 
   // Photos et vidéos d'une fiche qui a au moins deux photos
-  const kP = await evaluer(`(() => { const x = E.lieux.find(l => l.pub === 'publie' && medias(l.k).photos.length >= 2 && medias(l.k).videos.length < 3);
-    ouvrirMedias(x.k); return x.k; })()`);
+  const kP = await evaluer(`(async () => { await tableauPret(); const x = E.lieux.find(l => l.pub === 'publie' && medias(l.k).photos.length >= 2 && medias(l.k).videos.length < 3);
+    ouvrirMedias(x.k); return x.k; })()`); // la fiche s'ouvre dans « Fiches », section Photos et vidéos
   await attendre("document.querySelector('#dm-photos [data-premiere]')", 20000);
-  await pause(2000); // la fenêtre relit les galeries du moment (api/media lire)
+  await pause(2000); // la fiche relit les galeries du moment (api/media lire)
   const PH = "site/contenu/photos-escales.json", VI = "site/contenu/videos-escales.json";
   const seconde = await evaluer("document.querySelector('#dm-photos [data-premiere]').dataset.premiere");
   await geste("photos : mettre en premier", clique("#dm-photos [data-premiere]"), "dm-message");
@@ -241,7 +239,6 @@ async function autresEnregistrements(marque) {
     const b = li.querySelector('.a-lien--danger'); b.click(); b.click(); })()`, "dm-message");
   verifier("vidéo : retirée de videos-escales.json", !(json(VI)[kP] || []).some((x) => x.id === vid));
   await capture("photos-videos");
-  await evaluer("document.getElementById('d-medias').close()");
 
   // Import Google Earth : un repère en plein Atlantique, sans lieu → « À rattacher », puis « Écarter ce tracé »
   const nomTrace = `Robot ${BRANCHE}`;
@@ -264,16 +261,16 @@ async function autresEnregistrements(marque) {
   const corr = brut("data/admin/corrections.json", BRANCHE);
   verifier("tracé : écarté", ecarte && idTrace && corr.includes(idTrace) && !corr.includes(nomTrace), idTrace ? "" : "tracé absent de « À rattacher »");
 
-  // Écarts entre avis et fiches : « Attendre » sur le premier (arbitrages.json)
-  await evaluer("document.getElementById('voir-avis').click()");
-  await attendre("document.querySelectorAll('#av-liste > li').length > 0 && document.getElementById('av-message').textContent !== 'Chargement…'", 30000);
+  // Avis qui contredisent une fiche (écarts, en bas de « À traiter ») : « Plus tard » sur le premier (arbitrages.json)
+  await evaluer("document.getElementById('voir-moderation').click()");
+  await attendre("document.querySelectorAll('#m-liste > li').length > 0 && document.getElementById('m-message').textContent !== 'Chargement…'", 30000);
   await pause(3000);
   const nEcarts = await evaluer("document.querySelectorAll('#av-ecarts-liste > li').length");
   if (!nEcarts) verifier("écarts des avis : aucun à arbitrer en ligne (rien à cliquer)", true);
   else {
     const kE = await evaluer(`(() => { const a = document.querySelector('#av-ecarts-liste > li a'); return a ? a.textContent : ''; })()`);
-    await geste("écarts des avis : « Attendre »", `(() => { const b = [...document.querySelectorAll('#av-ecarts-liste > li')[0].querySelectorAll('button')]
-      .find(x => /^(Attendre|Vu)/.test(x.textContent)); b.click(); })()`, "av-message");
+    await geste("écarts des avis : « Plus tard »", `(() => { const b = [...document.querySelectorAll('#av-ecarts-liste > li')[0].querySelectorAll('button')]
+      .find(x => /^(Plus tard|Vu)/.test(x.textContent)); b.click(); })()`, "m-message");
     const arb = (ref) => { try { return brut("data/admin/arbitrages.json", ref); } catch { return ""; } };
     verifier("écarts des avis : arbitrages.json changé", arb(BRANCHE) !== arb("main"), kE);
   }
@@ -324,8 +321,7 @@ async function compteRecette(marque) {
       texte: `[recette] ${marque}`, contenu: {} });
 
     // À valider : refuser l'avis, « Créer la fiche » du lieu proposé
-    await evaluer("document.getElementById('voir-moderation').click()");
-    await evaluer("document.getElementById('m-rafraichir').click()");
+    await evaluer("document.getElementById('voir-moderation').click()"); // l'écran se recharge à chaque ouverture
     const carteDe = (genre) => `[...document.querySelectorAll('#vue-moderation li.a-carte')].find(c => !c.classList.contains('a-carte--fait')
       && c.textContent.includes(${JSON.stringify(marque)}) && c.querySelector('.a-carte__genre').textContent.toLowerCase().startsWith('${genre}'))`;
     const vu = await attendre(`[...document.querySelectorAll('#vue-moderation li.a-carte')].filter(c => c.textContent.includes(${JSON.stringify(marque)})).length >= 2`, 30000);
@@ -344,7 +340,6 @@ async function compteRecette(marque) {
     // Membres : bloquer, débloquer, supprimer (seulement si le robot a créé le compte : l'agent de recette peut s'en servir)
     await evaluer("window.prompt = () => " + JSON.stringify(pseudo));
     await evaluer("document.getElementById('voir-membres').click()");
-    await evaluer("document.getElementById('u-rafraichir').click()");
     const ligne = `[...document.querySelectorAll('#vue-membres tr')].find(t => t.textContent.includes(${JSON.stringify(EMAIL)}))`;
     verifier("Membres : compte « recette » affiché", await attendre(ligne, 30000));
     const membre = async (nom, bouton, attendu) => {

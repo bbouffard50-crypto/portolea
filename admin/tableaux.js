@@ -1,6 +1,6 @@
 /* Admin Portolea : tableaux des îles et zones, des ports et marinas, des mouillages. Chargé après admin.js, dont il reprend
    l'état (E, zones, parCle, nb) et les outils (el, api, $, norm…). Les cellules simples se modifient sur place et
-   s'enregistrent ensemble ; photos, vidéos et bref s'ouvrent dans une fenêtre et s'enregistrent aussitôt. */
+   s'enregistrent ensemble ; photos, vidéos et infos pratiques vivent dans la fiche (sections d'admin.js) et s'enregistrent aussitôt. */
 'use strict';
 let T = null;                  // /api/tableau : médias, texte automatique, bref
 let tFrais = false;            // T vient d'arriver avec l'état : inutile de le redemander
@@ -192,36 +192,59 @@ function deuxTemps(texte, action) { // un premier clic demande confirmation, le 
 }
 
 function afficherMedias() {
-  const k = mediasDe, m = medias(k);
-  $('dm-photos').replaceChildren(...(m.photos.length ? m.photos.map((p, i) => el('li', {},
+  const k = mediasDe, m = medias(k), n = m.photos.length, v = m.videos.length;
+  etatSection($('bloc-medias').closest('.a-fiche__section').id, `${n} photo${n > 1 ? 's' : ''} · ${v} vidéo${v > 1 ? 's' : ''}`);
+  $('dm-photos').replaceChildren(...(n ? m.photos.map((p, i) => el('li', {},
     el('img', { src: `vignette/${p.id}.webp`, alt: '' }),
-    el('span', { class: 'a-aide' }, `${p.auteur} · ${p.licence === 'Portolea' ? 'votre photo' : p.licence}`),
-    i ? el('button', { type: 'button', class: 'a-lien', 'data-premiere': p.id }, 'Mettre en premier') : el('span', { class: 'a-badge' }, 'en tête'),
-    deuxTemps('Retirer', () => agir({ action: 'retirer_photo', id: p.id })))) : [el('li', { class: 'a-aide' }, 'Aucune photo.')]));
-  $('dm-videos').replaceChildren(...(m.videos.length ? m.videos.map(v => el('li', {},
-    el('img', { src: `https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`, alt: '' }),
-    el('span', {}, lien(v.titre, `https://www.youtube.com/watch?v=${v.id}`), el('span', { class: 'a-aide' }, ` · ${v.chaine}`)),
-    deuxTemps('Retirer', () => agir({ action: 'retirer_video', id: v.id })))) : [el('li', { class: 'a-aide' }, 'Aucune vidéo.')]));
+    el('div', {}, el('span', { class: 'a-aide' }, `${p.auteur} · ${p.licence === 'Portolea' ? 'votre photo' : p.licence}`),
+      el('div', { class: 'a-dm-actions' },
+        i ? el('button', { type: 'button', class: 'a-lien', 'data-premiere': p.id }, 'Mettre en premier') : el('span', { class: 'a-badge' }, 'en tête'),
+        deuxTemps('Retirer', () => agir({ action: 'retirer_photo', id: p.id })))))) : [el('li', { class: 'a-aide' }, 'Aucune photo.')]));
+  $('dm-videos').replaceChildren(...(v ? m.videos.map(x => el('li', {},
+    el('img', { src: `https://i.ytimg.com/vi/${x.id}/mqdefault.jpg`, alt: '' }),
+    el('div', {}, el('span', {}, lien(x.titre, `https://www.youtube.com/watch?v=${x.id}`), el('span', { class: 'a-aide' }, ` · ${x.chaine}`)),
+      el('div', { class: 'a-dm-actions' }, deuxTemps('Retirer', () => agir({ action: 'retirer_video', id: x.id })))))) : [el('li', { class: 'a-aide' }, 'Aucune vidéo.')]));
 }
 
+// Depuis le tableau ou le robot : la fiche du lieu ou de la zone, section « Photos et vidéos » dépliée
 function ouvrirMedias(k) {
-  mediasDe = k;
-  const x = parCle[k] || zones[k];
-  $('dm-titre').textContent = `Photos et vidéos : ${x.nom}`;
+  basculer('carte');
+  if (parCle[k]) return ouvrirLieu(parCle[k], true, 'medias');
+  onglet('zones');
+  return ouvrirZone(zones[k], 'medias');
+}
+
+// ---- La fiche (admin.js) : le bloc photos et vidéos s'y déplace, le texte automatique et les infos pratiques viennent de T ----
+
+const tableauPret = () => (T ? Promise.resolve() : new Promise(f => document.addEventListener('tableau', f, { once: true })));
+
+async function garnirFiche(x, genre) {
+  const k = x.k;
+  mediasDe = brefDe = k;
+  $(`${genre === 'zone' ? 'z' : 'l'}-sec-medias`).querySelector('.a-fiche__corps').append($('bloc-medias'));
   $('dm-message').textContent = '';
   try { $('dm-auteur').value = localStorage.getItem('portolea-auteur') || $('dm-auteur').value; } catch { /* stockage indisponible */ }
+  if (genre === 'lieu') {
+    $('db-message').textContent = '';
+    $('db-corps').replaceChildren(el('p', { class: 'a-aide' }, 'Chargement…'));
+  }
+  await tableauPret();
+  if (ouvert?.x !== x) return; // une autre fiche a été ouverte entre-temps
   afficherMedias();
-  $('d-medias').showModal();
-  if (E.agent === false) { // admin en ligne (D096) : les galeries du moment, photos préparées depuis le déploiement comprises
+  if (E.agent === false && k) { // admin en ligne (D096) : les galeries du moment, photos préparées depuis le déploiement comprises
     api('api/media', { k, action: 'lire' }).then(r => {
       if (mediasDe !== k) return;
       (T.lieux[k] ? T.lieux : T.zones)[k] = { ...medias(k), ...r };
       afficherMedias();
-    }).catch(() => { /* la fenêtre garde l'instantané */ });
+    }).catch(() => { /* la fiche garde l'instantané */ });
   }
+  if (genre !== 'lieu') return;
+  const t = T.lieux[k] || {};
+  $('l-description').placeholder = t.description_auto || '';
+  await chargerBref(x, t);
 }
 
-async function agir(corps, attente) {
+async function agir(corps, attente) { // photos et vidéos : enregistrées aussitôt par api/media, indépendamment du bouton « Enregistrer » de la fiche
   const m = $('dm-message');
   m.className = 'a-message';
   m.textContent = attente || 'Enregistrement…';
@@ -278,21 +301,33 @@ async function envoyerPhotos() {
 
 let brefDe = null;
 
-async function ouvrirBref(k) {
-  brefDe = k;
-  const x = parCle[k], corps = $('db-corps');
-  $('db-titre').textContent = `Infos pratiques ${x.type === 'mouillage' ? 'du mouillage' : 'du port'} : ${x.nom}`;
-  $('db-message').textContent = '';
-  $('db-completer').hidden = E.agent === false; // admin sur Cloudflare : l'agent tourne sur le Mac (D096)
-  corps.replaceChildren(el('p', { class: 'a-aide' }, 'Chargement…'));
-  $('d-bref').showModal();
+const etatBref = t => etatSection('l-sec-pratique', !t.bref_editable ? 'sans objet' : t.relu ? 'relues par vous' : t.bref.length ? 'à relire' : 'rien encore');
+
+// Section « Infos pratiques » de la fiche ouverte (t = T.lieux[k]) : seuls les mouillages et les ports en ont
+async function chargerBref(x, t) {
+  const k = x.k, corps = $('db-corps');
+  etatBref(t);
+  $('db-enregistrer').hidden = !t.bref_editable;
+  $('db-completer').hidden = !t.bref_editable || E.agent === false; // admin sur Cloudflare : l'agent tourne sur le Mac (D096)
+  if (!t.bref_editable) {
+    corps.replaceChildren(el('p', { class: 'a-aide' }, k ? 'Pas d’infos pratiques pour ce lieu : il n’y en a que pour les mouillages et les ports.'
+      : 'Enregistrez d’abord le lieu.'));
+    return;
+  }
   try {
     const r = await api(`api/bref?lieu=${encodeURIComponent(k)}`);
+    if (brefDe !== k) return;
     corps.innerHTML = r.html; // HTML de notre propre serveur (mouillage D016, port D052)
     if (r.valeurs) poserBref(corps, r.valeurs);
   } catch (err) {
-    corps.replaceChildren(el('p', { class: 'a-message a-message--erreur' }, err.message));
+    if (brefDe === k) corps.replaceChildren(el('p', { class: 'a-message a-message--erreur' }, err.message));
   }
+}
+
+// Depuis le tableau ou le robot : la fiche du lieu, section « Infos pratiques » dépliée (le robot attend ensuite « #db-corps article »)
+function ouvrirBref(k) {
+  basculer('carte');
+  return ouvrirLieu(parCle[k], true, 'pratique');
 }
 
 // Admin sur Cloudflare (D096) : le formulaire vient de l'instantané du déploiement ; `v` donne ce que chaque champ montre maintenant.
@@ -319,13 +354,14 @@ function valeursBref(c) { // même lecture que le formulaire de etl/attributs_mo
   return v;
 }
 
-async function enregistrerBref() {
-  const corps = $('db-corps'), m = $('db-message');
+async function enregistrerBref() { // enregistrement immédiat, séparé du bouton « Enregistrer » de la fiche
+  const corps = $('db-corps'), m = $('db-message'), k = brefDe;
   m.className = 'a-message';
   m.textContent = 'Enregistrement…';
   try {
-    await api('api/bref', { k: brefDe, valeurs: valeursBref(corps.querySelector('article')) });
+    await api('api/bref', { k, valeurs: valeursBref(corps.querySelector('article')) });
     T = await api('api/tableau');
+    if (brefDe === k && T.lieux[k]) etatBref(T.lieux[k]);
     afficherTableau();
     rappeler();
     m.className = 'a-message a-message--ok';
@@ -370,6 +406,7 @@ document.addEventListener('etat', async () => {
   if (!tFrais) T = await api('api/tableau');
   tFrais = false;
   afficherTableau();
+  document.dispatchEvent(new Event('tableau')); // une fiche ouverte avant l'arrivée du tableau (garnirFiche)
 });
 $('t-onglets').addEventListener('click', e => { const b = e.target.closest('[data-table]'); if (b) { table = b.dataset.table; afficherTableau(); } });
 for (const id of ['t-q', 't-pays', 't-niveau']) $(id).addEventListener('input', afficherTableau);
