@@ -8,13 +8,13 @@
   var CLES = [-15, -6.5, -0.5, 6, 16, 30];
   var AMBIANTE = [0.21, 0.245, 0.32, 0.35, 0.38, 0.47, 0.6, 0.5, 0.52, 0.6, 0.57, 0.56, 0.58, 0.6, 0.65, 0.56, 0.63, 0.72];
   var ZENITH = [0.02, 0.045, 0.13, 0.07, 0.12, 0.32, 0.2, 0.32, 0.6, 0.22, 0.42, 0.74, 0.2, 0.47, 0.84, 0.19, 0.5, 0.87];
-  var HORIZON = [0.08, 0.13, 0.23, 0.4, 0.32, 0.46, 0.97, 0.64, 0.38, 0.98, 0.8, 0.52, 0.93, 0.9, 0.8, 0.84, 0.93, 0.98];
-  var LUEUR = [0, 0, 0, 0.57, 0.2, 0.08, 0.95, 0.3, 0.06, 0.6, 0.3, 0.1, 0.3, 0.24, 0.14, 0.1, 0.1, 0.09];
+  var HORIZON = [0.08, 0.13, 0.23, 0.56, 0.3, 0.31, 0.98, 0.58, 0.3, 0.98, 0.78, 0.48, 0.93, 0.9, 0.8, 0.84, 0.93, 0.98];
+  var LUEUR = [0, 0, 0, 0.74, 0.22, 0.05, 1, 0.32, 0.04, 0.62, 0.28, 0.08, 0.3, 0.24, 0.14, 0.1, 0.1, 0.09];
   // Voile : carte × gain + leve ; soleil levé, vert ≥ bleu (sinon les blancs virent au magenta).
-  var GAIN = [0.29, 0.33, 0.44, 0.51, 0.535, 0.62, 0.97, 0.89, 0.86, 1, 0.95, 0.92, 1, 0.98, 0.96, 1, 1, 1];
-  var LEVE = [0.022, 0.03, 0.045, 0.03, 0.04, 0.055, 0.045, 0.01, 0.004, 0.04, 0.03, 0, 0.006, 0.003, 0, 0, 0, 0];
+  var GAIN = [0.29, 0.33, 0.44, 0.565, 0.515, 0.565, 0.97, 0.89, 0.84, 1, 0.95, 0.9, 1, 0.98, 0.96, 1, 1, 1];
+  var LEVE = [0.022, 0.03, 0.045, 0.042, 0.026, 0.034, 0.05, 0.012, 0.003, 0.04, 0.028, 0, 0.006, 0.003, 0, 0, 0, 0];
   function aube(t, v) { t = t.slice(); for (var i = 0; i < 12; i++) t[3 + i] = v[i]; return t; }
-  var HORIZON_AUBE = aube(HORIZON, [0.42, 0.38, 0.6, 0.86, 0.68, 0.74, 0.88, 0.84, 0.86, 0.86, 0.92, 0.95]);
+  var HORIZON_AUBE = aube(HORIZON, [0.36, 0.4, 0.64, 0.84, 0.7, 0.78, 0.88, 0.84, 0.86, 0.86, 0.92, 0.95]);
   var LUEUR_AUBE = aube(LUEUR, [0.55, 0.22, 0.2, 0.95, 0.4, 0.24, 0.6, 0.5, 0.36, 0.28, 0.26, 0.2]);
   var GAIN_AUBE = aube(GAIN, [0.5, 0.53, 0.66, 0.92, 0.88, 0.9, 0.97, 0.95, 0.97, 1, 0.99, 0.99]);
   var LEVE_AUBE = aube(LEVE, [0.03, 0.04, 0.055, 0.04, 0.022, 0.012, 0.012, 0.008, 0.008, 0.004, 0.003, 0.003]);
@@ -52,7 +52,7 @@
     S.vrai[0] = x; S.vrai[1] = y; S.vrai[2] = z;
     S.elevation = e; S.azimut = (Math.atan2(x, y) / RAD + 360) % 360;
     S.nuit = lisse(1, -12, e); S.etoiles = lisse(-4, -15, e); S.halo = lisse(-8, 3, e); S.crep = lisse(0, -10, e) * (1 - lisse(-10, -20, e));
-    S.contre = lisse(-12, -2, e) * (1 - lisse(-2, 9, e)); S.vigne = 0.07 + 0.05 * S.nuit;
+    S.contre = lisse(-12, -2, e) * (1 - lisse(-2, 9, e)); S.vigne = 0.07 + 0.15 * S.nuit;
     matin = 0.5 - 0.5 * Math.sin(H);
 
     for (cle = 0; cle < CLES.length - 2 && e > CLES[cle + 1]; cle++) { /* la clé sous le soleil */ }
@@ -175,6 +175,37 @@ o=vec4((c+grain)*vg,1.);
 }`;
   var V3 = ['vrai', 'lune', 'brume', 'lueur', 'disque', 'nuage', 'gain'], V1 = ['nuit', 'etoiles', 'contre', 'halo', 'crep'];
 
+  // Lumières à terre la nuit (lot 3) : un point lumineux par port ou village d'escale (la page les donne en Mercator), plus le
+  // reflet du feu de mouillage sous le bateau. Additif, après le voile, sous le bateau ; testé contre la profondeur du relief.
+  var VL = `#version 300 es
+in vec4 aL; // mode 0 : x, y Mercator, poids, graine ; mode 1 : x, y en clip, taille px, alpha
+uniform mat4 uMvp;uniform vec3 uMerc;uniform vec2 uViseur;uniform float uTemps,uMode,uNuit,uDpr;
+out float vI;out vec3 vTon;
+void main(){
+if(uMode>.5){
+gl_Position=vec4(aL.xy,0.,1.);gl_PointSize=aL.z;
+vI=aL.w*uNuit*(.55+.45*sin(uTemps*5.3+float(gl_VertexID)*1.7));vTon=vec3(1.,.93,.78);
+return;
+}
+vec3 w=vec3((aL.x-uMerc.x)/uMerc.z,(uMerc.y-aL.y)/uMerc.z,40.);
+vec4 p=uMvp*vec4(w,1.),q=uMvp*vec4(w.x,w.y,w.z+60.,1.);
+gl_Position=p;
+if(p.w<=0.){gl_PointSize=0.;vI=0.;vTon=vec3(0.);return;}
+vec2 e=(q.xy/q.w-p.xy/p.w)*uViseur*.5;
+gl_PointSize=clamp(length(e)*(1.2+2.6*aL.z),2.4*uDpr,40.*uDpr);
+vI=aL.z*uNuit*(.82+.22*sin(uTemps*(1.5+3.*fract(aL.w*.61))+aL.w*37.));
+vTon=mix(vec3(1.,.74,.4),vec3(1.,.94,.78),fract(aL.w*7.3));
+}`;
+  var FL = `#version 300 es
+precision mediump float;
+in float vI;in vec3 vTon;out vec4 o;
+void main(){
+vec2 q=gl_PointCoord*2.-1.;float r2=dot(q,q);
+if(r2>1.||vI<=0.)discard;
+float a=1.7*exp(-r2*6.5)+.3*exp(-r2*2.);
+o=vec4(vTon*a*vI,0.);
+}`;
+
   function creer(gl) {
     function nuanceur(type, source) {
       var s = gl.createShader(type);
@@ -187,6 +218,25 @@ o=vec4((c+grain)*vg,1.);
     nuanceur(gl.VERTEX_SHADER, VS); nuanceur(gl.FRAGMENT_SHADER, FS); gl.linkProgram(prog);
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) console.error('ciel : ' + gl.getProgramInfoLog(prog));
     for (i = gl.getProgramParameter(prog, gl.ACTIVE_UNIFORMS); i--;) { k = gl.getActiveUniform(prog, i).name; u[k] = gl.getUniformLocation(prog, k); }
+    // Programme des lumières : points additifs, tampon des villes (rechargé quand la page en donne un autre) + reflet du feu.
+    var progL = gl.createProgram(), vaoL = gl.createVertexArray(), tamponL = gl.createBuffer(), uL = {}, sourceL = null, nL = 0;
+    var feu = new Float32Array(14 * 4), tamponFeu = gl.createBuffer(), vaoFeu = gl.createVertexArray();
+    (function () {
+      var n = function (type, source) {
+        var sh = gl.createShader(type);
+        gl.shaderSource(sh, source); gl.compileShader(sh);
+        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) console.error('lumieres : ' + gl.getShaderInfoLog(sh));
+        gl.attachShader(progL, sh); gl.deleteShader(sh);
+      };
+      n(gl.VERTEX_SHADER, VL); n(gl.FRAGMENT_SHADER, FL); gl.linkProgram(progL);
+      if (!gl.getProgramParameter(progL, gl.LINK_STATUS)) console.error('lumieres : ' + gl.getProgramInfoLog(progL));
+      for (var j = gl.getProgramParameter(progL, gl.ACTIVE_UNIFORMS); j--;) { var m = gl.getActiveUniform(progL, j).name; uL[m] = gl.getUniformLocation(progL, m); }
+      [[vaoL, tamponL], [vaoFeu, tamponFeu]].forEach(function (x) {
+        gl.bindVertexArray(x[0]); gl.bindBuffer(gl.ARRAY_BUFFER, x[1]);
+        gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 16, 0);
+      });
+      gl.bindVertexArray(null); gl.bindBuffer(gl.ARRAY_BUFFER, null);
+    })();
 
     // Bruit de valeur périodique, graine fixe.
     var pix = new Uint8Array(65536), graine = 20261127, hasard = new Float32Array(5376), px, py;
@@ -239,6 +289,44 @@ o=vec4((c+grain)*vg,1.);
     return {
       dessiner: function (c) {
         var ciel = c.passe === 'ciel', s = c.soleil.loin ? c.soleil : lumiere(c.heure), m = c.mvpInverse, d, x, y, i;
+        if (c.passe === 'lumieres') {
+          var L = c.lumieres, b = c.bateau, nu = s.nuit, pxB, p0, w0, dy, a;
+          if (nu < 0.04 || !c.merc) return;
+          gl.useProgram(progL);
+          gl.enable(gl.BLEND); gl.blendEquation(gl.FUNC_ADD); gl.blendFunc(gl.ONE, gl.ONE);
+          gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(false);
+          gl.uniformMatrix4fv(uL.uMvp, false, c.mvp); gl.uniform3fv(uL.uMerc, c.merc);
+          gl.uniform2f(uL.uViseur, c.taille[0], c.taille[1]);
+          gl.uniform1f(uL.uTemps, c.temps % 628.3185307179586); gl.uniform1f(uL.uDpr, c.dpr || 1);
+          if (L && L.length) {
+            if (sourceL !== L) {
+              sourceL = L; nL = L.length / 4;
+              gl.bindBuffer(gl.ARRAY_BUFFER, tamponL); gl.bufferData(gl.ARRAY_BUFFER, L, gl.STATIC_DRAW); gl.bindBuffer(gl.ARRAY_BUFFER, null);
+            }
+            gl.uniform1f(uL.uMode, 0); gl.uniform1f(uL.uNuit, nu);
+            gl.bindVertexArray(vaoL); gl.drawArrays(gl.POINTS, 0, nL);
+          }
+          // Reflet du feu de mouillage : une traînée de points qui tremblent sous le bateau, vers le bas de l'écran.
+          if (b.auPort && nu > 0.05) {
+            pxB = b.longueur * b.echelle / c.mpp * (c.dpr || 1);   // le bateau à l'écran, en px réels
+            w0 = c.mvp[15]; x = c.mvp[12]; y = c.mvp[13];          // (0, 0, 0) : la flottaison du bateau
+            if (w0 > 0) {
+              p0 = y / w0; dy = pxB * 1.25 / 14 * 2 / c.taille[1];
+              for (i = 0; i < 14; i++) {
+                a = 1 - i / 14;
+                feu[i * 4] = x / w0; feu[i * 4 + 1] = p0 - 0.35 * pxB * 2 / c.taille[1] - dy * i;
+                feu[i * 4 + 2] = Math.max(1.6, (3.2 - 1.8 * i / 14) * (c.dpr || 1) * pxB / 92);
+                feu[i * 4 + 3] = 0.5 * a * a * Math.min(1, (nu - 0.05) * 4);
+              }
+              gl.bindBuffer(gl.ARRAY_BUFFER, tamponFeu); gl.bufferData(gl.ARRAY_BUFFER, feu, gl.DYNAMIC_DRAW); gl.bindBuffer(gl.ARRAY_BUFFER, null);
+              gl.uniform1f(uL.uMode, 1); gl.uniform1f(uL.uNuit, nu);
+              gl.bindVertexArray(vaoFeu); gl.disable(gl.DEPTH_TEST); gl.drawArrays(gl.POINTS, 0, 14);
+            }
+          }
+          gl.bindVertexArray(null);
+          gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+          return;
+        }
         if (!ciel && c.passe !== 'voile') return;
         repere(m);
         var yh = ligne(m, 0, 0), dy = 6 / c.taille[1];
@@ -278,7 +366,10 @@ o=vec4((c+grain)*vg,1.);
         gl.bindVertexArray(null); gl.bindBuffer(gl.ARRAY_BUFFER, null); gl.activeTexture(gl.TEXTURE0);
         gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       },
-      liberer: function () { gl.deleteProgram(prog); gl.deleteVertexArray(vao); gl.deleteTexture(bruit); }
+      liberer: function () {
+        gl.deleteProgram(prog); gl.deleteVertexArray(vao); gl.deleteTexture(bruit);
+        gl.deleteProgram(progL); gl.deleteVertexArray(vaoL); gl.deleteVertexArray(vaoFeu); gl.deleteBuffer(tamponL); gl.deleteBuffer(tamponFeu);
+      }
     };
   }
 
