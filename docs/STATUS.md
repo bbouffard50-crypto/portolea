@@ -1,4 +1,6 @@
 # État du projet
+- 23/12 Normandie (oui du fondateur) : « Deauville-Trouville » renommée « Deauville — bassin Morny » (adresse gardée), fiche Trouville-sur-Mer
+  ajoutée (port de pêche, quais, halle ; aucune place de plaisance trouvée côté Trouville, à confirmer) ; ~1 350 blocs en attente traduits par langue.
 - 23/12 Mise en production du lot « retours Facebook » sur le « Oui, prod » du fondateur : lot composé sur le tag prod (6ac1130, sans bourse ni D131/D139),
   fusionné dans main ; recette lecture seule verte sur le contenu (docs/recettes/2026-12-23-40e819d.md). Promotion 51409541537 ROUGE : les 4 tests
   photo du lot de main (auteurs « Wikipedia », lien CC0, couvertures d'itinéraire retirées) tombent au build prod qui superpose photos-escales.json de main ;
