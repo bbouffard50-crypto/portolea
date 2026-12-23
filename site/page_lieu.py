@@ -629,7 +629,7 @@ def bloc_score(attributs, rang=None, genre="mouillage"):
                f'{"s" if connus > 1 else ""} sur {applicables})')
             + (f' · {s["nb_avis"]} avis de marins' if s.get("nb_avis") else "")
             + (f" · plafonné : {e(s['plafond'])}" if s["plafond"] else "") + "</span>"
-            + (f'<a class="l-score__rang" href="{rang["url"]}">{e(classement.libelle(rang))}</a>' if rang else "") + "</div>")
+            + maj_fiches.hors(f'<a class="l-score__rang" href="{rang["url"]}">{e(classement.libelle(rang))}</a>' if rang else "") + "</div>")
     groupes, inconnus = [], []
     for g in s["groupes"]:
         lignes = []
@@ -1188,7 +1188,7 @@ def faq_mouillage(fiche, lieu, abrites, exposes, proches, ou, rubriques):
         "abri": {"q": f"{nom} : est-ce un bon abri ?", "r": abri},
         "fond": {"q": f"Quel est le fond {a_(nom)} ?", "r": fond},
         "prix": {"q": f"Combien coûte une nuit {a_(nom)} ?", "r": prix},
-        "voisins": {"q": f"Quelles escales sont proches de {nom} ?", "r": voisins_},
+        "voisins": {"q": f"Quelles escales sont proches de {nom} ?", "r": voisins_, "hors": True},  # les voisins ne datent pas la fiche
     }
     for x in fiche["faq"]:
         if x.get("theme") in communes:
@@ -1527,7 +1527,7 @@ def bloc_faq(faq):
     for x in faq:
         question = x["q"].rstrip(" \u00a0?")  # le point d'interrogation revient derrière une espace insécable
         o.append(f'<details><summary data-faq-q>{e(question)}&nbsp;?{icones.svg("chevron-down")}</summary>'
-                 f'<p data-faq-r>{e(x["r"])}</p></details>')
+                 f'<p data-faq-r>{maj_fiches.hors(e(x["r"])) if x.get("hors") else e(x["r"])}</p></details>')
     return "".join(o)
 
 
@@ -1566,8 +1566,8 @@ def bloc_titre(fiche, zone, rang=None, avis=""):
     """Mouillage (D031, maquette du fondateur) : genre, nom et zone en tête de la colonne de gauche, avant le texte.
     Un top de sa zone de référence (D045) porte le badge « Top mouillage », qui mène au classement.
     `avis` : l'avertissement des avis officiels aux voyageurs (D064), sous le nom, avant les photos."""
-    top = (f'<p class="l-titre__rang"><a class="n-badge n-badge--top" href="{rang["url"]}">{icones.svg("star")}'
-           f'Top {"port" if rang.get("genre") == "port" else "mouillage"} · n° {rang["rang"]} · {e(rang["zone_nom"])}</a></p>' if rang and rang["top"] else "")
+    top = maj_fiches.hors(f'<p class="l-titre__rang"><a class="n-badge n-badge--top" href="{rang["url"]}">{icones.svg("star")}'
+                          f'Top {"port" if rang.get("genre") == "port" else "mouillage"} · n° {rang["rang"]} · {e(rang["zone_nom"])}</a></p>' if rang and rang["top"] else "")
     # Le genre est dans le h1 (« Mouillage Crocus Bay », ce que l'on cherche) ; le nom en <bdi> : une traduction par genre
     return (f'<header class="l-titre"><h1 class="l-titre__h1" id="t-titre"><small class="t-etiquette l-bref__sur">{e(fiche["etiquette"])}</small> '
             f'<span class="t-h1"><bdi>{e(fiche["nom"])}</bdi></span></h1><p class="l-bref__zone">{e(zone)}</p>{top}{avis}</header>')
@@ -1579,7 +1579,7 @@ def bloc_en_bref(fiche, lieu, badges, bandeau, relatif, contacts=(), services=""
     Mouillage (D031, D037), port depuis le 25/11 : le titre passe à gauche (bloc_titre), la position avec la carte ; la carte
     s'ouvre sur enregistrer et partager (et itinéraire pour un port)."""
     appels = f"<dl>{bloc_contacts(contacts)}</dl>" if contacts else ""
-    lignes = "".join(f"<div><dt>{e(c)}</dt><dd>{e(v)}</dd></div>" for c, v in fiche["en_bref"])
+    lignes = "".join(f"<div><dt>{e(c)}</dt><dd>{maj_fiches.hors(e(v)) if c == 'Escale la plus proche' else e(v)}</dd></div>" for c, v in fiche["en_bref"])
     itineraire = f"/fr/itineraires/nouveau/?arrivee={quote(relatif, safe='')}"
     actions = (f'<div class="n-rang l-bref__actions"><a class="n-btn n-btn--secondaire" href="/fr/compte/connexion/" '
                f'data-enregistrer="{e(lieu["ext_key"])}" data-lieu-id="{lieux_ids.identifiant(lieu["ext_key"])}">{icones.svg("bookmark")}Enregistrer</a>'
@@ -1898,7 +1898,7 @@ def construire(d, nom, fiche=None, apercu=True, classement_=None):
                               "Ce qui se passe à terre ou sur l’eau autour de ce lieu, pour choisir la saison de l’escale." if agenda else ""),
             "affiliation": bloc_affiliation(choisies, zone["nom"], affiliation["mention"]),
             "proximite": section("proximite", "Mouillages et ports à proximité",
-                                 (f'<ul class="l-voisins">{voisins_}</ul>' if voisins_ else aucun) + bloc_renvois(d, lieu)),
+                                 maj_fiches.hors(f'<ul class="l-voisins">{voisins_}</ul>' if voisins_ else aucun) + bloc_renvois(d, lieu)),
             "avis": bloc_avis(genre != "mouillage", evaluation.avis_du_lieu(lieu["ext_key"])),
             "questions": section("questions", f"Questions fréquentes{du_lieu}", f'<div class="s-faq">{bloc_faq(questions)}</div>'),
             "corrections": bloc_corrections() + panneau_avis.html(fiche["nom"], lieu["ext_key"], genre, manquants),
@@ -1919,7 +1919,7 @@ def construire(d, nom, fiche=None, apercu=True, classement_=None):
             "s_videos": "" if media else videos, "s_meteo": meteo + bloc_embarquer(lieu), "pub_colonne": bloc_pub("colonne", apercu),
             "media_lieu": media,
             # D031, étendu aux ports le 25/11 : ni onglets ni rappel ; le titre ouvre la colonne de gauche, le texte suit sans intertitre visible
-            "titre_lieu": bloc_titre(fiche, zone_nom, rang, avis_officiels.encadre(lieu["zone_key"])),
+            "titre_lieu": bloc_titre(fiche, zone_nom, rang, maj_fiches.hors(avis_officiels.encadre(lieu["zone_key"]))),  # daté par ses sources, pas par la fiche
             "sections": colonne_principale(s, ORDRE[genre]).replace('<h2 class="t-h2" id="t-mouillage">', '<h2 class="t-h2 u-masque" id="t-mouillage">'),
         })
 
