@@ -252,3 +252,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .a-membres .a-aide { margin: 2px 0 0; }
 .a-membres tr.a-bloque td { background: var(--danger-fond); }
 .a-membres td:last-child { white-space: nowrap; }
+
+/* Vue « Concurrents » : ce que les plaisanciers citent (concurrents.js) */
+.a-concurrents tr.a-ouvert td { background: var(--surface-creux); }
+.a-concurrent { max-width: 1400px; margin-top: var(--espace-4); padding: var(--espace-3) var(--espace-4); border: 1px solid var(--trait);
+  border-radius: var(--rayon-m, 10px); background: var(--surface-creux); }
+.a-concurrent h3 { margin: var(--espace-3) 0 var(--espace-1); font-size: 16px; }
+.a-concurrent__listes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0 var(--espace-4); }
+.a-concurrent__listes ul { margin: 0; padding-left: 1.2em; }
+.a-concurrent .a-table-defile { max-height: 24em; }
+.a-concurrent .a-sources td:first-child { min-width: 12em; }
+.a-concurrent .a-sources td:nth-child(4) { min-width: 20em; }

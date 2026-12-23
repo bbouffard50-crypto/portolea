@@ -54,6 +54,7 @@ import sources_lieu  # noqa: E402
 import sources as collectes  # noqa: E402  (sources() plus bas : zones et lieux des sources)
 import publications  # noqa: E402
 import campagnes  # noqa: E402
+import concurrents  # noqa: E402
 import zones_mouillages  # noqa: E402
 
 imp = donnees.imp
@@ -74,6 +75,7 @@ STATIQUES = {"/": (ICI / "index.html", "text/html"), "/admin.js": (ICI / "admin.
              "/membres.js": (ICI / "membres.js", "text/javascript"), "/publications.js": (ICI / "publications.js", "text/javascript"),
              "/campagnes.js": (ICI / "campagnes.js", "text/javascript"),
              "/sorties.js": (ICI / "sorties.js", "text/javascript"), "/annuaires.js": (ICI / "annuaires.js", "text/javascript"),
+             "/concurrents.js": (ICI / "concurrents.js", "text/javascript"),
              "/admin.css": (ICI / "admin.css", "text/css"), "/tokens.css": (RACINE / "design-system/tokens.css", "text/css")}
 VALEURS_SERVICE = ("", "oui", "non", "?")
 TARIFS = ("", "gratuit", "payant")
@@ -979,6 +981,8 @@ class Admin(http.server.BaseHTTPRequestHandler):
         if url.path == "/api/annuaires":  # vue « Annuaires » : data/campagne/annuaires.csv, lu sur GitHub par l'admin en ligne
             return self.repondre(503, {"erreur": "Les annuaires se lisent dans l'admin en ligne (admin.portolea.com) "
                                                  "ou dans data/campagne/annuaires-a-valider.md."})
+        if url.path == "/api/concurrents":  # vue « Concurrents » : ce que les plaisanciers citent (data/campagne/concurrents.json)
+            return self.repondre(200, concurrents.lire())
         if url.path == "/api/campagnes":  # vue « Campagnes » : envois et relances du programme de Gmail (D098)
             try:
                 return self.repondre(200, campagnes.lire())
@@ -1027,7 +1031,7 @@ class Admin(http.server.BaseHTTPRequestHandler):
                    "/api/bref": enregistrer_bref,
                    "/api/moderation": decider_moderation, "/api/ecart": arbitrer, "/api/membre": membres.agir,
                    "/api/photo-fiche": photo_vers_fiche, "/api/source-lieu": agir_source,
-                   "/api/reporter": proposition.reporter, "/api/completer": proposition.completer,
+                   "/api/reporter": proposition.reporter, "/api/completer": proposition.completer, "/api/concurrent": concurrents.agir,
                    "/api/promouvoir": publications.promouvoir}
         action = actions.get(urlsplit(self.path).path)
         if not action:
