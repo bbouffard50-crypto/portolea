@@ -1,0 +1,179 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Uvala Prapratna",
+ "nom": "Uvala Prapratna",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Uvala Prapratna est une baie profonde de la côte sud de la presqu’île de Pelješac, en Dalmatie du Sud (Croatie), à quelques kilomètres de Ston. Au fond s’étend une plage de sable en arc, avec un grand camping au nord. Le port de ferry tout proche relie Sobra, sur Mljet.",
+   "On mouille sur son ancre par 5 à 20 m, sur un fond de sable en partie couvert d’herbier, où l’on reste à flot. La baie abrite des vents de nord, nord-est, est, sud-est, ouest et nord-ouest, mais elle est ouverte au sud. La plage est délimitée : il faut rester au-delà de 5 m. Aucune concession n’est en place, il n’y a pas de bouée et l’ancrage est gratuit (0 € la nuit en août 2025). Attention aux passages du ferry.",
+   "À terre, on trouve des restaurants au camping et au port. Il n’y a ni gazole ni essence : la station la plus proche est à Sobra, à environ 5 milles. Les salines et les remparts de Ston se visitent à proximité."
+  ],
+  "histoire": [
+   [
+    "1333",
+    "La République de Raguse (Dubrovnik) acquiert Ston et la presqu’île de Pelješac."
+   ],
+   [
+    "XIVe siècle",
+    "Raguse fait construire les remparts de Ston pour protéger la ville et ses salines."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "À Uvala Prapratna, on mouille sur son ancre par 5 à 20 m de fond.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le fond de Uvala Prapratna est constitué de sable, en partie couvert d'herbier, où l'on reste à flot.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Uvala Prapratna abrite des vents de nord, nord-est, est, sud-est, ouest et nord-ouest, mais elle est ouverte au sud.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Prapratna, la plage est délimitée et il faut rester au-delà de 5 m.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Aucune concession n'est en place à Uvala Prapratna.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il n'y a pas de bouée de mouillage à Uvala Prapratna.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'ancrage à Uvala Prapratna est gratuit (0 € la nuit en août 2025).",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Prapratna, il faut faire attention aux passages du ferry.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À terre, à Uvala Prapratna, on trouve des restaurants au camping et au port.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il n'y a ni gazole ni essence à Uvala Prapratna.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La station-service la plus proche de Uvala Prapratna est à Sobra, à environ 5 milles.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En 1333, la République de Raguse (Dubrovnik) acquiert Ston et la presqu'île de Pelješac.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "Au XIVe siècle, la République de Raguse fait construire les remparts de Ston pour protéger la ville et ses salines.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-prapratno-peljesac"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-prapratno-peljesac"
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-prapratno-peljesac"
+  },
+  {
+   "n": 3,
+   "statut": "contredit",
+   "correction": "La plage de sable est balisée et l'ancrage n'est autorisé que par des fonds de plus de 5 m : il s'agit d'une profondeur minimale, pas d'une distance de 5 m à la plage.",
+   "url": "https://enavtika.si/en/sidrisce-prapratno-peljesac"
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-prapratno-peljesac"
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-prapratno-peljesac"
+  },
+  {
+   "n": 6,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-prapratno-peljesac"
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.ston.hr/?u=prapratno/hr/st/49/25"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-prapratno-peljesac"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-prapratno-peljesac"
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-prapratno-peljesac"
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://whc.unesco.org/en/tentativelists/160"
+  },
+  {
+   "n": 12,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Walls_of_Ston"
+  }
+ ],
+ "autres": 5,
+ "consignes": [
+  "FAUX : « À Uvala Prapratna, la plage est délimitée et il faut rester au-delà de 5 m. » → fait juste : La plage de sable est balisée et l'ancrage n'est autorisé que par des fonds de plus de 5 m : il s'agit d'une profondeur minimale, pas d'une distance de 5 m à la plage."
+ ],
+ "corrige": {
+  "description": [
+   "Uvala Prapratna est une baie profonde de la côte sud de la presqu’île de Pelješac, en Dalmatie du Sud (Croatie), à quelques kilomètres de Ston. Au fond s’étend une plage de sable en arc, avec un grand camping au nord. Le port de ferry tout proche relie Sobra, sur Mljet.",
+   "On mouille sur son ancre par 5 à 20 m, sur un fond de sable en partie couvert d’herbier, où l’on reste à flot. La baie abrite des vents de nord, nord-est, est, sud-est, ouest et nord-ouest, mais elle est ouverte au sud. La plage est balisée et l’ancrage n’est autorisé que par plus de 5 m de fond. Aucune concession n’est en place, il n’y a pas de bouée et l’ancrage est gratuit (0 € la nuit en août 2025). Attention aux passages du ferry.",
+   "À terre, on trouve des restaurants au camping et au port. Il n’y a ni gazole ni essence : la station la plus proche est à Sobra, à environ 5 milles. Les salines et les remparts de Ston se visitent à proximité."
+  ],
+  "histoire": [
+   [
+    "1333",
+    "La République de Raguse (Dubrovnik) acquiert Ston et la presqu’île de Pelješac."
+   ],
+   [
+    "XIVe siècle",
+    "Raguse fait construire les remparts de Ston pour protéger la ville et ses salines."
+   ]
+  ]
+ },
+ "refus": []
+}

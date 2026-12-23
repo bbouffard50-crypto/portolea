@@ -1,0 +1,50 @@
+{
+ "empreinte": "148bc4dbf148d57a10b5cc04e1f1ebf1e66c20d0",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Uvala Krušćica",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Kvarner",
+   "Cres"
+  ],
+  "repere": "44.949, 14.465",
+  "texte_publie": "Un mouillage de Cres, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage à l’ancre (Type d’installation)",
+    "Ancre (Type de mouillage)",
+    "5–7 (Profondeur (m, ex. 3–8))",
+    "sable vaseux (Nature du fond)",
+    "Restreint (zone, période) (Statut réglementaire)",
+    "Pas d’ancrage sur les herbiers de posidonie, plus profonds  ;  mouillage autorisé sur fond de vase (Détail du statut (texte court))",
+    "Fréquenté (Affluence)",
+    "Reste à flot (Assèche à basse mer)",
+    "NE (Secteurs abrités du vent)",
+    "Pas de bouée fixe signalée par les sources consultées (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)"
+   ]
+  },
+  "voisins": [
+   "ACI Marina Cres (2.1 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Uvala Krušćica est une petite baie de la côte est de l'île de Cres, au sud-est du village de Merag, d'où partent les ferries pour Valbiska sur l'île de Krk. Des pentes boisées l'entourent et descendent jusqu'à une plage de galets isolée, sans aucun équipement. La ville de Cres et l'ACI Marina Cres se trouvent à environ 2,1 milles à l'ouest à vol d'oiseau, de l'autre côté de l'île.",
+   "La baie protège des vents de NE. On jette l'ancre par 5 à 7 m sur un fond de sable vaseux de bonne tenue, et on reste à flot à basse mer. Plus au large, le fond est couvert d'herbiers de posidonie : il faut mouiller sur la vase et laisser les herbiers intacts. Aucune bouée fixe n'est signalée. En saison, le site est fréquenté.",
+   "À terre, il n'y a ni commerce ni service : prévoyez eau et vivres. Depuis Merag, on rejoint la plage en 15 minutes environ, par une piste puis un sentier en forêt. La crique est reconnue pour la richesse de sa biodiversité, et l'eau claire se prête à la baignade et à la plongée en apnée."
+  ],
+  "histoire": [],
+  "sources": [
+   "https://yachtdigest.com/en/anchorages-croatia/rada-kruscica",
+   "https://blog.adriatic.hr/en/?p=3933"
+  ],
+  "_tours": 5,
+  "_cout_usd": 0.1017045,
+  "_faux": []
+ },
+ "verifie": true
+}

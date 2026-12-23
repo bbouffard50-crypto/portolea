@@ -1,0 +1,194 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Uvala Vinogradišće",
+ "nom": "Uvala Vinogradišće",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Uvala Vinogradišće est une baie étroite et allongée qui entaille la côte sud de Sveti Klement, la plus grande des îles Pakleni, en Croatie, face à la ville de Hvar. Elle est abritée des vents de N, NE, E, SE, O et NO, mais reste ouverte au sud. L’approche est facile de jour.",
+   "On prend une des 43 bouées environ (chiffre ancien), à environ 7 € par mètre et par jour (relevé 2023), ou on mouille l’ancre, souvent avec une aussière à terre, par 3 à 10 m sur sable et herbier. Par coup de vent du sud, l’ancre tient mal et la baie devient intenable. Houle et sillages font parfois rouler. De fin juin à fin août, les bouées sont souvent toutes prises dès l’après-midi : mieux vaut réserver.",
+   "Au fond, l’annexe accoste à moins de 200 m sur une petite plage. Plusieurs restaurants et bars bordent la rive. Un sentier mène à Palmižana et à sa marina, sur la côte nord. Le soir, l’ambiance est animée et les taxis-bateaux pour Hvar circulent jusqu’à 2 h du matin. Aucun carburant sur place."
+  ],
+  "histoire": [
+   [
+    "1906",
+    "Le professeur Eugen Meneghello ouvre au tourisme son domaine de Palmižana, voisin de la baie, où il crée un parc botanique."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "La baie Uvala Vinogradišće est abritée des vents de nord, nord-est, est, sud-est, ouest et nord-ouest.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie Uvala Vinogradišće reste ouverte au sud.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'approche de la baie Uvala Vinogradišće est facile de jour.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie Uvala Vinogradišće compte environ 43 bouées selon un chiffre ancien.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Vinogradišće, une bouée coûte environ 7 € par mètre et par jour, selon un relevé de 2023.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Vinogradišće, on peut mouiller l'ancre, souvent avec une aussière à terre, par 3 à 10 m de fond sur sable et herbier.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Par coup de vent du sud, l'ancre tient mal à Uvala Vinogradišće et la baie devient intenable.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Dans la baie Uvala Vinogradišće, la houle et les sillages font parfois rouler les bateaux.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Vinogradišće, de fin juin à fin août, les bouées sont souvent toutes prises dès l'après-midi, il vaut mieux réserver.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Au fond de la baie Uvala Vinogradišće, l'annexe accoste à moins de 200 m sur une petite plage.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Un sentier relie la baie Uvala Vinogradišće à Palmižana et à sa marina, sur la côte nord.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Vinogradišće, les taxis-bateaux pour Hvar circulent jusqu'à 2 h du matin.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il n'y a aucun carburant disponible sur place à Uvala Vinogradišće.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En 1906, le professeur Eugen Meneghello ouvre au tourisme son domaine de Palmižana, voisin de la baie Uvala Vinogradišće.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "Le domaine de Palmižana, voisin de la baie Uvala Vinogradišće, comporte un parc botanique créé par Eugen Meneghello.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-vinogradisce-sv-klement"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-vinogradisce-sv-klement"
+  },
+  {
+   "n": 2,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 3,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-vinogradisce-sv-klement"
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-vinogradisce-sv-klement"
+  },
+  {
+   "n": 5,
+   "statut": "contredit",
+   "correction": "Depuis 2016, la baie est un champ de bouées sous concession où seules les bouées sont autorisées et le mouillage sur ancre n'est pas permis.",
+   "url": "https://www.marinatips.com/catalog/uvala-vinogradiske-opcina-hvar-sveti-klement-croatia"
+  },
+  {
+   "n": 6,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-vinogradisce-sv-klement"
+  },
+  {
+   "n": 7,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://my-sea.com/en/poi/croatia/central-dalmatia/st-klement/buoy-field-vinogradisce/59327949-676e-438a-b9e4-b20649bdaf35"
+  },
+  {
+   "n": 9,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-vinogradisce-sv-klement"
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-vinogradisce-sv-klement"
+  },
+  {
+   "n": 12,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-vinogradisce-sv-klement"
+  },
+  {
+   "n": 13,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Palmi%C5%BEana"
+  },
+  {
+   "n": 14,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Palmi%C5%BEana"
+  }
+ ],
+ "autres": 5,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « L'approche de la baie Uvala Vinogradišće est facile de jour. » → retirer, ou dire sans chiffre ni promesse",
+  "FAUX : « À Uvala Vinogradišće, on peut mouiller l'ancre, souvent avec une aussière à terre, par 3 à 10 m de fond sur sable et herbier. » → fait juste : Depuis 2016, la baie est un champ de bouées sous concession où seules les bouées sont autorisées et le mouillage sur ancre n'est pas permis.",
+  "SÉCURITÉ INTROUVABLE : « Dans la baie Uvala Vinogradišće, la houle et les sillages font parfois rouler les bateaux. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Au fond de la baie Uvala Vinogradišće, l'annexe accoste à moins de 200 m sur une petite plage. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Uvala Vinogradišće est une baie étroite et allongée qui entaille la côte sud de Sveti Klement, la plus grande des îles Pakleni, en Croatie, face à la ville de Hvar. Elle est abritée des vents de N, NE, E, SE, O et NO, mais reste ouverte au sud.",
+   "On prend une des 43 bouées environ (chiffre ancien), à environ 7 € par mètre et par jour (relevé 2023). Depuis 2016, la baie est un champ de bouées sous concession : seules les bouées sont autorisées et le mouillage sur ancre n’est pas permis. Par coup de vent du sud, l’ancre tient mal et la baie devient intenable. De fin juin à fin août, les bouées sont souvent toutes prises dès l’après-midi : mieux vaut réserver.",
+   "Au fond, l’annexe accoste sur une petite plage. Plusieurs restaurants et bars bordent la rive. Un sentier mène à Palmižana et à sa marina, sur la côte nord. Le soir, l’ambiance est animée et les taxis-bateaux pour Hvar circulent jusqu’à 2 h du matin. Aucun carburant sur place."
+  ],
+  "histoire": [
+   [
+    "1906",
+    "Le professeur Eugen Meneghello ouvre au tourisme son domaine de Palmižana, voisin de la baie, où il crée un parc botanique."
+   ]
+  ]
+ },
+ "refus": []
+}

@@ -1,0 +1,662 @@
+{
+ "empreinte": "aa1298a0a56df60d821023c022964c1a35f40c94",
+ "date": "2026-12-23",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Uvala Portić",
+  "zone": "Croatie · Istrie",
+  "position_wgs84": "44.7767, 13.9164",
+  "connu": {},
+  "guide": [],
+  "manquants": [
+   {
+    "champ": "nature",
+    "libelle": "Type d’installation",
+    "genre": "choix",
+    "valeurs": {
+     "marina": "Marina",
+     "ancre": "Mouillage à l’ancre",
+     "bouee": "Mouillage sur bouée",
+     "ancre_bouee": "Mouillage sur bouée ou à l’ancre",
+     "plaisance_public": "Port de plaisance public",
+     "quai": "Quai, ponton",
+     "peche": "Port de pêche",
+     "commerce": "Port de commerce"
+    }
+   },
+   {
+    "champ": "amarrage",
+    "libelle": "Type de mouillage",
+    "genre": "multi",
+    "valeurs": {
+     "ancre": "Ancre",
+     "bouee": "Bouée",
+     "quai": "Quai",
+     "aussiere": "Aussière à terre"
+    }
+   },
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "fond",
+    "libelle": "Nature du fond",
+    "genre": "multi",
+    "valeurs": {
+     "sable": "sable",
+     "sable_vaseux": "sable vaseux",
+     "vase_compacte": "vase compacte",
+     "vase": "vase",
+     "vase_molle": "vase molle",
+     "gravier": "gravier",
+     "galets": "galets",
+     "herbier": "herbier",
+     "corail": "corail",
+     "roche": "roche",
+     "dalle": "dalle rocheuse"
+    }
+   },
+   {
+    "champ": "profondeur",
+    "libelle": "Profondeur (m, ex. 3–8)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "courant",
+    "libelle": "Courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "courant_detail",
+    "libelle": "Courant : de marée ou permanent, force, direction, quand passer",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "assechement",
+    "libelle": "Assèche à basse mer",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Assèche : le bateau échoue à basse mer",
+     "partiel": "Assèche en partie",
+     "non": "Reste à flot"
+    }
+   },
+   {
+    "champ": "acces_maree",
+    "libelle": "Accès selon la marée",
+    "genre": "choix",
+    "valeurs": {
+     "seuil": "Seuil ou barre : passage autour de la pleine mer",
+     "ecluse": "Écluse ou porte : horaires liés à la marée",
+     "non": "À toute marée"
+    }
+   },
+   {
+    "champ": "acces_fenetre",
+    "libelle": "Accès : heures de part et d’autre de la pleine mer (ex. 2)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "acces_detail",
+    "libelle": "Accès selon la marée : hauteur du seuil, horaires, précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "roulis",
+    "libelle": "Houle et roulis",
+    "genre": "choix",
+    "valeurs": {
+     "calme": "Plan d’eau calme",
+     "leger": "Léger roulis",
+     "certaines": "Rouleur par certaines houles ou sillages",
+     "souvent": "Souvent rouleur",
+     "tres": "Très rouleur"
+    }
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "nature",
+    "valeur": "ancre",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.navily.com/fr/mouillage/uvala-portic/18151",
+    "justification": "Fiche de mouillage indiquant l'ancre autorisée ; aucune bouée d'amarrage confirmée sur place."
+   },
+   {
+    "champ": "amarrage",
+    "valeur": "ancre",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.navily.com/fr/mouillage/uvala-portic/18151",
+    "justification": "Mouillage sur ancre autorisé d'après la fiche de mouillage ; présence de bouées non vérifiée."
+   },
+   {
+    "champ": "fond",
+    "valeur": "sable_vaseux",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://charter-compass-pro.lovable.app/journal/pula-yacht-charter-cruising-guide",
+    "justification": "Guide de croisière : fond de vase et de sable tenant bien l'ancre, entre 4 et 8 m."
+   },
+   {
+    "champ": "profondeur",
+    "valeur": "4–8",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://charter-compass-pro.lovable.app/journal/pula-yacht-charter-cruising-guide",
+    "justification": "Guide de croisière : mouillage entre 4 et 8 m de fond ; une autre fiche indique 6 à 8 m."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marées très faibles en Adriatique nord, de l'ordre de quelques dizaines de centimètres : négligeables."
+   },
+   {
+    "champ": "courant",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Baie abritée sans courant de marée ou permanent notable connu dans cette partie de l'Istrie."
+   },
+   {
+    "champ": "assechement",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Fond de 4 à 8 m dans la baie : le bateau reste à flot à basse mer."
+   },
+   {
+    "champ": "acces_maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Accès à toute marée : marée faible et pas de seuil connu à l'entrée de la baie."
+   },
+   {
+    "champ": "vent_irregulier",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://charter-compass-pro.lovable.app/journal/pula-yacht-charter-cruising-guide",
+    "justification": "Rafales de bora qui déferlent par-dessus la crête côté est ; prévoir des élingues solides vers les bouées."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Bora forte en hiver, rafales de secteur est à nord-est",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "La bora souffle surtout en hiver et au printemps, avec des rafales brutales dans ce secteur de l'Istrie."
+   },
+   {
+    "champ": "statut",
+    "valeur": "restreint",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://kamenjak.hr/en/plan-a-visit/code-of-conduct-for-visitors",
+    "justification": "Baie située dans le parc naturel de Kamenjak ; le code de conduite des visiteurs encadre le mouillage."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Parc naturel de Kamenjak : pas d'ancre sur les herbiers de posidonie",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://kamenjak.hr/en/plan-a-visit/code-of-conduct-for-visitors",
+    "justification": "Le code du parc demande de ne pas jeter l'ancre dans les herbiers de posidonie, difficiles à restaurer."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Pula (port d'entrée)",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pula, la ville voisine la plus proche, est un port d'entrée avec douane et police des frontières."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.beachatlas.com/uvala-portic",
+    "justification": "Plage sauvage de sable et de galets accessible à pied depuis le mouillage ; baignade et snorkeling courants."
+   },
+   {
+    "champ": "activites",
+    "valeur": "plongee;randonnee;observation",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.beachatlas.com/uvala-portic",
+    "justification": "Baignade, snorkeling et plongée y sont pratiqués ; sentiers du cap Kamenjak pour la randonnée et la nature."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_jour",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.beachatlas.com/uvala-portic",
+    "justification": "Plage très fréquentée aux heures de pointe de la journée ; calme en soirée."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "frequente",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.beachatlas.com/uvala-portic",
+    "justification": "Peut devenir très fréquenté en haute saison, quand nombreux bateaux et baigneurs arrivent."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Haute saison, juillet-août, surtout en journée",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.beachatlas.com/uvala-portic",
+    "justification": "Affluence signalée aux heures de pointe, en pleine saison estivale."
+   },
+   {
+    "champ": "eau",
+    "valeur": "claire",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Eaux de l'Adriatique nord généralement claires sur ce littoral calcaire du sud de l'Istrie."
+   },
+   {
+    "champ": "plage",
+    "valeur": "belle",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.beachatlas.com/uvala-portic",
+    "justification": "Plage sauvage ombragée par une pinède, décrite comme un cadre agréable pour le mouillage."
+   },
+   {
+    "champ": "fonds_marins",
+    "valeur": "interessants",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.beachatlas.com/uvala-portic",
+    "justification": "Plongée pratiquée dans la baie, avec herbiers de posidonie protégés : fonds intéressants."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.beachatlas.com/uvala-portic",
+    "justification": "Site pittoresque de pinède bordant la mer, dans le parc naturel du cap Kamenjak."
+   }
+  ],
+  "remarque": "Quatre pages lues sur les trois permises ; la fiche Navily a renvoyé une erreur 403 et n'a été exploitée que par son extrait de recherche. Aucune source ne confirme la présence ni le nombre de bouées à Portić, ni la réglementation en vigueur : une étude de 2014 proposait des bouées pour cette baie, mais pas de texte actuel. Vérifier auprès de la gestion du parc de Kamenjak et de la capitainerie de Pula. Les champs « bouees », « tirant_max », « longueur_max », « abri_de », « houle_de », « approche », « prix » et les services à terre ont été laissés vides faute de source fiable.",
+  "_tours": 8,
+  "_cout_usd": 0.04577054
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Uvala Pupnatska Luka",
+ "nom": "Uvala Pupnatska Luka",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Uvala Pupnatska Luka est un mouillage de Korčula, en Croatie. Cette grande baie de la côte sud de l’île s’ouvre vers le sud, sous le village de Pupnat perché sur les hauteurs. Une plage de galets large occupe le fond de la baie et l’eau y est cristalline.",
+   "On mouille sur ancre, sans bouée, dans un grand plan d’eau de 2 à 30 m. Le fond mêle sable et roche : vérifiez que l’ancre a bien croché. La baie abrite des vents de N, NE, E, SE, O et NO ; elle reste ouverte au sud et au sud-ouest, et peut rouler par certaines houles ou à cause des sillages. Le mouillage est autorisé et gratuit, 0 € par nuit relevé en 2023. Le port d’entrée le plus proche est la ville de Korčula, à environ 14 nm.",
+   "On débarque en annexe directement sur la plage. Il y a sur place un restaurant, des bars et des douches. En juillet et août, la plage est très fréquentée et animée en journée, mais le calme revient le soir. Une route monte vers Pupnat, village de l’intérieur."
+  ],
+  "histoire": []
+ },
+ "faits": [
+  {
+   "affirmation": "À Uvala Pupnatska Luka, on mouille sur ancre, sans bouée, dans un plan d'eau de 2 à 30 m de profondeur.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le fond de la mouillage d'Uvala Pupnatska Luka mêle sable et roche ; il faut vérifier que l'ancre a bien croché.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie d'Uvala Pupnatska Luka abrite des vents de N, NE, E, SE, O et NO, et reste ouverte au sud et au sud-ouest.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Pupnatska Luka, le mouillage peut rouler par certaines houles ou à cause des sillages.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le mouillage d'Uvala Pupnatska Luka est autorisé et gratuit ; il était relevé à 0 € par nuit en 2023.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le port d'entrée le plus proche d'Uvala Pupnatska Luka est la ville de Korčula, à environ 14 nm.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "On débarque en annexe directement sur la plage d'Uvala Pupnatska Luka.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Uvala Pupnatska Luka dispose sur place d'un restaurant, de bars et de douches.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Pupnatska Luka, la plage est très fréquentée et animée en journée en juillet et août, mais le calme revient le soir.",
+   "type": "evenement"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-pupnatska-luka-korcula"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-pupnatska-luka-korcula"
+  },
+  {
+   "n": 2,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 3,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-pupnatska-luka-korcula"
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.zakon.hr/c/podzakonski-propis/44917/uredba-o-granicnim-prijelazima-republike-hrvatske-%E2%80%93-procisceni-tekst"
+  },
+  {
+   "n": 6,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 7,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 8,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  }
+ ],
+ "autres": 4,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « La baie d'Uvala Pupnatska Luka abrite des vents de N, NE, E, SE, O et NO, et reste ouverte au sud et au sud-ouest. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Uvala Pupnatska Luka, le mouillage peut rouler par certaines houles ou à cause des sillages. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « On débarque en annexe directement sur la plage d'Uvala Pupnatska Luka. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Uvala Pupnatska Luka dispose sur place d'un restaurant, de bars et de douches. » → retirer, ou dire sans chiffre ni promesse",
+  "EVENEMENT NON ÉTABLI : « À Uvala Pupnatska Luka, la plage est très fréquentée et animée en journée en juillet et août, mais le calme revient le soir. » → retirer"
+ ],
+ "corrige": {
+  "description": [
+   "Uvala Pupnatska Luka est un mouillage de Korčula, en Croatie. Cette grande baie de la côte sud de l’île s’ouvre vers le sud, sous le village de Pupnat perché sur les hauteurs. Une plage de galets large occupe le fond de la baie et l’eau y est cristalline.",
+   "On mouille sur ancre, sans bouée, dans un grand plan d’eau de 2 à 30 m. Le fond mêle sable et roche : vérifiez que l’ancre a bien croché. Le mouillage est autorisé et gratuit, 0 € par nuit relevé en 2023. Le port d’entrée le plus proche est la ville de Korčula, à environ 14 nm.",
+   "Une route monte vers Pupnat, village de l’intérieur."
+  ],
+  "histoire": []
+ },
+ "refus": []
+}

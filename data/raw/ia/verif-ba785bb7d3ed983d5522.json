@@ -1,0 +1,152 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Uvala Balvanida",
+ "nom": "Uvala Balvanida",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Uvala Balvanida est une crique profonde de la côte sud-ouest de Lošinj, au sud de Veli Lošinj, à 0,5 mille de la baie de Krivica. Pins et maquis entourent une plage rocheuse ; aucune route n’y descend.",
+   "La baie est abritée des vents de N, NE, E, SE et S, mais ouverte à l’ouest : un fort vent d’ouest ou de sud-ouest y entre, avec une houle de NO. Accès à toute marée, marnage négligeable. Au sud, 10 bouées sur 2 à 7 m reçoivent une dizaine de bateaux, payantes en été (33 € la nuit ; 250 HRK/jour en 2022). L’ancre est interdite à moins de 150 m de la dernière bouée côté large ; on mouille au nord, sur sable de bonne tenue.",
+   "À terre, un restaurant est sur place et un marché passe en saison, avec des glaces. Ni gazole ni essence : le carburant le plus proche est à Mali Lošinj, à 7 milles environ."
+  ],
+  "histoire": []
+ },
+ "faits": [
+  {
+   "affirmation": "Uvala Balvanida se situe à 0,5 mille de la baie de Krivica.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie d'Uvala Balvanida est abritée des vents de nord, nord-est, est, sud-est et sud.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie d'Uvala Balvanida est ouverte à l'ouest.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Balvanida, un fort vent d'ouest ou de sud-ouest y entre, avec une houle de nord-ouest.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'accès à Uvala Balvanida est possible à toute marée, le marnage y étant négligeable.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Au sud d'Uvala Balvanida, 10 bouées installées sur des fonds de 2 à 7 m reçoivent une dizaine de bateaux.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les bouées d'Uvala Balvanida sont payantes en été, au tarif de 33 € la nuit.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En 2022, le tarif des bouées d'Uvala Balvanida était de 250 HRK par jour.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le mouillage est interdit à moins de 150 m de la dernière bouée d'Uvala Balvanida côté large.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Balvanida, on mouille au nord, sur un fond de sable de bonne tenue.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Uvala Balvanida ne dispose ni de gazole ni d'essence.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le carburant le plus proche d'Uvala Balvanida se trouve à Mali Lošinj, à environ 7 milles.",
+   "type": "securite"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-balvanida-losinj"
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-seek.com/en/Luka-Balvanida-Losinj-"
+  },
+  {
+   "n": 3,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-seek.com/en/Luka-Balvanida-Losinj-"
+  },
+  {
+   "n": 4,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "Attention : un commentaire de 2025 sur eNavtika signale que les bouées auraient disparu, ainsi que des cordages et des chaînes dans l'eau. À vérifier sur place.",
+   "url": "https://enavtika.si/en/sidrisce-balvanida-losinj"
+  },
+  {
+   "n": 6,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-balvanida-losinj"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-balvanida-losinj"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-balvanida-losinj"
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-balvanida-losinj"
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-balvanida-losinj"
+  }
+ ],
+ "autres": 6,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « L'accès à Uvala Balvanida est possible à toute marée, le marnage y étant négligeable. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Les bouées d'Uvala Balvanida sont payantes en été, au tarif de 33 € la nuit. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Uvala Balvanida est une crique profonde de la côte sud-ouest de Lošinj, au sud de Veli Lošinj, à 0,5 mille de la baie de Krivica. Pins et maquis entourent une plage rocheuse ; aucune route n’y descend.",
+   "La baie est abritée des vents de N, NE, E, SE et S, mais ouverte à l’ouest : un fort vent d’ouest ou de sud-ouest y entre, avec une houle de NO. Au sud, 10 bouées sur 2 à 7 m reçoivent une dizaine de bateaux ; renseignez-vous sur place pour les tarifs (250 HRK/jour en 2022). L’ancre est interdite à moins de 150 m de la dernière bouée côté large ; on mouille au nord, sur sable de bonne tenue.",
+   "À terre, un restaurant est sur place et un marché passe en saison, avec des glaces. Ni gazole ni essence : le carburant le plus proche est à Mali Lošinj, à 7 milles environ."
+  ],
+  "histoire": []
+ },
+ "refus": []
+}

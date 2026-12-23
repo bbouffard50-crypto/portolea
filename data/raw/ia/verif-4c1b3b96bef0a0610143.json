@@ -1,0 +1,135 @@
+{
+ "cible": "fiche:mediterranee-guides/occitanie/Anse d'En Baux",
+ "nom": "Anse d'En Baux",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "L’anse d’En Baux est une petite crique de la Côte Vermeille. Elle se trouve sur la commune de Port-Vendres, entre la pointe de Reguers et le cap Gros, à 0,4 mille de la baie de Collioure. Discrète, elle attire surtout des habitués du coin.",
+   "Elle offre un mouillage forain, calme par beau temps, à prendre sur un fond de galets, de sable et d’herbier. Mieux vaut poser l’ancre sur le sable pour épargner l’herbier. Les fonds valent le détour en plongée libre. On y pratique aussi la pêche et les sports de glisse.",
+   "À terre, la petite plage de galets se partage avec des bancs de sable. Des chaussures d’eau sont utiles. Il y a des douches sur place. Les restaurants les plus proches sont à 1 à 3 km, du côté de Collioure ou de Port-Vendres. En été, les baigneurs affluent depuis la route par un sentier et un escalier raides."
+  ],
+  "histoire": [
+   [
+    "1538-1552",
+    "Le fort Saint-Elme est bâti sous Charles Quint sur la colline qui sépare Collioure de Port-Vendres, au-dessus de la crique."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "L'anse d'En Baux est située à 0,4 mille de la baie de Collioure.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'anse d'En Baux offre un mouillage forain, calme par beau temps.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le fond du mouillage de l'anse d'En Baux est composé de galets, de sable et d'herbier.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Dans l'anse d'En Baux, il vaut mieux poser l'ancre sur le sable pour épargner l'herbier.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Des chaussures d'eau sont utiles pour accéder à la plage de l'anse d'En Baux.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il y a des douches sur place à l'anse d'En Baux.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les restaurants les plus proches de l'anse d'En Baux sont à 1 à 3 km, du côté de Collioure ou de Port-Vendres.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En été, les baigneurs de l'anse d'En Baux accèdent depuis la route par un sentier et un escalier raides.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le fort Saint-Elme a été bâti entre 1538 et 1552 sous Charles Quint.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  },
+  {
+   "n": 1,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 2,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 3,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://bord-de-mer.com/annuaire/fiche/plage-den-baux-port-vendres/"
+  },
+  {
+   "n": 5,
+   "statut": "contredit",
+   "correction": "La plage d'En Baux est une petite crique non surveillée, présentée comme une plage sans équipements : rien n'y signale de douche.",
+   "url": "https://bord-de-mer.com/annuaire/fiche/plage-den-baux-port-vendres/"
+  },
+  {
+   "n": 6,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.plages.tv/detail/plage-d-en-baux-port-vendres-66660"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Fort_Saint-Elme_(France)"
+  }
+ ],
+ "autres": 8,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « L'anse d'En Baux offre un mouillage forain, calme par beau temps. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Le fond du mouillage de l'anse d'En Baux est composé de galets, de sable et d'herbier. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Dans l'anse d'En Baux, il vaut mieux poser l'ancre sur le sable pour épargner l'herbier. » → retirer, ou dire sans chiffre ni promesse",
+  "FAUX : « Il y a des douches sur place à l'anse d'En Baux. » → fait juste : La plage d'En Baux est une petite crique non surveillée, présentée comme une plage sans équipements : rien n'y signale de douche.",
+  "SÉCURITÉ INTROUVABLE : « Les restaurants les plus proches de l'anse d'En Baux sont à 1 à 3 km, du côté de Collioure ou de Port-Vendres. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "L’anse d’En Baux est une petite crique de la Côte Vermeille. Elle se trouve sur la commune de Port-Vendres, entre la pointe de Reguers et le cap Gros, à 0,4 mille de la baie de Collioure. Discrète, elle attire surtout des habitués du coin.",
+   "Les fonds valent le détour en plongée libre. On y pratique aussi la pêche et les sports de glisse.",
+   "À terre, la petite plage de galets se partage avec des bancs de sable. Des chaussures d’eau sont utiles. Les restaurants les plus proches sont du côté de Collioure ou de Port-Vendres. En été, les baigneurs affluent depuis la route par un sentier et un escalier raides."
+  ],
+  "histoire": [
+   [
+    "1538-1552",
+    "Le fort Saint-Elme est bâti sous Charles Quint sur la colline qui sépare Collioure de Port-Vendres, au-dessus de la crique."
+   ]
+  ]
+ },
+ "refus": []
+}

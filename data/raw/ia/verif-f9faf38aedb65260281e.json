@@ -1,0 +1,165 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Uvala Pokonji dol",
+ "nom": "Uvala Pokonji dol",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Uvala Pokonji dol est une anse de la côte sud de Hvar, en Dalmatie centrale, à environ 2 km au sud-est de la ville de Hvar par le sentier du littoral. Elle s’ouvre vers le sud, face à l’îlot de Pokonji Dol, le plus oriental des îles Pakleni, qui porte un phare à environ 500 m de la côte.",
+   "On mouille sur ancre devant la plage, dans une eau claire. L’anse est ouverte au sud et devient fréquentée en saison, surtout de jour : il faut prévoir de l’espace pour l’évitage. Stipanska uvala est à 1.4 M et Ždrilca à 1.7 M.",
+   "La plage, de galets et de sable, est ombragée par des pins et équipée de douches. Bars et restaurants se trouvent à proximité, entre 1 et 3 km. La ville de Hvar, accessible à pied en 30 minutes environ, offre ses marchés et sa table."
+  ],
+  "histoire": [
+   [
+    "1872",
+    "Le phare de l’îlot de Pokonji Dol, une tour carrée de pierre posée sur la maison du gardien, est mis en service pour guider les navires arrivant du large."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "Uvala Pokonji dol se trouve à environ 2 km au sud-est de la ville de Hvar, par le sentier du littoral.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'anse Uvala Pokonji dol s'ouvre vers le sud, face à l'îlot de Pokonji Dol.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Un phare se trouve sur l'îlot de Pokonji Dol, à environ 500 m de la côte de Uvala Pokonji dol.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Pokonji dol, on mouille sur ancre devant la plage, dans une eau claire.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'anse Uvala Pokonji dol est ouverte au sud et devient fréquentée en saison, surtout de jour.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Pokonji dol, il faut prévoir de l'espace pour l'évitage, en raison de la fréquentation.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Stipanska uvala est à 1,4 mille marin (M) de Uvala Pokonji dol.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Ždrilca est à 1,7 mille marin (M) de Uvala Pokonji dol.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La plage de Uvala Pokonji dol est équipée de douches.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Des bars et restaurants se trouvent à proximité de Uvala Pokonji dol, entre 1 et 3 km.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La ville de Hvar est accessible à pied depuis Uvala Pokonji dol en 30 minutes environ.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En 1872, le phare de l'îlot de Pokonji Dol est mis en service pour guider les navires arrivant du large.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "contredit",
+   "correction": "Selon l'office de tourisme de Hvar, la plage de Pokonji dol est à 1,5 km du centre de Hvar et on peut s'y rendre en longeant la mer.",
+   "url": "https://visithvar.hr/see-and-do/pokonji-dol-beach/"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Pokonji_Dol"
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Pokonji_Dol"
+  },
+  {
+   "n": 3,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://visithvar.hr/see-and-do/pokonji-dol-beach/"
+  },
+  {
+   "n": 5,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 6,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  },
+  {
+   "n": 8,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 9,
+   "statut": "contredit",
+   "correction": "Deux restaurants se trouvent sur la plage même de Pokonji dol (avec parasols, transats, kayaks et pédalos), et non à 1 à 3 km.",
+   "url": "https://visithvar.hr/see-and-do/pokonji-dol-beach/"
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://visithvar.hr/see-and-do/pokonji-dol-beach/"
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Pokonji_Dol"
+  }
+ ],
+ "autres": 6,
+ "consignes": [
+  "FAUX : « Uvala Pokonji dol se trouve à environ 2 km au sud-est de la ville de Hvar, par le sentier du littoral. » → fait juste : Selon l'office de tourisme de Hvar, la plage de Pokonji dol est à 1,5 km du centre de Hvar et on peut s'y rendre en longeant la mer.",
+  "SÉCURITÉ INTROUVABLE : « À Uvala Pokonji dol, on mouille sur ancre devant la plage, dans une eau claire. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Uvala Pokonji dol, il faut prévoir de l'espace pour l'évitage, en raison de la fréquentation. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « La plage de Uvala Pokonji dol est équipée de douches. » → retirer, ou dire sans chiffre ni promesse",
+  "FAUX : « Des bars et restaurants se trouvent à proximité de Uvala Pokonji dol, entre 1 et 3 km. » → fait juste : Deux restaurants se trouvent sur la plage même de Pokonji dol (avec parasols, transats, kayaks et pédalos), et non à 1 à 3 km."
+ ],
+ "corrige": {
+  "description": [
+   "Uvala Pokonji dol est une anse de la côte sud de Hvar, en Dalmatie centrale, à 1,5 km du centre de la ville de Hvar, que l’on rejoint en longeant la mer. Elle s’ouvre vers le sud, face à l’îlot de Pokonji Dol, le plus oriental des îles Pakleni, qui porte un phare à environ 500 m de la côte.",
+   "L’anse est ouverte au sud et devient fréquentée en saison, surtout de jour. Stipanska uvala est à 1.4 M et Ždrilca à 1.7 M.",
+   "La plage, de galets et de sable, est ombragée par des pins. Deux restaurants se trouvent sur la plage même. La ville de Hvar, accessible à pied en 30 minutes environ, offre ses marchés et sa table."
+  ],
+  "histoire": [
+   [
+    "1872",
+    "Le phare de l’îlot de Pokonji Dol, une tour carrée de pierre posée sur la maison du gardien, est mis en service pour guider les navires arrivant du large."
+   ]
+  ]
+ },
+ "refus": []
+}

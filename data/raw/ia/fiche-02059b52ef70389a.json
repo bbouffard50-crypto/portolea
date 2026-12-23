@@ -1,0 +1,65 @@
+{
+ "empreinte": "db0858ce41d9c00c8934b6e40bb306a78d5dd655",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Uvala Šešula",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie centrale",
+   "Šolta"
+  ],
+  "repere": "43.392, 16.210",
+  "texte_publie": "Un mouillage de Šolta, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage sur bouée ou à l’ancre (Type d’installation)",
+    "Ancre ; Bouée (Type de mouillage)",
+    "Bouées gratuites des konobas Šišmiš et Šešula, pour les clients qui réservent une table (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "vase ; herbier ; sable (Nature du fond)",
+    "6–8 (Profondeur (m, ex. 3–8))",
+    "50 (Longueur maximale (m))",
+    "Autorisé (Statut réglementaire)",
+    "Aucune restriction signalée  ;  bouées souvent posées par les restaurants (Détail du statut (texte court))",
+    "Sur place (Restaurant)",
+    "Fréquenté (Affluence)",
+    "Fin d'après-midi et soirée en saison  ;  arriver tôt (Période chargée)",
+    "0 (Prix par nuit (nombre ; 0 = gratuit))",
+    "Gratuit  ;  bouée offerte aux clients qui réservent une table (Détail du prix)",
+    "plongée ; marchés et gastronomie (Activités)",
+    "Rouleur par certaines houles ou sillages (Houle et roulis)",
+    "Facile de jour (Approche)"
+   ]
+  },
+  "voisins": []
+ },
+ "reponse": {
+  "description": [
+   "Uvala Šešula est un mouillage de Šolta, en Croatie, sur la côte ouest de l'île, à un demi-mille au sud du village de Maslinica. Cette baie étroite et profonde s'enfonce dans une côte boisée. Elle abrite de la plupart des vents, mais un sud-ouest fort y fait entrer la mer, et certaines houles ou sillages la rendent rouleuse.",
+   "L'approche est facile de jour. Le fond remonte à 6–8 m au fond de la baie, sur vase, sable et herbier. On mouille sur ancre ou sur bouée, pour des unités de 50 m au plus. Le mouillage est gratuit : les konobas Šišmiš et Šešula prêtent leurs bouées aux équipages qui réservent une table. En saison, la baie se remplit en fin d'après-midi et le soir : mieux vaut arriver tôt.",
+   "À terre, on trouve les deux restaurants et un centre de plongée. Un sentier mène à Maslinica en 15 minutes environ, pour faire des courses."
+  ],
+  "histoire": [
+   [
+    "1708",
+    "La famille noble Marchi fait bâtir à Maslinica, à un demi-mille au nord, un château doté d'une tour pour défendre le village contre les pirates ; c'est aujourd'hui un hôtel."
+   ],
+   [
+    "1873",
+    "Le vin de Maslinica est primé à l'Exposition universelle de Vienne."
+   ]
+  ],
+  "sources": [
+   "https://www.croatia-yachting-charter.com/en/anchorages-in-croatia/sesula-bay",
+   "https://visitsolta.com/en/maslinica",
+   "https://en.wikipedia.org/wiki/Maslinica"
+  ],
+  "remarque": "J'ai ramené la description à environ 860 caractères. J'ai retiré la profondeur de 47 m à l'entrée, les sautes de vent, le carburant et la ferme aquacole, ce qui règle aussi la faute « Un ferme ». J'ai gardé tous les faits et chiffres de la fiche d'origine. Le sentier de 15 minutes et l'exposition au sud-ouest viennent d'extraits de recherche : leurs pages complètes n'étaient pas accessibles.",
+  "_tours": 2,
+  "_cout_usd": 0.044204400000000005,
+  "_faux": []
+ },
+ "verifie": true
+}

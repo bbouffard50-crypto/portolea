@@ -1,0 +1,181 @@
+{
+ "cible": "fiche:mediterranee-guides/occitanie/Pointe de l'Espiguette",
+ "nom": "Pointe de l'Espiguette",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "La pointe de l’Espiguette est un mouillage d’Occitanie, en France. Elle ferme à l’est le golfe d’Aigues-Mortes, sur la commune du Grau-du-Roi. Sa longue flèche de sable bordée de dunes sauvages fait partie du Grand Site de la Camargue gardoise. Port Camargue se trouve à 1,2 mille au nord-nord-est, la passe du Grau-du-Roi à 2,5 milles dans la même direction, et la Halte Nautique du Grau du Roi à 2,4 milles.",
+   "On mouille par 5 m environ, sur un fond de sable. Les dangers de l’approche sont balisés, mais il faut rester attentif. L’arrêté 144/2022 encadre la bande littorale des 300 m. Il est interdit de s’amarrer aux bouées de balisage.",
+   "L’eau est de qualité correcte. À terre, la plage s’étend sur des kilomètres, sans aucun aménagement. Le phare carré, haut de 27 m, se dresse aujourd’hui loin du rivage, au milieu des dunes."
+  ],
+  "histoire": [
+   [
+    "1869",
+    "Le phare de l’Espiguette, une tour carrée de 27 m, est construit à 150 m du rivage. Le sable accumulé depuis l’a éloigné d’environ 700 m de la mer."
+   ],
+   [
+    "9 octobre 2012",
+    "Le phare de l’Espiguette est classé monument historique."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "Port Camargue se trouve à 1,2 mille au nord-nord-est de la pointe de l'Espiguette.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La passe du Grau-du-Roi se trouve à 2,5 milles au nord-nord-est de la pointe de l'Espiguette.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La Halte Nautique du Grau-du-Roi se trouve à 2,4 milles de la pointe de l'Espiguette.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "On mouille à la pointe de l'Espiguette par 5 m de fond environ.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le fond du mouillage de la pointe de l'Espiguette est de sable.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les dangers de l'approche de la pointe de l'Espiguette sont balisés, mais il faut rester attentif.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'arrêté 144/2022 encadre la bande littorale des 300 m à la pointe de l'Espiguette.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il est interdit de s'amarrer aux bouées de balisage à la pointe de l'Espiguette.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'eau à la pointe de l'Espiguette est de qualité correcte.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En 1869, le phare de l'Espiguette, tour carrée de 27 m, est construit.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "En 1869, le phare de l'Espiguette est construit à 150 m du rivage.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "Le sable accumulé depuis la construction du phare de l'Espiguette l'a éloigné d'environ 700 m de la mer.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "Le phare de l'Espiguette est classé monument historique le 9 octobre 2012.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-seek.com/fr/Pointe-de-l-Espiguette"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-seek.com/fr/Pointe-de-l-Espiguette"
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  },
+  {
+   "n": 3,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 4,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-seek.com/fr/Pointe-de-l-Espiguette"
+  },
+  {
+   "n": 6,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://ville-legrauduroi.fr/app/uploads/sites/10/2023/06/2022-Arrete-Prefectoral-PREMAR.pdf"
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://ville-legrauduroi.fr/app/uploads/sites/10/2023/06/2022-Arrete-Prefectoral-PREMAR.pdf"
+  },
+  {
+   "n": 8,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://fr.wikipedia.org/wiki/Phare_de_l%27Espiguette"
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://fr.wikipedia.org/wiki/Phare_de_l%27Espiguette"
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://fr.wikipedia.org/wiki/Phare_de_l%27Espiguette"
+  },
+  {
+   "n": 12,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://monumentum.fr/monument-historique/pa30000089/le-grau-du-roi-phare-de-lespiguette"
+  }
+ ],
+ "autres": 9,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « On mouille à la pointe de l'Espiguette par 5 m de fond environ. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Le fond du mouillage de la pointe de l'Espiguette est de sable. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « L'eau à la pointe de l'Espiguette est de qualité correcte. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "La pointe de l’Espiguette est un mouillage d’Occitanie, en France. Elle ferme à l’est le golfe d’Aigues-Mortes, sur la commune du Grau-du-Roi. Sa longue flèche de sable bordée de dunes sauvages fait partie du Grand Site de la Camargue gardoise. Port Camargue se trouve à 1,2 mille au nord-nord-est, la passe du Grau-du-Roi à 2,5 milles dans la même direction, et la Halte Nautique du Grau du Roi à 2,4 milles.",
+   "Les dangers de l’approche sont balisés, mais il faut rester attentif. L’arrêté 144/2022 encadre la bande littorale des 300 m. Il est interdit de s’amarrer aux bouées de balisage.",
+   "À terre, la plage s’étend sur des kilomètres, sans aucun aménagement. Le phare carré, haut de 27 m, se dresse aujourd’hui loin du rivage, au milieu des dunes."
+  ],
+  "histoire": [
+   [
+    "1869",
+    "Le phare de l’Espiguette, une tour carrée de 27 m, est construit à 150 m du rivage. Le sable accumulé depuis l’a éloigné d’environ 700 m de la mer."
+   ],
+   [
+    "9 octobre 2012",
+    "Le phare de l’Espiguette est classé monument historique."
+   ]
+  ]
+ },
+ "refus": []
+}

@@ -1,0 +1,74 @@
+{
+ "empreinte": "16b7dff00b8239671a9d7622243d4af86ec5eaa8",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Luka Polače",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie du Sud",
+   "Mljet"
+  ],
+  "repere": "42.787, 17.378",
+  "texte_publie": "Un mouillage de Mljet, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage à l’ancre (Type d’installation)",
+    "Ancre ; Quai (Type de mouillage)",
+    "vase ; sable (Nature du fond)",
+    "5–14 (Profondeur (m, ex. 3–8))",
+    "N ; NE (Secteurs abrités du vent)",
+    "Oui (Vent irrégulier (rafales, catabatiques, évitage))",
+    "Vents d'est forts : clapot  ;  Pomena conseillée en repli (Saison défavorable)",
+    "Autorisé (Statut réglementaire)",
+    "Parc national de Mljet : mouillage payant selon tarif d'entrée  ;  pêche, plongée et camping interdits (Détail du statut (texte court))",
+    "Tarif d'entrée du parc national, selon la saison et la longueur hors tout  ;  à vérifier sur le site du parc (Détail du prix)",
+    "culture et patrimoine ; nature ; marchés et gastronomie ; randonnée ; glisse (Activités)",
+    "Fréquenté (Affluence)",
+    "En été, très fréquenté, surtout en journée (Période chargée)",
+    "Animé en journée (Calme)",
+    "Facile de jour (Approche)",
+    "Très beau (Paysage)",
+    "Sur place (Supermarché ou épicerie)",
+    "Sur place (Boulangerie)",
+    "Sur place (Restaurant)",
+    "Sur place (Plein d’eau au quai)",
+    "Absent (Gazole)",
+    "Absent (Essence)",
+    "Sur place (Ferry)"
+   ]
+  },
+  "voisins": [
+   "Uvala Pomena (1.5 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Luka Polače est une baie de la côte nord de Mljet, dans l'ouest de l'île, à 1.5 M de l'Uvala Pomena. Au fond, un petit village s'étend au pied des ruines d'un palais romain. La baie fait partie du parc national de Mljet.",
+   "L'approche est facile de jour. On mouille par 5 à 14 m sur vase et sable, ou l'on s'amarre au quai. L'abri est bon par vent de N et de NE, mais des rafales irrégulières font éviter les bateaux. Par fort vent d'est, le clapot entre dans la baie : mieux vaut se replier sur Pomena. Le mouillage est payant, au tarif d'entrée du parc, qui dépend de la saison et de la longueur hors tout. En été, la baie est très fréquentée, surtout en journée.",
+   "À terre, on trouve une épicerie, une boulangerie, des restaurants et de l'eau au quai, mais ni gazole ni essence. Un ferry dessert le village. On visite les vestiges du palais et d'une basilique paléochrétienne, et des sentiers mènent aux lacs Veliko jezero et Malo jezero."
+  ],
+  "histoire": [
+   [
+    "IVe siècle",
+    "Un palais romain est construit au fond de la baie, et une basilique paléochrétienne s'élève à côté."
+   ],
+   [
+    "1960",
+    "Un parc national est créé dans l'ouest de Mljet, et Polače se trouve à l'intérieur de ses limites."
+   ]
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Polače",
+   "https://parksdinarides.org/en/national-park-mljet/",
+   "https://np-mljet.hr/wp-content/uploads/2025/11/ENG-Cjenik-ulaznica-za-posjetitelje-za-2026.g.pdf"
+  ],
+  "remarque": "J'ai raccourci la description à environ 880 caractères. Je n'ai trouvé aucune règle officielle du parc pour les bateaux : le PDF de la grille tarifaire 2026 était illisible et la page sur la plaisance a renvoyé une erreur 403. Le texte garde donc le caractère payant du mouillage donné au départ, mais il ne parle pas des interdictions de pêche, de plongée et de camping, faute de confirmation officielle. Les sources datent le palais entre le IIe et le VIe siècle ; j'ai retenu le IVe siècle, la date donnée par le réseau des parcs dinariques.",
+  "_tours": 2,
+  "_cout_usd": 0.0510766,
+  "_faux": []
+ },
+ "verifie": true
+}

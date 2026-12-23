@@ -1,0 +1,21 @@
+{
+ "sites": [
+  {
+   "url": "https://collioure.fr/zone-de-mouillage-et-reservations/",
+   "genre": "commune",
+   "justification": "Mairie : mouillage libre d'octobre à avril, bouées en mai, réservation obligatoire de juin à septembre, navette, contacts de la capitainerie."
+  },
+  {
+   "url": "https://collioure.fr/tarifs-du-port/",
+   "genre": "port",
+   "justification": "Mairie : tarifs de la zone de mouillage et du port de plaisance, avec les coordonnées de la capitainerie et de la mairie."
+  },
+  {
+   "url": "https://collioure.fr/reglement-du-port/",
+   "genre": "reglementation",
+   "justification": "Mairie : annonce le règlement de police du port de plaisance et l'arrêté sur les bateaux à passagers. Le texte n'apparaît pas dans le contenu lu."
+  }
+ ],
+ "_tours": 13,
+ "_cout_usd": 0.14782629999999997
+}

@@ -1,0 +1,192 @@
+{
+ "cible": "fiche:mediterranee-guides/occitanie/Anse de Peyrefite",
+ "nom": "Anse de Peyrefite",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "L’anse de Peyrefite est une petite crique de la Côte Vermeille, sur la commune de Cerbère, entre Banyuls-sur-Mer et la frontière espagnole, à 1 mille au sud du cap l’Abeille. Elle fait partie de la réserve naturelle marine de Cerbère-Banyuls : pêche et rejets interdits, vitesse limitée près de la côte, accès restreint selon les zones et les périodes.",
+   "On mouille par 4 m sur un fond de roche, de tenue médiocre : on surveille l’ancre et on choisit une journée calme. De juin à septembre, surtout en juillet-août, l’anse est fréquentée et animée en journée.",
+   "On débarque les pieds dans l’eau sur une petite plage de galets, en accès libre et gratuit. Les fonds rocheux sont très beaux. L’été, au nord de la plage, un sentier sous-marin gratuit de 250 m, balisé par 5 stations, se suit avec palmes, masque et tuba : sars, dorades, girelles, poulpes, murènes. En saison, la plage a des sauveteurs et deux restaurants."
+  ],
+  "histoire": [
+   [
+    "1974",
+    "Un arrêté crée la réserve marine de Cerbère-Banyuls, dont fait partie l’anse de Peyrefite. C’est la première réserve marine de France."
+   ],
+   [
+    "1990",
+    "Un décret fait de la réserve de Cerbère-Banyuls une réserve naturelle marine."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "L'anse de Peyrefite se trouve à 1 mille au sud du cap l'Abeille.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'anse de Peyrefite fait partie de la réserve naturelle marine de Cerbère-Banyuls.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Dans la réserve naturelle marine de Cerbère-Banyuls, dont fait partie l'anse de Peyrefite, la pêche et les rejets sont interdits.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Dans la réserve naturelle marine de Cerbère-Banyuls, dont fait partie l'anse de Peyrefite, la vitesse est limitée près de la côte.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Dans la réserve naturelle marine de Cerbère-Banyuls, dont fait partie l'anse de Peyrefite, l'accès est restreint selon les zones et les périodes.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À l'anse de Peyrefite, on mouille par 4 m sur un fond de roche.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le mouillage à l'anse de Peyrefite tient mal : il faut surveiller l'ancre et choisir une journée calme.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À l'anse de Peyrefite, on débarque les pieds dans l'eau sur une petite plage de galets.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'accès à la plage de l'anse de Peyrefite est libre et gratuit.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En saison, la plage de l'anse de Peyrefite est surveillée par des sauveteurs.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En saison, la plage de l'anse de Peyrefite compte deux restaurants.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En 1974, un arrêté crée la réserve marine de Cerbère-Banyuls, dont fait partie l'anse de Peyrefite.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "La réserve marine de Cerbère-Banyuls, créée en 1974, est la première réserve marine de France.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "En 1990, un décret fait de la réserve de Cerbère-Banyuls une réserve naturelle marine.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.tourisme-pyreneesorientales.com/sentier-sous-marin-de-la-reserve-marine-cerbere-banyuls/cerbere/loilar066v5148b6"
+  },
+  {
+   "n": 2,
+   "statut": "contredit",
+   "correction": "La pêche n'est pas interdite partout dans la réserve : la pêche de loisir et la pêche professionnelle y sont autorisées sous conditions (arrêtés R93-2024-07-09-00001 et R93-2016-06-13-001). La chasse sous-marine est interdite dans toute la réserve, et toute pêche est interdite dans la zone de protection renforcée du cap Rédéris.",
+   "url": "https://www.ledepartement66.fr/reglementation/"
+  },
+  {
+   "n": 3,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://ledepartement66.fr/wp-content/uploads/2025/01/2022_005_AP_Reglementation-RNM-Cerbere-Banyuls-66.pdf"
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.ledepartement66.fr/reglementation/"
+  },
+  {
+   "n": 5,
+   "statut": "contredit",
+   "correction": "Le mouillage sur ancre est interdit dans toute l'anse de Peyrefite (arrêté inter-préfectoral n°2021204-0002 du 23 juillet 2021). Il faut s'amarrer sur l'une des bouées de la ZMEL (8 bouées depuis juin 2021).",
+   "url": "https://www.ledepartement66.fr/reglementation/"
+  },
+  {
+   "n": 6,
+   "statut": "contredit",
+   "correction": "Le mouillage sur ancre est interdit dans l'anse de Peyrefite. Seul l'amarrage sur les bouées de la ZMEL est autorisé, avec une vitesse limitée à 3 nœuds et 4 heures au plus par navire.",
+   "url": "https://parc-marin-golfe-lion.fr/editorial/ancrage-et-mouillage"
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.tourisme-occitanie.com/fr/fiche/equipement/plage-de-peyrefite-cerbere_TFOLOILAR066V50ZKBY/"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033034471"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.tourisme-occitanie.com/fr/fiche/equipement/plage-de-peyrefite-cerbere_TFOLOILAR066V50ZKBY/"
+  },
+  {
+   "n": 10,
+   "statut": "introuvable",
+   "correction": "La fiche officielle de Tourisme Occitanie ne signale qu'un bar sur la plage. Aucune source ne mentionne deux restaurants.",
+   "url": "https://www.tourisme-occitanie.com/fr/fiche/equipement/plage-de-peyrefite-cerbere_TFOLOILAR066V50ZKBY/"
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.dirm.mediterranee.developpement-durable.gouv.fr/IMG/pdf/point_4_5_dossier_proposition_labellisation_zpf__rncb.pdf"
+  },
+  {
+   "n": 12,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.tourisme-pyreneesorientales.com/sentier-sous-marin-de-la-reserve-marine-cerbere-banyuls/cerbere/loilar066v5148b6"
+  },
+  {
+   "n": 13,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.ledepartement66.fr/wp-content/uploads/2019/07/Decret-N-90-790-du-6-septembre-1990.pdf"
+  }
+ ],
+ "autres": 6,
+ "consignes": [
+  "FAUX : « Dans la réserve naturelle marine de Cerbère-Banyuls, dont fait partie l'anse de Peyrefite, la pêche et les rejets sont interdits. » → fait juste : La pêche n'est pas interdite partout dans la réserve : la pêche de loisir et la pêche professionnelle y sont autorisées sous conditions (arrêtés R93-2024-07-09-00001 et R93-2016-06-13-001). La chasse sous-marine est interdite dans toute la réserve, et toute pêche est interdite dans la zone de protection renforcée du cap Rédéris.",
+  "FAUX : « À l'anse de Peyrefite, on mouille par 4 m sur un fond de roche. » → fait juste : Le mouillage sur ancre est interdit dans toute l'anse de Peyrefite (arrêté inter-préfectoral n°2021204-0002 du 23 juillet 2021). Il faut s'amarrer sur l'une des bouées de la ZMEL (8 bouées depuis juin 2021).",
+  "FAUX : « Le mouillage à l'anse de Peyrefite tient mal : il faut surveiller l'ancre et choisir une journée calme. » → fait juste : Le mouillage sur ancre est interdit dans l'anse de Peyrefite. Seul l'amarrage sur les bouées de la ZMEL est autorisé, avec une vitesse limitée à 3 nœuds et 4 heures au plus par navire.",
+  "SÉCURITÉ INTROUVABLE : « En saison, la plage de l'anse de Peyrefite compte deux restaurants. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "L’anse de Peyrefite est une petite crique de la Côte Vermeille, sur la commune de Cerbère, entre Banyuls-sur-Mer et la frontière espagnole, à 1 mille au sud du cap l’Abeille. Elle fait partie de la réserve naturelle marine de Cerbère-Banyuls : chasse sous-marine interdite, pêche autorisée sous conditions et interdite dans la zone de protection renforcée du cap Rédéris, vitesse limitée près de la côte, accès restreint selon les zones et les périodes.",
+   "Le mouillage sur ancre est interdit dans toute l’anse : on s’amarre sur l’une des 8 bouées de la zone de mouillages et d’équipements légers, à 3 nœuds au plus et pour 4 heures au maximum par navire. De juin à septembre, l’anse est fréquentée.",
+   "On débarque les pieds dans l’eau sur une petite plage de galets, en accès libre et gratuit. L’été, au nord de la plage, un sentier sous-marin gratuit de 250 m, balisé par 5 stations, se suit avec palmes, masque et tuba : sars, dorades, girelles, poulpes, murènes."
+  ],
+  "histoire": [
+   [
+    "1974",
+    "Un arrêté crée la réserve marine de Cerbère-Banyuls, dont fait partie l’anse de Peyrefite. C’est la première réserve marine de France."
+   ],
+   [
+    "1990",
+    "Un décret fait de la réserve de Cerbère-Banyuls une réserve naturelle marine."
+   ]
+  ]
+ },
+ "refus": []
+}

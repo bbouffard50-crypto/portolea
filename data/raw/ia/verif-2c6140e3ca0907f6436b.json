@@ -1,0 +1,174 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Uvala Krivica",
+ "nom": "Uvala Krivica",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Uvala Krivica est une crique étroite de la côte sud-ouest de Lošinj, en Croatie, entre Mali Lošinj et Veli Lošinj. Bordée de pins, elle n’a ni route ni village : on y vient par la mer, ou à pied depuis Veli Lošinj par un sentier vallonné d’environ 1 h 30. Uvala Balvanida s’ouvre à 0.5 M.",
+   "L’approche est simple, même de nuit, et le fond remonte régulièrement vers le fond de la baie, de 4 à 1 m. L’abri est bon des secteurs N, NE, E, SE et NO, bora comprise ; la houle de S et SO y entre. Le champ, géré par la marina Čikat de Mali Lošinj, compte 10 bouées (35 annoncées) pour une dizaine de bateaux. Faute de place, beaucoup prennent une bouée par l’avant et une aussière à terre. Ancrer librement est interdit à moins de 150 m des bouées. La nuit coûte 50 €, payée en espèces en 2025 (40 € en 2024 jusqu’à 9 m) ; demandez un reçu. La baie est souvent pleine.",
+   "À terre, une mince grève sous les pins. L’eau claire, riche en vie marine, se prête au snorkeling et à la plongée."
+  ],
+  "histoire": []
+ },
+ "faits": [
+  {
+   "affirmation": "On accède à Uvala Krivica par la mer, ou à pied depuis Veli Lošinj par un sentier vallonné d'environ 1 h 30.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Uvala Balvanida s'ouvre à 0,5 mille marin de Uvala Krivica.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'approche de Uvala Krivica est simple, y compris de nuit.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Dans Uvala Krivica, le fond remonte régulièrement vers le fond de la baie, de 4 m à 1 m de profondeur.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'abri de Uvala Krivica est bon par les vents de secteurs N, NE, E, SE et NO, bora comprise.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La houle de S et SO entre dans Uvala Krivica.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le champ de bouées de Uvala Krivica est géré par la marina Čikat de Mali Lošinj.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le champ de bouées de Uvala Krivica compte 10 bouées pour une dizaine de bateaux, alors que 35 bouées sont annoncées.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Faute de place dans Uvala Krivica, beaucoup de bateaux prennent une bouée par l'avant et une aussière à terre.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il est interdit de jeter l'ancre librement à moins de 150 m des bouées de Uvala Krivica.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La nuit de mouillage sur bouée à Uvala Krivica coûte 50 €, payables en espèces en 2025.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En 2024, la nuit de mouillage sur bouée à Uvala Krivica coûtait 40 € pour les bateaux jusqu'à 9 m.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Krivica, il faut demander un reçu pour le paiement de la nuit de bouée.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Uvala Krivica est souvent pleine.",
+   "type": "securite"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.timeout.com/croatia/attractions/krivica"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  },
+  {
+   "n": 2,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 3,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/galerija/sidrisce-krivica-losinj"
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "http://www.adriaticsailor.com/krivica_island_of_losinj/sailing_adriatic/13/3039/en"
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/galerija/sidrisce-krivica-losinj"
+  },
+  {
+   "n": 6,
+   "statut": "contredit",
+   "correction": "La concession du mouillage de Krivica a été attribuée en 2021 à Jadranka turizam d.o.o. (Mali Lošinj), pas à la marina Čikat. Une nouvelle concession figure au projet de plan 2027 du comitat, et des plaisanciers signalaient en juillet 2026 que les bouées avaient été retirées.",
+   "url": "http://www.sn.pgz.hr/default.asp?Link=odluke&id=43546"
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "La décision officielle de 2021 prévoit un système de mouillage pour 10 bateaux, et enavtika annonce 35 bouées. Attention : en juillet 2026, deux plaisanciers indiquaient qu'il n'y avait plus de bouées, seulement le mouillage sur ancre avec une amarre à terre, et que des corps-morts et des chaînes restaient sur le fond.",
+   "url": "http://www.sn.pgz.hr/default.asp?Link=odluke&id=43546"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/galerija/sidrisce-krivica-losinj"
+  },
+  {
+   "n": 9,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "Deux plaisanciers ont payé 50 € en espèces (août et septembre 2025), mais aucune bouée n'était signalée en juillet 2026.",
+   "url": "https://enavtika.si/en/galerija/sidrisce-krivica-losinj"
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/galerija/sidrisce-krivica-losinj"
+  },
+  {
+   "n": 12,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 13,
+   "statut": "confirme",
+   "correction": "",
+   "url": "http://www.adriaticsailor.com/krivica_island_of_losinj/sailing_adriatic/13/3039/en"
+  }
+ ],
+ "autres": 4,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « L'approche de Uvala Krivica est simple, y compris de nuit. » → retirer, ou dire sans chiffre ni promesse",
+  "FAUX : « Le champ de bouées de Uvala Krivica est géré par la marina Čikat de Mali Lošinj. » → fait juste : La concession du mouillage de Krivica a été attribuée en 2021 à Jadranka turizam d.o.o. (Mali Lošinj), pas à la marina Čikat. Une nouvelle concession figure au projet de plan 2027 du comitat, et des plaisanciers signalaient en juillet 2026 que les bouées avaient été retirées.",
+  "SÉCURITÉ INTROUVABLE : « Il est interdit de jeter l'ancre librement à moins de 150 m des bouées de Uvala Krivica. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Uvala Krivica, il faut demander un reçu pour le paiement de la nuit de bouée. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Uvala Krivica est une crique étroite de la côte sud-ouest de Lošinj, en Croatie, entre Mali Lošinj et Veli Lošinj. Bordée de pins, elle n’a ni route ni village : on y vient par la mer, ou à pied depuis Veli Lošinj par un sentier vallonné d’environ 1 h 30. Uvala Balvanida s’ouvre à 0.5 M.",
+   "Le fond remonte régulièrement vers le fond de la baie, de 4 à 1 m. L’abri est bon des secteurs N, NE, E, SE et NO, bora comprise ; la houle de S et SO y entre. Le champ compte 10 bouées (35 annoncées) pour une dizaine de bateaux. Sa concession a été attribuée en 2021 à Jadranka turizam, de Mali Lošinj ; en juillet 2026, des plaisanciers signalaient le retrait des bouées. Faute de place, beaucoup prennent une bouée par l’avant et une aussière à terre. La nuit coûte 50 €, payée en espèces en 2025 (40 € en 2024 jusqu’à 9 m). La baie est souvent pleine.",
+   "À terre, une mince grève sous les pins. L’eau claire, riche en vie marine, se prête au snorkeling et à la plongée."
+  ],
+  "histoire": []
+ },
+ "refus": []
+}

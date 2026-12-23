@@ -1,0 +1,134 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Uvala Portić",
+ "nom": "Uvala Portić",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Uvala Portić est la plus grande baie de la côte est du cap Kamenjak, la presqu’île basse et sauvage qui termine l’Istrie au sud de Premantura. Elle s’ouvre vers le golfe de Medulin et abrite deux plages, Veliki Portić et Mali Portić, faites de galets, de dalles rocheuses et d’un coin de sable.",
+   "On mouille sur ancre par 4 à 8 m, sur un fond de sable vaseux. Le cap fait partie de la zone protégée de Donji Kamenjak : l’ancre ne doit pas tomber dans les herbiers de posidonie, il faut donc repérer une tache claire avant de mouiller. Des rafales peuvent descendre de la côte et faire éviter les bateaux.",
+   "On débarque les pieds dans l’eau. En juillet-août, la baie est très fréquentée et animée en journée. Les fonds se prêtent au masque et à la plongée, et des sentiers parcourent la lande du cap. Mali Portić a un bar de plage ; en dehors de lui, il n’y a presque aucun service. Uvala Polje est à 0,7 M et la marina ACI de Pomer à 2,8 M."
+  ],
+  "histoire": []
+ },
+ "faits": [
+  {
+   "affirmation": "Uvala Portić s'ouvre vers le golfe de Medulin.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Portić, on mouille sur ancre par 4 à 8 m, sur un fond de sable vaseux.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le cap Kamenjak fait partie de la zone protégée de Donji Kamenjak, et à Uvala Portić l'ancre ne doit pas tomber dans les herbiers de posidonie : il faut repérer une tache claire avant de mouiller.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Portić, des rafales peuvent descendre de la côte et faire éviter les bateaux au mouillage.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Portić, on débarque les pieds dans l'eau.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La plage de Mali Portić, à Uvala Portić, dispose d'un bar de plage.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En dehors du bar de plage de Mali Portić, Uvala Portić ne dispose presque d'aucun service.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Uvala Polje se trouve à 0,7 mille marin d'Uvala Portić.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La marina ACI de Pomer se trouve à 2,8 milles marins d'Uvala Portić.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En juillet-août, la baie d'Uvala Portić est très fréquentée et animée en journée.",
+   "type": "evenement"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "introuvable",
+   "correction": "Les sources situent la baie face à l'îlot Šekovac, entre Debeljak et Škara Golić ; Sea-seek place le golfe de Medulin à environ 1,6 M au nord-est, donc l'ouverture sur ce golfe n'est pas établie.",
+   "url": "https://www.sea-seek.com/en/Uvala-Portic-Premantura"
+  },
+  {
+   "n": 1,
+   "statut": "introuvable",
+   "correction": "Les guides consultés donnent un mouillage par 6 à 8 m sur fond de sable ; aucune source ne mentionne 4 m ni un fond de sable vaseux.",
+   "url": "https://www.sea-seek.com/en/Uvala-Portic-Premantura"
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "Le nom officiel de la zone protégée est « Donji Kamenjak i medulinski arhipelag » ; l'établissement public Kamenjak demande de ne pas mouiller dans les herbiers de posidonie et de vérifier le fond avant de jeter l'ancre.",
+   "url": "https://kamenjak.hr/en/plan-a-visit/code-of-conduct-for-visitors"
+  },
+  {
+   "n": 3,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 4,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.beachatlas.com/mali-portic"
+  },
+  {
+   "n": 6,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.beachatlas.com/uvala-portic"
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.beachatlas.com/uvala-portic"
+  }
+ ],
+ "autres": 4,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « Uvala Portić s'ouvre vers le golfe de Medulin. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Uvala Portić, on mouille sur ancre par 4 à 8 m, sur un fond de sable vaseux. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Uvala Portić, des rafales peuvent descendre de la côte et faire éviter les bateaux au mouillage. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Uvala Portić, on débarque les pieds dans l'eau. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Uvala Portić est la plus grande baie de la côte est du cap Kamenjak, la presqu’île basse et sauvage qui termine l’Istrie au sud de Premantura. Elle abrite deux plages, Veliki Portić et Mali Portić, faites de galets, de dalles rocheuses et d’un coin de sable.",
+   "Le cap fait partie de la zone protégée de Donji Kamenjak : l’ancre ne doit pas tomber dans les herbiers de posidonie, il faut donc repérer une tache claire avant de mouiller.",
+   "En juillet-août, la baie est très fréquentée et animée en journée. Les fonds se prêtent au masque et à la plongée, et des sentiers parcourent la lande du cap. Mali Portić a un bar de plage ; en dehors de lui, il n’y a presque aucun service. Uvala Polje est à 0,7 M et la marina ACI de Pomer à 2,8 M."
+  ],
+  "histoire": []
+ },
+ "refus": []
+}

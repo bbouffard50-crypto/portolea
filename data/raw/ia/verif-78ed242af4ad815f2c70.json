@@ -1,0 +1,151 @@
+{
+ "cible": "fiche:mediterranee-guides/occitanie/Anse de La Franqui",
+ "nom": "Anse de La Franqui",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "L’anse de La Franqui s’ouvre au pied de la falaise du cap Leucate, sur la commune de Leucate, dans l’Aude. Au nord, la plage des Coussoules étire son sable sur des kilomètres. Le village, première station balnéaire de l’Aude, garde ses pins centenaires et son front de mer piéton.",
+   "On mouille sur fond de sable, dans une eau claire, devant une belle plage. La tramontane de nord-ouest y souffle fort et tourne parfois au coup de vent. L’été, le vent de mer de sud-est lève des vagues et rend l’anse inconfortable : il faut surveiller la météo.",
+   "À terre, le front de mer offre bars, snacks et restaurants. Le site est réputé pour le kitesurf, la planche à voile et le wingfoil. Des escaliers montent au plateau, d’où des sentiers rejoignent le phare et Leucate. On peut voir la redoute de la Franqui, la villa natale d’Henry de Monfreid et le cap des Trois Frères."
+  ],
+  "histoire": [
+   [
+    "XVIIIe siècle",
+    "La redoute de la Franqui, un fort de guet construit sur la falaise, surveille la côte ; elle est inscrite aux monuments historiques en 1967."
+   ],
+   [
+    "14 novembre 1879",
+    "L’écrivain et navigateur Henry de Monfreid naît à La Franqui, où il passe son enfance."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "On mouille dans l'anse de La Franqui sur fond de sable.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À l'anse de La Franqui, la tramontane de nord-ouest souffle fort.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À l'anse de La Franqui, la tramontane de nord-ouest tourne parfois au coup de vent.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'été, le vent de mer de sud-est lève des vagues dans l'anse de La Franqui.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'été, le vent de mer de sud-est rend l'anse de La Franqui inconfortable.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À l'anse de La Franqui, il faut surveiller la météo.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Au XVIIIe siècle, la redoute de la Franqui, un fort de guet construit sur la falaise, surveillait la côte.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "La redoute de la Franqui est inscrite aux monuments historiques en 1967.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "L'écrivain et navigateur Henry de Monfreid est né à La Franqui le 14 novembre 1879.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "Henry de Monfreid a passé son enfance à La Franqui.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.tourisme-leucate.com/app/uploads/leucate/2025/04/LEUCATE-OT-Guide-Spots-2025-26_WEB.pdf"
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.tourisme-leucate.com/app/uploads/leucate/2025/04/LEUCATE-OT-Guide-Spots-2025-26_WEB.pdf"
+  },
+  {
+   "n": 3,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.tourisme-leucate.com/app/uploads/leucate/2025/04/LEUCATE-OT-Guide-Spots-2025-26_WEB.pdf"
+  },
+  {
+   "n": 4,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 5,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 6,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://pop.culture.gouv.fr/notice/merimee/PA00102741"
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://pop.culture.gouv.fr/notice/merimee/PA00102741"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Henry_de_Monfreid"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.tourisme-leucate.com/discover/leucate-in-the-mediterranean/leucate-a-whole-history/"
+  }
+ ],
+ "autres": 16,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « On mouille dans l'anse de La Franqui sur fond de sable. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « L'été, le vent de mer de sud-est rend l'anse de La Franqui inconfortable. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À l'anse de La Franqui, il faut surveiller la météo. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "L’anse de La Franqui s’ouvre au pied de la falaise du cap Leucate, sur la commune de Leucate, dans l’Aude. Au nord, la plage des Coussoules étire son sable sur des kilomètres. Le village, première station balnéaire de l’Aude, garde ses pins centenaires et son front de mer piéton.",
+   "L’anse offre une eau claire, devant une belle plage. La tramontane de nord-ouest y souffle fort et tourne parfois au coup de vent.",
+   "À terre, le front de mer offre bars, snacks et restaurants. Le site est réputé pour le kitesurf, la planche à voile et le wingfoil. Des escaliers montent au plateau, d’où des sentiers rejoignent le phare et Leucate. On peut voir la redoute de la Franqui, la villa natale d’Henry de Monfreid et le cap des Trois Frères."
+  ],
+  "histoire": [
+   [
+    "XVIIIe siècle",
+    "La redoute de la Franqui, un fort de guet construit sur la falaise, surveille la côte ; elle est inscrite aux monuments historiques en 1967."
+   ],
+   [
+    "14 novembre 1879",
+    "L’écrivain et navigateur Henry de Monfreid naît à La Franqui, où il passe son enfance."
+   ]
+  ]
+ },
+ "refus": []
+}

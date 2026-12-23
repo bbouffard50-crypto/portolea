@@ -1,0 +1,81 @@
+{
+ "empreinte": "698ac557c522b2ca5a0f8b82d5e9098b406f7021",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Uvala Bok",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Kvarner",
+   "Susak"
+  ],
+  "repere": "44.509, 14.317",
+  "texte_publie": "Un mouillage de Susak, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage sur bouée (Type d’installation)",
+    "Bouée (Type de mouillage)",
+    "30 bouées payantes  ;  concession et réservation via la capitainerie de Susak (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Grand plan d’eau (Capacité)",
+    "sable (Nature du fond)",
+    "2–4 (Profondeur (m, ex. 3–8))",
+    "S ; E (Secteurs abrités du vent)",
+    "N ; NE ; NO (Houle venant de)",
+    "Oui (Vent irrégulier (rafales, catabatiques, évitage))",
+    "Hors du 15 avril au 31 octobre  ;  bora du NE et houle du NO à surveiller (Saison défavorable)",
+    "À quitter en cas d’alerte (Abri cyclonique)",
+    "Bouées obligatoires (Statut réglementaire)",
+    "Ancre personnelle interdite près des rives et jusqu'à 150 m du large  ;  bouées payantes (Détail du statut (texte court))",
+    "45 (Prix par nuit (nombre ; 0 = gratuit))",
+    "€ (Devise)",
+    "Selon longueur : 45 € jusqu'à 10 m, 55 € de 10 à 12 m (avis 2025)  ;  tarifs variables (Détail du prix)",
+    "Haute saison juin–septembre  ;  très fréquentée en journée (Période chargée)",
+    "Fréquenté (Affluence)",
+    "Animé en journée (Calme)",
+    "Calme après le coucher du soleil  ;  animée en journée par les excursions (Calme : précision)",
+    "Belle plage (Plage)",
+    "À proximité (1 à 3 km) (Plein d’eau au quai)",
+    "À proximité (1 à 3 km) (Supermarché ou épicerie)",
+    "Sur place (Poubelles)",
+    "À proximité (1 à 3 km) (Huiles usagées)",
+    "Absent (Gazole)",
+    "Absent (Essence)",
+    "Absent (Recharge de gaz)"
+   ]
+  },
+  "voisins": []
+ },
+ "reponse": {
+  "description": [
+   "Uvala Bok est une large baie de sable sur la côte est de Susak, île du Kvarner faite de sable et de lœss, juste au sud-est du village. Une longue plage borde une eau peu profonde.",
+   "On s'amarre sur l'une des 30 bouées payantes, posées du 15 avril au 31 octobre et réservées auprès de la capitainerie de Susak, par 2 à 4 m de sable. L'ancre personnelle est interdite près des rives et jusqu'à 150 m au large. En 2025, la nuit coûtait 45 € jusqu'à 10 m et 55 € de 10 à 12 m ; les tarifs varient. La baie abrite des vents de S et d'E, mais reste ouverte à la bora de NE et à la houle de N, NE et NO. Les rafales font éviter les bateaux. Il faut partir en cas d'alerte.",
+   "De juin à septembre, les bateaux d'excursion animent la baie en journée ; le calme revient au coucher du soleil. Des poubelles sont sur place. L'eau, l'épicerie et la collecte des huiles usagées sont au village, entre 1 et 3 km. On n'y trouve ni gazole, ni essence, ni gaz."
+  ],
+  "histoire": [
+   [
+    "vers 1071",
+    "Le roi Krešimir donne Susak à des moines bénédictins, qui y fondent une abbaye dédiée à saint Michel et saint Nicolas."
+   ],
+   [
+    "1770",
+    "Une nouvelle église Saint-Nicolas est construite sur le site de l'ancien monastère, dans la partie haute du village."
+   ],
+   [
+    "1948 – milieu des années 1960",
+    "Plus de 80 % des habitants quittent l'île, beaucoup pour la région de New York."
+   ]
+  ],
+  "sources": [
+   "https://otok-susak.org/en/marina",
+   "https://en.wikipedia.org/wiki/Susak",
+   "https://enavtika.si/en/sidrisce-bok-susak",
+   "https://www.marinatips.com/catalog/uvala-bok-susak-opcina-mali-losinj-susak-croatia"
+  ],
+  "_tours": 2,
+  "_cout_usd": 0.048216400000000006,
+  "_faux": []
+ },
+ "verifie": true
+}

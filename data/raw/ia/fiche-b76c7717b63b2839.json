@@ -1,0 +1,60 @@
+{
+ "empreinte": "dddd1b79f2673427cb8947bb504690f850db96df",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Uvala Vela Sabuša",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie du Nord",
+   "Ugljan"
+  ],
+  "repere": "44.024, 15.242",
+  "texte_publie": "Un mouillage d’Ugljan, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage à l’ancre (Type d’installation)",
+    "Ancre (Type de mouillage)",
+    "5–10 (Profondeur (m, ex. 3–8))",
+    "sable (Nature du fond)",
+    "N ; E (Secteurs abrités du vent)",
+    "Souvent seul (Affluence)",
+    "Juin à septembre (haute saison) (Période chargée)",
+    "Calme (Calme)",
+    "Baie isolée et calme, selon les descriptions en ligne (Calme : précision)",
+    "Agréable (Paysage)",
+    "Non (Clearance sur place)",
+    "Zadar, port d’entrée officiel  ;  Preko ou Kukljica à confirmer (Port d’entrée le plus proche)"
+   ]
+  },
+  "voisins": []
+ },
+ "reponse": {
+  "description": [
+   "Uvala Vela Sabuša est une baie de la côte sud-ouest d'Ugljan, en Dalmatie du Nord, près de l'extrémité sud-est de l'île et à l'ouest du village de Kukljica. Elle est bordée de pins et de maquis. Sa petite voisine, Mala Sabuša, s'ouvre un peu plus loin sur la même côte.",
+   "On mouille sur ancre par 5 à 10 m, sur un fond de sable qui tient bien. La baie protège des vents de nord et d'est, mais elle est ouverte au sud et à l'ouest. L'endroit est calme et l'on y est souvent seul, sauf de juin à septembre où le monde arrive. Il n'y a pas de formalités d'entrée sur place : le port d'entrée officiel le plus proche est Zadar.",
+   "Au fond de la baie, une plage aménagée en béton donne sur une eau peu profonde, à l'ombre des arbres. Kukljica est à 20 minutes à pied. C'est un village de pêcheurs avec un petit port et des commerces, et le pont de Ždrelac, qui relie Ugljan à Pašman, est tout près."
+  ],
+  "histoire": [
+   [
+    "1514",
+    "Le pèlerinage de Kukljica vers le sanctuaire de Notre-Dame-des-Neiges a lieu chaque 5 août depuis cette année-là."
+   ],
+   [
+    "XIIIe siècle",
+    "L'église Saint-Jérôme, restaurée depuis, date de cette époque. Elle se trouve dans l'anse de Kostanj, près de Kukljica."
+   ]
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kukljica",
+   "https://blog.adriatic.hr/en/?p=2449",
+   "https://www.marinatips.com/catalog/uvala-vela-sabusa-kukljica-opcina-kukljica-ugljan-croatia"
+  ],
+  "_tours": 7,
+  "_cout_usd": 0.1524022,
+  "_faux": []
+ },
+ "verifie": true
+}

@@ -1,0 +1,145 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Uvala Veliki Pokrivenik",
+ "nom": "Uvala Veliki Pokrivenik",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Uvala Veliki Pokrivenik est un mouillage de Hvar, en Croatie. Cette grande baie de la côte nord de l’île s’ouvre à l’est de Jelsa, entre la pointe Tanki rat et le cap Zarače. Le rivage est peu bâti : des falaises, une plage de galets et une petite grotte.",
+   "L’approche est facile de jour. Passez au large de Tanki rat, que prolongent des hauts-fonds de moins de 3 m. On mouille par 6 m sur fond de sable, de préférence dans le sud-est de la baie. L’abri est bon de l’est au nord-ouest, en passant par le sud. La houle entre par nord et nord-est, et la bora rend la baie intenable. Les rafales font éviter le bateau. Les petites unités peuvent s’amarrer au quai de la rive est.",
+   "On débarque les pieds dans l’eau. La plage et la grotte se prêtent à la baignade et au snorkeling. Un restaurant est installé sur place, et Jelsa est à 25 km par la route."
+  ],
+  "histoire": []
+ },
+ "faits": [
+  {
+   "affirmation": "L'approche de Uvala Veliki Pokrivenik est facile de jour.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Pour entrer dans Uvala Veliki Pokrivenik, il faut passer au large de la pointe Tanki rat, que prolongent des hauts-fonds de moins de 3 m.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Veliki Pokrivenik, on mouille par 6 m sur fond de sable, de préférence dans le sud-est de la baie.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Veliki Pokrivenik, l'abri est bon de l'est au nord-ouest, en passant par le sud.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Veliki Pokrivenik, la houle entre par le nord et le nord-est.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Veliki Pokrivenik, la bora rend la baie intenable.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Veliki Pokrivenik, les rafales font éviter le bateau sur son mouillage.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Veliki Pokrivenik, les petites unités peuvent s'amarrer au quai de la rive est.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Veliki Pokrivenik, on débarque les pieds dans l'eau.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Un restaurant est installé sur place à Uvala Veliki Pokrivenik.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Jelsa est à 25 km par la route de Uvala Veliki Pokrivenik.",
+   "type": "securite"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-seek.com/en/Uvala-Pokrivenik-Hvar"
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-seek.com/en/Uvala-Pokrivenik-Hvar"
+  },
+  {
+   "n": 3,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-seek.com/en/Uvala-Pokrivenik-Hvar"
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-seek.com/en/Uvala-Pokrivenik-Hvar"
+  },
+  {
+   "n": 5,
+   "statut": "contredit",
+   "correction": "La baie est exposée à la bora et n'est pas fréquentée en hiver, mais sa partie sud-est offre un certain abri contre la bora en été.",
+   "url": "https://sail-la-vie.com/destinations/croatia/split-central-dalmatia/jelsa/uvala-pokrivenik"
+  },
+  {
+   "n": 6,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-seek.com/en/Uvala-Pokrivenik-Hvar"
+  },
+  {
+   "n": 8,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 9,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://total-croatia-news.com/destinations/destinations-hvar/blog-hvar/hvar-news/25-reasons-to-visit-jelsa-in-2016-15-pokrivenik/"
+  }
+ ],
+ "autres": 4,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « L'approche de Uvala Veliki Pokrivenik est facile de jour. » → retirer, ou dire sans chiffre ni promesse",
+  "FAUX : « À Uvala Veliki Pokrivenik, la bora rend la baie intenable. » → fait juste : La baie est exposée à la bora et n'est pas fréquentée en hiver, mais sa partie sud-est offre un certain abri contre la bora en été.",
+  "SÉCURITÉ INTROUVABLE : « À Uvala Veliki Pokrivenik, les rafales font éviter le bateau sur son mouillage. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Uvala Veliki Pokrivenik, on débarque les pieds dans l'eau. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Un restaurant est installé sur place à Uvala Veliki Pokrivenik. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Uvala Veliki Pokrivenik est un mouillage de Hvar, en Croatie. Cette grande baie de la côte nord de l’île s’ouvre à l’est de Jelsa, entre la pointe Tanki rat et le cap Zarače. Le rivage est peu bâti : des falaises, une plage de galets et une petite grotte.",
+   "Passez au large de Tanki rat, que prolongent des hauts-fonds de moins de 3 m. On mouille par 6 m sur fond de sable, de préférence dans le sud-est de la baie. L’abri est bon de l’est au nord-ouest, en passant par le sud. La houle entre par nord et nord-est. La baie est exposée à la bora et n’est pas fréquentée en hiver, mais sa partie sud-est offre un certain abri contre la bora en été. Les petites unités peuvent s’amarrer au quai de la rive est.",
+   "La plage et la grotte se prêtent à la baignade et au snorkeling. Jelsa est à 25 km par la route."
+  ],
+  "histoire": []
+ },
+ "refus": []
+}

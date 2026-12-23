@@ -1,0 +1,142 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Luka Okuklje",
+ "nom": "Luka Okuklje",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Luka Okuklje est une petite baie très fermée de la côte nord-est de Mljet, tournée vers le continent. Au fond se trouve le hameau d’Okuklje, 38 habitants au recensement de 2021. Le relief boisé l’entoure presque de tous côtés : l’eau y reste calme et les voiliers qui font route vers Dubrovnik s’y abritent quand le temps se dégrade.",
+   "L’entrée est étroite et ses dangers sont balisés : approchez avec attention. On mouille sur ancre par 2 à 10 m, sur un fond de sable et de roche, ou on prend l’une des 2 bouées visiteurs environ, le plus souvent tenues par les restaurants. Ces restaurants ont aussi des places à quai. De juin à août, le plan d’eau se remplit vite le soir : mieux vaut arriver tôt. Si c’est complet, Prožurska Luka est à 1,0 mille.",
+   "À terre, quelques restaurants et cafés servent du poisson et des produits de l’île. Les sentiers des collines donnent vue sur le canal, et l’eau claire de la baie se prête à la baignade. Le port principal de l’île est Sobra."
+  ],
+  "histoire": []
+ },
+ "faits": [
+  {
+   "affirmation": "Le relief boisé entoure presque entièrement la baie de Luka Okuklje, où l'eau reste calme.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les voiliers qui font route vers Dubrovnik s'abritent dans la baie de Luka Okuklje lorsque le temps se dégrade.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'entrée de la baie de Luka Okuklje est étroite.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les dangers de l'entrée de la baie de Luka Okuklje sont balisés, et il faut approcher avec attention.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Dans la baie de Luka Okuklje, on peut mouiller sur ancre par 2 à 10 m de profondeur.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le fond de mouillage de la baie de Luka Okuklje est composé de sable et de roche.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie de Luka Okuklje compte environ 2 bouées visiteurs, le plus souvent tenues par les restaurants.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les restaurants de la baie de Luka Okuklje disposent aussi de places à quai.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "De juin à août, le plan d'eau de la baie de Luka Okuklje se remplit vite le soir, et il vaut mieux arriver tôt.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Si la baie de Luka Okuklje est complète, la baie de Prožurska Luka se trouve à 1,0 mille.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le port principal de l'île de Mljet est Sobra.",
+   "type": "securite"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.mljet.hr/?u=okuklje%2Fhr%2Fst%2F83%2F72"
+  },
+  {
+   "n": 1,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.medgulets.com/croatia/dubrovnik/okuklje"
+  },
+  {
+   "n": 3,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-seek.com/en/Luka-Okuklje-Mljet"
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.medgulets.com/croatia/dubrovnik/okuklje"
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.medgulets.com/croatia/dubrovnik/okuklje"
+  },
+  {
+   "n": 6,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://my-sea.com/en/poi/croatia/south-dalmatia/mljet/okuklje/restaurant-maran-quay/efba8921-d119-4f08-a4d7-c3c7de23ef54"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.medgulets.com/croatia/dubrovnik/okuklje"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://CroatiaFerries.com/sobra-ferry-port.htm"
+  }
+ ],
+ "autres": 5,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « Les voiliers qui font route vers Dubrovnik s'abritent dans la baie de Luka Okuklje lorsque le temps se dégrade. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « La baie de Luka Okuklje compte environ 2 bouées visiteurs, le plus souvent tenues par les restaurants. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Luka Okuklje est une petite baie très fermée de la côte nord-est de Mljet, tournée vers le continent. Au fond se trouve le hameau d’Okuklje, 38 habitants au recensement de 2021. Le relief boisé l’entoure presque de tous côtés : l’eau y reste calme.",
+   "L’entrée est étroite et ses dangers sont balisés : approchez avec attention. On mouille sur ancre par 2 à 10 m, sur un fond de sable et de roche. Pour les bouées visiteurs, renseignez-vous sur place. Les restaurants ont aussi des places à quai. De juin à août, le plan d’eau se remplit vite le soir : mieux vaut arriver tôt. Si c’est complet, Prožurska Luka est à 1,0 mille.",
+   "À terre, quelques restaurants et cafés servent du poisson et des produits de l’île. Les sentiers des collines donnent vue sur le canal, et l’eau claire de la baie se prête à la baignade. Le port principal de l’île est Sobra."
+  ],
+  "histoire": []
+ },
+ "refus": []
+}

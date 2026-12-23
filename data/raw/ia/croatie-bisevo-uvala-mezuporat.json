@@ -1,0 +1,355 @@
+{
+ "empreinte": "57b3f46663b86b3d270f4da1054ccc5615a5e27f",
+ "date": "2026-12-23",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Uvala Mezuporat",
+  "zone": "Croatie · Biševo",
+  "position_wgs84": "42.9823, 16.0201",
+  "connu": {
+   "nature": "Mouillage sur bouée ou à l’ancre (Type d’installation)",
+   "amarrage": "Bouée ; Ancre (Type de mouillage)",
+   "bouees": "Système de mouillage écologique à bouées flottantes (nombre, tarif et réservation non trouvés) (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+   "fond": "herbier (Nature du fond)",
+   "profondeur": "8 (Profondeur (m, ex. 3–8))",
+   "maree": "Non, négligeable (Marée)",
+   "courant": "Non, négligeable (Courant)",
+   "assechement": "Reste à flot (Assèche à basse mer)",
+   "acces_maree": "À toute marée (Accès selon la marée)",
+   "abri_de": "SO ; O (Secteurs abrités du vent)",
+   "vent_irregulier": "Non (Vent irrégulier (rafales, catabatiques, évitage))",
+   "clearance": "Non (Clearance sur place)",
+   "clearance_detail": "Komiža ou Vis (ville) (Port d’entrée le plus proche)",
+   "trajet_annexe": "Court (moins de 200 m) (Trajet en annexe)",
+   "activites": "excursions ; culture et patrimoine (Activités)",
+   "affluence_periode": "Été, surtout en journée (visites de la Grotte bleue) (Période chargée)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "calme": "Animé en journée (Calme)",
+   "affluence": "Fréquenté (Affluence)",
+   "eau": "Claire (Qualité de l’eau)",
+   "fonds_marins": "Très beaux (Fonds marins)",
+   "svc_eau_quai": "Absent (Plein d’eau au quai)",
+   "svc_urgences": "Absent (Urgences ou hôpital)",
+   "svc_mecanique": "Absent (Mécanique)",
+   "svc_voilerie": "Absent (Voilerie)",
+   "svc_greement": "Absent (Gréement)",
+   "svc_shipchandler": "Absent (Shipchandler)",
+   "svc_travel_lift": "Absent (Travel-lift)",
+   "svc_grue": "Absent (Grue)",
+   "svc_cale": "Absent (Cale de halage)",
+   "svc_carenage": "Absent (Aire de carénage)",
+   "svc_laverie": "Absent (Laverie)",
+   "svc_location_voiture": "Absent (Location de voitures)"
+  },
+  "guide": [],
+  "manquants": [
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "courant_detail",
+    "libelle": "Courant : de marée ou permanent, force, direction, quand passer",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "acces_fenetre",
+    "libelle": "Accès : heures de part et d’autre de la pleine mer (ex. 2)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "acces_detail",
+    "libelle": "Accès selon la marée : hauteur du seuil, horaires, précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_electricite": "Électricité, électronique",
+    "svc_douches": "Douches",
+    "svc_gaz": "Recharge de gaz",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "statut",
+    "valeur": "bouees",
+    "confiance": "moyenne",
+    "justification": "Mouillage écologique : les bateaux s'amarrent à des bouées flottantes pour éviter l'ancre sur les herbiers de posidonie.",
+    "source": "web",
+    "url": "https://www.geopark-vis.com/eng/geostaza-bisevo"
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Amarrage sur bouées flottantes pour protéger les herbiers de posidonie",
+    "confiance": "moyenne",
+    "justification": "Le système écologique de bouées est décrit par une page du géoparc de Vis ; pas de règle précise trouvée.",
+    "source": "web",
+    "url": "https://www.geopark-vis.com/eng/geostaza-bisevo"
+   },
+   {
+    "champ": "capacite",
+    "valeur": "moyenne",
+    "confiance": "faible",
+    "justification": "Une vingtaine de bouées gratuites signalées près de la Grotte bleue, date de l'article inconnue ; nombre non vérifié.",
+    "source": "web",
+    "url": "https://www.yachtscroatia.com/croatia/destinations/split-area/discover-bisevo-croatian-island-we-all-dream-about"
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "0",
+    "confiance": "faible",
+    "justification": "Un article de voyage parle de bouées gratuites ; article non daté, à vérifier auprès des autorités locales.",
+    "source": "web",
+    "url": "https://www.yachtscroatia.com/croatia/destinations/split-area/discover-bisevo-croatian-island-we-all-dream-about"
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "EUR",
+    "confiance": "haute",
+    "justification": "La Croatie utilise l'euro depuis 2023.",
+    "source": "connaissance"
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "Bouées gratuites selon un article non daté ; tarif actuel non confirmé",
+    "confiance": "faible",
+    "justification": "Aucune date ni source officielle trouvée pour confirmer la gratuité des bouées.",
+    "source": "web",
+    "url": "https://www.yachtscroatia.com/croatia/destinations/split-area/discover-bisevo-croatian-island-we-all-dream-about"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "justification": "Pas de trou à cyclone signalé ; en cas de tempête, les récits conseillent de partir vers Komiža.",
+    "source": "web",
+    "url": "https://www.yachtscroatia.com/croatia/destinations/split-area/discover-bisevo-croatian-island-we-all-dream-about"
+   },
+   {
+    "champ": "houle_de",
+    "valeur": "N ; NE",
+    "confiance": "faible",
+    "justification": "Baie exposée à la bora et à la tramontane de nord selon un article ; déduction sur la houle, l'abri est déjà au SO et O.",
+    "source": "web",
+    "url": "https://www.yachtscroatia.com/croatia/destinations/split-area/discover-bisevo-croatian-island-we-all-dream-about"
+   },
+   {
+    "champ": "saison",
+    "valeur": "Bora et tramontane de nord fortes ; surveiller la météo et partir si tempête",
+    "confiance": "faible",
+    "justification": "Un article signale des vents de nord forts dans la baie, surtout en été ; à recouper avec des sources locales.",
+    "source": "web",
+    "url": "https://www.yachtscroatia.com/croatia/destinations/split-area/discover-bisevo-croatian-island-we-all-dream-about"
+   }
+  ],
+  "remarque": "Sources : 3 recherches web, 2 pages lues avec succès (article Yachts Croatia, page du géoparc de Vis). La page Navily a renvoyé une erreur 403 et n'a pas été lue. Le nombre de bouées (une vingtaine) vient d'un article qui le rattache à la zone de la Grotte bleue : il n'est pas confirmé pour la baie elle-même. Le tarif, les tirants d'eau, les longueurs max, l'approche, la sûreté et la plage n'ont pas été trouvés : ils restent absents. Les champs services ne sont pas dans « manquants » et n'ont pas été proposés. Recommandation : vérifier les bouées et les tarifs auprès de la capitainerie de Komiža ou de Vis avant publication.",
+  "_tours": 9,
+  "_cout_usd": 0.05794116
+ }
+}

@@ -1,0 +1,127 @@
+{
+ "cible": "fiche:mediterranee-guides/occitanie/Étang de Thau",
+ "nom": "Étang de Thau",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "L’étang de Thau est une grande lagune d’eau saumâtre, la plus vaste d’Occitanie, séparée du golfe du Lion par un cordon de sable. Il communique avec la mer par les canaux de Sète et les graus de Marseillan. Ses rives vont de Sète à Marseillan, et les tables à huîtres couvrent une grande partie du plan d’eau. IGY Sète Marina se trouve à 3.8 M.",
+   "On mouille sur bouée ou à l’ancre par 3 à 6 m, sur fond de sable et d’herbier. La marée est négligeable. Selon le vent ou la saison, quelques nuisances ponctuelles sont possibles. Depuis un arrêté de 2026, le mouillage est restreint dans la bande littorale d’environ 300 m et dans le secteur des Tocs, un haut-fond sableux au sud de l’étang. Il faut aussi rester à l’écart des parcs à coquillages.",
+   "L’eau est de qualité correcte. Le plan d’eau se prête à la glisse et à la pêche. À terre, les villages riverains ont des marchés et des dégustations d’huîtres et de moules."
+  ],
+  "histoire": []
+ },
+ "faits": [
+  {
+   "affirmation": "L'étang de Thau communique avec la mer par les canaux de Sète et par les graus de Marseillan.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les tables à huîtres couvrent une grande partie du plan d'eau de l'étang de Thau.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "IGY Sète Marina, dans l'étang de Thau, se trouve à 3,8 M.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Dans l'étang de Thau, on mouille sur bouée ou à l'ancre par 3 à 6 m de profondeur, sur fond de sable et d'herbier.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La marée est négligeable dans l'étang de Thau.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Selon le vent ou la saison, des nuisances ponctuelles sont possibles dans l'étang de Thau.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Depuis un arrêté de 2026, le mouillage est restreint dans la bande littorale d'environ 300 m de l'étang de Thau.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Depuis un arrêté de 2026, le mouillage est restreint dans le secteur des Tocs, un haut-fond sableux au sud de l'étang de Thau.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Dans l'étang de Thau, il faut rester à l'écart des parcs à coquillages.",
+   "type": "securite"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://fr.wikipedia.org/wiki/Étang_de_Thau"
+  },
+  {
+   "n": 1,
+   "statut": "introuvable",
+   "correction": "Les zones conchylicoles couvrent environ 1 300 ha sur environ 7 500 ha (un cinquième environ) selon une étude Ifremer, principalement le long de la rive nord, et non « une grande partie » du plan d'eau.",
+   "url": ""
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  },
+  {
+   "n": 3,
+   "statut": "introuvable",
+   "correction": "Aucune source officielle trouvée ; l'arrêté 197/2026 encadre fortement le mouillage et les herbiers sont protégés (Natura 2000 « Herbiers de l'étang de Thau ») : consulter la carte officielle des zones de mouillage.",
+   "url": ""
+  },
+  {
+   "n": 4,
+   "statut": "introuvable",
+   "correction": "Aucune mesure fiable dans l'étang ; la marée est faible à Sète, mais le vent et la pression atmosphérique peuvent faire varier sensiblement le niveau.",
+   "url": ""
+  },
+  {
+   "n": 5,
+   "statut": "introuvable",
+   "correction": "Affirmation trop vague pour être vérifiée.",
+   "url": ""
+  },
+  {
+   "n": 6,
+   "statut": "contredit",
+   "correction": "Depuis l'arrêté préfectoral n° 197/2026 de la préfecture maritime, le mouillage et l'arrêt sont interdits (et non seulement restreints) dans la bande littorale des 300 m, sur le reste du pourtour de l'étang.",
+   "url": "https://www.premar-mediterranee.gouv.fr/communiques-presse/la-prefecture-maritime-de-la-mediterranee-actualise-l-encadrement-des-activites-nautiques-et-des-usages-sur-l-etang-de-thau-34"
+  },
+  {
+   "n": 7,
+   "statut": "contredit",
+   "correction": "Depuis l'arrêté n° 197/2026, le mouillage à l'ancre et l'arrêt sont interdits sur tout le site des Tocs, et la zone centrale sud est interdite à toute activité toute l'année (balisée d'avril à août).",
+   "url": "https://www.premar-mediterranee.gouv.fr/communiques-presse/la-prefecture-maritime-de-la-mediterranee-actualise-l-encadrement-des-activites-nautiques-et-des-usages-sur-l-etang-de-thau-34"
+  },
+  {
+   "n": 8,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  }
+ ],
+ "autres": 6,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « Les tables à huîtres couvrent une grande partie du plan d'eau de l'étang de Thau. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Dans l'étang de Thau, on mouille sur bouée ou à l'ancre par 3 à 6 m de profondeur, sur fond de sable et d'herbier. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « La marée est négligeable dans l'étang de Thau. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Selon le vent ou la saison, des nuisances ponctuelles sont possibles dans l'étang de Thau. » → retirer, ou dire sans chiffre ni promesse",
+  "FAUX : « Depuis un arrêté de 2026, le mouillage est restreint dans la bande littorale d'environ 300 m de l'étang de Thau. » → fait juste : Depuis l'arrêté préfectoral n° 197/2026 de la préfecture maritime, le mouillage et l'arrêt sont interdits (et non seulement restreints) dans la bande littorale des 300 m, sur le reste du pourtour de l'étang.",
+  "FAUX : « Depuis un arrêté de 2026, le mouillage est restreint dans le secteur des Tocs, un haut-fond sableux au sud de l'étang de Thau. » → fait juste : Depuis l'arrêté n° 197/2026, le mouillage à l'ancre et l'arrêt sont interdits sur tout le site des Tocs, et la zone centrale sud est interdite à toute activité toute l'année (balisée d'avril à août).",
+  "SÉCURITÉ INTROUVABLE : « Dans l'étang de Thau, il faut rester à l'écart des parcs à coquillages. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "L’étang de Thau est une grande lagune d’eau saumâtre, la plus vaste d’Occitanie, séparée du golfe du Lion par un cordon de sable. Il communique avec la mer par les canaux de Sète et les graus de Marseillan. Ses rives vont de Sète à Marseillan. IGY Sète Marina se trouve à 3.8 M.",
+   "Depuis l’arrêté préfectoral n° 197/2026 de la préfecture maritime, le mouillage et l’arrêt sont interdits dans la bande littorale des 300 m, sur le reste du pourtour de l’étang. Le même arrêté interdit le mouillage à l’ancre et l’arrêt sur tout le site des Tocs, un haut-fond sableux au sud de l’étang, dont la zone centrale sud est interdite à toute activité toute l’année (balisée d’avril à août).",
+   "L’eau est de qualité correcte. Le plan d’eau se prête à la glisse et à la pêche. À terre, les villages riverains ont des marchés et des dégustations d’huîtres et de moules."
+  ],
+  "histoire": []
+ },
+ "refus": []
+}

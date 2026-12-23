@@ -1,0 +1,224 @@
+{
+ "cible": "fiche:mediterranee-guides/occitanie/Baie de Banyuls",
+ "nom": "Baie de Banyuls",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "La baie de Banyuls s’ouvre sur la Côte Vermeille, au pied du village catalan de Banyuls-sur-Mer et de ses vignes en terrasses. Elle abrite une plage et un port de plaisance d’environ 370 places, dont une vingtaine pour les bateaux de passage.",
+   "On mouille sur ancre par 5–10 m, sur un fond d’herbier. L’abri est bon par vent de N et de NO, mais la houle d’E entre dans la baie. Des dangers sont balisés à l’approche et le plan d’eau est fréquenté. Au cap l’Abeille et dans l’anse de Peyrefite, la ZMEL interdit l’ancre : on s’amarre sur bouée seulement, 4 h max si demande, et jamais la nuit.",
+   "À terre, on visite l’aquarium de l’Observatoire océanologique, on goûte le banyuls dans les caves, on fait le marché et on randonne sur le sentier du littoral. Les fonds rocheux voisins se prêtent à la plongée."
+  ],
+  "histoire": [
+   [
+    "1882",
+    "Le zoologiste Henri de Lacaze-Duthiers fonde au bord de la baie le Laboratoire Arago, aujourd’hui Observatoire océanologique."
+   ],
+   [
+    "1974",
+    "Création entre Banyuls et Cerbère de la réserve naturelle marine de Cerbère-Banyuls, la première réserve marine de France."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "La baie de Banyuls abrite un port de plaisance d'environ 370 places.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le port de plaisance de la baie de Banyuls compte une vingtaine de places réservées aux bateaux de passage.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Dans la baie de Banyuls, on mouille sur ancre par 5 à 10 m de profondeur.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le fond de la baie de Banyuls, où l'on mouille, est un herbier.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie de Banyuls offre un bon abri par vent de nord et de nord-ouest.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La houle d'est entre dans la baie de Banyuls.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Des dangers sont balisés à l'approche de la baie de Banyuls.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le plan d'eau de la baie de Banyuls est fréquenté.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Au cap l'Abeille, la ZMEL interdit le mouillage sur ancre.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Dans l'anse de Peyrefite, la ZMEL interdit le mouillage sur ancre.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Au cap l'Abeille et dans l'anse de Peyrefite, on ne peut s'amarrer que sur bouée.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Au cap l'Abeille et dans l'anse de Peyrefite, l'amarrage sur bouée est limité à 4 h maximum si la demande est faite.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Au cap l'Abeille et dans l'anse de Peyrefite, l'amarrage sur bouée est interdit la nuit.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En 1882, le zoologiste Henri de Lacaze-Duthiers fonde au bord de la baie de Banyuls le Laboratoire Arago.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "Le Laboratoire Arago de Banyuls est aujourd'hui l'Observatoire océanologique.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "En 1974, la réserve naturelle marine de Cerbère-Banyuls est créée entre Banyuls et Cerbère.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "La réserve naturelle marine de Cerbère-Banyuls est la première réserve marine de France.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.tourisme-pyreneesorientales.com/en/activities/port-de-plaisance-banyuls-sur-mer-en-5744727/"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.tourisme-pyreneesorientales.com/en/activities/port-de-plaisance-banyuls-sur-mer-en-5744727/"
+  },
+  {
+   "n": 2,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 3,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 4,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.occitanie.developpement-durable.gouv.fr/IMG/pdf/200912_analysehoulebanyuls_v1-1_cle6d2fe1.pdf"
+  },
+  {
+   "n": 6,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 7,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://ledepartement66.fr/wp-content/uploads/2025/01/2022_005_AP_Reglementation-RNM-Cerbere-Banyuls-66.pdf"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://ledepartement66.fr/wp-content/uploads/2025/01/2022_005_AP_Reglementation-RNM-Cerbere-Banyuls-66.pdf"
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://ledepartement66.fr/wp-content/uploads/2025/01/2022_005_AP_Reglementation-RNM-Cerbere-Banyuls-66.pdf"
+  },
+  {
+   "n": 11,
+   "statut": "contredit",
+   "correction": "L'arrêté préfectoral limite à 4 heures au maximum toute occupation d'une bouée, sans condition de demande (sauf exceptions prévues par le texte).",
+   "url": "https://www.premar-mediterranee.gouv.fr/uploads/mediterranee/arretes/d423bbbb78c739116ef33529b72abe97.pdf"
+  },
+  {
+   "n": 12,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.ledepartement66.fr/quest-ce-que-la-reserve-marine/"
+  },
+  {
+   "n": 13,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.obs-banyuls.fr/en/oob/history.html"
+  },
+  {
+   "n": 14,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.obs-banyuls.fr/en/oob/history.html"
+  },
+  {
+   "n": 15,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.ledepartement66.fr/wp-content/uploads/2024/02/DossierPresse_ReserveMarine50ans_Juin2024.pdf"
+  },
+  {
+   "n": 16,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.ledepartement66.fr/wp-content/uploads/2024/02/DossierPresse_ReserveMarine50ans_Juin2024.pdf"
+  }
+ ],
+ "autres": 8,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « Dans la baie de Banyuls, on mouille sur ancre par 5 à 10 m de profondeur. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Le fond de la baie de Banyuls, où l'on mouille, est un herbier. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « La baie de Banyuls offre un bon abri par vent de nord et de nord-ouest. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Des dangers sont balisés à l'approche de la baie de Banyuls. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Le plan d'eau de la baie de Banyuls est fréquenté. » → retirer, ou dire sans chiffre ni promesse",
+  "FAUX : « Au cap l'Abeille et dans l'anse de Peyrefite, l'amarrage sur bouée est limité à 4 h maximum si la demande est faite. » → fait juste : L'arrêté préfectoral limite à 4 heures au maximum toute occupation d'une bouée, sans condition de demande (sauf exceptions prévues par le texte)."
+ ],
+ "corrige": {
+  "description": [
+   "La baie de Banyuls s’ouvre sur la Côte Vermeille, au pied du village catalan de Banyuls-sur-Mer et de ses vignes en terrasses. Elle abrite une plage et un port de plaisance d’environ 370 places, dont une vingtaine pour les bateaux de passage.",
+   "On mouille sur ancre dans la baie ; renseignez-vous à la capitainerie. La houle d’E entre dans la baie. Au cap l’Abeille et dans l’anse de Peyrefite, la ZMEL interdit l’ancre : on s’amarre sur bouée seulement, 4 h max, et jamais la nuit.",
+   "À terre, on visite l’aquarium de l’Observatoire océanologique, on goûte le banyuls dans les caves, on fait le marché et on randonne sur le sentier du littoral. Les fonds rocheux voisins se prêtent à la plongée."
+  ],
+  "histoire": [
+   [
+    "1882",
+    "Le zoologiste Henri de Lacaze-Duthiers fonde au bord de la baie le Laboratoire Arago, aujourd’hui Observatoire océanologique."
+   ],
+   [
+    "1974",
+    "Création entre Banyuls et Cerbère de la réserve naturelle marine de Cerbère-Banyuls, la première réserve marine de France."
+   ]
+  ]
+ },
+ "refus": []
+}

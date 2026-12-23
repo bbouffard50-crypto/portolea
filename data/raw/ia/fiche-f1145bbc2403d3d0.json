@@ -1,0 +1,52 @@
+{
+ "empreinte": "ae3daa7c629f81f5060dbb0cbd1401d6d5d42cd1",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Luka Sveta Fuska",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Kvarner",
+   "Krk"
+  ],
+  "repere": "45.038, 14.475",
+  "texte_publie": "Un mouillage de Krk, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Port de plaisance public (Type d’installation)",
+    "Quai ; Ancre (Type de mouillage)",
+    "Grand plan d’eau (Capacité)",
+    "12 (Longueur maximale (m))",
+    "NE ; SE (Secteurs abrités du vent)",
+    "Autorisé (Statut réglementaire)",
+    "Port public : règlement de port de l'autorité portuaire de Krk  ;  aucune restriction de mouillage trouvée (Détail du statut (texte court))",
+    "Animé en journée (Calme)",
+    "Bruit lié à la route d'accès  ;  baie fréquentée par les baigneurs (Calme : précision)",
+    "Sur place (Poubelles)",
+    "Sur place (Cale de halage)",
+    "Sur place (Grue)",
+    "Sur place (Plein d’eau au quai)"
+   ]
+  },
+  "voisins": []
+ },
+ "reponse": {
+  "description": [
+   "Luka Sveta Fuska est une petite baie de la côte sud-ouest de Krk, dans le Kvarner, à l'ouest de la ville de Krk. Le village de Pinezići se trouve sur le plateau, environ 100 m au-dessus. Une route descend jusqu'à l'eau, et la crique attire beaucoup de baigneurs et de petites embarcations locales.",
+   "Le plan d'eau est vaste. Il est abrité des vents de nord-est et de sud-est, donc de la bora et du jugo. On mouille sur ancre dans la baie ou on s'amarre au quai du petit port public, ouvert aux bateaux de 12 m au plus. Le port suit le règlement de l'autorité portuaire de Krk. Au quai, on trouve de l'eau, une cale de halage, une grue et des poubelles.",
+   "Le lieu est animé en journée, avec la circulation sur la route d'accès et les nageurs autour des bateaux. Le soir, une fois la plage vidée, la baie redevient plus calme."
+  ],
+  "histoire": [],
+  "sources": [
+   "https://sea-seek.com/en/Uvala-Sv-Fuska-Krk-",
+   "https://www.geocities.ws/apartmani_krk.pinezici/islandkrk.html",
+   "https://en.wikipedia.org/wiki/Pinezi%C4%87i"
+  ],
+  "_tours": 4,
+  "_cout_usd": 0.11354629999999999,
+  "_faux": []
+ },
+ "verifie": true
+}

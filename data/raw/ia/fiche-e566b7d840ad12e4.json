@@ -1,0 +1,55 @@
+{
+ "empreinte": "8d41924eaa4595bb9832fc411f3faba5377593f6",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Luka Okuklje",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie du Sud",
+   "Mljet"
+  ],
+  "repere": "42.726, 17.671",
+  "texte_publie": "Un mouillage de Mljet, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage sur bouée ou à l’ancre (Type d’installation)",
+    "Ancre ; Bouée ; Quai (Type de mouillage)",
+    "Environ 2 bouées visiteurs, souvent gérées par des restaurants (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "sable ; roche (Nature du fond)",
+    "2–10 (Profondeur (m, ex. 3–8))",
+    "Autorisé (Statut réglementaire)",
+    "Ancrage permis  ;  hors du périmètre du parc national de Mljet (Détail du statut (texte court))",
+    "Sobra, port principal de l'île de Mljet (Port d’entrée le plus proche)",
+    "marchés et gastronomie (Activités)",
+    "Fréquenté (Affluence)",
+    "Juin à août  ;  arriver tôt pour trouver un mouillage le soir (Période chargée)",
+    "Plan d’eau calme (Houle et roulis)",
+    "Dangers balisés, attention (Approche)",
+    "Sur place (Restaurant)"
+   ]
+  },
+  "voisins": [
+   "Prožurska Luka (1.0 M)",
+   "Luka Saplunara (3.4 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Luka Okuklje est une petite baie très fermée de la côte nord-est de Mljet, tournée vers le continent. Au fond se trouve le hameau d'Okuklje, 38 habitants au recensement de 2021. Le relief boisé l'entoure presque de tous côtés : l'eau y reste calme et les voiliers qui font route vers Dubrovnik s'y abritent quand le temps se dégrade.",
+   "L'entrée est étroite et ses dangers sont balisés : approchez avec attention. On mouille sur ancre par 2 à 10 m, sur un fond de sable et de roche, ou on prend l'une des 2 bouées visiteurs environ, le plus souvent tenues par les restaurants. Ces restaurants ont aussi des places à quai. De juin à août, le plan d'eau se remplit vite le soir : mieux vaut arriver tôt. Si c'est complet, Prožurska Luka est à 1,0 mille.",
+   "À terre, quelques restaurants et cafés servent du poisson et des produits de l'île. Les sentiers des collines donnent vue sur le canal, et l'eau claire de la baie se prête à la baignade. Le port principal de l'île est Sobra."
+  ],
+  "histoire": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Okuklje",
+   "https://www.mljettravel.com/?p=636"
+  ],
+  "_tours": 7,
+  "_cout_usd": 0.1291121,
+  "_faux": []
+ },
+ "verifie": true
+}

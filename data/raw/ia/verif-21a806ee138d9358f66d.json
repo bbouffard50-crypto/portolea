@@ -1,0 +1,263 @@
+{
+ "cible": "fiche:mediterranee-guides/occitanie/Roc de Brescou",
+ "nom": "Roc de Brescou",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Le Roc de Brescou est un îlot volcanique coiffé d’un fort et de deux phares, à environ un demi-mille au large du port du Cap d’Agde, sur la côte de l’Hérault. Il forme le cœur de l’aire marine protégée de la côte agathoise, site Natura 2000 riche en herbiers de posidonie et en coralligène.",
+   "Du 1er juin au 30 sept, plus de 40 bouées écologiques gratuites accueillent les bateaux jusqu’à 17 m. Le mouillage sur ancre est interdit hors de ces bouées et la vitesse limitée à 5 nœuds dans la zone. Le fond mêle sable, roche et herbier. Des dangers balisés entourent l’îlot : l’approche se fait avec attention. Le plan d’eau est vaste mais ouvert à la houle et au vent.",
+   "Le fort est fermé au public : on profite du site depuis l’eau, pour la baignade et le palmes-masque-tuba autour des roches. Le port du Cap d’Agde, tout proche, offre les services."
+  ],
+  "histoire": [
+   [
+    "1586",
+    "Guillaume de Joyeuse fait bâtir un premier fort sur l’îlot pour empêcher les Espagnols de s’en emparer pendant les guerres de Religion."
+   ],
+   [
+    "fin du XVIIe siècle",
+    "Le fort actuel, attribué à Vauban ou à ses ingénieurs, sert aussi de prison d’État, notamment pour des huguenots cévenols en 1687."
+   ],
+   [
+    "1836",
+    "Construction du phare moderne de Brescou, surélevé en 1901 puis automatisé en 1989."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "Le Roc de Brescou se situe à environ un demi-mille au large du port du Cap d'Agde, sur la côte de l'Hérault.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le Roc de Brescou forme le cœur de l'aire marine protégée de la côte agathoise.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'aire marine protégée de la côte agathoise, autour du Roc de Brescou, est un site Natura 2000.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Du 1er juin au 30 septembre, plus de 40 bouées écologiques sont mises en place autour du Roc de Brescou.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les bouées écologiques autour du Roc de Brescou sont gratuites.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les bouées écologiques autour du Roc de Brescou accueillent les bateaux jusqu'à 17 m.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le mouillage sur ancre est interdit en dehors des bouées écologiques autour du Roc de Brescou.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La vitesse est limitée à 5 nœuds dans la zone du Roc de Brescou.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le fond autour du Roc de Brescou mêle sable, roche et herbier.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Des dangers balisés entourent l'îlot du Roc de Brescou, et l'approche demande de la prudence.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le plan d'eau autour du Roc de Brescou est vaste mais ouvert à la houle et au vent.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le fort du Roc de Brescou est fermé au public.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le port du Cap d'Agde, tout proche du Roc de Brescou, offre des services aux plaisanciers.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En 1586, Guillaume de Joyeuse fait bâtir un premier fort sur le Roc de Brescou pour empêcher les Espagnols de s'en emparer pendant les guerres de Religion.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "À la fin du XVIIe siècle, le fort actuel du Roc de Brescou est construit ; il est attribué à Vauban ou à ses ingénieurs.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "Le fort du Roc de Brescou sert aussi de prison d'État.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "En 1687, des huguenots cévenols sont détenus au fort du Roc de Brescou.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "En 1836, le phare moderne de Brescou est construit sur le Roc de Brescou.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "En 1901, le phare moderne de Brescou est surélevé.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "En 1989, le phare moderne de Brescou est automatisé.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "contredit",
+   "correction": "Le Roc de Brescou est à environ 0,9 mille du port du Cap d'Agde (près d'un mille, pas un demi-mille), sur la côte de l'Hérault.",
+   "url": "repère"
+  },
+  {
+   "n": 1,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.ville-agde.fr/la-mairie/securite/reglementation-maritime-sur-le-littoral-agathois"
+  },
+  {
+   "n": 3,
+   "statut": "contredit",
+   "correction": "Du 1er juin au 30 septembre, le secteur de Brescou est équipé de 33 bouées de mouillage écologiques (38 selon l'arrêté de 2020), et non de plus de 40.",
+   "url": "https://app.amp-agde.fr/sujet/zones-de-mouillages"
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sauvonsleau.fr/jcms/c_7861/la-plus-importante-zone-de-mouillages-ecologiques-en-mer-de-la-region-languedoc-roussillon-est-installee-au-cap-d-agde"
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://app.amp-agde.fr/sujet/zones-de-mouillages"
+  },
+  {
+   "n": 6,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://app.amp-agde.fr/sujet/zones-de-mouillages"
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://app.amp-agde.fr/sujet/zones-de-mouillages"
+  },
+  {
+   "n": 8,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 9,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 10,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.ville-agde.fr/la-mairie/securite/reglementation-maritime-sur-le-littoral-agathois"
+  },
+  {
+   "n": 12,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 13,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.techno-science.net/fr/definitions/fort-de-brescou"
+  },
+  {
+   "n": 14,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://museedupatrimoine.fr/fort-de-brescou-herault/26353.html"
+  },
+  {
+   "n": 15,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.techno-science.net/fr/definitions/fort-de-brescou"
+  },
+  {
+   "n": 16,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://museedupatrimoine.fr/fort-de-brescou-herault/26353.html"
+  },
+  {
+   "n": 17,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://museedupatrimoine.fr/fort-de-brescou-herault/26353.html"
+  },
+  {
+   "n": 18,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://museedupatrimoine.fr/fort-de-brescou-herault/26353.html"
+  },
+  {
+   "n": 19,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://museedupatrimoine.fr/fort-de-brescou-herault/26353.html"
+  }
+ ],
+ "autres": 4,
+ "consignes": [
+  "FAUX : « Le Roc de Brescou se situe à environ un demi-mille au large du port du Cap d'Agde, sur la côte de l'Hérault. » → fait juste : Le Roc de Brescou est à environ 0,9 mille du port du Cap d'Agde (près d'un mille, pas un demi-mille), sur la côte de l'Hérault.",
+  "SÉCURITÉ INTROUVABLE : « Le Roc de Brescou forme le cœur de l'aire marine protégée de la côte agathoise. » → retirer, ou dire sans chiffre ni promesse",
+  "FAUX : « Du 1er juin au 30 septembre, plus de 40 bouées écologiques sont mises en place autour du Roc de Brescou. » → fait juste : Du 1er juin au 30 septembre, le secteur de Brescou est équipé de 33 bouées de mouillage écologiques (38 selon l'arrêté de 2020), et non de plus de 40.",
+  "SÉCURITÉ INTROUVABLE : « Le fond autour du Roc de Brescou mêle sable, roche et herbier. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Des dangers balisés entourent l'îlot du Roc de Brescou, et l'approche demande de la prudence. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Le plan d'eau autour du Roc de Brescou est vaste mais ouvert à la houle et au vent. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Le port du Cap d'Agde, tout proche du Roc de Brescou, offre des services aux plaisanciers. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Le Roc de Brescou est un îlot volcanique coiffé d’un fort et de deux phares, à près d’un mille au large du port du Cap d’Agde, sur la côte de l’Hérault. Il se trouve dans un site Natura 2000 riche en herbiers de posidonie et en coralligène.",
+   "Du 1er juin au 30 sept, 33 bouées écologiques gratuites accueillent les bateaux jusqu’à 17 m. Le mouillage sur ancre est interdit hors de ces bouées et la vitesse limitée à 5 nœuds dans la zone. Avant d’approcher l’îlot, renseignez-vous à la capitainerie.",
+   "Le fort est fermé au public : on profite du site depuis l’eau, pour la baignade et le palmes-masque-tuba autour des roches."
+  ],
+  "histoire": [
+   [
+    "1586",
+    "Guillaume de Joyeuse fait bâtir un premier fort sur l’îlot pour empêcher les Espagnols de s’en emparer pendant les guerres de Religion."
+   ],
+   [
+    "fin du XVIIe siècle",
+    "Le fort actuel, attribué à Vauban ou à ses ingénieurs, sert aussi de prison d’État, notamment pour des huguenots cévenols en 1687."
+   ],
+   [
+    "1836",
+    "Construction du phare moderne de Brescou, surélevé en 1901 puis automatisé en 1989."
+   ]
+  ]
+ },
+ "refus": []
+}

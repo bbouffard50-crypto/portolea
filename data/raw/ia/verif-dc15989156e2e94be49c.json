@@ -1,0 +1,176 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Uvala Mir",
+ "nom": "Uvala Mir",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Uvala Mir est une anse de la rive sud-ouest de la baie de Telašćica, au sud-est de Dugi Otok, dans le parc naturel. Sa côte est boisée de pins et d’oliviers. Derrière elle, une étroite bande de terre sépare la mer du lac salé Mir.",
+   "L’approche est facile de jour. On prend une bouée du parc ou on mouille sur fond de sable, par 4 à 15 m. L’anse est abritée des vents de N, NE, SE, S, SO, O et NO. On ne mouille que dans les zones désignées, et le billet du parc se paie par personne (60 kn en 2021). Il y a foule en juillet et en août.",
+   "À terre, un sentier mène au lac Mir et des ânes vivent en liberté autour de l’anse. Une navette du parc conduit au belvédère de Grpašćak, au-dessus des falaises. Il n’y a ni épicerie, ni carburant, ni pharmacie, ni poubelles : faites l’avitaillement avant d’entrer dans la baie."
+  ],
+  "histoire": [
+   [
+    "1988",
+    "La baie de Telašćica, dont fait partie Uvala Mir, est classée parc naturel."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "L'approche d'Uvala Mir est facile de jour.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Mir, on peut prendre une bouée du parc.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Mir, on peut mouiller sur fond de sable.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Mir, le mouillage se fait par 4 à 15 m de profondeur.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'anse d'Uvala Mir est abritée des vents de N, NE, SE, S, SO, O et NO.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Mir, on ne mouille que dans les zones désignées.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Mir, le billet du parc se paie par personne (60 kn en 2021).",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il n'y a pas d'épicerie à Uvala Mir.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il n'y a pas de carburant à Uvala Mir.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il n'y a pas de pharmacie à Uvala Mir.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il n'y a pas de poubelles à Uvala Mir.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il faut faire l'avitaillement avant d'entrer dans la baie de Telašćica.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En 1988, la baie de Telašćica, dont fait partie Uvala Mir, est classée parc naturel.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-help.eu/en/?p=43589"
+  },
+  {
+   "n": 2,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 3,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 4,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-help.eu/en/?p=43589"
+  },
+  {
+   "n": 6,
+   "statut": "contredit",
+   "correction": "Pour les bateaux de plaisance, le billet du parc de Telašćica se paie par bateau selon sa longueur, et non par personne : le tarif de 60 kn par personne a été remplacé avant 2021 par un tarif par bateau (par exemple 73 € par jour en ligne pour un bateau de 11 à 17,99 m en 2022).",
+   "url": "https://www.sea-help.eu/en/?p=43589"
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-help.eu/en/?p=43589"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-help.eu/en/?p=43589"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-help.eu/en/?p=43589"
+  },
+  {
+   "n": 10,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.my-sea.com/en/region-news/kornati-telascica-2026-tickets-moorings-route-planning/"
+  },
+  {
+   "n": 12,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.zakon.hr/z/2611/Zakon-o-progla%C5%A1enju-parka-prirode-Tela%C5%A1%C4%87ica"
+  }
+ ],
+ "autres": 7,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « L'approche d'Uvala Mir est facile de jour. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Uvala Mir, on peut mouiller sur fond de sable. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Uvala Mir, le mouillage se fait par 4 à 15 m de profondeur. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « L'anse d'Uvala Mir est abritée des vents de N, NE, SE, S, SO, O et NO. » → retirer, ou dire sans chiffre ni promesse",
+  "FAUX : « À Uvala Mir, le billet du parc se paie par personne (60 kn en 2021). » → fait juste : Pour les bateaux de plaisance, le billet du parc de Telašćica se paie par bateau selon sa longueur, et non par personne : le tarif de 60 kn par personne a été remplacé avant 2021 par un tarif par bateau (par exemple 73 € par jour en ligne pour un bateau de 11 à 17,99 m en 2022).",
+  "SÉCURITÉ INTROUVABLE : « Il n'y a pas de poubelles à Uvala Mir. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Uvala Mir est une anse de la rive sud-ouest de la baie de Telašćica, au sud-est de Dugi Otok, dans le parc naturel. Sa côte est boisée de pins et d’oliviers. Derrière elle, une étroite bande de terre sépare la mer du lac salé Mir.",
+   "On prend une bouée du parc ou on mouille. On ne mouille que dans les zones désignées. Pour les bateaux de plaisance, le billet du parc se paie par bateau, selon sa longueur. Il y a foule en juillet et en août.",
+   "À terre, un sentier mène au lac Mir et des ânes vivent en liberté autour de l’anse. Une navette du parc conduit au belvédère de Grpašćak, au-dessus des falaises. Il n’y a ni épicerie, ni carburant, ni pharmacie : faites l’avitaillement avant d’entrer dans la baie."
+  ],
+  "histoire": [
+   [
+    "1988",
+    "La baie de Telašćica, dont fait partie Uvala Mir, est classée parc naturel."
+   ]
+  ]
+ },
+ "refus": []
+}

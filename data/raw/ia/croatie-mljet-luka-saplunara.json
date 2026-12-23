@@ -1,0 +1,748 @@
+{
+ "empreinte": "2d18cb609db66fe3119ed457494e896dac811600",
+ "date": "2026-12-23",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Luka Saplunara",
+  "zone": "Croatie · Mljet",
+  "position_wgs84": "42.6970, 17.7364",
+  "connu": {},
+  "guide": [],
+  "manquants": [
+   {
+    "champ": "nature",
+    "libelle": "Type d’installation",
+    "genre": "choix",
+    "valeurs": {
+     "marina": "Marina",
+     "ancre": "Mouillage à l’ancre",
+     "bouee": "Mouillage sur bouée",
+     "ancre_bouee": "Mouillage sur bouée ou à l’ancre",
+     "plaisance_public": "Port de plaisance public",
+     "quai": "Quai, ponton",
+     "peche": "Port de pêche",
+     "commerce": "Port de commerce"
+    }
+   },
+   {
+    "champ": "amarrage",
+    "libelle": "Type de mouillage",
+    "genre": "multi",
+    "valeurs": {
+     "ancre": "Ancre",
+     "bouee": "Bouée",
+     "quai": "Quai",
+     "aussiere": "Aussière à terre"
+    }
+   },
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "fond",
+    "libelle": "Nature du fond",
+    "genre": "multi",
+    "valeurs": {
+     "sable": "sable",
+     "sable_vaseux": "sable vaseux",
+     "vase_compacte": "vase compacte",
+     "vase": "vase",
+     "vase_molle": "vase molle",
+     "gravier": "gravier",
+     "galets": "galets",
+     "herbier": "herbier",
+     "corail": "corail",
+     "roche": "roche",
+     "dalle": "dalle rocheuse"
+    }
+   },
+   {
+    "champ": "profondeur",
+    "libelle": "Profondeur (m, ex. 3–8)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "courant",
+    "libelle": "Courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "courant_detail",
+    "libelle": "Courant : de marée ou permanent, force, direction, quand passer",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "assechement",
+    "libelle": "Assèche à basse mer",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Assèche : le bateau échoue à basse mer",
+     "partiel": "Assèche en partie",
+     "non": "Reste à flot"
+    }
+   },
+   {
+    "champ": "acces_maree",
+    "libelle": "Accès selon la marée",
+    "genre": "choix",
+    "valeurs": {
+     "seuil": "Seuil ou barre : passage autour de la pleine mer",
+     "ecluse": "Écluse ou porte : horaires liés à la marée",
+     "non": "À toute marée"
+    }
+   },
+   {
+    "champ": "acces_fenetre",
+    "libelle": "Accès : heures de part et d’autre de la pleine mer (ex. 2)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "acces_detail",
+    "libelle": "Accès selon la marée : hauteur du seuil, horaires, précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "roulis",
+    "libelle": "Houle et roulis",
+    "genre": "choix",
+    "valeurs": {
+     "calme": "Plan d’eau calme",
+     "leger": "Léger roulis",
+     "certaines": "Rouleur par certaines houles ou sillages",
+     "souvent": "Souvent rouleur",
+     "tres": "Très rouleur"
+    }
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "nature",
+    "valeur": "ancre_bouee",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.navily.com/fr/mouillage/luka-saplunara/19473",
+    "justification": "Mouillage sur ancre autorisé sur sable, avec une trentaine de bouées dans la baie selon les fiches consultées."
+   },
+   {
+    "champ": "amarrage",
+    "valeur": "ancre;bouee",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://enavtika.si/en/sidrisce-saplunara-mljet",
+    "justification": "Ancrage sur fond de sable et bouées de mouillage signalées ; aucune aussière à terre ni quai relevés."
+   },
+   {
+    "champ": "bouees",
+    "valeur": "30 bouées environ, gérées par une konoba, réservation conseillée",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.marinatips.com/catalog/luka-saplunara-saplunara-opcina-mljet-mljet-croatia",
+    "justification": "Une trentaine de bouées selon une fiche ; gérées par la konoba Kod Ante ; réservation recommandée par des commentaires."
+   },
+   {
+    "champ": "fond",
+    "valeur": "sable",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://blog.medgulets.com/croatia/dubrovnik/saplunara",
+    "justification": "Fond de sable qui tient bien l'ancre, décrit pour la baie est de Saplunara."
+   },
+   {
+    "champ": "profondeur",
+    "valeur": "3–6",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://blog.medgulets.com/croatia/dubrovnik/saplunara",
+    "justification": "Ancrage vers 3 à 6 m sur sable ; une autre fiche indique 4 à 6 m, d'autres 2 à 10 m près des bouées."
+   },
+   {
+    "champ": "longueur_max",
+    "valeur": "15.5",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.navily.com/mouillage/luka-saplunara/19473",
+    "justification": "Longueur maximale des bouées d'environ 15,5 m, lue dans un extrait de résultat de recherche ; page non ouverte."
+   },
+   {
+    "champ": "assechement",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Baie sur fonds de sable toujours immergés ; marnage très faible en Adriatique."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Marnage de quelques dizaines de centimètres en Adriatique ; effet de marée négligeable au mouillage."
+   },
+   {
+    "champ": "courant",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aucun courant signalé dans les fiches consultées ; baie abritée, pas de passe étroite."
+   },
+   {
+    "champ": "acces_maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Pas de seuil ni d'écluse : accès à toute marée, sous réserve des fonds peu profonds près de la plage."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "N;NE;E;SE;NO;O",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://enavtika.si/en/sidrisce-saplunara-mljet",
+    "justification": "Fiche : protégé de tous les vents sauf du sud ; une autre prévient de prudence par vents de NE et E."
+   },
+   {
+    "champ": "houle_de",
+    "valeur": "S;SO",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://blog.medgulets.com/croatia/dubrovnik/saplunara",
+    "justification": "Baie ouverte vers le sud-ouest, donc exposée à la houle venant du S et du SO."
+   },
+   {
+    "champ": "vent_irregulier",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.marinatips.com/catalog/luka-saplunara-saplunara-opcina-mljet-mljet-croatia",
+    "justification": "Une fiche signale de la prudence par vents de NE et E, avec rafales possibles dans une baie entourée de collines."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Bora (NE) fréquente en hiver, rafales fortes ; calme en été",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "En Adriatique, la bora souffle surtout de novembre à mars ; l'été est généralement plus calme."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Pas de trou à cyclone connu ; en Adriatique les tempêtes sont des bora, pas des cyclones ; quitter si alerte."
+   },
+   {
+    "champ": "statut",
+    "valeur": "autorise",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.navily.com/fr/mouillage/luka-saplunara/19473",
+    "justification": "Mouillage sur ancre autorisé selon une fiche ; bouées payantes ou réservables, sans restriction signalée."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Mouillage autorisé sur sable ; bouées gérées par une konoba, réservation conseillée",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.marinatips.com/catalog/luka-saplunara-saplunara-opcina-mljet-mljet-croatia",
+    "justification": "Ancrage autorisé ; bouées gérées par la konoba Kod Ante, réservation recommandée selon les commentaires."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Pas de formalités d'entrée sur place : il faut passer par un port d'entrée officiel en Croatie."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Sobra (Mljet), à environ 16 km par la route",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://blog.medgulets.com/croatia/dubrovnik/saplunara",
+    "justification": "Sobra est le port le plus proche cité ; distance routière de 16 km donnée par une page de guide."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "court",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.marinatips.com/catalog/luka-saplunara-saplunara-opcina-mljet-mljet-croatia",
+    "justification": "Petite baie avec un ponton annexe devant la konoba ; trajet à l'annexe de quelques dizaines de mètres."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://blog.medgulets.com/croatia/dubrovnik/saplunara",
+    "justification": "Plage de sable fin accessible à pied depuis le mouillage, avec un petit ponton pour annexes."
+   },
+   {
+    "champ": "calme",
+    "valeur": "calme",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://blog.medgulets.com/croatia/dubrovnik/saplunara",
+    "justification": "Eaux calmes et abritées ; activité surtout en journée avec la konoba et la plage."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "frequente",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://blog.medgulets.com/croatia/dubrovnik/saplunara",
+    "justification": "Mouillage très fréquenté, en particulier en été ; capacité annoncée de 8 à 12 bateaux sur sable."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Juillet–août, surtout en journée",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://blog.medgulets.com/croatia/dubrovnik/saplunara",
+    "justification": "Saison d'été la plus chargée ; le restaurant ouvre pour la saison estivale."
+   },
+   {
+    "champ": "eau",
+    "valeur": "cristalline",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://blog.medgulets.com/croatia/dubrovnik/saplunara",
+    "justification": "Visibilité excellente par temps calme ; eau claire signalée, sans pollution mentionnée."
+   },
+   {
+    "champ": "plage",
+    "valeur": "belle",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://blog.medgulets.com/croatia/dubrovnik/saplunara",
+    "justification": "Plage de sable fin, décrite comme adaptée aux enfants ; stationnement limité sur place."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Baie encadrée de collines boisées de la côte sud-est de Mljet ; cadre très apprécié des plaisanciers."
+   },
+   {
+    "champ": "roulis",
+    "valeur": "certaines",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://enavtika.si/en/sidrisce-saplunara-mljet",
+    "justification": "Baie ouverte au sud : la houle ou les sillages venant du sud peuvent faire rouler le bateau."
+   },
+   {
+    "champ": "approche",
+    "valeur": "jour",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Fonds peu profonds par endroits selon un guide de charter ; approche de jour recommandée."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Aucun incident grave relevé ; vigilance habituelle pour les annexes, comme dans toute baie fréquentée."
+   },
+   {
+    "champ": "svc_restaurant",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.marinatips.com/catalog/luka-saplunara-saplunara-opcina-mljet-mljet-croatia",
+    "justification": "Konoba à terre qui gère aussi les bouées ; le dîner est attendu en échange de l'usage des bouées."
+   },
+   {
+    "champ": "svc_bar",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://blog.medgulets.com/croatia/dubrovnik/saplunara",
+    "justification": "Café à terre, sur la rive, en saison."
+   },
+   {
+    "champ": "svc_supermarche",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://blog.medgulets.com/croatia/dubrovnik/saplunara",
+    "justification": "Petite épicerie à terre, au bord de la plage."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://enavtika.si/en/sidrisce-saplunara-mljet",
+    "justification": "Station-service la plus proche à Orsan (Dubrovnik), à environ 15 milles ; rien sur place."
+   }
+  ],
+  "remarque": "Sources contradictoires sur la profondeur (2–10 m, 3–6 m, 4–6 m), le nombre de bouées et la saison des bouées ; la fiche navily n'a pas pu être ouverte (erreur 403), donc longueur_max et le type de mouillage viennent des extraits de recherche. Aucun tarif fiable trouvé : prix_montant et prix_devise restent vides. Les champs sans source (nuisances, surete_note, calme_note, fonds_marins, activites, capacite, tirant_max, autres services) restent absents. Vérifier auprès de la konoba ou de la capitainerie de Sobra avant publication.",
+  "_tours": 9,
+  "_cout_usd": 0.03687821000000001
+ }
+}

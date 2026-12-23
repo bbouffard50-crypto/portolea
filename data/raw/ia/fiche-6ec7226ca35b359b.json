@@ -1,0 +1,75 @@
+{
+ "empreinte": "494f3aad5f127af3f10d634d984d8ecdab0b6111",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Uvala Vinogradišće",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie centrale",
+   "Îles Pakleni",
+   "Sveti Klement"
+  ],
+  "repere": "43.157, 16.389",
+  "texte_publie": "Un mouillage de Sveti Klement, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage sur bouée ou à l’ancre (Type d’installation)",
+    "Bouée ; Ancre ; Aussière à terre (Type de mouillage)",
+    "Environ 43 bouées (chiffre ancien)  ;  réservation conseillée en haute saison (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Grand plan d’eau (Capacité)",
+    "sable ; herbier (Nature du fond)",
+    "3–10 (Profondeur (m, ex. 3–8))",
+    "N ; NE ; E ; SE ; O ; NO (Secteurs abrités du vent)",
+    "Coups de vent du sud : baie ouverte, tenue d'ancre médiocre (Saison défavorable)",
+    "Bouées obligatoires (Statut réglementaire)",
+    "Ancrage contesté selon les sources  ;  bouées conseillées, vérifier localement (Détail du statut (texte court))",
+    "Court (moins de 200 m) (Trajet en annexe)",
+    "Oui (Débarquement les pieds dans l’eau)",
+    "€ (Devise)",
+    "Bouée : environ 7 € par mètre et par jour (relevé 2023), réservation possible (Détail du prix)",
+    "marchés et gastronomie (Activités)",
+    "Animé le soir (Calme)",
+    "Taxis-bateaux jusqu'à 2 h du matin, surtout en haute saison (Calme : précision)",
+    "Souvent plein (Affluence)",
+    "Fin juin à fin août  ;  souvent plein dès l'après-midi (Période chargée)",
+    "Rouleur par certaines houles ou sillages (Houle et roulis)",
+    "Facile de jour (Approche)",
+    "Petite plage (Plage)",
+    "Sur place (Restaurant)",
+    "Sur place (Bar ou snack)",
+    "Sur place (Taxi ou bus)",
+    "Absent (Gazole)",
+    "Absent (Essence)"
+   ]
+  },
+  "voisins": [
+   "Ždrilca (1.2 M)",
+   "Stipanska uvala (1.5 M)",
+   "Uvala Pokonji dol (2.9 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Uvala Vinogradišće est une baie étroite et allongée qui entaille la côte sud de Sveti Klement, la plus grande des îles Pakleni, en Croatie, face à la ville de Hvar. Elle est abritée des vents de N, NE, E, SE, O et NO, mais reste ouverte au sud. L'approche est facile de jour.",
+   "On prend une des 43 bouées environ (chiffre ancien), à environ 7 € par mètre et par jour (relevé 2023), ou on mouille l'ancre, souvent avec une aussière à terre, par 3 à 10 m sur sable et herbier. Par coup de vent du sud, l'ancre tient mal et la baie devient intenable. Houle et sillages font parfois rouler. De fin juin à fin août, les bouées sont souvent toutes prises dès l'après-midi : mieux vaut réserver.",
+   "Au fond, l'annexe accoste à moins de 200 m sur une petite plage. Plusieurs restaurants et bars bordent la rive. Un sentier mène à Palmižana et à sa marina, sur la côte nord. Le soir, l'ambiance est animée et les taxis-bateaux pour Hvar circulent jusqu'à 2 h du matin. Aucun carburant sur place."
+  ],
+  "histoire": [
+   [
+    "1906",
+    "Le professeur Eugen Meneghello ouvre au tourisme son domaine de Palmižana, voisin de la baie, où il crée un parc botanique."
+   ]
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Palmi%C5%BEana",
+   "https://blog.medgulets.com/croatia/hvar/vinogradisce-bay"
+  ],
+  "_tours": 2,
+  "_cout_usd": 0.039492400000000004,
+  "_faux": []
+ },
+ "verifie": true
+}

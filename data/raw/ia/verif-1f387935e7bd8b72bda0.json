@@ -1,0 +1,332 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Uvala Bok",
+ "nom": "Uvala Bok",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Uvala Bok est une large baie de sable sur la côte est de Susak, île du Kvarner faite de sable et de lœss, juste au sud-est du village. Une longue plage borde une eau peu profonde.",
+   "On s’amarre sur l’une des 30 bouées payantes, posées du 15 avril au 31 octobre et réservées auprès de la capitainerie de Susak, par 2 à 4 m de sable. L’ancre personnelle est interdite près des rives et jusqu’à 150 m au large. En 2025, la nuit coûtait 45 € jusqu’à 10 m et 55 € de 10 à 12 m ; les tarifs varient. La baie abrite des vents de S et d’E, mais reste ouverte à la bora de NE et à la houle de N, NE et NO. Les rafales font éviter les bateaux. Il faut partir en cas d’alerte.",
+   "De juin à septembre, les bateaux d’excursion animent la baie en journée ; le calme revient au coucher du soleil. Des poubelles sont sur place. L’eau, l’épicerie et la collecte des huiles usagées sont au village, entre 1 et 3 km. On n’y trouve ni gazole, ni essence, ni gaz."
+  ],
+  "histoire": [
+   [
+    "vers 1071",
+    "Le roi Krešimir donne Susak à des moines bénédictins, qui y fondent une abbaye dédiée à saint Michel et saint Nicolas."
+   ],
+   [
+    "1770",
+    "Une nouvelle église Saint-Nicolas est construite sur le site de l’ancien monastère, dans la partie haute du village."
+   ],
+   [
+    "1948 – milieu des années 1960",
+    "Plus de 80 % des habitants quittent l’île, beaucoup pour la région de New York."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "L'eau de la baie d'Uvala Bok est peu profonde.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "On peut s'amarrer sur l'une des 30 bouées payantes d'Uvala Bok.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les bouées payantes d'Uvala Bok sont posées du 15 avril au 31 octobre.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les bouées d'Uvala Bok se réservent auprès de la capitainerie de Susak.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les bouées d'Uvala Bok sont posées par 2 à 4 m de profondeur, sur fond de sable.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Bok, l'ancre personnelle est interdite près des rives.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Bok, l'ancre personnelle est interdite jusqu'à 150 m au large.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En 2025, la nuit de bouée à Uvala Bok coûtait 45 € pour un bateau allant jusqu'à 10 m.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En 2025, la nuit de bouée à Uvala Bok coûtait 55 € pour un bateau de 10 à 12 m.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les tarifs des bouées d'Uvala Bok varient.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie d'Uvala Bok abrite des vents de sud et d'est.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie d'Uvala Bok reste ouverte à la bora de nord-est.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie d'Uvala Bok reste ouverte à la houle de nord, nord-est et nord-ouest.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Bok, les rafales de vent font éviter le mouillage aux bateaux.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En cas d'alerte à Uvala Bok, il faut partir.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Des poubelles sont installées sur place à Uvala Bok.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'eau se trouve au village de Susak, à 1 à 3 km d'Uvala Bok.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'épicerie se trouve au village de Susak, à 1 à 3 km d'Uvala Bok.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La collecte des huiles usagées se trouve au village de Susak, à 1 à 3 km d'Uvala Bok.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il n'y a pas de gazole à Uvala Bok.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il n'y a pas d'essence à Uvala Bok.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il n'y a pas de gaz à Uvala Bok.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Vers 1071, le roi Krešimir donne Susak à des moines bénédictins.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "Les moines bénédictins installés à Susak y fondent une abbaye dédiée à saint Michel et saint Nicolas.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "En 1770, une nouvelle église Saint-Nicolas est construite à Susak, sur le site de l'ancien monastère, dans la partie haute du village.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "Entre 1948 et le milieu des années 1960, plus de 80 % des habitants quittent Susak.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "Entre 1948 et le milieu des années 1960, beaucoup des habitants de Susak qui quittent l'île partent pour la région de New York.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-bok-susak"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-bok-susak"
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-bok-susak"
+  },
+  {
+   "n": 3,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-bok-susak"
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-bok-susak"
+  },
+  {
+   "n": 6,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-bok-susak"
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-bok-susak"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-bok-susak"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-bok-susak"
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://otok-susak.org/en/marina"
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://otok-susak.org/en/marina"
+  },
+  {
+   "n": 12,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-bok-susak"
+  },
+  {
+   "n": 13,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 14,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-bok-susak"
+  },
+  {
+   "n": 15,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-bok-susak"
+  },
+  {
+   "n": 16,
+   "statut": "contredit",
+   "correction": "On trouve de l'eau au port du village de Susak, à environ 0,45 mille (moins de 1 km) d'Uvala Bok, et non à 1 à 3 km.",
+   "url": "https://enavtika.si/en/sidrisce-bok-susak"
+  },
+  {
+   "n": 17,
+   "statut": "contredit",
+   "correction": "L'épicerie se trouve près du port du village de Susak, à environ 0,45 mille (moins de 1 km) d'Uvala Bok, et non à 1 à 3 km.",
+   "url": "https://otok-susak.org/en/marina"
+  },
+  {
+   "n": 18,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 19,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://otok-susak.org/en/marina"
+  },
+  {
+   "n": 20,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://otok-susak.org/en/marina"
+  },
+  {
+   "n": 21,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 22,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Susak"
+  },
+  {
+   "n": 23,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://otok-susak.org/en/about-susak/brief-history-of-susak"
+  },
+  {
+   "n": 24,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://otok-susak.org/en/things-to-see/parish-church"
+  },
+  {
+   "n": 25,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Susak"
+  },
+  {
+   "n": 26,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Susak"
+  }
+ ],
+ "autres": 6,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « Les bouées d'Uvala Bok se réservent auprès de la capitainerie de Susak. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Uvala Bok, les rafales de vent font éviter le mouillage aux bateaux. » → retirer, ou dire sans chiffre ni promesse",
+  "FAUX : « L'eau se trouve au village de Susak, à 1 à 3 km d'Uvala Bok. » → fait juste : On trouve de l'eau au port du village de Susak, à environ 0,45 mille (moins de 1 km) d'Uvala Bok, et non à 1 à 3 km.",
+  "FAUX : « L'épicerie se trouve au village de Susak, à 1 à 3 km d'Uvala Bok. » → fait juste : L'épicerie se trouve près du port du village de Susak, à environ 0,45 mille (moins de 1 km) d'Uvala Bok, et non à 1 à 3 km.",
+  "SÉCURITÉ INTROUVABLE : « La collecte des huiles usagées se trouve au village de Susak, à 1 à 3 km d'Uvala Bok. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Il n'y a pas de gaz à Uvala Bok. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Uvala Bok est une large baie de sable sur la côte est de Susak, île du Kvarner faite de sable et de lœss, juste au sud-est du village. Une longue plage borde une eau peu profonde.",
+   "On s’amarre sur l’une des 30 bouées payantes, posées du 15 avril au 31 octobre, par 2 à 4 m de sable. L’ancre personnelle est interdite près des rives et jusqu’à 150 m au large. En 2025, la nuit coûtait 45 € jusqu’à 10 m et 55 € de 10 à 12 m ; les tarifs varient. La baie abrite des vents de S et d’E, mais reste ouverte à la bora de NE et à la houle de N, NE et NO. Il faut partir en cas d’alerte.",
+   "De juin à septembre, les bateaux d’excursion animent la baie en journée ; le calme revient au coucher du soleil. Des poubelles sont sur place. L’eau et l’épicerie sont au port du village, à moins de 1 km. On n’y trouve ni gazole, ni essence."
+  ],
+  "histoire": [
+   [
+    "vers 1071",
+    "Le roi Krešimir donne Susak à des moines bénédictins, qui y fondent une abbaye dédiée à saint Michel et saint Nicolas."
+   ],
+   [
+    "1770",
+    "Une nouvelle église Saint-Nicolas est construite sur le site de l’ancien monastère, dans la partie haute du village."
+   ],
+   [
+    "1948 – milieu des années 1960",
+    "Plus de 80 % des habitants quittent l’île, beaucoup pour la région de New York."
+   ]
+  ]
+ },
+ "refus": []
+}

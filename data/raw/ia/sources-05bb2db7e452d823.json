@@ -1,0 +1,21 @@
+{
+ "sites": [
+  {
+   "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2022_01_8_76.html",
+   "genre": "reglementation",
+   "justification": "Règlement du parc Telašćica (NN 8/2022) : uvala Mir, entrée maritime du parc ; ancrage interdit partout, amarrage aux seuls postes balisés."
+  },
+  {
+   "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2014_02_22_402.html",
+   "genre": "reglementation",
+   "justification": "Plan d'aménagement du parc (NN 22/2014) : uvala Mir, port public local pour excursions et plaisanciers, avec zone de corps-morts."
+  },
+  {
+   "url": "https://www.zadar.hr/en/experience/explore/guide-to-nature-park-telascica",
+   "genre": "tourisme",
+   "justification": "Office de tourisme du comté de Zadar : navette vers Grpašćak depuis la baie de Mir, sentier vers le lac salé, ânes en liberté."
+  }
+ ],
+ "_tours": 17,
+ "_cout_usd": 0.31925269999999994
+}

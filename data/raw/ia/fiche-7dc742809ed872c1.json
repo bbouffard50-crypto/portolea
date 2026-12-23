@@ -1,0 +1,60 @@
+{
+ "empreinte": "05abcf2c2983fc62f6c0b498bdc6e22bafd33252",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Les Tables",
+  "genre": "mouillage",
+  "pays": "France",
+  "zones": [
+   "Occitanie"
+  ],
+  "repere": "43.271, 3.515",
+  "texte_publie": "Un mouillage d’Occitanie, France.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage sur bouée (Type d’installation)",
+    "Bouée (Type de mouillage)",
+    "Plus de 40 bouées pour Brescou et Les Tables réunis  ;  mouillage gratuit  ;  catégories jusqu'à 17 m (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Une dizaine de bateaux (Capacité)",
+    "sable ; herbier ; roche (Nature du fond)",
+    "17 (Longueur maximale (m))",
+    "Vents de sud-ouest dangereux dans le secteur  ;  mouillage ouvert du 15 avril au 15 octobre (Saison défavorable)",
+    "Bouées obligatoires (Statut réglementaire)",
+    "Bouées seules, 15 avr.–15 oct., de jour seulement, 5 nœuds max (Détail du statut (texte court))",
+    "plongée (Activités)",
+    "Moyen (Trajet en annexe)",
+    "0 (Prix par nuit (nombre ; 0 = gratuit))",
+    "€ (Devise)",
+    "Mouillage gratuit sur bouées  ;  tarifs à vérifier auprès de la capitainerie, date de la source inconnue (Détail du prix)"
+   ]
+  },
+  "voisins": [
+   "Port du Cap d'Agde (0.6 M)",
+   "Roc de Brescou (0.7 M)",
+   "Port Ambonne (1.5 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Les Tables est un mouillage d'Occitanie, en France, au pied du cap d'Agde, à 0.6 M du port du Cap d'Agde et à 0.7 M du roc de Brescou. Il est situé dans l'aire marine protégée de la côte agathoise, une côte volcanique bordée de roches noires et d'herbiers.",
+   "On s'y amarre seulement sur bouée, l'ancre est interdite. Plus de 40 bouées sont réparties entre Brescou et Les Tables réunis. Elles sont gratuites et classées par taille, jusqu'à 17 m. Aux Tables, il y a de la place pour une dizaine de bateaux. Le fond mêle sable, herbier et roche. La zone est ouverte du 15 avril au 15 octobre, de jour seulement, et la vitesse est limitée à 5 nœuds. Les vents de sud-ouest rendent le secteur dangereux.",
+   "C'est un arrêt de jour pour se baigner ou plonger sur les fonds rocheux. Le trajet en annexe jusqu'au port est moyen."
+  ],
+  "histoire": [
+   [
+    "fin du XVIe siècle",
+    "Un fort est bâti sur l'îlot volcanique de Brescou, au large du cap d'Agde. Il servira plus tard de prison d'État."
+   ]
+  ],
+  "sources": [
+   "https://yachtdigest.com/en/anchorages-gulf-of-the-lion/cap-dagde-brescou-les-tables"
+  ],
+  "remarque": "Plusieurs sites officiels étaient bloqués (403) : capdagde.com, DIRM, OFB. Des résultats de recherche indiquent 6 mouillages écologiques aux Tables et une réserve intégrale au roc de Brescou créée en 2020 pour 6 ans. Ces deux faits n'ont pas été écrits, car je n'ai pas pu lire les pages officielles. La date du fort de Brescou vient de connaissances générales et doit être relue.",
+  "_tours": 9,
+  "_cout_usd": 0.14758880000000002,
+  "_faux": []
+ },
+ "verifie": true
+}

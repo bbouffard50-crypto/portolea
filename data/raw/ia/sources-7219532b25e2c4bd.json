@@ -1,0 +1,16 @@
+{
+ "sites": [
+  {
+   "url": "https://www.ledepartement66.fr/reglementation/",
+   "genre": "reglementation",
+   "justification": "Page du Département, gestionnaire de la réserve : liste les arrêtés de la zone de mouillages du Cap l'Abeille et celui sur la navigation et le mouillage."
+  },
+  {
+   "url": "https://www.ledepartement66.fr/quest-ce-que-la-reserve-marine/",
+   "genre": "parc",
+   "justification": "Page du gestionnaire de la réserve : cite les mouillages organisés du Cap l'Abeille, bouées rouges et blanches, périodes, taille maximale, interdiction de nuit."
+  }
+ ],
+ "_tours": 19,
+ "_cout_usd": 0.2698179
+}

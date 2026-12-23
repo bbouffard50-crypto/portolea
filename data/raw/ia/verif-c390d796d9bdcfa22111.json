@@ -1,0 +1,233 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Luka Telašćica",
+ "nom": "Luka Telašćica",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Luka Telašćica est une baie profonde de la pointe sud-est de Dugi Otok, en Croatie, au cœur du parc naturel du même nom. Longue d’environ 10 km, elle est semée d’îlots et bordée à l’ouest de falaises blanches de 161 m qui tombent dans le large. Le paysage est exceptionnel et le plan d’eau très fréquenté en été.",
+   "Les coques s’amarrent aux bouées du parc, gérées par ses agents, ou mouillent sur ancre là où c’est permis, par 5 à 15 m sur herbier ; on y accède à toute marée. Le billet d’entrée est obligatoire, se prend la veille et coûte moins cher en ligne qu’auprès d’un agent sur l’eau. En hiver, la bora de nord-est souffle fort : mieux vaut ne pas arriver tard ce jour-là.",
+   "À terre, un sentier mène au lac salé de Mir et au bord des falaises. Quelques restaurants bordent la baie, mais il n’y a ni marina, ni carburant, ni commerce ; le village le plus proche est Sali. On mouille aussi dans les anses voisines de Mir et de Tripuljak."
+  ],
+  "histoire": [
+   [
+    "1988",
+    "La baie de Telašćica et ses alentours sont classés parc naturel."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "La baie de Luka Telašćica mesure environ 10 km de long.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Luka Telašćica, les bateaux peuvent s'amarrer aux bouées du parc, gérées par ses agents.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Luka Telašćica, les bateaux peuvent mouiller sur ancre là où c'est permis.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le mouillage sur ancre à Luka Telašćica se fait par 5 à 15 m de fond, sur herbier.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "On peut accéder à la baie de Luka Telašćica à toute marée.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le billet d'entrée dans le parc de Telašćica est obligatoire pour la baie de Luka Telašćica.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le billet d'entrée pour Luka Telašćica se prend la veille de la visite.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le billet d'entrée pour Luka Telašćica coûte moins cher en ligne qu'auprès d'un agent sur l'eau.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En hiver, la bora de nord-est souffle fort à Luka Telašćica.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Luka Telašćica, il vaut mieux éviter d'arriver tard les jours de bora.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Quelques restaurants bordent la baie de Luka Telašćica.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie de Luka Telašćica n'a pas de marina.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie de Luka Telašćica n'a pas de carburant.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie de Luka Telašćica n'a pas de commerce.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le village le plus proche de la baie de Luka Telašćica est Sali.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "On peut mouiller dans les anses voisines de Mir, près de Luka Telašćica.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "On peut mouiller dans les anses voisines de Tripuljak, près de Luka Telašćica.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En 1988, la baie de Luka Telašćica et ses alentours ont été classés parc naturel.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Tela%C5%A1%C4%87ica"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2022_01_8_76.html"
+  },
+  {
+   "n": 2,
+   "statut": "contredit",
+   "correction": "Le règlement du parc (NN 8/2022, art. 47) interdit le mouillage sur ancre dans tout le parc, sauf pour la sécurité des personnes ; l'amarrage n'est permis qu'aux postes balisés (bouées).",
+   "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2022_01_8_76.html"
+  },
+  {
+   "n": 3,
+   "statut": "contredit",
+   "correction": "Le mouillage sur ancre est interdit dans le parc de Telašćica (règlement NN 8/2022, art. 47), sauf urgence ; il faut prendre une bouée balisée.",
+   "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2022_01_8_76.html"
+  },
+  {
+   "n": 4,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://pp-telascica.hr/pricelist/?lang=en"
+  },
+  {
+   "n": 6,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 7,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 8,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 9,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.dugiotok.hr/en/attractions-telascica"
+  },
+  {
+   "n": 11,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 12,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 13,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 14,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 15,
+   "statut": "contredit",
+   "correction": "Le mouillage sur ancre est interdit dans le parc, Mir compris (NN 8/2022, art. 47) ; on s'y amarre seulement aux bouées balisées du parc.",
+   "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2022_01_8_76.html"
+  },
+  {
+   "n": 16,
+   "statut": "contredit",
+   "correction": "Le mouillage sur ancre est interdit dans le parc, Tripuljak compris (NN 8/2022, art. 47) ; on s'y amarre seulement aux bouées balisées du parc.",
+   "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2022_01_8_76.html"
+  },
+  {
+   "n": 17,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://parksdinarides.org/en/nature-park-telascica/"
+  }
+ ],
+ "autres": 8,
+ "consignes": [
+  "FAUX : « À Luka Telašćica, les bateaux peuvent mouiller sur ancre là où c'est permis. » → fait juste : Le règlement du parc (NN 8/2022, art. 47) interdit le mouillage sur ancre dans tout le parc, sauf pour la sécurité des personnes ; l'amarrage n'est permis qu'aux postes balisés (bouées).",
+  "FAUX : « Le mouillage sur ancre à Luka Telašćica se fait par 5 à 15 m de fond, sur herbier. » → fait juste : Le mouillage sur ancre est interdit dans le parc de Telašćica (règlement NN 8/2022, art. 47), sauf urgence ; il faut prendre une bouée balisée.",
+  "SÉCURITÉ INTROUVABLE : « On peut accéder à la baie de Luka Telašćica à toute marée. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Le billet d'entrée pour Luka Telašćica se prend la veille de la visite. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Le billet d'entrée pour Luka Telašćica coûte moins cher en ligne qu'auprès d'un agent sur l'eau. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « En hiver, la bora de nord-est souffle fort à Luka Telašćica. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Luka Telašćica, il vaut mieux éviter d'arriver tard les jours de bora. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « La baie de Luka Telašćica n'a pas de marina. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « La baie de Luka Telašćica n'a pas de carburant. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « La baie de Luka Telašćica n'a pas de commerce. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Le village le plus proche de la baie de Luka Telašćica est Sali. » → retirer, ou dire sans chiffre ni promesse",
+  "FAUX : « On peut mouiller dans les anses voisines de Mir, près de Luka Telašćica. » → fait juste : Le mouillage sur ancre est interdit dans le parc, Mir compris (NN 8/2022, art. 47) ; on s'y amarre seulement aux bouées balisées du parc.",
+  "FAUX : « On peut mouiller dans les anses voisines de Tripuljak, près de Luka Telašćica. » → fait juste : Le mouillage sur ancre est interdit dans le parc, Tripuljak compris (NN 8/2022, art. 47) ; on s'y amarre seulement aux bouées balisées du parc."
+ ],
+ "corrige": {
+  "description": [
+   "Luka Telašćica est une baie profonde de la pointe sud-est de Dugi Otok, en Croatie, au cœur du parc naturel du même nom. Longue d’environ 10 km, elle est semée d’îlots et bordée à l’ouest de falaises blanches de 161 m qui tombent dans le large. Le paysage est exceptionnel et le plan d’eau très fréquenté en été.",
+   "Les coques s’amarrent aux bouées du parc, gérées par ses agents. Le mouillage sur ancre est interdit dans tout le parc, sauf pour la sécurité des personnes. Le billet d’entrée est obligatoire.",
+   "À terre, un sentier mène au lac salé de Mir et au bord des falaises. Quelques restaurants bordent la baie. Dans les anses voisines de Mir et de Tripuljak, on s’amarre seulement aux bouées balisées du parc."
+  ],
+  "histoire": [
+   [
+    "1988",
+    "La baie de Telašćica et ses alentours sont classés parc naturel."
+   ]
+  ]
+ },
+ "refus": []
+}

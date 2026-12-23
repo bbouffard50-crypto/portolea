@@ -1,0 +1,87 @@
+{
+ "empreinte": "1e56bfa61b9fec322fe4551ca8b447ab549fe400",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Uvala Lojena",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie du Nord",
+   "Kornati"
+  ],
+  "repere": "43.819, 15.248",
+  "texte_publie": "Un mouillage de Kornati, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage sur bouée ou à l’ancre (Type d’installation)",
+    "Ancre ; Bouée (Type de mouillage)",
+    "10 bouées, Parc national de Kornati  ;  bateaux jusqu'à 16 m  ;  réservation non précisée (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Une dizaine de bateaux (Capacité)",
+    "sable (Nature du fond)",
+    "3–14 (Profondeur (m, ex. 3–8))",
+    "16 (Longueur maximale (m))",
+    "Billet du parc national par jour selon la longueur (tarifs 2021 en kunas) (Détail du prix)",
+    "N ; NE ; E ; S ; SE ; NO (Secteurs abrités du vent)",
+    "SE (Houle venant de)",
+    "Jugo (SE) : baie exposée, séjour long déconseillé (Saison défavorable)",
+    "Parc national de Kornati : billet d'entrée requis (Détail du statut (texte court))",
+    "Rouleur par certaines houles ou sillages (Houle et roulis)",
+    "Oui (Débarquement les pieds dans l’eau)",
+    "plongée ; nature (Activités)",
+    "À proximité (1 à 3 km) (Restaurant)",
+    "Absent (Supermarché ou épicerie)",
+    "Absent (Boulangerie)",
+    "Absent (Marché)",
+    "Absent (Glace)",
+    "Absent (Bar ou snack)",
+    "Absent (Plein d’eau au quai)",
+    "Absent (Eau en bidons)",
+    "Absent (Gazole)",
+    "Absent (Essence)",
+    "Absent (Poubelles)",
+    "Absent (Tri sélectif)",
+    "Absent (Huiles usagées)",
+    "Absent (Pompage des eaux noires)",
+    "Absent (Pharmacie)",
+    "Absent (Médecin)",
+    "Absent (Urgences ou hôpital)",
+    "Absent (Mécanique)",
+    "Absent (Voilerie)",
+    "Absent (Électricité, électronique)",
+    "Absent (Gréement)",
+    "Absent (Shipchandler)",
+    "Absent (Travel-lift)",
+    "Absent (Grue)",
+    "Absent (Cale de halage)",
+    "Absent (Aire de carénage)",
+    "Absent (Douches)",
+    "Absent (Laverie)",
+    "Absent (Recharge de gaz)",
+    "Absent (Distributeur)",
+    "Abrité de la plupart des vents  ;  exposé au sud-ouest et à l'ouest (Calme : précision)"
+   ]
+  },
+  "voisins": [
+   "Uvala Vrulje (2.3 M)",
+   "ACI Marina Žut (4.1 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Uvala Lojena s'ouvre sur la côte sud-ouest de Levrnaka, îlot inhabité du parc national de Kornati, séparé de Kornat par un étroit chenal. Sa plage de sable coquillier mêlé de galets est la seule plage de sable naturel de l'archipel.",
+   "Le parc y a posé 10 bouées pour des bateaux jusqu'à 16 m. On peut aussi jeter l'ancre dans le sable, par 3 à 14 m. La baie est abritée de la plupart des vents mais ouverte au sud-ouest et à l'ouest. Elle roule avec la houle de sud-est et les sillages : par jugo, mieux vaut ne pas y rester. Le billet du parc est obligatoire, au tarif journalier fixé selon la longueur du bateau.",
+   "À terre, on ne trouve aucun service : prévoir eau et vivres. On débarque les pieds dans l'eau pour se baigner, plonger ou monter au sommet de l'île (117 m environ). Une konoba se trouve de l'autre côté de l'île, dans l'anse de Levrnaka. En juillet et août, la plage est bondée en milieu de journée."
+  ],
+  "histoire": [],
+  "sources": [
+   "https://blog.medgulets.com/croatia/sibenik/lojena-bay",
+   "https://en.wikipedia.org/wiki/Levrnaka"
+  ],
+  "_tours": 8,
+  "_cout_usd": 0.1655612,
+  "_faux": []
+ },
+ "verifie": true
+}

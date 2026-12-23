@@ -1,0 +1,61 @@
+{
+ "empreinte": "d6c517cfd0c7fbbafc62da8a4d616b473877ca0e",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Luka Telašćica",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie du Nord",
+   "Dugi Otok"
+  ],
+  "repere": "43.901, 15.173",
+  "texte_publie": "Un mouillage de Dugi Otok, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage sur bouée ou à l’ancre (Type d’installation)",
+    "Bouée ; Ancre (Type de mouillage)",
+    "Bouées du parc, gérées par son personnel  ;  billet d’entrée à prendre la veille, moins cher en ligne (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Grand plan d’eau (Capacité)",
+    "herbier (Nature du fond)",
+    "5–15 (Profondeur (m, ex. 3–8))",
+    "À toute marée (Accès selon la marée)",
+    "Bora (NE) en hiver  ;  éviter d’arriver tard quand elle souffle (Saison défavorable)",
+    "Bouées obligatoires (Statut réglementaire)",
+    "Billet d’entrée obligatoire, à prendre la veille  ;  bouées gérées par le parc (Détail du statut (texte court))",
+    "Fréquenté (Affluence)",
+    "Exceptionnel (Paysage)"
+   ]
+  },
+  "voisins": [
+   "Uvala Mir (0.8 M)",
+   "Uvala Tripuljak (1.0 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Luka Telašćica est une baie profonde de la pointe sud-est de Dugi Otok, en Croatie, au cœur du parc naturel du même nom. Longue d'environ 10 km, elle est semée d'îlots et bordée à l'ouest de falaises blanches de 161 m qui tombent dans le large. Le paysage est exceptionnel et le plan d'eau très fréquenté en été.",
+   "Les coques s'amarrent aux bouées du parc, gérées par ses agents, ou mouillent sur ancre là où c'est permis, par 5 à 15 m sur herbier ; on y accède à toute marée. Le billet d'entrée est obligatoire, se prend la veille et coûte moins cher en ligne qu'auprès d'un agent sur l'eau. En hiver, la bora de nord-est souffle fort : mieux vaut ne pas arriver tard ce jour-là.",
+   "À terre, un sentier mène au lac salé de Mir et au bord des falaises. Quelques restaurants bordent la baie, mais il n'y a ni marina, ni carburant, ni commerce ; le village le plus proche est Sali. On mouille aussi dans les anses voisines de Mir et de Tripuljak."
+  ],
+  "histoire": [
+   [
+    "1988",
+    "La baie de Telašćica et ses alentours sont classés parc naturel."
+   ]
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Telašćica",
+   "https://www.zadar.hr/en/experience/national-nature-parks/nature-park-telascica",
+   "https://www.sea-help.eu/en/cruise/telascica-bay-island-dugi-otok-croatia/",
+   "https://pp-telascica.hr/pricelist/?lang=en"
+  ],
+  "remarque": "La page officielle des règles du parc n'a pas pu être lue (erreur 429). Le statut de parc naturel est confirmé par Wikipédia et par l'office du tourisme de Zadar.",
+  "_tours": 7,
+  "_cout_usd": 0.1271428,
+  "_faux": []
+ },
+ "verifie": true
+}

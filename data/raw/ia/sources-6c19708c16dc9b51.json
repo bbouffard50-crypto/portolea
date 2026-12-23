@@ -1,0 +1,21 @@
+{
+ "sites": [
+  {
+   "url": "https://visitjelsa.hr/hr/312/plaze-opcine-jelsa/",
+   "genre": "tourisme",
+   "justification": "Office de tourisme de Jelsa : crique de la côte nord, plages de galets, petit port pour bateaux, hôtel et restaurant, accès par route ou par mer."
+  },
+  {
+   "url": "https://visitjelsa.hr/hr/destinacija/zastrazisce/",
+   "genre": "tourisme",
+   "justification": "Page Zastražišće de l'office de tourisme : Pokrivenik parmi les criques du village, grotte visible de l'entrée, restaurants l'été."
+  },
+  {
+   "url": "https://visitjelsa.hr/hr/destinacija/gdinj/",
+   "genre": "tourisme",
+   "justification": "Page Gdinj de l'office de tourisme : place dans l'uvala Pokrivenik l'hôtel-restaurant Timun et des appartements, côté Gdinj de la baie."
+  }
+ ],
+ "_tours": 16,
+ "_cout_usd": 0.38360209999999995
+}

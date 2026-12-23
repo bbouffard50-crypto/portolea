@@ -1,0 +1,144 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Uvala Lavsa",
+ "nom": "Uvala Lavsa",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Uvala Lavsa est une baie longue et étroite qui s’ouvre au nord de Lavsa, île inhabitée des Kornati au sud-ouest de Kornat, à 1.0 M de l’ACI Marina Piškera. Son fond, bordé de quelques maisons occupées l’été, est abrité de tous les vents.",
+   "L’approche est facile de jour. Les fonds diminuent jusqu’à 2–5 m au fond de la baie, où l’on reste à flot sur sable et roche. Attention aux blocs de béton immergés devant les maisons de la rive est. Il y a de la place pour une dizaine de bateaux, à l’ancre ou sur bouée. On compte de 6 à 20 bouées, réservées aux clients du restaurant en 2020.",
+   "À terre, on trouve un restaurant et un bar. Il n’y a ni gazole, ni essence, ni eau à quai. La baie est dans le parc national de Kornati : il faut un billet journalier, à acheter la veille, moins cher en ligne. On y vient pour plonger et pour manger."
+  ],
+  "histoire": []
+ },
+ "faits": [
+  {
+   "affirmation": "Uvala Lavsa se trouve à 1,0 mille marin de l'ACI Marina Piškera.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le fond de la baie Uvala Lavsa est abrité de tous les vents.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'approche de la baie Uvala Lavsa est facile de jour.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les fonds de la baie Uvala Lavsa diminuent jusqu'à 2–5 m au fond de la baie, où l'on reste à flot sur sable et roche.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Des blocs de béton immergés se trouvent devant les maisons de la rive est de la baie Uvala Lavsa.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie Uvala Lavsa peut accueillir une dizaine de bateaux, à l'ancre ou sur bouée.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie Uvala Lavsa compte de 6 à 20 bouées, réservées aux clients du restaurant en 2020.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Uvala Lavsa ne dispose ni de gazole, ni d'essence, ni d'eau à quai.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie Uvala Lavsa est située dans le parc national de Kornati.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Pour accéder à la baie Uvala Lavsa dans le parc national de Kornati, il faut un billet journalier, à acheter la veille.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le billet journalier du parc national de Kornati pour Uvala Lavsa est moins cher lorsqu'il est acheté en ligne.",
+   "type": "securite"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "Sea-Seek indique que le fond de la crique est abrité de tous les vents. mySea signale toutefois que la tenue est mauvaise sur les petits fonds et conseille de sortir par bora si l'on n'est pas sur bouée.",
+   "url": "https://sea-seek.com/en/Uvala-Lavsa"
+  },
+  {
+   "n": 2,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 3,
+   "statut": "contredit",
+   "correction": "Les fonds font en général 2 à 5 m, dont environ 4 m devant le restaurant, mais l'extrémité intérieure (sud) de la baie est rocheuse et descend sous 1 m : on n'y reste pas à flot.",
+   "url": "https://enavtika.si/en/sidrisce-lavsa-"
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "Sea-Seek signale de nombreux blocs de béton immergés devant les villas de la rive est.",
+   "url": "https://sea-seek.com/en/Uvala-Lavsa"
+  },
+  {
+   "n": 5,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 6,
+   "statut": "confirme",
+   "correction": "Sea-Seek indique 6 bouées réservées au restaurant (mise à jour 2020). eNavtika compte 20 bouées.",
+   "url": "https://sea-seek.com/en/Uvala-Lavsa"
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "Le carburant le plus proche se trouve à Zaglav, à 17 milles. Aucune source ne parle d'eau à quai.",
+   "url": "https://enavtika.si/en/sidrisce-lavsa-"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.np-kornati.hr/index.php?option=com_content&view=article&id=80&Itemid=282&lang=en"
+  },
+  {
+   "n": 9,
+   "statut": "contredit",
+   "correction": "Un billet d'entrée au parc est obligatoire, mais on peut aussi l'acheter sur place, plus cher. C'est seulement l'achat en ligne, moins cher, qui doit se faire la veille.",
+   "url": "https://blog.my-sea.com/en/region-news/kornati-telascica-2026-tickets-moorings-route-planning/"
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.my-sea.com/en/region-news/kornati-telascica-2026-tickets-moorings-route-planning/"
+  }
+ ],
+ "autres": 5,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « L'approche de la baie Uvala Lavsa est facile de jour. » → retirer, ou dire sans chiffre ni promesse",
+  "FAUX : « Les fonds de la baie Uvala Lavsa diminuent jusqu'à 2–5 m au fond de la baie, où l'on reste à flot sur sable et roche. » → fait juste : Les fonds font en général 2 à 5 m, dont environ 4 m devant le restaurant, mais l'extrémité intérieure (sud) de la baie est rocheuse et descend sous 1 m : on n'y reste pas à flot.",
+  "SÉCURITÉ INTROUVABLE : « La baie Uvala Lavsa peut accueillir une dizaine de bateaux, à l'ancre ou sur bouée. » → retirer, ou dire sans chiffre ni promesse",
+  "FAUX : « Pour accéder à la baie Uvala Lavsa dans le parc national de Kornati, il faut un billet journalier, à acheter la veille. » → fait juste : Un billet d'entrée au parc est obligatoire, mais on peut aussi l'acheter sur place, plus cher. C'est seulement l'achat en ligne, moins cher, qui doit se faire la veille."
+ ],
+ "corrige": {
+  "description": [
+   "Uvala Lavsa est une baie longue et étroite qui s’ouvre au nord de Lavsa, île inhabitée des Kornati au sud-ouest de Kornat, à 1.0 M de l’ACI Marina Piškera. Son fond, bordé de quelques maisons occupées l’été, est abrité de tous les vents.",
+   "Les fonds font en général 2 à 5 m, dont environ 4 m devant le restaurant, mais l’extrémité intérieure (sud) de la baie est rocheuse et descend sous 1 m : on n’y reste pas à flot. Attention aux blocs de béton immergés devant les maisons de la rive est. On compte de 6 à 20 bouées, réservées aux clients du restaurant en 2020.",
+   "À terre, on trouve un restaurant et un bar. Il n’y a ni gazole, ni essence, ni eau à quai. La baie est dans le parc national de Kornati : un billet d’entrée est obligatoire. On peut l’acheter sur place, plus cher, ou en ligne la veille, moins cher. On y vient pour plonger et pour manger."
+  ],
+  "histoire": []
+ },
+ "refus": []
+}

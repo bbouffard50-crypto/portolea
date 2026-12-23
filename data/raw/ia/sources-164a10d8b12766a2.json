@@ -1,0 +1,16 @@
+{
+ "sites": [
+  {
+   "url": "https://ludnz.hr/cjenici-tarife/pristojba-za-vez/",
+   "genre": "port",
+   "justification": "Tarifs de l'autorité portuaire du comté : redevance de mouillage propre à Cavtat-Tiha, au mètre et par jour, selon la saison, réduite pour un court séjour."
+  },
+  {
+   "url": "https://ludnz.hr/luke/cavtat/",
+   "genre": "port",
+   "justification": "Fiche du port de Cavtat par l'autorité portuaire : la baie Tiha y est l'un des deux bassins ; quais et usages, sans détail propre à Tiha."
+  }
+ ],
+ "_tours": 13,
+ "_cout_usd": 0.2869536
+}

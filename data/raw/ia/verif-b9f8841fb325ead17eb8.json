@@ -1,0 +1,179 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Badija",
+ "nom": "Badija",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Badija est la plus grande île de l’archipel des Škoji, un semis d’îlots boisés posé à l’est de la ville de Korčula, à 1.3 M de l’ACI Marina Korčula. L’île, inhabitée, se couvre de pins ; un monastère franciscain y domine la côte et des daims en liberté s’approchent volontiers des visiteurs.",
+   "On mouille à l’ancre sur fond de sable par 1–5 m, à l’abri des vents du N, de l’O et du SE. L’approche entre les îlots exige de l’attention : les dangers sont balisés. Les bateaux passent souvent dans le chenal voisin et leur sillage peut lever un clapot au mouillage. La nuit est payante, car le plan d’eau relève de la zone portuaire de Korčula ; le ponton du monastère est réservé aux visiteurs.",
+   "Le trajet en annexe jusqu’à la rive fait moins de 200 m. À terre, on fait le tour de l’île par des sentiers sous les pins et on visite le cloître. Gazole, taxi et bus se trouvent à 1 à 3 km."
+  ],
+  "histoire": [
+   [
+    "1398",
+    "Des franciscains venus de Bosnie s’établissent sur l’île et y fondent le monastère qui existe encore."
+   ],
+   [
+    "1949",
+    "Le gouvernement communiste exproprie l’île aux franciscains."
+   ],
+   [
+    "2003",
+    "L’île et le monastère reviennent à l’ordre franciscain."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "Badija se trouve à 1,3 M (milles marins) de l'ACI Marina Korčula.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "On mouille à l'ancre à Badija sur fond de sable, par 1 à 5 m de profondeur.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le mouillage de Badija est à l'abri des vents du N, de l'O et du SE.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'approche entre les îlots des Škoji autour de Badija exige de l'attention, les dangers y sont balisés.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les bateaux passent souvent dans le chenal voisin de Badija, et leur sillage peut lever un clapot au mouillage.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La nuit au mouillage de Badija est payante, car le plan d'eau relève de la zone portuaire de Korčula.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le ponton du monastère de Badija est réservé aux visiteurs.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le trajet en annexe jusqu'à la rive de Badija fait moins de 200 m.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "On trouve du gazole, un taxi et un bus à 1 à 3 km de Badija.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En 1398, des franciscains venus de Bosnie s'établissent sur Badija et y fondent le monastère qui existe encore.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "En 1949, le gouvernement communiste exproprie l'île de Badija aux franciscains.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "En 2003, l'île de Badija et son monastère reviennent à l'ordre franciscain.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-badija-korcula"
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-badija-korcula"
+  },
+  {
+   "n": 3,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-badija-korcula"
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-badija-korcula"
+  },
+  {
+   "n": 6,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-badija-korcula"
+  },
+  {
+   "n": 7,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 8,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Badija"
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Badija"
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://korcula.net/?p=1564"
+  }
+ ],
+ "autres": 6,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « L'approche entre les îlots des Škoji autour de Badija exige de l'attention, les dangers y sont balisés. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Le trajet en annexe jusqu'à la rive de Badija fait moins de 200 m. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « On trouve du gazole, un taxi et un bus à 1 à 3 km de Badija. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Badija est la plus grande île de l’archipel des Škoji, un semis d’îlots boisés posé à l’est de la ville de Korčula, à 1.3 M de l’ACI Marina Korčula. L’île, inhabitée, se couvre de pins ; un monastère franciscain y domine la côte et des daims en liberté s’approchent volontiers des visiteurs.",
+   "On mouille à l’ancre sur fond de sable par 1–5 m, à l’abri des vents du N, de l’O et du SE. L’approche entre les îlots exige de l’attention. Les bateaux passent souvent dans le chenal voisin et leur sillage peut lever un clapot au mouillage. La nuit est payante, car le plan d’eau relève de la zone portuaire de Korčula ; le ponton du monastère est réservé aux visiteurs.",
+   "À terre, on fait le tour de l’île par des sentiers sous les pins et on visite le cloître."
+  ],
+  "histoire": [
+   [
+    "1398",
+    "Des franciscains venus de Bosnie s’établissent sur l’île et y fondent le monastère qui existe encore."
+   ],
+   [
+    "1949",
+    "Le gouvernement communiste exproprie l’île aux franciscains."
+   ],
+   [
+    "2003",
+    "L’île et le monastère reviennent à l’ordre franciscain."
+   ]
+  ]
+ },
+ "refus": []
+}

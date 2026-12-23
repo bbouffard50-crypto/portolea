@@ -1,0 +1,59 @@
+{
+ "empreinte": "873e92cfbb15dd49768c2cfbe07cb3d4516d4347",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Luka Tijašćica",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie du Nord"
+  ],
+  "repere": "43.718, 15.770",
+  "texte_publie": "Un mouillage de la Dalmatie du Nord, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage sur bouée ou à l’ancre (Type d’installation)",
+    "Ancre ; Bouée (Type de mouillage)",
+    "18 à 20 bouées, concession payante (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Une dizaine de bateaux (Capacité)",
+    "sable (Nature du fond)",
+    "2–10 (Profondeur (m, ex. 3–8))",
+    "S ; SE (Houle venant de)",
+    "Vents forts du sud (jugo) : mouillage déconseillé (Saison défavorable)",
+    "Autorisé (Statut réglementaire)",
+    "Ancrage permis  ;  bouées en concession payante (tarif à confirmer) (Détail du statut (texte court))",
+    "3 (Prix par nuit (nombre ; 0 = gratuit))",
+    "€ (Devise)",
+    "Par mètre de bateau et par nuit (avis 2025), à confirmer (Détail du prix)",
+    "Chargée en pleine saison estivale (vacances) (Période chargée)",
+    "Fréquenté (Affluence)",
+    "Aucun incident connu (Sûreté)",
+    "Ponctuelles, selon le vent ou la saison (Nuisances)",
+    "Sur place (Restaurant)",
+    "À proximité (1 à 3 km) (Supermarché ou épicerie)"
+   ]
+  },
+  "voisins": [
+   "ACI marina Vodice (2.4 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Luka Tijašćica est la plus grande baie de Tijat, une île inhabitée de la Dalmatie du Nord, en Croatie. Tijat se trouve au sud-ouest de Vodice et à l'ouest de Prvić. La baie s'ouvre au sud-est de l'île, et l'ACI marina Vodice est à 2.4 M.",
+   "Elle est bien abritée de la plupart des vents, mais elle reste ouverte à la houle de S et de SE. Par jugo fort, la mer y lève et il vaut mieux ne pas y rester. On y trouve 2 à 10 m d'eau sur un fond de sable, où l'ancre croche bien. La concession gère 18 à 20 bouées payantes, et on compte environ 3 € par mètre de bateau et par nuit. L'ancrage est permis si l'on ne gêne pas les bateaux sur bouée. Par mouillage forain, la baie reçoit une dizaine de bateaux. Elle est fréquentée et se remplit en pleine saison d'été.",
+   "Un restaurant est installé au fond de la baie. Pour les courses, une épicerie se trouve à 1 à 3 km, sur Prvić. Les nuisances sont ponctuelles et dépendent du vent ou de la saison."
+  ],
+  "histoire": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Tijat",
+   "https://enavtika.si/en/sidrisce-tijascica--tijat"
+  ],
+  "remarque": "La date de 2025 n'apparaît pas dans le texte, et le tarif reste à confirmer. Aucun fait historique établi n'a été trouvé. CruisersWiki a refusé l'accès (403).",
+  "_tours": 6,
+  "_cout_usd": 0.1144421,
+  "_faux": []
+ },
+ "verifie": true
+}

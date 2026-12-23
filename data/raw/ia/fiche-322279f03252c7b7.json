@@ -1,0 +1,66 @@
+{
+ "empreinte": "eecd8fca95ab8c73d8a99dc95311a30ba9ff5e9a",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Stupica Vela",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie du Nord",
+   "Žirje"
+  ],
+  "repere": "43.634, 15.691",
+  "texte_publie": "Un mouillage de Žirje, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage sur bouée ou à l’ancre (Type d’installation)",
+    "Ancre ; Bouée (Type de mouillage)",
+    "Grand plan d’eau (Capacité)",
+    "sable ; galets ; herbier ; roche (Nature du fond)",
+    "3–8 (Profondeur (m, ex. 3–8))",
+    "N ; NE ; E ; S ; SO ; O ; NO (Secteurs abrités du vent)",
+    "SE (Houle venant de)",
+    "Autorisé (Statut réglementaire)",
+    "Concession : bouées payantes. Baie ouest (plage clôturée) hors concession. (Détail du statut (texte court))",
+    "30 (Prix par nuit (nombre ; 0 = gratuit))",
+    "€ (Devise)",
+    "30 € pour 10–11 m (2023)  ;  35 € pour 13 m (2024). Tarif selon la longueur. (Détail du prix)",
+    "marchés et gastronomie (Activités)",
+    "Plan d’eau calme (Houle et roulis)",
+    "Facile de jour (Approche)",
+    "Sur place (Restaurant)",
+    "Absent (Gazole)",
+    "Absent (Essence)"
+   ]
+  },
+  "voisins": []
+ },
+ "reponse": {
+  "description": [
+   "Stupica Vela est une grande baie ouverte au sud, à l'extrémité sud de Žirje, île de l'archipel de Šibenik en Dalmatie du Nord. Elle est bien abritée de tous les vents sauf du sud-est, d'où vient la houle. Par temps calme, le plan d'eau reste tranquille, et son bras ouest est le plus protégé.",
+   "L'approche est facile de jour. À l'entrée, côté est, un banc de sable remonte de 3 m à 0 m. On jette l'ancre par 3 à 8 m sur un fond de sable, de galets, d'herbier et de roche, ou on prend une bouée payante de la concession. Le prix dépend de la longueur : 30 € pour 10–11 m en 2023, 35 € pour 13 m en 2024. La baie ouest et sa plage clôturée sont hors concession. Pas de gazole ni d'essence sur place.",
+   "Un restaurant tient le fond de la baie et livre aux bateaux le matin et le soir. Au-dessus de la baie se dressent les ruines de Gradina, un fort byzantin."
+  ],
+  "histoire": [
+   [
+    "VIe siècle",
+    "Les Byzantins occupent le fort de Gradina au-dessus de la baie, surtout à l'époque de la reconquête de Justinien."
+   ],
+   [
+    "2004",
+    "Une campagne de fouilles et de consolidation est menée sur le site du fort de Gradina."
+   ]
+  ],
+  "sources": [
+   "https://enavtika.si/en/sidrisce-stupica-vela-zirje",
+   "https://www.sea-seek.com/en/Uvala-Stupica-Vela-Zirje",
+   "https://hrcak.srce.hr/en/clanak/377834"
+  ],
+  "_tours": 8,
+  "_cout_usd": 0.1683269,
+  "_faux": []
+ },
+ "verifie": true
+}

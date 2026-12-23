@@ -1,0 +1,183 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Luka Rukavac",
+ "nom": "Luka Rukavac",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Luka Rukavac est la baie d’un ancien village de pêcheurs de la côte sud-est de Vis, en Croatie, devenu un lieu de vacances. L’îlot de Ravnik, connu pour sa Grotte verte, se trouve à 0,4 mille au large, et Budikovac à 1,3 mille.",
+   "La baie, abritée des vents de nord et d’ouest, reçoit une dizaine de bateaux. On mouille à l’ancre dans sa partie ouest, par 2 à 12 m, sur un fond de sable et de roche. On peut aussi prendre l’une des 5 bouées, gratuites pour les clients des restaurants, ou se mettre au môle. En haute saison, les bateaux d’excursion occupent presque tout le môle.",
+   "À terre, une petite plage, des restaurants et un bar animent le soir. Il n’y a ni gazole ni essence. Des bateaux-taxis partent du village vers Ravnik et Budikovac."
+  ],
+  "histoire": [
+   [
+    "fin du XIXe siècle",
+    "Une conserverie, annexe de la conserverie Mardešić de Komiža, est construite à Rukavac ; il en reste des ruines."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "L'îlot de Ravnik, connu pour sa Grotte verte, se trouve à 0,4 mille au large de Luka Rukavac.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'îlot de Budikovac se trouve à 1,3 mille au large de Luka Rukavac.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie de Luka Rukavac est abritée des vents de nord et d'ouest.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie de Luka Rukavac reçoit une dizaine de bateaux.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Luka Rukavac, on mouille à l'ancre dans la partie ouest de la baie, par 2 à 12 m de profondeur.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le fond de mouillage dans la partie ouest de la baie de Luka Rukavac est de sable et de roche.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie de Luka Rukavac compte 5 bouées de mouillage.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les bouées de Luka Rukavac sont gratuites pour les clients des restaurants.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Luka Rukavac, on peut aussi s'amarrer au môle.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En haute saison, les bateaux d'excursion occupent presque tout le môle de Luka Rukavac.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il n'y a ni gazole ni essence à Luka Rukavac.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Des bateaux-taxis partent du village de Rukavac vers Ravnik et Budikovac.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À la fin du XIXe siècle, une conserverie, annexe de la conserverie Mardešić de Komiža, est construite à Rukavac.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "Il reste aujourd'hui des ruines de la conserverie construite à Rukavac à la fin du XIXe siècle.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/luka-rukavac-vis"
+  },
+  {
+   "n": 3,
+   "statut": "introuvable",
+   "correction": "Aucune source ne donne de capacité d'une dizaine de bateaux ; eNavtika indique 2 places à quai et 5 bouées.",
+   "url": ""
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "Mouillage à l'ouest confirmé par eNavtika (2 à 5 m) ; Boatview situe les fonds de 8 à 12 m dans l'angle sud, devant la presqu'île.",
+   "url": "https://enavtika.si/en/luka-rukavac-vis"
+  },
+  {
+   "n": 5,
+   "statut": "introuvable",
+   "correction": "Aucune source fiable ne précise la nature du fond (sable et roche).",
+   "url": ""
+  },
+  {
+   "n": 6,
+   "statut": "confirme",
+   "correction": "eNavtika et mySea donnent 5 bouées dans la partie est (Konoba Dalmatino) ; Navily en compte 8 de plus devant le Diamond Beach, le total peut donc être plus élevé.",
+   "url": "https://enavtika.si/en/luka-rukavac-vis"
+  },
+  {
+   "n": 7,
+   "statut": "introuvable",
+   "correction": "Les sources se contredisent : Boatview dit les bouées gratuites pour les clients des restaurants, mySea dit qu'elles se paient à Gradina Vis ; aucune source officielle ou datée.",
+   "url": "https://www.boatview.io/en/poi/11244/luka-rukavac-vis"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/luka-rukavac-vis"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.boatview.io/en/poi/11244/luka-rukavac-vis"
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.boatview.io/en/poi/11244/luka-rukavac-vis"
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "Le Géoparc dit que Rukavac est le port le plus utilisé pour aller sur les deux îlots, sans parler précisément de bateaux-taxis.",
+   "url": "https://www.geopark-vis.com/eng/geostaza-vis-rukavac"
+  },
+  {
+   "n": 12,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.geopark-vis.com/eng/geostaza-vis-rukavac"
+  },
+  {
+   "n": 13,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.geopark-vis.com/eng/geostaza-vis-rukavac"
+  }
+ ],
+ "autres": 4,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « La baie de Luka Rukavac reçoit une dizaine de bateaux. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Le fond de mouillage dans la partie ouest de la baie de Luka Rukavac est de sable et de roche. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Les bouées de Luka Rukavac sont gratuites pour les clients des restaurants. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Luka Rukavac est la baie d’un ancien village de pêcheurs de la côte sud-est de Vis, en Croatie, devenu un lieu de vacances. L’îlot de Ravnik, connu pour sa Grotte verte, se trouve à 0,4 mille au large, et Budikovac à 1,3 mille.",
+   "La baie est abritée des vents de nord et d’ouest. On mouille à l’ancre dans sa partie ouest, par 2 à 12 m. On peut aussi prendre l’une des 5 bouées ou se mettre au môle. En haute saison, les bateaux d’excursion occupent presque tout le môle.",
+   "À terre, une petite plage, des restaurants et un bar animent le soir. Il n’y a ni gazole ni essence. Des bateaux-taxis partent du village vers Ravnik et Budikovac."
+  ],
+  "histoire": [
+   [
+    "fin du XIXe siècle",
+    "Une conserverie, annexe de la conserverie Mardešić de Komiža, est construite à Rukavac ; il en reste des ruines."
+   ]
+  ]
+ },
+ "refus": []
+}
