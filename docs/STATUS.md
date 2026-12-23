@@ -1,4 +1,8 @@
 # État du projet
+- 23/12 Mise en production du lot « retours Facebook » sur le « Oui, prod » du fondateur : lot composé sur le tag prod (6ac1130, sans bourse ni D131/D139),
+  fusionné dans main ; recette lecture seule verte sur le contenu (docs/recettes/2026-12-23-40e819d.md). Promotion 51409541537 ROUGE : les 4 tests
+  photo du lot de main (auteurs « Wikipedia », lien CC0, couvertures d'itinéraire retirées) tombent au build prod qui superpose photos-escales.json de main ;
+  à lever avant toute promotion. Linton Bay et Portobelo hors prod (D130). Admin : description automatique vide sur 5 escales D138 sans D131, corrigée.
 - 23/12 D139 cinéma 3D monde (validé par le fondateur « Oui, en prod ») : relief par bassin (relief-*-<bassin>.pmtiles publiés sur portolea-binaires), végétation par altitude, lumières à terre la nuit + reflet du feu de mouillage, aube ≠ soir, zoom 11 au mouillage ; 3D partout où le relief du bassin est publié (data-relief-bassins). Détail : docs/CINEMA-3D.md.
 - 23/12 D138 (sur `deployer-dev`, rien en prod) : les pages des Caraïbes qui partageaient une ligne de guide ne portent plus que leurs phrases (étiquettes « Grand Anse : … » lues par code) ; les phrases sans escale restent un texte de secteur, intertitre « Le secteur » pour les 493 pages sans phrase propre.
   320 pages changent (80 lignes), 233 blocs réécrits D036 (0 refus au contrôle), 266 blocs traduits EN/DE/ES/PL (Haiku, 0 refus, 1 074 blocs d'autres lots restent en attente) ; 83 textes étoffés D131 devenus caducs sur ces pages (à refaire par `rediger_fiches.py`, hors lot). Pages à relire : Grand Anse Bay, Morne Rouge Bay, True Blue Bay, Negril, Crocus Bay, Cockleshell Bay, Road Harbour, Santa Bárbara de Samaná.
