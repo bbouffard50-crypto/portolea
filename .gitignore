@@ -12,7 +12,7 @@ data/raw/videos/
 site/assets/carte/*.pmtiles
 !site/assets/carte/carriacou.pmtiles
 site/contenu/photos/*.webp
-data/review/photos-revue.html
+data/review/photos-revue*.html
 data/review/videos-revue.html
 data/meteo/
 
@@ -44,3 +44,4 @@ data/raw/avis/
 
 # pages traduites gardées d’une construction à l’autre (site/i18n.py, D105)
 /.cache/
+data/review/photos-preselection.json

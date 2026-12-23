@@ -6,8 +6,11 @@ Usage : python3 etl/revue_photos.py page             écrit data/review/photos-r
                                                      site/contenu/photos-escales.json ; lancer ensuite etl/photos.py
         python3 etl/revue_photos.py valider photos-validation*.json  même chose depuis le(s) fichier(s) que la page télécharge
                                                      (cases décochées = écartées ; le fondateur préfère les cases aux numéros)
-Seules les escales qui n'ont pas encore de photos validées sont proposées : une validation passée n'est jamais
-rejouée. Les numéros suivent l'ordre des fiches puis des photos : ils ne changent pas tant que ces fichiers ne changent pas.
+Seules les escales qui n'ont pas encore de photos validées sont proposées, et jamais une photo déjà écartée par le
+fondateur (data/review/photos-ecartees.json, remplie par valider) ; avec un fichier de validation, seuls les numéros qu'il
+contient sont jugés, les autres restent à valider. Si data/review/photos-preselection.json existe ({clé: [adresses]}),
+la page ne propose que ces photos (présélection visuelle, D009 : le fondateur tranche toujours).
+Les numéros suivent l'ordre des fiches puis des photos : ils ne changent pas tant que ces fichiers ne changent pas.
 """
 import base64
 import html
@@ -24,17 +27,25 @@ RACINE = Path(__file__).resolve().parent.parent
 CANDIDATS = RACINE / "data/review/photos-candidats.json"
 PAGE = RACINE / "data/review/photos-revue.html"
 VALIDEES = RACINE / "site/contenu/photos-escales.json"
+ECARTEES = RACINE / "data/review/photos-ecartees.json"
+PRESELECTION = RACINE / "data/review/photos-preselection.json"
+
+
+def lire(chemin, defaut):
+    return json.loads(chemin.read_text(encoding="utf-8")) if chemin.exists() else defaut
 
 
 def numerotees():
     """[(numéro, clé du lieu, escale, photo)] dans l'ordre des fiches."""
     tout = json.loads(CANDIDATS.read_text(encoding="utf-8"))
-    deja = json.loads(VALIDEES.read_text(encoding="utf-8")) if VALIDEES.exists() else {}
+    deja, ecartees, preselection = lire(VALIDEES, {}), set(lire(ECARTEES, [])), lire(PRESELECTION, None)
     res = []
     for cle, escale in sorted(tout.items(), key=lambda x: x[1]["fiche"]):
-        if cle in deja:
+        if cle in deja or (preselection is not None and cle not in preselection):
             continue
         for photo in escale["photos"]:
+            if photo["fichier"] in ecartees or (preselection is not None and photo["fichier"] not in preselection[cle]):
+                continue
             res.append((len(res) + 1, cle, escale, photo))
     return res
 
@@ -83,25 +94,34 @@ def page():
     print(f"{total} photos en {len(pages)} page(s)")
 
 
-def valider(ecartees):
-    res = json.loads(VALIDEES.read_text(encoding="utf-8")) if VALIDEES.exists() else {}
+def valider(non, jugees=None):
+    """Ajoute aux validées toutes les candidates numérotées sauf `non` (mémorisées comme écartées) ; si `jugees` est donné,
+    seuls ces numéros sont traités, les autres restent à valider."""
+    res, ecartees = lire(VALIDEES, {}), lire(ECARTEES, [])
     for numero, cle, escale, photo in numerotees():
-        if numero in ecartees:
+        if jugees is not None and numero not in jugees:
+            continue
+        if numero in non:
+            ecartees.append(photo["fichier"])
             continue
         res.setdefault(cle, []).append({
             "id": photo["id"], "alt": f"{escale['nom']} : {photo['titre']}", "auteur": photo["auteur"],
             "licence": photo["licence"], "licence_url": photo["licence_url"], "page": photo["page"],
             "fichier": photo["fichier"]})
     VALIDEES.write_text(json.dumps(res, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-    print(f"{sum(len(v) for v in res.values())} photos validées pour {len(res)} escales")
+    ECARTEES.write_text(json.dumps(sorted(set(ecartees)), ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+    print(f"{sum(len(v) for v in res.values())} photos validées pour {len(res)} escales, {len(set(ecartees))} écartées mémorisées")
 
 
 def ecartees(args):
-    """Numéros à écarter : donnés sur la ligne de commande, ou les cases décochées du fichier téléchargé par la page."""
+    """(numéros à écarter, numéros jugés ou None) : donnés sur la ligne de commande (tout est jugé), ou lus dans les
+    fichiers téléchargés par la page (cases décochées = écartées, seules les pages reçues sont jugées)."""
     if args and all(a.endswith(".json") for a in args):  # un fichier par page de la revue
-        return {int(n) for a in args for n in json.loads(Path(a).read_text(encoding="utf-8"))["non"]}
-    return {int(n) for n in args}
+        choix = [json.loads(Path(a).read_text(encoding="utf-8")) for a in args]
+        non = {int(n) for c in choix for n in c["non"]}
+        return non, non | {int(n) for c in choix for n in c["oui"]}
+    return {int(n) for n in args}, None
 
 
 if __name__ == "__main__":
-    page() if sys.argv[1] == "page" else valider(ecartees(sys.argv[2:]))
+    page() if sys.argv[1] == "page" else valider(*ecartees(sys.argv[2:]))

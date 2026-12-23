@@ -12,6 +12,7 @@ Il faut Pillow (pip install Pillow).
 import json
 import re
 import subprocess
+import time
 from pathlib import Path
 
 from PIL import Image
@@ -22,7 +23,7 @@ SORTIE = RACINE / "site/contenu/photos"
 CACHE = RACINE / "data/raw/photos"
 LARGEURS = (480, 960)
 LICENCES = re.compile(r"(CC0 1\.0|domaine public|CC BY(-SA)? \d\.\d)")
-USER_AGENT = "portolea-etl/0.1"
+USER_AGENT = "portolea-etl/0.1 (https://portolea.com; code@portolea.com)"  # contact : Wikimedia bride les clients anonymes
 
 
 def photos_declarees():
@@ -49,7 +50,16 @@ def preparer(photo, index):
     original = CACHE / f'{photo["id"]}.jpg'
     if not original.exists():
         CACHE.mkdir(parents=True, exist_ok=True)
-        subprocess.run(["curl", "-sS", "--fail", "-A", USER_AGENT, "-o", str(original), photo["fichier"]], check=True)
+        for attente in (5, 20, 60, None):  # upload.wikimedia.org coupe parfois la connexion : on réessaie
+            try:
+                subprocess.run(["curl", "-sS", "--fail", "-m", "120", "-A", USER_AGENT, "-o", str(original), photo["fichier"]], check=True)
+                time.sleep(1)  # un téléchargement par seconde, sinon 429
+                break
+            except subprocess.CalledProcessError:
+                original.unlink(missing_ok=True)
+                if attente is None:
+                    raise
+                time.sleep(attente)
     image = Image.open(original).convert("RGB")
     SORTIE.mkdir(parents=True, exist_ok=True)
     for largeur, sortie in zip(LARGEURS, sorties):

@@ -1,4 +1,32 @@
 {
+ "albanie-grama-bay-2": {
+  "hauteur": 636,
+  "largeur": 960
+ },
+ "albanie-himare-port-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "albanie-ksamil-1": {
+  "hauteur": 717,
+  "largeur": 960
+ },
+ "albanie-porti-i-sarandes-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "albanie-porto-palermo-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "albanie-shengjin-port-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "albanie-shengjin-port-2": {
+  "hauteur": 636,
+  "largeur": 960
+ },
  "anguilla-blowing-point-1": {
   "hauteur": 1280,
   "largeur": 960
@@ -9,6 +37,22 @@
  },
  "anguilla-blowing-point-3": {
   "hauteur": 717,
+  "largeur": 960
+ },
+ "anguilla-rendezvous-bay-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "anguilla-sandy-island-mouillage-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "anguilla-shoal-bay-east-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "anguilla-shoal-bay-east-3": {
+  "hauteur": 1280,
   "largeur": 960
  },
  "anse-mabouyas-nffd8e1": {
@@ -25,6 +69,18 @@
  },
  "antigua-et-barbuda-antigua-antigua-yacht-club-marina-3": {
   "hauteur": 540,
+  "largeur": 960
+ },
+ "antigua-et-barbuda-antigua-carlisle-bay-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "antigua-et-barbuda-antigua-dickenson-bay-3": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "antigua-et-barbuda-antigua-english-harbour-3": {
+  "hauteur": 720,
   "largeur": 960
  },
  "antigua-et-barbuda-antigua-falmouth-harbour-marina-1": {
@@ -75,6 +131,14 @@
   "hauteur": 720,
   "largeur": 960
  },
+ "antigua-et-barbuda-barbuda-low-bay-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "antigua-et-barbuda-long-island-jumby-bay-2": {
+  "hauteur": 641,
+  "largeur": 960
+ },
  "aruba-oranjestad-harbour-1": {
   "hauteur": 720,
   "largeur": 960
@@ -123,6 +187,10 @@
   "hauteur": 640,
   "largeur": 960
  },
+ "australie-nouvelle-galles-du-sud-ivory-waterside-marina-3": {
+  "hauteur": 640,
+  "largeur": 960
+ },
  "australie-nouvelle-galles-du-sud-pittwater-1": {
   "hauteur": 720,
   "largeur": 960
@@ -135,12 +203,36 @@
   "hauteur": 720,
   "largeur": 960
  },
+ "australie-queensland-horizon-shores-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "australie-queensland-manly-boat-harbour-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "australie-queensland-manly-boat-harbour-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "australie-queensland-scarborough-marina-2": {
+  "hauteur": 397,
+  "largeur": 960
+ },
  "australie-territoire-du-nord-cullen-bay-3": {
   "hauteur": 640,
   "largeur": 960
  },
  "australie-territoire-du-nord-darwin-1": {
   "hauteur": 720,
+  "largeur": 960
+ },
+ "bahamas-allans-cay-mouillage-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "bahamas-cat-island-fernandez-bay-2": {
+  "hauteur": 1192,
   "largeur": 960
  },
  "bahamas-chub-cay-chub-cay-marina-1": {
@@ -153,6 +245,10 @@
  },
  "bahamas-chub-cay-chub-cay-marina-3": {
   "hauteur": 638,
+  "largeur": 960
+ },
+ "bahamas-grand-bahama-bell-channel-club-marina-3": {
+  "hauteur": 720,
   "largeur": 960
  },
  "bahamas-grand-bahama-freeport-harbour-1": {
@@ -221,6 +317,14 @@
  },
  "bahamas-great-harbour-cay-great-harbour-cay-marina-3": {
   "hauteur": 579,
+  "largeur": 960
+ },
+ "bahamas-green-turtle-cay-green-turtle-club-marina-2": {
+  "hauteur": 628,
+  "largeur": 960
+ },
+ "bahamas-green-turtle-cay-green-turtle-club-marina-3": {
+  "hauteur": 630,
   "largeur": 960
  },
  "bahamas-harbour-island-romora-bay-marina-1": {
@@ -403,6 +507,158 @@
   "hauteur": 720,
   "largeur": 960
  },
+ "chypre-agios-georgios-pegeias-fishing-shelter-2": {
+  "hauteur": 593,
+  "largeur": 960
+ },
+ "chypre-blue-lagoon-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "chypre-blue-lagoon-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "chypre-bogaz-fishing-harbour-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "chypre-coral-bay-1": {
+  "hauteur": 639,
+  "largeur": 960
+ },
+ "chypre-governors-beach-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "chypre-kato-pyrgos-fishing-shelter-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "chypre-kato-pyrgos-fishing-shelter-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "chypre-konnos-bay-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "chypre-larnaca-marina-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "chypre-latchi-harbour-3": {
+  "hauteur": 639,
+  "largeur": 960
+ },
+ "chypre-limassol-marina-2": {
+  "hauteur": 717,
+  "largeur": 960
+ },
+ "chypre-limassol-marina-3": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "chypre-petra-tou-romiou-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "chypre-petra-tou-romiou-3": {
+  "hauteur": 635,
+  "largeur": 960
+ },
+ "chypre-pomos-fishing-shelter-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "chypre-pomos-fishing-shelter-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "chypre-xylofagou-fishing-shelter-3": {
+  "hauteur": 638,
+  "largeur": 960
+ },
+ "croatie-dalmatie-centrale-aci-marina-trogir-3": {
+  "hauteur": 296,
+  "largeur": 960
+ },
+ "croatie-dalmatie-du-nord-aci-marina-piskera-3": {
+  "hauteur": 638,
+  "largeur": 960
+ },
+ "croatie-dalmatie-du-nord-aci-marina-skradin-1": {
+  "hauteur": 631,
+  "largeur": 960
+ },
+ "croatie-dalmatie-du-nord-marina-frapa-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "croatie-dalmatie-du-nord-marina-frapa-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "croatie-dalmatie-du-nord-marina-zadar-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "croatie-dalmatie-du-nord-marina-zadar-3": {
+  "hauteur": 719,
+  "largeur": 960
+ },
+ "croatie-istrie-aci-marina-pula-1": {
+  "hauteur": 929,
+  "largeur": 960
+ },
+ "croatie-istrie-aci-marina-pula-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "croatie-istrie-aci-marina-umag-1": {
+  "hauteur": 622,
+  "largeur": 960
+ },
+ "croatie-istrie-aci-marina-umag-2": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "croatie-istrie-marina-vrsar-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "croatie-istrie-marina-vrsar-2": {
+  "hauteur": 645,
+  "largeur": 960
+ },
+ "croatie-istrie-rovinj-juzna-luka-1": {
+  "hauteur": 699,
+  "largeur": 960
+ },
+ "croatie-istrie-rovinj-juzna-luka-2": {
+  "hauteur": 637,
+  "largeur": 960
+ },
+ "croatie-kvarner-aci-marina-cres-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "croatie-kvarner-aci-marina-rijeka-u-izgradnji-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "croatie-kvarner-aci-marina-supetarska-draga-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "cuba-bahia-de-cienfuegos-1": {
+  "hauteur": 540,
+  "largeur": 960
+ },
+ "cuba-bahia-de-guantanamo-2": {
+  "hauteur": 640,
+  "largeur": 960
+ },
  "cuba-cayo-largo-marina-cayo-largo-1": {
   "hauteur": 640,
   "largeur": 960
@@ -421,6 +677,14 @@
  },
  "cuba-marina-cienfuegos-2": {
   "hauteur": 640,
+  "largeur": 960
+ },
+ "cuba-marina-darsena-varadero-1": {
+  "hauteur": 1544,
+  "largeur": 960
+ },
+ "cuba-marina-darsena-varadero-2": {
+  "hauteur": 631,
   "largeur": 960
  },
  "cuba-marina-gaviota-varadero-1": {
@@ -491,6 +755,10 @@
   "hauteur": 612,
   "largeur": 960
  },
+ "curacao-santa-barbara-marina-3": {
+  "hauteur": 719,
+  "largeur": 960
+ },
  "curacao-schottegat-1": {
   "hauteur": 540,
   "largeur": 960
@@ -515,6 +783,10 @@
   "hauteur": 720,
   "largeur": 960
  },
+ "dominique-roseau-2": {
+  "hauteur": 639,
+  "largeur": 960
+ },
  "espagne-andalousie-almerimar-2": {
   "hauteur": 723,
   "largeur": 960
@@ -523,12 +795,68 @@
   "hauteur": 720,
   "largeur": 960
  },
+ "espagne-andalousie-marina-isla-canela-2": {
+  "hauteur": 713,
+  "largeur": 960
+ },
+ "espagne-andalousie-marina-isla-canela-3": {
+  "hauteur": 704,
+  "largeur": 960
+ },
+ "espagne-andalousie-puerto-deportivo-san-jose-2": {
+  "hauteur": 690,
+  "largeur": 960
+ },
+ "espagne-andalousie-puerto-deportivo-san-jose-3": {
+  "hauteur": 541,
+  "largeur": 960
+ },
  "espagne-cabrera-mouillage-2": {
   "hauteur": 717,
   "largeur": 960
  },
  "espagne-cabrera-mouillage-3": {
   "hauteur": 960,
+  "largeur": 960
+ },
+ "espagne-cantabrie-puerto-deportivo-de-san-vicente-de-la-barquera-2": {
+  "hauteur": 383,
+  "largeur": 960
+ },
+ "espagne-catalogne-port-de-badalona-1": {
+  "hauteur": 641,
+  "largeur": 960
+ },
+ "espagne-catalogne-port-de-badalona-2": {
+  "hauteur": 641,
+  "largeur": 960
+ },
+ "espagne-catalogne-port-de-badalona-3": {
+  "hauteur": 641,
+  "largeur": 960
+ },
+ "espagne-catalogne-port-de-la-ginesta-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "espagne-catalogne-port-de-la-ginesta-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "espagne-catalogne-port-de-sant-feliu-de-guixols-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "espagne-catalogne-port-olimpic-3": {
+  "hauteur": 641,
+  "largeur": 960
+ },
+ "espagne-communaute-valencienne-port-saplaya-1": {
+  "hauteur": 1179,
+  "largeur": 960
+ },
+ "espagne-communaute-valencienne-port-saplaya-3": {
+  "hauteur": 720,
   "largeur": 960
  },
  "espagne-communaute-valencienne-valence-1": {
@@ -543,8 +871,132 @@
   "hauteur": 720,
   "largeur": 960
  },
+ "espagne-galice-porto-da-guarda-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "espagne-galice-porto-de-malpica-de-bergantinos-1": {
+  "hauteur": 726,
+  "largeur": 960
+ },
+ "espagne-galice-porto-deportivo-da-pobra-do-caraminal-3": {
+  "hauteur": 1141,
+  "largeur": 960
+ },
+ "espagne-galice-porto-deportivo-de-ares-2": {
+  "hauteur": 641,
+  "largeur": 960
+ },
+ "espagne-galice-porto-deportivo-de-combarro-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "espagne-galice-porto-deportivo-de-pontevedra-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "espagne-galice-porto-deportivo-de-viveiro-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "espagne-galice-porto-deportivo-de-viveiro-2": {
+  "hauteur": 1280,
+  "largeur": 960
+ },
+ "espagne-galice-porto-deportivo-de-viveiro-3": {
+  "hauteur": 621,
+  "largeur": 960
+ },
+ "espagne-galice-porto-do-porto-do-son-2": {
+  "hauteur": 224,
+  "largeur": 960
+ },
+ "espagne-galice-porto-do-porto-do-son-3": {
+  "hauteur": 640,
+  "largeur": 960
+ },
  "espagne-galice-sanxenxo-3": {
   "hauteur": 640,
+  "largeur": 960
+ },
+ "espagne-iles-baleares-alcudiamar-1": {
+  "hauteur": 414,
+  "largeur": 960
+ },
+ "espagne-iles-baleares-alcudiamar-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "espagne-iles-baleares-club-nautic-de-cala-rajada-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "espagne-iles-baleares-club-nautic-de-cala-rajada-2": {
+  "hauteur": 719,
+  "largeur": 960
+ },
+ "espagne-iles-baleares-club-nautic-de-porto-cristo-2": {
+  "hauteur": 721,
+  "largeur": 960
+ },
+ "espagne-iles-baleares-club-nautic-de-porto-cristo-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "espagne-iles-baleares-club-nautic-sa-rapita-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "espagne-iles-baleares-marina-de-cala-d-or-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "espagne-iles-baleares-marina-de-cala-d-or-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "espagne-iles-baleares-marina-de-cala-d-or-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "espagne-iles-baleares-marina-de-menorca-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "espagne-iles-baleares-port-adriano-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "espagne-iles-baleares-port-esportiu-de-ca-n-picafort-3": {
+  "hauteur": 641,
+  "largeur": 960
+ },
+ "espagne-iles-baleares-puerto-portals-2": {
+  "hauteur": 717,
+  "largeur": 960
+ },
+ "espagne-iles-canaries-club-nautico-puertito-de-guimar-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "espagne-iles-canaries-marina-san-miguel-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "espagne-iles-canaries-puerto-de-garachico-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "espagne-iles-canaries-puerto-de-los-cristianos-2": {
+  "hauteur": 355,
+  "largeur": 960
+ },
+ "espagne-iles-canaries-puerto-de-mogan-3": {
+  "hauteur": 591,
+  "largeur": 960
+ },
+ "espagne-iles-canaries-puerto-de-san-marcos-1": {
+  "hauteur": 720,
   "largeur": 960
  },
  "espagne-iles-cies-cies-rodas-1": {
@@ -567,8 +1019,32 @@
   "hauteur": 633,
   "largeur": 960
  },
+ "espagne-pays-basque-kirol-portua-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "espagne-pays-basque-kirol-portua-2": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "espagne-pays-basque-kirol-portua-3": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "espagne-pays-basque-zumaiako-kirol-portua-2": {
+  "hauteur": 599,
+  "largeur": 960
+ },
  "espagne-region-de-murcie-cartagena-1": {
   "hauteur": 643,
+  "largeur": 960
+ },
+ "etats-unis-bahia-honda-key-bahia-honda-marina-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "etats-unis-bahia-honda-key-newfound-harbor-1": {
+  "hauteur": 640,
   "largeur": 960
  },
  "etats-unis-boca-chita-key-boca-chita-harbor-1": {
@@ -643,6 +1119,10 @@
   "hauteur": 720,
   "largeur": 960
  },
+ "etats-unis-hawai-maalaea-harbor-2": {
+  "hauteur": 555,
+  "largeur": 960
+ },
  "etats-unis-kauai-hanalei-bay-1": {
   "hauteur": 211,
   "largeur": 960
@@ -668,6 +1148,10 @@
   "largeur": 960
  },
  "etats-unis-key-biscayne-no-name-harbor-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "etats-unis-key-west-key-west-bight-1": {
   "hauteur": 720,
   "largeur": 960
  },
@@ -699,6 +1183,10 @@
   "hauteur": 641,
   "largeur": 960
  },
+ "etats-unis-watson-island-hollywood-city-marina-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
  "etats-unis-watson-island-island-gardens-deep-harbour-1": {
   "hauteur": 640,
   "largeur": 960
@@ -715,12 +1203,60 @@
   "hauteur": 720,
   "largeur": 960
  },
+ "france-archipel-des-glenan-glenan-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "france-archipel-des-glenan-penfret-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "france-belle-ile-en-mer-le-palais-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "france-belle-ile-en-mer-port-andro-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
  "france-belle-ile-en-mer-sauzon-1": {
   "hauteur": 720,
   "largeur": 960
  },
+ "france-belle-ile-en-mer-ster-wenn-2": {
+  "hauteur": 640,
+  "largeur": 960
+ },
  "france-bretagne-aber-wrac-h-1": {
   "hauteur": 350,
+  "largeur": 960
+ },
+ "france-bretagne-argenton-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "france-bretagne-arzal-camoel-3": {
+  "hauteur": 540,
+  "largeur": 960
+ },
+ "france-bretagne-audierne-2": {
+  "hauteur": 600,
+  "largeur": 960
+ },
+ "france-bretagne-belon-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "france-bretagne-binic-3": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "france-bretagne-bugeles-1": {
+  "hauteur": 1280,
+  "largeur": 960
+ },
+ "france-bretagne-cancale-1": {
+  "hauteur": 641,
   "largeur": 960
  },
  "france-bretagne-concarneau-1": {
@@ -731,6 +1267,98 @@
   "hauteur": 218,
   "largeur": 960
  },
+ "france-bretagne-dahouet-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "france-bretagne-doelan-2": {
+  "hauteur": 680,
+  "largeur": 960
+ },
+ "france-bretagne-erquy-3": {
+  "hauteur": 279,
+  "largeur": 960
+ },
+ "france-bretagne-ile-milliau-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "france-bretagne-la-roche-bernard-2": {
+  "hauteur": 405,
+  "largeur": 960
+ },
+ "france-bretagne-la-trinite-sur-mer-1": {
+  "hauteur": 638,
+  "largeur": 960
+ },
+ "france-bretagne-landerneau-2": {
+  "hauteur": 1280,
+  "largeur": 960
+ },
+ "france-bretagne-lanildut-1": {
+  "hauteur": 540,
+  "largeur": 960
+ },
+ "france-bretagne-lanveoc-1": {
+  "hauteur": 540,
+  "largeur": 960
+ },
+ "france-bretagne-larmor-baden-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "france-bretagne-le-bono-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "france-bretagne-le-crouesty-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "france-bretagne-le-fret-2": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "france-bretagne-le-guilvinec-3": {
+  "hauteur": 540,
+  "largeur": 960
+ },
+ "france-bretagne-le-legue-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "france-bretagne-le-logeo-2": {
+  "hauteur": 719,
+  "largeur": 960
+ },
+ "france-bretagne-les-sept-iles-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "france-bretagne-lesconil-3": {
+  "hauteur": 337,
+  "largeur": 960
+ },
+ "france-bretagne-locmariaquer-1": {
+  "hauteur": 282,
+  "largeur": 960
+ },
+ "france-bretagne-locquirec-3": {
+  "hauteur": 477,
+  "largeur": 960
+ },
+ "france-bretagne-loctudy-3": {
+  "hauteur": 639,
+  "largeur": 960
+ },
+ "france-bretagne-lomener-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "france-bretagne-lorient-kernevel-2": {
+  "hauteur": 640,
+  "largeur": 960
+ },
  "france-bretagne-morbihan-2": {
   "hauteur": 720,
   "largeur": 960
@@ -739,7 +1367,95 @@
   "hauteur": 720,
   "largeur": 960
  },
+ "france-bretagne-morgat-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "france-bretagne-paimpol-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "france-bretagne-paluden-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "france-bretagne-penerf-2": {
+  "hauteur": 1280,
+  "largeur": 960
+ },
+ "france-bretagne-plouer-sur-rance-1": {
+  "hauteur": 264,
+  "largeur": 960
+ },
+ "france-bretagne-port-anna-2": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "france-bretagne-port-de-l-ile-de-sieck-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "france-bretagne-port-de-landrellec-3": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "france-bretagne-port-du-dourduff-1": {
+  "hauteur": 540,
+  "largeur": 960
+ },
+ "france-bretagne-port-haliguen-3": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "france-bretagne-port-rhu-2": {
+  "hauteur": 478,
+  "largeur": 960
+ },
+ "france-bretagne-portivy-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "france-bretagne-portsall-3": {
+  "hauteur": 364,
+  "largeur": 960
+ },
+ "france-bretagne-rotheneuf-1": {
+  "hauteur": 261,
+  "largeur": 960
+ },
+ "france-bretagne-saint-briac-sur-mer-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "france-bretagne-saint-cast-le-guildo-1": {
+  "hauteur": 540,
+  "largeur": 960
+ },
+ "france-bretagne-saint-goustan-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "france-bretagne-saint-guenole-1": {
+  "hauteur": 388,
+  "largeur": 960
+ },
  "france-bretagne-saint-malo-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "france-bretagne-saint-quay-portrieux-1": {
+  "hauteur": 676,
+  "largeur": 960
+ },
+ "france-bretagne-trebeurden-2": {
+  "hauteur": 628,
+  "largeur": 960
+ },
+ "france-bretagne-treguier-1": {
+  "hauteur": 565,
+  "largeur": 960
+ },
+ "france-corse-anse-de-campomoro-1": {
   "hauteur": 720,
   "largeur": 960
  },
@@ -835,6 +1551,14 @@
   "hauteur": 720,
   "largeur": 960
  },
+ "france-corse-port-de-plaisance-de-porto-vecchio-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "france-corse-port-de-plaisance-de-propriano-2": {
+  "hauteur": 638,
+  "largeur": 960
+ },
  "france-corse-port-de-solenzara-3": {
   "hauteur": 720,
   "largeur": 960
@@ -851,8 +1575,148 @@
   "hauteur": 209,
   "largeur": 960
  },
+ "france-hauts-de-france-dunkerque-bassin-de-la-marine-2": {
+  "hauteur": 717,
+  "largeur": 960
+ },
+ "france-hauts-de-france-le-crotoy-2": {
+  "hauteur": 540,
+  "largeur": 960
+ },
+ "france-hoedic-port-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "france-houat-port-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "france-houat-treac-h-er-goured-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "france-ile-aux-moines-mouillage-1": {
+  "hauteur": 639,
+  "largeur": 960
+ },
+ "france-ile-d-yeu-port-de-la-meule-1": {
+  "hauteur": 1280,
+  "largeur": 960
+ },
+ "france-ile-d-yeu-port-joinville-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
  "france-ile-de-brehat-brehat-1": {
   "hauteur": 275,
+  "largeur": 960
+ },
+ "france-ile-de-noirmoutier-port-de-l-herbaudiere-1": {
+  "hauteur": 614,
+  "largeur": 960
+ },
+ "france-ile-de-noirmoutier-port-du-morin-1": {
+  "hauteur": 648,
+  "largeur": 960
+ },
+ "france-ile-de-re-port-de-la-flotte-1": {
+  "hauteur": 1280,
+  "largeur": 960
+ },
+ "france-iles-chausey-iles-chausey-le-sound-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "france-molene-mouillage-3": {
+  "hauteur": 625,
+  "largeur": 960
+ },
+ "france-normandie-barfleur-1": {
+  "hauteur": 636,
+  "largeur": 960
+ },
+ "france-normandie-caen-bassin-saint-pierre-3": {
+  "hauteur": 375,
+  "largeur": 960
+ },
+ "france-normandie-carentan-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "france-normandie-deauville-trouville-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "france-normandie-dielette-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "france-normandie-dieppe-2": {
+  "hauteur": 540,
+  "largeur": 960
+ },
+ "france-normandie-fecamp-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "france-normandie-port-deauville-1": {
+  "hauteur": 303,
+  "largeur": 960
+ },
+ "france-normandie-port-du-cap-levy-3": {
+  "hauteur": 540,
+  "largeur": 960
+ },
+ "france-normandie-port-en-bessin-huppain-1": {
+  "hauteur": 275,
+  "largeur": 960
+ },
+ "france-normandie-saint-valery-en-caux-2": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "france-nouvelle-aquitaine-arcachon-3": {
+  "hauteur": 578,
+  "largeur": 960
+ },
+ "france-nouvelle-aquitaine-baie-de-saint-jean-de-luz-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "france-nouvelle-aquitaine-ile-aux-oiseaux-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "france-nouvelle-aquitaine-la-nivelle-port-3": {
+  "hauteur": 275,
+  "largeur": 960
+ },
+ "france-nouvelle-aquitaine-la-teste-de-buch-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "france-nouvelle-aquitaine-pauillac-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "france-nouvelle-aquitaine-port-de-mornac-sur-seudre-2": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "france-nouvelle-aquitaine-port-de-mortagne-sur-gironde-2": {
+  "hauteur": 643,
+  "largeur": 960
+ },
+ "france-nouvelle-aquitaine-port-de-plaisance-de-rochefort-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "france-nouvelle-aquitaine-port-de-royan-3": {
+  "hauteur": 248,
+  "largeur": 960
+ },
+ "france-nouvelle-aquitaine-vieux-port-de-la-rochelle-2": {
+  "hauteur": 643,
   "largeur": 960
  },
  "france-occitanie-halte-nautique-du-grau-du-roi-1": {
@@ -864,6 +1728,18 @@
   "largeur": 960
  },
  "france-occitanie-port-du-cap-d-agde-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "france-pays-de-la-loire-port-de-l-aiguillon-sur-mer-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "france-pays-de-la-loire-port-la-vie-3": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "france-pays-de-la-loire-port-olona-3": {
   "hauteur": 720,
   "largeur": 960
  },
@@ -927,6 +1803,234 @@
   "hauteur": 679,
   "largeur": 960
  },
+ "grece-amorgos-katapola-port-3": {
+  "hauteur": 639,
+  "largeur": 960
+ },
+ "grece-antiparos-antiparos-port-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "grece-athenes-et-golfe-saronique-olympic-marine-lavrio-2": {
+  "hauteur": 467,
+  "largeur": 960
+ },
+ "grece-cote-ionienne-katakolon-port-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "grece-cote-ionienne-salaoras-2": {
+  "hauteur": 722,
+  "largeur": 960
+ },
+ "grece-cote-ionienne-syvota-harbour-3": {
+  "hauteur": 714,
+  "largeur": 960
+ },
+ "grece-crete-bali-marina-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "grece-crete-ile-agios-nikolaos-old-port-2": {
+  "hauteur": 696,
+  "largeur": 960
+ },
+ "grece-crete-ile-balos-lagoon-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "grece-crete-ile-chora-sfakion-harbour-2": {
+  "hauteur": 480,
+  "largeur": 960
+ },
+ "grece-crete-ile-elafonisi-2": {
+  "hauteur": 620,
+  "largeur": 960
+ },
+ "grece-crete-ile-elounda-harbour-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "grece-crete-ile-heraklion-venetian-harbour-2": {
+  "hauteur": 1445,
+  "largeur": 960
+ },
+ "grece-crete-ile-hersonissos-harbour-1": {
+  "hauteur": 487,
+  "largeur": 960
+ },
+ "grece-crete-ile-kali-limenes-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "grece-crete-ile-kato-zakros-bay-2": {
+  "hauteur": 719,
+  "largeur": 960
+ },
+ "grece-crete-ile-kissamos-kavonisi-port-1": {
+  "hauteur": 625,
+  "largeur": 960
+ },
+ "grece-crete-ile-kokkinos-pyrgos-harbour-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "grece-crete-ile-kolokytha-bay-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "grece-crete-ile-lentas-bay-1": {
+  "hauteur": 638,
+  "largeur": 960
+ },
+ "grece-crete-ile-matala-bay-1": {
+  "hauteur": 638,
+  "largeur": 960
+ },
+ "grece-crete-ile-panormo-harbour-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "grece-crete-ile-plakias-new-harbour-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "grece-crete-ile-rethymno-marina-2": {
+  "hauteur": 274,
+  "largeur": 960
+ },
+ "grece-crete-ile-rethymno-venetian-old-harbour-1": {
+  "hauteur": 608,
+  "largeur": 960
+ },
+ "grece-crete-ile-sisi-harbour-1": {
+  "hauteur": 632,
+  "largeur": 960
+ },
+ "grece-crete-ile-sougia-harbour-2": {
+  "hauteur": 549,
+  "largeur": 960
+ },
+ "grece-crete-marina-sitia-1": {
+  "hauteur": 334,
+  "largeur": 960
+ },
+ "grece-cyclades-et-dodecanese-alieytiko-katafygio-foinika-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "grece-cyclades-et-dodecanese-anthony-quinn-bay-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "grece-cyclades-et-dodecanese-batsi-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "grece-cyclades-et-dodecanese-korthiou-1": {
+  "hauteur": 638,
+  "largeur": 960
+ },
+ "grece-cyclades-et-dodecanese-mastichari-harbour-2": {
+  "hauteur": 509,
+  "largeur": 960
+ },
+ "grece-cyclades-et-dodecanese-ormos-agia-eirini-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "grece-cyclades-et-dodecanese-parikia-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "grece-iles-ioniennes-vasiliki-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "grece-ithaque-kioni-harbour-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "grece-kalamos-kalamos-harbour-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "grece-kalymnos-pothia-port-1": {
+  "hauteur": 638,
+  "largeur": 960
+ },
+ "grece-karpathos-karpathos-diafani-harbour-2": {
+  "hauteur": 623,
+  "largeur": 960
+ },
+ "grece-kastellorizo-kastellorizo-harbour-1": {
+  "hauteur": 540,
+  "largeur": 960
+ },
+ "grece-lefkada-syvota-harbour-lefkada-3": {
+  "hauteur": 712,
+  "largeur": 960
+ },
+ "grece-milos-adamas-port-1": {
+  "hauteur": 639,
+  "largeur": 960
+ },
+ "grece-moni-moni-island-2": {
+  "hauteur": 630,
+  "largeur": 960
+ },
+ "grece-nisyros-pali-harbour-1": {
+  "hauteur": 443,
+  "largeur": 960
+ },
+ "grece-paxos-lakka-bay-1": {
+  "hauteur": 467,
+  "largeur": 960
+ },
+ "grece-peloponnese-gerakas-2": {
+  "hauteur": 593,
+  "largeur": 960
+ },
+ "grece-peloponnese-nafplio-port-3": {
+  "hauteur": 297,
+  "largeur": 960
+ },
+ "grece-peloponnese-plaka-harbour-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "grece-peloponnese-porto-heli-2": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "grece-peloponnese-pylos-harbour-1": {
+  "hauteur": 450,
+  "largeur": 960
+ },
+ "grece-poros-poros-harbour-1": {
+  "hauteur": 637,
+  "largeur": 960
+ },
+ "grece-skiathos-skiathos-port-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "grece-skopelos-skopelos-port-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "grece-tilos-livadia-port-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "grece-tinos-tinos-port-1": {
+  "hauteur": 673,
+  "largeur": 960
+ },
+ "grece-zante-zakynthos-port-3": {
+  "hauteur": 320,
+  "largeur": 960
+ },
  "grenade-carriacou-hillsborough-bay-1": {
   "hauteur": 617,
   "largeur": 960
@@ -963,12 +2067,20 @@
   "hauteur": 761,
   "largeur": 960
  },
+ "grenade-grenadines-isle-de-ronde-ronde-island-corn-store-bay-1": {
+  "hauteur": 573,
+  "largeur": 960
+ },
  "grenade-hog-island-mouillage-1": {
   "hauteur": 718,
   "largeur": 960
  },
  "grenade-hog-island-mouillage-2": {
   "hauteur": 832,
+  "largeur": 960
+ },
+ "grenade-la-sagesse-bay-2": {
+  "hauteur": 718,
   "largeur": 960
  },
  "grenade-le-phare-bleu-marina-1": {
@@ -1004,6 +2116,10 @@
   "largeur": 960
  },
  "grenade-prickly-bay-et-chantiers-du-sud-de-grenade-3": {
+  "hauteur": 718,
+  "largeur": 960
+ },
+ "grenade-sauteurs-bay-3": {
   "hauteur": 718,
   "largeur": 960
  },
@@ -1363,12 +2479,20 @@
   "hauteur": 640,
   "largeur": 960
  },
+ "guadeloupe-marie-galante-folle-anse-trois-ilets-plage-et-quai-sucrier-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
  "guadeloupe-marie-galante-grand-bourg-bassin-plaisance-port-de-peche-et-de-navettes-1": {
   "hauteur": 720,
   "largeur": 960
  },
  "guadeloupe-marie-galante-grand-bourg-bassin-plaisance-port-de-peche-et-de-navettes-2": {
   "hauteur": 720,
+  "largeur": 960
+ },
+ "guadeloupe-marie-galante-saint-louis-baie-bourg-et-port-2": {
+  "hauteur": 508,
   "largeur": 960
  },
  "guadeloupe-marie-galante-vieux-fort-anse-bambou-secteur-des-irois-1": {
@@ -1408,6 +2532,14 @@
   "largeur": 960
  },
  "guadeloupe-petite-terre-ilets-de-petite-terre-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "guadeloupe-port-de-peche-d-anse-bertrand-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "guadeloupe-port-de-peche-de-vieux-bourg-3": {
   "hauteur": 720,
   "largeur": 960
  },
@@ -1543,6 +2675,10 @@
   "hauteur": 225,
   "largeur": 960
  },
+ "guadeloupe-terre-de-haut-port-de-l-anse-des-muries-3": {
+  "hauteur": 225,
+  "largeur": 960
+ },
  "hillsborough-arrivee": {
   "hauteur": 640,
   "largeur": 960
@@ -1583,8 +2719,32 @@
   "hauteur": 640,
   "largeur": 960
  },
+ "iles-vierges-americaines-buck-island-st-croix-buck-island-reef-st-croix-2": {
+  "hauteur": 640,
+  "largeur": 960
+ },
  "iles-vierges-americaines-st-croix-green-cay-marina-1": {
   "hauteur": 720,
+  "largeur": 960
+ },
+ "iles-vierges-americaines-st-john-caneel-bay-2": {
+  "hauteur": 639,
+  "largeur": 960
+ },
+ "iles-vierges-americaines-st-john-cruz-bay-3": {
+  "hauteur": 639,
+  "largeur": 960
+ },
+ "iles-vierges-americaines-st-john-great-lameshur-bay-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "iles-vierges-americaines-st-john-leinster-bay-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "iles-vierges-americaines-st-john-trunk-bay-1": {
+  "hauteur": 639,
   "largeur": 960
  },
  "iles-vierges-americaines-st-thomas-american-yacht-harbor-1": {
@@ -1596,6 +2756,10 @@
   "largeur": 960
  },
  "iles-vierges-americaines-st-thomas-american-yacht-harbor-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "iles-vierges-americaines-st-thomas-charlotte-amalie-harbor-2": {
   "hauteur": 720,
   "largeur": 960
  },
@@ -1633,6 +2797,10 @@
  },
  "iles-vierges-britanniques-anegada-setting-point-2": {
   "hauteur": 720,
+  "largeur": 960
+ },
+ "iles-vierges-britanniques-beef-island-trellis-bay-1": {
+  "hauteur": 636,
   "largeur": 960
  },
  "iles-vierges-britanniques-great-camanoe-mouillage-1": {
@@ -1747,6 +2915,14 @@
   "hauteur": 720,
   "largeur": 960
  },
+ "iles-vierges-britanniques-tortola-road-harbour-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "iles-vierges-britanniques-virgin-gorda-north-sound-virgin-gorda-3": {
+  "hauteur": 341,
+  "largeur": 960
+ },
  "iles-vierges-britanniques-virgin-gorda-virgin-gorda-yacht-harbour-1": {
   "hauteur": 720,
   "largeur": 960
@@ -1757,6 +2933,14 @@
  },
  "iles-vierges-britanniques-virgin-gorda-virgin-gorda-yacht-harbour-3": {
   "hauteur": 641,
+  "largeur": 960
+ },
+ "indonesie-bali-pelabuhan-benoa-serangan-2": {
+  "hauteur": 699,
+  "largeur": 960
+ },
+ "indonesie-flores-labuan-bajo-1": {
+  "hauteur": 1440,
   "largeur": 960
  },
  "indonesie-raja-ampat-wayag-1": {
@@ -1779,6 +2963,30 @@
   "hauteur": 609,
   "largeur": 960
  },
+ "irlande-dublin-malahide-marina-centre-3": {
+  "hauteur": 337,
+  "largeur": 960
+ },
+ "irlande-louth-carlingford-marina-2": {
+  "hauteur": 690,
+  "largeur": 960
+ },
+ "irlande-wexford-kilmore-quay-marina-3": {
+  "hauteur": 540,
+  "largeur": 960
+ },
+ "irlande-wicklow-bray-harbour-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "italie-abruzzes-porto-di-giulianova-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "italie-basilicate-porto-di-maratea-3": {
+  "hauteur": 640,
+  "largeur": 960
+ },
  "italie-campanie-porto-di-amalfi-1": {
   "hauteur": 614,
   "largeur": 960
@@ -1799,16 +3007,72 @@
   "hauteur": 440,
   "largeur": 960
  },
+ "italie-giglio-giglio-porto-1": {
+  "hauteur": 638,
+  "largeur": 960
+ },
  "italie-ile-d-elbe-porto-azzurro-1": {
   "hauteur": 638,
+  "largeur": 960
+ },
+ "italie-marches-marina-di-porto-san-giorgio-1": {
+  "hauteur": 543,
   "largeur": 960
  },
  "italie-ponza-porto-di-ponza-frontone-3": {
   "hauteur": 637,
   "largeur": 960
  },
+ "italie-pouilles-marina-di-rodi-garganico-3": {
+  "hauteur": 575,
+  "largeur": 960
+ },
  "italie-procida-marina-di-procida-1": {
   "hauteur": 720,
+  "largeur": 960
+ },
+ "italie-sardaigne-calasetta-porto-turistico-1": {
+  "hauteur": 644,
+  "largeur": 960
+ },
+ "italie-sardaigne-cannigione-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "italie-sardaigne-circolo-nautico-la-caletta-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "italie-sardaigne-marina-di-fertilia-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "italie-sardaigne-marina-di-porto-ottiolu-1": {
+  "hauteur": 1280,
+  "largeur": 960
+ },
+ "italie-sardaigne-marina-di-porto-rotondo-2": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "italie-sardaigne-porto-turistico-marina-di-baunei-e-santa-maria-navarrese-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "italie-sicile-porto-di-sferracavallo-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "italie-sicile-porto-ulisse-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "italie-toscane-porto-di-cavo-1": {
+  "hauteur": 638,
+  "largeur": 960
+ },
+ "italie-ventotene-port-1": {
+  "hauteur": 1440,
   "largeur": 960
  },
  "jamaique-errol-flynn-marina-1": {
@@ -1841,6 +3105,58 @@
  },
  "jamaique-montego-bay-yacht-club-3": {
   "hauteur": 640,
+  "largeur": 960
+ },
+ "jamaique-ocho-rios-cruise-ship-terminal-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "jersey-gorey-harbour-2": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "jersey-maitresse-ile-minquiers-1": {
+  "hauteur": 510,
+  "largeur": 960
+ },
+ "maldives-atoll-ari-nord-aa-mathiveri-1": {
+  "hauteur": 443,
+  "largeur": 960
+ },
+ "maldives-maalhosmadulu-sud-b-maalhos-1": {
+  "hauteur": 960,
+  "largeur": 960
+ },
+ "malte-golden-bay-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "malte-gozo-dwejra-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "malte-gozo-marsalforn-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "malte-gozo-mgarr-ix-xini-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "malte-gozo-mgarr-marina-2": {
+  "hauteur": 543,
+  "largeur": 960
+ },
+ "malte-gozo-ramla-bay-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "malte-gozo-xlendi-1": {
+  "hauteur": 687,
+  "largeur": 960
+ },
+ "malte-melliea-bay-gadira-1": {
+  "hauteur": 529,
   "largeur": 960
  },
  "maroc-marrakech-safi-essaouira-3": {
@@ -2103,6 +3419,14 @@
   "hauteur": 720,
   "largeur": 960
  },
+ "martinique-cote-atlantique-ilets-oscar-et-thierry-baignoire-de-josephine-3": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "martinique-cote-atlantique-le-francois-marina-de-pointe-bateau-3": {
+  "hauteur": 640,
+  "largeur": 960
+ },
  "martinique-cote-atlantique-le-vauclin-port-de-peche-pointe-faula-1": {
   "hauteur": 720,
   "largeur": 960
@@ -2244,6 +3568,10 @@
   "largeur": 960
  },
  "martinique-cote-sud-sainte-luce-bourg-corps-de-garde-pointe-borgnese-3": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "martinique-cote-sud-sainte-luce-devant-le-bourg-3": {
   "hauteur": 640,
   "largeur": 960
  },
@@ -2511,6 +3839,10 @@
   "hauteur": 640,
   "largeur": 960
  },
+ "pays-bas-caribeens-bonaire-lac-bay-3": {
+  "hauteur": 640,
+  "largeur": 960
+ },
  "pays-bas-caribeens-klein-bonaire-no-name-beach-1": {
   "hauteur": 720,
   "largeur": 960
@@ -2532,6 +3864,18 @@
   "largeur": 960
  },
  "pays-bas-caribeens-saba-fort-bay-harbour-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "porto-rico-bahia-de-boqueron-2": {
+  "hauteur": 1319,
+  "largeur": 960
+ },
+ "porto-rico-bahia-de-boqueron-3": {
+  "hauteur": 719,
+  "largeur": 960
+ },
+ "porto-rico-bahia-de-guanica-1": {
   "hauteur": 720,
   "largeur": 960
  },
@@ -2557,6 +3901,26 @@
  },
  "porto-rico-cayo-luis-pena-mouillage-3": {
   "hauteur": 480,
+  "largeur": 960
+ },
+ "porto-rico-club-nautico-de-boqueron-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "porto-rico-club-nautico-de-boqueron-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "porto-rico-club-nautico-la-parguera-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "porto-rico-club-nautico-la-parguera-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "porto-rico-culebra-flamenco-1": {
+  "hauteur": 720,
   "largeur": 960
  },
  "porto-rico-isla-caja-de-muertos-mouillage-1": {
@@ -2597,6 +3961,10 @@
  },
  "porto-rico-marina-puerto-chico-3": {
   "hauteur": 637,
+  "largeur": 960
+ },
+ "porto-rico-puerto-de-ponce-2": {
+  "hauteur": 720,
   "largeur": 960
  },
  "porto-rico-safe-harbor-puerto-del-rey-1": {
@@ -2651,6 +4019,10 @@
   "hauteur": 720,
   "largeur": 960
  },
+ "portugal-acores-porto-da-calheta-3": {
+  "hauteur": 640,
+  "largeur": 960
+ },
  "portugal-algarve-lagos-3": {
   "hauteur": 1280,
   "largeur": 960
@@ -2683,6 +4055,34 @@
   "hauteur": 720,
   "largeur": 960
  },
+ "portugal-lisbonne-doca-de-belem-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "portugal-madere-marina-da-calheta-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "portugal-madere-marina-da-calheta-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "portugal-madere-marina-de-machico-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "portugal-madere-marina-de-machico-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "portugal-madere-porto-santo-1": {
+  "hauteur": 614,
+  "largeur": 960
+ },
+ "portugal-nord-du-portugal-porto-de-recreio-de-viana-do-castelo-3": {
+  "hauteur": 718,
+  "largeur": 960
+ },
  "portugal-pico-lajes-do-pico-2": {
   "hauteur": 600,
   "largeur": 960
@@ -2693,6 +4093,22 @@
  },
  "portugal-sao-miguel-vila-franca-do-campo-2": {
   "hauteur": 566,
+  "largeur": 960
+ },
+ "portugal-terceira-angra-do-heroismo-1": {
+  "hauteur": 1280,
+  "largeur": 960
+ },
+ "portugal-terceira-praia-da-vitoria-1": {
+  "hauteur": 718,
+  "largeur": 960
+ },
+ "portugal-terceira-praia-da-vitoria-2": {
+  "hauteur": 719,
+  "largeur": 960
+ },
+ "portugal-terceira-praia-da-vitoria-3": {
+  "hauteur": 720,
   "largeur": 960
  },
  "republique-dominicaine-cayo-levantado-mouillage-3": {
@@ -2843,7 +4259,47 @@
   "hauteur": 643,
   "largeur": 960
  },
+ "royaume-uni-ecosse-craobh-marina-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "royaume-uni-ecosse-gairloch-harbour-1": {
+  "hauteur": 1444,
+  "largeur": 960
+ },
+ "royaume-uni-ecosse-holy-loch-marina-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "royaume-uni-ecosse-tobermory-2": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "royaume-uni-hampshire-haslar-marina-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "royaume-uni-hampshire-port-solent-1": {
+  "hauteur": 638,
+  "largeur": 960
+ },
+ "royaume-uni-hampshire-port-solent-2": {
+  "hauteur": 638,
+  "largeur": 960
+ },
+ "royaume-uni-ile-de-wight-island-harbour-marina-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
  "royaume-uni-ile-de-wight-newtown-creek-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "royaume-uni-sussex-sovereign-harbour-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "royaume-uni-sussex-sovereign-harbour-3": {
   "hauteur": 720,
   "largeur": 960
  },
@@ -2929,6 +4385,10 @@
  },
  "saint-kitts-et-nevis-saint-kitts-port-zante-marina-3": {
   "hauteur": 640,
+  "largeur": 960
+ },
+ "saint-martin-ile-tintamarre-mouillage-1": {
+  "hauteur": 636,
   "largeur": 960
  },
  "saint-martin-marina-fort-louis-1": {
@@ -3107,6 +4567,10 @@
   "hauteur": 720,
   "largeur": 960
  },
+ "saint-vincent-et-les-grenadines-grenadines-petit-saint-vincent-psv-cote-sous-le-vent-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
  "saint-vincent-et-les-grenadines-mayreau-carnash-bay-et-plage-dite-careenage-dans-certains-guides-1": {
   "hauteur": 783,
   "largeur": 960
@@ -3129,6 +4593,10 @@
  },
  "saint-vincent-et-les-grenadines-mayreau-saline-bay-ouest-3": {
   "hauteur": 640,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-mayreau-salt-whistle-bay-nord-ouest-3": {
+  "hauteur": 282,
   "largeur": 960
  },
  "saint-vincent-et-les-grenadines-mayreau-twassante-bay-et-cote-au-vent-de-mayreau-1": {
@@ -3191,6 +4659,10 @@
   "hauteur": 720,
   "largeur": 960
  },
+ "sainte-lucie-anse-chastanet-2": {
+  "hauteur": 539,
+  "largeur": 960
+ },
  "sainte-lucie-igy-rodney-bay-marina-1": {
   "hauteur": 720,
   "largeur": 960
@@ -3239,6 +4711,14 @@
   "hauteur": 720,
   "largeur": 960
  },
+ "sainte-lucie-soufriere-bay-1": {
+  "hauteur": 539,
+  "largeur": 960
+ },
+ "samoa-uafato-bay-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
  "sandy-island-ciel": {
   "hauteur": 540,
   "largeur": 960
@@ -3279,6 +4759,10 @@
   "hauteur": 636,
   "largeur": 960
  },
+ "sint-maarten-simpson-bay-lagoon-1": {
+  "hauteur": 636,
+  "largeur": 960
+ },
  "sint-maarten-simpson-bay-marina-1": {
   "hauteur": 720,
   "largeur": 960
@@ -3291,6 +4775,14 @@
   "hauteur": 720,
   "largeur": 960
  },
+ "slovenie-marina-portoroz-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "slovenie-piran-harbour-1": {
+  "hauteur": 643,
+  "largeur": 960
+ },
  "sri-lanka-colombo-3": {
   "hauteur": 720,
   "largeur": 960
@@ -3301,6 +4793,10 @@
  },
  "sri-lanka-mirissa-3": {
   "hauteur": 640,
+  "largeur": 960
+ },
+ "thailande-phuket-yacht-haven-marina-3": {
+  "hauteur": 720,
   "largeur": 960
  },
  "trinite-et-tobago-tobago-scarborough-harbour-1": {
@@ -3347,6 +4843,18 @@
   "hauteur": 717,
   "largeur": 960
  },
+ "trinite-et-tobago-trinidad-las-cuevas-bay-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "trinite-et-tobago-trinidad-las-cuevas-bay-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "trinite-et-tobago-trinidad-maracas-bay-1": {
+  "hauteur": 290,
+  "largeur": 960
+ },
  "trinite-et-tobago-trinidad-port-of-spain-harbour-1": {
   "hauteur": 720,
   "largeur": 960
@@ -3357,6 +4865,30 @@
  },
  "trinite-et-tobago-trinidad-port-of-spain-harbour-3": {
   "hauteur": 720,
+  "largeur": 960
+ },
+ "tunisie-mahdia-2": {
+  "hauteur": 638,
+  "largeur": 960
+ },
+ "tunisie-port-de-monastir-1": {
+  "hauteur": 478,
+  "largeur": 960
+ },
+ "tunisie-port-el-haouaria-2": {
+  "hauteur": 719,
+  "largeur": 960
+ },
+ "tunisie-port-el-kantaoui-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "tunisie-port-el-kantaoui-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "tunisie-sidi-bou-said-3": {
+  "hauteur": 662,
   "largeur": 960
  },
  "turks-et-caicos-grand-turk-south-dock-grand-turk-1": {
@@ -3375,6 +4907,22 @@
   "hauteur": 659,
   "largeur": 960
  },
+ "turquie-antalya-antalya-yat-liman-old-harbor-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "turquie-antalya-antalya-yat-liman-old-harbor-3": {
+  "hauteur": 540,
+  "largeur": 960
+ },
+ "turquie-antalya-kemer-marina-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "turquie-izmir-teos-marina-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
  "turquie-mugla-bodrum-liman-2": {
   "hauteur": 720,
   "largeur": 960
@@ -3389,6 +4937,14 @@
  },
  "turquie-mugla-gocek-1": {
   "hauteur": 959,
+  "largeur": 960
+ },
+ "turquie-mugla-marinturk-gocek-village-3": {
+  "hauteur": 960,
+  "largeur": 960
+ },
+ "turquie-mugla-setur-marinas-gocek-exclusive-marina-3": {
+  "hauteur": 640,
   "largeur": 960
  },
  "tyrrel-bay-couchant": {
@@ -3407,12 +4963,28 @@
   "hauteur": 720,
   "largeur": 960
  },
+ "venezuela-cayo-de-agua-mouillage-3": {
+  "hauteur": 639,
+  "largeur": 960
+ },
  "venezuela-francisqui-mouillage-1": {
   "hauteur": 720,
   "largeur": 960
  },
  "venezuela-francisqui-mouillage-3": {
   "hauteur": 720,
+  "largeur": 960
+ },
+ "venezuela-gran-roque-mouillage-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "venezuela-gran-roque-mouillage-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "venezuela-sucre-marina-de-cumana-1": {
+  "hauteur": 426,
   "largeur": 960
  }
 }
