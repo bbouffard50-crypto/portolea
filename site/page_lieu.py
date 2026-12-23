@@ -190,7 +190,7 @@ def voisins(d, lieu):
                 m = milles((lieu["lat"], lieu["lon"]), (autre["lat"], autre["lon"]))
                 if m <= RAYON:
                     res.append((m, autre))
-    memo[lieu["ext_key"]] = [autre for _, autre in sorted(res, key=lambda x: x[0])][:NB_VOISINS]
+    memo[lieu["ext_key"]] = [autre for _, autre in sorted(res, key=lambda x: (x[0], x[1]["ext_key"]))][:NB_VOISINS]  # égalité : ordre des clés, comme le parcours complet (23/12)
     return memo[lieu["ext_key"]]
 
 
