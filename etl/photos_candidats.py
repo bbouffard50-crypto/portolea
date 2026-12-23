@@ -30,7 +30,7 @@ VIGNETTES = RACINE / "data/raw/photos/candidats"
 SORTIE = RACINE / "data/review/photos-candidats.json"
 USER_AGENT = "portolea-etl/0.1 (https://portolea.com; code@portolea.com)"  # avec contact : 200 req/min chez Wikimedia, 10 sans
 RAYON, RETENUES = 1500, 3
-EXCLUS = re.compile(r"map|carte|plan\b|logo|diagram|chart|flag|drapeau|coat of arms|seal|blason|\.svg|\.png|\.tif", re.I)
+EXCLUS = re.compile(r"map|carte|plan\b|logo|diagram|chart|flag|drapeau|coat of arms|seal|blason|\.svg|\.png|\.tif|\bISS\d|View of Earth", re.I)  # ISS : vues satellite (23/12)
 
 
 def curl(url, sortie=None):
