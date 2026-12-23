@@ -6,7 +6,7 @@ Vérifié le 20 novembre 2026. Monnaie XCD (2,70 XCD = 1 USD). NC = non confirm�
 
 ### Tyrrel Bay : port d’entrée, mouillage et deux chantiers
 
-La baie est relativement abritée sous les alizés, avec **sable et herbiers** et une tenue variable ; faire crocher l’ancre sur une plaque nette ou réserver une bouée. Garder le chenal et les manœuvres du ferry libres. Courses à Harvey Vale, restaurants, pièces, laverie, bus et taxis. Pour une voiture, **Wayne’s Auto Rentals** à Hillsborough annonce la livraison sur demande **+1 473 443 6120**. Pas d’escale de plaisance dans la mangrove Oyster Bed : demander aux autorités la consigne si menace cyclonique, sans supposer qu’elle est ouverte ou sûre.
+La baie est abritée des vents de nord-nord-ouest à sud ; par houle de nord-ouest, un peu de houle contourne parfois la pointe et touche le sud-ouest de la baie, rarement, relevé d’un navigateur sur place le **22 décembre 2026**. Fonds de **sable et herbiers** et tenue variable ; faire crocher l’ancre sur une plaque nette ou réserver une bouée. Garder le chenal et les manœuvres du ferry libres. Courses à Harvey Vale, restaurants, pièces, laverie, bus et taxis. Pour une voiture, **Wayne’s Auto Rentals** à Hillsborough annonce la livraison sur demande **+1 473 443 6120**. Pas d’escale de plaisance dans la mangrove Oyster Bed : demander aux autorités la consigne si menace cyclonique, sans supposer qu’elle est ouverte ou sûre.
 
 | Exploitant | Quai, bouées, eau et carburant | Levage quillard et exemple 40 pi |
 |---|---|---|

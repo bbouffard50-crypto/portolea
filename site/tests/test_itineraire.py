@@ -355,7 +355,7 @@ class Itineraire(unittest.TestCase):
         # Hors des îles françaises, on va droit au port d'entrée : la baie du bureau, pas l'anse voisine ni l'autre versant.
         c = {self.lieux[k]["n"]: v for k, v in self.D["clearance"].items()}
         for nom in ("Cumberland Bay", "Ashton Harbour", "Mount Hartman Bay", "True Blue Bay", "Friendship Bay, sud", "Carlisle Bay",
-                    "L’Esterre Bay / Paradise Beach / Lauriston Point", "Prickly Bay et chantiers du sud de Grenade"):
+                    "L’Esterre Bay / Paradise Beach / Lauriston Point", "Prickly Bay"):  # renommé le 23/12 (corrections.json)
             self.assertEqual(c[nom].get("en"), 0, nom)  # la sortie s'y fait en voisin, pas l'entrée ; Prickly Bay : bureau de sortie
         for nom in ("Point Bay / côté nord d’Admiralty Bay", "Princess Margaret Bay / Tony Gibbons Beach", "Lower Bay", "Malgretoute", "Rodney Bay",
                     "Falmouth Harbour", "Simpson Bay", "Petite Anse d’Arlet", "Fort-de-France, baie des Flamands / Fort Saint-Louis"):

@@ -408,7 +408,8 @@ def bloc_mieux_notes(d, lieux, c, z):
                  f'{reperes.svg(reperes.cle(lieu), 22, classe="n-repere__svg n-repere--liste")}'
                  f'<span class="z-top__nom">{e(donnees.nom_court(lieu["nom"]))}{ile}</span></a>'
                  f'<span class="z-top__note">{page_lieu._dec(c["notes"][k])}<small>/10</small>{est}</span></li>')
-    return (f'<ol class="z-top">{"".join(o)}</ol><p class="l-corriger">Portolea score sur 10, du mieux noté au moins bien. '
+    return (f'<ol class="z-top">{"".join(o)}</ol><p class="l-corriger">Portolea score sur 10, du mieux noté au moins bien, calculé '
+            "d’après les caractéristiques connues de chaque mouillage de nuit, sans avis de membres pour l’instant. "
             "Une note estimée n’entre pas dans le classement.</p>") if o else ""
 
 
