@@ -36,13 +36,13 @@
     "Arrivez de jour et faites crocher l’ancre sur une plaque de sable nette."
   ],
   "abri": {
-    "secteurs": ["NE", "E", "SE"],
+    "secteurs": ["N", "NE", "E", "SE", "S"],
     "titre": "Relativement abritée des alizés",
-    "detail": "Vents de nord-est à sud-est",
-    "description": "Abritée des vents de nord-est à sud-est. Autres secteurs non confirmés."
+    "detail": "Vents de nord-nord-ouest à sud",
+    "description": "Abritée des vents de nord-nord-ouest à sud ; par houle de nord-ouest, un peu de houle contourne parfois la pointe et touche le sud-ouest de la baie, relevé d’un navigateur sur place le 22 décembre 2026. Autres secteurs non confirmés."
   },
   "criteres": {
-    "amarrage": "ancre;bouee;quai", "nuit": "oui", "houle": "abrite", "abri_de": "NE;E;SE", "fond": "sable;herbier",
+    "amarrage": "ancre;bouee;quai", "nuit": "oui", "houle": "abrite", "abri_de": "N;NE;E;SE;S", "fond": "sable;herbier",
     "prix": "payant", "prix_detail": "bouée 23 ou 30 US$, quai 60 US$",
     "reglemente": "oui"
   },
@@ -118,7 +118,7 @@
   ],
   "en_bref": [
     ["Fond", "Sable et herbiers"],
-    ["Abri", "Alizés, de nord-est à sud-est"],
+    ["Abri", "Vents de nord-nord-ouest à sud"],
     ["Bouées", "23 ou 30 US$ la nuit"],
     ["Carburant", "Essence et gazole au quai"],
     ["Chantiers", "Portiques de 40 t et de 150 t"],
