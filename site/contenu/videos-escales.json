@@ -1134,6 +1134,17 @@
    "titre": "Hawksbill Cay"
   }
  ],
+ "caraibes-gps/1.26/North Mooring Field, Warderick Wells": [
+  {
+   "chaine": "Rick and Ann-Marie",
+   "date": "2024-03-10",
+   "duree": 137,
+   "format": "video",
+   "id": "fyYBKpZtqFo",
+   "langue": "en",
+   "titre": "Exumas - Warderick Wells mooring field"
+  }
+ ],
  "caraibes-gps/1.26/O’Brien’s Cay": [
   {
    "chaine": "Sailing Dessert First",
@@ -3729,6 +3740,7 @@
    "titre": "4k Drone Footage | Marigot Bay, St. Lucia, Caribbean"
   }
  ],
+ "caraibes-gps/4.08/Bridgetown Deep Water Harbour": [],
  "caraibes-gps/4.08/Careenage": [
   {
    "chaine": "Star Hat",
@@ -6470,6 +6482,7 @@
    "titre": "Bridgetown, The Careenage"
   }
  ],
+ "osm/n2397309843": [],
  "osm/n2415285913": [
   {
    "chaine": "Sujee's Travel Story",
@@ -6755,11 +6768,14 @@
  "osm/n776042247": [],
  "osm/n821820182": [],
  "osm/n821820418": [],
+ "osm/n821928872": [],
+ "osm/n822013367": [],
  "osm/n823359745": [],
  "osm/n823738205": [],
  "osm/n823743587": [],
  "osm/n823750387": [],
  "osm/n824994306": [],
+ "osm/n8768782729": [],
  "osm/n8922857152": [
   {
    "chaine": "AlexandraMartinTV",
@@ -6793,6 +6809,26 @@
   }
  ],
  "osm/n9275528032": [],
+ "osm/r13328791": [
+  {
+   "chaine": "TripTalesToday",
+   "date": "2026-07-31",
+   "duree": 901,
+   "format": "video",
+   "id": "-5Q6AEutF1M",
+   "langue": "en",
+   "titre": "Sandyport Beach Resort Nassau Bahamas Review 2026"
+  },
+  {
+   "chaine": "Beach Natives International Real Estate",
+   "date": "2026-01-20",
+   "duree": 37,
+   "format": "short",
+   "id": "c15ua5qpFCw",
+   "langue": "en",
+   "titre": "The Sandyport community in Nassau, Bahamas, is absolutely gorgeous"
+  }
+ ],
  "osm/r15741992": [],
  "osm/r2314264": [
   {
@@ -6816,6 +6852,7 @@
    "titre": "ARUBA NAUTICAL CLUB SAILFISH SHOOTOUT 2025"
   }
  ],
+ "osm/r6861829": [],
  "osm/w1004992400": [
   {
    "chaine": "Alexandra Vorbe",
@@ -6849,6 +6886,9 @@
    "titre": "Fisherman's Village | Virgin Voyages Cruise Stop"
   }
  ],
+ "osm/w175467578": [],
+ "osm/w175589514": [],
+ "osm/w175589516": [],
  "osm/w198597067": [
   {
    "chaine": "RoutesAndReefs",
@@ -6896,6 +6936,7 @@
  ],
  "osm/w222217794": [],
  "osm/w225635697": [],
+ "osm/w22581339": [],
  "osm/w323507973": [
   {
    "chaine": "PS Adventures",
@@ -6919,6 +6960,7 @@
    "titre": "Ocean Reef Marina Dock | Key Largo Yachting | Drone And Photo"
   }
  ],
+ "osm/w371290331": [],
  "osm/w387226789": [],
  "osm/w396013568": [],
  "osm/w435578463": [
@@ -7137,6 +7179,8 @@
    "titre": "Unbranded -1800 Sunset Harbor Dr # 1601  Miami Beach"
   }
  ],
+ "osm/w77431514": [],
+ "osm/w80397059": [],
  "osm/w961607051": [],
  "osm/w962279125": [
   {

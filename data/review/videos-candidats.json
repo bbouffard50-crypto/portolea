@@ -9086,6 +9086,39 @@
    }
   ]
  },
+ "caraibes-gps/2.06/Marina El Colony": {
+  "fiche": "cuba-isla-de-la-juventud-marina-el-colony",
+  "nom": "Marina El Colony",
+  "videos": [
+   {
+    "id": "82yRQoRQdpc",
+    "format": "video",
+    "titre": "Vivir en la Isla de la Juventud | La isla de piratas y presos famosos de Cuba | 4K",
+    "langue": "es",
+    "chaine": "Kenny Tran",
+    "date": "2026-12-05",
+    "duree": 1626
+   },
+   {
+    "id": "T4RR5DxfNJI",
+    "format": "video",
+    "titre": "La Isla de la Juventud hablaba inglés y casi no queda en Cuba",
+    "langue": "es",
+    "chaine": "Planeta Wow",
+    "date": "2026-12-03",
+    "duree": 162
+   },
+   {
+    "id": "Eg5fCK9jQAU",
+    "format": "video",
+    "titre": "20 Datos Sobre la ISLA DE LA JUVENTUD, la Isla de CUBA Hecha de Un Mármol Que Nació en México",
+    "langue": "es",
+    "chaine": "LATAM Escondida",
+    "date": "2026-12-02",
+    "duree": 1423
+   }
+  ]
+ },
  "caraibes-gps/2.06/Siguanea": {
   "fiche": "cuba-isla-de-la-juventud-siguanea",
   "nom": "Siguanea",
@@ -9398,6 +9431,30 @@
     "chaine": "Cuba Tech Travel",
     "date": "2025-06-18",
     "duree": 17
+   }
+  ]
+ },
+ "osm/n7039940533": {
+  "fiche": "cuba-marlin-boca-de-sama-marina-sama",
+  "nom": "Marlin Boca de Samá (Marina Samá)",
+  "videos": [
+   {
+    "id": "YFKBETKCGoI",
+    "format": "video",
+    "titre": "GITARENA BR GINTING II SAMA DENGANNA II LAGU KARO TERBARU 2026 II OFFICIAL MUSIC VIDEO",
+    "langue": "id",
+    "chaine": "G10 PROJECT",
+    "date": "2026-04-24",
+    "duree": 304
+   },
+   {
+    "id": "JBllNklGbu0",
+    "format": "video",
+    "titre": "Parguete en el Canal de Chapelín. Varadero, Cuba. #locovery #fishing #varadero #pargo #sama",
+    "langue": "es",
+    "chaine": "Locovery Channel. VARADERO PESCA Y PLAYA",
+    "date": "2025-11-13",
+    "duree": 91
    }
   ]
  },
