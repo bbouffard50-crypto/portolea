@@ -11,6 +11,7 @@ import csv
 import hashlib
 import json
 import re
+import unicodedata
 from functools import lru_cache
 from pathlib import Path
 
@@ -73,6 +74,86 @@ def passage(ligne, section, h2):
     if h2 is not section and h2["texte"]:
         contexte.insert(0, (h2["titre"], h2["texte"]))
     return {"titre": ligne["nom"], "colonnes": ligne["colonnes"], "contexte": [c for c in contexte if c[1]]}
+
+
+# D138 : une ligne de guide qui réunit plusieurs escales est découpée par escale. Une phrase étiquetée du nom d'une escale
+# (« Grand Anse : … », « Grand Anse et Morne Rouge : … ») ne va qu'à celle-là ; les phrases sans étiquette restent le tronc
+# commun du secteur, sur chaque page. Rien n'est déduit : une escale sans phrase à elle n'a qu'un texte de secteur.
+GENERIQUES_ALIAS = {"bay", "baie", "anse", "marina", "harbour", "harbor", "island", "islands", "isla", "cay", "cays", "cayo", "cayos",
+                    "cove", "beach", "point", "pointe", "port", "puerto", "bahia", "ensenada", "ile", "ilet", "archipielago", "sound",
+                    "lagoon", "reef", "yacht", "club", "marine", "park", "basin", "bluff", "town", "mooring", "field", "rock", "the", "of"}
+ARTICLES = re.compile(r"\b(?:de|du|des|la|le|les|las|los|el|del|a)\b|\b[ld]'")  # « Anse du Colombier » = « Anse de Colombier »
+SEGMENT = re.compile(r"(?<=[.!?])\s+(?=[A-ZÀ-ÝÎÔ«(*])")  # une phrase : jusqu'au point suivi d'une majuscule
+ETIQUETTE = re.compile(r"^([A-ZÀ-ÝÎÔ][^:;.]{0,70}?)[\s\u00a0\u202f]?:\s+(\S.*)$")  # « Grand Anse : la baie… »
+SEPARATEURS = re.compile(r"\s+et\s+|\s*/\s*|\s*,\s*|\s+ou\s+|\s+&\s+")
+
+
+def _norme(texte):
+    texte = unicodedata.normalize("NFKD", texte.lower().replace("’", "'").replace("-", " "))
+    texte = "".join(c for c in texte if not unicodedata.combining(c))
+    return re.sub(r"\s+", " ", ARTICLES.sub(" ", re.sub(r"\bsainte?\b", "st", texte))).strip()
+
+
+def alias(nom):
+    """Les formes sous lesquelles un guide étiquette une escale, normalisées : « Grand Anse Bay » → grand anse bay, grand anse ;
+    « Saint David’s Harbour » → st david's harbour, st david's. Les mots génériques tombent par les bouts, un mot au moins reste."""
+    mots = _norme(re.sub(r"\s*\([^)]*\)|,.*$", "", nom)).split()
+    res = {" ".join(mots)}
+    while len(mots) > 1 and (mots[0] in GENERIQUES_ALIAS or mots[-1] in GENERIQUES_ALIAS):
+        court = mots[1:] if mots[0] in GENERIQUES_ALIAS else mots[:-1]
+        if len(court) == 1 and court[0] in GENERIQUES_ALIAS:
+            break  # « Marina Cay » ne devient pas « cay » ; « Marina Puerto Bahía » s'arrête à « puerto bahia »
+        mots = court
+        res.add(" ".join(mots))
+    return res
+
+
+def lieu_etiquette(etiquette, lieux):
+    """Les escales de la ligne que nomme une étiquette : forme exacte (« Grand Anse »), début de nom (« Santiago » pour la marina et
+    la baie de Santiago de Cuba), nom suivi d'une précision (« Sombrero au large »), fin de nom (« Camanoe » pour Great Camanoe),
+    ou complément de lieu (« Quai et services à Puerto Bahía »)."""
+    n = _norme(etiquette)
+    if len(n) < 3:
+        return set()
+    for regle in (lambda a: a == n,
+                  lambda a: a.startswith(n) and a[len(n)] in " '",
+                  lambda a: len(a) >= 4 and n.startswith(a + " "),
+                  lambda a: len(a) >= 4 and (" " + a).endswith(" " + n),
+                  lambda a: len(a) >= 5 and n.endswith(" " + a)):
+        vise = {l for l in lieux if any(regle(a) for a in alias(l))}
+        if vise:
+            return vise
+    return set()
+
+
+def decouper(cellule, lieux):
+    """[(phrase, escales visées ou None)] : les phrases d'une cellule, l'étiquette retirée quand elle nomme des escales de la ligne."""
+    res = []
+    for seg in SEGMENT.split(cellule):
+        m = ETIQUETTE.match(seg.replace("**", ""))
+        vise = None
+        if m:
+            parts = [p for p in SEPARATEURS.split(re.sub(r"\s*\([^)]*\)", "", m.group(1))) if p.strip()]
+            vise = {l for p in parts for l in lieu_etiquette(p, lieux)} or None
+            if vise:
+                texte = m.group(2)
+                seg = f"{texte[0].upper()}{texte[1:]}"
+        res.append((seg, vise))
+    return res
+
+
+def pour_lieu(ligne, lieu, lieux):
+    """(colonnes de la ligne pour une escale, a-t-elle des phrases à elle) : ses phrases et le tronc commun, dans l'ordre."""
+    colonnes, propre = [], False
+    for titre, cellule in ligne["colonnes"]:
+        morceaux = decouper(cellule, lieux)
+        if all(vise is None for _, vise in morceaux):
+            colonnes.append((titre, cellule))  # rien d'étiqueté : la cellule telle quelle, ses empreintes ne bougent pas
+            continue
+        gardes = [seg for seg, vise in morceaux if vise is None or lieu in vise]
+        propre = propre or any(vise and lieu in vise for _, vise in morceaux)
+        colonnes.append((titre, " ".join(gardes)))
+    return colonnes, propre
 
 
 TECHNIQUE = re.compile(r"^services|eau|carburant|technique|chantier|accastillage|mise à sec|approvisionnement", re.I)  # colonne de services
@@ -147,7 +228,11 @@ def passages():
             continue
         for (numero, spots), (ligne, section, h2) in zip(par_fiche.items(), lignes):
             for spot in spots:
-                res[f"{donnees.imp.DATASET}/{numero}/{spot}"] = passage(ligne, section, h2)
+                p = passage(ligne, section, h2)
+                if len(spots) > 1:  # D138 : à chaque escale ses phrases, le reste est le tronc commun du secteur
+                    p["colonnes"], propre = pour_lieu(ligne, spot, spots)
+                    p["partage"] = {"cles": [f"{donnees.imp.DATASET}/{numero}/{s}" for s in spots], "propre": propre}
+                res[f"{donnees.imp.DATASET}/{numero}/{spot}"] = p
     for chemin in sorted(GUIDES.glob("[gm]*.md")):  # Guadeloupe, Grenadines, Martinique
         h2 = None
         for s in lire_guide(chemin):
@@ -281,8 +366,9 @@ def construire(d, lieu, voisins, photos, videos=()):
     source = passages().get(lieu["ext_key"])
     p = reecrit(source, descriptions().get(lieu["ext_key"])) if lieu["type"] == "mouillage" else source
     p = textes_uniques.passage(p)  # D036 : aucun texte des guides publié tel quel
+    commun = bool(p and p.get("partage") and not p["partage"]["propre"])  # D138 : un texte de secteur ne présente pas l'escale
     texte_resume = (lieu.get("description")  # rédigée par le fondateur dans l'admin (D015)
-                    or attributs_mouillage.intro(p, nom) or resume(nom, genre, ou, p, de_ou))  # le guide dit plus que « un mouillage de »
+                    or (not commun and attributs_mouillage.intro(p, nom)) or resume(nom, genre, ou, p, de_ou))  # le guide dit plus que « un mouillage de »
     entre = ou_chercher(zone) if ou_chercher(zone) != nom else pays  # pas « Sandy Island (Sandy Island) »
     titre = next(t for t in (f"{nom} ({entre}) : {genre.lower()} | Portolea", f"{nom} : {genre.lower()} | Portolea",
                              f"{nom} | Portolea") if len(t) <= 60 or t.endswith(f"{nom} | Portolea"))

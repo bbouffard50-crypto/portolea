@@ -1784,7 +1784,8 @@ def construire(d, nom, fiche=None, apercu=True, classement_=None):
     courses = courses_ports().get(lieu["ext_key"], [])  # D062 : courses livrées à bord et drives, mouillages compris (fondateur, 26/11)
     documents = documents_ports().get(lieu["ext_key"], []) if port else []
     reservation = reservations_ports().get(lieu["ext_key"], "") if port else ""  # D061
-    partage = port and sum(x["type"] == "port_marina" and fiche_auto.passages().get(x["ext_key"]) is fiche.get("guide_source")
+    meme_ligne = set((fiche.get("guide_source") or {}).get("partage", {}).get("cles", ()))  # D138 : les escales de la même ligne du guide
+    partage = port and sum(x["type"] == "port_marina" and x["ext_key"] in meme_ligne
                            for x in d["lieux"]) > 1  # une ligne du guide pour plusieurs ports : ses chiffres sont à l'un d'eux
     chiffres, entree_guide = services_port.chiffres(fiche.get("guide_source"), donnees.nom_court(lieu["nom"]), partage) if port else ([], False)
     attributs = attributs_du_lieu(lieu, fiche)
@@ -1863,6 +1864,8 @@ def construire(d, nom, fiche=None, apercu=True, classement_=None):
         figure = bloc_carte(fiche, lieu, points, vue, pointes, apercu, plan, regl, ais=relatif.strip("/").split("/", 1)[1] + ".json")
         # D029 : un seul texte, à gauche ; sans guide ni description, le résumé y passe (port compris depuis le 25/11)
         guide = bloc_guide(fiche, zone["nom"], lieu.get("description") or (etof or {}).get("texte") or ("" if fiche.get("guide") else fiche["resume"]), entier=True)
+        if guide["mouillage"] and not (lieu.get("description") or etof) and (fiche.get("guide") or {}).get("partage", {}).get("propre") is False:
+            guide["mouillage"] = f'<h3 class="t-h3">Le secteur</h3>{guide["mouillage"]}'  # D138 : un texte de secteur, pas la description de l'escale
         a_voir = bloc_a_voir(d, lieu, fiche, dims, apercu)
         voisins_ = bloc_voisins(d, lieu, proches, classement_["notes"])
         aucun = "" if voisins_ else f"<p>Aucun autre mouillage ou port répertorié à moins de {RAYON} milles.</p>"
