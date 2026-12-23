@@ -1,6 +1,6 @@
 # État du projet
 - 23/12 D138 (sur `deployer-dev`, rien en prod) : les pages des Caraïbes qui partageaient une ligne de guide ne portent plus que leurs phrases (étiquettes « Grand Anse : … » lues par code) ; les phrases sans escale restent un texte de secteur, intertitre « Le secteur » pour les 493 pages sans phrase propre.
-  320 pages changent (80 lignes), 233 blocs réécrits D036 (0 refus au contrôle), traductions EN/DE/ES/PL des nouveaux blocs à faire passer dès que `traduire.py` d'une autre session a fini ; 83 textes étoffés D131 devenus caducs sur ces pages (à refaire par `rediger_fiches.py`, hors lot). Pages à relire : Grand Anse Bay, Morne Rouge Bay, True Blue Bay, Negril, Crocus Bay, Cockleshell Bay, Road Harbour, Santa Bárbara de Samaná.
+  320 pages changent (80 lignes), 233 blocs réécrits D036 (0 refus au contrôle), 266 blocs traduits EN/DE/ES/PL (Haiku, 0 refus, 1 074 blocs d'autres lots restent en attente) ; 83 textes étoffés D131 devenus caducs sur ces pages (à refaire par `rediger_fiches.py`, hors lot). Pages à relire : Grand Anse Bay, Morne Rouge Bay, True Blue Bay, Negril, Crocus Bay, Cockleshell Bay, Road Harbour, Santa Bárbara de Samaná.
 
 Historique complet des lots : `docs/STATUS-historique.md` (chercher par date ou Dxxx, ne pas lire en entier). État au 17/12/2026.
 
