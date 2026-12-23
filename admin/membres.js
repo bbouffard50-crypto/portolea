@@ -9,16 +9,9 @@
   const ilYa = iso => { const j = jours(iso); return j < 1 ? "aujourd'hui" : j < 2 ? 'hier' : `il y a ${Math.round(j)} j`; };
   const aide = t => el('p', { class: 'a-aide' }, t);
   const nom = m => m.pseudo || m.email || 'compte sans profil';
-  const GENRES = [['avis', 'avis'], ['photos', 'photo{s}'], ['suggestions', 'suggestion{s}'], ['signalements', 'signalement{s} fait{s}'],
+  const GENRES = [['avis', 'avis'], ['photos', 'photo{s}'], ['suggestions', 'lieu{x} ou correction{s} proposé{s}'], ['signalements', 'signalement{s} fait{s}'],
     ['itineraires', 'itinéraire{s}'], ['retours', 'retour{s} d’itinéraire']];
-  const FILTRES = {
-    actifs: m => m.derniere_connexion && jours(m.derniere_connexion) <= 30,
-    dormants: m => !m.derniere_connexion || jours(m.derniere_connexion) > 90,
-    contributeurs: m => m.publiees > 0,
-    signales: m => m.signale > 0,
-    bloques: m => m.bloque,
-    sans_profil: m => !m.pseudo,
-  };
+  const FILTRES = { signales_bloques: m => m.signale > 0 || m.bloque };
 
   function contributions(m) {
     const td = el('td', {});
@@ -26,7 +19,7 @@
     if (!faits.length) td.append(aide('Aucune'));
     for (const [g, libelle] of faits) {
       const c = m.contributions[g];
-      td.append(el('div', {}, `${c.total} ${libelle.replace(/\{s\}/g, c.total > 1 ? 's' : '')}` + (['avis', 'photos', 'suggestions'].includes(g) ? ` (${c.publie} publié${g === 'avis' ? '' : 'e'}${c.publie > 1 ? 's' : ''})` : '')));
+      td.append(el('div', {}, `${c.total} ${libelle.replace(/\{s\}/g, c.total > 1 ? 's' : '').replace(/\{x\}/g, c.total > 1 ? 'x' : '')}` + (['avis', 'photos', 'suggestions'].includes(g) ? ` (${c.publie} publié${g === 'avis' ? '' : 'e'}${c.publie > 1 ? 's' : ''})` : '')));
     }
     if (m.signale) td.append(el('span', { class: 'a-badge a-badge--archive' }, `signalé ${m.signale} fois`));
     return td;
@@ -53,7 +46,7 @@
 
   function ligne(m) {
     const membre = el('td', {}, el('strong', {}, nom(m)), m.pseudo ? aide(m.email) : '',
-      aide([m.role, m.fournisseur, m.langue].filter(Boolean).join(' · ')));
+      aide([m.role, m.fournisseur, m.langue, m.cree_le ? `inscrit le ${jour(m.cree_le)}` : ''].filter(Boolean).join(' · ')));
     if (m.bloque) membre.append(el('span', { class: 'a-badge a-badge--archive' }, 'Bloqué'));
     const connexion = el('td', {}, m.derniere_connexion ? jour(m.derniere_connexion) : 'Jamais',
       m.derniere_connexion ? aide(ilYa(m.derniere_connexion)) : '');
@@ -66,13 +59,13 @@
     for (const b of actions.querySelectorAll('button')) {
       b.addEventListener('click', () => agir(m, { Bloquer: 'bloquer', Débloquer: 'debloquer', Supprimer: 'supprimer' }[b.textContent]));
     }
-    return el('tr', { class: m.bloque ? 'a-bloque' : '' }, membre, el('td', {}, m.cree_le ? jour(m.cree_le) : ''), connexion, contributions(m), actions);
+    return el('tr', { class: m.bloque ? 'a-bloque' : '' }, membre, connexion, contributions(m), actions);
   }
 
   function afficher() {
-    const q = norm($('u-q').value), f = FILTRES[$('u-filtre').value], tri = $('u-tri').value;
+    const q = norm($('u-q').value), f = FILTRES[$('u-filtre').value];
     let liste = R.membres.filter(m => (!f || f(m)) && (!q || norm(`${m.pseudo} ${m.email}`).includes(q)));
-    liste = liste.slice().sort((a, b) => tri === 'publiees' ? b.publiees - a.publiees : String(b[tri] || '').localeCompare(String(a[tri] || '')));
+    liste = liste.slice().sort((a, b) => String(b.cree_le || '').localeCompare(String(a.cree_le || ''))); // les plus récents d'abord
     $('u-corps').replaceChildren(...liste.map(ligne));
     $('u-resume').textContent = `${liste.length} membre${liste.length > 1 ? 's' : ''} affiché${liste.length > 1 ? 's' : ''}`;
   }
@@ -87,7 +80,7 @@
         .map(([n, t]) => el('li', {}, el('strong', {}, String(n)), t.replace(/\{s\}/g, n > 1 ? 's' : ''))));
       const top = R.membres.filter(m => m.publiees).sort((a, b) => b.publiees - a.publiees).slice(0, 10);
       $('u-top').replaceChildren(...(top.length ? top.map(m => el('li', {}, el('strong', {}, nom(m)), ` · ${m.publiees}` +
-        ` (${m.contributions.avis.publie} avis, ${m.contributions.photos.publie} photos, ${m.contributions.suggestions.publie} suggestions)`))
+        ` (${m.contributions.avis.publie} avis, ${m.contributions.photos.publie} photos, ${m.contributions.suggestions.publie} lieux ou corrections)`))
         : [aide('Aucune contribution publiée pour l’instant.')]));
       const max = Math.max(1, ...R.par_mois.map(x => x[1]));
       $('u-mois').replaceChildren(...R.par_mois.map(([mois, n]) => el('li', {}, el('span', {}, mois.split('-').reverse().join('/')),
@@ -99,8 +92,7 @@
     }
   }
 
-  document.addEventListener('membres', () => { if (!R) charger(); });
-  $('u-rafraichir').addEventListener('click', () => charger());
-  for (const id of ['u-filtre', 'u-tri']) $(id).addEventListener('change', () => R && afficher());
+  document.addEventListener('membres', () => charger(Boolean(R)));
+  $('u-filtre').addEventListener('change', () => R && afficher());
   $('u-q').addEventListener('input', () => R && afficher());
 })();

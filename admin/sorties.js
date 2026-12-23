@@ -22,8 +22,8 @@
     }
     $('o-lieux').replaceChildren(...(lieux.size ? [...lieux.values()].sort((a, b) => b.n - a.n || b.dernier.localeCompare(a.dernier)).map(x =>
       el('tr', {}, el('td', {}, x.url ? el('a', { href: `https://portolea.com${x.url}`, target: '_blank', rel: 'noopener' }, x.nom) : x.nom),
-        el('td', {}, TYPES[x.type] || x.type), el('td', {}, x.domaine), el('td', {}, String(x.n)), el('td', {}, jourFr(x.dernier))))
-      : [el('tr', {}, el('td', { colspan: '5' }, 'Aucun clic sur cette période.'))]));
+        el('td', {}, TYPES[x.type] || x.type), el('td', {}, String(x.n), el('p', { class: 'a-aide' }, `${x.domaine} · dernier le ${jourFr(x.dernier)}`))))
+      : [el('tr', {}, el('td', { colspan: '3' }, 'Aucun clic sur cette période.'))]));
     $('o-jours').replaceChildren(...[...parJour.entries()].sort((a, b) => b[0].localeCompare(a[0])).map(([j, t]) =>
       el('tr', {}, el('td', {}, jourFr(j)), el('td', {}, String(t.reservation)), el('td', {}, String(t.clearance)),
         el('td', {}, String(t.reservation + t.clearance)))));
@@ -43,7 +43,6 @@
     }
   }
 
-  document.addEventListener('sorties', () => { if (!lignes) charger(); });
-  $('o-rafraichir').addEventListener('click', charger);
+  document.addEventListener('sorties', charger);
   for (const id of ['o-periode', 'o-type']) $(id).addEventListener('change', () => { if (lignes) afficher(); });
 })();

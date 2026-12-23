@@ -1,11 +1,11 @@
-/* Admin Nootic — file « À valider » (D042, docs/AVIS.md §6) : avis, photos, suggestions et signalements en attente dans
+/* Admin Portolea — file « À traiter » (D042, docs/AVIS.md §6) : avis, photos, suggestions et signalements en attente dans
    Supabase, servis par /api/moderation (clé de service côté serveur). Publier, refuser avec motif, corriger puis publier ;
    P / R au clavier, flèches entre les entrées. S'appuie sur admin.js ($, el, api, parCle, message). */
 'use strict';
 (function () {
-  const GENRES = { avis: 'Avis', photo: 'Photo', suggestion: 'Suggestion', signalement: 'Signalement' };
+  const GENRES = { avis: 'Avis', photo: 'Photo', suggestion: 'Proposition', signalement: 'Signalement' };
   const ROLES = { membre: 'membre', confiance: 'contributeur de confiance', moderateur: 'modérateur', editeur: 'éditeur', admin: 'admin' };
-  const SUGGESTION = { ajout: 'Nouveau lieu proposé', modification: 'Modification proposée', erreur: 'Erreur signalée' };
+  const SUGGESTION = { ajout: 'Lieu proposé par un membre', modification: 'Correction proposée', erreur: 'Erreur signalée' };
   const STATUTS = { en_relecture: 'En attente', publie: 'Publié', refuse: 'Refusé', retire: 'Retiré' };
   const ETATS = { complete: 'complète la fiche', confirme: 'confirme', ecart: 'écart léger', conflit: 'conflit' };
   const TYPES_ECART = { securite: 'Sécurité', fait: 'Fait constaté', confort: 'Confort', etoiles: 'Étoiles' };
@@ -70,7 +70,7 @@
         const r = await api('api/photo-fiche', { id: p.id, mode: choix.value });
         choix.replaceWith(el('span', { class: 'a-aide' }, 'Sur la fiche')); ok.remove();
         rappeler();
-        message(zoneMsg(), r.message || 'Photo ajoutée à la fiche : « Mettre à jour le site » pour la voir en ligne.');
+        message(zoneMsg(), r.message || 'Photo ajoutée à la fiche : « Mettre à jour le site d’essai » (Publier) pour la voir en ligne.');
       } catch (err) { ok.disabled = choix.disabled = false; message(zoneMsg(), err.message, true); }
     });
     return el('div', { class: 'a-carte__fiche-photo' }, choix, ok);
@@ -88,7 +88,8 @@
         carte.querySelectorAll('button, select, input, textarea').forEach(b => { b.disabled = true; });
         if (zoneMsg() === 'av') { A = null; setTimeout(() => chargerAvis(true), 1200); } else { F.total -= 1; resume(); }
         if (r.export) rappeler();
-        message(zoneMsg(), `${GENRES[genre]} : ${action === 'refuser' || action === 'rejeter' ? 'refusé' : action === 'retirer' ? 'retiré' : action === 'traiter' ? 'traité' : 'publié'}.${r.export ? ' ' + r.export : ''}`);
+        const quoi = genre === 'suggestion' ? SUGGESTION[x.genre] || GENRES[genre] : GENRES[genre];
+        message(zoneMsg(), `${quoi} : ${action === 'refuser' || action === 'rejeter' ? (genre === 'signalement' ? 'classé non retenu' : 'refusé') : action === 'retirer' ? 'retiré' : action === 'traiter' ? 'classé fait' : action === 'accepter' ? 'accepté' : 'publié'}.${r.export ? ' ' + r.export : ''}`);
         suivant(carte);
       } catch (err) { message(zoneMsg(), err.message, true); }
     };
@@ -147,14 +148,14 @@
           const rep = await api('api/reporter', { k: r.k, contenu: x.contenu || {} });  // ce que le membre a saisi → En bref de la fiche
           charger(r.etat); rappeler();
           await decider('accepter', { place_ext_key: r.k });
-          message(zoneMsg(), `Fiche créée en brouillon${rep.n ? ` avec ${rep.n} détail${rep.n > 1 ? 's' : ''} du membre` : ''}${rep.refuses.length ? ` (écartés : ${rep.refuses.join(', ')})` : ''}. Dans Tableaux, « Compléter avec l’agent » cherche ce qui manque.`);
+          message(zoneMsg(), `Fiche créée en brouillon${rep.n ? ` avec ${rep.n} détail${rep.n > 1 ? 's' : ''} du membre` : ''}${rep.refuses.length ? ` (écartés : ${rep.refuses.join(', ')})` : ''}. Dans sa fiche, « Chercher sur le web » complète ce qui manque (sur le Mac).`);
         } catch (err) { message(zoneMsg(), err.message, true); }
       });
       ref.addEventListener('click', refuser);
       zone.append(accepter, ref, motif, precision);
       carte.dataset.p = 'accepter';
     } else {
-      const traiter = b('Traité', null, true), rejeter = b('Rejeter');
+      const traiter = b('Classer : fait', null, true), rejeter = b('Classer : non retenu');
       const reponse = el('input', { type: 'text', placeholder: 'Réponse à l’auteur (DSA)', maxlength: '500' });
       traiter.addEventListener('click', () => decider('traiter', { reponse: reponse.value }));
       rejeter.addEventListener('click', () => decider('rejeter', { reponse: reponse.value || 'Signalement non retenu.' }));
@@ -223,7 +224,7 @@
         voir.addEventListener('click', () => { basculer('carte'); if (carte) carte.flyTo({ center: [x.lon, x.lat], zoom: 14 }); });
         c.append(voir, el('p', { class: 'a-aide' }, '« Créer la fiche » ajoute un point en brouillon (note : proposé par le membre) et accepte la proposition ; '
           + 'un doublon se refuse avec le motif « Doublon ».'));
-      } else c.append(el('p', { class: 'a-aide' }, 'Accepter enregistre la décision ; la fiche se corrige ensuite dans Carte ou Tableaux.'));
+      } else c.append(el('p', { class: 'a-aide' }, 'Accepter enregistre la décision ; la fiche se corrige ensuite dans « Fiches ».'));
     } else {
       c.append(el('p', { class: 'a-carte__texte' }, `${x.objet} ${x.objet_id} · motif : ${x.motif}${x.email ? ` · ${x.email}` : ''}`));
       if (x.texte) c.append(el('p', { class: 'a-carte__texte' }, x.texte));
@@ -240,8 +241,8 @@
     $('av-compte').textContent = String(na);
     $('av-compte').hidden = !na;
     if (!F) return;
-    $('m-resume').textContent = n ? `${F.avis.length} avis · ${F.photos.length} photos · ${F.suggestions.length} suggestions · ${F.signalements.length} signalements`
-      : 'Rien à valider.';
+    $('m-resume').textContent = n ? `${F.avis.length} avis · ${F.photos.length} photos · ${F.suggestions.length} lieux ou corrections proposés · ${F.signalements.length} signalements`
+      : 'Rien à traiter.';
   }
 
   async function charger() {
@@ -256,6 +257,7 @@
     $('m-liste').replaceChildren(...tout.map(([g, x]) => carteModeration(g, x)));
     charge = true;
     if (carte && carte.isStyleLoaded && carte.isStyleLoaded()) propositionsCarte(); else if (carte) carte.on('load', propositionsCarte);
+    chargerEcarts();
   }
 
   // Lieux proposés en orange sur la carte (comme les tracés « À rattacher »), bulle au clic.
@@ -282,9 +284,8 @@
     $('av-compte').textContent = String(c.en_relecture);
     $('av-compte').hidden = !c.en_relecture;
     afficherAvis();
-    chargerEcarts();
   }
-  // Écarts à arbitrer (D072) : Garder la fiche (valeur du fondateur), Adopter celle des avis, Attendre le prochain avis.
+  // Avis qui contredisent une fiche (D072, « écarts ») : Garder la fiche (valeur du fondateur), Suivre les avis, Plus tard (attendre le prochain avis).
   async function chargerEcarts() {
     let e;
     try { e = (await api('api/ecarts')).ecarts; } catch (err) { $('av-ecarts').hidden = true; return; }
@@ -293,10 +294,11 @@
       const c = el('li', { class: `a-carte a-ecart a-ecart--${x.type}` },
         el('div', { class: 'a-carte__tete' }, el('span', { class: 'a-carte__genre' }, TYPES_ECART[x.type] || x.type), el('strong', {}, lienLieu(x.k)),
           el('span', { class: 'a-carte__auteur' }, `${x.libelle} · ${x.n} avis`)),
-        el('p', { class: 'a-carte__texte' }, `Fiche : ${x.fiche} · avis : ${x.avis}`));
+        el('p', { class: 'a-carte__texte' }, x.type === 'etoiles' ? `Les avis donnent ${x.avis}, la fiche ${x.fiche}.`
+          : `${x.n} avis ${x.n > 1 ? 'disent' : 'dit'} « ${x.avis} », la fiche dit « ${x.fiche} ».`));
       const zone = el('div', { class: 'a-carte__actions' });
       const choix = x.type === 'etoiles' ? [['attendre', 'Vu', true]]
-        : [['garder', 'Garder la fiche', false], ['adopter', `Adopter « ${x.avis} »`, true], ['attendre', 'Attendre le prochain avis', false]];
+        : [['garder', 'Garder la fiche', false], ['adopter', 'Suivre les avis', true], ['attendre', 'Plus tard', false]];
       for (const [decision, texte, principal] of choix) {
         const b = el('button', { type: 'button', class: `a-bouton${principal ? ' a-bouton--principal' : ''}` }, texte);
         b.addEventListener('click', async () => {
@@ -305,8 +307,8 @@
             await api('api/ecart', { k: x.k, cle: x.cle, decision });
             c.classList.add('a-carte--fait');
             if (decision !== 'attendre') rappeler();
-            message('av', decision === 'attendre' ? 'Écart mis en attente du prochain avis.' : 'Fiche mise à jour : « Mettre à jour le site » pour la mettre en ligne.');
-          } catch (err) { zone.querySelectorAll('button').forEach(y => { y.disabled = false; }); message('av', err.message, true); }
+            message(zoneMsg(), decision === 'attendre' ? 'On attend le prochain avis.' : 'Fiche mise à jour : « Mettre à jour le site d’essai » (Publier) pour la mettre en ligne.');
+          } catch (err) { zone.querySelectorAll('button').forEach(y => { y.disabled = false; }); message(zoneMsg(), err.message, true); }
         });
         zone.append(b);
       }
@@ -322,12 +324,10 @@
     $('av-liste').replaceChildren(...(liste.length ? liste.map(x => carteModeration('avis', x)) : [el('li', { class: 'a-aide' }, 'Aucun avis.')]));
     F = ancien;
   }
-  document.addEventListener('avis', () => { if (!A) chargerAvis(); });
+  document.addEventListener('avis', () => chargerAvis(Boolean(A)));
   $('av-statut').addEventListener('change', () => chargerAvis());
   $('av-q').addEventListener('input', afficherAvis);
-  $('av-rafraichir').addEventListener('click', () => chargerAvis());
-  document.addEventListener('moderation', () => { if (!charge) charger(); });
-  $('m-rafraichir').addEventListener('click', charger);
+  document.addEventListener('moderation', charger);
   // Le badge au chargement de l'admin, sans bloquer le reste ; sans clé de service, il reste caché.
   document.addEventListener('etat', () => { if (!charge && !F) api('api/moderation').then(f => { F = f; resume(); }, () => {}); }, { once: true });
 })();

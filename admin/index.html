@@ -21,342 +21,386 @@
   <script src="campagnes.js" defer></script>
   <script src="sorties.js" defer></script>
   <script src="annuaires.js" defer></script>
+  <script src="accueil.js" defer></script>
 </head>
 <body>
   <header class="a-tete">
     <h1>Portolea <span>administration</span></h1>
+    <nav class="a-menu" id="menu" aria-label="Menu">
+      <button type="button" id="voir-accueil" data-vue="accueil" aria-pressed="true">Aujourd’hui</button>
+      <button type="button" id="voir-carte" data-vue="carte" aria-pressed="false">Fiches</button>
+      <button type="button" id="voir-communaute" data-section="communaute" aria-pressed="false">Communauté <span id="m-compte" class="a-pastille" hidden></span></button>
+      <button type="button" id="voir-publier" data-vue="publications" aria-pressed="false">Publier <span id="p-compte" class="a-pastille" hidden></span></button>
+      <div class="a-menu__feuille" id="menu-feuille">
+        <button type="button" id="voir-campagne" data-section="campagne" aria-pressed="false">Campagne</button>
+        <details class="a-outils" id="outils">
+          <summary>Outils <span aria-hidden="true">▾</span></summary>
+          <div class="a-outils__liste">
+            <button type="button" id="voir-tableaux" data-vue="tableaux">Tableau d’édition en série</button>
+            <button type="button" id="importer">Importer / exporter des fiches</button>
+            <button type="button" id="t-traces" hidden></button>
+            <button type="button" id="voir-sources" data-vue="sources">Surveillance des sites sources</button>
+            <button type="button" id="ajouter" aria-pressed="false">Ajouter un point sur la carte</button>
+            <button type="button" id="deconnexion">Se déconnecter</button>
+          </div>
+        </details>
+      </div>
+      <button type="button" id="menu-plus" class="a-menu__plus" aria-expanded="false" aria-controls="menu-feuille">Plus</button>
+    </nav>
     <p id="compte" class="a-compte"></p>
-    <div class="a-vue" role="group" aria-label="Affichage">
-      <button type="button" id="voir-tableaux" aria-pressed="true">Tableaux</button>
-      <button type="button" id="voir-carte" aria-pressed="false">Carte</button>
-      <button type="button" id="voir-avis" aria-pressed="false">Avis <span id="av-compte" class="a-badge a-badge--brouillon" hidden></span></button>
-      <button type="button" id="voir-moderation" aria-pressed="false">À valider <span id="m-compte" class="a-badge a-badge--brouillon" hidden></span></button>
-      <button type="button" id="voir-sources" aria-pressed="false">Sources</button>
-      <button type="button" id="voir-membres" aria-pressed="false">Membres</button>
-      <button type="button" id="voir-publications" aria-pressed="false">Publications <span id="p-compte" class="a-badge a-badge--brouillon" hidden></span></button>
-      <button type="button" id="voir-campagnes" aria-pressed="false">Campagnes</button>
-      <button type="button" id="voir-sorties" aria-pressed="false">Clics</button>
-      <button type="button" id="voir-annuaires" aria-pressed="false">Annuaires</button>
-    </div>
-    <button type="button" id="exporter" class="a-bouton" title="Exporte les fiches de la liste affichée, filtres compris">Exporter</button>
-    <a class="a-lien" id="tout-exporter" href="api/export" download title="Toutes les fiches, sans filtre">tout exporter</a>
-    <button type="button" id="importer" class="a-bouton">Importer</button>
-    <button type="button" id="ajouter" class="a-bouton">Ajouter un point</button>
-    <button type="button" id="construire" class="a-bouton a-bouton--principal">Mettre à jour le site</button>
-    <div id="etat-site" class="a-etat" aria-live="polite"></div>
-    <button type="button" id="deconnexion" class="a-lien">Se déconnecter</button>
   </header>
-  <main id="vue-tableaux" class="a-tableaux">
-    <div class="a-tableaux__barre">
-      <div class="a-onglets" role="tablist" id="t-onglets">
-        <button type="button" role="tab" data-table="iles" aria-selected="false">Îles et zones</button>
-        <button type="button" role="tab" data-table="port_marina" aria-selected="false">Ports et marinas</button>
-        <button type="button" role="tab" data-table="mouillage" aria-selected="true">Mouillages</button>
-      </div>
-      <input type="search" id="t-q" placeholder="Chercher" aria-label="Chercher dans le tableau">
-      <select id="t-pays" aria-label="Pays"><option value="">Tous les pays</option></select>
-      <select id="t-niveau" aria-label="Niveau" hidden>
-        <option value="ile">Îles seulement</option>
-        <option value="">Pays, régions, archipels et îles</option>
-      </select>
-      <button type="button" id="t-traces" class="a-bouton a-bouton--rappel" hidden></button>
-      <button type="button" id="t-enregistrer" class="a-bouton a-bouton--principal" disabled>Enregistrer les modifications</button>
-      <p id="t-etat" class="a-message" aria-live="polite"></p>
-    </div>
-    <div class="a-table-defile">
-      <table class="a-table">
-        <thead id="t-tete"></thead>
-        <tbody id="t-corps"></tbody>
-      </table>
-    </div>
-  </main>
-  <main id="vue-avis" class="a-moderation" hidden>
-    <div class="a-moderation__barre">
-      <select id="av-statut" aria-label="Statut des avis">
-        <option value="en_relecture">En attente de modération</option>
-        <option value="publie">Publiés</option>
-        <option value="refuse">Refusés</option>
-        <option value="retire">Retirés</option>
-        <option value="">Tous</option>
-      </select>
-      <input type="search" id="av-q" placeholder="Lieu, pseudo, texte" aria-label="Chercher dans les avis">
-      <p id="av-resume" class="a-aide"></p>
-      <button type="button" id="av-rafraichir" class="a-bouton">Rafraîchir</button>
-    </div>
-    <p id="av-message" class="a-message" aria-live="polite"></p>
-    <section id="av-ecarts" class="a-ecarts" hidden>
-      <h2 class="a-ecarts__titre">Écarts à arbitrer</h2>
-      <p class="a-aide">Ce que les avis publiés contredisent sur la fiche : sécurité dès un avis plus bas, faits constatés différents, confort quand trois avis récents s’écartent de deux crans dans le même sens.</p>
-      <ul id="av-ecarts-liste" class="a-cartes"></ul>
-    </section>
-    <ul id="av-liste" class="a-cartes"></ul>
-  </main>
-  <main id="vue-moderation" class="a-moderation" hidden>
-    <div class="a-moderation__barre">
-      <p id="m-resume" class="a-aide"></p>
-      <button type="button" id="m-rafraichir" class="a-bouton">Rafraîchir</button>
-      <p class="a-aide">P publie, R refuse, flèches pour passer d’une entrée à l’autre.</p>
-    </div>
-    <p id="m-message" class="a-message" aria-live="polite"></p>
-    <ul id="m-liste" class="a-cartes"></ul>
-  </main>
-  <main id="vue-sources" class="a-moderation" hidden>
-    <div class="a-moderation__barre">
-      <p id="s-resume" class="a-aide"></p>
-      <button type="button" id="s-rafraichir" class="a-bouton">Rafraîchir</button>
-    </div>
-    <p id="s-message" class="a-message" aria-live="polite"></p>
-    <div class="a-table-defile"><table class="a-table a-sources">
-      <thead><tr><th>Source</th><th>Dernier passage</th><th>Bilan</th><th>Pages touchées</th><th>Prochain passage</th></tr></thead>
-      <tbody id="s-corps"></tbody>
-    </table></div>
-  </main>
-  <main id="vue-campagnes" class="a-moderation" hidden>
-    <div class="a-moderation__barre">
-      <p id="c-resume" class="a-aide"></p>
-      <button type="button" id="c-rafraichir" class="a-bouton">Rafraîchir</button>
-    </div>
-    <p id="c-message" class="a-message" aria-live="polite"></p>
-    <h2 class="a-ecarts__titre">Prochains envois</h2>
-    <ul id="c-prochains"></ul>
-    <h2 class="a-ecarts__titre">Par contact</h2>
-    <div class="a-table-defile"><table class="a-table a-sources">
-      <thead id="c-tete"></thead>
-      <tbody id="c-corps"></tbody>
-    </table></div>
-  </main>
-  <main id="vue-sorties" class="a-moderation" hidden>
-    <div class="a-moderation__barre">
-      <label>Période <select id="o-periode"><option value="7">7 jours</option><option value="30" selected>30 jours</option>
-        <option value="90">90 jours</option><option value="0">Depuis le début</option></select></label>
-      <label>Démarche <select id="o-type"><option value="">Toutes</option><option value="reservation">Réservation de place</option>
-        <option value="clearance">Clearance</option></select></label>
-      <p id="o-resume" class="a-aide"></p>
-      <button type="button" id="o-rafraichir" class="a-bouton">Rafraîchir</button>
-    </div>
-    <p id="o-message" class="a-message" aria-live="polite"></p>
-    <h2 class="a-ecarts__titre">Par lieu</h2>
-    <div class="a-table-defile"><table class="a-table a-sources">
-      <thead><tr><th>Lieu</th><th>Démarche</th><th>Site visé</th><th>Clics</th><th>Dernier clic</th></tr></thead>
-      <tbody id="o-lieux"></tbody>
-    </table></div>
-    <h2 class="a-ecarts__titre">Par jour</h2>
-    <div class="a-table-defile"><table class="a-table a-sources">
-      <thead><tr><th>Jour</th><th>Réservation de place</th><th>Clearance</th><th>Total</th></tr></thead>
-      <tbody id="o-jours"></tbody>
-    </table></div>
-  </main>
-  <main id="vue-annuaires" class="a-moderation" hidden>
-    <div class="a-moderation__barre">
-      <p id="an-resume" class="a-aide"></p>
-      <button type="button" id="an-rafraichir" class="a-bouton">Rafraîchir</button>
-    </div>
-    <p id="an-message" class="a-message" aria-live="polite"></p>
-    <h2 class="a-ecarts__titre">En ligne</h2>
-    <div class="a-table-defile"><table class="a-table a-sources">
-      <thead><tr><th>Annuaire</th><th>Lien obtenu</th><th>État</th><th>Date</th></tr></thead>
-      <tbody id="an-en-ligne"></tbody>
-    </table></div>
-    <h2 class="a-ecarts__titre">Soumis, réponse attendue</h2>
-    <div class="a-table-defile"><table class="a-table a-sources">
-      <thead><tr><th>Annuaire</th><th>État</th><th>Suite</th><th>Date</th></tr></thead>
-      <tbody id="an-soumis"></tbody>
-    </table></div>
-    <h2 class="a-ecarts__titre">À faire de ton côté (compte, captcha, décision)</h2>
-    <div class="a-table-defile"><table class="a-table a-sources">
-      <thead><tr><th>Annuaire</th><th>État</th><th>Quoi faire</th></tr></thead>
-      <tbody id="an-toi"></tbody>
-    </table></div>
-    <h2 class="a-ecarts__titre">À relancer par Claude</h2>
-    <div class="a-table-defile"><table class="a-table a-sources">
-      <thead><tr><th>Annuaire</th><th>État</th><th>Quand</th></tr></thead>
-      <tbody id="an-claude"></tbody>
-    </table></div>
-    <details>
-      <summary id="an-ecartes-titre">Écartés, avec le motif</summary>
-      <div class="a-table-defile"><table class="a-table a-sources">
-        <thead><tr><th>Annuaire</th><th>Motif</th></tr></thead>
-        <tbody id="an-ecartes"></tbody>
-      </table></div>
-    </details>
-  </main>
-  <main id="vue-publications" class="a-moderation" hidden>
-    <div class="a-moderation__barre">
-      <p id="p-resume" class="a-aide"></p>
-      <button type="button" id="p-rafraichir" class="a-bouton">Rafraîchir</button>
-    </div>
-    <p id="p-message" class="a-message" aria-live="polite"></p>
-    <div id="p-postes" class="a-postes"></div>
-    <section class="a-promotion">
-      <h2 class="a-ecarts__titre">Mettre en production</h2>
-      <div id="p-promotion"></div>
-      <button type="button" id="p-promouvoir" class="a-bouton a-bouton--principal" disabled>Mettre en production</button>
-    </section>
-    <h2 class="a-ecarts__titre">Constructions et publications</h2>
-    <div class="a-table-defile"><table class="a-table a-sources">
-      <thead><tr><th>Quoi</th><th>Vers</th><th>État</th><th>Début</th><th>Durée</th><th>Version</th><th>Lancé par</th></tr></thead>
-      <tbody id="p-corps"></tbody>
-    </table></div>
-  </main>
-  <main id="vue-membres" class="a-moderation" hidden>
-    <ul id="u-chiffres" class="a-chiffres"></ul>
-    <div class="a-moderation__barre">
-      <select id="u-filtre" aria-label="Filtrer les membres">
-        <option value="">Tous</option><option value="actifs">Connectés depuis 30 jours</option>
-        <option value="dormants">Sans connexion depuis 90 jours</option><option value="contributeurs">Contributeurs</option>
-        <option value="signales">Signalés</option><option value="bloques">Bloqués</option><option value="sans_profil">Sans profil</option>
-      </select>
-      <select id="u-tri" aria-label="Trier les membres">
-        <option value="cree_le">Plus récents</option><option value="derniere_connexion">Dernière connexion</option>
-        <option value="publiees">Plus gros contributeurs</option>
-      </select>
-      <input type="search" id="u-q" placeholder="Pseudo, adresse" aria-label="Chercher un membre">
-      <p id="u-resume" class="a-aide"></p>
-      <button type="button" id="u-rafraichir" class="a-bouton">Rafraîchir</button>
-    </div>
-    <p id="u-message" class="a-message" aria-live="polite"></p>
-    <div class="a-membres__haut">
-      <section><h2 class="a-ecarts__titre">Plus gros contributeurs</h2>
-        <p class="a-aide">Avis, photos et suggestions publiés.</p><ol id="u-top"></ol></section>
-      <section><h2 class="a-ecarts__titre">Comptes créés par mois</h2><ul id="u-mois" class="a-barres"></ul></section>
-    </div>
-    <div class="a-table-defile"><table class="a-table a-membres">
-      <thead><tr><th>Membre</th><th>Créé le</th><th>Dernière connexion</th><th>Contributions</th><th>Actions</th></tr></thead>
-      <tbody id="u-corps"></tbody>
-    </table></div>
-  </main>
-  <main id="vue-carte" class="a-corps" hidden>
-    <aside class="a-panneau">
-      <div id="vues">
-        <div class="a-onglets" role="tablist">
-          <button type="button" role="tab" id="onglet-lieux" aria-controls="vue-lieux" aria-selected="true">Lieux</button>
-          <button type="button" role="tab" id="onglet-zones" aria-controls="vue-zones" aria-selected="false">Îles et zones</button>
-          <button type="button" role="tab" id="onglet-traces" aria-controls="vue-traces" aria-selected="false" hidden>À rattacher</button>
-        </div>
-        <section id="vue-lieux" role="tabpanel" aria-labelledby="onglet-lieux">
-          <div class="a-filtres">
-            <input type="search" id="q" placeholder="Chercher un lieu" aria-label="Chercher un lieu">
-            <select id="f-pays" aria-label="Pays"><option value="">Tous les pays</option></select>
-            <select id="f-type" aria-label="Type"><option value="">Tous les types</option></select>
-            <select id="f-coord" aria-label="Position">
-              <option value="">Toutes les positions</option>
-              <option value="ok">Position vérifiée</option>
-              <option value="approx">Position à vérifier</option>
-              <option value="nc">Sans position</option>
-            </select>
-            <select id="f-pub" aria-label="Publication">
-              <option value="">Toutes les publications</option>
-              <option value="publie">Publiés</option>
-              <option value="brouillon">Brouillons</option>
-              <option value="archive">Archivés</option>
-            </select>
-          </div>
-          <p id="n-lieux" class="a-aide"></p>
-          <ul id="liste-lieux" class="a-liste"></ul>
-        </section>
-        <section id="vue-traces" role="tabpanel" aria-labelledby="onglet-traces" hidden>
-          <p class="a-aide">Tracés de Google Earth sans lieu (sans nom, nom inconnu ou ambigu), en orange sur la carte. Rattachez-les
-            à un lieu proche, faites-en un nouveau mouillage (en brouillon) ou écartez-les ; réimporter le même fichier ne les ramène pas.</p>
-          <ul id="liste-traces" class="a-liste a-traces"></ul>
-        </section>
-        <section id="vue-zones" role="tabpanel" aria-labelledby="onglet-zones" hidden>
-          <div class="a-filtres">
-            <input type="search" id="q-zones" placeholder="Chercher une île, un archipel…" aria-label="Chercher une zone">
-          </div>
-          <ul id="liste-zones" class="a-liste"></ul>
-        </section>
-      </div>
 
-      <form id="form-lieu" class="a-form" hidden novalidate>
-        <button type="button" class="a-retour" data-retour>← Retour à la liste</button>
-        <h2 id="l-titre"></h2>
-        <p id="l-cle" class="a-aide"></p>
-        <label>Nom <input id="l-nom" maxlength="150" autocomplete="off"></label>
-        <p class="a-aide">Renommer ne change pas l’adresse de la fiche.</p>
-        <label>Type <select id="l-type"></select></label>
-        <label>Île ou zone <select id="l-zone"></select></label>
-        <fieldset>
-          <legend>Position</legend>
-          <div class="a-ligne">
-            <label>Latitude <input id="l-lat" inputmode="decimal" autocomplete="off"></label>
-            <label>Longitude <input id="l-lon" inputmode="decimal" autocomplete="off"></label>
+  <!-- Aujourd’hui : ce qui attend une décision, l’état du site, ce qui est à surveiller (accueil.js) -->
+  <div class="a-section" id="section-accueil">
+    <main id="vue-accueil" class="a-accueil">
+      <p id="ac-message" class="a-message" aria-live="polite"></p>
+      <div id="ac-corps"></div>
+    </main>
+  </div>
+
+  <!-- Fiches : une seule porte pour les lieux et les zones (admin.js) -->
+  <div class="a-section" id="section-fiches" hidden>
+    <div class="a-bascule a-mobile" role="group" aria-label="Affichage">
+      <button type="button" id="fiches-liste" aria-pressed="true">Liste</button>
+      <button type="button" id="fiches-carte" aria-pressed="false">Carte</button>
+    </div>
+    <main id="vue-carte" class="a-corps">
+      <aside class="a-panneau">
+        <div id="vues">
+          <div class="a-onglets" role="tablist">
+            <button type="button" role="tab" id="onglet-lieux" aria-controls="vue-lieux" aria-selected="true">Lieux</button>
+            <button type="button" role="tab" id="onglet-zones" aria-controls="vue-zones" aria-selected="false">Îles et zones</button>
+            <button type="button" role="tab" id="onglet-traces" aria-controls="vue-traces" aria-selected="false" hidden>À rattacher</button>
           </div>
-          <label>Statut
-            <select id="l-coord">
-              <option value="ok">Vérifiée</option>
-              <option value="approx">À vérifier (approximative)</option>
-              <option value="nc">Sans position</option>
-            </select>
-          </label>
-          <p id="l-aide-position" class="a-aide"></p>
-          <label>Ce point est
-            <select id="l-nature">
-              <option value="">Non précisé</option>
-              <option value="mouillage">Dans le mouillage</option>
-              <option value="repere">Un repère à proximité (bourg, quai, pointe, îlet)</option>
-            </select>
-          </label>
-          <div class="a-ligne">
-            <button type="button" id="l-polygone-dessiner" class="a-bouton" aria-pressed="false">Tracer la zone de mouillage</button>
-            <button type="button" id="l-polygone-effacer" class="a-bouton">Effacer la zone</button>
-          </div>
-          <p id="l-aide-polygone" class="a-aide"></p>
-        </fieldset>
-        <fieldset id="l-services" hidden>
-          <legend>Services du port</legend>
-          <div id="l-services-lignes" class="a-services"></div>
-          <p class="a-aide">« Auto » reprend le site officiel du port, le guide ou OpenStreetMap.</p>
-        </fieldset>
-        <fieldset id="l-sources" hidden>
-          <legend>Sources de la fiche</legend>
-          <p class="a-aide">Pages relues par la surveillance des sites (au plus tous les 7 jours après un changement, jusqu’à 56 jours sinon) ; les changements arrivent dans le mail du lundi. La fiche hérite des sources de son île et de son pays.</p>
-          <div id="l-sources-liste" class="a-sources-lieu"></div>
-          <details id="l-sources-ecartees" class="a-sources-lieu" hidden><summary></summary><div></div></details>
-          <div class="a-sources-lieu__ajout">
-            <label>Ajouter une adresse <input id="l-source-url" type="url" inputmode="url" placeholder="https://…" autocomplete="off" maxlength="500"></label>
-            <div class="a-ligne">
-              <label>Genre <select id="l-source-genre"></select></label>
-              <label>Pour <select id="l-source-pour"></select></label>
+          <section id="vue-lieux" role="tabpanel" aria-labelledby="onglet-lieux">
+            <div class="a-filtres">
+              <input type="search" id="q" placeholder="Chercher un lieu" aria-label="Chercher un lieu">
+              <select id="f-pays" aria-label="Pays"><option value="">Tous les pays</option></select>
+              <select id="f-type" aria-label="Type"><option value="">Tous les types</option></select>
+              <select id="f-pub" aria-label="Publication">
+                <option value="">Publiés et brouillons</option>
+                <option value="publie">Publiés</option>
+                <option value="brouillon">Brouillons</option>
+                <option value="archive">Archivés</option>
+              </select>
+              <select id="f-coord" aria-label="Position" hidden>
+                <option value="">Toutes les positions</option>
+                <option value="ok">Position vérifiée</option>
+                <option value="approx">Position à vérifier</option>
+                <option value="nc">Sans position</option>
+              </select>
             </div>
-            <button type="button" id="l-source-ajouter" class="a-bouton">Ajouter et suivre</button>
-          </div>
-          <p id="l-sources-message" class="a-message" aria-live="polite"></p>
-        </fieldset>
-        <label>Publication
-          <select id="l-pub">
-            <option value="publie">Publié</option>
-            <option value="brouillon">Brouillon (absent du site)</option>
-            <option value="archive">Archivé (absent du site)</option>
-          </select>
-        </label>
-        <label>Note interne <textarea id="l-note" rows="3" maxlength="1000"></textarea></label>
-        <p class="a-aide">Jamais affichée sur le site.</p>
-        <div class="a-actions">
-          <button type="submit" class="a-bouton a-bouton--principal">Enregistrer</button>
-          <button type="button" class="a-bouton" data-retour>Annuler</button>
-          <a id="l-voir" target="_blank" rel="noopener">Voir la fiche ↗</a>
+            <p id="n-lieux" class="a-aide"></p>
+            <ul id="liste-lieux" class="a-liste"></ul>
+          </section>
+          <section id="vue-traces" role="tabpanel" aria-labelledby="onglet-traces" hidden>
+            <p class="a-aide">Tracés de Google Earth sans lieu (sans nom, nom inconnu ou ambigu), en orange sur la carte. Rattachez-les
+              à un lieu proche, faites-en un nouveau mouillage (en brouillon) ou écartez-les ; réimporter le même fichier ne les ramène pas.</p>
+            <ul id="liste-traces" class="a-liste a-traces"></ul>
+          </section>
+          <section id="vue-zones" role="tabpanel" aria-labelledby="onglet-zones" hidden>
+            <div class="a-filtres">
+              <input type="search" id="q-zones" placeholder="Chercher une île, un archipel…" aria-label="Chercher une zone">
+            </div>
+            <ul id="liste-zones" class="a-liste"></ul>
+          </section>
         </div>
-        <p id="l-message" class="a-message" aria-live="polite"></p>
-      </form>
 
-      <form id="form-zone" class="a-form" hidden novalidate>
-        <button type="button" class="a-retour" data-retour>← Retour à la liste</button>
-        <h2 id="z-titre"></h2>
-        <p id="z-info" class="a-aide"></p>
-        <label>Nom <input id="z-nom" maxlength="150" autocomplete="off"></label>
-        <label>Rattachée à <select id="z-parent"></select></label>
-        <label>Texte de présentation <textarea id="z-texte" rows="8" maxlength="1500"></textarea></label>
-        <p class="a-aide">Affiché en tête de la page de la zone. Une ligne vide sépare deux paragraphes.</p>
-        <div class="a-actions">
-          <button type="submit" class="a-bouton a-bouton--principal">Enregistrer</button>
-          <button type="button" class="a-bouton" data-retour>Annuler</button>
-          <a id="z-voir" target="_blank" rel="noopener">Voir la page ↗</a>
+        <form id="form-lieu" class="a-form" hidden novalidate>
+          <button type="button" class="a-retour" data-retour>← Retour à la liste</button>
+          <h2 id="l-titre"></h2>
+          <p id="l-cle" class="a-aide"></p>
+          <label>Nom <input id="l-nom" maxlength="150" autocomplete="off"></label>
+          <p class="a-aide">Renommer ne change pas l’adresse de la fiche.</p>
+          <label>Type <select id="l-type"></select></label>
+          <label>Île ou zone <select id="l-zone"></select></label>
+          <fieldset>
+            <legend>Position</legend>
+            <div class="a-ligne">
+              <label>Latitude <input id="l-lat" inputmode="decimal" autocomplete="off"></label>
+              <label>Longitude <input id="l-lon" inputmode="decimal" autocomplete="off"></label>
+            </div>
+            <label>La position est
+              <select id="l-coord">
+                <option value="ok">Vérifiée</option>
+                <option value="approx">À vérifier (approximative)</option>
+                <option value="nc">Inconnue</option>
+              </select>
+            </label>
+            <p id="l-aide-position" class="a-aide"></p>
+            <label>Ce point est
+              <select id="l-nature">
+                <option value="">Non précisé</option>
+                <option value="mouillage">Dans le mouillage</option>
+                <option value="repere">Un repère à proximité (bourg, quai, pointe, îlet)</option>
+              </select>
+            </label>
+            <div class="a-ligne">
+              <button type="button" id="l-polygone-dessiner" class="a-bouton" aria-pressed="false">Tracer la zone de mouillage</button>
+              <button type="button" id="l-polygone-effacer" class="a-bouton">Effacer la zone</button>
+            </div>
+            <p id="l-aide-polygone" class="a-aide"></p>
+          </fieldset>
+          <fieldset id="l-services" hidden>
+            <legend>Services du port</legend>
+            <div id="l-services-lignes" class="a-services"></div>
+            <p class="a-aide">« Auto » reprend le site officiel du port, le guide ou OpenStreetMap.</p>
+          </fieldset>
+          <fieldset id="l-sources" hidden>
+            <legend>Sources de la fiche</legend>
+            <p class="a-aide">Pages relues par la surveillance des sites (au plus tous les 7 jours après un changement, jusqu’à 56 jours sinon) ; les changements arrivent dans le mail du lundi. La fiche hérite des sources de son île et de son pays.</p>
+            <div id="l-sources-liste" class="a-sources-lieu"></div>
+            <details id="l-sources-ecartees" class="a-sources-lieu" hidden><summary></summary><div></div></details>
+            <div class="a-sources-lieu__ajout">
+              <label>Ajouter une adresse <input id="l-source-url" type="url" inputmode="url" placeholder="https://…" autocomplete="off" maxlength="500"></label>
+              <div class="a-ligne">
+                <label>Genre <select id="l-source-genre"></select></label>
+                <label>Pour <select id="l-source-pour"></select></label>
+              </div>
+              <button type="button" id="l-source-ajouter" class="a-bouton">Ajouter et suivre</button>
+            </div>
+            <p id="l-sources-message" class="a-message" aria-live="polite"></p>
+          </fieldset>
+          <label>Sur le site
+            <select id="l-pub">
+              <option value="publie">Publié</option>
+              <option value="brouillon">Brouillon (absent du site)</option>
+              <option value="archive">Archivé (absent du site)</option>
+            </select>
+          </label>
+          <label>Note interne <textarea id="l-note" rows="3" maxlength="1000"></textarea></label>
+          <p class="a-aide">Jamais affichée sur le site.</p>
+          <div class="a-actions a-actions--fixes">
+            <button type="submit" class="a-bouton a-bouton--principal">Enregistrer</button>
+            <button type="button" class="a-bouton" data-retour>Annuler</button>
+            <a id="l-voir" target="_blank" rel="noopener">Voir la fiche ↗</a>
+          </div>
+          <p id="l-message" class="a-message" aria-live="polite"></p>
+        </form>
+
+        <form id="form-zone" class="a-form" hidden novalidate>
+          <button type="button" class="a-retour" data-retour>← Retour à la liste</button>
+          <h2 id="z-titre"></h2>
+          <p id="z-info" class="a-aide"></p>
+          <label>Nom <input id="z-nom" maxlength="150" autocomplete="off"></label>
+          <label>Rattachée à <select id="z-parent"></select></label>
+          <label>Texte de présentation <textarea id="z-texte" rows="8" maxlength="1500"></textarea></label>
+          <p class="a-aide">Affiché en tête de la page de la zone. Une ligne vide sépare deux paragraphes.</p>
+          <div class="a-actions a-actions--fixes">
+            <button type="submit" class="a-bouton a-bouton--principal">Enregistrer</button>
+            <button type="button" class="a-bouton" data-retour>Annuler</button>
+            <a id="z-voir" target="_blank" rel="noopener">Voir la page ↗</a>
+          </div>
+          <p id="z-message" class="a-message" aria-live="polite"></p>
+        </form>
+      </aside>
+      <div id="carte" class="a-carte" role="region" aria-label="Carte des lieux"></div>
+    </main>
+  </div>
+
+  <!-- Communauté : À traiter, Avis, Membres (moderation.js, membres.js) -->
+  <div class="a-section" id="section-communaute" hidden>
+    <div class="a-onglets a-onglets--section" role="tablist" aria-label="Communauté">
+      <button type="button" role="tab" id="voir-moderation" data-vue="moderation" aria-selected="true">À traiter</button>
+      <button type="button" role="tab" id="voir-avis" data-vue="avis" aria-selected="false">Avis <span id="av-compte" class="a-badge a-badge--brouillon" hidden></span></button>
+      <button type="button" role="tab" id="voir-membres" data-vue="membres" aria-selected="false">Membres</button>
+    </div>
+    <main id="vue-moderation" class="a-moderation" hidden>
+      <div class="a-moderation__barre">
+        <p id="m-resume" class="a-aide"></p>
+        <p class="a-aide">Au clavier : P publie, R refuse, flèches pour passer d’une entrée à l’autre.</p>
+      </div>
+      <p id="m-message" class="a-message" aria-live="polite"></p>
+      <ul id="m-liste" class="a-cartes"></ul>
+      <section id="av-ecarts" class="a-ecarts" hidden>
+        <h2 class="a-ecarts__titre">Avis qui contredisent une fiche</h2>
+        <p class="a-aide">Ce que les avis publiés contredisent sur la fiche : sécurité dès un avis plus bas, faits constatés différents, confort quand trois avis récents s’écartent de deux crans dans le même sens. « Garder la fiche » garde votre valeur, « Suivre les avis » prend la leur, « Plus tard » attend le prochain avis.</p>
+        <ul id="av-ecarts-liste" class="a-cartes"></ul>
+      </section>
+    </main>
+    <main id="vue-avis" class="a-moderation" hidden>
+      <div class="a-moderation__barre">
+        <select id="av-statut" aria-label="Statut des avis">
+          <option value="en_relecture">En attente de relecture</option>
+          <option value="publie">Publiés</option>
+          <option value="refuse">Refusés</option>
+          <option value="retire">Retirés</option>
+          <option value="">Tous</option>
+        </select>
+        <input type="search" id="av-q" placeholder="Lieu, pseudo, texte" aria-label="Chercher dans les avis">
+        <p id="av-resume" class="a-aide"></p>
+      </div>
+      <p id="av-message" class="a-message" aria-live="polite"></p>
+      <ul id="av-liste" class="a-cartes"></ul>
+    </main>
+    <main id="vue-membres" class="a-moderation" hidden>
+      <div class="a-moderation__barre">
+        <select id="u-filtre" aria-label="Filtrer les membres">
+          <option value="">Tous les membres</option>
+          <option value="signales_bloques">Signalés ou bloqués</option>
+        </select>
+        <input type="search" id="u-q" placeholder="Pseudo, adresse" aria-label="Chercher un membre">
+        <p id="u-resume" class="a-aide"></p>
+      </div>
+      <p id="u-message" class="a-message" aria-live="polite"></p>
+      <ul id="u-chiffres" class="a-chiffres"></ul>
+      <div class="a-table-defile"><table class="a-table a-membres a-table--cartes">
+        <thead><tr><th>Membre</th><th>Dernière connexion</th><th>Contributions</th><th>Actions</th></tr></thead>
+        <tbody id="u-corps"></tbody>
+      </table></div>
+      <details class="a-details">
+        <summary>Détails : plus gros contributeurs, comptes créés par mois</summary>
+        <div class="a-membres__haut">
+          <section><h2 class="a-ecarts__titre">Plus gros contributeurs</h2>
+            <p class="a-aide">Avis, photos et lieux ou corrections proposés, publiés.</p><ol id="u-top"></ol></section>
+          <section><h2 class="a-ecarts__titre">Comptes créés par mois</h2><ul id="u-mois" class="a-barres"></ul></section>
         </div>
-        <p id="z-message" class="a-message" aria-live="polite"></p>
-      </form>
-    </aside>
-    <div id="carte" class="a-carte" role="region" aria-label="Carte des lieux"></div>
-  </main>
+      </details>
+    </main>
+  </div>
+
+  <!-- Publier : le site d’essai et portolea.com (publications.js) -->
+  <div class="a-section" id="section-publier" hidden>
+    <main id="vue-publications" class="a-moderation" hidden>
+      <p id="p-message" class="a-message" aria-live="polite"></p>
+      <div id="p-postes" class="a-postes"></div>
+      <section class="a-promotion">
+        <div id="p-promotion"></div>
+        <div class="a-actions">
+          <button type="button" id="construire" class="a-bouton">Mettre à jour le site d’essai</button>
+          <button type="button" id="p-promouvoir" class="a-bouton a-bouton--principal" disabled>Publier sur portolea.com</button>
+        </div>
+        <div id="etat-site" class="a-etat" aria-live="polite"></div>
+      </section>
+      <details class="a-details">
+        <summary>Historique et détails techniques</summary>
+        <p id="p-resume" class="a-aide"></p>
+        <div class="a-table-defile"><table class="a-table a-sources a-table--cartes">
+          <thead><tr><th>Quoi</th><th>Vers</th><th>État</th><th>Début</th><th>Durée</th><th>Version</th><th>Lancé par</th></tr></thead>
+          <tbody id="p-corps"></tbody>
+        </table></div>
+      </details>
+    </main>
+  </div>
+
+  <!-- Campagne : Envois, Annuaires, Concurrents, Clics vers les partenaires -->
+  <div class="a-section" id="section-campagne" hidden>
+    <div class="a-onglets a-onglets--section" role="tablist" aria-label="Campagne">
+      <button type="button" role="tab" id="voir-campagnes" data-vue="campagnes" aria-selected="true">Envois</button>
+      <button type="button" role="tab" id="voir-annuaires" data-vue="annuaires" aria-selected="false">Annuaires</button>
+      <button type="button" role="tab" id="voir-concurrents" data-vue="concurrents" aria-selected="false">Concurrents</button>
+      <button type="button" role="tab" id="voir-sorties" data-vue="sorties" aria-selected="false">Clics vers les partenaires</button>
+    </div>
+    <main id="vue-campagnes" class="a-moderation" hidden>
+      <div class="a-moderation__barre">
+        <p id="c-resume" class="a-aide"></p>
+      </div>
+      <p id="c-message" class="a-message" aria-live="polite"></p>
+      <h2 class="a-ecarts__titre">Prochains envois</h2>
+      <ul id="c-prochains"></ul>
+      <h2 class="a-ecarts__titre">Par contact</h2>
+      <div class="a-table-defile"><table class="a-table a-sources a-table--cartes">
+        <thead id="c-tete"></thead>
+        <tbody id="c-corps"></tbody>
+      </table></div>
+    </main>
+    <main id="vue-annuaires" class="a-moderation" hidden>
+      <div class="a-moderation__barre">
+        <p id="an-resume" class="a-aide"></p>
+      </div>
+      <p id="an-message" class="a-message" aria-live="polite"></p>
+      <h2 class="a-ecarts__titre">À faire de ton côté (compte, captcha, décision)</h2>
+      <div class="a-table-defile"><table class="a-table a-sources a-table--cartes">
+        <thead><tr><th>Annuaire</th><th>État</th><th>Quoi faire</th></tr></thead>
+        <tbody id="an-toi"></tbody>
+      </table></div>
+      <h2 class="a-ecarts__titre">En ligne</h2>
+      <div class="a-table-defile"><table class="a-table a-sources a-table--cartes">
+        <thead><tr><th>Annuaire</th><th>Lien obtenu</th><th>État</th><th>Date</th></tr></thead>
+        <tbody id="an-en-ligne"></tbody>
+      </table></div>
+      <h2 class="a-ecarts__titre">Soumis, réponse attendue</h2>
+      <div class="a-table-defile"><table class="a-table a-sources a-table--cartes">
+        <thead><tr><th>Annuaire</th><th>État</th><th>Suite</th><th>Date</th></tr></thead>
+        <tbody id="an-soumis"></tbody>
+      </table></div>
+      <h2 class="a-ecarts__titre">À relancer par Claude</h2>
+      <div class="a-table-defile"><table class="a-table a-sources a-table--cartes">
+        <thead><tr><th>Annuaire</th><th>État</th><th>Quand</th></tr></thead>
+        <tbody id="an-claude"></tbody>
+      </table></div>
+      <details class="a-details">
+        <summary id="an-ecartes-titre">Écartés, avec le motif</summary>
+        <div class="a-table-defile"><table class="a-table a-sources a-table--cartes">
+          <thead><tr><th>Annuaire</th><th>Motif</th></tr></thead>
+          <tbody id="an-ecartes"></tbody>
+        </table></div>
+      </details>
+    </main>
+    <main id="vue-concurrents" class="a-moderation" hidden>
+      <p class="a-aide">La page « Concurrents » (ce que les plaisanciers citent dans leurs retours, données <code>data/campagne/concurrents.json</code>)
+        arrive dans un prochain lot : sa place est réservée ici, et une ligne l’attend sur la page « Aujourd’hui ».</p>
+    </main>
+    <main id="vue-sorties" class="a-moderation" hidden>
+      <div class="a-moderation__barre">
+        <label>Période <select id="o-periode"><option value="7">7 jours</option><option value="30" selected>30 jours</option>
+          <option value="90">90 jours</option><option value="0">Depuis le début</option></select></label>
+        <label>Démarche <select id="o-type"><option value="">Toutes</option><option value="reservation">Réservation de place</option>
+          <option value="clearance">Clearance</option></select></label>
+        <p id="o-resume" class="a-aide"></p>
+      </div>
+      <p id="o-message" class="a-message" aria-live="polite"></p>
+      <h2 class="a-ecarts__titre">Par lieu</h2>
+      <div class="a-table-defile"><table class="a-table a-sources a-table--cartes">
+        <thead><tr><th>Lieu</th><th>Démarche</th><th>Clics</th></tr></thead>
+        <tbody id="o-lieux"></tbody>
+      </table></div>
+      <h2 class="a-ecarts__titre">Par jour</h2>
+      <div class="a-table-defile"><table class="a-table a-sources a-table--cartes">
+        <thead><tr><th>Jour</th><th>Réservation de place</th><th>Clearance</th><th>Total</th></tr></thead>
+        <tbody id="o-jours"></tbody>
+      </table></div>
+    </main>
+  </div>
+
+  <!-- Outils : les écrans d’expert, rangés derrière le menu « Outils » (tableaux.js, sources.js) -->
+  <div class="a-section" id="section-outils" hidden>
+    <p class="a-section__titre"><span class="a-aide">Outil ·</span> <strong id="outils-titre"></strong></p>
+    <main id="vue-tableaux" class="a-tableaux" hidden>
+      <div class="a-tableaux__barre">
+        <div class="a-onglets" role="tablist" id="t-onglets">
+          <button type="button" role="tab" data-table="iles" aria-selected="false">Îles et zones</button>
+          <button type="button" role="tab" data-table="port_marina" aria-selected="false">Ports et marinas</button>
+          <button type="button" role="tab" data-table="mouillage" aria-selected="true">Mouillages</button>
+        </div>
+        <input type="search" id="t-q" placeholder="Chercher" aria-label="Chercher dans le tableau">
+        <select id="t-pays" aria-label="Pays"><option value="">Tous les pays</option></select>
+        <select id="t-niveau" aria-label="Niveau" hidden>
+          <option value="ile">Îles seulement</option>
+          <option value="">Pays, régions, archipels et îles</option>
+        </select>
+        <button type="button" id="t-enregistrer" class="a-bouton a-bouton--principal" disabled>Enregistrer les modifications</button>
+        <p id="t-etat" class="a-message" aria-live="polite"></p>
+      </div>
+      <div class="a-table-defile">
+        <table class="a-table">
+          <thead id="t-tete"></thead>
+          <tbody id="t-corps"></tbody>
+        </table>
+      </div>
+    </main>
+    <main id="vue-sources" class="a-moderation" hidden>
+      <div class="a-moderation__barre">
+        <p id="s-resume" class="a-aide"></p>
+      </div>
+      <p id="s-message" class="a-message" aria-live="polite"></p>
+      <div class="a-table-defile"><table class="a-table a-sources a-table--cartes">
+        <thead><tr><th>Source</th><th>Dernier passage</th><th>Bilan et pages</th><th>Prochain passage</th></tr></thead>
+        <tbody id="s-corps"></tbody>
+      </table></div>
+    </main>
+  </div>
+
   <dialog id="d-medias" class="a-dialogue" aria-labelledby="dm-titre">
     <div class="a-dialogue__tete"><h2 id="dm-titre"></h2><button type="button" class="a-bouton" data-fermer>Fermer</button></div>
     <section>
@@ -384,11 +428,16 @@
     <div class="a-dialogue__tete"><h2 id="db-titre"></h2><button type="button" class="a-bouton" data-fermer>Fermer</button></div>
     <div id="db-corps" class="a-bref"></div>
     <div class="a-actions"><button type="button" id="db-enregistrer" class="a-bouton a-bouton--principal">Enregistrer</button>
-      <button type="button" id="db-completer" class="a-bouton" title="etl/completer_ia.py sur cette fiche : WebSearch et WebFetch, quelques minutes">Compléter avec l’agent</button></div>
+      <button type="button" id="db-completer" class="a-bouton" title="etl/completer_ia.py sur cette fiche : WebSearch et WebFetch, quelques minutes">Chercher sur le web</button></div>
     <p id="db-message" class="a-message" aria-live="polite"></p>
   </dialog>
   <dialog id="d-import" class="a-dialogue" aria-labelledby="di-titre">
-    <div class="a-dialogue__tete"><h2 id="di-titre">Importer des fiches</h2><button type="button" class="a-bouton" data-fermer>Fermer</button></div>
+    <div class="a-dialogue__tete"><h2 id="di-titre">Importer ou exporter des fiches</h2><button type="button" class="a-bouton" data-fermer>Fermer</button></div>
+    <h3>Exporter</h3>
+    <p class="a-aide">Un fichier JSON des fiches : celles de la liste affichée dans « Fiches » ou dans le tableau (filtres compris), ou toutes.</p>
+    <div class="a-actions"><button type="button" id="exporter" class="a-bouton">Exporter la liste affichée</button>
+      <a class="a-lien" id="tout-exporter" href="api/export" download title="Toutes les fiches, sans filtre">tout exporter</a></div>
+    <h3>Importer</h3>
     <p class="a-aide">Un fichier JSON tiré de « Exporter », modifié puis réimporté, ou un .kml / .kmz de Google Earth (zones de
       mouillage et repères ; le nom de chaque tracé est celui de son lieu, les autres vont dans « À rattacher »). Rien n’est écrit avant « Appliquer » ;
       une seule fiche fausse bloque tout l’import. Le mode d’emploi des champs est dans le fichier, rubrique « aide ».</p>

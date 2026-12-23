@@ -140,6 +140,5 @@
   }
 
   document.addEventListener('publications', () => charger());
-  $('p-rafraichir').addEventListener('click', () => charger(true));
   $('p-promouvoir').addEventListener('click', promouvoir);
 })();

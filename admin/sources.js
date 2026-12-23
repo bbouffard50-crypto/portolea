@@ -2,7 +2,6 @@
    son prochain passage planifié (admin/sources.py, /api/sources). Chargé après admin.js (el, api, $). */
 'use strict';
 (() => {
-  let charge = false;
 
   const quand = iso => new Date(iso).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
   const ilYa = iso => {
@@ -37,7 +36,7 @@
     const bilan = el('td', {}, b.fichiers ? `${b.fichiers} fichier${b.fichiers > 1 ? 's' : ''}, ${taille(b.octets)}` : 'Rien en local');
     if (b.lignes_csv) bilan.append(aide(`${b.lignes_csv} lignes de CSV`));
 
-    const impact = el('td', {});
+    const impact = bilan; // pages touchées, sous le bilan (un seul style de tableau : quatre colonnes)
     if (!s.impact) impact.append(aide(s.pages));
     else {
       impact.append(`${s.impact.pages} pages`);
@@ -57,14 +56,13 @@
       prochain.append(el('span', { class: 'a-badge a-badge--approx' }, 'Non actif'), aide(`Prévu ${p.quand} · ${p.par}`));
       if (p.raison) prochain.append(aide(p.raison));
     }
-    return el('tr', {}, source, dernier, bilan, impact, prochain);
+    return el('tr', {}, source, dernier, bilan, prochain);
   }
 
   async function charger() {
     $('s-message').textContent = 'Lecture des sorties…';
     try {
       const r = await api('api/sources');
-      charge = true;
       $('s-corps').replaceChildren(...r.sources.map(ligne));
       const actives = r.sources.filter(s => s.planif && s.planif.actif).length;
       $('s-resume').textContent = `${r.sources.length} sources · ${actives} planifiée${actives > 1 ? 's' : ''} et active${actives > 1 ? 's' : ''}` +
@@ -75,6 +73,5 @@
     }
   }
 
-  document.addEventListener('sources', () => { if (!charge) charger(); });
-  $('s-rafraichir').addEventListener('click', charger);
+  document.addEventListener('sources', charger);
 })();

@@ -99,7 +99,7 @@ const BRANCHE_ESSAI = /^essai-robot-[a-z0-9-]{1,40}$/;
 const COOKIE = "__Host-portolea_admin";
 const PUBLICS = new Set(["/tokens.css"]); // la page de connexion en a besoin
 const STATIQUES = new Set(["/campagnes.js", "/admin.js", "/tableaux.js", "/traces.js", "/moderation.js", "/sources.js", "/membres.js",
-  "/publications.js", "/sorties.js", "/annuaires.js", "/admin.css", "/tokens.css"]);
+  "/publications.js", "/sorties.js", "/annuaires.js", "/accueil.js", "/admin.css", "/tokens.css"]);
 
 const enc = new TextEncoder();
 const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");

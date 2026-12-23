@@ -128,6 +128,7 @@ function afficherZones() {
 }
 
 function montrer(vue) {
+  if (vue !== 'liste' && $('section-fiches').classList.contains('a-fiches--carte')) $('fiches-liste').click(); // téléphone : la fiche s'ouvre dans la liste
   $('vues').hidden = vue !== 'liste';
   $('form-lieu').hidden = vue !== 'lieu';
   $('form-zone').hidden = vue !== 'zone';
@@ -142,7 +143,10 @@ function message(f, texte, erreur) {
   m.className = `a-message a-message--${erreur ? 'erreur' : 'ok'}`;
 }
 
-function rappeler() { $('construire').classList.add('a-bouton--rappel'); }
+function rappeler() { // des changements attendent le site d'essai : bouton et entrée « Publier » marqués
+  $('construire').classList.add('a-bouton--rappel');
+  $('voir-publier').classList.add('a-menu__rappel');
+}
 
 // ---- Lieu ----
 
@@ -353,6 +357,7 @@ async function nouveauPoint(p) {
 function demarrerAjout() {
   if (!abandonner()) return;
   sale = false;
+  basculer('carte');
   fermer();
   ajout = true;
   $('ajouter').setAttribute('aria-pressed', 'true');
@@ -385,7 +390,7 @@ async function enregistrerLieu(e) {
     charger(r.etat);
     rappeler();
     await ouvrirLieu(parCle[r.k], false);
-    message('l', 'Enregistré. « Mettre à jour le site » le fera apparaître sur le site.');
+    message('l', 'Enregistré. « Mettre à jour le site d’essai » (Publier) le fera apparaître sur le site.');
   } catch (err) {
     message('l', err.message, true);
   }
@@ -436,11 +441,57 @@ async function enregistrerZone(e) {
     charger(r.etat);
     rappeler();
     ouvrirZone(zones[r.k]);
-    message('z', 'Enregistré. « Mettre à jour le site » le fera apparaître sur le site.');
+    message('z', 'Enregistré. « Mettre à jour le site d’essai » (Publier) le fera apparaître sur le site.');
   } catch (err) {
     message('z', err.message, true);
   }
   bouton.disabled = false;
+}
+
+// ---- Coquille (D136) : six entrées de menu, des sections à onglets, les écrans d'expert derrière « Outils » ----
+// Chaque écran garde son identifiant « vue-<nom> » et son bouton « voir-<nom> » ; un écran se recharge quand on y revient.
+
+const SECTIONS = { accueil: ['accueil'], fiches: ['carte'], communaute: ['moderation', 'avis', 'membres'], publier: ['publications'],
+  campagne: ['campagnes', 'annuaires', 'concurrents', 'sorties'], outils: ['tableaux', 'sources'] };
+const sectionDe = vue => Object.keys(SECTIONS).find(s => SECTIONS[s].includes(vue));
+const derniereVue = {}; // par section, l'onglet ouvert la dernière fois
+let vueActive = 'accueil', carteVue = false; // la carte, créée cachée, se recadre à sa première apparition
+
+function basculer(vue) {
+  const section = sectionDe(vue);
+  if (!section) return;
+  vueActive = vue;
+  derniereVue[section] = vue;
+  for (const s of Object.keys(SECTIONS)) {
+    $(`section-${s}`).hidden = s !== section;
+    for (const v of SECTIONS[s]) $(`vue-${v}`).hidden = v !== vue;
+  }
+  for (const b of document.querySelectorAll('#menu [data-vue], #menu [data-section]')) {
+    b.setAttribute('aria-pressed', String(b.dataset.section ? b.dataset.section === section : sectionDe(b.dataset.vue) === section));
+  }
+  $('outils').classList.toggle('a-outils--actif', section === 'outils');
+  if (section === 'outils') $('outils-titre').textContent = $(`voir-${vue}`).textContent;
+  for (const b of document.querySelectorAll('.a-onglets--section [data-vue]')) b.setAttribute('aria-selected', String(b.dataset.vue === vue));
+  $('outils').open = false;
+  $('menu').classList.remove('a-menu--ouvert');
+  $('menu-plus').setAttribute('aria-expanded', 'false');
+  window.scrollTo(0, 0);
+  document.dispatchEvent(new Event(vue)); // l'écran se recharge (plus de bouton « Rafraîchir »)
+  if (vue !== 'carte' || !carte) return;
+  carte.resize();
+  if (!carteVue) carte.fitBounds([[-85, 9], [-59, 27.5]], { duration: 0 });
+  carteVue = true;
+}
+
+// Sur téléphone, les tableaux deviennent des cartes : chaque cellule porte l'intitulé de sa colonne.
+function etiqueterTableaux() {
+  for (const t of document.querySelectorAll('.a-table--cartes')) {
+    const tetes = t.tHead && t.tHead.rows[0] ? [...t.tHead.rows[0].cells].map(c => c.textContent.trim()) : [];
+    for (const tr of (t.tBodies[0] || { rows: [] }).rows) {
+      if (tr.cells.length < 2) continue;
+      [...tr.cells].forEach((td, i) => { if (tetes[i] && td.dataset.etiquette !== tetes[i]) td.dataset.etiquette = tetes[i]; });
+    }
+  }
 }
 
 // ---- Page ----
@@ -464,16 +515,18 @@ function onglet(nom) {
 async function construire(e) {
   const bouton = e.currentTarget, etat = $('etat-site');
   bouton.disabled = true;
-  etat.textContent = 'Mise à jour du site… (une dizaine de secondes)';
+  etat.textContent = 'Mise à jour du site d’essai… (une dizaine de secondes)';
   try {
     const r = await api('api/construire', {});
     if (r.en_ligne) {
       bouton.classList.remove('a-bouton--rappel');
+      $('voir-publier').classList.remove('a-menu__rappel');
       etat.replaceChildren('Mise en ligne lancée : dev.portolea.com sera à jour dans 5 à 10 minutes. ',
         el('a', { href: 'https://dev.portolea.com/fr/', target: '_blank', rel: 'noopener' }, 'Ouvrir dev ↗'));
     } else if (r.ok) {
       bouton.classList.remove('a-bouton--rappel');
-      etat.replaceChildren(`Site à jour (${r.duree} s). `,
+      $('voir-publier').classList.remove('a-menu__rappel');
+      etat.replaceChildren(`Site d’essai à jour (${r.duree} s). `,
         el('a', { href: `${E.site}/fr/`, target: '_blank', rel: 'noopener' }, 'Ouvrir le site ↗'),
         ' — il doit être lancé par « Ouvrir Portolea.command ».');
     } else {
@@ -594,7 +647,30 @@ $('l-polygone-effacer').addEventListener('click', () => { polygones = []; polygo
 for (const id of ['l-lat', 'l-lon']) $(id).addEventListener('change', () => placerRepere(true));
 $('ajouter').addEventListener('click', () => (ajout ? arreterAjout() : demarrerAjout()));
 $('construire').addEventListener('click', construire);
+$('menu').addEventListener('click', e => {
+  const b = e.target.closest('button[data-vue], button[data-section]');
+  if (b) basculer(b.dataset.vue || derniereVue[b.dataset.section] || SECTIONS[b.dataset.section][0]);
+});
+for (const o of document.querySelectorAll('.a-onglets--section')) {
+  o.addEventListener('click', e => { const b = e.target.closest('[data-vue]'); if (b) basculer(b.dataset.vue); });
+}
+$('menu-plus').addEventListener('click', () => {
+  const ouvert = $('menu').classList.toggle('a-menu--ouvert');
+  $('menu-plus').setAttribute('aria-expanded', String(ouvert));
+});
+document.addEventListener('click', e => { if (!e.target.closest('#outils')) $('outils').open = false; });
+for (const [id, surCarte] of [['fiches-liste', false], ['fiches-carte', true]]) {
+  $(id).addEventListener('click', () => { // téléphone : la liste ou la carte, pas les deux
+    $('section-fiches').classList.toggle('a-fiches--carte', surCarte);
+    $('fiches-liste').setAttribute('aria-pressed', String(!surCarte));
+    $('fiches-carte').setAttribute('aria-pressed', String(surCarte));
+    if (surCarte && carte) carte.resize();
+  });
+}
+new MutationObserver(() => { clearTimeout(etiqueterTableaux.minuteur); etiqueterTableaux.minuteur = setTimeout(etiqueterTableaux, 50); })
+  .observe(document.body, { childList: true, subtree: true });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && ajout) arreterAjout(); });
 window.addEventListener('beforeunload', e => { if (sale) e.preventDefault(); });
 
 api('api/etat').then(etat => { charger(etat); cadrer(''); }).catch(err => { $('compte').textContent = err.message; });
+basculer('accueil');

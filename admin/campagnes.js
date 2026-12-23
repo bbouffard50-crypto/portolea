@@ -2,7 +2,6 @@
    répondu (admin/campagnes.py, /api/campagnes). Chargé après admin.js (el, api, $). */
 'use strict';
 (() => {
-  let charge = false;
 
   const date = iso => new Date(iso).toLocaleString('fr-FR', { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
   const aide = t => el('p', { class: 'a-aide' }, t);
@@ -32,7 +31,6 @@
     $('c-message').textContent = 'Lecture du programme d’envoi, dans votre Gmail…';
     try {
       const r = await api('api/campagnes');
-      charge = true;
       const etapes = [...new Set(r.contacts.flatMap(c => c.messages.map(x => x.rang)))].sort((a, b) => a - b);
       $('c-tete').replaceChildren(el('tr', {}, el('th', {}, 'Contact'), ...etapes.map(n => el('th', {}, etape(n)))));
       $('c-corps').replaceChildren(...r.contacts.map(c => ligne(c, etapes)));
@@ -49,6 +47,5 @@
     }
   }
 
-  document.addEventListener('campagnes', () => { if (!charge) charger(); });
-  $('c-rafraichir').addEventListener('click', charger);
+  document.addEventListener('campagnes', charger);
 })();

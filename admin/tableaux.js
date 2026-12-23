@@ -8,38 +8,10 @@ let table = 'mouillage';
 const brouillons = new Map();  // clé -> { genre, valeurs } : lignes modifiées, pas encore enregistrées
 const COORD_COURT = { ok: 'Vérifiée', approx: 'À vérifier', nc: 'Sans position' };
 const TABLES = { iles: 'Îles et zones', port_marina: 'Ports et marinas', mouillage: 'Mouillages' };
-let carteVue = false;          // la carte, créée cachée, se recadre à sa première apparition
 
 const medias = k => (T.lieux[k] || T.zones[k] || { photos: [], videos: [] });
 const libelleActivite = c => (E.activites.find(a => a[0] === c) || [c, c])[1];
 const lien = (texte, href) => el('a', { href, target: '_blank', rel: 'noopener' }, texte);
-
-function basculer(vue) {
-  $('vue-tableaux').hidden = vue !== 'tableaux';
-  $('vue-carte').hidden = vue !== 'carte';
-  $('vue-moderation').hidden = vue !== 'moderation';
-  $('vue-avis').hidden = vue !== 'avis';
-  $('vue-sources').hidden = vue !== 'sources';
-  $('vue-membres').hidden = vue !== 'membres';
-  $('vue-publications').hidden = vue !== 'publications';
-  $('vue-campagnes').hidden = vue !== 'campagnes';
-  $('vue-sorties').hidden = vue !== 'sorties';
-  $('vue-annuaires').hidden = vue !== 'annuaires';
-  $('voir-tableaux').setAttribute('aria-pressed', String(vue === 'tableaux'));
-  $('voir-carte').setAttribute('aria-pressed', String(vue === 'carte'));
-  $('voir-moderation').setAttribute('aria-pressed', String(vue === 'moderation'));
-  $('voir-avis').setAttribute('aria-pressed', String(vue === 'avis'));
-  $('voir-sources').setAttribute('aria-pressed', String(vue === 'sources'));
-  $('voir-membres').setAttribute('aria-pressed', String(vue === 'membres'));
-  $('voir-publications').setAttribute('aria-pressed', String(vue === 'publications'));
-  $('voir-campagnes').setAttribute('aria-pressed', String(vue === 'campagnes'));
-  $('voir-sorties').setAttribute('aria-pressed', String(vue === 'sorties'));
-  $('voir-annuaires').setAttribute('aria-pressed', String(vue === 'annuaires'));
-  if (vue !== 'carte' || !carte) return;
-  carte.resize();
-  if (!carteVue) carte.fitBounds([[-85, 9], [-59, 27.5]], { duration: 0 });
-  carteVue = true;
-}
 
 // ---- Valeurs d'une ligne : celles des données, ou le brouillon en cours ----
 
@@ -134,7 +106,7 @@ function ligneLieu(x) {
     el('td', {}, bref, t.relu ? el('span', { class: 'a-badge a-badge--modifie' }, 'relu') : null,
       t.bref_editable ? el('button', { type: 'button', class: 'a-lien', 'data-bref': x.k }, 'Modifier') : null,
       E.agent !== false && ['mouillage', 'port_marina'].includes(x.type) && v.lat ? el('button', { type: 'button', class: 'a-lien', 'data-completer': x.k,
-        title: 'etl/completer_ia.py sur cette fiche, même en brouillon' }, 'Compléter avec l’agent') : null),
+        title: 'etl/completer_ia.py sur cette fiche, même en brouillon' }, 'Chercher sur le web') : null),
     el('td', {}, liste('statut_publication', [['publie', 'Publié'], ['brouillon', 'Brouillon'], ['archive', 'Archivé']], v.statut_publication,
       { 'aria-label': 'Publication' })));
 }
@@ -158,7 +130,7 @@ function ligneZone(z) {
 
 const ENTETES = {
   iles: ['Nom', 'Rattachée à', 'Lieux', 'Photos', 'Vidéos', 'Description', 'Activités'],
-  lieux: ['Nom', 'Point GPS', 'Photos', 'Vidéos', 'Description', 'Activités', 'En bref', 'Publication'],
+  lieux: ['Nom', 'Point GPS', 'Photos', 'Vidéos', 'Description', 'Activités', 'Infos pratiques', 'Publication'],
 };
 
 function lignesTableau() { // les fiches du tableau ouvert, filtres compris, dans l'ordre affiché
@@ -201,7 +173,7 @@ async function enregistrerLignes() {
     charger(r.etat);
     rappeler();
     $('t-etat').className = 'a-message a-message--ok';
-    $('t-etat').textContent = `${r.n} ligne${r.n > 1 ? 's' : ''} enregistrée${r.n > 1 ? 's' : ''}. « Mettre à jour le site » les publiera.`;
+    $('t-etat').textContent = `${r.n} ligne${r.n > 1 ? 's' : ''} enregistrée${r.n > 1 ? 's' : ''}. « Mettre à jour le site d’essai » (Publier) les publiera.`;
   } catch (err) {
     $('t-etat').className = 'a-message a-message--erreur';
     $('t-etat').textContent = err.message;
@@ -309,7 +281,7 @@ let brefDe = null;
 async function ouvrirBref(k) {
   brefDe = k;
   const x = parCle[k], corps = $('db-corps');
-  $('db-titre').textContent = `${x.type === 'mouillage' ? 'Le mouillage en bref' : 'Le port en bref'} : ${x.nom}`;
+  $('db-titre').textContent = `Infos pratiques ${x.type === 'mouillage' ? 'du mouillage' : 'du port'} : ${x.nom}`;
   $('db-message').textContent = '';
   $('db-completer').hidden = E.agent === false; // admin sur Cloudflare : l'agent tourne sur le Mac (D096)
   corps.replaceChildren(el('p', { class: 'a-aide' }, 'Chargement…'));
@@ -369,13 +341,13 @@ async function enregistrerBref() {
 async function completer(k, dire) {
   try {
     let r = await api('api/completer', { k, action: 'lancer' });
-    dire('Agent lancé : il cherche sur le web (quelques minutes).', '');
+    dire('Recherche lancée sur le web (quelques minutes).', '');
     while (r.etat === 'en_cours') {
       await new Promise(f => setTimeout(f, 5000));
       r = await api('api/completer', { k, action: 'etat' });
     }
-    if (r.code === 0) dire('Agent terminé : ses propositions sont dans « En bref » (« à confirmer » sur la fiche).', 'ok');
-    else dire(`L’agent s’est arrêté (code ${r.code}) : ${(r.fin || '').trim().split('\n').slice(-3).join(' ')}`, 'erreur');
+    if (r.code === 0) dire('Recherche terminée : ce qu’elle a trouvé est dans « Infos pratiques » (« à confirmer » sur la fiche).', 'ok');
+    else dire(`La recherche s’est arrêtée (code ${r.code}) : ${(r.fin || '').trim().split('\n').slice(-3).join(' ')}`, 'erreur');
   } catch (err) {
     dire(err.message, 'erreur');
   }
@@ -388,7 +360,7 @@ function completerBref() {
 
 function completerLigne(b) {
   b.disabled = true;
-  completer(b.dataset.completer, (texte, etat) => { b.title = texte; b.textContent = { '': 'Agent en cours…', ok: 'Agent terminé', erreur: 'Agent en échec' }[etat]; });
+  completer(b.dataset.completer, (texte, etat) => { b.title = texte; b.textContent = { '': 'Recherche en cours…', ok: 'Recherche terminée', erreur: 'Recherche en échec' }[etat]; });
 }
 
 // ---- Branchements ----
@@ -399,17 +371,6 @@ document.addEventListener('etat', async () => {
   tFrais = false;
   afficherTableau();
 });
-$('voir-tableaux').addEventListener('click', () => basculer('tableaux'));
-$('voir-carte').addEventListener('click', () => basculer('carte'));
-$('voir-moderation').addEventListener('click', () => { basculer('moderation'); document.dispatchEvent(new Event('moderation')); });
-$('voir-avis').addEventListener('click', () => { basculer('avis'); document.dispatchEvent(new Event('avis')); });
-$('voir-sources').addEventListener('click', () => { basculer('sources'); document.dispatchEvent(new Event('sources')); });
-$('voir-membres').addEventListener('click', () => { basculer('membres'); document.dispatchEvent(new Event('membres')); });
-$('voir-publications').addEventListener('click', () => { basculer('publications'); document.dispatchEvent(new Event('publications')); });
-$('voir-campagnes').addEventListener('click', () => { basculer('campagnes'); document.dispatchEvent(new Event('campagnes')); });
-$('voir-sorties').addEventListener('click', () => { basculer('sorties'); document.dispatchEvent(new Event('sorties')); });
-$('voir-annuaires').addEventListener('click', () => { basculer('annuaires'); document.dispatchEvent(new Event('annuaires')); });
-$('ajouter').addEventListener('click', () => basculer('carte'));
 $('t-onglets').addEventListener('click', e => { const b = e.target.closest('[data-table]'); if (b) { table = b.dataset.table; afficherTableau(); } });
 for (const id of ['t-q', 't-pays', 't-niveau']) $(id).addEventListener('input', afficherTableau);
 $('t-corps').addEventListener('input', e => noter(e.target.closest('tr')));
@@ -567,7 +528,7 @@ $('di-appliquer').addEventListener('click', async () => {
     rappeler();
     const sans = (r.a_rattacher || []).length;
     messageImport(`${r.changements.length} changement${r.changements.length > 1 ? 's' : ''} appliqué${r.changements.length > 1 ? 's' : ''}`
-      + (sans ? `, ${sans} tracé${sans > 1 ? 's' : ''} à rattacher (carte, onglet « À rattacher »)` : '') + '. « Mettre à jour le site » les publiera.', 'ok');
+      + (sans ? `, ${sans} tracé${sans > 1 ? 's' : ''} à rattacher (Fiches, onglet « À rattacher »)` : '') + '. « Mettre à jour le site d’essai » (Publier) les publiera.', 'ok');
   } catch (err) {
     messageImport(err.message, 'erreur');
     $('di-appliquer').disabled = false;

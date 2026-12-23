@@ -3,7 +3,6 @@
    (cloudflare/annuaires.js, /api/annuaires). Chargé après admin.js (el, api, $). */
 'use strict';
 (() => {
-  let charge = false;
   const aide = t => el('p', { class: 'a-aide' }, t);
   const lien = (texte, href) => href ? el('a', { href, target: '_blank', rel: 'noopener' }, texte) : texte;
   const date = d => d ? d.split('-').reverse().join('/') : '';
@@ -33,13 +32,11 @@
     $('an-message').textContent = 'Lecture de data/campagne/annuaires.csv sur GitHub…';
     try {
       afficher((await api('api/annuaires')).groupes);
-      charge = true;
       $('an-message').textContent = '';
     } catch (err) {
       $('an-message').textContent = err.message;
     }
   }
 
-  document.addEventListener('annuaires', () => { if (!charge) charger(); });
-  $('an-rafraichir').addEventListener('click', charger);
+  document.addEventListener('annuaires', charger);
 })();
