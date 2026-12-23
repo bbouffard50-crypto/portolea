@@ -1,6 +1,8 @@
 """Recette du 14/12/2026, B6 : supprimer son avis laissait ses photos en base (avis_id NULL, « en relecture »), dans le stockage
 et dans l'export RGPD, sans moyen de les retirer (« Mes photos » n'a pas de bouton). Supprimer l'avis retire aussi les photos
 envoyées avec lui : fichiers du stockage, puis lignes `photos`, puis l'avis.
+Recette du 22/12 : le DELETE par fichier partait avec un en-tête JSON sans corps, refusé par le stockage (400) et avalé ;
+un seul DELETE du bucket avec la liste des chemins en corps JSON (comme supabase-js `remove`).
 """
 import json
 import shutil
@@ -29,7 +31,7 @@ function dire(m) { messages.push(m); } function erreur(m) { messages.push('erreu
 function fermer() {} function marquerOuvreurs() { fin(); }
 var uid = 'u1', existant = { id: 7 };
 var sb = { api: function (url, o) {
-  appels.push(((o && o.method) || 'GET') + ' ' + url);
+  appels.push(((o && o.method) || 'GET') + ' ' + url + (o && o.corps !== undefined ? ' ' + JSON.stringify(o.corps) : ''));
   if (/^\\/rest\\/v1\\/photos\\?select=/.test(url)) return Promise.resolve(PHOTOS);
   return Promise.resolve(null);
 } };
@@ -51,8 +53,7 @@ class SuppressionAvis(unittest.TestCase):
         r = jouer([{"id": 3, "chemin": "u1/a.webp"}, {"id": 4, "chemin": "u1/b.webp"}])
         self.assertEqual(r["appels"], [
             "GET /rest/v1/photos?select=id,chemin&avis_id=eq.7&membre_id=eq.u1",
-            "DELETE /storage/v1/object/photos/u1/a.webp",
-            "DELETE /storage/v1/object/photos/u1/b.webp",
+            'DELETE /storage/v1/object/photos {"prefixes":["u1/a.webp","u1/b.webp"]}',  # recette 22/12 : un seul appel, avec corps
             "DELETE /rest/v1/photos?avis_id=eq.7&membre_id=eq.u1",
             "DELETE /rest/v1/avis?id=eq.7",
         ])
