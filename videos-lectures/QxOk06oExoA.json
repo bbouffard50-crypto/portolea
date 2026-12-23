@@ -1,0 +1,22 @@
+{
+ "id": "QxOk06oExoA",
+ "lieux": {
+  "pacifique-guides/australie/Fremantle (Success Harbour)": {
+   "contradictions": [],
+   "date": "2026-12-23",
+   "modele": "gemini-3.5-flash-lite",
+   "propositions": [
+    {
+     "champ": "activites",
+     "confiance": "haute",
+     "justification": "La video montre le quartier historique et les marches de Fremantle.",
+     "seconde": 115,
+     "url": "https://www.youtube.com/watch?v=QxOk06oExoA&t=115s",
+     "valeur": "culture et patrimoine;marchés et gastronomie"
+    }
+   ],
+   "raison": "La video decrit l'histoire et l'evolution du port de Fremantle en Australie.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

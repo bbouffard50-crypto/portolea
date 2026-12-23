@@ -1,0 +1,22 @@
+{
+ "id": "7xnsxkvXxQg",
+ "lieux": {
+  "osm/n4509681294": {
+   "contradictions": [],
+   "date": "2026-12-23",
+   "modele": "gemini-3.5-flash-lite",
+   "propositions": [
+    {
+     "champ": "aeroport_min",
+     "confiance": "haute",
+     "justification": "L'auteur indique le temps d'acces aux commerces et services depuis le quai.",
+     "seconde": 107,
+     "url": "https://www.youtube.com/watch?v=7xnsxkvXxQg&t=107s",
+     "valeur": "10"
+    }
+   ],
+   "raison": "La video montre le port de croisiere d'Oranjestad et ses environs immediats pour les croisieristes.",
+   "verdict": "ce_lieu"
+  }
+ }
+}
