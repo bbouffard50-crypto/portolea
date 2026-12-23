@@ -1,0 +1,234 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Uvala Šešula",
+ "nom": "Uvala Šešula",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Uvala Šešula est un mouillage de Šolta, en Croatie, sur la côte ouest de l’île, à un demi-mille au sud du village de Maslinica. Cette baie étroite et profonde s’enfonce dans une côte boisée. Elle abrite de la plupart des vents, mais un sud-ouest fort y fait entrer la mer, et certaines houles ou sillages la rendent rouleuse.",
+   "L’approche est facile de jour. Le fond remonte à 6–8 m au fond de la baie, sur vase, sable et herbier. On mouille sur ancre ou sur bouée, pour des unités de 50 m au plus. Le mouillage est gratuit : les konobas Šišmiš et Šešula prêtent leurs bouées aux équipages qui réservent une table. En saison, la baie se remplit en fin d’après-midi et le soir : mieux vaut arriver tôt.",
+   "À terre, on trouve les deux restaurants et un centre de plongée. Un sentier mène à Maslinica en 15 minutes environ, pour faire des courses."
+  ],
+  "histoire": [
+   [
+    "1708",
+    "La famille noble Marchi fait bâtir à Maslinica, à un demi-mille au nord, un château doté d’une tour pour défendre le village contre les pirates ; c’est aujourd’hui un hôtel."
+   ],
+   [
+    "1873",
+    "Le vin de Maslinica est primé à l’Exposition universelle de Vienne."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "Uvala Šešula se trouve à un demi-mille au sud du village de Maslinica (Šolta).",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Uvala Šešula abrite des vents de la plupart des directions.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Un vent fort de sud-ouest fait entrer la mer dans Uvala Šešula.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Certaines houles ou certains sillages rendent Uvala Šešula rouleuse.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'approche d'Uvala Šešula est facile de jour.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le fond d'Uvala Šešula remonte à 6–8 m au fond de la baie.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le fond d'Uvala Šešula est constitué de vase, de sable et d'herbier.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Šešula, on mouille sur ancre ou sur bouée, pour des unités de 50 m au plus.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le mouillage à Uvala Šešula est gratuit.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Šešula, les konobas Šišmiš et Šešula prêtent leurs bouées aux équipages qui réservent une table.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En saison, Uvala Šešula se remplit en fin d'après-midi et le soir.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il est préférable d'arriver tôt à Uvala Šešula en saison.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À terre à Uvala Šešula se trouve un centre de plongée.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Un sentier mène d'Uvala Šešula à Maslinica en 15 minutes environ.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le sentier entre Uvala Šešula et Maslinica permet de faire des courses à Maslinica.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En 1708, la famille noble Marchi fait bâtir à Maslinica, à un demi-mille au nord, un château doté d'une tour pour défendre le village contre les pirates.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "Le château de Maslinica, bâti en 1708 par la famille Marchi, est aujourd'hui un hôtel.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "En 1873, le vin de Maslinica est primé à l'Exposition universelle de Vienne.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.medgulets.com/croatia/split/sesula-bay"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://secret-adriatic.com/en/blog/solta-sailing-guide"
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://secret-adriatic.com/en/blog/solta-sailing-guide"
+  },
+  {
+   "n": 3,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 4,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.croatia-yachting-charter.com/en/anchorages-in-croatia/sesula-bay"
+  },
+  {
+   "n": 6,
+   "statut": "introuvable",
+   "correction": "Les sources décrivent un fond de vase couvert d'herbier ; aucune ne mentionne de sable.",
+   "url": "https://www.croatia-yachting-charter.com/en/anchorages-in-croatia/sesula-bay"
+  },
+  {
+   "n": 7,
+   "statut": "introuvable",
+   "correction": "On peut mouiller sur ancre au milieu de la baie ou prendre une bouée de restaurant, mais aucune source fiable ne donne de longueur maximale de 50 m.",
+   "url": "https://blog.medgulets.com/croatia/split/sesula-bay"
+  },
+  {
+   "n": 8,
+   "statut": "introuvable",
+   "correction": "Les bouées sont gratuites pour les clients qui réservent une table ; selon un guide, on ne peut pas passer la nuit sans dîner dans l'un des restaurants, même en payant. Aucune source officielle sur le coût du mouillage sur ancre.",
+   "url": "https://secret-adriatic.com/en/blog/solta-sailing-guide"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.medgulets.com/croatia/split/sesula-bay"
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://secret-adriatic.com/en/blog/solta-sailing-guide"
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://secret-adriatic.com/en/blog/solta-sailing-guide"
+  },
+  {
+   "n": 12,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.croatia-yachting-charter.com/en/anchorages-in-croatia/sesula-bay"
+  },
+  {
+   "n": 13,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://secret-adriatic.com/en/blog/solta-sailing-guide"
+  },
+  {
+   "n": 14,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 15,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://visitsolta.com/en/maslinica"
+  },
+  {
+   "n": 16,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://visitsolta.com/en/maslinica"
+  },
+  {
+   "n": 17,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Maslinica"
+  }
+ ],
+ "autres": 3,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « Certaines houles ou certains sillages rendent Uvala Šešula rouleuse. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « L'approche d'Uvala Šešula est facile de jour. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Le fond d'Uvala Šešula est constitué de vase, de sable et d'herbier. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Uvala Šešula, on mouille sur ancre ou sur bouée, pour des unités de 50 m au plus. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Le mouillage à Uvala Šešula est gratuit. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Le sentier entre Uvala Šešula et Maslinica permet de faire des courses à Maslinica. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Uvala Šešula est un mouillage de Šolta, en Croatie, sur la côte ouest de l’île, à un demi-mille au sud du village de Maslinica. Cette baie étroite et profonde s’enfonce dans une côte boisée. Elle abrite de la plupart des vents, mais un sud-ouest fort y fait entrer la mer.",
+   "Le fond remonte à 6–8 m au fond de la baie. Les konobas Šišmiš et Šešula prêtent leurs bouées aux équipages qui réservent une table. En saison, la baie se remplit en fin d’après-midi et le soir : mieux vaut arriver tôt.",
+   "À terre, on trouve les deux restaurants et un centre de plongée. Un sentier mène à Maslinica en 15 minutes environ."
+  ],
+  "histoire": [
+   [
+    "1708",
+    "La famille noble Marchi fait bâtir à Maslinica, à un demi-mille au nord, un château doté d’une tour pour défendre le village contre les pirates ; c’est aujourd’hui un hôtel."
+   ],
+   [
+    "1873",
+    "Le vin de Maslinica est primé à l’Exposition universelle de Vienne."
+   ]
+  ]
+ },
+ "refus": []
+}

@@ -1,0 +1,60 @@
+{
+ "empreinte": "b1d393beeea71c58971aba39b4df9d9dfe42e4ca",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Uvala Osibova",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie centrale",
+   "Brač"
+  ],
+  "repere": "43.310, 16.433",
+  "texte_publie": "Un mouillage de Brač, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage sur bouée (Type d’installation)",
+    "Bouée (Type de mouillage)",
+    "5 bouées  ;  concession dans la baie  ;  15 avr.–30 oct. (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "sable (Nature du fond)",
+    "2–20 (Profondeur (m, ex. 3–8))",
+    "N ; NE ; E ; SE ; O ; NO (Secteurs abrités du vent)",
+    "Restreint (zone, période) (Statut réglementaire)",
+    "Ancrage interdit hors bouées de la concession  ;  ouvert du 15 avril au 30 octobre (Détail du statut (texte court))",
+    "27 (Prix par nuit (nombre ; 0 = gratuit))",
+    "200 kn/nuit pour 0–9 m (tarif 2022 en HRK)  ;  250 kn pour 8–11 m (Détail du prix)",
+    "À proximité (1 à 3 km) (Restaurant)",
+    "Baie profonde  ;  seuil et horaires non documentés (Accès selon la marée : hauteur du seuil, horaires, précision)",
+    "Aucun incident connu (Sûreté)",
+    "Agréable (Paysage)"
+   ]
+  },
+  "voisins": [
+   "Uvala Lučice (0.8 M)",
+   "ACI Marina Milna (1.2 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Uvala Osibova est une baie profonde et calme de la côte ouest de Brač, en Dalmatie centrale, à 1,2 mille de l'ACI Marina Milna. Elle s'enfonce dans une côte boisée et reste peu bâtie. La baie voisine, Uvala Lučice, se trouve à 0,8 mille.",
+   "Le mouillage se fait uniquement sur l'une des 5 bouées de la concession, ouvertes du 15 avril au 30 octobre. L'ancre est interdite ailleurs dans la baie. Les fonds vont de 2 à 20 m, sur du sable. L'abri est bon par vents de N, NE, E, SE, O et NO, mais la baie est ouverte au sud et au sud-ouest. Comptez 27 par nuit ; en 2022, le tarif était de 200 kn pour 0 à 9 m et de 250 kn pour 8 à 11 m.",
+   "Il n'y a ni commerce ni carburant sur place : pour l'avitaillement, il faut aller à Milna. On trouve des restaurants entre 1 et 3 km. Un sentier d'environ 2 km relie la baie à Milna, et on s'y baigne dans une eau claire."
+  ],
+  "histoire": [
+   [
+    "fin du XVIIIe siècle",
+    "La famille Skarneo fait construire 14 chapelles de pierre, les stations d'un chemin de croix, le long du sentier qui va de Milna à Osibova."
+   ]
+  ],
+  "sources": [
+   "https://enavtika.si/en/sidrisce-osibova-brac",
+   "https://www.dalmatia.hr/?p=13861"
+  ],
+  "_tours": 5,
+  "_cout_usd": 0.1088275,
+  "_faux": []
+ },
+ "verifie": true
+}

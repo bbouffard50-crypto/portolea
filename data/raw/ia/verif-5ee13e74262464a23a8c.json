@@ -1,0 +1,243 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Luka Velji Lago",
+ "nom": "Luka Velji Lago",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Velji Lago est la grande baie qui s’ouvre sur la côte ouest de Lastovo, dans le parc naturel de l’archipel de Lastovo. Elle est fermée par Lastovo à l’est et par l’île de Prežba au nord et à l’ouest. Le village d’Ubli, port d’arrivée des ferries, occupe sa rive sud-est.",
+   "L’approche demande de l’attention : plusieurs hauts-fonds bordent les abords, et celui qui prolonge la pointe sud de l’entrée est marqué par une bouée, à laisser au sud. À l’intérieur, plusieurs coins de mouillage abritent selon le vent, sauf d’un fort sud-ouest. On mouille par 7 à 15 m, souvent avec une aussière à terre ; l’herbe peut gêner la tenue.",
+   "Le quai d’Ubli sert d’accostage provisoire pour les formalités de douane, et l’on y trouve gazole, eau et ferry à 1 à 3 km du mouillage. Les gardes du parc vendent les billets d’entrée aux bateaux. À terre, Ubli offre une petite épicerie, et la côte boisée se prête à la marche."
+  ],
+  "histoire": [
+   [
+    "Ve-VIe siècle",
+    "Une basilique paléochrétienne à nef unique, dédiée à saint Pierre, est construite près du port naturel d’Ubli ; ses vestiges sont aujourd’hui conservés."
+   ],
+   [
+    "2006",
+    "L’archipel de Lastovo, dont fait partie la baie, est proclamé parc naturel par le parlement croate."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "Velji Lago se trouve dans le parc naturel de l'archipel de Lastovo.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Velji Lago est fermée à l'est par l'île de Lastovo.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Velji Lago est fermée au nord et à l'ouest par l'île de Prežba.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le port d'Ubli, sur la rive sud-est de Velji Lago, est le port d'arrivée des ferries.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À l'approche de Velji Lago, plusieurs hauts-fonds bordent les abords et demandent de l'attention.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le haut-fond qui prolonge la pointe sud de l'entrée de Velji Lago est signalé par une bouée.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À l'entrée de Velji Lago, le haut-fond prolongeant la pointe sud doit être laissé au sud de la bouée qui le signale.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À l'intérieur de Velji Lago, plusieurs coins de mouillage sont abrités selon la direction du vent, sauf en cas de fort vent de sud-ouest.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Dans Velji Lago, on mouille par 7 à 15 m de fond.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Dans Velji Lago, on mouille souvent avec une aussière à terre.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Dans Velji Lago, la présence d'herbe sur le fond peut gêner la tenue de l'ancre.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le quai d'Ubli, à Velji Lago, sert d'accostage provisoire pour les formalités de douane.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Ubli, sur Velji Lago, on trouve du gazole et de l'eau.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le ferry d'Ubli se trouve à 1 à 3 km du mouillage de Velji Lago.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les gardes du parc naturel de Lastovo vendent aux bateaux les billets d'entrée à Velji Lago.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le village d'Ubli, près de Velji Lago, offre une petite épicerie.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Au Ve-VIe siècle, une basilique paléochrétienne à nef unique, dédiée à saint Pierre, est construite près du port naturel d'Ubli, à Velji Lago.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "Les vestiges de la basilique paléochrétienne Saint-Pierre près du port naturel d'Ubli, à Velji Lago, sont aujourd'hui conservés.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "En 2006, le parlement croate proclame parc naturel l'archipel de Lastovo, dont fait partie Velji Lago.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://pp-lastovo.hr/moorings/?lang=en"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://tz-lastovo.hr/en/vodic-po-lastovu/naselja/pasadur-2/"
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Pre%C5%BEba"
+  },
+  {
+   "n": 3,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://tz-lastovo.hr/en/vodic-po-lastovu/naselja/ubli/"
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://sea-seek.com/en/Luka-Velji-Lago-Lastovo"
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://sea-seek.com/en/Luka-Velji-Lago-Lastovo"
+  },
+  {
+   "n": 6,
+   "statut": "confirme",
+   "correction": "Source non officielle : on entre en passant au nord de la bouée non éclairée de Rt Cuf, ce qui laisse le haut-fond au sud.",
+   "url": "https://sea-seek.com/en/Luka-Velji-Lago-Lastovo"
+  },
+  {
+   "n": 7,
+   "statut": "introuvable",
+   "correction": "Sea-seek dit que la baie est abritée de tous les vents, et un récit de navigateur signale une mauvaise tenue par fort vent de sud-est. Aucune source fiable ne parle d'une exception par vent de sud-ouest.",
+   "url": ""
+  },
+  {
+   "n": 8,
+   "statut": "introuvable",
+   "correction": "Selon CruisersWiki, il y a plus de 30 m dans l'entrée et sur la plus grande partie de la baie jusqu'à proximité de la côte. On cite localement environ 7,5 m (U Kremene) et 15 m (Uvala Kremena). Le parc met des bouées à disposition au nord de Makarac et protège les herbiers de posidonie.",
+   "url": ""
+  },
+  {
+   "n": 9,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 10,
+   "statut": "introuvable",
+   "correction": "Seul un blog signale une mauvaise tenue sur fond d'herbe. Le parc confirme la présence d'herbiers de posidonie protégés, où le mouillage sur ancre est illégal.",
+   "url": ""
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "Ubli est un poste-frontière maritime permanent : il est cité ainsi dans un avis de 2026 de l'Institut hydrographique croate (HHI), et CruisersWiki confirme que le quai de ferry sert d'accostage provisoire pour les formalités.",
+   "url": "https://www.CruisersWiki.org/wiki/Velji_Lago"
+  },
+  {
+   "n": 12,
+   "statut": "introuvable",
+   "correction": "La station INA d'Ubli (gazole) est confirmée. Pour l'eau, aucune source n'en signale à Ubli : CruisersWiki la place au quai de l'hôtel Solitudo, à Pasadur.",
+   "url": "https://tz-lastovo.hr/en/vodic-po-lastovu/naselja/ubli/"
+  },
+  {
+   "n": 13,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  },
+  {
+   "n": 14,
+   "statut": "confirme",
+   "correction": "Le parc vend des billets « achetés dans le parc » et en ligne, et les gardes encaissent les redevances de bouée. Que ce soient les gardes qui vendent les billets aux bateaux est rapporté par Yachts Croatia.",
+   "url": "https://pp-lastovo.hr/tickets-price-list/?lang=en"
+  },
+  {
+   "n": 15,
+   "statut": "confirme",
+   "correction": "Le Studenac d'Ubli est présenté comme le plus grand magasin de l'île.",
+   "url": "https://tz-lastovo.hr/en/vodic-po-lastovu/naselja/ubli/"
+  },
+  {
+   "n": 16,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://tz-lastovo.hr/en/vodic-po-lastovu/naselja/ubli/"
+  },
+  {
+   "n": 17,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://tz-lastovo.hr/en/vodic-po-lastovu/naselja/ubli/"
+  },
+  {
+   "n": 18,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.zakon.hr/z/1641/zakon-o-proglasenju-parka-prirode-%22lastovsko-otocje%22"
+  }
+ ],
+ "autres": 3,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « À l'intérieur de Velji Lago, plusieurs coins de mouillage sont abrités selon la direction du vent, sauf en cas de fort vent de sud-ouest. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Dans Velji Lago, on mouille par 7 à 15 m de fond. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Dans Velji Lago, on mouille souvent avec une aussière à terre. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Dans Velji Lago, la présence d'herbe sur le fond peut gêner la tenue de l'ancre. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Ubli, sur Velji Lago, on trouve du gazole et de l'eau. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Velji Lago est la grande baie qui s’ouvre sur la côte ouest de Lastovo, dans le parc naturel de l’archipel de Lastovo. Elle est fermée par Lastovo à l’est et par l’île de Prežba au nord et à l’ouest. Le village d’Ubli, port d’arrivée des ferries, occupe sa rive sud-est.",
+   "L’approche demande de l’attention : plusieurs hauts-fonds bordent les abords, et celui qui prolonge la pointe sud de l’entrée est marqué par une bouée, à laisser au sud. Pour le mouillage à l’intérieur, renseignez-vous à la capitainerie.",
+   "Le quai d’Ubli sert d’accostage provisoire pour les formalités de douane, et l’on y trouve le ferry à 1 à 3 km du mouillage. Les gardes du parc vendent les billets d’entrée aux bateaux. À terre, Ubli offre une petite épicerie, et la côte boisée se prête à la marche."
+  ],
+  "histoire": [
+   [
+    "Ve-VIe siècle",
+    "Une basilique paléochrétienne à nef unique, dédiée à saint Pierre, est construite près du port naturel d’Ubli ; ses vestiges sont aujourd’hui conservés."
+   ],
+   [
+    "2006",
+    "L’archipel de Lastovo, dont fait partie la baie, est proclamé parc naturel par le parlement croate."
+   ]
+  ]
+ },
+ "refus": []
+}

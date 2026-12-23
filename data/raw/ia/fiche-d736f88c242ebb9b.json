@@ -1,0 +1,54 @@
+{
+ "empreinte": "69d1df6e0d97355f053e17c9dd8b8ac0b557b094",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Uvala Kosirina",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie du Nord",
+   "Murter"
+  ],
+  "repere": "43.795, 15.609",
+  "texte_publie": "Un mouillage de Murter, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage à l’ancre (Type d’installation)",
+    "Ancre (Type de mouillage)",
+    "Aucune bouée signalée dans la baie  ;  mouillage à l’ancre (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "sable ; gravier ; galets (Nature du fond)",
+    "2–10 (Profondeur (m, ex. 3–8))",
+    "N ; E (Secteurs abrités du vent)",
+    "Oui (Débarquement les pieds dans l’eau)",
+    "Fréquentée à cause du camping installé sur la plage (Calme : précision)",
+    "Animé en journée (Calme)",
+    "Fréquenté (Affluence)",
+    "Belle plage (Plage)",
+    "Sur place (Restaurant)",
+    "Sur place (Bar ou snack)",
+    "Sur place (Glace)"
+   ]
+  },
+  "voisins": [
+   "ACI Marina Jezera (1.7 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Uvala Kosirina est une baie de l'île de Murter, en Croatie, à peu près au milieu de la côte sud-ouest de l'île, entre Betina et Tisno. Elle regarde vers le large et les îles des Kornati. ACI Marina Jezera se trouve à 1.7 M.",
+   "On y mouille sur ancre, aucune bouée n'étant posée, par 2 à 10 m sur un fond de sable, de gravier et de galets. La baie protège des vents de nord et d'est mais reste ouverte au sud et à l'ouest : mieux vaut repartir si le vent tourne dans ces secteurs.",
+   "Un camping occupe le bord de la baie, avec une longue plage de sable et de galets, en partie naturiste, bordée de pins. On débarque en annexe directement sur la plage. Il y a sur place un restaurant, un bar et des glaces. L'endroit est animé et fréquenté en journée, surtout en été."
+  ],
+  "histoire": [],
+  "sources": [
+   "https://www.adria-planet.com/i/croatia/bay-kosirina-island-murter",
+   "https://avtokampi.si/kampi/kamp-kosirina"
+  ],
+  "_tours": 4,
+  "_cout_usd": 0.0896316,
+  "_faux": []
+ },
+ "verifie": true
+}

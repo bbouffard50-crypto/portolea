@@ -1,0 +1,207 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Ždrilca",
+ "nom": "Ždrilca",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Ždrilca est une baie au nord-ouest de Marinkovac, dans les îles Pakleni, au large de la ville de Hvar. Les îlots boisés de Planikovac et de Borovac la ferment au large. Stipanska uvala, et sa plage animée, se trouve à 0,3 mille, sur l’autre rive de l’île.",
+   "On entre par le nord, entre Planikovac et Marinkovac, de jour seulement : la passe est délicate, le courant de marée y est fort et les bateaux y circulent beaucoup. La baie offre 10 bouées et de la place pour une dizaine de bateaux. On mouille aussi sur ancre, de 2 à 12 m, en posant l’ancre dans le sable et pas sur les herbiers de posidonie. L’abri vaut par vent de NO et d’O. En haute saison, annexes et bateaux s’y croisent sans cesse.",
+   "On débarque à pied sur la plage. À terre, on trouve des restaurants, une épicerie et des taxis-bateaux pour Hvar. Le soir, l’endroit reste animé. Le gazole se prend à 1 à 3 km."
+  ],
+  "histoire": []
+ },
+ "faits": [
+  {
+   "affirmation": "Stipanska uvala, avec sa plage animée, se trouve à 0,3 mille de Ždrilca, sur l'autre rive de l'île.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "On entre dans la baie de Ždrilca par le nord, entre Planikovac et Marinkovac.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'entrée dans la baie de Ždrilca se fait de jour seulement.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La passe d'entrée de la baie de Ždrilca est délicate.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le courant de marée est fort dans la passe d'entrée de la baie de Ždrilca.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les bateaux circulent beaucoup dans la passe d'entrée de la baie de Ždrilca.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie de Ždrilca compte 10 bouées.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie de Ždrilca offre de la place pour une dizaine de bateaux.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "On peut mouiller sur ancre à Ždrilca, par des fonds de 2 à 12 m.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Ždrilca, l'ancre doit être posée dans le sable et non sur les herbiers de posidonie.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'abri de la baie de Ždrilca vaut par vent de nord-ouest et d'ouest.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En haute saison, les annexes et les bateaux se croisent sans cesse dans la baie de Ždrilca.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "On débarque à pied sur la plage de Ždrilca.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À terre à Ždrilca, on trouve des restaurants.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À terre à Ždrilca, on trouve une épicerie.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Ždrilca, des taxis-bateaux assurent la liaison avec Hvar.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le gazole se prend à 1 à 3 km de Ždrilca.",
+   "type": "securite"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.lonelyplanet.com/croatia/pakleni-islands/attractions/marinkovac/a/poi-sig/1603360/1334233"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-seek.com/fr/Uvala-Zdrilca-Marinkovac-Pakleni"
+  },
+  {
+   "n": 2,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 3,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-zdrilica-marinkovac"
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-zdrilica-marinkovac"
+  },
+  {
+   "n": 6,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-zdrilica-marinkovac"
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-zdrilica-marinkovac"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-zdrilica-marinkovac"
+  },
+  {
+   "n": 9,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 10,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 11,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 12,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 13,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-zdrilica-marinkovac"
+  },
+  {
+   "n": 14,
+   "statut": "contredit",
+   "correction": "Il n'y a pas d'épicerie à terre signalée : une épicerie flottante passe chaque jour dans la baie.",
+   "url": "https://enavtika.si/en/sidrisce-zdrilica-marinkovac"
+  },
+  {
+   "n": 15,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-zdrilica-marinkovac"
+  },
+  {
+   "n": 16,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-zdrilica-marinkovac"
+  }
+ ],
+ "autres": 3,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « L'entrée dans la baie de Ždrilca se fait de jour seulement. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « La passe d'entrée de la baie de Ždrilca est délicate. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Ždrilca, l'ancre doit être posée dans le sable et non sur les herbiers de posidonie. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « L'abri de la baie de Ždrilca vaut par vent de nord-ouest et d'ouest. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « En haute saison, les annexes et les bateaux se croisent sans cesse dans la baie de Ždrilca. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « On débarque à pied sur la plage de Ždrilca. » → retirer, ou dire sans chiffre ni promesse",
+  "FAUX : « À terre à Ždrilca, on trouve une épicerie. » → fait juste : Il n'y a pas d'épicerie à terre signalée : une épicerie flottante passe chaque jour dans la baie."
+ ],
+ "corrige": {
+  "description": [
+   "Ždrilca est une baie au nord-ouest de Marinkovac, dans les îles Pakleni, au large de la ville de Hvar. Les îlots boisés de Planikovac et de Borovac la ferment au large. Stipanska uvala, et sa plage animée, se trouve à 0,3 mille, sur l’autre rive de l’île.",
+   "On entre par le nord, entre Planikovac et Marinkovac : le courant de marée y est fort et les bateaux y circulent beaucoup. La baie offre 10 bouées et de la place pour une dizaine de bateaux. On mouille aussi sur ancre, de 2 à 12 m.",
+   "À terre, on trouve des restaurants et des taxis-bateaux pour Hvar. Une épicerie flottante passe chaque jour dans la baie. Le soir, l’endroit reste animé. Le gazole se prend à 1 à 3 km."
+  ],
+  "histoire": []
+ },
+ "refus": []
+}

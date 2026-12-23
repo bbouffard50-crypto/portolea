@@ -1,0 +1,217 @@
+{
+ "cible": "fiche:mediterranee-guides/occitanie/Anse de Paulilles",
+ "nom": "Anse de Paulilles",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "L’anse de Paulilles s’ouvre sur la Côte Vermeille, au pied des Albères, sur la commune de Port-Vendres, à 3 km au sud de la ville et à 1,2 M de la baie de Banyuls. C’est un grand plan d’eau bordé de pointes rocheuses et de trois plages, Bernardi, del Mitg et du Fourat. Elle est voisine de l’anse Sainte-Catherine et très fréquentée l’été.",
+   "On ne jette pas l’ancre : le fond est en herbier et la zone de mouillage organisée impose l’usage des bouées. Pour la saison 2024, du 1er mai au 30 septembre, 51 bouées gratuites sont réparties en 3 zones. Leur couleur dépend de la taille et du type du bateau. Règles : 4 h de jour au maximum sur une bouée, vitesse limitée à 3 nœuds, et départ au-delà de Beaufort 7.",
+   "À terre, l’ancienne dynamiterie est devenue un site naturel ouvert à tous, avec un musée du patrimoine industriel et un atelier de restauration de barques catalanes."
+  ],
+  "histoire": [
+   [
+    "1870",
+    "Paul François Barbe, associé d’Alfred Nobel, fonde une usine de dynamite au fond de l’anse."
+   ],
+   [
+    "1991",
+    "La Société nationale des poudres et des explosifs ferme l’usine."
+   ],
+   [
+    "1998-2008",
+    "Le Conservatoire du littoral achète le site, puis le Département le réaménage et l’ouvre au public en juin 2008."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "L'anse de Paulilles se situe à 3 km au sud de la ville de Port-Vendres.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'anse de Paulilles se situe à 1,2 mille marin de la baie de Banyuls.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "On ne jette pas l'ancre dans l'anse de Paulilles, car le fond y est en herbier.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Dans l'anse de Paulilles, la zone de mouillage organisée impose l'usage des bouées.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Pour la saison 2024, du 1er mai au 30 septembre, l'anse de Paulilles compte 51 bouées de mouillage.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les bouées de mouillage de l'anse de Paulilles sont gratuites.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les bouées de mouillage de l'anse de Paulilles sont réparties en 3 zones.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À l'anse de Paulilles, la couleur de la bouée attribuée dépend de la taille et du type du bateau.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À l'anse de Paulilles, l'occupation d'une bouée est limitée à 4 heures de jour au maximum.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À l'anse de Paulilles, la vitesse est limitée à 3 nœuds.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À l'anse de Paulilles, le départ des bateaux est requis au-delà de Beaufort 7.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En 1870, Paul François Barbe, associé d'Alfred Nobel, fonde une usine de dynamite au fond de l'anse de Paulilles.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "En 1991, la Société nationale des poudres et des explosifs ferme l'usine de Paulilles.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "Entre 1998 et 2008, le Conservatoire du littoral achète le site de Paulilles.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "Entre 1998 et 2008, le Département réaménage le site de Paulilles après son achat par le Conservatoire du littoral.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "En juin 2008, le site de Paulilles est ouvert au public.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://fr.wikipedia.org/wiki/Paulilles"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.ledepartement66.fr/dossier/zmel/"
+  },
+  {
+   "n": 3,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.ledepartement66.fr/dossier/zmel/"
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.ledepartement66.fr/dossier/zmel/"
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.ledepartement66.fr/dossier/zmel/"
+  },
+  {
+   "n": 6,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.ledepartement66.fr/dossier/zmel/"
+  },
+  {
+   "n": 7,
+   "statut": "contredit",
+   "correction": "La couleur de la bouée dépend du type d'usager prioritaire (blanche : plaisanciers ; bleue : navires à passagers et structures de plongée), tandis que la longueur hors-tout maximale du bateau est inscrite sur chaque bouée.",
+   "url": "https://www.ledepartement66.fr/dossier/zmel/"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.ledepartement66.fr/dossier/zmel/"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.ledepartement66.fr/dossier/zmel/"
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.ledepartement66.fr/dossier/zmel/"
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.tourisme-pyreneesorientales.com/blog/paulilles-lexplosion-des-sens/"
+  },
+  {
+   "n": 12,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://fr.wikipedia.org/wiki/Paulilles"
+  },
+  {
+   "n": 13,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://fr.wikipedia.org/wiki/Paulilles"
+  },
+  {
+   "n": 14,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://fr.wikipedia.org/wiki/Paulilles"
+  },
+  {
+   "n": 15,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://fr.wikipedia.org/wiki/Paulilles"
+  }
+ ],
+ "autres": 7,
+ "consignes": [
+  "FAUX : « À l'anse de Paulilles, la couleur de la bouée attribuée dépend de la taille et du type du bateau. » → fait juste : La couleur de la bouée dépend du type d'usager prioritaire (blanche : plaisanciers ; bleue : navires à passagers et structures de plongée), tandis que la longueur hors-tout maximale du bateau est inscrite sur chaque bouée."
+ ],
+ "corrige": {
+  "description": [
+   "L’anse de Paulilles s’ouvre sur la Côte Vermeille, au pied des Albères, sur la commune de Port-Vendres, à 3 km au sud de la ville et à 1,2 M de la baie de Banyuls. C’est un grand plan d’eau bordé de pointes rocheuses et de trois plages, Bernardi, del Mitg et du Fourat.",
+   "On ne jette pas l’ancre : le fond est en herbier et la zone de mouillage organisée impose l’usage des bouées. Pour la saison 2024, du 1er mai au 30 septembre, 51 bouées gratuites sont réparties en 3 zones. Leur couleur dépend du type d’usager prioritaire (blanche pour les plaisanciers, bleue pour les navires à passagers et les structures de plongée), et la longueur hors-tout maximale est inscrite sur chaque bouée. Règles : 4 h de jour au maximum sur une bouée, vitesse limitée à 3 nœuds, et départ au-delà de Beaufort 7.",
+   "À terre, l’ancienne dynamiterie est devenue un site naturel ouvert à tous, avec un musée du patrimoine industriel et un atelier de restauration de barques catalanes."
+  ],
+  "histoire": [
+   [
+    "1870",
+    "Paul François Barbe, associé d’Alfred Nobel, fonde une usine de dynamite au fond de l’anse."
+   ],
+   [
+    "1991",
+    "La Société nationale des poudres et des explosifs ferme l’usine."
+   ],
+   [
+    "1998-2008",
+    "Le Conservatoire du littoral achète le site, puis le Département le réaménage et l’ouvre au public en juin 2008."
+   ]
+  ]
+ },
+ "refus": []
+}

@@ -1,0 +1,74 @@
+{
+ "empreinte": "0ad3774bf873ab8b23c67f43526792b33bcd5b25",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Uvala Čikat",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Kvarner",
+   "Lošinj"
+  ],
+  "repere": "44.529, 14.451",
+  "texte_publie": "Un mouillage de Lošinj, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage sur bouée (Type d’installation)",
+    "Bouée (Type de mouillage)",
+    "Bouées pour petits bateaux, deux criques est et rangée devant le camping  ;  gestionnaire inconnu (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "2–20 (Profondeur (m, ex. 3–8))",
+    "sable ; galets (Nature du fond)",
+    "Restreint (zone, période) (Statut réglementaire)",
+    "Mouillage interdit de mai à septembre  ;  bouées pour petits bateaux (fiche de 2008) (Détail du statut (texte court))",
+    "NE ; E ; SE (Secteurs abrités du vent)",
+    "O ; SO (Houle venant de)",
+    "Belle plage (Plage)",
+    "Très beau (Paysage)",
+    "Fréquenté (Affluence)",
+    "Animé en journée (Calme)",
+    "Sur place (Restaurant)",
+    "Sur place (Bar ou snack)",
+    "À proximité (1 à 3 km) (Gazole)",
+    "À proximité (1 à 3 km) (Essence)",
+    "À proximité (1 à 3 km) (Supermarché ou épicerie)",
+    "À proximité (1 à 3 km) (Taxi ou bus)"
+   ]
+  },
+  "voisins": [
+   "Uvala Krivica (2.6 M)",
+   "Uvala Balvanida (3.1 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "L'uvala Čikat est une large baie de la côte ouest de Lošinj, dans le Kvarner, au sud-ouest de la ville de Mali Lošinj. Elle est bordée par la forêt de pins d'Alep du parc forestier de Čikat, par de grandes plages de galets et de sable et par un vaste camping. Le paysage est très beau, mais l'endroit est fréquenté et animé en journée.",
+   "Les fonds vont de 2 à 20 m, sur du sable et des galets. La baie protège des vents de NE, E et SE, mais elle est ouverte à la houle d'ouest et de sud-ouest. Des bouées pour petits bateaux sont posées dans deux criques à l'est et en ligne devant le camping. Au mouillage, laissez libre la zone de baignade.",
+   "À terre, on trouve un restaurant et des bars de plage. Les sentiers du parc forestier montent vers l'église de l'Anuncijata. Le gazole, l'essence, un supermarché, les taxis et les bus sont à Mali Lošinj, à 1 à 3 km."
+  ],
+  "histoire": [
+   [
+    "1858",
+    "Construction de l'église de la Vierge Marie sur le promontoire de l'Anuncijata, l'église votive des marins de Lošinj."
+   ],
+   [
+    "1886",
+    "Fondation de la Société de boisement et d'embellissement de Mali Lošinj, qui plante des pins d'Alep à Čikat sur des terres alors nues, sous la direction du naturaliste Ambroz Haračić."
+   ],
+   [
+    "1992",
+    "Čikat est classé parc forestier."
+   ]
+  ],
+  "sources": [
+   "https://www.visitlosinj.hr/forest-park-cikat.aspx",
+   "https://ju-priroda.hr/en/protected-nature-areas/cikat"
+  ],
+  "remarque": "L'interdiction de mouiller de mai à septembre vient d'une fiche de 2008. Aucune page officielle ne la confirme, donc elle n'est pas dans la description. Il faudrait la vérifier auprès de la capitainerie de Mali Lošinj.",
+  "_tours": 5,
+  "_cout_usd": 0.1018871,
+  "_faux": []
+ },
+ "verifie": true
+}

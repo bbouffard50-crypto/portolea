@@ -20,6 +20,7 @@
   <script src="publications.js" defer></script>
   <script src="campagnes.js" defer></script>
   <script src="sorties.js" defer></script>
+  <script src="annuaires.js" defer></script>
 </head>
 <body>
   <header class="a-tete">
@@ -35,6 +36,7 @@
       <button type="button" id="voir-publications" aria-pressed="false">Publications <span id="p-compte" class="a-badge a-badge--brouillon" hidden></span></button>
       <button type="button" id="voir-campagnes" aria-pressed="false">Campagnes</button>
       <button type="button" id="voir-sorties" aria-pressed="false">Clics</button>
+      <button type="button" id="voir-annuaires" aria-pressed="false">Annuaires</button>
     </div>
     <button type="button" id="exporter" class="a-bouton" title="Exporte les fiches de la liste affichée, filtres compris">Exporter</button>
     <a class="a-lien" id="tout-exporter" href="api/export" download title="Toutes les fiches, sans filtre">tout exporter</a>
@@ -143,6 +145,40 @@
       <thead><tr><th>Jour</th><th>Réservation de place</th><th>Clearance</th><th>Total</th></tr></thead>
       <tbody id="o-jours"></tbody>
     </table></div>
+  </main>
+  <main id="vue-annuaires" class="a-moderation" hidden>
+    <div class="a-moderation__barre">
+      <p id="an-resume" class="a-aide"></p>
+      <button type="button" id="an-rafraichir" class="a-bouton">Rafraîchir</button>
+    </div>
+    <p id="an-message" class="a-message" aria-live="polite"></p>
+    <h2 class="a-ecarts__titre">En ligne</h2>
+    <div class="a-table-defile"><table class="a-table a-sources">
+      <thead><tr><th>Annuaire</th><th>Lien obtenu</th><th>État</th><th>Date</th></tr></thead>
+      <tbody id="an-en-ligne"></tbody>
+    </table></div>
+    <h2 class="a-ecarts__titre">Soumis, réponse attendue</h2>
+    <div class="a-table-defile"><table class="a-table a-sources">
+      <thead><tr><th>Annuaire</th><th>État</th><th>Suite</th><th>Date</th></tr></thead>
+      <tbody id="an-soumis"></tbody>
+    </table></div>
+    <h2 class="a-ecarts__titre">À faire de ton côté (compte, captcha, décision)</h2>
+    <div class="a-table-defile"><table class="a-table a-sources">
+      <thead><tr><th>Annuaire</th><th>État</th><th>Quoi faire</th></tr></thead>
+      <tbody id="an-toi"></tbody>
+    </table></div>
+    <h2 class="a-ecarts__titre">À relancer par Claude</h2>
+    <div class="a-table-defile"><table class="a-table a-sources">
+      <thead><tr><th>Annuaire</th><th>État</th><th>Quand</th></tr></thead>
+      <tbody id="an-claude"></tbody>
+    </table></div>
+    <details>
+      <summary id="an-ecartes-titre">Écartés, avec le motif</summary>
+      <div class="a-table-defile"><table class="a-table a-sources">
+        <thead><tr><th>Annuaire</th><th>Motif</th></tr></thead>
+        <tbody id="an-ecartes"></tbody>
+      </table></div>
+    </details>
   </main>
   <main id="vue-publications" class="a-moderation" hidden>
     <div class="a-moderation__barre">

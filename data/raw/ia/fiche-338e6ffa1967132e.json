@@ -1,0 +1,59 @@
+{
+ "empreinte": "9f93a8bae8e91d49bbdf4c2c290714a4e4d8152f",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Stipanska uvala",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie centrale",
+   "Îles Pakleni"
+  ],
+  "repere": "43.159, 16.423",
+  "texte_publie": "Un mouillage des Îles Pakleni, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage à l’ancre (Type d’installation)",
+    "Ancre ; Aussière à terre (Type de mouillage)",
+    "4–12 (Profondeur (m, ex. 3–8))",
+    "sable ; herbier (Nature du fond)",
+    "N ; NE ; O ; NO (Secteurs abrités du vent)",
+    "S ; SE (Houle venant de)",
+    "Jugo (S–SE) : baie peu sûre, éviter (Saison défavorable)",
+    "Hvar (été seulement)  ;  Split ou Korčula (toute l'année) (Port d’entrée le plus proche)",
+    "Oui (Débarquement les pieds dans l’eau)",
+    "Bruyant la nuit (Calme)",
+    "Club de plage animé en saison, musique tard dans la nuit (Calme : précision)",
+    "Fréquenté (Affluence)",
+    "Été (juillet–août), surtout en journée et le soir (Période chargée)",
+    "Belle plage (Plage)",
+    "Sur place (Restaurant)",
+    "Sur place (Bar ou snack)",
+    "Sur place (Douches)"
+   ]
+  },
+  "voisins": [
+   "Ždrilca (0.3 M)",
+   "Uvala Pokonji dol (1.4 M)",
+   "Uvala Vinogradišće (1.5 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Stipanska uvala est une baie de la côte sud de Marinkovac, l'une des îles Pakleni, archipel de pins et de criques posé face à l'entrée du port de Hvar, en Croatie. Elle est ouverte au sud et au sud-est, et bien protégée des vents de nord, nord-est, ouest et nord-ouest.",
+   "On mouille sur ancre par 4 à 12 m, sur un fond de sable et d'herbier, de préférence avec une aussière à terre ; la moitié ouest convient mieux pour la nuit. Par jugo (S–SE), la houle entre et la baie devient peu sûre : mieux vaut l'éviter. Le port d'entrée le plus proche est Hvar en été, Split ou Korčula le reste de l'année.",
+   "La belle plage se rejoint les pieds dans l'eau. Restaurant, bar et douches sont sur place. En juillet et août, la baie est très fréquentée de jour comme le soir, et le club de plage diffuse sa musique tard : nuits bruyantes. La crique de Ždrilca est à 0,3 M."
+  ],
+  "histoire": [],
+  "sources": [
+   "https://www.sea-seek.com/en/Uvala-Stipanska-Marinkovac-Pakleni",
+   "https://en.wikipedia.org/wiki/Pakleni_Islands"
+  ],
+  "_tours": 6,
+  "_cout_usd": 0.10484470000000001,
+  "_faux": []
+ },
+ "verifie": true
+}

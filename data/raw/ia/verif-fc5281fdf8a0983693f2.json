@@ -1,0 +1,195 @@
+{
+ "cible": "fiche:mediterranee-guides/occitanie/Îlots des Canadells",
+ "nom": "Îlots des Canadells",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Les îlots des Canadells sont des rochers à fleur d’eau au pied du cap Canadell, sur la Côte Vermeille, entre Banyuls-sur-Mer et Cerbère, juste au nord du village de Cerbère. Ce mouillage d’Occitanie, en France, se trouve dans la réserve naturelle marine de Cerbère-Banyuls, au pied d’une côte de schiste abrupte où passe la route d’Espagne.",
+   "On mouille à l’ancre. Le site est abrité des vents de S, SO, O, NO et N, mais reste ouvert à l’est. Faites l’approche avec soin : récifs et casiers de pêche sont nombreux autour des îlots. Dans la réserve, l’ancre est interdite dans la zone de protection renforcée du cap Rédéris et dans l’anse de Peyrefite voisine, qui est équipée de bouées.",
+   "Le cap Canadell est un site de plongée réputé : le tombant descend de 12 m à 32 m environ, avec du corail rouge et des homards. On peut faire le plein d’eau au quai, entre 1 et 3 km du mouillage. Les commerces sont à Cerbère et à Banyuls-sur-Mer."
+  ],
+  "histoire": [
+   [
+    "1974",
+    "Le 26 février 1974, la création de la réserve naturelle marine de Cerbère-Banyuls en fait la première réserve naturelle exclusivement marine de France."
+   ],
+   [
+    "2011",
+    "La réserve est intégrée au périmètre du Parc naturel marin du golfe du Lion."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "Aux îlots des Canadells, on mouille à l'ancre.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le mouillage des îlots des Canadells est abrité des vents de sud, sud-ouest, ouest, nord-ouest et nord.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le mouillage des îlots des Canadells reste ouvert au vent d'est.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Aux îlots des Canadells, les récifs sont nombreux autour des îlots et l'approche doit être faite avec soin.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Aux îlots des Canadells, les casiers de pêche sont nombreux autour des îlots et l'approche doit être faite avec soin.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Dans la réserve de Cerbère-Banyuls, l'ancre est interdite dans la zone de protection renforcée du cap Rédéris.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Dans la réserve de Cerbère-Banyuls, l'ancre est interdite dans l'anse de Peyrefite, voisine des îlots des Canadells.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'anse de Peyrefite, voisine des îlots des Canadells, est équipée de bouées.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le tombant du cap Canadell descend d'environ 12 m à environ 32 m de profondeur.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "On peut faire le plein d'eau au quai, situé entre 1 et 3 km du mouillage des îlots des Canadells.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les commerces les plus proches des îlots des Canadells sont à Cerbère et à Banyuls-sur-Mer.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le 26 février 1974, la réserve naturelle marine de Cerbère-Banyuls a été créée.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "La réserve naturelle marine de Cerbère-Banyuls est la première réserve naturelle exclusivement marine de France.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "En 2011, la réserve naturelle marine de Cerbère-Banyuls a été intégrée au périmètre du Parc naturel marin du golfe du Lion.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 1,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 2,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 3,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 4,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://ledepartement66.fr/wp-content/uploads/2025/01/2022_005_AP_Reglementation-RNM-Cerbere-Banyuls-66.pdf"
+  },
+  {
+   "n": 6,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://ledepartement66.fr/wp-content/uploads/2025/01/2022_005_AP_Reglementation-RNM-Cerbere-Banyuls-66.pdf"
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.ledepartement66.fr/wp-content/uploads/2019/07/Reservemarine-brochure-2020.pdf"
+  },
+  {
+   "n": 8,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 9,
+   "statut": "contredit",
+   "correction": "Le quai principal du port de Cerbère, où l'eau est disponible, est à moins de 1 km du mouillage, et non entre 1 et 3 km.",
+   "url": "https://sea-seek.com/en/Cerbere"
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.tourisme-pyreneesorientales.com/reserve-naturelle-marine-cerbere-banyuls/banyuls-sur-mer/pnalar066fs00007"
+  },
+  {
+   "n": 12,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.tourisme-pyreneesorientales.com/reserve-naturelle-marine-cerbere-banyuls/banyuls-sur-mer/pnalar066fs00007"
+  },
+  {
+   "n": 13,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.tourisme-pyreneesorientales.com/reserve-naturelle-marine-cerbere-banyuls/banyuls-sur-mer/pnalar066fs00007"
+  }
+ ],
+ "autres": 6,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « Aux îlots des Canadells, on mouille à l'ancre. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Le mouillage des îlots des Canadells est abrité des vents de sud, sud-ouest, ouest, nord-ouest et nord. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Le mouillage des îlots des Canadells reste ouvert au vent d'est. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Aux îlots des Canadells, les récifs sont nombreux autour des îlots et l'approche doit être faite avec soin. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Aux îlots des Canadells, les casiers de pêche sont nombreux autour des îlots et l'approche doit être faite avec soin. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Le tombant du cap Canadell descend d'environ 12 m à environ 32 m de profondeur. » → retirer, ou dire sans chiffre ni promesse",
+  "FAUX : « On peut faire le plein d'eau au quai, situé entre 1 et 3 km du mouillage des îlots des Canadells. » → fait juste : Le quai principal du port de Cerbère, où l'eau est disponible, est à moins de 1 km du mouillage, et non entre 1 et 3 km."
+ ],
+ "corrige": {
+  "description": [
+   "Les îlots des Canadells sont des rochers à fleur d’eau au pied du cap Canadell, sur la Côte Vermeille, entre Banyuls-sur-Mer et Cerbère, juste au nord du village de Cerbère. Ce mouillage d’Occitanie, en France, se trouve dans la réserve naturelle marine de Cerbère-Banyuls, au pied d’une côte de schiste abrupte où passe la route d’Espagne.",
+   "Renseignez-vous à la capitainerie sur les conditions de mouillage, l’abri et l’approche. Dans la réserve, l’ancre est interdite dans la zone de protection renforcée du cap Rédéris et dans l’anse de Peyrefite voisine, qui est équipée de bouées.",
+   "Le cap Canadell est un site de plongée réputé : on y trouve un tombant, avec du corail rouge et des homards. On peut faire le plein d’eau au quai principal du port de Cerbère, à moins de 1 km du mouillage. Les commerces sont à Cerbère et à Banyuls-sur-Mer."
+  ],
+  "histoire": [
+   [
+    "1974",
+    "Le 26 février 1974, la création de la réserve naturelle marine de Cerbère-Banyuls en fait la première réserve naturelle exclusivement marine de France."
+   ],
+   [
+    "2011",
+    "La réserve est intégrée au périmètre du Parc naturel marin du golfe du Lion."
+   ]
+  ]
+ },
+ "refus": []
+}

@@ -1,0 +1,57 @@
+{
+ "empreinte": "f5d0f9202abf7cea033bb3f16ed4afd305c7a3b6",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Uvala Pokonji dol",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie centrale",
+   "Hvar"
+  ],
+  "repere": "43.163, 16.455",
+  "texte_publie": "Un mouillage de Hvar, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage à l’ancre (Type d’installation)",
+    "Ancre (Type de mouillage)",
+    "Claire (Qualité de l’eau)",
+    "Belle plage (Plage)",
+    "marchés et gastronomie (Activités)",
+    "Fréquenté (Affluence)",
+    "À proximité (1 à 3 km) (Restaurant)",
+    "À proximité (1 à 3 km) (Bar ou snack)",
+    "Sur place (Douches)"
+   ]
+  },
+  "voisins": [
+   "Stipanska uvala (1.4 M)",
+   "Ždrilca (1.7 M)",
+   "Uvala Vinogradišće (2.9 M)",
+   "Uvala Dubovica (3.6 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Uvala Pokonji dol est une anse de la côte sud de Hvar, en Dalmatie centrale, à environ 2 km au sud-est de la ville de Hvar par le sentier du littoral. Elle s'ouvre vers le sud, face à l'îlot de Pokonji Dol, le plus oriental des îles Pakleni, qui porte un phare à environ 500 m de la côte.",
+   "On mouille sur ancre devant la plage, dans une eau claire. L'anse est ouverte au sud et devient fréquentée en saison, surtout de jour : il faut prévoir de l'espace pour l'évitage. Stipanska uvala est à 1.4 M et Ždrilca à 1.7 M.",
+   "La plage, de galets et de sable, est ombragée par des pins et équipée de douches. Bars et restaurants se trouvent à proximité, entre 1 et 3 km. La ville de Hvar, accessible à pied en 30 minutes environ, offre ses marchés et sa table."
+  ],
+  "histoire": [
+   [
+    "1872",
+    "Le phare de l'îlot de Pokonji Dol, une tour carrée de pierre posée sur la maison du gardien, est mis en service pour guider les navires arrivant du large."
+   ]
+  ],
+  "sources": [
+   "https://www.adriatic.hr/en/guide/beach-pokonji-dol-hvar-croatia/beach-967",
+   "https://en.wikipedia.org/wiki/Pokonji_Dol"
+  ],
+  "_tours": 7,
+  "_cout_usd": 0.14294340000000003,
+  "_faux": []
+ },
+ "verifie": true
+}

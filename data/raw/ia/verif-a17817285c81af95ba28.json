@@ -1,0 +1,217 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Luka Saplunara",
+ "nom": "Luka Saplunara",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Luka Saplunara s’ouvre à la pointe sud-est de Mljet, au bout de la route qui traverse l’île depuis Sobra, port d’entrée à environ 16 km. La baie, bordée de pins, abrite deux plages de sable, rares sur l’île, et une eau cristalline.",
+   "On prend l’une des 30 bouées environ d’une konoba (réservation conseillée, 15,5 m au plus) ou on mouille sur sable par 3 à 6 m. L’abri est bon du nord-ouest à l’est et au sud-est ; la houle de sud et de sud-ouest et les sillages font rouler, et des rafales imposent de surveiller l’évitage. Fréquenté en juillet–août, surtout en journée, calme le soir.",
+   "L’annexe gagne la plage en moins de 200 m, débarquement les pieds dans l’eau. Restaurant, bar et petite épicerie sur place ; pas de gazole."
+  ],
+  "histoire": [
+   [
+    "Après 1945",
+    "Le hameau actuel de Saplunara se forme après la Seconde Guerre mondiale, sur un site déjà occupé dans l’Antiquité."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "Luka Saplunara est située au bout de la route qui traverse l'île de Mljet depuis Sobra.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Sobra est le port d'entrée de l'île de Mljet.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le port d'entrée de Sobra se trouve à environ 16 km de Luka Saplunara.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Luka Saplunara compte environ 30 bouées de mouillage appartenant à une konoba.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La réservation d'une bouée de la konoba à Luka Saplunara est conseillée.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les bouées de la konoba à Luka Saplunara acceptent des navires d'au plus 15,5 m.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "On peut mouiller sur sable par 3 à 6 m de fond à Luka Saplunara.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'abri de Luka Saplunara est bon du nord-ouest à l'est et au sud-est.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La houle de sud et de sud-ouest fait rouler les bateaux à Luka Saplunara.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les sillages font rouler les bateaux à Luka Saplunara.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Des rafales à Luka Saplunara imposent de surveiller l'évitage.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'annexe gagne la plage de Luka Saplunara en moins de 200 m.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le débarquement sur la plage de Luka Saplunara se fait les pieds dans l'eau.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Luka Saplunara dispose sur place d'un restaurant, d'un bar et d'une petite épicerie.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Luka Saplunara n'a pas de gazole.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le hameau actuel de Saplunara se forme après la Seconde Guerre mondiale, à Luka Saplunara.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "Le site de Saplunara était déjà occupé dans l'Antiquité.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Saplunara"
+  },
+  {
+   "n": 1,
+   "statut": "contredit",
+   "correction": "Sobra est le principal port de ferry de Mljet (ligne Prapratno–Sobra), mais ce n'est pas un poste-frontière maritime : pour les formalités d'entrée, il faut passer par un port officiel comme Dubrovnik, Korčula ou Ubli.",
+   "url": "https://www.udiregelverk.no/contentassets/dfbab8a5bbc7469e9502b46067658598/sphbg_annex04_2026.07.03.pdf"
+  },
+  {
+   "n": 2,
+   "statut": "contredit",
+   "correction": "Sobra, à environ 11 km à vol d'oiseau de Luka Saplunara, est un port de ferry et non un port d'entrée officiel ; le poste-frontière le plus proche est Dubrovnik.",
+   "url": "https://www.udiregelverk.no/contentassets/dfbab8a5bbc7469e9502b46067658598/sphbg_annex04_2026.07.03.pdf"
+  },
+  {
+   "n": 3,
+   "statut": "contredit",
+   "correction": "Les sources ne s'accordent pas sur le nombre de bouées (15 selon Navily et Secret Adriatic, 30 au total dans la baie selon eNavtika), et plusieurs konobas en gèrent (Kod Ante, entre autres) : il n'y a pas 30 bouées tenues par une seule konoba.",
+   "url": "https://enavtika.si/en/sidrisce-saplunara-mljet"
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.marinatips.com/catalog/luka-saplunara-saplunara-opcina-mljet-mljet-croatia"
+  },
+  {
+   "n": 5,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 6,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 7,
+   "statut": "contredit",
+   "correction": "Le mouillage est abrité du nord, mais il faut se méfier des vents de nord-est et d'est, et l'éviter par vent d'est ; il n'est pas abrité de l'est au sud-est.",
+   "url": "https://www.marinatips.com/catalog/luka-saplunara-saplunara-opcina-mljet-mljet-croatia"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-saplunara-mljet"
+  },
+  {
+   "n": 9,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 10,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 11,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 12,
+   "statut": "contredit",
+   "correction": "Un petit ponton pour annexes, devant le restaurant Kod Ante, permet de débarquer sans se mouiller les pieds.",
+   "url": "https://www.marinatips.com/catalog/luka-saplunara-saplunara-opcina-mljet-mljet-croatia"
+  },
+  {
+   "n": 13,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-saplunara-mljet"
+  },
+  {
+   "n": 14,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-saplunara-mljet"
+  },
+  {
+   "n": 15,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 16,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  }
+ ],
+ "autres": 7,
+ "consignes": [
+  "FAUX : « Sobra est le port d'entrée de l'île de Mljet. » → fait juste : Sobra est le principal port de ferry de Mljet (ligne Prapratno–Sobra), mais ce n'est pas un poste-frontière maritime : pour les formalités d'entrée, il faut passer par un port officiel comme Dubrovnik, Korčula ou Ubli.",
+  "FAUX : « Le port d'entrée de Sobra se trouve à environ 16 km de Luka Saplunara. » → fait juste : Sobra, à environ 11 km à vol d'oiseau de Luka Saplunara, est un port de ferry et non un port d'entrée officiel ; le poste-frontière le plus proche est Dubrovnik.",
+  "FAUX : « Luka Saplunara compte environ 30 bouées de mouillage appartenant à une konoba. » → fait juste : Les sources ne s'accordent pas sur le nombre de bouées (15 selon Navily et Secret Adriatic, 30 au total dans la baie selon eNavtika), et plusieurs konobas en gèrent (Kod Ante, entre autres) : il n'y a pas 30 bouées tenues par une seule konoba.",
+  "SÉCURITÉ INTROUVABLE : « Les bouées de la konoba à Luka Saplunara acceptent des navires d'au plus 15,5 m. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « On peut mouiller sur sable par 3 à 6 m de fond à Luka Saplunara. » → retirer, ou dire sans chiffre ni promesse",
+  "FAUX : « L'abri de Luka Saplunara est bon du nord-ouest à l'est et au sud-est. » → fait juste : Le mouillage est abrité du nord, mais il faut se méfier des vents de nord-est et d'est, et l'éviter par vent d'est ; il n'est pas abrité de l'est au sud-est.",
+  "SÉCURITÉ INTROUVABLE : « Les sillages font rouler les bateaux à Luka Saplunara. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Des rafales à Luka Saplunara imposent de surveiller l'évitage. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « L'annexe gagne la plage de Luka Saplunara en moins de 200 m. » → retirer, ou dire sans chiffre ni promesse",
+  "FAUX : « Le débarquement sur la plage de Luka Saplunara se fait les pieds dans l'eau. » → fait juste : Un petit ponton pour annexes, devant le restaurant Kod Ante, permet de débarquer sans se mouiller les pieds.",
+  "HISTOIRE NON ÉTABLI : « Le hameau actuel de Saplunara se forme après la Seconde Guerre mondiale, à Luka Saplunara. » → retirer",
+  "HISTOIRE NON ÉTABLI : « Le site de Saplunara était déjà occupé dans l'Antiquité. » → retirer"
+ ],
+ "corrige": {
+  "description": [
+   "Luka Saplunara s’ouvre à la pointe sud-est de Mljet, au bout de la route qui traverse l’île depuis Sobra, port de ferry à environ 11 km à vol d’oiseau. La baie, bordée de pins, abrite deux plages de sable, rares sur l’île, et une eau cristalline.",
+   "On prend l’une des bouées tenues par les konobas (réservation conseillée) ou on mouille sur sable. Le mouillage est abrité du nord, mais il faut se méfier des vents de nord-est et d’est, et l’éviter par vent d’est ; la houle de sud et de sud-ouest fait rouler. Fréquenté en juillet–août, surtout en journée, calme le soir.",
+   "Un petit ponton pour annexes, devant le restaurant Kod Ante, permet de débarquer sans se mouiller les pieds. Restaurant, bar et petite épicerie sur place ; pas de gazole."
+  ],
+  "histoire": []
+ },
+ "refus": []
+}

@@ -191,7 +191,7 @@ class Itineraire(unittest.TestCase):
         for nom, contenu in (("moteur", {k: v for k, v in d.items() if k != "formulaires"}), ("fiches", self.F)):
             public = json.dumps(contenu, ensure_ascii=False, separators=(",", ":"))
             self.assertFalse("https://" in public or "verifie_le" in public, nom)  # ni provenance ni date de vérification (CLAUDE.md §5 et §8)
-            self.assertLess(len(gzip.compress(public.encode("utf-8"))) / 1024, 405, nom)  # ce que le réseau transporte (19/12 : +224 escales de Méditerranée orientale, 398 Ko ; +232 escales de la côte atlantique française, 391 Ko ; D116 : cinq bassins, 180 Ko aux Antilles seules ; D122 : +585 escales du monde dans le graphe, 357 Ko ; +68 escales de la Manche, 367 Ko)
+            self.assertLess(len(gzip.compress(public.encode("utf-8"))) / 1024, 420, nom)  # ce que le réseau transporte (22/12 : +664 événements hors Antilles D134 et 75 mouillages de Croatie et d’Occitanie, 417 Ko ; 19/12 : +224 escales de Méditerranée orientale, 398 Ko ; +232 escales de la côte atlantique française, 391 Ko ; D116 : cinq bassins, 180 Ko aux Antilles seules ; D122 : +585 escales du monde dans le graphe, 357 Ko ; +68 escales de la Manche, 367 Ko)
         # Une étape existe sur le site (fondateur, 25/11/2026) : ni repère ni chantier sans fiche, donc ni Young Island ni Tobago Cays pour l'instant.
         self.assertEqual([e["k"] for e in d["lieux"] if not e.get("u") or e.get("rep") or e["t"] == "r"], [])
         self.assertFalse([e["n"] for e in d["lieux"] if e["n"].startswith("Young Island")])  # repère sans page (exemple du fondateur)

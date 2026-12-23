@@ -1,0 +1,16 @@
+{
+ "sites": [
+  {
+   "url": "https://app.amp-agde.fr/sujet/zones-de-mouillages",
+   "genre": "parc",
+   "justification": "AMP d'Agde : Les Tables, site de plongée de la ZMEL avec 6 bouées du 15 avril au 15 octobre ; ancre interdite, 5 nœuds, de jour seulement, pas à couple."
+  },
+  {
+   "url": "https://app.amp-agde.fr/sujet/mouillages-ecologiques",
+   "genre": "parc",
+   "justification": "AMP d'Agde : bouées écologiques posées aux Tables en 2005 à la demande des clubs de plongée, 6 des 41 bouées Brescou-Les Tables, gorgones revenues."
+  }
+ ],
+ "_tours": 12,
+ "_cout_usd": 0.25912739999999995
+}

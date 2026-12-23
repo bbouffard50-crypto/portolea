@@ -1,0 +1,57 @@
+{
+ "empreinte": "6d0c5d9849b8cd1660c064bc4a9f5cd3cfdac656",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Luka Budava",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Istrie"
+  ],
+  "repere": "44.894, 13.992",
+  "texte_publie": "Un mouillage de l’Istrie, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage à l’ancre (Type d’installation)",
+    "Ancre (Type de mouillage)",
+    "1 à 3 bateaux (Capacité)",
+    "vase (Nature du fond)",
+    "3–4 (Profondeur (m, ex. 3–8))",
+    "SE (Secteurs abrités du vent)",
+    "Dangers balisés, attention (Approche)",
+    "Restreint (zone, période) (Statut réglementaire)",
+    "Parcs à moules balisés dans la baie (Détail du statut (texte court))",
+    "nature ; culture et patrimoine (Activités)"
+   ]
+  },
+  "voisins": []
+ },
+ "reponse": {
+  "description": [
+   "Luka Budava est une baie étroite du sud-est de l'Istrie, en Croatie, qui s'ouvre sur le golfe du Kvarner entre Rt Cuf et Rt Seka. Elle s'enfonce vers l'ouest puis le nord-ouest entre des pentes couvertes de maquis et de chênes verts. Au fond, elle se divise en deux anses peu profondes : Uvala Mala Budava au sud-ouest et Uvala Velika Budava au nord-ouest.",
+   "On mouille sur ancre par 3–4 m, sur un fond de vase, avec de la place pour 1 à 3 bateaux. L'abri est bon par vent de SE. L'approche demande de l'attention : des dangers sont balisés et des parcs à moules, signalés par des bouées, occupent la baie, surtout sa rive nord-est. La zone est soumise à des restrictions.",
+   "À terre, pas de village : la côte reste sauvage, propice à la marche et à l'observation de la nature. Les collines voisines gardent les traces d'anciens castellieri, ces villages fortifiés de l'âge du bronze et du fer."
+  ],
+  "histoire": [
+   [
+    "Âge du bronze et du fer",
+    "La gradina de Kaštelir, colline fortifiée, domine la baie de Budava sur l'ancien chemin reliant Nesactium à la mer."
+   ],
+   [
+    "Antiquité",
+    "La baie de Budava était le port de Nesactium, à Vizače, capitale des Histres devenue ensuite ville romaine."
+   ]
+  ],
+  "sources": [
+   "https://www.istra.hr/en/destinations/marcana/experience/blaz-and-budava-cove",
+   "https://www.svjetskiputnik.hr/10-posebnosti-ekoloske-mreze-luka-budava-u-istri/",
+   "https://sail-la-vie.com/destinations/croatia/pula-istria/marcana/luka-budava"
+  ],
+  "_tours": 2,
+  "_cout_usd": 0.0313606,
+  "_faux": []
+ },
+ "verifie": true
+}

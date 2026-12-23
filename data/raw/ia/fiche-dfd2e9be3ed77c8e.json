@@ -1,0 +1,67 @@
+{
+ "empreinte": "8fbaaf615497507dbbc93cabc48d367e97d5728a",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Roc de Brescou",
+  "genre": "mouillage",
+  "pays": "France",
+  "zones": [
+   "Occitanie"
+  ],
+  "repere": "43.265, 3.501",
+  "texte_publie": "Un mouillage d’Occitanie, France.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage sur bouée (Type d’installation)",
+    "Bouée (Type de mouillage)",
+    "Plus de 40 bouées écologiques, gratuites, jusqu'à 17 m  ;  zone Brescou ouverte du 1er juin au 30 sept (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Grand plan d’eau (Capacité)",
+    "sable ; roche ; herbier (Nature du fond)",
+    "17 (Longueur maximale (m))",
+    "Dangers balisés, attention (Approche)",
+    "Restreint (zone, période) (Statut réglementaire)",
+    "Réserve : mouillage interdit hors bouées écologiques  ;  5 nœuds max dans la zone (Détail du statut (texte court))",
+    "0 (Prix par nuit (nombre ; 0 = gratuit))",
+    "Gratuit sur les bouées  ;  tarif relevé sans date connue (Détail du prix)"
+   ]
+  },
+  "voisins": [
+   "Les Tables (0.7 M)",
+   "Port du Cap d'Agde (0.9 M)",
+   "Port Ambonne (2.0 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Le Roc de Brescou est un îlot volcanique coiffé d'un fort et de deux phares, à environ un demi-mille au large du port du Cap d'Agde, sur la côte de l'Hérault. Il forme le cœur de l'aire marine protégée de la côte agathoise, site Natura 2000 riche en herbiers de posidonie et en coralligène.",
+   "Du 1er juin au 30 sept, plus de 40 bouées écologiques gratuites accueillent les bateaux jusqu'à 17 m. Le mouillage sur ancre est interdit hors de ces bouées et la vitesse limitée à 5 nœuds dans la zone. Le fond mêle sable, roche et herbier. Des dangers balisés entourent l'îlot : l'approche se fait avec attention. Le plan d'eau est vaste mais ouvert à la houle et au vent.",
+   "Le fort est fermé au public : on profite du site depuis l'eau, pour la baignade et le palmes-masque-tuba autour des roches. Le port du Cap d'Agde, tout proche, offre les services."
+  ],
+  "histoire": [
+   [
+    "1586",
+    "Guillaume de Joyeuse fait bâtir un premier fort sur l'îlot pour empêcher les Espagnols de s'en emparer pendant les guerres de Religion."
+   ],
+   [
+    "fin du XVIIe siècle",
+    "Le fort actuel, attribué à Vauban ou à ses ingénieurs, sert aussi de prison d'État, notamment pour des huguenots cévenols en 1687."
+   ],
+   [
+    "1836",
+    "Construction du phare moderne de Brescou, surélevé en 1901 puis automatisé en 1989."
+   ]
+  ],
+  "sources": [
+   "https://fr.wikipedia.org/wiki/Fort_de_Brescou",
+   "https://www.dirm.mediterranee.developpement-durable.gouv.fr/IMG/pdf/agde.pdf",
+   "https://www.occitanie.developpement-durable.gouv.fr/IMG/pdf/DOCOB-FR9101414_Partie_1_-_Inventaires_cle5b4d3c.pdf"
+  ],
+  "remarque": "Sur les quatre pages demandées, une seule a pu être lue en entier : celle de Wikipédia sur le fort de Brescou. Le dépliant de l'Office français de la biodiversité (OFB) sur la réserve a été bloqué et la page de l'office de tourisme de l'Hérault renvoie une erreur 404. Les deux PDF officiels cités (direction de la mer Méditerranée et DREAL Occitanie) n'ont été vus qu'à travers le résumé de la recherche : ils parlent de la zone de mouillages de Brescou (saison du 1er juin au 30 septembre, chiffres de 2021) et du site Natura 2000. Ils n'ont pas été ouverts. Les règles de réserve (ancre interdite hors bouées, 5 nœuds) reprennent le dossier, sans texte officiel lu directement. La phrase sur l'exposition à la houle et au vent est une déduction : aucune page lue ne le dit.",
+  "_tours": 6,
+  "_cout_usd": 0.1264071,
+  "_faux": []
+ },
+ "verifie": true
+}

@@ -1,0 +1,263 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Luka Polače",
+ "nom": "Luka Polače",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Luka Polače est une baie de la côte nord de Mljet, dans l’ouest de l’île, à 1.5 M de l’Uvala Pomena. Au fond, un petit village s’étend au pied des ruines d’un palais romain. La baie fait partie du parc national de Mljet.",
+   "L’approche est facile de jour. On mouille par 5 à 14 m sur vase et sable, ou l’on s’amarre au quai. L’abri est bon par vent de N et de NE, mais des rafales irrégulières font éviter les bateaux. Par fort vent d’est, le clapot entre dans la baie : mieux vaut se replier sur Pomena. Le mouillage est payant, au tarif d’entrée du parc, qui dépend de la saison et de la longueur hors tout. En été, la baie est très fréquentée, surtout en journée.",
+   "À terre, on trouve une épicerie, une boulangerie, des restaurants et de l’eau au quai, mais ni gazole ni essence. Un ferry dessert le village. On visite les vestiges du palais et d’une basilique paléochrétienne, et des sentiers mènent aux lacs Veliko jezero et Malo jezero."
+  ],
+  "histoire": [
+   [
+    "IVe siècle",
+    "Un palais romain est construit au fond de la baie, et une basilique paléochrétienne s’élève à côté."
+   ],
+   [
+    "1960",
+    "Un parc national est créé dans l’ouest de Mljet, et Polače se trouve à l’intérieur de ses limites."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "Luka Polače se trouve à 1,5 M de l'Uvala Pomena.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie de Luka Polače fait partie du parc national de Mljet.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'approche de Luka Polače est facile de jour.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "On peut mouiller à Luka Polače par 5 à 14 m de fond, sur vase et sable.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "On peut s'amarrer au quai de Luka Polače.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'abri de Luka Polače est bon par vent de nord et de nord-est.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Luka Polače, des rafales irrégulières font éviter les bateaux au mouillage.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Luka Polače, par fort vent d'est, le clapot entre dans la baie.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Luka Polače, par fort vent d'est, il vaut mieux se replier sur Pomena.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le mouillage à Luka Polače est payant, au tarif d'entrée du parc national de Mljet.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le tarif du mouillage à Luka Polače dépend de la saison et de la longueur hors tout du bateau.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À terre à Luka Polače, on trouve une épicerie.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À terre à Luka Polače, on trouve une boulangerie.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À terre à Luka Polače, on trouve des restaurants.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le quai de Luka Polače offre de l'eau.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il n'y a ni gazole ni essence à Luka Polače.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Un ferry dessert le village de Luka Polače.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Au IVe siècle, un palais romain est construit au fond de la baie de Luka Polače.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "Au IVe siècle, une basilique paléochrétienne s'élève à côté du palais romain de Luka Polače.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "En 1960, un parc national est créé dans l'ouest de Mljet.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "Luka Polače se trouve à l'intérieur des limites du parc national de Mljet, créé en 1960.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://np-mljet.hr/informacije-za-nauticare/"
+  },
+  {
+   "n": 2,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 3,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://croatia-yachting-charter.com/en/anchorages-in-croatia/polace-bay"
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://np-mljet.hr/informacije-za-nauticare/"
+  },
+  {
+   "n": 5,
+   "statut": "introuvable",
+   "correction": "Les sources divergent : les îlots abritent la baie du nord, mais le vent de nord-est s'engouffre dans la baie ; pour s'en protéger, il est conseillé de mouiller sur la rive nord avec une amarre à terre.",
+   "url": "https://croatia-yachting-charter.com/en/anchorages-in-croatia/polace-bay"
+  },
+  {
+   "n": 6,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://total-croatia-sailing.com/ports/polace/"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://total-croatia-sailing.com/ports/polace/"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://np-mljet.hr/informacije-za-nauticare/"
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://np-mljet.hr/wp-content/uploads/2025/11/ENG-Cjenik-ulaznica-za-plovila-2026.g.pdf"
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://total-croatia-sailing.com/ports/polace/"
+  },
+  {
+   "n": 12,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://total-croatia-sailing.com/ports/polace/"
+  },
+  {
+   "n": 13,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://total-croatia-sailing.com/ports/polace/"
+  },
+  {
+   "n": 14,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://total-croatia-sailing.com/ports/polace/"
+  },
+  {
+   "n": 15,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://total-croatia-sailing.com/ports/polace/"
+  },
+  {
+   "n": 16,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.tp-line.hr/files/cjenici/BB-9807-Lastovo-Korcula-Polace-Sobra-Sipan-Dubrovnik-26-ENG.pdf"
+  },
+  {
+   "n": 17,
+   "statut": "introuvable",
+   "correction": "La date est discutée : des études croates datent le palais tardo-antique du Ve siècle, d'autres auteurs le font remonter au IVe siècle.",
+   "url": "https://hrcak.srce.hr/file/1811"
+  },
+  {
+   "n": 18,
+   "statut": "contredit",
+   "correction": "La basilique paléochrétienne de Polače date du Ve siècle (début du VIe pour certaines phases), pas du IVe siècle.",
+   "url": "https://hrcak.srce.hr/file/1811"
+  },
+  {
+   "n": 19,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Mljet_National_Park"
+  },
+  {
+   "n": 20,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://np-mljet.hr/informacije-za-nauticare/"
+  }
+ ],
+ "autres": 6,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « L'approche de Luka Polače est facile de jour. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « L'abri de Luka Polače est bon par vent de nord et de nord-est. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Luka Polače, des rafales irrégulières font éviter les bateaux au mouillage. » → retirer, ou dire sans chiffre ni promesse",
+  "HISTOIRE NON ÉTABLI : « Au IVe siècle, un palais romain est construit au fond de la baie de Luka Polače. » → retirer",
+  "FAUX : « Au IVe siècle, une basilique paléochrétienne s'élève à côté du palais romain de Luka Polače. » → fait juste : La basilique paléochrétienne de Polače date du Ve siècle (début du VIe pour certaines phases), pas du IVe siècle."
+ ],
+ "corrige": {
+  "description": [
+   "Luka Polače est une baie de la côte nord de Mljet, dans l’ouest de l’île, à 1.5 M de l’Uvala Pomena. Au fond, un petit village s’étend au pied des ruines d’un palais romain. La baie fait partie du parc national de Mljet.",
+   "On mouille par 5 à 14 m sur vase et sable, ou l’on s’amarre au quai. Par fort vent d’est, le clapot entre dans la baie : mieux vaut se replier sur Pomena. Le mouillage est payant, au tarif d’entrée du parc, qui dépend de la saison et de la longueur hors tout. En été, la baie est très fréquentée, surtout en journée.",
+   "À terre, on trouve une épicerie, une boulangerie, des restaurants et de l’eau au quai, mais ni gazole ni essence. Un ferry dessert le village. On visite les vestiges du palais et d’une basilique paléochrétienne, et des sentiers mènent aux lacs Veliko jezero et Malo jezero."
+  ],
+  "histoire": [
+   [
+    "Ve siècle",
+    "Une basilique paléochrétienne s’élève au fond de la baie, à côté du palais romain."
+   ],
+   [
+    "1960",
+    "Un parc national est créé dans l’ouest de Mljet, et Polače se trouve à l’intérieur de ses limites."
+   ]
+  ]
+ },
+ "refus": []
+}

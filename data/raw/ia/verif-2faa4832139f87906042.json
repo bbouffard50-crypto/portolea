@@ -1,0 +1,216 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Uvala Lučice",
+ "nom": "Uvala Lučice",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Lučice est une grande baie à plusieurs bras sur la côte ouest de Brač, en Croatie, à environ 2,5 km au sud de Milna. L’approche est facile de jour. Prudence aux hauts-fonds près de la pointe Križ et au bout des bras. Le plan d’eau, sur fond de sable, va de 3 à 40 m de profondeur et reçoit des bateaux jusqu’à 35 m.",
+   "Le mouillage est autorisé, parfois payant. Les restaurants gèrent 32 bouées, de jour comme de nuit. Dans les bras étroits, on prend une bouée avec une aussière à terre. La baie est bien abritée des vents de N, NE et NO, mais reçoit la houle de S et SE : évitez-la par fort jugo. Par bura et tramontana, attendez-vous à des rafales, et le soir à une brise catabatique. Certaines houles et les sillages la font rouler.",
+   "L’eau est claire et les fonds sont intéressants pour la plongée. On débarque en annexe sur moins de 200 m. Il y a des restaurants sur place et la baie est animée le soir. Milna, port d’entrée le plus proche, a une marina ACI de 183 places."
+  ],
+  "histoire": []
+ },
+ "faits": [
+  {
+   "affirmation": "La baie de Lučice se trouve à environ 2,5 km au sud de Milna.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'approche de la baie de Lučice est facile de jour.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Prudence aux hauts-fonds près de la pointe Križ, à Lučice.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Prudence aux hauts-fonds au bout des bras de la baie de Lučice.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le plan d'eau de Lučice, sur fond de sable, va de 3 à 40 m de profondeur.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie de Lučice reçoit des bateaux jusqu'à 35 m.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le mouillage est autorisé à Lučice, parfois payant.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les restaurants de Lučice gèrent 32 bouées, de jour comme de nuit.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Dans les bras étroits de Lučice, on prend une bouée avec une aussière à terre.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie de Lučice est bien abritée des vents de N, NE et NO.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie de Lučice reçoit la houle de S et SE ; il faut l'éviter par fort jugo.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Lučice, par bura et tramontana, il faut attendre des rafales.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Lučice, le soir, une brise catabatique se lève.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Certaines houles font rouler les bateaux à Lučice.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Lučice, on débarque en annexe sur moins de 200 m.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il y a des restaurants sur place à Lučice.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Milna est le port d'entrée le plus proche de Lučice.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La marina ACI de Milna compte 183 places.",
+   "type": "securite"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.medgulets.com/croatia/split/lucice-bay"
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.medgulets.com/croatia/split/lucice-bay"
+  },
+  {
+   "n": 3,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.medgulets.com/croatia/split/lucice-bay"
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.medgulets.com/croatia/split/lucice-bay"
+  },
+  {
+   "n": 5,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 6,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.medgulets.com/croatia/split/lucice-bay"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.croatia-yachting-charter.com/en/anchorages-in-croatia/lucice-bay"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.CruisersWiki.org/wiki/Brac"
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.CruisersWiki.org/wiki/Brac"
+  },
+  {
+   "n": 11,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 12,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.medgulets.com/croatia/split/lucice-bay"
+  },
+  {
+   "n": 13,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.croatia-yachting-charter.com/en/anchorages-in-croatia/lucice-bay"
+  },
+  {
+   "n": 14,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 15,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.medgulets.com/croatia/split/lucice-bay"
+  },
+  {
+   "n": 16,
+   "statut": "contredit",
+   "correction": "Milna ne figure pas sur la liste des ports d'entrée croates, ni permanents ni saisonniers ; le port d'entrée le plus proche de Lučice est Split, port d'entrée permanent.",
+   "url": "https://www.marinafrapa.hr/en/dubrovnik/marina/important-information-for-boaters"
+  },
+  {
+   "n": 17,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  }
+ ],
+ "autres": 4,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « La baie de Lučice reçoit des bateaux jusqu'à 35 m. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Le mouillage est autorisé à Lučice, parfois payant. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Lučice, par bura et tramontana, il faut attendre des rafales. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Lučice, on débarque en annexe sur moins de 200 m. » → retirer, ou dire sans chiffre ni promesse",
+  "FAUX : « Milna est le port d'entrée le plus proche de Lučice. » → fait juste : Milna ne figure pas sur la liste des ports d'entrée croates, ni permanents ni saisonniers ; le port d'entrée le plus proche de Lučice est Split, port d'entrée permanent.",
+  "SÉCURITÉ INTROUVABLE : « La marina ACI de Milna compte 183 places. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Lučice est une grande baie à plusieurs bras sur la côte ouest de Brač, en Croatie, à environ 2,5 km au sud de Milna. L’approche est facile de jour. Prudence aux hauts-fonds près de la pointe Križ et au bout des bras. Le plan d’eau, sur fond de sable, va de 3 à 40 m de profondeur.",
+   "Les restaurants gèrent 32 bouées, de jour comme de nuit. Dans les bras étroits, on prend une bouée avec une aussière à terre. La baie est bien abritée des vents de N, NE et NO, mais reçoit la houle de S et SE : évitez-la par fort jugo. Le soir, attendez-vous à une brise catabatique. Certaines houles et les sillages la font rouler.",
+   "L’eau est claire et les fonds sont intéressants pour la plongée. Il y a des restaurants sur place et la baie est animée le soir. Le port d’entrée le plus proche est Split. Milna a une marina ACI."
+  ],
+  "histoire": []
+ },
+ "refus": []
+}

@@ -1,0 +1,222 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Uvala Čikat",
+ "nom": "Uvala Čikat",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "L’uvala Čikat est une large baie de la côte ouest de Lošinj, dans le Kvarner, au sud-ouest de la ville de Mali Lošinj. Elle est bordée par la forêt de pins d’Alep du parc forestier de Čikat, par de grandes plages de galets et de sable et par un vaste camping. Le paysage est très beau, mais l’endroit est fréquenté et animé en journée.",
+   "Les fonds vont de 2 à 20 m, sur du sable et des galets. La baie protège des vents de NE, E et SE, mais elle est ouverte à la houle d’ouest et de sud-ouest. Des bouées pour petits bateaux sont posées dans deux criques à l’est et en ligne devant le camping. Au mouillage, laissez libre la zone de baignade.",
+   "À terre, on trouve un restaurant et des bars de plage. Les sentiers du parc forestier montent vers l’église de l’Anuncijata. Le gazole, l’essence, un supermarché, les taxis et les bus sont à Mali Lošinj, à 1 à 3 km."
+  ],
+  "histoire": [
+   [
+    "1858",
+    "Construction de l’église de la Vierge Marie sur le promontoire de l’Anuncijata, l’église votive des marins de Lošinj."
+   ],
+   [
+    "1886",
+    "Fondation de la Société de boisement et d’embellissement de Mali Lošinj, qui plante des pins d’Alep à Čikat sur des terres alors nues, sous la direction du naturaliste Ambroz Haračić."
+   ],
+   [
+    "1992",
+    "Čikat est classé parc forestier."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "Les fonds de la baie de Čikat vont de 2 à 20 m.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les fonds de la baie de Čikat sont composés de sable et de galets.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie de Čikat protège des vents de nord-est, est et sud-est.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie de Čikat est ouverte à la houle d'ouest et de sud-ouest.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Des bouées pour petits bateaux sont posées dans deux criques à l'est de la baie de Čikat.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Des bouées pour petits bateaux sont posées en ligne devant le camping de Čikat.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Čikat, au mouillage, il faut laisser libre la zone de baignade.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À terre, à Čikat, on trouve un restaurant et des bars de plage.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le gazole, l'essence, un supermarché, les taxis et les bus sont disponibles à Mali Lošinj.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Mali Lošinj se trouve à 1 à 3 km de la baie de Čikat.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En 1858, l'église de la Vierge Marie est construite sur le promontoire de l'Anuncijata.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "L'église de la Vierge Marie sur le promontoire de l'Anuncijata est l'église votive des marins de Lošinj.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "En 1886, la Société de boisement et d'embellissement de Mali Lošinj est fondée.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "La Société de boisement et d'embellissement de Mali Lošinj plante des pins d'Alep à Čikat sur des terres alors nues.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "La plantation de pins d'Alep à Čikat par la Société de boisement et d'embellissement de Mali Lošinj se fait sous la direction du naturaliste Ambroz Haračić.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "En 1992, Čikat est classé parc forestier.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "introuvable",
+   "correction": "Pas de source officielle. La fiche participative mySea donne des fonds de 2 à 29 m, pas de 2 à 20 m.",
+   "url": "https://my-sea.com/en/poi/croatia/istria-and-kvarner/losinj/mali-losinj/luka-cikat/1d64bde8-20d6-4bbe-8558-5e872f72444e"
+  },
+  {
+   "n": 1,
+   "statut": "introuvable",
+   "correction": "Aucune source fiable ne décrit la nature des fonds. Les sources en ligne ne parlent que des plages (sable à Blatina, galets devant le camping, béton et rochers ailleurs).",
+   "url": ""
+  },
+  {
+   "n": 2,
+   "statut": "introuvable",
+   "correction": "Seul un agrégateur de plages (bova.live) dit que le site est protégé du N, du NE, de l'E et du SE. Les guides parlent d'un abri sûr par bora. Aucune source officielle.",
+   "url": "https://bova.live/destinations/plaza-cikat"
+  },
+  {
+   "n": 3,
+   "statut": "introuvable",
+   "correction": "Seul un agrégateur de plages (bova.live) dit que le site est exposé au S, au SO et à l'O. Aucune source officielle.",
+   "url": "https://bova.live/destinations/plaza-cikat"
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.kroati.de/kroatien-infos/bucht-cikat.html"
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "Des bouées sont posées devant le camping. Aucune source ne précise qu'elles sont « en ligne ».",
+   "url": "https://www.kroati.de/kroatien-infos/bucht-cikat.html"
+  },
+  {
+   "n": 6,
+   "statut": "introuvable",
+   "correction": "Aucune source sur une zone de baignade balisée. Attention : mySea et Secret Adriatic disent que le mouillage est interdit dans la baie de Čikat (toléré seulement par très mauvais temps, selon mySea). Je n'ai trouvé aucun texte officiel ; à vérifier auprès de la capitainerie de Mali Lošinj.",
+   "url": "https://secret-adriatic.com/en/destinations/croatia/north-adriatic-sailing/island-mali-losinj"
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.kroati.de/kroatien-infos/bucht-cikat.html"
+  },
+  {
+   "n": 8,
+   "statut": "introuvable",
+   "correction": "Supermarché, taxis et bus vont de soi dans une ville comme Mali Lošinj. En revanche, SeaHelp signalait en juin 2024 la fermeture d'une station de carburant pour bateaux dans le secteur de Mali Lošinj, et je n'ai trouvé aucune confirmation récente de gazole ou d'essence au quai.",
+   "url": "https://www.sea-help.eu/en/?p=58145"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.kroati.de/kroatien-infos/bucht-cikat.html"
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.visitlosinj.hr/forest-park-cikat.aspx"
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.visitlosinj.hr/forest-park-cikat.aspx"
+  },
+  {
+   "n": 12,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.visitlosinj.hr/forest-park-cikat.aspx"
+  },
+  {
+   "n": 13,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.visitlosinj.hr/forest-park-cikat.aspx"
+  },
+  {
+   "n": 14,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.visitlosinj.hr/forest-park-cikat.aspx"
+  },
+  {
+   "n": 15,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.visitlosinj.hr/forest-park-cikat.aspx"
+  }
+ ],
+ "autres": 8,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « Les fonds de la baie de Čikat vont de 2 à 20 m. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Les fonds de la baie de Čikat sont composés de sable et de galets. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « La baie de Čikat protège des vents de nord-est, est et sud-est. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « La baie de Čikat est ouverte à la houle d'ouest et de sud-ouest. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Čikat, au mouillage, il faut laisser libre la zone de baignade. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Le gazole, l'essence, un supermarché, les taxis et les bus sont disponibles à Mali Lošinj. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "L’uvala Čikat est une large baie de la côte ouest de Lošinj, dans le Kvarner, au sud-ouest de la ville de Mali Lošinj. Elle est bordée par la forêt de pins d’Alep du parc forestier de Čikat, par de grandes plages de galets et de sable et par un vaste camping. Le paysage est très beau, mais l’endroit est fréquenté et animé en journée.",
+   "Des bouées pour petits bateaux sont posées dans deux criques à l’est et en ligne devant le camping. Pour la nature des fonds et l’abri selon le vent, renseignez-vous à la capitainerie.",
+   "À terre, on trouve un restaurant et des bars de plage. Les sentiers du parc forestier montent vers l’église de l’Anuncijata."
+  ],
+  "histoire": [
+   [
+    "1858",
+    "Construction de l’église de la Vierge Marie sur le promontoire de l’Anuncijata, l’église votive des marins de Lošinj."
+   ],
+   [
+    "1886",
+    "Fondation de la Société de boisement et d’embellissement de Mali Lošinj, qui plante des pins d’Alep à Čikat sur des terres alors nues, sous la direction du naturaliste Ambroz Haračić."
+   ],
+   [
+    "1992",
+    "Čikat est classé parc forestier."
+   ]
+  ]
+ },
+ "refus": []
+}

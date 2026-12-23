@@ -1,0 +1,67 @@
+{
+ "empreinte": "d7c6ed52a0dea3e134860926045ac3a6f90c614d",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Uvala Šunj",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie du Sud",
+   "Îles Élaphites",
+   "Lopud"
+  ],
+  "repere": "42.679, 17.954",
+  "texte_publie": "Un mouillage de Lopud, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage à l’ancre (Type d’installation)",
+    "Ancre (Type de mouillage)",
+    "0 bouée recensée  ;  bouées saisonnières non confirmées (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Grand plan d’eau (Capacité)",
+    "sable (Nature du fond)",
+    "3–12 (Profondeur (m, ex. 3–8))",
+    "Restreint (zone, période) (Statut réglementaire)",
+    "Mouillage interdit dans la partie de baie bordée de plage derrière une barrière (Détail du statut (texte court))",
+    "Oui (Débarquement les pieds dans l’eau)",
+    "Pas de frais de mouillage connus  ;  transats loués sur la plage (Détail du prix)",
+    "marchés et gastronomie ; culture et patrimoine (Activités)",
+    "Calme (Calme)",
+    "Baie isolée et tranquille  ;  plus animée les jours de soleil (Calme : précision)",
+    "Quelques bateaux (Affluence)",
+    "Beaux jours d'été, en journée (Période chargée)",
+    "Cristalline (Qualité de l’eau)",
+    "Plage remarquable (Plage)",
+    "Très beau (Paysage)",
+    "Léger roulis (Houle et roulis)",
+    "Facile de jour (Approche)",
+    "Sur place (Restaurant)",
+    "Sur place (Bar ou snack)",
+    "Sur place (Glace)",
+    "À proximité (1 à 3 km) (Ferry)",
+    "Absent (Gazole)"
+   ]
+  },
+  "voisins": [
+   "Uvala Donje Čelo (2.2 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Uvala Šunj est une large baie sur la côte sud-est de Lopud, une des îles Élaphites au nord-ouest de Dubrovnik. Elle s'ouvre sur le large et sur l'îlot de Sveti Andrija. Une longue plage de sable la ferme au fond, sous une colline couverte de maquis où se trouve l'église Notre-Dame de Šunj.",
+   "L'approche est facile de jour. On mouille sur fond de sable par 3 à 12 m. Le plan d'eau est grand et quelques bateaux s'y retrouvent. Le roulis reste léger. Il est interdit de mouiller dans la partie de la baie qui borde la plage, derrière la barrière. Aucun frais de mouillage n'est connu et il n'y a pas de gazole.",
+   "On débarque en annexe directement sur le sable, dans une eau très claire. La baie est calme et isolée, mais beaucoup plus fréquentée en journée les beaux jours d'été. La plage propose des transats en location, un restaurant, un bar et des glaces. Le village de Lopud et son ferry se trouvent de l'autre côté de l'île, accessibles à pied sur une île sans voitures."
+  ],
+  "histoire": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Lopud",
+   "https://www.dubrovnik-online.net/legend-of-sunj"
+  ],
+  "remarque": "Aucune date historique retenue : les pages lues datent l'église Notre-Dame de Šunj au XIIe siècle (récit de légende) et au XVe siècle, et une étude universitaire donne une première mention en 1279. Comme je n'ai pas pu lire ce PDF, ces dates se contredisent et la liste histoire reste vide. La phrase sur l'île sans voitures repose sur un résultat de recherche, je n'ai pas lu la page elle-même.",
+  "_tours": 7,
+  "_cout_usd": 0.15650670000000003,
+  "_faux": []
+ },
+ "verifie": true
+}

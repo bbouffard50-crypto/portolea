@@ -1,0 +1,192 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Ilovik – Sveti Petar",
+ "nom": "Ilovik – Sveti Petar",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Ce mouillage occupe l’étroit chenal qui sépare Ilovik, au sud de Lošinj dans l’archipel du Kvarner, de l’îlot inhabité de Sveti Petar, situé juste à l’est. Le chenal fait à peine plus de 100 m de large et longe le village d’Ilovik. Il est abrité des vents de N, NE, E, S, SO et O. La houle de SE y entre et le plan d’eau devient rouleur par certaines houles ou au passage des sillages.",
+   "L’ancre est interdite dans la zone de bouées et à ses abords : on s’amarre obligatoirement sur l’une des 60 à 80 bouées installées des deux côtés du chenal, en service du 15 avril au 15 octobre. On trouve 2 à 4 m d’eau sur un fond de sable et de vase. La nuitée est payante, environ 3 à 4 € par mètre et par nuit. Il n’y a ni gazole ni essence sur place.",
+   "En annexe, on gagne le village d’Ilovik, ou bien Sveti Petar, dont le cimetière de l’île est entouré par les vestiges d’un ancien monastère."
+  ],
+  "histoire": [
+   [
+    "Moyen Âge",
+    "Un monastère bénédictin dépendant de l’abbaye de Susak s’élevait sur Sveti Petar ; ses murs entourent aujourd’hui le cimetière d’Ilovik."
+   ],
+   [
+    "Époque vénitienne",
+    "Sveti Petar servait de station de quarantaine sur la route de Venise ; on voit encore les quais et les restes du bâtiment administratif."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "Le chenal d'Ilovik – Sveti Petar fait à peine plus de 100 m de large.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le mouillage d'Ilovik – Sveti Petar est abrité des vents de N, NE, E, S, SO et O.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La houle de SE entre dans le chenal d'Ilovik – Sveti Petar.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le plan d'eau du chenal d'Ilovik – Sveti Petar devient rouleur par certaines houles ou au passage des sillages.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'ancre est interdite dans la zone de bouées d'Ilovik – Sveti Petar et à ses abords.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Ilovik – Sveti Petar, on s'amarre obligatoirement sur l'une des 60 à 80 bouées installées des deux côtés du chenal.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les bouées de Ilovik – Sveti Petar sont en service du 15 avril au 15 octobre.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Ilovik – Sveti Petar, on trouve 2 à 4 m d'eau sur un fond de sable et de vase.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La nuitée au mouillage d'Ilovik – Sveti Petar est payante, environ 3 à 4 € par mètre et par nuit.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il n'y a ni gazole ni essence sur place à Ilovik – Sveti Petar.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Au Moyen Âge, un monastère bénédictin dépendant de l'abbaye de Susak s'élevait sur Sveti Petar.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "Les murs de l'ancien monastère bénédictin de Sveti Petar entourent aujourd'hui le cimetière d'Ilovik, selon le texte source.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "À l'époque vénitienne, Sveti Petar servait de station de quarantaine sur la route de Venise.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "Sur Sveti Petar, on voit encore les quais et les restes du bâtiment administratif de l'ancienne station de quarantaine vénitienne.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "contredit",
+   "correction": "Selon le site officiel d'Ilovik, le chenal entre Ilovik et Sveti Petar mesure environ 2,5 km de long et environ 300 m de large.",
+   "url": "https://www.ilovik.hr/otok-ilovik/o-otoku"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-ilovik-sv-petar"
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.ilovik.hr/otok-ilovik/o-otoku"
+  },
+  {
+   "n": 3,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-ilovik-sv-petar"
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-ilovik-sv-petar"
+  },
+  {
+   "n": 6,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-ilovik-sv-petar"
+  },
+  {
+   "n": 7,
+   "statut": "introuvable",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-ilovik-sv-petar"
+  },
+  {
+   "n": 8,
+   "statut": "introuvable",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-ilovik-sv-petar"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-ilovik-sv-petar"
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Sveti_Petar_(island)"
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.ilovik.hr/otok-ilovik/o-otoku"
+  },
+  {
+   "n": 12,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Sveti_Petar_(island)"
+  },
+  {
+   "n": 13,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Sveti_Petar_(island)"
+  }
+ ],
+ "autres": 4,
+ "consignes": [
+  "FAUX : « Le chenal d'Ilovik – Sveti Petar fait à peine plus de 100 m de large. » → fait juste : Selon le site officiel d'Ilovik, le chenal entre Ilovik et Sveti Petar mesure environ 2,5 km de long et environ 300 m de large.",
+  "SÉCURITÉ INTROUVABLE : « Le plan d'eau du chenal d'Ilovik – Sveti Petar devient rouleur par certaines houles ou au passage des sillages. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Ilovik – Sveti Petar, on trouve 2 à 4 m d'eau sur un fond de sable et de vase. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « La nuitée au mouillage d'Ilovik – Sveti Petar est payante, environ 3 à 4 € par mètre et par nuit. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Ce mouillage occupe l’étroit chenal qui sépare Ilovik, au sud de Lošinj dans l’archipel du Kvarner, de l’îlot inhabité de Sveti Petar, situé juste à l’est. Le chenal mesure environ 2,5 km de long et environ 300 m de large et longe le village d’Ilovik. Il est abrité des vents de N, NE, E, S, SO et O. La houle de SE y entre.",
+   "L’ancre est interdite dans la zone de bouées et à ses abords : on s’amarre obligatoirement sur l’une des 60 à 80 bouées installées des deux côtés du chenal, en service du 15 avril au 15 octobre. La nuitée est payante ; renseignez-vous sur le tarif sur place. Il n’y a ni gazole ni essence sur place.",
+   "En annexe, on gagne le village d’Ilovik, ou bien Sveti Petar, dont le cimetière de l’île est entouré par les vestiges d’un ancien monastère."
+  ],
+  "histoire": [
+   [
+    "Moyen Âge",
+    "Un monastère bénédictin dépendant de l’abbaye de Susak s’élevait sur Sveti Petar ; ses murs entourent aujourd’hui le cimetière d’Ilovik."
+   ],
+   [
+    "Époque vénitienne",
+    "Sveti Petar servait de station de quarantaine sur la route de Venise ; on voit encore les quais et les restes du bâtiment administratif."
+   ]
+  ]
+ },
+ "refus": []
+}

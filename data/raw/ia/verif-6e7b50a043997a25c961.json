@@ -1,0 +1,195 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Uvala Stončica",
+ "nom": "Uvala Stončica",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Uvala Stončica est une anse de Vis, en Dalmatie centrale. Elle s’ouvre sur la côte nord-est de l’île, près du cap du même nom, à environ 4 milles à l’est de Vis, le port d’entrée le plus proche. Aucune route ne la dessert : on y vient par la mer ou à pied. Le site est calme et le paysage très beau.",
+   "On mouille à l’ancre ou sur une bouée, par 2 à 20 m, sur sable et roche. Les bouées sont gérées par le port de Vis. On ne peut pas les réserver et elles sont souvent prises. L’anse abrite des vents d’est à nord-ouest en passant par le sud, mais la houle de nord et de nord-est y entre. À l’approche, les dangers sont balisés : restez attentif.",
+   "Au fond de l’anse, une petite plage permet de débarquer les pieds dans l’eau. On y trouve un restaurant et un bar. Les fonds se prêtent à la plongée. Un sentier mène au phare du cap Stončica. Il n’y a ni gazole ni essence."
+  ],
+  "histoire": [
+   [
+    "1865",
+    "Le phare de Stončica est construit sur le cap qui marque l’entrée de l’anse, à la pointe est de Vis ; il sert de feu d’atterrissage pour la région de Split."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "L'uvala Stončica s'ouvre sur la côte nord-est de l'île de Vis, près du cap du même nom.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'uvala Stončica se trouve à environ 4 milles à l'est de Vis, le port d'entrée le plus proche.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Aucune route ne dessert l'uvala Stončica : on y accède uniquement par la mer ou à pied.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Dans l'uvala Stončica, on peut mouiller à l'ancre ou sur une bouée, par 2 à 20 m de fond.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le fond de l'uvala Stončica est composé de sable et de roche.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les bouées de l'uvala Stončica sont gérées par le port de Vis.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les bouées de l'uvala Stončica ne peuvent pas être réservées et sont souvent prises.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'uvala Stončica abrite des vents d'est à nord-ouest en passant par le sud.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La houle de nord et de nord-est entre dans l'uvala Stončica.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À l'approche de l'uvala Stončica, les dangers sont balisés et il faut rester attentif.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Au fond de l'uvala Stončica, une petite plage permet de débarquer les pieds dans l'eau.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Un restaurant et un bar se trouvent au fond de l'uvala Stončica, près de la petite plage.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il n'y a ni gazole ni essence à l'uvala Stončica.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le phare de Stončica sert de feu d'atterrissage pour la région de Split.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En 1865, le phare de Stončica est construit sur le cap qui marque l'entrée de l'uvala Stončica, à la pointe est de Vis.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.vis-tourism.com/hr/istrazite/stoncica-2/"
+  },
+  {
+   "n": 1,
+   "statut": "contredit",
+   "correction": "L'uvala Stončica se trouve à environ 3 milles à l'est du port de Vis à vol d'oiseau, un peu plus en contournant par la mer.",
+   "url": "repère"
+  },
+  {
+   "n": 2,
+   "statut": "contredit",
+   "correction": "Une route relie Stončica à Vis et à Rukavac, à une dizaine de minutes de voiture.",
+   "url": "https://www.vis-tourism.com/hr/istrazite/stoncica/"
+  },
+  {
+   "n": 3,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://my-sea.com/en/poi/croatia/central-dalmatia/vis/stoncica/2e2f80cf-3587-43e3-9fc2-619dc9f2cac5"
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.vis-tourism.com/hr/istrazite/stoncica-2/"
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://my-sea.com/en/poi/croatia/central-dalmatia/vis/stoncica/2e2f80cf-3587-43e3-9fc2-619dc9f2cac5"
+  },
+  {
+   "n": 6,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://my-sea.com/en/poi/croatia/central-dalmatia/vis/stoncica/2e2f80cf-3587-43e3-9fc2-619dc9f2cac5"
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.vis-tourism.com/hr/istrazite/stoncica-2/"
+  },
+  {
+   "n": 8,
+   "statut": "contredit",
+   "correction": "L'uvala, ouverte au nord-est, laisse entrer la mer de nord-est, mais le cap Stracine la protège des vagues de tramontane (nord) et du mistral de l'après-midi.",
+   "url": "https://www.vis-tourism.com/hr/istrazite/stoncica-2/"
+  },
+  {
+   "n": 9,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.vis-tourism.com/hr/istrazite/stoncica-2/"
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.vis-tourism.com/hr/istrazite/stoncica-2/"
+  },
+  {
+   "n": 12,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 13,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://ibiblio.org/lighthouse/hrdc.htm"
+  },
+  {
+   "n": 14,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://ibiblio.org/lighthouse/hrdc.htm"
+  }
+ ],
+ "autres": 4,
+ "consignes": [
+  "FAUX : « L'uvala Stončica se trouve à environ 4 milles à l'est de Vis, le port d'entrée le plus proche. » → fait juste : L'uvala Stončica se trouve à environ 3 milles à l'est du port de Vis à vol d'oiseau, un peu plus en contournant par la mer.",
+  "FAUX : « Aucune route ne dessert l'uvala Stončica : on y accède uniquement par la mer ou à pied. » → fait juste : Une route relie Stončica à Vis et à Rukavac, à une dizaine de minutes de voiture.",
+  "FAUX : « La houle de nord et de nord-est entre dans l'uvala Stončica. » → fait juste : L'uvala, ouverte au nord-est, laisse entrer la mer de nord-est, mais le cap Stracine la protège des vagues de tramontane (nord) et du mistral de l'après-midi.",
+  "SÉCURITÉ INTROUVABLE : « À l'approche de l'uvala Stončica, les dangers sont balisés et il faut rester attentif. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Il n'y a ni gazole ni essence à l'uvala Stončica. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Uvala Stončica est une anse de Vis, en Dalmatie centrale. Elle s’ouvre sur la côte nord-est de l’île, près du cap du même nom, à environ 3 milles à l’est du port de Vis à vol d’oiseau, un peu plus en contournant par la mer. Vis est le port d’entrée le plus proche. Une route la relie à Vis et à Rukavac, à une dizaine de minutes de voiture. Le site est calme et le paysage très beau.",
+   "On mouille à l’ancre ou sur une bouée, par 2 à 20 m, sur sable et roche. Les bouées sont gérées par le port de Vis. On ne peut pas les réserver et elles sont souvent prises. L’anse abrite des vents d’est à nord-ouest en passant par le sud. Ouverte au nord-est, elle laisse entrer la mer de nord-est, mais le cap Stracine la protège des vagues de tramontane et du mistral de l’après-midi.",
+   "Au fond de l’anse, une petite plage permet de débarquer les pieds dans l’eau. On y trouve un restaurant et un bar. Les fonds se prêtent à la plongée. Un sentier mène au phare du cap Stončica."
+  ],
+  "histoire": [
+   [
+    "1865",
+    "Le phare de Stončica est construit sur le cap qui marque l’entrée de l’anse, à la pointe est de Vis ; il sert de feu d’atterrissage pour la région de Split."
+   ]
+  ]
+ },
+ "refus": []
+}

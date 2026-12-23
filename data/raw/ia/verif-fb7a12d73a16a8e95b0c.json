@@ -1,0 +1,101 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Uvala Vrulje",
+ "nom": "Uvala Vrulje",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Uvala Vrulje est un mouillage de Kornat, en Croatie, la plus grande île de l’archipel des Kornati. Il se trouve à peu près au milieu de la côte sud-ouest de l’île, dans le parc national des Kornati. La baie compte deux bras. Le bras est abrite un petit hameau occupé en saison, entouré de quais, qu’on repère facilement depuis le large. Son nom vient d’une source d’eau douce sous-marine, dans la partie ouest de la baie.",
+   "Le parc y a posé 18 bouées. On peut aussi mouiller sur ancre, par 2 à 8 m, sur un fond de sable et d’herbier : il faut éviter de jeter l’ancre dans l’herbier. L’abri est bon par la plupart des vents, mais la baie reste ouverte au sud-ouest.",
+   "À terre, on trouve un restaurant, une petite épicerie de base et un point d’accueil du parc. Il n’y a ni gazole ni essence. Hors saison, les commerces sont fermés."
+  ],
+  "histoire": []
+ },
+ "faits": [
+  {
+   "affirmation": "Uvala Vrulje se trouve à peu près au milieu de la côte sud-ouest de l'île de Kornat, dans le parc national des Kornati.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le parc national des Kornati a posé 18 bouées de mouillage à Uvala Vrulje.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Vrulje, on peut mouiller sur ancre par 2 à 8 m de fond, sur un fond de sable et d'herbier ; il faut éviter de jeter l'ancre dans l'herbier.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'abri d'Uvala Vrulje est bon par la plupart des vents, mais la baie reste ouverte au sud-ouest.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À terre à Uvala Vrulje, on trouve un restaurant, une petite épicerie de base et un point d'accueil du parc.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Uvala Vrulje ne dispose ni de gazole ni d'essence.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Hors saison, les commerces d'Uvala Vrulje sont fermés.",
+   "type": "securite"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.np-kornati.hr/index.php?option=com_content&view=article&id=432&Itemid=414&lang=hr"
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-vrulje-n-kornat"
+  },
+  {
+   "n": 3,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-vrulje-n-kornat"
+  },
+  {
+   "n": 4,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-vrulje-n-kornat"
+  },
+  {
+   "n": 6,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://sea-seek.com/en/Luka-Vrulje-Kornat-"
+  }
+ ],
+ "autres": 4,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « À terre à Uvala Vrulje, on trouve un restaurant, une petite épicerie de base et un point d'accueil du parc. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Uvala Vrulje est un mouillage de Kornat, en Croatie, la plus grande île de l’archipel des Kornati. Il se trouve à peu près au milieu de la côte sud-ouest de l’île, dans le parc national des Kornati. La baie compte deux bras. Le bras est abrite un petit hameau occupé en saison, entouré de quais, qu’on repère facilement depuis le large. Son nom vient d’une source d’eau douce sous-marine, dans la partie ouest de la baie.",
+   "Le parc y a posé 18 bouées. On peut aussi mouiller sur ancre, par 2 à 8 m, sur un fond de sable et d’herbier : il faut éviter de jeter l’ancre dans l’herbier. L’abri est bon par la plupart des vents, mais la baie reste ouverte au sud-ouest.",
+   "À terre, renseignez-vous sur place sur les services ouverts. Il n’y a ni gazole ni essence. Hors saison, les commerces sont fermés."
+  ],
+  "histoire": []
+ },
+ "refus": []
+}

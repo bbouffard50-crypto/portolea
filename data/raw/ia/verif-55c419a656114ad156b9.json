@@ -1,0 +1,257 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Široka uvala",
+ "nom": "Široka uvala",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Široka uvala s’ouvre au sud-est d’Ist, petite île de l’archipel de Zadar entre Molat et Škarda. Le seul village de l’île occupe l’isthme au fond de la baie.",
+   "Le champ de 25 à 30 bouées, payantes et saisonnières, accepte les bateaux jusqu’à 14 m pour 5 € par mètre et par nuit (juillet 2024). Hors zone, l’ancre est gratuite par 2 à 10 m sur sable et roche, à plus de 150 m des bouées et hors du couloir du ferry. Entrez de jour : le courant est fort à l’entrée. Les sillages font rouler, et par vent du sud, fréquent l’été, il faut surveiller l’ancre. En saison, plus de place dès l’après-midi.",
+   "Au village : épicerie, boulangerie, restaurants, bar, distributeur, dépannage électronique et ferry. Pas d’eau au quai ni de carburant. Les services ralentissent dès octobre."
+  ],
+  "histoire": [
+   [
+    "29 février 1944",
+    "Dans les eaux d’Ist, les destroyers français libres Le Terrible et Le Malin coulent un cargo et une corvette allemands lors de la bataille d’Ist."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "Široka uvala dispose d'un champ de 25 à 30 bouées, payantes et saisonnières.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les bouées du champ de Široka uvala acceptent les bateaux jusqu'à 14 m de long.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Široka uvala, le tarif des bouées est de 5 € par mètre et par nuit (tarif de juillet 2024).",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Široka uvala, hors du champ de bouées, le mouillage est gratuit.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Široka uvala, le mouillage hors zone se fait par 2 à 10 m de fond, sur sable et roche.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Široka uvala, le mouillage hors zone doit se trouver à plus de 150 m des bouées et hors du couloir du ferry.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À l'entrée de Široka uvala, le courant est fort, et il est recommandé d'entrer de jour.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Široka uvala, les sillages des bateaux font rouler les bateaux au mouillage.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Široka uvala, par vent du sud, fréquent l'été, il faut surveiller son ancre.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Široka uvala, en saison, il n'y a plus de place aux bouées dès l'après-midi.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le village de l'île d'Ist propose une épicerie.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le village de l'île d'Ist propose une boulangerie.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le village de l'île d'Ist propose des restaurants.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le village de l'île d'Ist propose un bar.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le village de l'île d'Ist dispose d'un distributeur de billets.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le village de l'île d'Ist propose un service de dépannage électronique.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le village de l'île d'Ist est desservi par un ferry.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il n'y a pas d'eau potable au quai du village d'Ist.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il n'y a pas de carburant au quai du village d'Ist.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les services du village d'Ist ralentissent dès le mois d'octobre.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le 29 février 1944, dans les eaux d'Ist, lors de la bataille d'Ist, les destroyers français libres Le Terrible et Le Malin coulent un cargo et une corvette allemands.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "Navily indique environ 25 bouées, saisonnières ; enavtika signale des bouées payantes en saison (concession).",
+   "url": "https://www.navily.com/en/mouillage/uvala-siroka-ist/16842"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.navily.com/en/mouillage/uvala-siroka-ist/16842"
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "Tarif de 5 €/m relevé le 15/07/2024 (commentaire d'usager, à revérifier sur place).",
+   "url": "https://enavtika.si/en/luka-ist-ist"
+  },
+  {
+   "n": 3,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "Fond d'environ 3 m au sud, 7 à 10 m à l'ouest ; roche couverte d'une fine couche de sable à l'est (mauvaise tenue), sable à l'ouest (bonne tenue).",
+   "url": "https://enavtika.si/en/luka-ist-ist"
+  },
+  {
+   "n": 5,
+   "statut": "introuvable",
+   "correction": "Seul enavtika (commentaires d'usagers) mentionne une interdiction de mouiller à moins de 150 m de la zone de bouées et un couloir du ferry traversant la baie ; aucun texte officiel trouvé.",
+   "url": "https://enavtika.si/en/luka-ist-ist"
+  },
+  {
+   "n": 6,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 7,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://sea-seek.com/en/Uvala-Siroka-Ist-"
+  },
+  {
+   "n": 9,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/luka-ist-ist"
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.ferrycroatia.com/hr/otok-ist"
+  },
+  {
+   "n": 12,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/luka-ist-ist"
+  },
+  {
+   "n": 13,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/luka-ist-ist"
+  },
+  {
+   "n": 14,
+   "statut": "introuvable",
+   "correction": "Seule une fiche ancienne (sea-seek) mentionne un distributeur au village ; aucune source récente.",
+   "url": ""
+  },
+  {
+   "n": 15,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 16,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.ferrycroatia.com/en/ist-ferry-terminal/"
+  },
+  {
+   "n": 17,
+   "statut": "confirme",
+   "correction": "Les commentaires de 2019 à 2024 signalent l'absence d'eau au quai (une fiche ancienne en annonçait).",
+   "url": "https://enavtika.si/en/luka-ist-ist"
+  },
+  {
+   "n": 18,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/luka-ist-ist"
+  },
+  {
+   "n": 19,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/luka-ist-ist"
+  },
+  {
+   "n": 20,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Battle_of_Ist"
+  }
+ ],
+ "autres": 2,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « À Široka uvala, hors du champ de bouées, le mouillage est gratuit. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Široka uvala, le mouillage hors zone doit se trouver à plus de 150 m des bouées et hors du couloir du ferry. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À l'entrée de Široka uvala, le courant est fort, et il est recommandé d'entrer de jour. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Široka uvala, les sillages des bateaux font rouler les bateaux au mouillage. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Široka uvala, en saison, il n'y a plus de place aux bouées dès l'après-midi. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Le village de l'île d'Ist dispose d'un distributeur de billets. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Le village de l'île d'Ist propose un service de dépannage électronique. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Široka uvala s’ouvre au sud-est d’Ist, petite île de l’archipel de Zadar entre Molat et Škarda. Le seul village de l’île occupe l’isthme au fond de la baie.",
+   "Le champ de 25 à 30 bouées, payantes et saisonnières, accepte les bateaux jusqu’à 14 m pour 5 € par mètre et par nuit (juillet 2024). Hors zone, on mouille par 2 à 10 m sur sable et roche. Par vent du sud, fréquent l’été, il faut surveiller l’ancre.",
+   "Au village : épicerie, boulangerie, restaurants, bar et ferry. Pas d’eau au quai ni de carburant. Les services ralentissent dès octobre."
+  ],
+  "histoire": [
+   [
+    "29 février 1944",
+    "Dans les eaux d’Ist, les destroyers français libres Le Terrible et Le Malin coulent un cargo et une corvette allemands lors de la bataille d’Ist."
+   ]
+  ]
+ },
+ "refus": []
+}

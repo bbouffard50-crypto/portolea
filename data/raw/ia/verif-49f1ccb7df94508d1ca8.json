@@ -1,0 +1,181 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Uvala Nečujam",
+ "nom": "Uvala Nečujam",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Nečujam est la plus grande baie de Šolta. Elle s’ouvre vers le nord, à un peu moins de 9 milles de Split, et se divise en huit anses, parmi lesquelles Piškera, Tiha, Maslinica, Podkamenica et Supetar. Au fond se trouve le plus jeune village de l’île, avec une plage centrale, un ensemble d’appartements et une longue promenade sous les pins.",
+   "Le plan d’eau est vaste. On mouille par 3 à 8 m sur fond de sable et de vase, à l’ancre seule ou avec une aussière à terre, et c’est gratuit. Les 5 bouées du restaurant Sveti Petar sont réservées à ses clients. Certaines houles et les sillages font rouler. En juillet et en août, les bateaux d’excursion animent la baie en journée.",
+   "Le restaurant et des douches sont sur place, un marché à 1 à 3 km. Dans l’anse de Piškera, on peut voir en nageant les murs immergés d’un vivier romain, protégés au titre du patrimoine."
+  ],
+  "histoire": [
+   [
+    "Fin du IIIe – début du IVe siècle",
+    "Un vivier romain, fermé par un mur de pierre d’environ 64 m, est aménagé dans l’anse de Piškera ; la tradition le rattache à l’empereur Dioclétien."
+   ],
+   [
+    "XVe – XVIe siècle",
+    "Le poète Marko Marulić est associé à Nečujam, où une maison qui porte son nom se dresse au centre du village."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "Nečujam est la plus grande baie de l'île de Šolta.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie de Nečujam s'ouvre vers le nord, à un peu moins de 9 milles de Split.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie de Nečujam se divise en huit anses, parmi lesquelles Piškera, Tiha, Maslinica, Podkamenica et Supetar.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le plan d'eau de Nečujam est vaste.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Dans la baie de Nečujam, on mouille par 3 à 8 m de fond, sur sable et vase, à l'ancre seule ou avec une aussière à terre, et le mouillage est gratuit.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les 5 bouées du restaurant Sveti Petar à Nečujam sont réservées à ses clients.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Certaines houles et les sillages font rouler les bateaux au mouillage à Nečujam.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Un restaurant et des douches sont présents à Nečujam.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Un marché se trouve à 1 à 3 km de la baie de Nečujam.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En juillet et en août, les bateaux d'excursion animent la baie de Nečujam en journée.",
+   "type": "evenement"
+  },
+  {
+   "affirmation": "Dans l'anse de Piškera, à Nečujam, on peut voir en nageant les murs immergés d'un vivier romain, protégés au titre du patrimoine.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "Fin du IIIe – début du IVe siècle : un vivier romain, fermé par un mur de pierre d'environ 64 m, est aménagé dans l'anse de Piškera, à Nečujam ; la tradition le rattache à l'empereur Dioclétien.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "XVe – XVIe siècle : le poète Marko Marulić est associé à Nečujam, où une maison qui porte son nom se dresse au centre du village.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.visitsolta.com/en/necujam"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.visitsolta.com/en/necujam"
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.visitsolta.com/en/necujam"
+  },
+  {
+   "n": 3,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.visitsolta.com/en/necujam"
+  },
+  {
+   "n": 4,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://my-sea.com/en/poi/croatia/central-dalmatia/solta/necujam/resturant-sveti-petar-bouy/0cfc7876-3ffd-4719-b1c0-72b7aa83a7e5"
+  },
+  {
+   "n": 6,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-seek.com/en/Uvala-Necujam-Solta-"
+  },
+  {
+   "n": 8,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://secret-adriatic.com/en/blog/solta-sailing-guide"
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://total-croatia-news.com/lifestyle/diocletian-s-fishponds/"
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://total-croatia-news.com/lifestyle/diocletian-s-fishponds/"
+  },
+  {
+   "n": 12,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.visitsolta.com/en/necujam"
+  }
+ ],
+ "autres": 1,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « Dans la baie de Nečujam, on mouille par 3 à 8 m de fond, sur sable et vase, à l'ancre seule ou avec une aussière à terre, et le mouillage est gratuit. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Certaines houles et les sillages font rouler les bateaux au mouillage à Nečujam. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Un marché se trouve à 1 à 3 km de la baie de Nečujam. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Nečujam est la plus grande baie de Šolta. Elle s’ouvre vers le nord, à un peu moins de 9 milles de Split, et se divise en huit anses, parmi lesquelles Piškera, Tiha, Maslinica, Podkamenica et Supetar. Au fond se trouve le plus jeune village de l’île, avec une plage centrale, un ensemble d’appartements et une longue promenade sous les pins.",
+   "Le plan d’eau est vaste. On mouille à l’ancre seule ou avec une aussière à terre ; renseignez-vous sur place pour les conditions. Les 5 bouées du restaurant Sveti Petar sont réservées à ses clients. En juillet et en août, les bateaux d’excursion animent la baie en journée.",
+   "Le restaurant et des douches sont sur place. Dans l’anse de Piškera, on peut voir en nageant les murs immergés d’un vivier romain, protégés au titre du patrimoine."
+  ],
+  "histoire": [
+   [
+    "Fin du IIIe – début du IVe siècle",
+    "Un vivier romain, fermé par un mur de pierre d’environ 64 m, est aménagé dans l’anse de Piškera ; la tradition le rattache à l’empereur Dioclétien."
+   ],
+   [
+    "XVe – XVIe siècle",
+    "Le poète Marko Marulić est associé à Nečujam, où une maison qui porte son nom se dresse au centre du village."
+   ]
+  ]
+ },
+ "refus": []
+}

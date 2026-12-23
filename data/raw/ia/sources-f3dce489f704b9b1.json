@@ -1,0 +1,21 @@
+{
+ "sites": [
+  {
+   "url": "https://lukarab.hr/luka-kamporska-draga/",
+   "genre": "port",
+   "justification": "Page de la Luka Kamporska Draga sur le site de l'autorité portuaire de Rab (ŽLU Rab) : photos, visite 360°, contacts du bureau et des gardes portuaires."
+  },
+  {
+   "url": "https://zlu-rab.hr/hr/luke/kamporska-draga/",
+   "genre": "port",
+   "justification": "Fiche Kamporska Draga sur l'autre domaine de la ŽLU Rab, parmi ses 19 ports locaux : photos, visite virtuelle et contacts des gardes portuaires."
+  },
+  {
+   "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2011_03_32_728.html",
+   "genre": "reglementation",
+   "justification": "Arrêté de 2011 (Journal officiel croate) sur le classement des ports du comitat : il range « luka Kamporska Draga (Rab) » parmi les ports d'intérêt local."
+  }
+ ],
+ "_tours": 16,
+ "_cout_usd": 0.36096400000000006
+}

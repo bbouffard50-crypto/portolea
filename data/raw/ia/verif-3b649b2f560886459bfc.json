@@ -1,0 +1,201 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Stupica Vela",
+ "nom": "Stupica Vela",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Stupica Vela est une grande baie ouverte au sud, à l’extrémité sud de Žirje, île de l’archipel de Šibenik en Dalmatie du Nord. Elle est bien abritée de tous les vents sauf du sud-est, d’où vient la houle. Par temps calme, le plan d’eau reste tranquille, et son bras ouest est le plus protégé.",
+   "L’approche est facile de jour. À l’entrée, côté est, un banc de sable remonte de 3 m à 0 m. On jette l’ancre par 3 à 8 m sur un fond de sable, de galets, d’herbier et de roche, ou on prend une bouée payante de la concession. Le prix dépend de la longueur : 30 € pour 10–11 m en 2023, 35 € pour 13 m en 2024. La baie ouest et sa plage clôturée sont hors concession. Pas de gazole ni d’essence sur place.",
+   "Un restaurant tient le fond de la baie et livre aux bateaux le matin et le soir. Au-dessus de la baie se dressent les ruines de Gradina, un fort byzantin."
+  ],
+  "histoire": [
+   [
+    "VIe siècle",
+    "Les Byzantins occupent le fort de Gradina au-dessus de la baie, surtout à l’époque de la reconquête de Justinien."
+   ],
+   [
+    "2004",
+    "Une campagne de fouilles et de consolidation est menée sur le site du fort de Gradina."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "La baie de Stupica Vela est bien abritée de tous les vents, sauf du sud-est, d'où vient la houle.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Par temps calme, le plan d'eau de Stupica Vela reste tranquille.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le bras ouest de la baie de Stupica Vela est le plus protégé.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'approche de Stupica Vela est facile de jour.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À l'entrée de Stupica Vela, côté est, un banc de sable remonte de 3 m à 0 m de profondeur.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Stupica Vela, on peut jeter l'ancre par 3 à 8 m de profondeur sur un fond de sable, de galets, d'herbier et de roche.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Stupica Vela, on peut prendre une bouée payante de la concession au lieu de jeter l'ancre.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le prix de la bouée de la concession à Stupica Vela dépend de la longueur du bateau.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En 2023, la bouée de la concession à Stupica Vela coûtait 30 € pour un bateau de 10 à 11 m.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En 2024, la bouée de la concession à Stupica Vela coûtait 35 € pour un bateau de 13 m.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie ouest de Stupica Vela et sa plage clôturée sont hors concession.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il n'y a pas de gazole ni d'essence à Stupica Vela.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Un restaurant tient le fond de la baie de Stupica Vela et livre aux bateaux le matin et le soir.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Au VIe siècle, les Byzantins occupent le fort de Gradina, au-dessus de la baie de Stupica Vela, surtout à l'époque de la reconquête de Justinien.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "En 2004, une campagne de fouilles et de consolidation est menée sur le site du fort de Gradina, au-dessus de la baie de Stupica Vela.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-stupica-vela-zirje"
+  },
+  {
+   "n": 1,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-seek.com/en/Uvala-Stupica-Vela-Zirje"
+  },
+  {
+   "n": 3,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-seek.com/en/Uvala-Stupica-Vela-Zirje"
+  },
+  {
+   "n": 5,
+   "statut": "introuvable",
+   "correction": "Les 3 à 8 m sont confirmés par eNavtika, et le fond de sable, de galets et d'herbier par sea-seek, mais aucune source ne mentionne de roche (sea-seek donne aussi 4 à 10 m).",
+   "url": "https://enavtika.si/en/sidrisce-stupica-vela-zirje"
+  },
+  {
+   "n": 6,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-stupica-vela-zirje"
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-stupica-vela-zirje"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-stupica-vela-zirje"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-stupica-vela-zirje"
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-stupica-vela-zirje"
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-stupica-vela-zirje"
+  },
+  {
+   "n": 12,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-stupica-vela-zirje"
+  },
+  {
+   "n": 13,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://hrcak.srce.hr/en/clanak/377834"
+  },
+  {
+   "n": 14,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://fastionline.org/site/AIAC_5166"
+  }
+ ],
+ "autres": 2,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « Par temps calme, le plan d'eau de Stupica Vela reste tranquille. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « L'approche de Stupica Vela est facile de jour. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Stupica Vela, on peut jeter l'ancre par 3 à 8 m de profondeur sur un fond de sable, de galets, d'herbier et de roche. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Stupica Vela est une grande baie ouverte au sud, à l’extrémité sud de Žirje, île de l’archipel de Šibenik en Dalmatie du Nord. Elle est bien abritée de tous les vents sauf du sud-est, d’où vient la houle. Son bras ouest est le plus protégé.",
+   "À l’entrée, côté est, un banc de sable remonte de 3 m à 0 m. On peut jeter l’ancre, ou prendre une bouée payante de la concession ; renseignez-vous sur place sur la profondeur et la nature du fond. Le prix dépend de la longueur : 30 € pour 10–11 m en 2023, 35 € pour 13 m en 2024. La baie ouest et sa plage clôturée sont hors concession. Pas de gazole ni d’essence sur place.",
+   "Un restaurant tient le fond de la baie et livre aux bateaux le matin et le soir. Au-dessus de la baie se dressent les ruines de Gradina, un fort byzantin."
+  ],
+  "histoire": [
+   [
+    "VIe siècle",
+    "Les Byzantins occupent le fort de Gradina au-dessus de la baie, surtout à l’époque de la reconquête de Justinien."
+   ],
+   [
+    "2004",
+    "Une campagne de fouilles et de consolidation est menée sur le site du fort de Gradina."
+   ]
+  ]
+ },
+ "refus": []
+}

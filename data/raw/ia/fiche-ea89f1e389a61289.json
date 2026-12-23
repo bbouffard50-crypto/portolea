@@ -1,0 +1,65 @@
+{
+ "empreinte": "b8e2a14d58b63489a98291bc3f3417ef46976705",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Ilovik – Sveti Petar",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Kvarner",
+   "Ilovik"
+  ],
+  "repere": "44.465, 14.549",
+  "texte_publie": "Un mouillage d’Ilovik, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage sur bouée (Type d’installation)",
+    "Bouée (Type de mouillage)",
+    "Environ 60 à 80 bouées selon les sources  ;  ouvert du 15 avril au 15 octobre (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Grand plan d’eau (Capacité)",
+    "2–4 (Profondeur (m, ex. 3–8))",
+    "sable ; vase (Nature du fond)",
+    "N ; NE ; E ; S ; SO ; O (Secteurs abrités du vent)",
+    "SE (Houle venant de)",
+    "Rouleur par certaines houles ou sillages (Houle et roulis)",
+    "Bouées obligatoires (Statut réglementaire)",
+    "Ancrage interdit dans la zone de bouées et à proximité  ;  nuitée payante (Détail du statut (texte court))",
+    "Environ 3 à 4 € par mètre et par nuit selon avis 2023–2025  ;  tarif officiel à vérifier (Détail du prix)",
+    "Absent (Gazole)",
+    "Absent (Essence)"
+   ]
+  },
+  "voisins": [
+   "Uvala Balvanida (2.6 M)",
+   "Uvala Krivica (3.1 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Ce mouillage occupe l'étroit chenal qui sépare Ilovik, au sud de Lošinj dans l'archipel du Kvarner, de l'îlot inhabité de Sveti Petar, situé juste à l'est. Le chenal fait à peine plus de 100 m de large et longe le village d'Ilovik. Il est abrité des vents de N, NE, E, S, SO et O. La houle de SE y entre et le plan d'eau devient rouleur par certaines houles ou au passage des sillages.",
+   "L'ancre est interdite dans la zone de bouées et à ses abords : on s'amarre obligatoirement sur l'une des 60 à 80 bouées installées des deux côtés du chenal, en service du 15 avril au 15 octobre. On trouve 2 à 4 m d'eau sur un fond de sable et de vase. La nuitée est payante, environ 3 à 4 € par mètre et par nuit. Il n'y a ni gazole ni essence sur place.",
+   "En annexe, on gagne le village d'Ilovik, ou bien Sveti Petar, dont le cimetière de l'île est entouré par les vestiges d'un ancien monastère."
+  ],
+  "histoire": [
+   [
+    "Moyen Âge",
+    "Un monastère bénédictin dépendant de l'abbaye de Susak s'élevait sur Sveti Petar ; ses murs entourent aujourd'hui le cimetière d'Ilovik."
+   ],
+   [
+    "Époque vénitienne",
+    "Sveti Petar servait de station de quarantaine sur la route de Venise ; on voit encore les quais et les restes du bâtiment administratif."
+   ]
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Sveti_Petar_(island)",
+   "https://www.visit-croatia.co.uk/croatia-destinations/croatian-islands/ilovik/",
+   "https://total-croatia-news.com/lifestyle/ilovik-100-permanent-inhabitants/"
+  ],
+  "_tours": 5,
+  "_cout_usd": 0.1082077,
+  "_faux": []
+ },
+ "verifie": true
+}

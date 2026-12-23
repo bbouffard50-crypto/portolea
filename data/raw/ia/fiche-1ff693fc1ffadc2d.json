@@ -1,0 +1,50 @@
+{
+ "empreinte": "23344d0732612a7b658ddff8e1fa0916d92626b8",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Étang de Thau",
+  "genre": "mouillage",
+  "pays": "France",
+  "zones": [
+   "Occitanie"
+  ],
+  "repere": "43.392, 3.619",
+  "texte_publie": "Un mouillage d’Occitanie, France.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Grand plan d’eau (Capacité)",
+    "Mouillage sur bouée ou à l’ancre (Type d’installation)",
+    "Ancre (Type de mouillage)",
+    "Restreint (zone, période) (Statut réglementaire)",
+    "Mouillage restreint : bande littorale d'environ 300 m et secteur des Tocs (arrêté 2026) (Détail du statut (texte court))",
+    "sable ; herbier (Nature du fond)",
+    "3–6 (Profondeur (m, ex. 3–8))",
+    "Non, négligeable (Marée)",
+    "Correcte (Qualité de l’eau)",
+    "Ponctuelles, selon le vent ou la saison (Nuisances)",
+    "glisse ; pêche ; marchés et gastronomie (Activités)"
+   ]
+  },
+  "voisins": [
+   "IGY Sète Marina (3.8 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "L'étang de Thau est une grande lagune d'eau saumâtre, la plus vaste d'Occitanie, séparée du golfe du Lion par un cordon de sable. Il communique avec la mer par les canaux de Sète et les graus de Marseillan. Ses rives vont de Sète à Marseillan, et les tables à huîtres couvrent une grande partie du plan d'eau. IGY Sète Marina se trouve à 3.8 M.",
+   "On mouille sur bouée ou à l'ancre par 3 à 6 m, sur fond de sable et d'herbier. La marée est négligeable. Selon le vent ou la saison, quelques nuisances ponctuelles sont possibles. Depuis un arrêté de 2026, le mouillage est restreint dans la bande littorale d'environ 300 m et dans le secteur des Tocs, un haut-fond sableux au sud de l'étang. Il faut aussi rester à l'écart des parcs à coquillages.",
+   "L'eau est de qualité correcte. Le plan d'eau se prête à la glisse et à la pêche. À terre, les villages riverains ont des marchés et des dégustations d'huîtres et de moules."
+  ],
+  "histoire": [],
+  "sources": [
+   "https://www.actunautique.com/2026/06/etang-de-thau-vers-la-fin-du-mouillage-libre-sur-la-lagune.html",
+   "https://fr.wikipedia.org/wiki/Étang_de_Thau"
+  ],
+  "_tours": 6,
+  "_cout_usd": 0.1681393,
+  "_faux": []
+ },
+ "verifie": true
+}

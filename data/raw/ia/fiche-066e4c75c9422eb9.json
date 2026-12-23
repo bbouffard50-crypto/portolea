@@ -1,0 +1,66 @@
+{
+ "empreinte": "264ebe418658da066e5285eaf0306cbbc915a54b",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Uvala Prapratna",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie du Sud"
+  ],
+  "repere": "42.810, 17.674",
+  "texte_publie": "Un mouillage de la Dalmatie du Sud, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage à l’ancre (Type d’installation)",
+    "Ancre (Type de mouillage)",
+    "0 bouée recensée  ;  mouillage sur son ancre (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "sable ; herbier (Nature du fond)",
+    "5–20 (Profondeur (m, ex. 3–8))",
+    "Reste à flot (Assèche à basse mer)",
+    "N ; NE ; E ; SE ; O ; NO (Secteurs abrités du vent)",
+    "Autorisé (Statut réglementaire)",
+    "Aucune concession  ;  ancrage gratuit, au-delà de 5 m devant la plage clôturée (Détail du statut (texte court))",
+    "0 (Prix par nuit (nombre ; 0 = gratuit))",
+    "€ (Devise)",
+    "Tarif 0 € listé en août 2025  ;  ancrage sur son ancre sans concession (Détail du prix)",
+    "Sur place (Ferry)",
+    "Absent (Gazole)",
+    "Absent (Essence)",
+    "Sur place (Restaurant)",
+    "culture et patrimoine (Activités)"
+   ]
+  },
+  "voisins": [
+   "Prožurska Luka (4.9 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Uvala Prapratna est une baie profonde de la côte sud de la presqu'île de Pelješac, en Dalmatie du Sud (Croatie), à quelques kilomètres de Ston. Au fond s'étend une plage de sable en arc, avec un grand camping au nord. Le port de ferry tout proche relie Sobra, sur Mljet.",
+   "On mouille sur son ancre par 5 à 20 m, sur un fond de sable en partie couvert d'herbier, où l'on reste à flot. La baie abrite des vents de nord, nord-est, est, sud-est, ouest et nord-ouest, mais elle est ouverte au sud. La plage est délimitée : il faut rester au-delà de 5 m. Aucune concession n'est en place, il n'y a pas de bouée et l'ancrage est gratuit (0 € la nuit en août 2025). Attention aux passages du ferry.",
+   "À terre, on trouve des restaurants au camping et au port. Il n'y a ni gazole ni essence : la station la plus proche est à Sobra, à environ 5 milles. Les salines et les remparts de Ston se visitent à proximité."
+  ],
+  "histoire": [
+   [
+    "1333",
+    "La République de Raguse (Dubrovnik) acquiert Ston et la presqu'île de Pelješac."
+   ],
+   [
+    "XIVe siècle",
+    "Raguse fait construire les remparts de Ston pour protéger la ville et ses salines."
+   ]
+  ],
+  "sources": [
+   "https://enavtika.si/en/sidrisce-prapratno-peljesac",
+   "https://www.jadrolinija.hr/en/travel/prapratno_peljesac_-_sobra_mljet",
+   "https://www.timeout.com/croatia/things-to-do/prapratno"
+  ],
+  "_tours": 5,
+  "_cout_usd": 0.1246191,
+  "_faux": []
+ },
+ "verifie": true
+}
