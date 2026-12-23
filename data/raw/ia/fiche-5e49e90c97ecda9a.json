@@ -1,0 +1,60 @@
+{
+ "empreinte": "c2713f6b01e584749f348dfc0ee3a2a404d71490",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Puerto de Manzanillo",
+  "genre": "mouillage",
+  "pays": "République dominicaine",
+  "zones": [
+   "Hispaniola"
+  ],
+  "repere": "19.731, -71.763",
+  "texte_publie": "L'entrée n'est possible dans ce port que sur consigne des autorités. Passer par Monte Cristi ne dispense pas de se présenter au bureau d'immigration. Aux cayos, les eaux sont récifales : on ne jette l'ancre qu'en journée, sur du sable et si l'autorisation existe. Aucun tarif de nuitée n'est confirmé.",
+  "guide": [
+   "Services, déplacements et visite : Achats limités, eau et carburant à organiser à terre ; pas de levage aux îlots. Visiter El Morro par voie routière ou excursion."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "4.5 (Profondeur (m, ex. 3–8))",
+    "Non, négligeable (Marée)",
+    "Saison cyclonique de juin à novembre (Saison défavorable)",
+    "Restreint (zone, période) (Statut réglementaire)",
+    "Accès par le port désigné de Manzanillo, sur instruction des autorités portuaires (Détail du statut (texte court))",
+    "Oui (Clearance sur place)",
+    "Manzanillo même (administration portuaire, Monte Cristi) (Port d’entrée le plus proche)",
+    "Long ou exposé au clapot (Trajet en annexe)"
+   ]
+  },
+  "voisins": [],
+  "meme_ligne": [
+   "Monte Cristi",
+   "Cayos Siete Hermanos"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Le port de Manzanillo se trouve au fond de la baie du même nom, à l'extrême nord-ouest de la République dominicaine, devant la ville de Pepillo Salcedo et tout près de la frontière haïtienne. C'est un port de commerce : les cargos s'amarrent à sa jetée de 227,70 m. La marée y est négligeable.",
+   "On n'entre qu'avec l'accord des autorités, la zone étant réglementée. Une escale à Monte Cristi ne dispense pas de passer au bureau d'immigration ; les formalités se font sur place. On compte 4,5 m au repère. Aucun tarif de nuitée n'est confirmé. Au nord-est, aux Cayos Siete Hermanos, les fonds sont récifaux : on n'y mouille que de jour, sur sable, et avec une autorisation.",
+   "À terre, le ravitaillement reste maigre ; il faut prévoir eau et gasoil en ville, au bout d'un trajet en annexe souvent long et clapoteux. Aucun moyen de levage aux cayos. El Morro se visite par la route ou en excursion. Saison cyclonique de juin à novembre."
+  ],
+  "histoire": [
+   [
+    "1948",
+    "Manzanillo devient une municipalité de la province de Monte Cristi."
+   ],
+   [
+    "1949",
+    "La loi 2089 du 25 août donne à la ville le nom de Pepillo Salcedo, en hommage au général José Antonio Salcedo."
+   ]
+  ],
+  "sources": [
+   "https://portuaria.gob.do/puertos/puerto-de-manzanillo",
+   "https://en.wikipedia.org/wiki/Pepillo_Salcedo,_Dominican_Republic"
+  ],
+  "_tours": 6,
+  "_cout_usd": 0.14754540000000002,
+  "_faux": []
+ },
+ "verifie": true
+}

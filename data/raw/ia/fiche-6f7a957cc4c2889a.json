@@ -1,0 +1,51 @@
+{
+ "empreinte": "c7776d92a0e435f8c1df2220ce1fef92d06590cc",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Mahaut",
+  "genre": "mouillage",
+  "pays": "Dominique",
+  "zones": [
+   "Dominique"
+  ],
+  "repere": "15.363, -61.397",
+  "texte_publie": "Situation immédiatement au nord de Roseau. Côte abrupte, avec des fonds souvent importants près de la rive. Protection contre les vents d'est, mais clapot venu de l'ouest ; aucune place pour la nuit n'est assurée.",
+  "guide": [
+   "Services, déplacements et visite : Accès en annexe au rivage, sans infrastructure dédiée à Massacre ; avitaillement à Roseau, proche par la route ou en annexe."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "EC$ (Devise)"
+   ]
+  },
+  "voisins": [
+   "Massacre (1.0 M)",
+   "Roseau (3.9 M)"
+  ],
+  "meme_ligne": [
+   "Massacre"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Mahaut est un village de la paroisse de Saint Paul, sur la côte ouest de la Dominique, immédiatement au nord de Roseau ; le mouillage de Massacre se trouve à 1 mille. Le rivage est abrupt et les fonds restent souvent importants tout près de la côte : il faut s'approcher lentement et repérer une zone assez peu profonde avant de jeter l'ancre.",
+   "Le relief de l'île abrite des vents d'est, mais la côte reste ouverte vers l'ouest, d'où entre un clapot parfois inconfortable. Aucune place n'est assurée pour la nuit : c'est plutôt une escale de jour, à prévoir avec une solution de repli.",
+   "On gagne la plage en annexe, sans ponton ni service pour les plaisanciers. Pour l'avitaillement, on va à Roseau, tout proche par la route ou en annexe. On paie en dollars des Caraïbes orientales (EC$)."
+  ],
+  "histoire": [
+   [
+    "2015",
+    "L'usine de produits à base de noix de coco du village, devenue Dominica Colgate-Palmolive, a fermé après le passage de la tempête tropicale Erika."
+   ]
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Mahaut,_Dominica",
+   "https://en.wikipedia.org/wiki/Mahaut"
+  ],
+  "_tours": 5,
+  "_cout_usd": 0.0751344,
+  "_faux": []
+ },
+ "verifie": true
+}

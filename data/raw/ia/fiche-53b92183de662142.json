@@ -1,0 +1,62 @@
+{
+ "empreinte": "67a97c071304796ccdb46ccf2cc945b2a2e22511",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Cherokee Sound",
+  "genre": "mouillage",
+  "pays": "Bahamas",
+  "zones": [
+   "Abacos",
+   "Great Abaco"
+  ],
+  "repere": "26.277, -77.062",
+  "texte_publie": "Les fonds très réduits ne conviennent pas par défaut à un quillard.",
+  "guide": [
+   "Services et visite : À Little Harbour, visite du village et de la fonderie/galerie ; Cherokee a une station à terre, pas un quai carburant confirmé. Pas de levage confirmé à ces escales."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "1,8–2,4 (Profondeur (m, ex. 3–8))",
+    "sable (Nature du fond)",
+    "SO (Houle venant de)",
+    "Saison cyclonique : 1er juin au 30 novembre (Saison défavorable)",
+    "Non (Clearance sur place)",
+    "Marsh Harbour (Great Abaco) : port d'entrée sur la liste officielle (Port d’entrée le plus proche)"
+   ]
+  },
+  "voisins": [
+   "Little Harbour (4.2 M)"
+  ],
+  "meme_ligne": [
+   "Treasure Cay Marina",
+   "Little Harbour"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Cherokee Sound est un petit village de pêcheurs de la côte est de Great Abaco, à 4,2 milles au sud de Little Harbour. Il borde une vaste lagune peu profonde, ouverte sur l'Atlantique. La vie y est tranquille : quelques maisons colorées et une longue jetée en bois, construite parce que l'eau près du rivage est trop mince pour accoster.",
+   "Les fonds sont très faibles et ne conviennent pas par défaut à un quillard. Il faut compter 1,8 à 2,4 m sur un fond de sable, avec une approche à vue et de jour. La houle de SO y entre, et la saison cyclonique va du 1er juin au 30 novembre.",
+   "À terre, le village a une station-service, mais aucun moyen de levage. Le carburant se transporte en bidons. Les formalités ne se font pas sur place : le port d'entrée le plus proche est Marsh Harbour, sur Great Abaco."
+  ],
+  "histoire": [
+   [
+    "années 1790",
+    "Des loyalistes venus des Carolines par la Floride fondent le village, l'un des plus anciens des Bahamas."
+   ],
+   [
+    "début XIXe – années 1960",
+    "Les habitants vivent de la pêche sur des smacks, des voiliers de pêche, et dépendent longtemps de la mer pour leurs liaisons."
+   ]
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Cherokee_Sound",
+   "https://rollingharbour.com/2016/01/25/cherokee-long-dock-abaco-landmarks-1/"
+  ],
+  "remarque": "J'ai fait une recherche et lu une page. Le texte publié et le dossier sont repris en entier : faibles fonds peu adaptés à un quillard, 1,8 à 2,4 m, sable, houle de SO, saison cyclonique, pas de formalités sur place, Marsh Harbour comme port d'entrée. Le dossier dit seulement qu'aucun quai carburant n'est confirmé. Je n'ai donc pas écrit qu'il n'y en a pas, mais seulement que le carburant se transporte en bidons. La jetée en bois est décrite sans sa longueur : le chiffre de 700 pieds vient d'un seul blog. La date des années 1790 vient de Wikipédia, mais un autre site donne 1783. La période des smacks vient aussi de ce blog. La date de 1988 pour le monument aux pêcheurs n'a pas été reprise.",
+  "_tours": 4,
+  "_cout_usd": 0.07215150000000001,
+  "_faux": []
+ },
+ "verifie": true
+}

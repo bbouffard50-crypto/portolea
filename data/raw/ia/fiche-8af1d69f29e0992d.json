@@ -1,0 +1,65 @@
+{
+ "empreinte": "28d76cc878584e9f0c6f899b1e96637c7c395826",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Bahía de Ocoa",
+  "genre": "mouillage",
+  "pays": "République dominicaine",
+  "zones": [
+   "Hispaniola"
+  ],
+  "repere": "18.373, -70.644",
+  "texte_publie": "Une crique praticable par beau temps ne doit pas être assimilée à un port officiellement habilité.",
+  "guide": [
+   "Services, déplacements et visite : Ravitaillement et transport à terre sur arrangement ; pas de pompe à flot ni de chantier vérifiés dans les îles. Visite de la région de Jaragua par opérateur."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Ancre (Type de mouillage)",
+    "6 (Profondeur (m, ex. 3–8))",
+    "N ; NE (Secteurs abrités du vent)",
+    "Dangers balisés, attention (Approche)",
+    "Belle plage (Plage)",
+    "Sortie à Barahona (env. 28 nm)  ;  Las Salinas renvoie les sorties vers Barahona (Port d’entrée le plus proche)"
+   ]
+  },
+  "voisins": [],
+  "meme_ligne": [
+   "Las Salinas",
+   "Bahía de las Calderas",
+   "Barahona",
+   "Isla Beata",
+   "Isla Alto Velo"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "La baie d'Ocoa s'ouvre sur la côte sud d'Hispaniola, dans la province d'Azua. Large d'environ 15 km à l'entrée, elle est bordée de plages et dominée par des reliefs secs. Ce mouillage se trouve au fond de la baie, entre Azua et Palmar de Ocoa. C'est une crique utilisable par beau temps, à ne pas confondre avec un port officiellement habilité.",
+   "On mouille sur ancre par 6 m, à l'abri des vents de secteur N et NE. Certains dangers sont balisés, mais l'approche demande de la vigilance. Le port d'entrée le plus proche est Barahona, à environ 28 milles : c'est là qu'on fait les formalités de sortie.",
+   "À terre, la belle plage invite à la baignade. On peut se ravitailler et organiser un transport, mais seulement sur arrangement. Aucune pompe à carburant accessible à flot ni aucun chantier n'a été repéré. Pour visiter la région de Jaragua, il faut passer par un opérateur."
+  ],
+  "histoire": [
+   [
+    "1784",
+    "L'ingénieur Juan de Vera dresse un plan de la baie d'Ocoa, conservé aujourd'hui à la Bibliothèque du Congrès."
+   ],
+   [
+    "Février 1973",
+    "Le colonel Francisco Alberto Caamaño Deñó et ses guérilleros débarquent sur la plage de Caracoles, dans la baie d'Ocoa, pour ouvrir un front dans les montagnes."
+   ]
+  ],
+  "sources": [
+   "https://es.hispanopedia.com/wiki/Bah%C3%ADa_de_Ocoa",
+   "https://en.wikipedia.org/wiki/Palmar_de_Ocoa",
+   "https://www.loc.gov/resource/g4952o.lh000392/",
+   "https://eldia.com.do/un-dia-como-hoy-fue-el-desembarco-del-coronel-caamano-por-playa-caracoles/",
+   "https://www.hmdb.org/m.asp?m=118119"
+  ],
+  "remarque": "Je n'ai pas pu situer avec précision la plage de Caracoles par rapport au repère. Le débarquement de 1973 est donc rattaché à la baie dans son ensemble, sans garantie qu'il ait eu lieu à moins de deux milles du mouillage. Les dates diffèrent selon la presse (2 ou 3 février), d'où « février 1973 ». La presse évoque des demandes d'éloigner les bateaux mouillés dans la baie au nom du Parc national Francisco Alberto Caamaño Deñó. Aucun site officiel ne le confirme, alors je n'ai écrit aucun statut légal dans la fiche. Pour le plan de 1784 et le débarquement, je me suis appuyé sur les résultats de recherche et je n'ai pas ouvert ces pages-là.",
+  "_tours": 6,
+  "_cout_usd": 0.13980159999999997,
+  "_faux": []
+ },
+ "verifie": true
+}

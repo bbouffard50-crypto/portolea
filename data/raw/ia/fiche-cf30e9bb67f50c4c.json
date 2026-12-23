@@ -1,0 +1,69 @@
+{
+ "empreinte": "9fb4aae2dc00156829ebad0beea7d7b70ac160b2",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Puerto Real (Cabo Rojo)",
+  "genre": "mouillage",
+  "pays": "Porto Rico",
+  "zones": [
+   "Porto Rico"
+  ],
+  "repere": "18.070, -67.191",
+  "texte_publie": "Selon l’endroit, on trouve des marinas, un mouillage en rade ou un point où jeter l’ancre ; autour de Guánica et de La Parguera, il faut se méfier des récifs, des herbiers et des petits fonds ; à Rincón, la houle peut rendre le site inconfortable.",
+  "guide": [
+   "Services et visite : Eau et gazole rapportés, prix ancien non repris ; appeler quai de Puerto Real avant approche. Courses, voitures et pièces surtout dans l’ouest urbain ; kayak au départ de La Parguera avec opérateur local."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Grand plan d’eau (Capacité)",
+    "1.5–3 (Profondeur (m, ex. 3–8))",
+    "1.5 (Tirant d’eau maximal (m))",
+    "E ; NE ; SE (Secteurs abrités du vent)",
+    "Oui (Clearance sur place)",
+    "Fajardo (site Puerto Real)  ;  Mayagüez selon un guide ancien (Port d’entrée le plus proche)",
+    "Calme (Calme)",
+    "Agréable (Paysage)"
+   ]
+  },
+  "voisins": [
+   "Marina Pescaderia (0.3 M)",
+   "Club Náutico de Boquerón (2.7 M)",
+   "Bahía de Boquerón (3.0 M)"
+  ],
+  "meme_ligne": [
+   "Bahía de Guánica",
+   "La Parguera",
+   "Bahía de Boquerón",
+   "Puerto de Mayagüez",
+   "Rincón"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Puerto Real est un petit havre de la côte ouest de Porto Rico, sur la commune de Cabo Rojo, à 10 milles au sud de Mayagüez et au nord de Boquerón. Cette baie presque fermée abrite un village de pêcheurs actif. Le paysage est agréable et l'eau reste calme par vents d'est, de nord-est et de sud-est.",
+   "L'entrée est peu profonde : on la prend par son côté sud, avec 1,5 m de tirant d'eau au plus. Le plan d'eau est vaste. On mouille par 1,5 à 3 m, au sud-ouest des pontons, sur une vase épaisse. Appelez le quai de Puerto Real avant d'approcher : on y trouve de l'eau et du gazole. Sur cette côte, on fait escale en marina, en rade ou au simple mouillage. Vers Guánica et La Parguera, attention aux récifs, aux herbiers et aux hauts-fonds. À Rincón, la houle rend parfois le site inconfortable.",
+   "Pour les courses, la location de voitures et les pièces, il faut surtout aller dans les villes de l'ouest. Au départ de La Parguera, un opérateur local propose des sorties en kayak."
+  ],
+  "histoire": [
+   [
+    "années 1970",
+    "La Division de la pêche du ministère de l'Agriculture reconnaît Puerto Real comme le premier village de pêcheurs de Porto Rico."
+   ],
+   [
+    "depuis le milieu des années 1970",
+    "Le village organise chaque année la Fiesta del Pesca'o en l'honneur de ses pêcheurs."
+   ]
+  ],
+  "sources": [
+   "https://primerahora.com/noticias/puerto-rico/notas/la-fiesta-del-pescao",
+   "https://www.primerahora.com/noticias/gobierno-politica/notas/optimista-la-villa-de-pescadores-de-puerto-real-al-estrenar-sistema-de-placas-solares/",
+   "https://www.usharbors.com/harbor/puerto-rico/mayaguez-pr/"
+  ],
+  "remarque": "Deux pages n'ont pas pu être lues (erreur 403) : le mouillage au sud-ouest sur vase épaisse par environ 3 m et l'entrée par le côté sud ne viennent que des extraits de résultats de recherche. Les profondeurs annoncées à l'entrée ne concordent pas : 5 à 6 pieds pour une source, 12 pieds pour la fiche de la marina. Pour le dédouanement, le dossier se contredit (« sur place » ou bien Fajardo ou Mayagüez) : je ne l'ai pas mentionné.",
+  "_tours": 7,
+  "_cout_usd": 0.1296849,
+  "_faux": []
+ },
+ "verifie": true
+}

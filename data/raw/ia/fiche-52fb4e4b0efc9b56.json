@@ -1,0 +1,63 @@
+{
+ "empreinte": "5fd4460d65b7c205d2654d213b5abed0f80f6444",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Lucea Harbour",
+  "genre": "mouillage",
+  "pays": "Jamaïque",
+  "zones": [
+   "Jamaïque"
+  ],
+  "repere": "18.444, -78.162",
+  "texte_publie": "L'entrée traverse une brèche du récif, et la protection se juge sur la carte marine et l'état de la mer du jour. À Negril et Bloody Bay, on jette l'ancre sur le sable aux endroits permis, mais la houle de leur côté s'y engouffre. Aucun prix, aucune bouée pour la nuit ni aucun quai de ravitaillement n'est assuré.",
+  "guide": [
+   "Services et visite : Courses à terre, taxis et voitures à Negril ; aucun plein à flot, levage ou accastillage confirmé dans ces anses."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "3–4 (Profondeur (m, ex. 3–8))",
+    "N (Houle venant de)",
+    "culture et patrimoine ; marchés et gastronomie (Activités)",
+    "Calme (Calme)",
+    "Vigilance habituelle (Sûreté)",
+    "À proximité (1 à 3 km) (Marché)",
+    "À proximité (1 à 3 km) (Supermarché ou épicerie)"
+   ]
+  },
+  "voisins": [],
+  "meme_ligne": [
+   "Negril",
+   "Bloody Bay"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Lucea, chef-lieu de la paroisse de Hanover, occupe le fond d'une baie de la côte nord-ouest de la Jamaïque, entre Montego Bay et Negril. Une presqu'île portant Fort Charlotte domine le chenal. L'accès passe par une brèche du récif ; l'abri s'évalue sur la carte marine et selon la mer du jour, la houle venant du nord. On mouille par 3 à 4 m, sur une eau en général calme. Aucun prix, aucune bouée de nuit ni aucun quai d'avitaillement n'est garanti. Plus au sud-ouest, à Negril et Bloody Bay, l'ancre se pose sur le sable aux endroits permis, mais la houle de cette côte y pénètre.",
+   "À terre, la petite ville garde son fort, sa tour de l'horloge et une église ancienne. Marché et épicerie sont à 1 à 3 km ; taxis, location de voitures et grosses courses à Negril. Aucun plein à flot, levage ou accastillage n'est assuré. Vigilance habituelle."
+  ],
+  "histoire": [
+   [
+    "Milieu du XVIIIe siècle",
+    "Les Britanniques élèvent Fort Charlotte pour défendre le nord-ouest de l'île ; il porte le nom de la reine Charlotte, épouse de George III."
+   ],
+   [
+    "1807",
+    "Pendant les guerres napoléoniennes, trois canons de 24 livres sur affûts pivotants sont installés côté mer au fort."
+   ],
+   [
+    "1817",
+    "La tour de l'horloge est bâtie au centre de Lucea, près de l'ancien palais de justice."
+   ]
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Lucea,_Jamaica",
+   "https://jnht.com/site_fort_charlotte.php",
+   "https://en.wikipedia.org/wiki/Lucea"
+  ],
+  "_tours": 6,
+  "_cout_usd": 0.10225299999999998,
+  "_faux": []
+ },
+ "verifie": true
+}

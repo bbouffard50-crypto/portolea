@@ -1,0 +1,74 @@
+{
+ "empreinte": "df0483d412b1bfba57c13a0ba48897352ad79dcd",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Marine Stadium Basin",
+  "genre": "mouillage",
+  "pays": "États-Unis",
+  "zones": [
+   "Floride",
+   "Virginia Key"
+  ],
+  "repere": "25.747, -80.171",
+  "texte_publie": "Il faut se renseigner sur les prescriptions locales relatives au mouillage, à la nage et aux herbiers, sans mélanger Marine Stadium Marina avec le bassin. Elliott Key / Boca Chita offrent de petits bassins dépendant du parc : on contrôle la taille admise du bateau, l’état du quai et les conditions pour y passer la nuit.",
+  "guide": [
+   "Approvisionnement, chantier, déplacements et visite : Faire eau et carburant avant les îlots ; pas de chantier au parc. Balades, pique-nique et récif avec accès autorisé."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "E ; SE (Secteurs abrités du vent)",
+    "Fréquenté (Affluence)",
+    "Week-ends et événements au stade  ;  Boat Show en février, mouillage parfois indisponible (Période chargée)",
+    "Ponctuelles, selon le vent ou la saison (Nuisances)",
+    "Agréable (Paysage)"
+   ]
+  },
+  "voisins": [
+   "Marine Stadium Marina (0.2 M)",
+   "Crandon Marina (1.5 M)",
+   "Gate J West (1.7 M)",
+   "Gate B East (1.7 M)",
+   "Gate D East (1.8 M)",
+   "Port of Miami Cruise Terminals (1.9 M)",
+   "Miamarina at Bayside (2.0 M)",
+   "Gate G West (2.1 M)"
+  ],
+  "meme_ligne": [
+   "Virginia Key",
+   "Marine Stadium Marina",
+   "Black Point Marina",
+   "Elliott Key Harbor",
+   "Boca Chita Harbor"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Ce bassin dragué se trouve sur la rive ouest de Virginia Key, au sud du Rickenbacker Causeway, face à la skyline de Miami. Le plan d'eau est abrité de l'est et du sud-est, et le paysage y est agréable. Il est fréquenté, surtout le week-end et les jours d'événements au stade. Pendant le Boat Show de février, le mouillage est parfois fermé. Des nuisances ponctuelles peuvent survenir selon le vent ou la saison.",
+   "Renseignez-vous sur les règles locales de mouillage, de baignade et de protection des herbiers. Ne confondez pas le bassin avec Marine Stadium Marina, toute proche. Faites l'eau et le carburant avant de partir vers les îlots du sud. Plus loin, Elliott Key et Boca Chita ont de petits bassins gérés par le parc : vérifiez la taille de bateau admise, l'état du quai et les conditions pour y passer la nuit. Le parc n'a pas de chantier. Balades, pique-nique et récif y sont possibles là où l'accès est autorisé."
+  ],
+  "histoire": [
+   [
+    "1963",
+    "Le Miami Marine Stadium, tribune de 6 566 places dessinée par Hilario Candela, est inauguré en décembre au bord du bassin."
+   ],
+   [
+    "1992",
+    "Après l'ouragan Andrew, le stade est déclaré dangereux et fermé."
+   ],
+   [
+    "2018",
+    "Le stade est inscrit au Registre national des lieux historiques des États-Unis."
+   ]
+  ],
+  "sources": [
+   "https://www.wikipedia.org/wiki/Miami_Marine_Stadium",
+   "https://www.miami.gov/My-Government/Departments/Office-of-Capital-Improvements/Miami-Marine-Stadium-Restoration",
+   "https://www.miamidade.gov/govaction/legistarfiles/Matters/Y2023/232286.pdf"
+  ],
+  "_tours": 2,
+  "_cout_usd": 0.044912600000000004,
+  "_faux": []
+ },
+ "verifie": true
+}

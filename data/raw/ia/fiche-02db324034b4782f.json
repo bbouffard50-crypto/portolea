@@ -1,0 +1,68 @@
+{
+ "empreinte": "7878c60955b4f783c88e25c9ba49c705de57d510",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Saint David’s Harbour",
+  "genre": "mouillage",
+  "pays": "Grenade",
+  "zones": [
+   "Grenade"
+  ],
+  "repere": "12.020, -61.679",
+  "texte_publie": "Quais et bouées dépendent de l'exploitant, et l'on franchit une passe dans le récif ; il faut demander un devis pour 2026, car la grille tarifaire de 2022 n'engage à rien.",
+  "guide": [
+   "Services, chantier et excursions : Restaurants, taxi et plage de La Sagesse ; pas d’essence à compter sans confirmation."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Quelques bouées du chantier Grenada Marine, en location  ;  nombre et tonnage non précisés (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "À quitter en cas d’alerte (Abri cyclonique)",
+    "Autorisé (Statut réglementaire)",
+    "Chenal balisé  ;  port réservé aux yachts (données anciennes) (Détail du statut (texte court))",
+    "Non (Clearance sur place)",
+    "Le Phare Bleu ou Port Louis Marina, plus à l’ouest sur la côte sud (Port d’entrée le plus proche)",
+    "Calme (Calme)",
+    "Plus calme que les mouillages voisins, selon des plaisanciers (Calme : précision)",
+    "marchés et gastronomie (Activités)",
+    "Sur place (Mécanique)",
+    "Sur place (Laverie)"
+   ]
+  },
+  "voisins": [
+   "La Sagesse Bay (0.5 M)",
+   "Port Egmont (2.5 M)",
+   "Le Phare Bleu Marina (2.8 M)",
+   "Whisper Cove Marina (3.3 M)",
+   "Woburn Bay (3.3 M)",
+   "Clarkes Court Boatyard and Marina (3.6 M)",
+   "Hog Island (3.8 M)",
+   "Mount Hartman Bay (4.4 M)"
+  ],
+  "meme_ligne": [
+   "Grenada Marine",
+   "La Sagesse Bay"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Saint David’s Harbour est une baie étroite de la côte sud-est de la Grenade, entre Little Bacolet Point et St David’s Point, à 0,5 mille de la baie de La Sagesse. Le chantier Grenada Marine en occupe le fond. On entre par une passe balisée dans le récif ; le port est réservé aux yachts. Le plan d’eau est plus calme que les mouillages voisins, mais il faut le quitter en cas d’alerte cyclonique.",
+   "On mouille au fond de la baie, à l’écart de la cale du travelift, ou sur l’une des quelques bouées louées par le chantier. Quais et bouées dépendent de l’exploitant : demandez un devis pour 2026, car la grille tarifaire de 2022 n’engage à rien. Pas de clearance sur place : elle se fait à Le Phare Bleu ou à Port Louis Marina, plus à l’ouest.",
+   "À terre, le chantier assure mécanique et laverie. On trouve aussi des restaurants, des taxis et la plage de La Sagesse. Ne comptez pas sur l’essence sans l’avoir confirmée."
+  ],
+  "histoire": [
+   [
+    "vers 1735",
+    "Les Français fondent le petit bourg côtier de Megrin sur St David’s Point, à l’entrée de la baie ; il n’en reste que des ruines."
+   ]
+  ],
+  "sources": [
+   "https://grenadanationaltrust.org/st-david/",
+   "https://www.grenadamarine.com/"
+  ],
+  "_tours": 2,
+  "_cout_usd": 0.0409564,
+  "_faux": []
+ },
+ "verifie": true
+}

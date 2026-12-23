@@ -1,0 +1,54 @@
+{
+ "empreinte": "eab54678509d5246e0039cc7a891706272280ff9",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Port St Charles Marina",
+  "genre": "port ou marina",
+  "pays": "Barbade",
+  "zones": [
+   "Barbade"
+  ],
+  "repere": "13.261, -59.642",
+  "texte_publie": "Les formalités de douane et d'immigration se font sur site. La capitainerie répond en VHF 77 / 16 ou au +1 246 419 1000 , chaque jour de 8 h à 17 h. Le bassin lagunaire compte ~150 emplacements pour un calaison maximal de 3,50 m ; il faut réserver et s'enquérir du laissez-passer et des dimensions admises. Aucun tarif unique n'est valable actuellement. Le mouillage extérieur reste limité aux secteurs permis.",
+  "guide": [
+   "Services, déplacements et sorties : Eau et électricité aux pontons. Douches et WC haut de gamme. Pompage eaux noires à la marina. Carburant à quai : gasoil et SP. Restaurant et héliport sur place ; Massy Stores, marchés, banques à Speightstown ; véhicule en ville. Aucun levage."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Sur réservation seulement (Accueil des visiteurs)",
+    "4.3 (Tirant d’eau à l’entrée (m))",
+    "76 (Longueur maximale (m))",
+    "110 V ; 220 V ; 380 V (Tension au quai)",
+    "50 Hz (Fréquence)",
+    "Téléphone ou VHF (Réservation)",
+    "Port St Charles lui-même : douane et immigration sur place (Port d’entrée le plus proche)",
+    "Sur place (Électricité au quai)",
+    "Sur place (Wifi)",
+    "Sur place (Poubelles)",
+    "Sur place (Glace)"
+   ]
+  },
+  "voisins": [
+   "Port Ferdinand Marina (0.2 M)"
+  ],
+  "meme_ligne": [
+   "Speightstown"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Port St Charles est une marina résidentielle de Heywoods, dans la paroisse de Saint Peter, sur la côte ouest de la Barbade, juste au nord de Speightstown. C'est l'un des deux ports d'entrée du pays : douane et immigration sont sur place.",
+   "Le lagon compte ~150 emplacements. L'entrée offre 4,3 m d'eau, le calaison maximal admis est de 3,50 m et les unités vont jusqu'à 76 m. Accueil sur réservation seulement, par VHF 77 / 16 ou au +1 246 419 1000, chaque jour de 8 h à 17 h ; demandez le laissez-passer et les tailles acceptées. Pas de tarif unique en ce moment. Au-dehors, on ne mouille que dans les secteurs permis.",
+   "Aux pontons : eau, électricité 110, 220 ou 380 V (50 Hz), wifi, glace, poubelles, pompage des eaux noires, gasoil et essence à quai, douches soignées ; aucun levage. Restaurant et héliport sur le site. Speightstown, tout proche, a Massy Stores, marchés, banques et location de voitures."
+  ],
+  "histoire": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Port_Saint_Charles"
+  ],
+  "_tours": 5,
+  "_cout_usd": 0.09808239999999999,
+  "_faux": []
+ },
+ "verifie": true
+}

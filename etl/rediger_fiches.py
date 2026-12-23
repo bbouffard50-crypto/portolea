@@ -3,6 +3,8 @@
 Usage : python3 etl/rediger_fiches.py                  état : fiches sous le seuil, déjà rédigées, à rédiger
         python3 etl/rediger_fiches.py rediger [--limite N] [--lieu "bout de nom"] [--bassin cle] [--modele opus]
         python3 etl/rediger_fiches.py rediger --part 1/3   une fiche sur trois (trois rédactions en parallèle)
+        python3 etl/rediger_fiches.py rediger --lieux cles.txt   ces seules fiches (une clé par ligne), même longues : textes
+                                                    caducs après un découpage de ligne de guide (D138)
         python3 etl/rediger_fiches.py rediger --essai  affiche le dossier de la première fiche sans rien appeler
 
 Une fiche est « courte » quand le texte de sa rubrique « Le mouillage / Le port » fait moins de SEUIL caractères (audit du
@@ -22,6 +24,7 @@ import fcntl
 import hashlib
 import json
 import math
+import re
 import sys
 import tempfile
 import time
@@ -44,6 +47,7 @@ SORTIE = page_lieu.TEXTES_FICHES
 COLONNES = ["lieu", "nom", "texte", "histoire", "source", "modele", "date", "relu"]
 LONGUEUR = (450, 1000)  # description entière ; un paragraphe ≤ 600
 GENRES = {"mouillage": "mouillage", "port_marina": "port ou marina"}
+POSITION = re.compile(r"\d+\s?°\s?\d*(?:[.,]\d+)?\s?[′'’]?\s?[NSEOW]?")  # « 12°02,05′N » du texte publié : interdite au rédacteur, pas un chiffre à garder
 
 SYSTEME = """Tu es rédacteur de Portolea, guide nautique collaboratif DU_BASSIN, pour des équipages de voiliers de croisière.
 On te donne le dossier d'un mouillage ou d'un port : son nom, son île et son pays, son repère, le texte que sa fiche publie
@@ -52,7 +56,9 @@ Cherche sur le web (5 recherches et 5 pages au plus : sites officiels, parcs mar
 site de la marina, Wikipédia et ses références), puis rédige en français, dans tes mots, la description de la fiche :
 - description : 1 à 3 paragraphes, 450 à 900 caractères en tout. Elle remplace le texte publié : garde TOUS ses faits et TOUS
   ses chiffres (profondeurs, prix, nombre de places, VHF, téléphones, horaires), écrits de la même façon (« 30 », pas « une
-  trentaine »). Si le texte publié parle aussi d'un lieu voisin, garde ce fait en nommant ce lieu. Ajoute ce qui aide l'équipage : le lieu et son cadre (côte, île, village), l'abri et l'approche, la tenue et le
+  trentaine »). Si le texte publié parle aussi d'un lieu voisin, garde ce fait en nommant ce lieu. Quand le dossier donne
+  « meme_ligne » (d'autres escales que les guides traitent sur la même ligne), décris seulement l'escale du dossier : les
+  autres ne sont nommées que pour la situer, jamais décrites ni comptées avec elle (pas de « les trois baies »). Ajoute ce qui aide l'équipage : le lieu et son cadre (côte, île, village), l'abri et l'approche, la tenue et le
   fond, l'ambiance, ce qu'on fait à terre ou dans l'eau, ce qu'il faut savoir (réserve, règles). Un port : bassin, accueil des
   visiteurs, services, ville autour.
 - histoire : 0 à 3 paires [date ou période, un fait en une phrase] sur le lieu lui-même ou à moins de deux milles (fort,
@@ -135,12 +141,14 @@ def dossier(d, lieu, fiche, publie):
     sources = faits_sources(lieu["ext_key"])
     if sources:  # faits relevés sur des pages officielles (recherches de zone du 18/12) : sinon le rédacteur ne les voit pas
         web["faits_sources"] = sources
+    noms = {x["ext_key"]: x for x in d["lieux"]}
+    meme_ligne = [fiche_auto.nom_affiche(d, noms[k]) for k in (p.get("partage") or {}).get("cles", []) if k != lieu["ext_key"] and k in noms]
     voisins = sorted((milles((lieu["lat"], lieu["lon"]), (x["lat"], x["lon"])), fiche_auto.nom_affiche(d, x))
                      for x in d["lieux"] if x is not lieu and x["type"] in GENRES and x["lat"] is not None
                      and abs(x["lat"] - lieu["lat"]) < 0.1 and abs(x["lon"] - lieu["lon"]) < 0.1)
     return {"nom": fiche["nom"], "genre": GENRES[lieu["type"]], "pays": zones[0] if zones else "", "zones": zones[1:],
             "repere": f"{lieu['lat']:.3f}, {lieu['lon']:.3f}", "texte_publie": publie, "guide": guide, "faits_web": web,
-            "voisins": [f"{n} ({m:.1f} M)" for m, n in voisins if m < 5][:8]}
+            "voisins": [f"{n} ({m:.1f} M)" for m, n in voisins if m < 5][:8], **({"meme_ligne": meme_ligne} if meme_ligne else {})}
 
 
 def sources_guide(fiche):
@@ -162,7 +170,7 @@ def defauts(c, publie, sources):
         o.append("description : un paragraphe dépasse 700 caractères")
     if len(c.get("histoire", [])) > 3 or any(len(h) != 2 or len(h[0]) > 40 or len(h[1]) > 220 for h in c.get("histoire", [])):
         o.append("histoire : 3 paires au plus, [date de 40 caractères, fait de 220]")
-    perdus = sorted(set(tu.NOMBRE.findall(publie)) - set(tu.NOMBRE.findall(" ".join(desc))), key=len)
+    perdus = sorted(set(tu.NOMBRE.findall(POSITION.sub(" ", publie))) - set(tu.NOMBRE.findall(" ".join(desc))), key=len)
     if perdus:
         o.append("chiffres du texte publié perdus : " + ", ".join(perdus[:6]))
     for rubrique, texte in [("description", x) for x in desc] + [("histoire", t) for h in c.get("histoire", []) for t in h]:
@@ -207,10 +215,10 @@ def ligne(lieu, fiche, publie, c, modele):
             "source": tu.empreinte(publie), "modele": modele, "date": date.today().isoformat(), "relu": ""}
 
 
-def a_rediger(d, bassin=None, nom=None):
-    """Les fiches courtes sans texte étoffé à jour, le bassin courant (Antilles) d'abord."""
+def a_rediger(d, bassin=None, nom=None, cles=None):
+    """Les fiches courtes sans texte étoffé à jour, le bassin courant (Antilles) d'abord ; `cles` : ces fiches-là, même longues."""
     faites = lire()
-    res = [(l, f, p) for l, f, p in fiches(d) if len(p) < SEUIL
+    res = [(l, f, p) for l, f, p in fiches(d) if (l["ext_key"] in cles if cles else len(p) < SEUIL)
            and not (faites.get(l["ext_key"]) and page_lieu.a_jour(faites[l["ext_key"]], f, l, d["par_cle"][l["zone_key"]]["nom"]))
            and (not bassin or donnees.bassin_du_lieu(d, l) == bassin) and (not nom or nom.lower() in l["nom"].lower())]
     return sorted(res, key=lambda x: donnees.bassin_du_lieu(d, x[0]) != donnees.B["cle"])
@@ -225,10 +233,10 @@ def etat(d):
           f"(dont {sum(donnees.bassin_du_lieu(d, l) == donnees.B['cle'] for l, _, _ in reste)} dans le bassin {donnees.B['cle']}).")
 
 
-def rediger(limite=None, nom=None, bassin=None, modele="opus", essai=False, appel=None, part=None, verif="sonnet"):
+def rediger(limite=None, nom=None, bassin=None, modele="opus", essai=False, appel=None, part=None, verif="sonnet", cles=None):
     """`appel(texte)` remplace le CLI dans les tests (le texte du vérificateur commence par « Fiche à vérifier »)."""
     d = donnees.charger()
-    cibles = a_rediger(d, bassin, nom)
+    cibles = a_rediger(d, bassin, nom, cles)
     if part:  # « 2/3 » : une fiche sur trois, pour trois rédactions en parallèle
         k, n = map(int, part.split("/"))
         cibles = cibles[k - 1::n]
@@ -314,7 +322,8 @@ if __name__ == "__main__":
         return defaut
     if args and args[0] == "rediger":
         lim = option("--limite")
+        fichier = option("--lieux")
         rediger(int(lim) if lim else None, option("--lieu"), option("--bassin"), option("--modele", "opus"), "--essai" in args,
-                part=option("--part"))
+                part=option("--part"), cles={x.strip() for x in Path(fichier).read_text(encoding="utf-8").splitlines() if x.strip()} if fichier else None)
     else:
         etat(donnees.charger())

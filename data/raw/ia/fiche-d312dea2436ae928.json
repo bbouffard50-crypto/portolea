@@ -1,0 +1,75 @@
+{
+ "empreinte": "eb3069ff1b36e37b4fc0e3f34157b84ce116a187",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Carlisle Bay",
+  "genre": "mouillage",
+  "pays": "Antigua-et-Barbuda",
+  "zones": [
+   "Antigua"
+  ],
+  "repere": "17.010, -61.836",
+  "texte_publie": "Ces escales ne conviennent qu'au temps clément : le sable y alterne avec des récifs et des prairies sous-marines. Voilier comme annexe restent à l'écart des périmètres réservés aux baigneurs.",
+  "guide": [
+   "Approvisionnement, chantier, déplacements et visite : Restaurants selon accès, autonomie sinon ; snorkeling selon mer. Pas de chantier, eau ou carburant assuré."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Ancre (Type de mouillage)",
+    "3–5 (Profondeur (m, ex. 3–8))",
+    "Grand plan d’eau (Capacité)",
+    "E ; NE (Secteurs abrités du vent)",
+    "Autorisé (Statut réglementaire)",
+    "Ancrage indiqué autorisé  ;  pas de bouées obligatoires signalées (Détail du statut (texte court))",
+    "nature (Activités)",
+    "Reste à flot (Assèche à basse mer)",
+    "Non (Clearance sur place)",
+    "Calme (Calme)",
+    "Abritée par les collines  ;  houle parfois présente selon les jours (Calme : précision)",
+    "Quelques bateaux (Affluence)",
+    "Claire (Qualité de l’eau)",
+    "Belle plage (Plage)"
+   ]
+  },
+  "voisins": [
+   "Falmouth Harbour (3.5 M)",
+   "Antigua Superyacht Marina (3.7 M)",
+   "Falmouth Harbour Marina (3.8 M)",
+   "Nelson’s Dockyard (4.1 M)",
+   "English Harbour (4.1 M)",
+   "Freeman Bay (4.3 M)",
+   "Jolly Harbour Marina (4.3 M)"
+  ],
+  "meme_ligne": [
+   "Curtain Bluff",
+   "Morris Bay",
+   "Cades Reef"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Carlisle Bay s'ouvre sur la côte sud d'Antigua, entre Curtain Bluff et Morris Bay, au pied des Shekerley Mountains. Le village d'Old Road borde sa plage de sable clair, et un hôtel occupe le fond de la baie. Falmouth Harbour se trouve à 3,5 milles à l'est, Jolly Harbour à 4,3 milles.",
+   "On jette l'ancre par 3 à 5 m d'eau claire, sur un fond où le sable alterne avec des récifs et des herbiers : choisissez une tache de sable pour poser l'ancre. Les collines protègent des vents d'est et de nord-est, mais une houle entre certains jours. C'est une escale pour le beau temps seulement. Il y a de la place et peu de bateaux. Le voilier comme l'annexe doivent rester hors des zones réservées aux baigneurs.",
+   "Il n'y a ni formalités, ni eau, ni carburant, ni chantier : arrivez autonome. À terre, on trouve des restaurants si l'accès le permet, et on peut faire du snorkeling quand la mer est calme. Depuis Old Road, la Fig Tree Drive monte vers l'intérieur de l'île."
+  ],
+  "histoire": [
+   [
+    "XVIIIe siècle",
+    "Le village d'Old Road, autrefois appelé Carlisle Road, se forme autour de domaines sucriers, dont celui de Morris."
+   ],
+   [
+    "1856",
+    "La localité ne compte alors que 96 habitants répartis dans 25 foyers."
+   ]
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Old_Road,_Antigua_and_Barbuda",
+   "https://en.wikipedia.org/wiki/Fig_Tree_Drive"
+  ],
+  "_tours": 4,
+  "_cout_usd": 0.0753355,
+  "_faux": []
+ },
+ "verifie": true
+}

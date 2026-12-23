@@ -1,0 +1,58 @@
+{
+ "empreinte": "d84d581a57362e7a705845c93d4a63606b54e9ae",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Bogue Lagoon",
+  "genre": "mouillage",
+  "pays": "Jamaïque",
+  "zones": [
+   "Jamaïque"
+  ],
+  "repere": "18.450, -77.940",
+  "texte_publie": "Les formalités d'entrée (immigration, douane, santé) se font à la marina, où les agents viennent après un appel VHF. Le mouillage sur sable n'est permis que dans la zone autorisée, avec de la houle et des récifs sur le pourtour. Entre mangrove et petits fonds, le plan d'eau n'est pas un bassin ouvert aux quillards.",
+  "guide": [
+   "Services et visite : Eau et électricité, gasoil et SP ; ateliers et accastillage de base. Fairview à 5 min en taxi pour les courses ; gros ravitaillement, voiture et plages de Montego Bay."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "2–6 (Profondeur (m, ex. 3–8))",
+    "3 (Tirant d’eau maximal (m))",
+    "18 (Longueur maximale (m))",
+    "Trou à cyclone reconnu (Abri cyclonique)",
+    "Restreint (zone, période) (Statut réglementaire)",
+    "Sanctuaire de pêche du parc marin  ;  ancrage à confirmer auprès du gestionnaire (Détail du statut (texte court))"
+   ]
+  },
+  "voisins": [
+   "Montego Bay Yacht Club (0.7 M)",
+   "Montego Bay (0.9 M)"
+  ],
+  "meme_ligne": [
+   "Montego Bay Yacht Club",
+   "Montego Bay"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Bogue Lagoon est une lagune bordée de mangrove sur la côte nord-ouest de la Jamaïque, au sud-ouest du centre de Montego Bay, derrière la zone de Freeport et à 0,7 mille du Montego Bay Yacht Club. C'est un sanctuaire de pêche, où toute pêche est interdite, et un trou à cyclone.",
+   "On mouille uniquement dans la zone prévue, sur sable, par 2 à 6 m. Le pourtour est exposé à la houle et semé de récifs. Mangrove et hauts-fonds rendent la lagune peu adaptée aux quillards. Limites : 3 m de tirant d'eau, 18 m de longueur.",
+   "Pour l'entrée dans le pays, on prévient la marina à la VHF ; les agents de l'immigration, de la douane et de la santé s'y déplacent ensuite. La marina fournit eau, électricité, gasoil et essence, avec des ateliers de réparation et un accastillage de base. Le quartier de Fairview se rejoint en 5 min de taxi pour les courses ; Montego Bay offre le gros ravitaillement, la location de voitures et les plages."
+  ],
+  "histoire": [
+   [
+    "années 1960",
+    "Les îles Bogue et leur mangrove sont remblayées pour créer la zone portuaire de Montego Freeport."
+   ]
+  ],
+  "sources": [
+   "https://nljdigital.nlj.gov.jm/items/show/4871",
+   "https://jis.gov.jm/fish-sanctuaries-working/"
+  ],
+  "remarque": "J'ai entièrement réécrit la phrase sur les formalités, et aussi celles sur les ateliers et sur Fairview, qui reprenaient de trop près les guides. J'ai retiré la date de 1979 (sanctuaire de pêche), car aucune page officielle lue ne la confirmait. Le statut de sanctuaire de pêche vient d'un site du gouvernement jamaïcain (JIS).",
+  "_tours": 2,
+  "_cout_usd": 0.055008600000000005,
+  "_faux": []
+ },
+ "verifie": true
+}

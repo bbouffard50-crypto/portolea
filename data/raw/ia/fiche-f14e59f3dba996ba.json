@@ -1,0 +1,78 @@
+{
+ "empreinte": "882ceb1e105db7d7aa86d04068c3877d9ec21bd4",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Walker’s Cay Marina",
+  "genre": "port ou marina",
+  "pays": "Bahamas",
+  "zones": [
+   "Abacos",
+   "Walker’s Cay"
+  ],
+  "repere": "27.257, -78.395",
+  "texte_publie": "Pour les autres abris du nord, port ou crique, il faut aborder avec une carte à jour, car les bassins sont peu profonds ; l'état du quai et la redevance d'accès restent à confirmer. Aucun tarif d'ensemble n'existe.",
+  "guide": [
+   "Services et visite : Appeler pour eau et carburant, peu de secours logistiques. Birding, pêche et plages ; autres cays du nord à traiter comme autonomes, pas de levage vérifié."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Sur réservation seulement (Accueil des visiteurs)",
+    "74 (Canal VHF)",
+    "55 (Places au total (nombre))",
+    "30 A  ;  50 A  ;  100 A (Ampérage (16 A, 32 A, 50 A…))",
+    "Oui (Clearance sur place)",
+    "Walker's Cay même (port d'entrée)  ;  Click2Clear obligatoire (Port d’entrée le plus proche)",
+    "197 (Prix pour un voilier de 12 m (nombre ; 0 = gratuit))",
+    "US$ (Devise)",
+    "Par nuit et par bateau (Unité du prix)",
+    "Électricité incluse  ;  TVA de 10 % en sus (Ce que le prix comprend (eau, électricité, wifi))",
+    "pêche ; nature (Activités)",
+    "Délicate, de jour seulement (Approche)",
+    "En ligne (Réservation)",
+    "Compris dans la nuitée (Électricité au quai : tarif)",
+    "Payant (Essence : tarif)",
+    "Payant (Gazole : tarif)",
+    "Gratuit (Wifi : tarif)"
+   ]
+  },
+  "voisins": [
+   "Grand Cay (4.3 M)"
+  ],
+  "meme_ligne": [
+   "Spanish Cay Marina",
+   "Fox Town",
+   "Grand Cay",
+   "Little Abaco Island"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Walker's Cay, îlot au bout nord des Abacos, est l'île la plus septentrionale des Bahamas ; Grand Cay se trouve à 4,3 milles. Rebâtie après les ouragans, la marina compte 55 places. Elle reçoit les visiteurs sur réservation seulement, en ligne ou sur VHF 74.",
+   "L'approche est délicate : on arrive de jour, à vue, avec une carte à jour. Walker's Cay est un port d'entrée avec clearance sur place, mais la déclaration Click2Clear est obligatoire. Pour un voilier de 12 m, la nuit coûte 197 US$, électricité incluse (30, 50 et 100 A), plus 10 % de TVA. Le wifi est gratuit, l'essence et le gazole sont payants, et l'eau se demande par appel.",
+   "Il n'y a ni levage ni commerce : on vient autonome. Ailleurs dans le nord, ports et criques ont des bassins peu profonds et aucun tarif commun ; l'état des quais et la redevance d'accès se demandent avant de partir. À terre et autour, on pratique la pêche sportive, l'observation des oiseaux et les plages."
+  ],
+  "histoire": [
+   [
+    "1935",
+    "Un homme d'affaires de Palm Beach loue l'île et y construit un petit hôtel, une marina de 75 places et une piste d'aviation."
+   ],
+   [
+    "1968",
+    "Robert Abplanalp, inventeur de la valve aérosol moderne, reprend le bail et fait de l'île une destination de pêche sportive."
+   ],
+   [
+    "2004",
+    "Les ouragans Frances et Jeanne détruisent l'hôtel et endommagent gravement la marina, qui ne rouvre qu'en 2021."
+   ]
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Walker%27s_Cay",
+   "https://walkerscay.com/marina"
+  ],
+  "_tours": 2,
+  "_cout_usd": 0.0470366,
+  "_faux": []
+ },
+ "verifie": true
+}

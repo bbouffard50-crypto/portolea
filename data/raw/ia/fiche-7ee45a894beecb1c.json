@@ -1,0 +1,63 @@
+{
+ "empreinte": "d10c606c644d8ae3656ec5ab84388808daedf301",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Heritage Quay",
+  "genre": "port ou marina",
+  "pays": "Antigua-et-Barbuda",
+  "zones": [
+   "Antigua"
+  ],
+  "repere": "17.121, -61.846",
+  "texte_publie": "",
+  "guide": [
+   "Approvisionnement, chantier, déplacements et visite : Acheter et louer une voiture à St John’s, plages et musée ; plein/levage à orienter vers un chantier ou marina dédiée."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "16 (douane et immigration) (Canal VHF)",
+    "Heritage Quay même : douane sur place  ;  après 18 h, mouiller dehors (Port d’entrée le plus proche)"
+   ]
+  },
+  "voisins": [
+   "Saint John’s Harbour (1.0 M)",
+   "Runaway Bay (1.6 M)",
+   "Dickenson Bay (2.3 M)",
+   "Deep Bay (2.4 M)",
+   "Five Islands Harbour (3.1 M)",
+   "Hermitage Bay (3.5 M)",
+   "Jolly Harbour Marina (3.9 M)"
+  ],
+  "meme_ligne": [
+   "Saint John’s Harbour",
+   "Dickenson Bay",
+   "Runaway Bay"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Heritage Quay se trouve en plein centre de St. John's, la capitale d'Antigua, au fond du port. C'est d'abord le quai des paquebots de croisière, bordé d'une zone commerciale hors taxes d'une cinquantaine de boutiques, juste à côté de Redcliffe Quay. Le décor est urbain et animé les jours d'escale.",
+   "Pour un voilier, l'intérêt tient surtout aux formalités : la douane est sur place et on la contacte sur le canal VHF 16 (douane et immigration). Après 18 h, il faut mouiller dehors, en restant hors du chenal dragué et de l'aire d'évitage des paquebots.",
+   "À terre, on a toute la ville à pied : commerces, approvisionnement, musée, location ou achat de voiture pour rejoindre les plages. Pour le plein de carburant ou une sortie d'eau, mieux vaut viser un chantier ou une marina équipée ailleurs sur l'île."
+  ],
+  "histoire": [
+   [
+    "1988",
+    "La zone de Heritage Quay est inaugurée pour accueillir les passagers des croisières, premier projet de la St. John's Development Corporation."
+   ],
+   [
+    "2019",
+    "Le gouvernement d'Antigua-et-Barbuda confie l'exploitation du port de croisière et des commerces de Heritage Quay à Global Ports Holding, par une concession de 30 ans."
+   ]
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Heritage_Quay_(Antigua)"
+  ],
+  "remarque": "La page Wikipédia est la seule qui a pu être lue en entier (noonsite a renvoyé 403/401, sjdcanu.com était inaccessible). Les dates de 2019, la mention du premier projet de la SJDC et le conseil sur l'aire d'évitage viennent seulement des extraits de recherche, que je n'ai pas pu vérifier sur la page complète. Le statut de port d'entrée de St. John's pour les yachts privés est flou en ligne (fermé au printemps 2021, modifié en septembre 2022) : je n'ai gardé que ce que dit le dossier, sans le contredire.",
+  "_tours": 8,
+  "_cout_usd": 0.1125715,
+  "_faux": []
+ },
+ "verifie": true
+}

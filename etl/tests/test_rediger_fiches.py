@@ -36,6 +36,7 @@ class Controles(unittest.TestCase):
         for mauvais in ("On mouille par 18° 10′ N.", "Voir www.exemple.com.", "Selon les guides, le fond tient.", "D’après le dossier."):
             c = {**BON, "description": BON["description"] + [mauvais]}
             self.assertTrue(rf.defauts(c, PUBLIE, GUIDE), mauvais)
+        self.assertEqual(rf.defauts(BON, PUBLIE + " L’ancre est admise au nord de 12°02,05′N.", GUIDE), [])  # la position n’est pas un chiffre à garder
         copie = {**BON, "description": BON["description"] + [GUIDE[0]]}
         self.assertTrue(any("trop proche du guide" in x for x in rf.defauts(copie, PUBLIE, GUIDE)))
         longue = {**BON, "histoire": [["1993", "x" * 300]]}
@@ -74,6 +75,17 @@ class Ecriture(unittest.TestCase):
                 self.assertIsNotNone(page_lieu.etoffee(fiche, lieu, zone))  # sans passage de guide : un résumé automatique, la ligne reste
                 with mock.patch.object(page_lieu, "texte_publie", lambda *a: "Le passage des guides, modifié."):
                     self.assertIsNone(page_lieu.etoffee({**fiche, "guide": {"colonnes": []}}, lieu, zone))  # caduque
+
+    def test_meme_ligne_et_filtre_par_cles(self):
+        d = rf.donnees.charger()
+        lieu, fiche, publie = next(x for x in rf.fiches(d) if (x[1].get("guide") or {}).get("partage"))  # ligne de guide partagée (D138)
+        doss = rf.dossier(d, lieu, fiche, publie)
+        self.assertTrue(doss["meme_ligne"])
+        self.assertNotIn(fiche["nom"], doss["meme_ligne"])
+        long_ = "x" * (rf.SEUIL + 1)
+        with mock.patch.object(rf, "fiches", lambda d: [(lieu, fiche, long_)]), mock.patch.object(rf, "lire", lambda: {}):
+            self.assertEqual(rf.a_rediger(d), [])  # trop longue pour D131…
+            self.assertEqual(len(rf.a_rediger(d, cles={lieu["ext_key"]})), 1)  # …mais nommée : texte caduc à refaire
 
 
 class Renvois(unittest.TestCase):

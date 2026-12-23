@@ -1,6 +1,9 @@
 # État du projet
 - 23/12 D138 (sur `deployer-dev`, rien en prod) : les pages des Caraïbes qui partageaient une ligne de guide ne portent plus que leurs phrases (étiquettes « Grand Anse : … » lues par code) ; les phrases sans escale restent un texte de secteur, intertitre « Le secteur » pour les 493 pages sans phrase propre.
   320 pages changent (80 lignes), 233 blocs réécrits D036 (0 refus au contrôle), 266 blocs traduits EN/DE/ES/PL (Haiku, 0 refus, 1 074 blocs d'autres lots restent en attente) ; 83 textes étoffés D131 devenus caducs sur ces pages (à refaire par `rediger_fiches.py`, hors lot). Pages à relire : Grand Anse Bay, Morne Rouge Bay, True Blue Bay, Negril, Crocus Bay, Cockleshell Bay, Road Harbour, Santa Bárbara de Samaná.
+- 23/12 D131 après D138 (sur `deployer-dev`) : les 80 textes étoffés caducs des pages découpées refaits par `rediger_fiches.py --lieux` (Opus rédige, Sonnet vérifie ; 4 refus repassés, 0 restant),
+  le dossier dit les escales de la même ligne (« meme_ligne ») pour que chaque texte ne décrive que la sienne ; une position du texte publié (« 12°02,05′N ») n'est plus un chiffre à garder.
+  370 blocs traduits par langue EN/DE/ES/PL (Haiku ; 1 refus DE « nombres » repassé) ; CSV en insertion seule. À relire : Grand Anse Bay, True Blue Bay, Schottegat, Puerto de San Juan, groupes Porto Rico (Boquerón, Guánica, La Parguera, Mayagüez, Puerto Real) et Miami (tronc commun répété).
 
 Historique complet des lots : `docs/STATUS-historique.md` (chercher par date ou Dxxx, ne pas lire en entier). État au 17/12/2026.
 

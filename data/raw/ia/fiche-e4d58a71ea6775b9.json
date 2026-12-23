@@ -1,0 +1,66 @@
+{
+ "empreinte": "bb6984f087194e55d9a66183a52073c276f66c62",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Hurricane Hole",
+  "genre": "mouillage",
+  "pays": "Îles Vierges américaines",
+  "zones": [
+   "St John"
+  ],
+  "repere": "18.343, -64.697",
+  "texte_publie": "Relevant du monument marin fédéral, Hurricane Hole n'est pas un mouillage ouvert à tous, et moins encore un abri à improviser. À Lameshur, on utilise les bouées du parc, attribuées au cas par cas.",
+  "guide": [
+   "Services et visite : Petite logistique à Coral Bay par la route, autonomie aux baies du parc. Pas de levage."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Bouées de tempête du parc (NPS), attribuées par permis  ;  dossier avant le 15 mai  ;  tél. 340-776-6201 (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Réglementé en cas d’alerte (Abri cyclonique)",
+    "Saison cyclonique juin à novembre  ;  permis de bouées de tempête à demander avant le 15 mai (Saison défavorable)",
+    "plongée ; nature (Activités)"
+   ]
+  },
+  "voisins": [
+   "Coral Bay (0.8 M)",
+   "Great Lameshur Bay (2.2 M)",
+   "Leinster Bay (2.3 M)",
+   "Soper’s Hole (2.6 M)",
+   "Maho Bay (3.0 M)",
+   "Francis Bay (3.3 M)",
+   "Cinnamon Bay (3.6 M)",
+   "The Indians (3.9 M)"
+  ],
+  "meme_ligne": [
+   "Coral Bay",
+   "Great Lameshur Bay"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Hurricane Hole est un bras de mer de la côte est de St John, au nord de Coral Bay. Quatre criques étroites, Borck Creek, Princess Bay, Otter Creek et Water Creek, y sont bordées de palétuviers rouges et dominées par des pentes boisées. Le site relève du monument marin fédéral, où le mouillage sur ancre est interdit en temps normal : ce n'est ni une escale ouverte à tous ni un abri à improviser.",
+   "C'est le seul abri cyclonique désigné du parc et du monument. Ses bouées de tempête sont attribuées par permis pour la saison de juin à novembre, et la demande doit parvenir au parc avant le 15 mai (tél. 340-776-6201). L'accès est réglementé en cas d'alerte. Plus au sud-ouest, à Great Lameshur Bay, on utilise aussi les bouées du parc, attribuées au cas par cas.",
+   "Il n'y a rien à terre : la petite logistique se fait à Coral Bay par la route, et on ne trouve pas de levage. Sous l'eau, les racines des palétuviers abritent plus de 30 espèces de coraux et plus de 80 de poissons."
+  ],
+  "histoire": [
+   [
+    "17 janvier 2001",
+    "Une proclamation présidentielle crée le Virgin Islands Coral Reef National Monument, qui englobe Hurricane Hole."
+   ],
+   [
+    "Septembre 2017",
+    "Les ouragans Irma et Maria déracinent de nombreux palétuviers et renversent des coraux, surtout dans Otter Creek et Water Creek."
+   ]
+  ],
+  "sources": [
+   "https://www.nps.gov/viis/learn/news/2026-04-10-hurricane-hole-storm-mooring-permits.htm",
+   "https://www.nps.gov/vicr/planyourvisit/boating-information.htm",
+   "https://www.nps.gov/articles/hurricane-hole-post-irma-maria-recovery.htm"
+  ],
+  "_tours": 7,
+  "_cout_usd": 0.1433218,
+  "_faux": []
+ },
+ "verifie": true
+}

@@ -1,0 +1,82 @@
+{
+ "empreinte": "217dc3704bbfed5719d42ea8adc3332dce0b1f7e",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Green Cay Marina",
+  "genre": "port ou marina",
+  "pays": "Îles Vierges américaines",
+  "zones": [
+   "St Croix"
+  ],
+  "repere": "17.764, -64.656",
+  "texte_publie": "",
+  "guide": [
+   "Services et visite : Eau, fuel et pièces par les installations de St Croix sur confirmation, courses/voiture en ville ; pas de service à Buck Island. Snorkeling et fort de Christiansted."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Oui (Accueil des visiteurs)",
+    "2.4 (Tirant d’eau aux postes (m))",
+    "30 (Longueur maximale (m))",
+    "154 (Places au total (nombre))",
+    "16 (Canal VHF)",
+    "110 V ; 220 V (Tension au quai)",
+    "30 à 100 A annoncés, à confirmer (Ampérage (16 A, 32 A, 50 A…))",
+    "24 h sur 24 (Gardiennage)",
+    "Surveillance 24 h/24 annoncée par la marina (Sûreté : précision)",
+    "Port sûr et tranquille selon l'office du tourisme (Calme : précision)",
+    "Oui (Clearance sur place)",
+    "nature (Activités)",
+    "Bon état (État des installations)",
+    "Impeccables (Sanitaires)",
+    "Calme (Calme)",
+    "Calme, clapot par vent fort (Abri du bassin)",
+    "Le long d’un quai (Type de poste)",
+    "Sur place (Plein d’eau au quai)",
+    "Sur place (Électricité au quai)",
+    "Sur place (Gazole)",
+    "Sur place (Essence)",
+    "Sur place (Douches)",
+    "Sur place (Toilettes)",
+    "Sur place (Wifi)",
+    "Sur place (Laverie)",
+    "Sur place (Pompage des eaux noires)",
+    "Sur place (Poubelles)",
+    "Sur place (Huiles usagées)",
+    "Sur place (Restaurant)"
+   ]
+  },
+  "voisins": [
+   "Buck Island Reef – West Beach (2.2 M)",
+   "Christiansted Harbor (2.8 M)"
+  ],
+  "meme_ligne": [
+   "Christiansted Harbor",
+   "Frederiksted",
+   "Buck Island Reef – West Beach"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Green Cay Marina se trouve sur la côte nord de St Croix, à 3 milles à l'est de Christiansted, au pied de l'hôtel Tamarind Reef. Au large, l'îlot de Green Cay est une réserve nationale de faune fermée au public : il abrite le lézard terrestre de St Croix. On peut en faire le tour en kayak ou au masque, en surveillant le trafic des bateaux.",
+   "La marina offre 154 places le long de quais, pour des unités jusqu'à 30 m et 2,4 m de tirant d'eau ; VHF 16. Le bassin est calme, avec du clapot par vent fort, et gardé 24 h sur 24. Sur place : eau, électricité 110 V et 220 V, gazole, essence, douches, wifi, laverie, pompage des eaux noires, déchets et huiles usagées.",
+   "À terre, restaurant et plage avec snorkeling sur le récif. Pour les courses, une voiture permet de gagner Christiansted et son fort. Buck Island, à 2,2 milles, n'a aucun service."
+  ],
+  "histoire": [
+   [
+    "1977",
+    "L'îlot de Green Cay, juste au large de la marina, devient une réserve nationale de faune pour protéger le lézard terrestre de St Croix, une espèce menacée."
+   ]
+  ],
+  "sources": [
+   "https://www.gotostcroix.com/boaters-cruisers/green-cay-marina",
+   "https://www.gotostcroix.com/st-croix-beaches/green-cay",
+   "https://www.fws.gov/refuge/green-cay"
+  ],
+  "_tours": 6,
+  "_cout_usd": 0.09332520000000001,
+  "_faux": []
+ },
+ "verifie": true
+}

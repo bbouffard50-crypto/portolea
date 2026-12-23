@@ -1,0 +1,84 @@
+{
+ "empreinte": "c1789aca6d9377b5ce5be1fd02629ea48de55f81",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Elliott Key Harbor",
+  "genre": "port ou marina",
+  "pays": "États-Unis",
+  "zones": [
+   "Floride",
+   "Elliott Key"
+  ],
+  "repere": "25.453, -80.196",
+  "texte_publie": "Il faut se renseigner sur les prescriptions locales relatives au mouillage, à la nage et aux herbiers, sans mélanger Marine Stadium Marina avec le bassin. Elliott Key / Boca Chita offrent de petits bassins dépendant du parc : on contrôle la taille admise du bateau, l’état du quai et les conditions pour y passer la nuit.",
+  "guide": [
+   "Approvisionnement, chantier, déplacements et visite : Faire eau et carburant avant les îlots ; pas de chantier au parc. Balades, pique-nique et récif avec accès autorisé."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Oui (Accueil des visiteurs)",
+    "0.75 (Tirant d’eau à l’entrée (m))",
+    "Assujetti à la marée (Chenal)",
+    "Oui, à prendre en compte (Marée)",
+    "33 (Places au total (nombre))",
+    "33 (Places visiteurs (nombre))",
+    "Le long d’un quai (Type de poste)",
+    "À l’arrivée seulement (Réservation)",
+    "60 (Prix pour un voilier de 12 m (nombre ; 0 = gratuit))",
+    "US$ (Devise)",
+    "Par nuit et par bateau (Unité du prix)",
+    "Douches d'eau froide et eau douce  ;  paiement via Recreation.gov (Ce que le prix comprend (eau, électricité, wifi))",
+    "plongée ; randonnée ; pêche ; nature (Activités)",
+    "Délicate, de jour seulement (Approche)",
+    "Généralement de la place (Disponibilité des places)",
+    "Fréquentes : odeurs, sargasses, moustiques (Nuisances)",
+    "Sur place (Douches)",
+    "Absent (Poubelles)",
+    "Absent (Ferry)",
+    "Absent (Supermarché ou épicerie)",
+    "Absent (Restaurant)",
+    "Absent (Bar ou snack)"
+   ]
+  },
+  "voisins": [
+   "Boca Chita Harbor (4.4 M)"
+  ],
+  "meme_ligne": [
+   "Virginia Key",
+   "Marine Stadium Basin",
+   "Marine Stadium Marina",
+   "Black Point Marina",
+   "Boca Chita Harbor"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Sur la côte ouest d'Elliott Key, la plus grande île du parc national de Biscayne, ce petit bassin du parc compte 33 places le long d'un quai, toutes pour les visiteurs, sans réservation. Boca Chita, à 4,4 milles, a aussi un petit bassin du parc. L'entrée ne garde que 0,75 m : l'approche est délicate, elle se fait de jour et en tenant compte de la marée. Vérifiez la taille de bateau admise, l'état du quai et les conditions pour passer la nuit. Ne confondez pas Marine Stadium Marina avec le bassin de Marine Stadium. La nuit coûte 60 US$ par bateau, eau douce et douches froides comprises.",
+   "Respectez les règles locales sur le mouillage, la baignade et les herbiers. Faites l'eau et le carburant avant de venir : il n'y a ni chantier, ni commerce, ni poubelle. À terre, une boucle de 1 mille et la Spite Highway traversent la forêt. On y pique-nique, on pêche et on va au récif. Les moustiques sont fréquents."
+  ],
+  "histoire": [
+   [
+    "Fin XIXe – début XXe siècle",
+    "Elliott Key abritait une communauté de pionniers qui cultivait l'ananas et vivait aussi de l'éponge et des naufrages."
+   ],
+   [
+    "1906",
+    "Un ouragan endommagea fortement les maisons et les plantations d'ananas de l'île."
+   ],
+   [
+    "1968",
+    "Pour gêner la création du monument national, des propriétaires firent raser au bulldozer une large tranchée au centre de l'île, devenue le sentier de la Spite Highway."
+   ]
+  ],
+  "sources": [
+   "https://www.nps.gov/bisc/planyourvisit/elliottkey.htm",
+   "https://en.wikipedia.org/wiki/Elliott_Key",
+   "https://news.nationalgeographic.org/spite-highway-now-a-walk-in-the-woods/"
+  ],
+  "_tours": 2,
+  "_cout_usd": 0.0483966,
+  "_faux": []
+ },
+ "verifie": true
+}

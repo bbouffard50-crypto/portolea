@@ -1,0 +1,76 @@
+{
+ "empreinte": "6781830b591535a193a29ee5e71b99e1bcb5b1b4",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "La Parguera",
+  "genre": "mouillage",
+  "pays": "Porto Rico",
+  "zones": [
+   "Porto Rico"
+  ],
+  "repere": "17.967, -67.067",
+  "texte_publie": "Selon l’endroit, on trouve des marinas, un mouillage en rade ou un point où jeter l’ancre ; autour de Guánica et de La Parguera, il faut se méfier des récifs, des herbiers et des petits fonds ; à Rincón, la houle peut rendre le site inconfortable.",
+  "guide": [
+   "Services et visite : Courses, voitures et pièces surtout dans l’ouest urbain ; kayak au départ de La Parguera avec opérateur local."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Bouées libres à Caracoles et Enrique (2021)  ;  programme DRNA de corps morts  ;  gestionnaire DRNA (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Grand plan d’eau (Capacité)",
+    "2–4 (Profondeur (m, ex. 3–8))",
+    "S (Secteurs abrités du vent)",
+    "Restreint (zone, période) (Statut réglementaire)",
+    "Réserve naturelle DRNA : mouillage contrôlé, zones de bouées et chenaux balisés (Détail du statut (texte court))",
+    "Animé le soir (Calme)",
+    "Fréquenté (Affluence)",
+    "Correcte (Qualité de l’eau)",
+    "Très beaux (Fonds marins)",
+    "Très beau (Paysage)",
+    "Sur place (Restaurant)",
+    "Sur place (Bar ou snack)",
+    "Sur place (Supermarché ou épicerie)"
+   ]
+  },
+  "voisins": [
+   "Club Nautico La Parguera (1.7 M)"
+  ],
+  "meme_ligne": [
+   "Bahía de Guánica",
+   "Bahía de Boquerón",
+   "Puerto Real (Cabo Rojo)",
+   "Puerto de Mayagüez",
+   "Rincón"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "La Parguera est un village de pêcheurs de la commune de Lajas, sur la côte sud-ouest de Porto Rico, entre Guánica et Cabo Rojo. Il donne sur un grand plan d'eau semé de cayes à mangrove comme Cayo Caracoles. Le DRNA gère cette réserve naturelle : mouillage encadré, zones de bouées et chenaux balisés.",
+   "Sur cette côte, on trouve selon l'endroit des marinas, une rade ou un coin où jeter l'ancre. Ici comme vers Guánica, récifs, herbiers et petits fonds obligent à naviguer à vue. On mouille par 2 à 4 m, et des bouées libres existent à Caracoles et à Enrique. À Rincón, la houle peut rendre l'escale inconfortable.",
+   "Le village est fréquenté et animé le soir, avec restaurants, bars et épicerie. Pour les courses, les voitures et les pièces, mieux vaut aller dans les villes de l'ouest. Sur place : kayak avec un opérateur local, fonds très beaux, sortie de nuit sur la baie bioluminescente."
+  ],
+  "histoire": [
+   [
+    "1825",
+    "Villa Parguera est fondée comme village de pêcheurs."
+   ],
+   [
+    "Années 1960",
+    "L'ouverture du Parador Villa Parguera lance le tourisme dans le village."
+   ],
+   [
+    "20 septembre 1979",
+    "La réserve naturelle de La Parguera est créée. Elle protège les cayes, la mangrove de Bahía Montalva et la baie bioluminescente."
+   ]
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/La_Parguera",
+   "https://en.wikipedia.org/wiki/La_Parguera_Nature_Reserve",
+   "https://www.uprm.edu/cimarum/wp-content/uploads/sites/143/2023/03/ENDI-Ambiente-Hoy-La-Parguera-5-de-marzo-2023.pdf"
+  ],
+  "_tours": 5,
+  "_cout_usd": 0.1056966,
+  "_faux": []
+ },
+ "verifie": true
+}

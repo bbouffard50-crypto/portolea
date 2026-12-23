@@ -1,0 +1,82 @@
+{
+ "empreinte": "b5d590cd0c85b362d4dc08931829ec1ecc668f0e",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Bahía de Santiago de Cuba",
+  "genre": "mouillage",
+  "pays": "Cuba",
+  "zones": [
+   "Cuba"
+  ],
+  "repere": "20.013, -75.854",
+  "texte_publie": "La marina et les formalités d’entrée dépendent d’un accord préalable. La plaisance n’est pas admise à Guantánamo.",
+  "guide": [
+   "Eau, carburant, chantier, courses et visite : Eau, carburant et courses à organiser à Santiago ; pas de levage ni de plein planifié à Marea. Excursions à terre seulement si autorisées."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Quai ; Ancre (Type de mouillage)",
+    "Non, négligeable (Marée)",
+    "3–8 (Profondeur (m, ex. 3–8))",
+    "Restreint (zone, période) (Statut réglementaire)",
+    "Accord requis  ;  plaisance limitée à la marina Marlin, Punta Gorda (Détail du statut (texte court))",
+    "Oui (Clearance sur place)",
+    "Marina Marlin, Punta Gorda, à environ 10 km de la ville (Port d’entrée le plus proche)",
+    "Petits bateaux de pêche non éclairés la nuit : éviter l’entrée de nuit (Sûreté : précision)",
+    "Facile de jour (Approche)",
+    "Sur place (Gazole)",
+    "Sur place (Essence)",
+    "Sur place (Plein d’eau au quai)",
+    "Sur place (Douches)",
+    "2 (Tirant d’eau maximal (m))",
+    "20 (Longueur maximale (m))",
+    "Reste à flot (Assèche à basse mer)",
+    "À toute marée (Accès selon la marée)",
+    "Long ou exposé au clapot (Trajet en annexe)",
+    "Ponton ~1 CUC/pied (ancien)  ;  mouillage environ moitié du prix (Détail du prix)",
+    "À proximité (1 à 3 km) (Ferry)"
+   ]
+  },
+  "voisins": [
+   "Marina Marlin (2.1 M)",
+   "Marina Santiago de Cuba (2.5 M)"
+  ],
+  "meme_ligne": [
+   "Marea del Portillo",
+   "Marina Santiago de Cuba",
+   "Bahía de Guantánamo"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Longue de 8,5 km, la baie de Santiago de Cuba s'enfonce dans la côte sud-est de Cuba. Le Morro garde son goulet étroit. Le port et la ville sont au fond de la baie, et la pointe de Punta Gorda fait face aux îlots Cayo Granma et Cayo Ratón.",
+   "Il faut un accord préalable pour la marina comme pour les formalités d'entrée. La plaisance est limitée à la marina Marlin de Punta Gorda, à environ 10 km de la ville, où se fait la clearance. On s'y amarre au quai (2 m de tirant d'eau et 20 m au plus) ou on mouille par 3 à 8 m, sans marée notable. L'approche est facile de jour. De nuit, de petits pêcheurs sans feux rendent l'entrée risquée. Le ponton coûtait environ 1 CUC par pied et le mouillage à peu près moitié moins. L'annexe fait un trajet long et exposé au clapot.",
+   "Gazole, essence, eau au quai et douches sur place. Pour les courses, il faut aller en ville, et un ferry part à 1 à 3 km. On ne descend à terre qu'avec une autorisation. La plaisance n'est pas admise à Guantánamo."
+  ],
+  "histoire": [
+   [
+    "1515",
+    "Diego Velázquez fonde la ville de Santiago de Cuba au bord de la baie."
+   ],
+   [
+    "1638",
+    "Début de la construction du Castillo de San Pedro de la Roca (le Morro) à l'entrée de la baie, inscrit au patrimoine mondial de l'UNESCO en 1997."
+   ],
+   [
+    "juin 1898",
+    "Les Américains sabordent le charbonnier Merrimac dans le goulet pour bloquer la flotte espagnole, mais il coule sans obstruer le passage."
+   ]
+  ],
+  "sources": [
+   "https://es.wikipedia.org/wiki/Bahía_de_Santiago_de_Cuba",
+   "https://www.wikipedia.org/wiki/Castillo_del_Morro",
+   "https://www.ecured.cu/Castillo_de_San_Pedro_de_la_Roca",
+   "https://en.wikipedia.org/wiki/USS_Merrimac_(1894)"
+  ],
+  "_tours": 2,
+  "_cout_usd": 0.0387526,
+  "_faux": []
+ },
+ "verifie": true
+}
