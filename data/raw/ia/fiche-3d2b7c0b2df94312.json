@@ -1,0 +1,60 @@
+{
+ "empreinte": "3eb61ea4bdd975bbb7950a36244cde6b4c216f52",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Little Harbour (Peter Island)",
+  "genre": "mouillage",
+  "pays": "Îles Vierges britanniques",
+  "zones": [
+   "Peter Island"
+  ],
+  "repere": "18.355, -64.603",
+  "texte_publie": "Selon le site et l'exploitant, on trouve des corps-morts pour la nuit ou un quai. À Little Harbour, il faut avoir confirmé l'emplacement du point d'amarrage et obtenu l'autorisation avant de porter une aussière à terre.",
+  "guide": [
+   "Services et visite : Services sur rendez-vous au resort ; faire l’eau/les pleins avant les baies isolées. Pas de voiture ou de chantier présumés."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "5 bouées autorisées (Peter Island Ltd, 2020), pose non confirmée  ;  licence annuelle du resort (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Calme (Calme)",
+    "Baie abritée, cadre paisible le soir  ;  tarpons signalés la nuit (Calme : précision)",
+    "Plan d’eau calme (Houle et roulis)",
+    "Quelques bateaux (Affluence)",
+    "Absent (Location de voitures)"
+   ]
+  },
+  "voisins": [
+   "Great Harbour (Peter Island) (1.0 M)",
+   "Deadman’s Bay (1.9 M)",
+   "Benures Bay (2.0 M)",
+   "The Indians (2.0 M)",
+   "The Bight (Norman Island) (2.5 M)",
+   "The Caves (Norman Island) (2.6 M)",
+   "Privateer Bay (2.8 M)",
+   "Nanny Cay Marina (3.3 M)"
+  ],
+  "meme_ligne": [
+   "Deadman’s Bay",
+   "Great Harbour (Peter Island)",
+   "Salt Island",
+   "RMS Rhone"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Little Harbour est une petite baie de la côte nord de Peter Island. Elle s'ouvre sur le Sir Francis Drake Channel, à 1 mille à l'ouest de Great Harbour. Elle est moins fréquentée que sa voisine : on y trouve en général quelques bateaux, et le plan d'eau reste calme même quand le chenal est agité.",
+   "On peut prendre un corps-mort pour la nuit ou s'amarrer à un quai. Le resort de l'île détient depuis 2020 une licence annuelle pour 5 bouées. Beaucoup d'équipages mouillent sur ancre avec une aussière frappée à terre : il faut d'abord avoir confirmé où se trouve le point d'amarrage et avoir obtenu l'autorisation. Prévoyez le matériel et la manœuvre.",
+   "Le soir, la baie est paisible. On observe souvent des tortues en snorkeling, et de gros tarpons viennent tourner autour des coques la nuit. À terre, les services se prennent sur rendez-vous au resort. Il n'y a ni location de voitures ni chantier : faites l'eau et le plein avant de venir."
+  ],
+  "histoire": [],
+  "sources": [
+   "https://yachtwarriors.com/destinations/british-virgin-islands/islands/little-harbour-peter-island",
+   "https://noonsite.com/place/british-virgin-islands/other-islands/peter-island/view/docking"
+  ],
+  "_tours": 4,
+  "_cout_usd": 0.06904270000000001,
+  "_faux": []
+ },
+ "verifie": true
+}

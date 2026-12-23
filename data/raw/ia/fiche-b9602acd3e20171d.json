@@ -1,0 +1,60 @@
+{
+ "empreinte": "86d47774d463260c6e67038b77596ab4786d6d42",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Grenville Harbour",
+  "genre": "mouillage",
+  "pays": "Grenade",
+  "zones": [
+   "Grenade"
+  ],
+  "repere": "12.113, -61.619",
+  "texte_publie": "Il faut redemander aux autorités si la passe corallienne et le quai sont praticables ; Levera et le littoral oriental ne conviennent pas pour passer la nuit quand la mer est formée. Aucun tarif nocturne n'est établi.",
+  "guide": [
+   "Services, chantier et excursions : Petits commerces, taxi ou véhicule à terre ; plein d’eau, carburant et manutention non présumés. Belmont Estate et nord de l’île par la route."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Ancre ; Quai (Type de mouillage)",
+    "Pas de bouée de mouillage confirmée  ;  balisage d'entrée par bouées et perches (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Une dizaine de bateaux (Capacité)",
+    "sable ; sable vaseux (Nature du fond)",
+    "3,7–15 (Profondeur (m, ex. 3–8))",
+    "NE (Houle venant de)",
+    "Juin–novembre (cyclones)  ;  vents NE forts, déferlement à l'entrée (Saison défavorable)",
+    "Non (Clearance sur place)",
+    "St George's (Grenville signalé, à confirmer) (Port d’entrée le plus proche)"
+   ]
+  },
+  "voisins": [],
+  "meme_ligne": [
+   "Sauteurs Bay",
+   "Levera Beach"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Grenville, chef-lieu de la paroisse de Saint Andrew, occupe une baie de la côte au vent, au milieu de la façade est de Grenade. Un récif ferme la rade ; on y entre par une passe balisée de bouées et de perches, où la mer brise par fort vent de nord-est. Avant de venir, demandez aux autorités si la passe corallienne et le quai sont praticables. Une dizaine de bateaux mouillent dedans par 3,7 à 15 m, sur sable ou sable vaseux. Il n'y a pas de bouée, et aucun tarif de nuit n'est fixé. Plus au nord, Levera et le reste du littoral oriental ne conviennent pas pour la nuit quand la mer est formée. Les formalités se font à St George's.",
+   "En ville, on trouve un marché, plus animé le samedi, des petits commerces et des minibus. Ne comptez pas y trouver eau, carburant ou manutention. En taxi ou en voiture, on rejoint Belmont Estate et le nord de l'île."
+  ],
+  "histoire": [
+   [
+    "1796",
+    "Grenville remplace Marquis comme chef-lieu de la paroisse de Saint Andrew."
+   ],
+   [
+    "XVIIIe siècle",
+    "La ville, que les habitants appellent encore La Baye, son ancien nom français, prend le nom du Premier ministre britannique George Grenville."
+   ]
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Grenville,_Grenada",
+   "https://www.noonsite.com/place/grenada/grenville/view/general-info"
+  ],
+  "_tours": 5,
+  "_cout_usd": 0.0820176,
+  "_faux": []
+ },
+ "verifie": true
+}

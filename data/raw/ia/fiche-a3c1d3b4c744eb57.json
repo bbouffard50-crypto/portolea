@@ -1,0 +1,58 @@
+{
+ "empreinte": "9aa714fd0ab34242eedd65549f212e9422b9d0d1",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Crocus Bay",
+  "genre": "mouillage",
+  "pays": "Anguilla",
+  "zones": [
+   "Anguilla"
+  ],
+  "repere": "18.220, -63.069",
+  "texte_publie": "On mouille ou fait halte sur fond de sable, sous réserve de la zone et du permis.",
+  "guide": [
+   "Eau, carburant, réparations, commerce et sorties : Falaise et snorkeling par mer calme ; aucun service nautique à Little Bay, taxi depuis une plage accessible."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Little Bay : bouées blanches du parc, 55 pieds max, 6 h–19 h, réservables  ;  pas de nuit (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Une dizaine de bateaux (Capacité)",
+    "17 (Longueur maximale (m))",
+    "Quelques bateaux (Affluence)",
+    "marchés et gastronomie ; excursions (Activités)",
+    "Sur place (Restaurant)",
+    "Sur place (Bar ou snack)"
+   ]
+  },
+  "voisins": [
+   "Little Bay (0.5 M)",
+   "Road Bay (1.9 M)",
+   "Shoal Bay East (2.6 M)",
+   "Sandy Island (2.9 M)",
+   "Blowing Point (3.2 M)",
+   "Rendezvous Bay (3.7 M)",
+   "Meads Bay (4.5 M)"
+  ],
+  "meme_ligne": [
+   "Little Bay"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Crocus Bay s'ouvre sur la côte nord-ouest d'Anguilla, non loin de The Valley, la capitale. Sa plage de sable fin est encadrée de falaises calcaires, avec Little Bay à 0,5 mille au nord et Road Bay à 1,9 mille. L'eau y est souvent calme et très claire.",
+   "On mouille ou fait halte sur fond de sable, en respectant la zone et le permis exigés, après les formalités d'entrée à Road Bay. La baie reçoit une dizaine de bateaux, jusqu'à 17 m, et l'affluence reste modeste. Le vent change souvent de direction ici : mieux vaut ancrer à bonne distance de la plage.",
+   "À terre, la plage compte un restaurant et un bar, qui prêtent du matériel de snorkeling. Par mer calme, on nage le long de la falaise parmi les coraux, les poissons et parfois des tortues. Un taxi part de la plage, accessible par la route, pour rejoindre le reste de l'île. La voisine Little Bay n'offre aucun service nautique."
+  ],
+  "histoire": [],
+  "sources": [
+   "https://anguilla-beaches.com/crocus-bay.html",
+   "https://www.islands.com/1796122/remote-anguilla-beach-crocus-bay-award-winning-restaurants-glorious-caribbean-getaway-without-crowds",
+   "https://naturalresources.gov.ai/wp-content/uploads/2022/02/NEW-MPA-Brochure.pdf"
+  ],
+  "_tours": 7,
+  "_cout_usd": 0.1871166,
+  "_faux": []
+ },
+ "verifie": true
+}

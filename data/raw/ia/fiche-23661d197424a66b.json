@@ -1,0 +1,71 @@
+{
+ "empreinte": "336e298e0751fd2c98fda066867ef80f3ae866f3",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Sauteurs Bay",
+  "genre": "mouillage",
+  "pays": "Grenade",
+  "zones": [
+   "Grenade"
+  ],
+  "repere": "12.227, -61.644",
+  "texte_publie": "Derrière le brise-lames, des places sont envisageables suivant la houle et l'accès ; une vérification s'impose, surtout côté nord. Aucun tarif de nuit n'est confirmé.",
+  "guide": [
+   "Services, chantier et excursions : Petits commerces, taxi ou véhicule à terre ; plein d’eau, carburant et manutention non présumés. Belmont Estate et nord de l’île par la route."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Ancre (Type de mouillage)",
+    "sable (Nature du fond)",
+    "5 (Profondeur (m, ex. 3–8))",
+    "1 à 3 bateaux (Capacité)",
+    "Quelques petites bouées locales de pêcheurs  ;  pas de bouée visiteurs connue  ;  gestionnaire et réservation inconnus (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Autorisé (Statut réglementaire)",
+    "Mouillage admis  ;  éviter la nuit (peu d'éclairage, petites bouées de pêcheurs difficiles à voir) (Détail du statut (texte court))",
+    "Court (moins de 200 m) (Trajet en annexe)",
+    "Oui (Débarquement les pieds dans l’eau)",
+    "Animé le soir (Calme)",
+    "Bruit tard les week-ends (Crab Hole, derrière le quai)  ;  peu de lumières la nuit (Calme : précision)",
+    "Sur place (Supermarché ou épicerie)",
+    "Sur place (Restaurant)",
+    "Sur place (Bar ou snack)",
+    "Sur place (Glace)"
+   ]
+  },
+  "voisins": [],
+  "meme_ligne": [
+   "Levera Beach",
+   "Grenville Harbour"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Sauteurs est le bourg de pêche de la paroisse de Saint Patrick, sur la côte nord de Grenade. Derrière le brise-lames, on peut trouver une place selon la houle et la façon d'y accéder. Mieux vaut vérifier avant de s'engager, en particulier côté nord. On mouille 1 à 3 bateaux sur ancre, par 5 m de fond de sable. Aucun tarif de nuit n'est confirmé.",
+   "De petites bouées de pêcheurs parsèment le plan d'eau, et aucun coffre n'est prévu pour les visiteurs. Arrivez de jour : ces bouées se voient mal et la baie est peu éclairée la nuit. En annexe, la plage est à moins de 200 m, et l'on débarque les pieds dans l'eau. Le week-end, le Crab Hole, derrière le quai, fait du bruit tard.",
+   "À terre, on trouve une épicerie ou un supermarché, de la glace, de petits commerces, des restaurants et des bars. Ne comptez ni sur l'eau, ni sur le carburant, ni sur un chantier. En taxi ou en voiture, on rejoint Belmont Estate et le nord de l'île."
+  ],
+  "histoire": [
+   [
+    "1650",
+    "Selon la tradition, une quarantaine de Kalinagos (Caraïbes) cernés par les colons français se jettent de la falaise de Leapers' Hill, ce qui donne son nom au bourg."
+   ],
+   [
+    "1796",
+    "Pendant la révolte de Julien Fédon, des navires britanniques évacuent les soldats et miliciens britanniques bloqués à Sauteurs."
+   ],
+   [
+    "1840",
+    "Construction de l'église catholique Saint-Patrick, toujours debout dans le bourg."
+   ]
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Sauteurs",
+   "https://en.wikipedia.org/wiki/Leapers%27_Hill"
+  ],
+  "_tours": 2,
+  "_cout_usd": 0.0435806,
+  "_faux": []
+ },
+ "verifie": true
+}

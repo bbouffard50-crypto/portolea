@@ -1,0 +1,70 @@
+{
+ "empreinte": "8365aa32f4ab065f83df29b60142f221728c041c",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "True Blue Bay",
+  "genre": "mouillage",
+  "pays": "Grenade",
+  "zones": [
+   "Grenade"
+  ],
+  "repere": "11.997, -61.770",
+  "texte_publie": "Le gestionnaire détermine si l'on dispose d'une place à couple d'un ponton ou d'un emplacement au mouillage, et les tarifs varient sans grille unique.",
+  "guide": [
+   "Services, chantier et excursions : Courses, restauration, voiture et plage ; eau et fuel à demander au quai désigné, aucun portique lourd ici."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "10 bouées dont visiteurs  ;  14 m max  ;  réservation via le resort (accès piscines) (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Une dizaine de bateaux (Capacité)",
+    "5–15 (Profondeur (m, ex. 3–8))",
+    "14 (Longueur maximale (m))",
+    "S (Houle venant de)"
+   ]
+  },
+  "voisins": [
+   "Prickly Bay (0.4 M)",
+   "Prickley Bay Marina (0.7 M)",
+   "Secret Harbour Marina (1.1 M)",
+   "Mount Hartman Bay (1.2 M)",
+   "Morne Rouge Bay (1.4 M)",
+   "Hog Island (1.7 M)",
+   "Grand Anse Bay (1.8 M)",
+   "Clarkes Court Boatyard and Marina (2.0 M)"
+  ],
+  "meme_ligne": [
+   "Grand Anse Bay",
+   "Morne Rouge Bay"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "True Blue Bay est une baie étroite de la côte sud de la Grenade. Elle est bordée à l'ouest par la presqu'île de True Blue, où se trouve le campus de St. George's University. Prickly Bay s'ouvre à 0,4 mille à l'est. Un resort occupe le fond de la baie, avec un ponton flottant et une dizaine de bateaux au plus.",
+   "Le gestionnaire du resort attribue les places : à couple du ponton ou au mouillage. Les tarifs varient et ne suivent pas de grille unique. La baie compte 10 bouées, en partie pour les visiteurs, pour des unités de 14 m au maximum. On les réserve auprès du resort, et la bouée donne accès aux piscines. Les fonds vont de 5 à 15 m. La baie est ouverte au sud : la houle y entre et le bateau roule souvent.",
+   "On fait le plein d'eau et de gasoil au quai désigné, sur demande. Il n'y a pas de portique lourd. À terre, on trouve des courses, des restaurants, dont un bar sur pilotis, une location de voitures et une plage."
+  ],
+  "histoire": [
+   [
+    "1969",
+    "La presqu'île de True Blue a accueilli la Carifta Expo, une exposition régionale caribéenne."
+   ],
+   [
+    "1977",
+    "St. George's University a ouvert son campus sur la presqu'île de True Blue."
+   ]
+  ],
+  "sources": [
+   "https://de.wikivoyage.org/wiki/True_Blue",
+   "https://nowgrenada.com/2024/08/true-blue-roundabout-officially-renamed-caricom-roundabout/",
+   "https://nowgrenada.com/2021/03/sgu-invests-in-expansion-projects-on-true-blue-campus/",
+   "https://www.noonsite.com/place/grenada/true-blue-bay/view/docking",
+   "https://www.harbourmaps.com/en/harbour/true-blue-bay-st-geoges"
+  ],
+  "remarque": "La fiche de description du mouillage n'a pas pu être lue (accès refusé) : les détails sur l'abri et le ponton viennent de l'extrait des résultats de recherche. Les faits historiques sont étayés par une seule source chacun : Wikivoyage et un article de presse local pour 1969, un article de presse local pour 1977. Aucune source n'a été trouvée sur les plantations d'indigo citées par la presse touristique.",
+  "_tours": 7,
+  "_cout_usd": 0.1430128,
+  "_faux": []
+ },
+ "verifie": true
+}

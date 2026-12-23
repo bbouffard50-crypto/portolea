@@ -7,6 +7,9 @@
 - 23/12 Complétion des 75 mouillages Croatie/Occitanie (« Compléter d'abord ») : sources (+91), faits (IA + tarifs officiels Telašćica, Kornati, Lastovo),
   74 textes Opus, traductions EN/DE/ES/PL. 28/75 passent D130 et sont admis ; 47 restent sur dev seulement (prix 34, fond 15, statut 12, source 9).
   test_poids (accueil 22,96 Ko > 22) échoue déjà sur main 02a9c32, hors lot.
+- 23/12 D131 après D138 (sur `deployer-dev`) : les 80 textes étoffés caducs des pages découpées refaits par `rediger_fiches.py --lieux` (Opus rédige, Sonnet vérifie ; 4 refus repassés, 0 restant),
+  le dossier dit les escales de la même ligne (« meme_ligne ») pour que chaque texte ne décrive que la sienne ; une position du texte publié (« 12°02,05′N ») n'est plus un chiffre à garder.
+  370 blocs traduits par langue EN/DE/ES/PL (Haiku ; 1 refus DE « nombres » repassé) ; CSV en insertion seule. À relire : Grand Anse Bay, True Blue Bay, Schottegat, Puerto de San Juan, groupes Porto Rico (Boquerón, Guánica, La Parguera, Mayagüez, Puerto Real) et Miami (tronc commun répété).
 
 Historique complet des lots : `docs/STATUS-historique.md` (chercher par date ou Dxxx, ne pas lire en entier). État au 17/12/2026.
 

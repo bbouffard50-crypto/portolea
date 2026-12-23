@@ -1,0 +1,71 @@
+{
+ "empreinte": "679953a892d43a11943877c3deaa8e64525f63a0",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Fuik Bay",
+  "genre": "mouillage",
+  "pays": "Curaçao",
+  "zones": [
+   "Curaçao"
+  ],
+  "repere": "12.050, -68.817",
+  "texte_publie": "Le régime applicable et la tenue de l'ancrage se contrôlent chacun de leur côté. Pour la mise à terre, le courant et la houle, une vérification préalable s'impose.",
+  "guide": [
+   "Services et visite : Autonomie à Klein Curaçao, pas de quai de plein, levage, magasin ou véhicule."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Ancre (Type de mouillage)",
+    "Fuikdag, fin décembre au 1er janvier  ;  environ 130 bateaux en 2023 (Période chargée)",
+    "Restreint (zone, période) (Statut réglementaire)",
+    "Séjour limité à 3 nuits selon Port Authority (règles datées, à confirmer) (Détail du statut (texte court))",
+    "3–4 (Profondeur (m, ex. 3–8))",
+    "Urbain ou industriel (Paysage)"
+   ]
+  },
+  "voisins": [
+   "Seru Boca Marina (2.0 M)",
+   "Santa Barbara Marina (2.4 M)",
+   "Spanish Water (2.6 M)",
+   "Caracasbaai (3.1 M)",
+   "Kima Kalki Marina (3.1 M)",
+   "Asiento Marina (3.4 M)",
+   "The Village Marina (3.4 M)",
+   "Jan Thiel Bay (4.1 M)"
+  ],
+  "meme_ligne": [
+   "Klein Curaçao"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Fuik Bay (Fuikbaai) est une baie fermée de la côte sud de Curaçao, à l'est de Spanish Water, dans la partie orientale de l'île, peu bâtie. Une partie de ses rives porte la marque de l'industrie. On y trouve 3 à 4 m d'eau.",
+   "C'est l'un des mouillages désignés par la capitainerie de Willemstad. Le séjour y est limité à 3 nuits et il faut un permis d'ancrage, délivré uniquement par le Harbour Master après les formalités d'entrée. Vérifiez le régime en vigueur et la tenue de l'ancre séparément, l'un ne garantissant pas l'autre. Avant de descendre à terre, renseignez-vous aussi sur le courant et la houle.",
+   "La baie n'offre aucun service : prévoyez d'être autonome. Les marinas les plus proches, Seru Boca et Santa Barbara, sont à 2 milles environ. Autour du Nouvel An, la fête nautique Fuikdag remplit la baie (environ 130 bateaux en 2023), avec des contrôles renforcés en mer et des règles qui changent chaque année."
+  ],
+  "histoire": [
+   [
+    "1714",
+    "Fort Collenburg est bâti face à l'entrée de la baie, après l'attaque du corsaire Jacques Cassard. C'était alors la fortification la plus orientale de l'île."
+   ],
+   [
+    "1742",
+    "Les ingénieurs de la Compagnie des Indes occidentales envoient à Amsterdam un plan détaillé de la baie."
+   ],
+   [
+    "vers 1870",
+    "Willem Pieter Maal achète la plantation Fuik. Ses entrepôts et ses quais sur la baie servaient à expédier le bétail et les produits vers Willemstad et les autres îles."
+   ]
+  ],
+  "sources": [
+   "https://www.atlasofmutualheritage.nl/en/id/7297",
+   "https://www.curacaochronicle.com/post/local/vidanova-pension-fund-acquires-part-of-oostpunt",
+   "https://www.noonsite.com/news/curacao-port-authority-update-for-visiting-yachts/"
+  ],
+  "_tours": 10,
+  "_cout_usd": 0.19443280000000002,
+  "_faux": []
+ },
+ "verifie": true
+}

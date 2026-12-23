@@ -1,0 +1,83 @@
+{
+ "empreinte": "16d3476b7517f7132cb3e82d38351d73f65de173",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Marine Stadium Marina",
+  "genre": "port ou marina",
+  "pays": "États-Unis",
+  "zones": [
+   "Floride",
+   "Virginia Key"
+  ],
+  "repere": "25.744, -80.172",
+  "texte_publie": "Il faut se renseigner sur les prescriptions locales relatives au mouillage, à la nage et aux herbiers, sans mélanger Marine Stadium Marina avec le bassin. Elliott Key / Boca Chita offrent de petits bassins dépendant du parc : on contrôle la taille admise du bateau, l’état du quai et les conditions pour y passer la nuit.",
+  "guide": [
+   "Approvisionnement, chantier, déplacements et visite : Faire eau et carburant avant les îlots ; pas de chantier au parc. Balades, pique-nique et récif avec accès autorisé."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Non (club privé, pêche, commerce) (Accueil des visiteurs)",
+    "2.4 (Tirant d’eau à l’entrée (m))",
+    "Écoute 16  ;  travail 83 (Canal VHF)",
+    "250 (Places au total (nombre))",
+    "13 (Longueur maximale (m))",
+    "24 h sur 24 (Gardiennage)",
+    "Souvent complet (Disponibilité des places)",
+    "Sur place (Pompage des eaux noires)",
+    "Sur place (Stockage à sec)",
+    "Sur place (Restaurant)",
+    "Sur place (Shipchandler)",
+    "Sur place (Mécanique)",
+    "Payant (Essence : tarif)",
+    "Payant (Pompage des eaux noires : tarif)"
+   ]
+  },
+  "voisins": [
+   "Marine Stadium Basin (0.2 M)",
+   "Crandon Marina (1.4 M)",
+   "Gate J West (1.9 M)",
+   "Gate B East (1.9 M)",
+   "Gate D East (2.0 M)",
+   "Port of Miami Cruise Terminals (2.1 M)",
+   "Miamarina at Bayside (2.2 M)",
+   "Gate G West (2.2 M)"
+  ],
+  "meme_ligne": [
+   "Virginia Key",
+   "Marine Stadium Basin",
+   "Black Point Marina",
+   "Elliott Key Harbor",
+   "Boca Chita Harbor"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Cette marina de la ville de Miami se trouve sur Virginia Key, au bord du Rickenbacker Causeway, près de l'ancien stade nautique. À ne pas confondre avec Marine Stadium Basin, le plan d'eau voisin. C'est surtout un stockage à sec de 250 places pour des bateaux jusqu'à 13 m. Il est souvent complet et réservé à ses clients (club privé, pêche, commerce) : les visiteurs n'y sont pas reçus. Entrée : 2,4 m d'eau. VHF : veille 16, travail 83. Site gardé 24 h sur 24.",
+   "Sur place : essence et pompage des eaux noires (payants), mécanique, shipchandler et restaurant. Avant de mouiller ou de nager alentour, renseignez-vous sur les règles locales et ménagez les herbiers.",
+   "Plus au sud, Elliott Key et Boca Chita ont de petits bassins gérés par le parc, sans chantier : faites eau et carburant avant d'y aller. Vérifiez la taille de bateau admise, l'état du quai et les conditions pour la nuit. On s'y promène, on pique-nique et on va au récif là où c'est permis."
+  ],
+  "histoire": [
+   [
+    "1963",
+    "Le Miami Marine Stadium, tribune en béton dessinée par Hilario Candela pour les courses de bateaux à moteur, est inauguré sur Virginia Key."
+   ],
+   [
+    "1992",
+    "Le stade est fermé après l'ouragan Andrew, car jugé dangereux."
+   ],
+   [
+    "2018",
+    "Le Miami Marine Stadium est inscrit au Registre national des lieux historiques des États-Unis."
+   ]
+  ],
+  "sources": [
+   "https://www.miami.gov/Parks-Public-Places/Marinas/Marine-Stadium-Marina",
+   "https://www.wikipedia.org/wiki/Miami_Marine_Stadium"
+  ],
+  "_tours": 2,
+  "_cout_usd": 0.0421686,
+  "_faux": []
+ },
+ "verifie": true
+}

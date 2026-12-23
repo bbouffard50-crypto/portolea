@@ -1,0 +1,73 @@
+{
+ "empreinte": "4f039f28f84054e6f4479fc6ab11f8886490b5ae",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Camana Bay",
+  "genre": "port ou marina",
+  "pays": "Îles Caïmans",
+  "zones": [
+   "Grand Cayman"
+  ],
+  "repere": "19.325, -81.363",
+  "texte_publie": "Les places en marina ou à quai s’obtiennent après autorisation ; la traversée de la barrière corallienne et l’irrégularité des fonds sont à prendre en compte.",
+  "guide": [
+   "Services et visite : Demander carburant, eau et manutention adaptés à votre gabarit ; commerces, location et réparateurs surtout sur Grand Cayman."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Oui (Accueil des visiteurs)",
+    "Balisé (Chenal)",
+    "1.7 (Tirant d’eau à l’entrée (m))",
+    "24 h sur 24 (Gardiennage)",
+    "Oui (Accès contrôlé aux pontons)",
+    "À l’arrivée seulement (Réservation)",
+    "Dangers balisés, attention (Approche)",
+    "glisse (Activités)"
+   ]
+  },
+  "voisins": [
+   "Governors Creek (2.0 M)",
+   "Captain Marvin's (2.0 M)",
+   "George Town Harbour (2.1 M)",
+   "Salt Creek (2.4 M)",
+   "Morgans Harbour Marina (3.3 M)",
+   "West Bay Anchorage (3.8 M)",
+   "Spotts Port Terminal (4.0 M)",
+   "Stingray City (4.5 M)"
+  ],
+  "meme_ligne": [
+   "North Sound",
+   "Cayman Islands Yacht Club",
+   "Stingray City"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Camana Bay est un quartier récent de Grand Cayman, entre Seven Mile Beach et le North Sound. Son petit port donne sur la rive ouest du lagon par deux canaux à sens unique : entrée par le canal nord, sortie par le canal sud. Pour y venir, on franchit la barrière corallienne puis on traverse des fonds irréguliers ; le chenal est balisé et l'entrée offre 1,7 m.",
+   "Les places en marina ou à quai demandent une autorisation ; on réserve à l'arrivée. Le quai public, gratuit en journée pour les bateaux privés, va au premier arrivé. Pontons à accès contrôlé, gardés 24 h sur 24. Tout rejet d'eaux usées ou de cale est interdit. Tél. : +1 345 640 4000. Carburant, eau et manutention se demandent selon le gabarit.",
+   "À terre : restaurants, boutiques, cinéma, marché hebdomadaire et tour d'observation de 23 m. Kayak et sports de glisse partent du port. Loueurs et réparateurs sont à chercher dans le reste de Grand Cayman."
+  ],
+  "histoire": [
+   [
+    "1995",
+    "Le projet de ville nouvelle de Camana Bay est lancé sur des terrains situés entre Seven Mile Beach et le North Sound."
+   ],
+   [
+    "2007",
+    "Le premier immeuble de bureaux ouvre, suivi un mois plus tard du cinéma et d'une librairie, qui donnent naissance au centre-ville."
+   ]
+  ],
+  "sources": [
+   "https://camanabay.com/things-to-do-grand-cayman/the-harbour-watersports",
+   "https://www.visitcaymanislands.com/en-gb/things-to-do/popular-attractions/camana-bay",
+   "https://www.camanabay.com/media/ncththul/dock_slip_2026.pdf",
+   "https://www.explorecayman.com/camana-bay/the-history-of-camana-bay",
+   "https://www.noonsite.com/?p=58193"
+  ],
+  "_tours": 10,
+  "_cout_usd": 0.1436809,
+  "_faux": []
+ },
+ "verifie": true
+}

@@ -1,0 +1,63 @@
+{
+ "empreinte": "64026e5c0a7089dfe017d24817044d4f3d285169",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Shoal Bay East",
+  "genre": "mouillage",
+  "pays": "Anguilla",
+  "zones": [
+   "Anguilla"
+  ],
+  "repere": "18.253, -63.038",
+  "texte_publie": "Des corps-morts de jour sont posés près du récif. Sur les côtés ouest et sud, le mouillage à l'ancre suppose un secteur et une météo adaptés, et il faut éviter tout chenal emprunté par les ferries comme les plages balisées pour la baignade.",
+  "guide": [
+   "Eau, carburant, réparations, commerce et sorties : Restaurants, plages et véhicules à terre, pas de portique ou quai carburant confirmé."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "sable (Nature du fond)",
+    "16.7 (Longueur maximale (m))",
+    "Bouées obligatoires (Statut réglementaire)",
+    "Ancrage interdit à Shoal Bay East  ;  bouées du Marine Park, de jour (6h–19h) (Détail du statut (texte court))",
+    "Non (Clearance sur place)",
+    "plongée ; nature (Activités)",
+    "Vigilance habituelle (Sûreté)",
+    "Bateaux rapides signalés près des baigneurs  ;  la police prévient les contrevenants (Sûreté : précision)",
+    "Intéressants (Fonds marins)",
+    "Très beau (Paysage)",
+    "Bouées du Marine Park  ;  jour seulement 6h–19h  ;  permis requis  ;  navires jusqu'à 55 pieds (16,7 m) (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "N ; NE (Houle venant de)",
+    "Côté sous le vent, souvent calme pour la baignade  ;  houle du nord plus forte en hiver (Calme : précision)"
+   ]
+  },
+  "voisins": [
+   "Little Bay (2.4 M)",
+   "Crocus Bay (2.6 M)",
+   "Road Bay (4.5 M)"
+  ],
+  "meme_ligne": [
+   "Rendezvous Bay",
+   "Meads Bay",
+   "Blowing Point",
+   "Sombrero Island"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Shoal Bay East se trouve sur la côte nord d'Anguilla, près de sa pointe nord-est, devant une longue plage de sable blanc. Un récif peu profond borde le plan d'eau, mais la houle de nord et de nord-est y entre, plus forte l'hiver.",
+   "L'ancre y est interdite : on prend de jour (6h–19h) un corps-mort du parc marin posé près du récif, avec un permis, pour les bateaux de 55 pieds (16,7 m) au plus. Fond de sable. Sur les côtes ouest et sud de l'île, mouiller à l'ancre demande un secteur et une météo adaptés, loin des chenaux des ferries et des zones de baignade balisées. Des bateaux rapides passent parfois près des nageurs ; la police avertit les contrevenants.",
+   "À terre : plage, restaurants et location de véhicules, sans carburant ni formalités. Depuis le sable, on nage jusqu'au récif pour voir raies et bancs de poissons."
+  ],
+  "histoire": [],
+  "sources": [
+   "https://naturalresources.gov.ai/wp-content/uploads/2022/02/NEW-MPA-Brochure.pdf",
+   "https://www.snorkeling-report.com/spot/snorkeling-shoal-bay-beach-anguilla/"
+  ],
+  "remarque": "La brochure officielle des parcs marins (gouvernement d'Anguilla) n'a pas pu être lue directement, car le PDF est illisible pour l'outil. L'interdiction d'ancrer à Shoal Bay East et les horaires 6h–19h viennent de l'extrait affiché par la recherche web pour ce document. Ils concordent avec les faits du dossier. La limite de 55 pieds n'est donnée que par le dossier : une autre page qui l'indiquait a refusé l'accès. Aucun fait historique établi n'a été trouvé.",
+  "_tours": 7,
+  "_cout_usd": 0.1579941,
+  "_faux": []
+ },
+ "verifie": true
+}

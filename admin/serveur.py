@@ -163,7 +163,9 @@ def description_auto(d, lieu):
     p = fiche_auto.passages().get(lieu["ext_key"])
     if lieu["type"] == "mouillage" and p:  # D029 : sans description, la fiche affiche à gauche le passage entier
         p = fiche_auto.reecrit(p, fiche_auto.descriptions().get(lieu["ext_key"]))
-        return attributs_mouillage.nettoyer(attributs_mouillage.colonne_amarrage(p))
+        texte = attributs_mouillage.nettoyer(attributs_mouillage.colonne_amarrage(p))
+        if texte:  # D138 : une escale sans phrase propre dans une ligne partagée n'a pas de colonne mouillage ; le résumé, comme un port
+            return texte
     return attributs_mouillage.intro(p, nom) or fiche_auto.resume(nom, fiche_auto.etiquette(lieu), ou, p)
 
 
