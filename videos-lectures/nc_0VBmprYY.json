@@ -1,0 +1,22 @@
+{
+ "id": "nc_0VBmprYY",
+ "lieux": {
+  "pacifique-guides/australie/Fremantle (Success Harbour)": {
+   "contradictions": [],
+   "date": "2026-12-24",
+   "modele": "gemini-3.5-flash-lite",
+   "propositions": [
+    {
+     "champ": "activites",
+     "confiance": "haute",
+     "justification": "La video montre des sessions de peche intensive au phare de North Mole a Fremantle.",
+     "seconde": 28,
+     "url": "https://www.youtube.com/watch?v=nc_0VBmprYY&t=28s",
+     "valeur": "peche"
+    }
+   ],
+   "raison": "La video montre une partie de peche a North Mole Fremantle.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

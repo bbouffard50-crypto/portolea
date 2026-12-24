@@ -1,0 +1,22 @@
+{
+ "id": "-5Q6AEutF1M",
+ "lieux": {
+  "osm/r13328791": {
+   "contradictions": [],
+   "date": "2026-12-24",
+   "modele": "gemini-3.5-flash-lite",
+   "propositions": [
+    {
+     "champ": "paysage",
+     "confiance": "haute",
+     "justification": "La video montre des tons pastel et des paysages caribeen trbs esthetiques.",
+     "seconde": 26,
+     "url": "https://www.youtube.com/watch?v=-5Q6AEutF1M&t=26s",
+     "valeur": "tres_beau"
+    }
+   ],
+   "raison": "La video decrit en detail le Sandyport Beach Resort et la marina village a Nassau.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

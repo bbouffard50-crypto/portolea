@@ -1,0 +1,46 @@
+{
+ "id": "iBMuaoE29Cw",
+ "lieux": {
+  "osm/w198597091": {
+   "contradictions": [],
+   "date": "2026-12-24",
+   "modele": "gemini-3.5-flash-lite",
+   "propositions": [
+    {
+     "champ": "prix_montant",
+     "confiance": "haute",
+     "justification": "Le videaste indique que le sejour coute 357 dollars en 2026.",
+     "seconde": 329,
+     "url": "https://www.youtube.com/watch?v=iBMuaoE29Cw&t=329s",
+     "valeur": "357"
+    },
+    {
+     "champ": "prix_devise",
+     "confiance": "haute",
+     "justification": "Les prix mentionnes sont en dollars americains pour les Bahamas en 2026.",
+     "seconde": 329,
+     "url": "https://www.youtube.com/watch?v=iBMuaoE29Cw&t=329s",
+     "valeur": "USD"
+    },
+    {
+     "champ": "prix_unite",
+     "confiance": "moyenne",
+     "justification": "Le tarif de la chambre et du dock est donne pour la nuit en 2026.",
+     "seconde": 325,
+     "url": "https://www.youtube.com/watch?v=iBMuaoE29Cw&t=325s",
+     "valeur": "nuit"
+    },
+    {
+     "champ": "paysage",
+     "confiance": "haute",
+     "justification": "Les images aeriennes montrent un lagon aux eaux turquoise exceptionnelles.",
+     "seconde": 951,
+     "url": "https://www.youtube.com/watch?v=iBMuaoE29Cw",
+     "valeur": "exceptionnel"
+    }
+   ],
+   "raison": "La video montre l arrivee et le sejour a Hopetown sur Elbow Cay dans les Bahamas.",
+   "verdict": "ce_lieu"
+  }
+ }
+}
