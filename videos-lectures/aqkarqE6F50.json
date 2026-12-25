@@ -1,0 +1,46 @@
+{
+ "id": "aqkarqE6F50",
+ "lieux": {
+  "mediterranee-guides/chypre/Fig Tree Bay": {
+   "contradictions": [],
+   "date": "2026-12-25",
+   "modele": "gemini-3.5-flash-lite",
+   "propositions": [
+    {
+     "champ": "plage",
+     "confiance": "haute",
+     "justification": "La video montre clairement une plage remarquable avec de nombreux parasols et du sable fin.",
+     "seconde": 1,
+     "url": "https://www.youtube.com/watch?v=aqkarqE6F50&t=1s",
+     "valeur": "remarquable"
+    },
+    {
+     "champ": "eau",
+     "confiance": "haute",
+     "justification": "L'eau est claire et transparente sur les vues sous-marines et de surface.",
+     "seconde": 7,
+     "url": "https://www.youtube.com/watch?v=aqkarqE6F50&t=7s",
+     "valeur": "cristalline"
+    },
+    {
+     "champ": "affluence",
+     "confiance": "haute",
+     "justification": "La plage et les environs sont tres frequentes par de nombreux touristes.",
+     "seconde": 5,
+     "url": "https://www.youtube.com/watch?v=aqkarqE6F50&t=5s",
+     "valeur": "frequente"
+    },
+    {
+     "champ": "calme",
+     "confiance": "haute",
+     "justification": "L'endroit montre de l'animation en journee avec des activites et du monde.",
+     "seconde": 10,
+     "url": "https://www.youtube.com/watch?v=aqkarqE6F50&t=10s",
+     "valeur": "anime_jour"
+    }
+   ],
+   "raison": "La video presente Fig Tree Bay Beach a Protaras a Chypre.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

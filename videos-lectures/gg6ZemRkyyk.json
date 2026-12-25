@@ -1,0 +1,46 @@
+{
+ "id": "gg6ZemRkyyk",
+ "lieux": {
+  "mediterranee-guides/chypre/Lara Bay": {
+   "contradictions": [],
+   "date": "2026-12-25",
+   "modele": "gemini-3.5-flash-lite",
+   "propositions": [
+    {
+     "champ": "activites",
+     "confiance": "haute",
+     "justification": "La video montre une reserve de tortues et parle d'observation.",
+     "seconde": 2,
+     "url": "https://www.youtube.com/watch?v=gg6ZemRkyyk&t=2s",
+     "valeur": "observation"
+    },
+    {
+     "champ": "plage",
+     "confiance": "haute",
+     "justification": "La video montre une belle plage naturelle de sable.",
+     "seconde": 5,
+     "url": "https://www.youtube.com/watch?v=gg6ZemRkyyk&t=5s",
+     "valeur": "remarquable"
+    },
+    {
+     "champ": "fonds_marins",
+     "confiance": "moyenne",
+     "justification": "On voit des tortues nager dans une eau claire.",
+     "seconde": 57,
+     "url": "https://www.youtube.com/watch?v=gg6ZemRkyyk&t=57s",
+     "valeur": "exceptionnels"
+    },
+    {
+     "champ": "paysage",
+     "confiance": "haute",
+     "justification": "La video presente un site naturel sauvage et unspoiled.",
+     "seconde": 6,
+     "url": "https://www.youtube.com/watch?v=gg6ZemRkyyk&t=6s",
+     "valeur": "remarquable"
+    }
+   ],
+   "raison": "La video montre clairement Lara Bay et ses tortues.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

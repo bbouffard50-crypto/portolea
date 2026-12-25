@@ -1,0 +1,54 @@
+{
+ "id": "P2aBJWwLsDY",
+ "lieux": {
+  "mediterranee-guides/chypre/Fig Tree Bay": {
+   "contradictions": [],
+   "date": "2026-12-25",
+   "modele": "gemini-3.5-flash-lite",
+   "propositions": [
+    {
+     "champ": "eau",
+     "confiance": "haute",
+     "justification": "La video montre une eau tres claire et cristalline sur la plage.",
+     "seconde": 5,
+     "url": "https://www.youtube.com/watch?v=P2aBJWwLsDY&t=5s",
+     "valeur": "cristalline"
+    },
+    {
+     "champ": "plage",
+     "confiance": "haute",
+     "justification": "La plage est classee parmi les meilleures deurope et tres reputee.",
+     "seconde": 3,
+     "url": "https://www.youtube.com/watch?v=P2aBJWwLsDY&t=3s",
+     "valeur": "remarquable"
+    },
+    {
+     "champ": "activites",
+     "confiance": "haute",
+     "justification": "La video montre des restaurants, des cafes et des activites autour de la baignade.",
+     "seconde": 345,
+     "url": "https://www.youtube.com/watch?v=P2aBJWwLsDY&t=345s",
+     "valeur": "gastronomie; excursion"
+    },
+    {
+     "champ": "svc_restaurant",
+     "confiance": "haute",
+     "justification": "Plusieurs restaurants et cafes sont filmes directement sur place.",
+     "seconde": 345,
+     "url": "https://www.youtube.com/watch?v=P2aBJWwLsDY&t=345s",
+     "valeur": "sur_place"
+    },
+    {
+     "champ": "svc_bar",
+     "confiance": "haute",
+     "justification": "Des kiosques de boissons et de jus de fruits sont presents sur la plage.",
+     "seconde": 336,
+     "url": "https://www.youtube.com/watch?v=P2aBJWwLsDY&t=336s",
+     "valeur": "sur_place"
+    }
+   ],
+   "raison": "La video decrit en detail la plage de Fig Tree Bay a Protaras a Chypre.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

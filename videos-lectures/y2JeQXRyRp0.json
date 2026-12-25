@@ -1,0 +1,22 @@
+{
+ "id": "y2JeQXRyRp0",
+ "lieux": {
+  "mediterranee-guides/chypre/Karpaz Gate Marina": {
+   "contradictions": [],
+   "date": "2026-12-25",
+   "modele": "gemini-3.5-flash-lite",
+   "propositions": [
+    {
+     "champ": "paysage",
+     "confiance": "haute",
+     "justification": "Le plan large montre une marina moderne avec de nombreux yachts dans une eau turquoise.",
+     "seconde": 15,
+     "url": "https://www.youtube.com/watch?v=y2JeQXRyRp0&t=15s",
+     "valeur": "tres_beau"
+    }
+   ],
+   "raison": "La video montre clairement Karpaz Gate Marina et son phare.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

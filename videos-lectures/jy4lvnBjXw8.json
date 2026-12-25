@@ -1,0 +1,22 @@
+{
+ "id": "jy4lvnBjXw8",
+ "lieux": {
+  "mediterranee-guides/chypre/Latchi Harbour": {
+   "contradictions": [],
+   "date": "2026-12-25",
+   "modele": "gemini-3.5-flash-lite",
+   "propositions": [
+    {
+     "champ": "activites",
+     "confiance": "haute",
+     "justification": "La video montre des activites nautiques, des excursions en bateau et des visites du musee local.",
+     "seconde": 204,
+     "url": "https://www.youtube.com/watch?v=jy4lvnBjXw8&t=204s",
+     "valeur": "excursion;plongee;randonnee;visite"
+    }
+   ],
+   "raison": "La video presente en detail le port de Latchi a Chypre.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

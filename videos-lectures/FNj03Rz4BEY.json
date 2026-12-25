@@ -1,0 +1,22 @@
+{
+ "id": "FNj03Rz4BEY",
+ "lieux": {
+  "mediterranee-guides/chypre/Larnaca fishing shelter": {
+   "contradictions": [],
+   "date": "2026-12-25",
+   "modele": "gemini-3.5-flash-lite",
+   "propositions": [
+    {
+     "champ": "gardiennage",
+     "confiance": "haute",
+     "justification": "Le gardien de nuit surveille le quai en permanence.",
+     "seconde": 109,
+     "url": "https://www.youtube.com/watch?v=FNj03Rz4BEY&t=109s",
+     "valeur": "24h"
+    }
+   ],
+   "raison": "La video decrit en detail le voyage vers le port de Larnaca a Chypre.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

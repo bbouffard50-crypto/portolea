@@ -1,0 +1,22 @@
+{
+ "id": "_mxKAkTgOv4",
+ "lieux": {
+  "pacifique-guides/australie/Fremantle (Success Harbour)": {
+   "contradictions": [],
+   "date": "2026-12-25",
+   "modele": "gemini-3.5-flash-lite",
+   "propositions": [
+    {
+     "champ": "paysage",
+     "confiance": "haute",
+     "justification": "La video montre un paysage urbain avec des rues et des batiments en ville.",
+     "seconde": 5,
+     "url": "https://www.youtube.com/watch?v=_mxKAkTgOv4&t=5s",
+     "valeur": "urbain"
+    }
+   ],
+   "raison": "La video montre plusieurs aspects de Fremantle incluant ses marches et son port.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

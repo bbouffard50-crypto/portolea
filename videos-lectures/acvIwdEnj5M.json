@@ -1,0 +1,38 @@
+{
+ "id": "acvIwdEnj5M",
+ "lieux": {
+  "mediterranee-guides/chypre/Nissi Bay": {
+   "contradictions": [],
+   "date": "2026-12-25",
+   "modele": "gemini-3.5-flash-lite",
+   "propositions": [
+    {
+     "champ": "activites",
+     "confiance": "haute",
+     "justification": "On voit des activites nautiques, des restaurants et des bars sur la plage.",
+     "seconde": 298,
+     "url": "https://www.youtube.com/watch?v=acvIwdEnj5M&t=298s",
+     "valeur": "glasse;gastronomie;excursion"
+    },
+    {
+     "champ": "plage",
+     "confiance": "haute",
+     "justification": "La video montre une grande et belle plage de sable fin et clair.",
+     "seconde": 330,
+     "url": "https://www.youtube.com/watch?v=acvIwdEnj5M&t=330s",
+     "valeur": "remarquable"
+    },
+    {
+     "champ": "eau",
+     "confiance": "haute",
+     "justification": "L'eau de mer est decrite et montree comme extremement claire et turquoise.",
+     "seconde": 355,
+     "url": "https://www.youtube.com/watch?v=acvIwdEnj5M&t=355s",
+     "valeur": "cristalline"
+    }
+   ],
+   "raison": "La video decrit en detail Nissi Beach et ses environs a Chypre.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

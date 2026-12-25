@@ -1,0 +1,46 @@
+{
+ "id": "HNdKcpBaBdQ",
+ "lieux": {
+  "mediterranee-guides/chypre/Nissi Bay": {
+   "contradictions": [],
+   "date": "2026-12-25",
+   "modele": "gemini-3.5-flash-lite",
+   "propositions": [
+    {
+     "champ": "plage",
+     "confiance": "haute",
+     "justification": "Le narrateur qualifie la plage de l'une des meilleures de la region avec du beau sable.",
+     "seconde": 1217,
+     "url": "https://www.youtube.com/watch?v=HNdKcpBaBdQ&t=1217s",
+     "valeur": "remarquable"
+    },
+    {
+     "champ": "eau",
+     "confiance": "haute",
+     "justification": "L'eau transparente et turquoise est montree et decrite comme ultra claire.",
+     "seconde": 1956,
+     "url": "https://www.youtube.com/watch?v=HNdKcpBaBdQ",
+     "valeur": "cristalline"
+    },
+    {
+     "champ": "fonds_marins",
+     "confiance": "haute",
+     "justification": "Les images sous-marines montrent des fonds clairs avec des roches et quelques poissons.",
+     "seconde": 2510,
+     "url": "https://www.youtube.com/watch?v=HNdKcpBaBdQ",
+     "valeur": "tres_beaux"
+    },
+    {
+     "champ": "activites",
+     "confiance": "haute",
+     "justification": "Le narrateur mentionne faire de longues marches le long de la cote et explorer.",
+     "seconde": 30,
+     "url": "https://www.youtube.com/watch?v=HNdKcpBaBdQ&t=30s",
+     "valeur": "randonnee"
+    }
+   ],
+   "raison": "La video decrit clairement la plage de Nissi Bay et Nissi Island a Chypre.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

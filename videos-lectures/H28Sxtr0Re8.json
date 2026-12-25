@@ -1,0 +1,22 @@
+{
+ "id": "H28Sxtr0Re8",
+ "lieux": {
+  "mediterranee-guides/chypre/Larnaca Marina": {
+   "contradictions": [],
+   "date": "2026-12-25",
+   "modele": "gemini-3.5-flash-lite",
+   "propositions": [
+    {
+     "champ": "paysage",
+     "confiance": "moyenne",
+     "justification": "La video montre des immeubles urbains proches de la plage et de la marina.",
+     "seconde": 40,
+     "url": "https://www.youtube.com/watch?v=H28Sxtr0Re8&t=40s",
+     "valeur": "urbain"
+    }
+   ],
+   "raison": "La video montre clairement les environs de la marina de Larnaca et sa plage.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

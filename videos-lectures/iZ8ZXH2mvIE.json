@@ -1,0 +1,22 @@
+{
+ "id": "iZ8ZXH2mvIE",
+ "lieux": {
+  "mediterranee-guides/chypre/Limassol Old Port": {
+   "contradictions": [],
+   "date": "2026-12-25",
+   "modele": "gemini-3.5-flash-lite",
+   "propositions": [
+    {
+     "champ": "paysage",
+     "confiance": "moyenne",
+     "justification": "Le paysage portuaire avec les bateaux est agreable.",
+     "seconde": 44,
+     "url": "https://www.youtube.com/watch?v=iZ8ZXH2mvIE&t=44s",
+     "valeur": "agreable"
+    }
+   ],
+   "raison": "La video montre le port de Limassol.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

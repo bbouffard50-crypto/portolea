@@ -1,0 +1,22 @@
+{
+ "id": "k2UU3HhRQPE",
+ "lieux": {
+  "mediterranee-guides/chypre/Larnaca Marina": {
+   "contradictions": [],
+   "date": "2026-12-25",
+   "modele": "gemini-3.5-flash-lite",
+   "propositions": [
+    {
+     "champ": "paysage",
+     "confiance": "moyenne",
+     "justification": "On voit des immeubles et des hôtels le long de la marina.",
+     "seconde": 50,
+     "url": "https://www.youtube.com/watch?v=k2UU3HhRQPE&t=50s",
+     "valeur": "urbain"
+    }
+   ],
+   "raison": "La video montre clairement la marina de Larnaca et la promenade de Finikoudes.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

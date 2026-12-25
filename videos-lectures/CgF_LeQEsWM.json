@@ -1,0 +1,38 @@
+{
+ "id": "CgF_LeQEsWM",
+ "lieux": {
+  "mediterranee-guides/chypre/Konnos Bay": {
+   "contradictions": [],
+   "date": "2026-12-25",
+   "modele": "gemini-3.5-flash-lite",
+   "propositions": [
+    {
+     "champ": "eau",
+     "confiance": "haute",
+     "justification": "L'eau transparente et turquoise est clairement visible depuis les hauteurs.",
+     "seconde": 8,
+     "url": "https://www.youtube.com/watch?v=CgF_LeQEsWM&t=8s",
+     "valeur": "cristalline"
+    },
+    {
+     "champ": "plage",
+     "confiance": "haute",
+     "justification": "La vidéo montre une belle plage aménagée avec de nombreux transats et parasols.",
+     "seconde": 202,
+     "url": "https://www.youtube.com/watch?v=CgF_LeQEsWM&t=202s",
+     "valeur": "belle"
+    },
+    {
+     "champ": "activites",
+     "confiance": "haute",
+     "justification": "Des panneaux indiquent des activités nautiques et des excursions en bateau.",
+     "seconde": 119,
+     "url": "https://www.youtube.com/watch?v=CgF_LeQEsWM&t=119s",
+     "valeur": "excursion;plongee"
+    }
+   ],
+   "raison": "La vidéo montre Konnos Bay à Chypre.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

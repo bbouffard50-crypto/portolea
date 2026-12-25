@@ -1,0 +1,22 @@
+{
+ "id": "7DhDu_cH6N0",
+ "lieux": {
+  "mediterranee-guides/chypre/Limassol Old Port": {
+   "contradictions": [],
+   "date": "2026-12-25",
+   "modele": "gemini-3.5-flash-lite",
+   "propositions": [
+    {
+     "champ": "paysage",
+     "confiance": "moyenne",
+     "justification": "Les images montrent un cadre urbain ancien et un vieux port pittoresque tres apprecie.",
+     "seconde": 55,
+     "url": "https://www.youtube.com/watch?v=7DhDu_cH6N0&t=55s",
+     "valeur": "tres_beau"
+    }
+   ],
+   "raison": "La video montre le vieux port et la vieille ville de Limassol a Chypre.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

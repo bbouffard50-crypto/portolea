@@ -1,0 +1,22 @@
+{
+ "id": "9el3L43diFM",
+ "lieux": {
+  "mediterranee-guides/chypre/Latchi Harbour": {
+   "contradictions": [],
+   "date": "2026-12-25",
+   "modele": "gemini-3.5-flash-lite",
+   "propositions": [
+    {
+     "champ": "activites",
+     "confiance": "haute",
+     "justification": "La video montre des sentiers de randonnee, des excursions en bateau et des restaurants.",
+     "seconde": 114,
+     "url": "https://www.youtube.com/watch?v=9el3L43diFM&t=114s",
+     "valeur": "randonnee; observation; visite; gastronomie; excursion"
+    }
+   ],
+   "raison": "La video decrit en detail Latchi Harbour et ses environs à Chypre.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

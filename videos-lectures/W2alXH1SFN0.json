@@ -1,0 +1,38 @@
+{
+ "id": "W2alXH1SFN0",
+ "lieux": {
+  "mediterranee-guides/chypre/Lara Bay": {
+   "contradictions": [],
+   "date": "2026-12-25",
+   "modele": "gemini-3.5-flash-lite",
+   "propositions": [
+    {
+     "champ": "paysage",
+     "confiance": "moyenne",
+     "justification": "La vue panoramique montre un site naturel protege spectaculaire.",
+     "seconde": 10,
+     "url": "https://www.youtube.com/watch?v=W2alXH1SFN0&t=10s",
+     "valeur": "exceptionnel"
+    },
+    {
+     "champ": "plage",
+     "confiance": "haute",
+     "justification": "Le texte indique qu'il s'agit d'une plage sauvage protegee pour les tortues.",
+     "seconde": 5,
+     "url": "https://www.youtube.com/watch?v=W2alXH1SFN0&t=5s",
+     "valeur": "remarquable"
+    },
+    {
+     "champ": "activites",
+     "confiance": "haute",
+     "justification": "Le site est presente comme une zone de nidification de tortues et un sentier est visible.",
+     "seconde": 6,
+     "url": "https://www.youtube.com/watch?v=W2alXH1SFN0&t=6s",
+     "valeur": "observation;randonnee"
+    }
+   ],
+   "raison": "La video montre clairement Lara Beach a Chypre avec des vues sur la plage et la peninsule d'Akamas.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

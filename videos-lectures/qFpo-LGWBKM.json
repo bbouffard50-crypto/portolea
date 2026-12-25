@@ -1,0 +1,30 @@
+{
+ "id": "qFpo-LGWBKM",
+ "lieux": {
+  "mediterranee-guides/chypre/Governor's Beach": {
+   "contradictions": [],
+   "date": "2026-12-25",
+   "modele": "gemini-3.5-flash-lite",
+   "propositions": [
+    {
+     "champ": "eau",
+     "confiance": "haute",
+     "justification": "Le texte et les images montrent des eaux mediterraneennes cristallines.",
+     "seconde": 5,
+     "url": "https://www.youtube.com/watch?v=qFpo-LGWBKM&t=5s",
+     "valeur": "cristalline"
+    },
+    {
+     "champ": "paysage",
+     "confiance": "haute",
+     "justification": "Les falaises blanches de calcaire sont visibles tout au long de la video.",
+     "seconde": 3,
+     "url": "https://www.youtube.com/watch?v=qFpo-LGWBKM&t=3s",
+     "valeur": "remarquable"
+    }
+   ],
+   "raison": "La video decrit Governor's Beach a Chypre avec ses falaises calcaires et ses eaux cristallines.",
+   "verdict": "ce_lieu"
+  }
+ }
+}
