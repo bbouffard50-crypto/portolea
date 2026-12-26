@@ -1,0 +1,30 @@
+{
+ "id": "AUsUCuCNHb8",
+ "lieux": {
+  "mediterranee-guides/chypre/Paphos Harbour": {
+   "contradictions": [],
+   "date": "2026-12-26",
+   "modele": "gemini-3.5-flash-lite",
+   "propositions": [
+    {
+     "champ": "activites",
+     "confiance": "haute",
+     "justification": "La video mentionne un festival culturel et des restaurants le long du quai.",
+     "seconde": 1445,
+     "url": "https://www.youtube.com/watch?v=AUsUCuCNHb8",
+     "valeur": "culture et patrimoine; gastronomie"
+    },
+    {
+     "champ": "svc_pharmacie",
+     "confiance": "haute",
+     "justification": "Une enseigne de pharmacie est visible sur le front de mer.",
+     "seconde": 122,
+     "url": "https://www.youtube.com/watch?v=AUsUCuCNHb8&t=122s",
+     "valeur": "sur_place"
+    }
+   ],
+   "raison": "La video montre en detail le front de mer et le port de Paphos.",
+   "verdict": "ce_lieu"
+  }
+ }
+}
