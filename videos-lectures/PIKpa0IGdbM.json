@@ -3,11 +3,36 @@
  "lieux": {
   "mediterranee-guides/osm-hr/Marina Vrsar": {
    "contradictions": [],
-   "date": "2026-12-20",
-   "modele": "haiku",
-   "propositions": [],
-   "raison": "Vidéo non lue : aucune navigation ni lecture effectuée dans cette session.",
-   "verdict": "illisible"
+   "date": "2026-12-27",
+   "modele": "gemini-3.5-flash-lite",
+   "propositions": [
+    {
+     "champ": "activites",
+     "confiance": "haute",
+     "justification": "La video mentionne les activites de randonnee, observation, culture, gastronomie et excursions.",
+     "seconde": 482,
+     "url": "https://www.youtube.com/watch?v=PIKpa0IGdbM&t=482s",
+     "valeur": "randonnee; observation; visite; gastronomie; excursion"
+    },
+    {
+     "champ": "paysage",
+     "confiance": "haute",
+     "justification": "Le narrateur decrit la beaute naturelle et le paysage exceptionnel de la region.",
+     "seconde": 27,
+     "url": "https://www.youtube.com/watch?v=PIKpa0IGdbM&t=27s",
+     "valeur": "exceptionnel"
+    },
+    {
+     "champ": "calme",
+     "confiance": "haute",
+     "justification": "La zone du port et du centre est decrite comme animee en journee par les activites.",
+     "seconde": 147,
+     "url": "https://www.youtube.com/watch?v=PIKpa0IGdbM&t=147s",
+     "valeur": "anime_jour"
+    }
+   ],
+   "raison": "La video decrit en detail la ville de Vrsar et son port en Croatie.",
+   "verdict": "ce_lieu"
   }
  }
 }
