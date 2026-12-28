@@ -3,11 +3,11 @@
  "lieux": {
   "mediterranee-guides/albanie/Grama Bay": {
    "contradictions": [],
-   "date": "2026-12-21",
-   "modele": "haiku",
+   "date": "2026-12-28",
+   "modele": "gemini-3.5-flash-lite",
    "propositions": [],
-   "raison": "Vidéo non lue : aucune étape du script Chrome n'a été exécutée.",
-   "verdict": "illisible"
+   "raison": "La video montre clairement la baie de Grama en Albanie sous differents angles avec sa plage et ses falaises.",
+   "verdict": "ce_lieu"
   }
  }
 }
