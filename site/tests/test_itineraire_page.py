@@ -446,16 +446,18 @@ class Page(unittest.TestCase):
     @unittest.skipUnless(shutil.which("node"), "node absent")
     def test_un_autre_bassin_efface_les_envies(self):
         # Fondateur, 29/12/2026 : départ du Marin, envie « Grenadines », puis départ de Bretagne : l'envie restait. Chaque bassin
-        # est un graphe à part (D116), une envie sans escale dans le bassin du départ est retirée, et dite.
+        # est un graphe à part (D116), une envie sans escale dans le bassin du départ est retirée, et dite ; un port de retour
+        # d'un autre bassin aussi (fondateur, 29/12).
         self.assertIn("if (e.target.name === 'depart' || e.target === form) epurerVisites();", SCRIPT)
         code = ("var D = {lieux: [{k: 'marin', z: 'MQ/region:Sud'}, {k: 'bequia', z: 'VC/archipel:Grenadines/ile:Bequia'},\n"
                 "  {k: 'trinite', z: 'FR/region:Bretagne', bs: 'atlantique'}, {k: 'brest', z: 'FR/region:Bretagne', bs: 'atlantique'}]};\n"
-                "var escales = {}, noms = {'VC/archipel:Grenadines': 'les Grenadines', 'FR/region:Bretagne': 'la Bretagne', bequia: 'Bequia'};\n"
-                "var form = {depart: {value: ''}}, visites = [], dits = [], dessins = 0;\n"
+                "var escales = {}, noms = {'VC/archipel:Grenadines': 'les Grenadines', 'FR/region:Bretagne': 'la Bretagne', bequia: 'Bequia', marin: 'Le Marin'};\n"
+                "var form = {depart: {value: ''}, retour: {value: ''}}, visites = [], dits = [], dessins = 0, heures = 0;\n"
                 "function lieu(k) { return D.lieux.filter(function (l) { return l.k === k; })[0]; }\n"
                 "function trouver(v) { return lieu(v) ? v : null; }\n"
                 "function dessinerVisites() { dessins++; }\n"
                 "function dire(t) { dits.push(t); }\n"
+                "function heureParDefaut() { heures++; }\n"
                 "function T(t, v) { return t.replace(/\\{(\\w+)\\}/g, function (m, c) { return v[c]; }); }\n"
                 "function enumere(l) { return l.join(' et '); }\n"
                 + fonction(SCRIPT, "epurerVisites") + "\nvar r = [];\n"
@@ -464,13 +466,17 @@ class Page(unittest.TestCase):
                 "visites = ['FR/region:Bretagne', 'VC/archipel:Grenadines']; form.depart.value = 'brest'; epurerVisites(); r.push(visites.slice());\n"
                 "form.depart.value = 'ailleurs'; epurerVisites(); r.push(visites.slice());\n"
                 "visites = ['FR']; form.depart.value = 'trinite'; epurerVisites(); r.push(visites.slice());\n"
+                "visites = []; form.retour.value = 'marin'; form.depart.value = 'brest'; epurerVisites(); r.push(form.retour.value, heures, dits[dits.length - 1]);\n"
+                "form.retour.value = 'trinite'; epurerVisites(); r.push(form.retour.value, heures);\n"
                 "console.log(JSON.stringify(r));")
         r = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
         self.assertEqual(r, [["VC/archipel:Grenadines", "bequia"], 0,                        # même bassin : rien ne bouge, pas de redessin
                              [], 1, ["Hors de portée : les Grenadines et Bequia."],           # Bretagne : la zone et l'escale des Antilles retirées, dites
                              ["FR/region:Bretagne"],                                         # seule l'envie hors bassin part
                              ["FR/region:Bretagne"],                                         # départ inconnu : on ne touche à rien
-                             ["FR"]])                                                        # « FR » (deux bassins) a des escales atlantiques : gardé
+                             ["FR"],                                                         # « FR » (deux bassins) a des escales atlantiques : gardé
+                             "", 1, "Hors de portée : Le Marin.",                              # retour antillais depuis Brest : effacé, heures recalées, dit
+                             "trinite", 1])                                                  # retour du même bassin : gardé
 
     @unittest.skipUnless(shutil.which("node"), "node absent")
     def test_syntaxe_des_scripts(self):

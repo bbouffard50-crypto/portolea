@@ -515,14 +515,15 @@
     dessinerVisites();
   }
   /* Un départ dans un autre bassin (D116 : chaque bassin est un graphe à part) : les envies sans escale dans celui du nouveau
-     départ ne mènent nulle part, on les retire et on le dit. */
+     départ, et un port de retour qui n'y est pas, ne mènent nulle part : on les retire et on le dit. */
   function epurerVisites() {
     var cle = D && form.depart.value.trim() ? trouver(form.depart.value, escales, true) : null;
-    if (!cle || !visites.length) return;
+    if (!cle) return;
     var b = lieu(cle).bs || null, retirees = visites.filter(function (v) {
       var l = lieu(v);
       return l ? (l.bs || null) !== b : !D.lieux.some(function (q) { return (q.bs || null) === b && (q.z === v || (q.z || '').indexOf(v + '/') === 0); });
-    });
+    }), ret = form.retour.value.trim() ? trouver(form.retour.value, escales, true) : null;
+    if (ret && (lieu(ret).bs || null) !== b) { form.retour.value = ''; heureParDefaut(); retirees.push(ret); }
     if (!retirees.length) return;
     visites = visites.filter(function (v) { return retirees.indexOf(v) < 0; });
     dessinerVisites();

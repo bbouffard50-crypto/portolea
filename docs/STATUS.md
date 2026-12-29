@@ -69,7 +69,7 @@ Historique complet des lots : `docs/STATUS-historique.md` (chercher par date ou 
 - Après lancement : app mobile.
 
 ## Notes de lot récentes
-- 29/12 Itinéraire, envies et bassin : un nouveau port de départ dans un autre bassin retire les envies qui n'y ont aucune escale
+- 29/12 Itinéraire, envies et bassin : un nouveau port de départ dans un autre bassin retire les envies qui n'y ont aucune escale et un port de retour qui n'y est pas
   (les bassins sont des graphes séparés, D116) et le dit (« Hors de portée : … »). `site/assets/itineraire-page.js` (`epurerVisites`), test node dans `test_itineraire_page.py`.
 - 23/12 Recette de aa387f8 (B6 corrigé, D119, D125, photos, D131 lot 2) : ROUGE, `docs/recettes/2026-12-23-aa387f8.md`. B6 et parcours membres verts sur la vraie base ; 265 liens morts EN/DE/ES/PL (zones D131 lot 2 et pages D125 Méditerranée non traduites, budget `_redirects` dépassé), 5 tests rouges (couvertures d'itinéraire, lien CC0, crédits « Wikipedia » pris pour des sources, registre des collectes), Lighthouse itinéraire prod 85. Non promu.
 - 22/12 Recette de 51d8eb1 (B6, D119, D125 lot 1) : ROUGE, `docs/recettes/2026-12-22-51d8eb1.md`. Bloquant : B6 ne supprime pas le fichier photo du bucket (en-tête JSON sur le DELETE Storage, `avis.js:484`) ; `test_poids` rouge sur 51d8eb1 mais vert depuis D135 (budget site.js 14 Ko). Parcours membres tous verts sur copie locale reliée à la base, admin 80 OK au rejeu, Lighthouse non rejoué (Mac saturé). Non promu. Reste à effacer : signalement 7.
