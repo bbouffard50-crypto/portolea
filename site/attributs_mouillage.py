@@ -623,7 +623,12 @@ def intro(passage, nom="", longueur=240):
     Quand la ligne décrit plusieurs baies (« Crocus : … Little Bay : … »), l'intro part de celle de la fiche.
     """
     cellule = nettoyer(colonne_amarrage(passage))
-    m = re.search(rf"(?:^|[.;]\s){re.escape(nom)}\s?:", cellule, re.I) if nom else None
+    court = re.sub(r" (?:Bay|Harbou?r|Cove|Bight|Lagoon|Anse|Baie)$", "", nom)  # « Morne Rouge Bay » : le guide dit « Morne Rouge »
+    m = None
+    for c in dict.fromkeys((nom, court)) if nom else ():  # « Crocus : … », sinon une phrase qui s'ouvre sur le nom (texte réécrit, 23/12)
+        m = re.search(rf"(?:^|[.;]\s){re.escape(c)}\s?:", cellule, re.I) or re.search(rf"(?:^|[.;!?]\s){re.escape(c)}\b", cellule)
+        if m:
+            break
     if m:
         cellule = cellule[m.start():].lstrip(".; ")
     texte = ""

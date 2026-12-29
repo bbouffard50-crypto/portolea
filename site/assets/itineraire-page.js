@@ -1767,25 +1767,77 @@
      couleur de sa profondeur (sous les terres du fond de carte), les pentes leur ombre ; en mode cinéma, le terrain se lève
      (tuiles « terre », fond ramené à 0 m pour que le bateau reste à flot) et le ciel paraît à l'horizon. */
   /* Relief de toute la zone : deux archives PMTiles servies par un protocole « relief:// », à part du « pmtiles:// » du fond. */
-  var BORNES_RELIEF = null, reliefProtocole = false;
+  var BORNES_RELIEF = null, reliefProtocole = false, reliefArchives = null, reliefBassins = null;
+  /* MapLibre 5.24 : Terrain.getTerrainData remplace la texture d'altitude d'une tuile recousue (une voisine arrivée) sans rendre
+     l'ancienne, ≈ 70 textures et 18 Mo de mémoire graphique perdus par voyage (jury du 03/12 ; sur téléphone, une perte du
+     contexte au bout de quelques voyages). Elle retourne d'abord à la réserve du peintre. Une fois ; API internes vérifiées. */
+  function sansFuite() {
+    var T = carte.terrain && Object.getPrototypeOf(carte.terrain), g = T && T.getTerrainData;
+    if (typeof g !== 'function' || g.portolea) return;
+    T.getTerrainData = function (id) {
+      var t = this.tileManager && typeof this.tileManager.getSourceTile === 'function' && this.tileManager.getSourceTile(id, true);
+      if (t && t.dem && t.demTexture && t.needsTerrainPrepare && this.painter && typeof this.painter.saveTileTexture === 'function') {
+        this.painter.saveTileTexture(t.demTexture); t.demTexture = null;
+      }
+      return g.apply(this, arguments);
+    };
+    T.getTerrainData.portolea = true;
+  }
+  // Le contexte de la carte est-il en WebGL2 ? window.WebGL2RenderingContext existe aussi dans un navigateur qui le refuse : la
+  // couche color-relief échouait alors à chaque image (carte blanche, tracé absent). Le canevas rend son contexte, ou null.
+  function webgl2() { return !!carte.getCanvas().getContext('webgl2'); }
   function relief() {
-    var base = racine.getAttribute('data-relief');
-    if (!base || !window.WebGL2RenderingContext) return false;   // la couche color-relief de MapLibre demande WebGL2
+    var base = racine.getAttribute('data-relief'), bassin = bassin3d();
+    if (!base || !webgl2()) return false;   // la couche color-relief de MapLibre demande WebGL2
     if (carte.getSource('relief-mer')) return true;
     if (!reliefProtocole) {
       reliefProtocole = true;
-      var archives = new pmtiles.Protocol(), zero = fetch(base + 'relief-zero.webp').then(function (r) { return r.arrayBuffer(); });
-      ['mer', 'terre'].forEach(function (j) { archives.add(new pmtiles.PMTiles(location.origin + base + 'relief-' + j + '.pmtiles')); });
+      reliefArchives = new pmtiles.Protocol(); reliefBassins = {};
+      var archives = reliefArchives, zero = fetch(base + 'relief-zero.webp').then(function (r) { return r.arrayBuffer(); }), index = {};
+      // Un jeu plus lourd qu'un fichier en ligne (25 Mio au plus) est en parties : la première archive liste les suivantes avec le
+      // numéro PMTiles de leur première tuile (etl/relief.py) ; chaque tuile est demandée à la sienne.
+      var partie = function (u) {
+        var m = /^pmtiles:\/\/(.+\/)(relief-[a-z-]+)\.pmtiles\/(\d+)\/(\d+)\/(\d+)$/.exec(u);
+        if (!m) return Promise.resolve(u);
+        index[m[2]] = index[m[2]] || archives.get(m[1] + m[2] + '.pmtiles').getMetadata().then(function (d) { return d.parties || []; }, function () { return []; });
+        return index[m[2]].then(function (l) {
+          var id = pmtiles.zxyToTileId(+m[3], +m[4], +m[5]), nom = m[2] + '.pmtiles', i;
+          for (i = 0; i < l.length && id >= l[i][0]; i++) nom = l[i][1];
+          return 'pmtiles://' + m[1] + nom + '/' + m[3] + '/' + m[4] + '/' + m[5];
+        });
+      };
+      // Une même tuile sert l'ombrage et le terrain (deux sources, une archive) : elle partait deux fois. Gardée (les 128 dernières),
+      // copiée à chaque envoi (MapLibre transfère le tampon au fil de calcul) ; sans signal d'abandon, elle reste utile à l'autre.
+      var recues = new Map();
+      var tuileRecue = function (v, r) {
+        var p = recues.get(v);
+        if (p) recues.delete(v);
+        else p = archives.tile(Object.assign({}, r, { url: v }), new AbortController()).catch(function (e) { recues.delete(v); throw e; });
+        recues.set(v, p);
+        if (recues.size > 128) recues.delete(recues.keys().next().value);
+        return p.then(function (x) { return x && x.data && x.data.byteLength ? Object.assign({}, x, { data: x.data.slice(0) }) : x; });
+      };
       maplibregl.addProtocol('relief', function (r, abort) {
-        return archives.tile(Object.assign({}, r, { url: r.url.replace('relief://', 'pmtiles://') }), abort).then(function (x) {
-          // le TileJSON rendu par la bibliothèque pointe vers « pmtiles:// » (le fond) : sans réécriture, ces tuiles ne viennent jamais
-          if (r.type === 'json') { x.data.tiles = x.data.tiles.map(function (t) { return t.replace('pmtiles://', 'relief://'); }); return x; }
-          return x && x.data && x.data.byteLength ? x : zero.then(function (d) { return { data: d.slice(0) }; });   // hors des escales : 0 m
+        var u = r.url.replace('relief://', 'pmtiles://');
+        // le TileJSON rendu par la bibliothèque pointe vers « pmtiles:// » (le fond) : sans réécriture, ces tuiles ne viennent jamais
+        if (r.type === 'json') return archives.tile(Object.assign({}, r, { url: u }), abort).then(function (x) {
+          x.data.tiles = x.data.tiles.map(function (t) { return t.replace('pmtiles://', 'relief://'); }); return x; });
+        return partie(u).then(function (v) { return tuileRecue(v, r); }).then(function (x) {
+          if (x && x.data && x.data.byteLength) return x;
+          // le zoom 11 n'entoure que les escales : absente, la tuile laisse MapLibre reprendre sa mère du zoom 10 (une 404 se tait)
+          if (/\/11\/\d+\/\d+$/.test(u)) throw Object.assign(new Error('relief absent'), { status: 404 });
+          return zero.then(function (d) { return { data: d.slice(0) }; });   // hors des escales : 0 m
         });
       });
     }
-    var dem = function (jeu, max) { return { type: 'raster-dem', url: 'relief://' + location.origin + base + 'relief-' + jeu + '.pmtiles', encoding: 'terrarium', tileSize: 256, maxzoom: max }; };
-    carte.addSource('relief-mer', dem('mer', 8)); carte.addSource('relief-ombre', dem('terre', 10)); carte.addSource('relief-terre', dem('terre', 10));
+    if (!reliefBassins[bassin]) {   // les archives du bassin (D116 : un jeu par bassin), enregistrées une fois
+      reliefBassins[bassin] = true;
+      ['mer', 'terre'].forEach(function (j) { reliefArchives.add(new pmtiles.PMTiles(location.origin + base + 'relief-' + j + '-' + bassin + '.pmtiles')); });
+    }
+    var dem = function (jeu, max) { return { type: 'raster-dem', url: 'relief://' + location.origin + base + 'relief-' + jeu + '-' + bassin + '.pmtiles', encoding: 'terrarium', tileSize: 256, maxzoom: max }; };
+    // l'ombrage prépare une image par tuile : au zoom 11, ≈ 30 Mo de mémoire graphique de plus, de trop sur un téléphone
+    var tactile = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    carte.addSource('relief-mer', dem('mer', 8)); carte.addSource('relief-ombre', dem('terre', tactile ? 10 : 11)); carte.addSource('relief-terre', dem('terre', 11));
     var ids = carte.getStyle().layers.map(function (l) { return l.id; }), sombre = getComputedStyle(racine).colorScheme === 'dark';
     var terre = ids.filter(function (id) { return id === 'earth'; })[0], eau = ids.filter(function (id) { return /^water/.test(id); })[0];
     // la parade bascule l'opacité (plus bas) : sans transition, sinon le relief garderait en texture une image intermédiaire
@@ -1793,6 +1845,16 @@
       'color-relief-color': ['interpolate', ['linear'], ['elevation'],
       -5000, sombre ? '#041a33' : '#0a3d73', -2000, sombre ? '#07294d' : '#11589a', -600, sombre ? '#0b3d63' : '#1f7cb8', -150, sombre ? '#0f5577' : '#36a3cc',
       -30, sombre ? '#167083' : '#5cc6d6', -6, sombre ? '#1b7f8b' : '#8adbd8', 0, sombre ? '#22909a' : '#a8e7e0'] } }, terre);
+    // La végétation d'après l'altitude (lot 3 : les îles étaient couleur sable) : plage et mangrove sous 6 m (le sable du fond
+    // reste), verts francs au-dessus, kaki puis roche vers les sommets ; dessinée par le relief, elle redessine aussi les îlots
+    // plus finement que le fond (zoom 7). L'alpha laisse voir le sable du fond sur la frange littorale.
+    carte.addLayer({ id: 'relief-vegetation', type: 'color-relief', source: 'relief-ombre', paint: { 'color-relief-opacity': 1,
+      'color-relief-opacity-transition': { duration: 0, delay: 0 },
+      'color-relief-color': ['interpolate', ['linear'], ['elevation'],
+      0, 'rgba(158, 189, 120, 0)', 4, 'rgba(158, 189, 120, 0)', 14, sombre ? 'rgba(90, 120, 70, 0.75)' : 'rgba(164, 196, 122, 0.75)',
+      60, sombre ? 'rgba(66, 100, 56, 0.85)' : 'rgba(124, 170, 95, 0.85)', 250, sombre ? 'rgba(48, 82, 46, 0.9)' : 'rgba(92, 143, 78, 0.9)',
+      600, sombre ? 'rgba(44, 70, 42, 0.9)' : 'rgba(84, 124, 72, 0.9)', 1000, sombre ? 'rgba(64, 76, 52, 0.85)' : 'rgba(126, 138, 96, 0.85)',
+      1600, sombre ? 'rgba(84, 86, 70, 0.8)' : 'rgba(160, 156, 134, 0.8)', 2600, sombre ? 'rgba(104, 102, 92, 0.75)' : 'rgba(196, 192, 180, 0.75)'] } }, eau);
     carte.addLayer({ id: 'relief-ombre', type: 'hillshade', source: 'relief-ombre', paint: { 'hillshade-exaggeration': 0.55, 'hillshade-illumination-direction': 300,
       'hillshade-shadow-color': sombre ? '#000000' : '#5b4630', 'hillshade-highlight-color': sombre ? '#3a3a3a' : '#fffaf0', 'hillshade-accent-color': sombre ? '#111111' : '#6b5a44' } }, eau);
     // la mer laisse voir son fond, sans transition : sous le relief, une transition resterait figée dans les textures drapées
@@ -1819,8 +1881,37 @@
     });
     return true;
   }
+  /* Le fond de carte du bassin du départ (D116) : data-fond est celui des Antilles ; `bs` nomme un autre bassin, et son archive. */
   function fondDe(l) { var f = racine.getAttribute('data-fond'); return l && l.bs ? f.replace(/[^/]+\.pmtiles$/, l.bs + '.pmtiles') : f; }
-  function sansRelief() { return !!lieu(demande.depart).bs; }   // relief 3D des Antilles seulement (fondateur, 15/12/2026, D116)
+  function bassin3d() { return lieu(demande.depart).bs || 'antilles'; }
+  /* Les lumières à terre la nuit (lot 3) : chaque port ou mouillage du bassin dans le cadre du voyage devient un point de
+     lumière (fort pour un port, faible pour un village de mouillage), en Mercator, avec une graine stable par lieu. */
+  function lumieres3d() {
+    if (!D || !programme) return null;
+    var la0 = 90, la1 = -90, lo0 = 180, lo1 = -180, b = lieu(demande.depart).bs || null, t = [], i, l, w, g;
+    programme.jours.forEach(function (f) {
+      l = lieu(f.nuit || f.vers);
+      if (!l || l.lo == null) return;
+      la0 = Math.min(la0, l.la); la1 = Math.max(la1, l.la); lo0 = Math.min(lo0, l.lo); lo1 = Math.max(lo1, l.lo);
+    });
+    if (la1 < la0) return null;
+    la0 -= 1.2; la1 += 1.2; lo0 -= 1.2; lo1 += 1.2;
+    for (i = 0; i < D.lieux.length && t.length < 4 * 600; i++) {
+      l = D.lieux[i];
+      if (l.lo == null || (l.bs || null) !== b || l.la < la0 || l.la > la1 || l.lo < lo0 || l.lo > lo1) continue;
+      w = l.t === 'p' ? 1 : 0.35;   // un port éclaire, un mouillage n'a qu'un hameau
+      g = (Math.abs(Math.sin(l.lo * 12.9898 + l.la * 78.233)) * 43758.5453) % 1;   // graine stable, sans horloge
+      t.push((l.lo + 180) / 360, 0.5 - Math.log(Math.tan(Math.PI / 4 + l.la * Math.PI / 360)) / (2 * Math.PI), w, g);
+      if (l.t === 'p') for (var j = 0; j < 4; j++) {   // le bourg autour du port : quelques foyers décalés de 300 à 800 m
+        var gj = (g * 97.31 + j * 0.337) % 1, r = 0.003 + 0.005 * ((g * 53.7 + j * 0.71) % 1), az = gj * 6.2832;
+        t.push((l.lo + Math.cos(az) * r + 180) / 360,
+          0.5 - Math.log(Math.tan(Math.PI / 4 + (l.la + Math.sin(az) * r * 0.7) * Math.PI / 360)) / (2 * Math.PI), 0.4, gj);
+      }
+    }
+    return t.length ? new Float32Array(t) : null;
+  }
+  // Le cinéma 3D partout où le relief du bassin est publié (fondateur, 17/12/2026 : « go pour le monde entier ») ; sinon la 2D.
+  function sansRelief() { return (' ' + (racine.getAttribute('data-relief-bassins') || '') + ' ').indexOf(' ' + bassin3d() + ' ') < 0; }
   function tracer() {
     var outils = window.portolea.carte, conteneur = document.getElementById('i-carte'), fondUrl = fondDe(lieu(demande.depart));
     if (!outils || !conteneur || !window.fetch || carte) return;   // une seule carte : afficher() la remet en place à chaque programme
@@ -1911,7 +2002,7 @@
     if (b) { b.disabled = false; b.innerHTML = ico('play') + '<span>' + T('Dérouler le voyage') + '</span>'; }
   }
   function derouler() {
-    if (cine) return;
+    if (cine || (carte && !carte.style)) return;   // contexte WebGL perdu : le voyage attend que la carte revienne
     if (carte && carte.getSource('trace')) { ouvrirCinema(); return; }
     var b = racine.querySelector('[data-lire]');   // sous 1 100 px, la carte se charge au geste : le voyage part dès qu'elle est posée
     b.disabled = true; b.lastChild.textContent = T('Chargement de la carte…');
@@ -1936,7 +2027,11 @@
   // en sortant). Les verts viennent du fond clair de basemaps, comme style() de carte.js.
   var CLAIR3D = [['earth', 'fill-color', '#f1e7c9'], ['relief-mer', 'color-relief-color', ['interpolate', ['linear'], ['elevation'], -5000, '#0a3d73', -2000, '#11589a', -600, '#1f7cb8',
     -150, '#36a3cc', -30, '#5cc6d6', -6, '#8adbd8', 0, '#a8e7e0']], ['relief-ombre', 'hillshade-shadow-color', '#5b4630'],
-    ['relief-ombre', 'hillshade-highlight-color', '#fffaf0'], ['relief-ombre', 'hillshade-accent-color', '#6b5a44']];
+    ['relief-ombre', 'hillshade-highlight-color', '#fffaf0'], ['relief-ombre', 'hillshade-accent-color', '#6b5a44'],
+    ['relief-vegetation', 'color-relief-color', ['interpolate', ['linear'], ['elevation'],
+      0, 'rgba(158, 189, 120, 0)', 4, 'rgba(158, 189, 120, 0)', 14, 'rgba(164, 196, 122, 0.75)', 60, 'rgba(124, 170, 95, 0.85)',
+      250, 'rgba(92, 143, 78, 0.9)', 600, 'rgba(84, 124, 72, 0.9)', 1000, 'rgba(126, 138, 96, 0.85)',
+      1600, 'rgba(160, 156, 134, 0.8)', 2600, 'rgba(196, 192, 180, 0.75)']]];
   // En 3D, les tracés s'effacent : la route faite partirait de dessous le pion comme une amarre ; le bilan les remontre.
   var TRACES3D = [['trace-fond', 'line-opacity', 0], ['trace', 'line-opacity', 0], ['trace-fait', 'line-opacity', 0]];
   function retouches3d(liste, pose) {
@@ -1964,7 +2059,7 @@
   }
   function charger3d() {   // une fois ; faux sans relief, sans WebGL2, sans fichiers, ou si le système demande moins d'animations
     var src = racine.getAttribute('data-cine3d'), lg = racine.getAttribute('data-large');
-    if (!src || !lg || !cine || !cine.relief || calme() || !window.WebGL2RenderingContext) return Promise.resolve(false);
+    if (!src || !lg || !cine || !cine.relief || calme() || !webgl2()) return Promise.resolve(false);
     return charge3d || (charge3d = Promise.all([new Promise(function (ok) {
       var s = document.createElement('script');
       s.src = src; s.onload = function () { ok(!!(window.portolea.cine3d && window.portolea.cine3d.scene)); };
@@ -1982,13 +2077,18 @@
     try { cine.scene = c3.scene.creer(carte, { dprMax: 2, taillePx: TAILLE3D, abandon: abandon3d }); } catch (e) { cine.scene = null; }
     if (!cine.scene) { carte.setMaxPitch(60); cine.sans3d = true; return; }   // pas de WebGL2, pas de relief coloré, bateau refusé : la 2D reste
     cine.cleCiel = null; cine.etiquette3d = null; cine.pitch3d = null; cine.image3d = 0; cine.haut3d = 0;
-    cine.ferl3d = null; cine.chrono3d = 0; cine.temoin3d = -1e9;
+    cine.ferl3d = null; cine.chrono3d = 0; cine.temoin3d = -1e9; cine.nuit3d = null; cine.cleHorloge = '';
+    i = cine.el.querySelector('.i-cine__hud');   // l'horloge du voyage, en 3D seulement : elle remplace l'heure des chiffres
+    i.classList.add('i-cine__hud--3d'); i.insertAdjacentHTML('beforeend', '<p class="i-cine__horloge" role="timer"></p>');
+    cine.horloge3d = i.lastChild;
     if (!cine.etat) {   // un seul objet, réutilisé à chaque image (48 triplets pour le sillage)
       cine.etat = { bateau: { lng: 0, lat: 0, cap: 0, type: /^moteur/.test(demande.bateau.type) ? 'moteur' : demande.bateau.type,
-        longueur: 12.8, vitesse: 0, moteur: false, auPort: true, ferlage: null }, vent: { dir: 80, force: 15 }, heure: 12, jour: 1, sillage: [], sillageN: 0, taillePx: TAILLE3D };
+        longueur: 12.8, vitesse: 0, moteur: false, auPort: true, ferlage: null }, vent: { dir: 80, force: 15 }, heure: 12, jour: 1, sillage: [], sillageN: 0, taillePx: TAILLE3D,
+        heureSuivie: true };
       for (i = 0; i < 48; i++) cine.etat.sillage.push([0, 0, 0]);
       cine.q3 = [0, 0, 0, 99]; cine.q3a = [0, 0, 0, 99]; cine.q3b = [0, 0, 0, 99];
     }
+    cine.etat.lumieres = lumieres3d();   // les villes du bassin qui s'allument à la nuit (passe « lumieres » du ciel)
     if (navire) navire.getElement().style.visibility = 'hidden';   // le pion 3D remplace le marqueur
     carte.getSource('sillage').setData({ type: 'Feature', geometry: { type: 'LineString', coordinates: [] } });   // et le sillage 2D
     if (getComputedStyle(racine).colorScheme === 'dark') {
@@ -2041,6 +2141,9 @@
     if (carte.hasImage('pion-temoin')) carte.removeImage('pion-temoin');
     reperes.forEach(function (m) { m.getElement().classList.remove('i-repere--sous-bateau'); m.setOpacity('1', '0.2'); });   // les valeurs de MapLibre
     if (cine.etiquette3d) cine.etiquette3d.setOffset([0, -22]).setOpacity('1', '0.2');
+    if (cine.horloge3d) { cine.horloge3d.parentNode.classList.remove('i-cine__hud--3d'); cine.horloge3d.remove(); cine.horloge3d = null; }
+    if (cine.nuit3d && cine.attente > 1300) cine.attente = 1300;   // la nuit menait l'escale : la 2D reprend son minuteur
+    cine.nuit3d = null;
     try { cine.scene.retirer(); } catch (e) { /* déjà retirée (abandon) */ }
     cine.scene = null;
     carte.setSky(CIEL); carte.setMaxPitch(60);
@@ -2139,12 +2242,44 @@
     i = f.date ? Date.parse(f.date + 'T12:00:00Z') : Date.now();
     cine.jour3d = Math.floor((i - Date.UTC(new Date(i).getUTCFullYear(), 0, 0)) / 864e5);
     cine.decal3d = m.etape && m.depart != null ? I.decalage(fuseau(lieu(m.de)), m.depart) * 60000 : 0;
+    // L'heure du début du jour ; si elle ne suit pas celle de l'image (frise, « Revoir », jour suivant), elle se pose d'un coup (la
+    // scène fondrait le saut par le plus court chemin, le soleil reculerait), sauf moins de 2 h en avant : elle y file (regler3d).
+    cine.nuit3d = null; cine.h3d = debut3d(x);
+    i = ((cine.h3d - cine.etat.heure) % 24 + 24) % 24;
+    cine.pose3d = i > 2 && i < 23.75;
   }
-  // La part de la route 3D au temps t du jour (cine.t) : rien tant que l'étrave vire (t0), puis départ et arrivée en douceur.
+  // L'heure locale du début du jour y : son départ (minuit pour un jour au large), 8 h un jour sans route, l'embarquement le jour 0.
+  // La fin de la nuit qui commence à l'heure h du jour x : le départ du lendemain, d'après les instants réels de l'arrivée et du
+  // départ, sinon les dates des deux jours (un jour sur place suivi d'une traversée de nuit dure 31 h), sinon au plus près.
+  function finNuit3d(x, h) {
+    var f = programme.jours[x], g = programme.jours[x + 1], d = passage(x), m = d >= 0 ? programme.jours[d] : f, a = m.etape ? m.arrivee : null;
+    var e = passage(x + 1), n = e >= 0 ? programme.jours[e] : g, b = trajet(x + 1).nm && n.etape ? n.depart : null, fin = debut3d(x + 1);
+    if (a != null && b != null && b > a) return h + (b - a) / 36e5;
+    if (f.date && g.date) return fin + 24 * Math.round((Date.parse(g.date) - Date.parse(f.date)) / 864e5);
+    while (fin < h + 6) fin += 24;
+    return fin;
+  }
+  function debut3d(y) {
+    var g = programme.jours[y], s = trajet(y), d = passage(y), m = d >= 0 ? programme.jours[d] : g, e = programme.embarquement;
+    if (s.nm && m.etape && m.depart != null) return ((m.depart + (m.arrivee - m.depart) * s.de + I.decalage(fuseau(lieu(m.de)), m.depart) * 60000) % 864e5) / 36e5;
+    return s.nm ? 10 : y || !(e && /^\d\d?:\d\d$/.test(e.heure)) ? 8 : +e.heure.split(':')[0] + e.heure.split(':')[1] / 60;
+  }
+  /* La nuit à l'escale : l'heure file (heures par seconde, à ×1) lentement quand le soleil est entre 5° et -8° (coucher, aube),
+     12 fois plus vite en plein jour et en pleine nuit : ≈ 3 s de l'arrivée de 15 h au départ de 10 h. Hauteur du soleil comme
+     ciel.js. */
+  function filer3d(h, lat) {
+    var p = lat * Math.PI / 180, dec = -0.4091 * Math.cos(2 * Math.PI * (cine.jour3d + 10) / 365), e, x;
+    e = Math.asin(Math.sin(p) * Math.sin(dec) + Math.cos(p) * Math.cos(dec) * Math.cos((h - 12) * Math.PI / 12)) * 180 / Math.PI;
+    x = Math.min(1, e > 5 ? (e - 5) / 8 : e < -8 ? (-8 - e) / 8 : 0);
+    return 1.6 + 10.4 * x * x * (3 - 2 * x);
+  }
+  // La part de la route 3D au temps t du jour (cine.t) : rien tant que l'étrave vire (t0), puis départ et arrivée en douceur. Au
+  // large (traversée, d'un jour à l'autre à minuit), ni l'un ni l'autre : le pion file, et la route d'avant le jour (u < 0) porte
+  // le sillage.
   function part3d(t) {
-    var r = cine.r3, a = r.douceur, u = Math.min(1, Math.max(0, (t - r.t0) / (1 - r.t0)));
-    if (a > 0) u = u < a ? u * u / (2 * a * (1 - a)) : u > 1 - a ? 1 - (1 - u) * (1 - u) / (2 * a * (1 - a)) : (u - a / 2) / (1 - a);
-    return r.de + (r.a - r.de) * u;
+    var r = cine.r3, a = r.de ? 0 : r.douceur, b = r.a < 1 ? 0 : r.douceur, u = Math.min(1, Math.max(r.de ? -1 : 0, (t - r.t0) / (1 - r.t0)));
+    u = a && u < a ? u * u / (2 * a) : b && u > 1 - b ? 1 - a / 2 - b / 2 - (1 - u) * (1 - u) / (2 * b) : u - a / 2;
+    return r.de + (r.a - r.de) * u / (1 - a / 2 - b / 2);
   }
   function surRoute3d(k, o) {   // o ← [lng, lat, cap, dégagement] à la part k de la route 3D, sans allocation
     var r = cine.r3, c = r.c, u = r.cum, lo = 0, hi = u.length - 1, m, f;
@@ -2183,36 +2318,56 @@
     y = ((x - b.cap) % 360 + 540) % 360 - 180;
     b.lng = q[0]; b.lat = q[1]; b.cap = cine.image3d && !cine.saut3d ? (b.cap + Math.max(-0.36 * dt, Math.min(0.36 * dt, y)) + 360) % 360 : (x + 360) % 360;
     cine.saut3d = false;
-    b.auPort = !s.nm || cine.attente > 0 || cine.fin;
+    // au large à minuit, pas d'escale : le jour suivant part à l'image suivante (la 2D garde sa pause), feux de route allumés
+    if (cine.attente > 0 && s.nm && s.a < 1) cine.attente = 1e-3;
+    b.auPort = !s.nm || (cine.attente > 0 && s.a >= 1) || cine.fin;
     b.moteur = b.type === 'moteur' || !!(leg && leg.allure === 'moteur');
     // en pause, en virant et aux escales, le bateau s'arrête avec le décor : gîte, vague d'étrave et sillage s'éteignent en une seconde
     v = b.auPort || !leg || cine.pause || r.vire ? 0 : leg.nm / Math.max(leg.heures, 0.1);
     b.vitesse += Math.max(-8 * dt / 1000, Math.min(8 * dt / 1000, v - b.vitesse));
-    // voiles : hautes en route et pendant l'escale courte entre deux étapes (1,3 s) ; ferlées en 0,8 s au moteur, un jour sans
-    // navigation (elles restaient hautes au mouillage) et à l'arrivée du dernier jour
-    x = b.moteur || !s.nm || (b.auPort && cine.x === programme.jours.length - 1) ? 1 : 0;
+    // L'heure locale : en route, celle de l'horaire de l'étape (sans dates, de 10 h à 15 h) ; un jour sans route, son début (debut3d).
+    // À l'escale du soir (pas au large, pas le dernier jour), la nuit se joue : l'heure file jusqu'au départ du lendemain, et c'est
+    // elle qui clôt l'escale : la page la tient ouverte jusque-là. La scène ne fond aucun saut (heureSuivie) : la page mène l'heure.
+    if (!s.nm) h = cine.h3d;
+    else if (leg && m.depart != null) h = ((m.depart + (m.arrivee - m.depart) * k + cine.decal3d) % 864e5) / 36e5;
+    else h = 10 + 5 * cine.t;
+    // un saut en avant de moins de 12 h (une image lente, un jour qui commence un peu plus tard) : l'heure y file à 6 h par seconde
+    y = ((h - e.heure) % 24 + 24) % 24; w = 6 * dt * (cine.vite ? 2 : 1) / 1000;
+    if (!cine.pose3d && y > w && y < 12) h = e.heure + w;
+    if (cine.attente > 0 && (!s.nm || s.a >= 1) && cine.x < programme.jours.length - 1) {
+      n = cine.nuit3d;
+      if (!n) {
+        n = cine.nuit3d = { h: h, fin: finNuit3d(cine.x, h), titre: false };
+      }
+      if (!cine.pause) n.h = Math.min(n.fin, n.h + filer3d(n.h, b.lat) * dt * (cine.vite ? 2 : 1) / 1000);
+      h = n.h; cine.attente = n.h < n.fin ? 1e9 : 1e-3;
+    }
+    e.heure = h % 24; e.jour = cine.jour3d;
+    // voiles : hautes en route ; ferlées en 0,8 s au moteur et à l'arrêt (jour sans navigation, nuit à l'escale, arrivée du dernier
+    // jour) ; hissées au départ
+    x = b.moteur || b.auPort ? 1 : 0;
     cine.ferl3d = cine.ferl3d == null ? x : cine.ferl3d + Math.max(-dt / 800, Math.min(dt / 800, x - cine.ferl3d));
     b.ferlage = cine.ferl3d;
     if (leg && leg.vent) { e.vent.dir = leg.vent.dir; e.vent.force = leg.vent.force || 15; }
-    // L'heure locale : celle de l'horaire de l'étape ; sans dates, de 10 h à 15 h ; à l'escale, l'heure d'arrivée. Un saut (jour
-    // suivant) se fond en 2,5 s dans la scène. Le décalage horaire et le jour se calculent une fois par jour (debutJour).
-    if (leg && m.depart != null) h = ((m.depart + (m.arrivee - m.depart) * k + cine.decal3d) % 864e5) / 36e5;
-    else h = 10 + 5 * (s.nm ? cine.t : 1);
-    e.heure = h; e.jour = cine.jour3d;
     // Le sillage : 48 points sur 5 longueurs de pion à l'écran, 1,5 s au moins, au plus un point par 0,45 s (triplets réutilisés).
     z = 40075016.7 * Math.cos(b.lat * Math.PI / 180) / (512 * Math.pow(2, carte.getZoom()));   // m par px CSS
     n = 0;
     if (!b.auPort && cine.ms && r.km) {
       v = r.km * 1000 * (r.a - r.de) / (cine.ms / 1000 / (cine.vite ? 2 : 1));   // m/s dans le monde
       pas = Math.min(20, Math.max(1.5, 5 * e.taillePx * z / Math.max(v, 1))) / 47;
+      w = 0.04 * e.taillePx * z / 1000;   // km : un point à moins de 4 % du pion du précédent est sauté
       for (i = 0; i < 48; i++) {
         tt = cine.t - i * pas * 1000 * (cine.vite ? 2 : 1) / cine.ms;
-        if (tt < r.t0) break;
-        p = surRoute3d(part3d(tt), e.sillage[i]); p[2] = i * pas; n++;
+        if (tt < r.t0 && !r.de) break;
+        // au départ (en douceur), les points s'entassaient au mouillage : le ruban repassait sur lui-même, une plaque d'écume y restait
+        p = surRoute3d(part3d(tt), e.sillage[n]);
+        if (n && km3d(e.sillage[n - 1], p) < w) continue;
+        p[2] = i * pas; n++;
       }
     }
     e.sillageN = n;
     camera3d(dt);
+    e.lisser = !cine.pose3d; cine.pose3d = false;   // un saut d'heure (jour3d) : posé d'un coup, sans fondu
     px = cine.scene.regler(e);   // la longueur du pion à cette image, en px CSS
     // Le ciel et le brouillard de MapLibre suivent la lumière : sans clé « -transition » (la scène met la transition du style à
     // zéro), et seulement quand le style est en place (pas pendant son rechargement après une perte du contexte WebGL).
@@ -2221,9 +2376,23 @@
       cine.cleCiel = so.carteCle;
       carte.setSky(Object.assign({}, CIEL, so.carte));
     }
+    // L'horloge : l'heure de l'image aux 5 minutes, soleil levé ou lune (dix fois par seconde au plus : la nuit file vite).
+    h = Math.floor(e.heure * 12) * 5; x = !!so && so.elevation < -0.8;
+    // le soleil couché pendant l'escale, le bandeau le dit : la journée finit, la nuit commence
+    if (x && cine.nuit3d && !cine.nuit3d.titre) {
+      cine.nuit3d.titre = true; o = f.nuit || f.vers || demande.depart;
+      cine.el.querySelector('.i-cine__titre').innerHTML = '<span class="i-cine__jour">' + T('Jour {n}', { n: cine.x + 1 }) + '</span> '
+        + (lieu(o).t === 'm' ? T('Nuit au mouillage, {lieu}', { lieu: esc(court(o)) }) : T('Nuit au port, {lieu}', { lieu: esc(court(o)) }));
+    }
+    if (cine.horloge3d && h + '' + x !== cine.cleHorloge && cine.chrono3d - (cine.tHorloge || 0) > 90) {
+      cine.cleHorloge = h + '' + x; cine.tHorloge = cine.chrono3d;
+      cine.horloge3d.classList.toggle('i-cine__horloge--nuit', x);
+      cine.horloge3d.innerHTML = ico(x ? 'moon' : 'sun') + '<span>' + Math.floor(h / 60) + ' h ' + ('0' + h % 60).slice(-2) + '</span>';
+    }
     // Les repères HTML passent au-dessus du canevas : ceux que le pion recouvre à l'écran (coque et mât) s'effacent, une image
     // sur quatre, avec une marge plus large pour reparaître que pour s'effacer et 0,8 s au moins entre deux bascules (ils
-    // clignotaient) ; l'étiquette d'arrivée se pose au-dessus du mât, à la hauteur qu'il a à cette inclinaison.
+    // clignotaient) ; l'étiquette d'arrivée se pose au-dessus du mât, à la hauteur qu'il a à cette inclinaison, sans couvrir le feu
+    // de mouillage de sa tête.
     h = 1.5 * px * Math.sin(carte.getPitch() * Math.PI / 180) / Math.sin(PITCH3D * Math.PI / 180);
     if (!(cine.image3d++ & 3)) {
       p = carte.project([b.lng, b.lat]);
@@ -2236,17 +2405,18 @@
     if (cine.etiquette && (cine.etiquette3d !== cine.etiquette || Math.abs(h - cine.haut3d) > 2)) {
       if (cine.etiquette3d !== cine.etiquette) cine.etiquette.setOpacity('1', '1');   // pas de voile du relief (clignotement)
       cine.etiquette3d = cine.etiquette; cine.haut3d = h;
-      cine.etiquette.setLngLat([b.lng, b.lat]).setOffset([0, -Math.round(h)]);
+      cine.etiquette.setLngLat([b.lng, b.lat]).setOffset([0, -Math.round(h + 0.12 * px)]);
     }
     temoin3d(px, k);
   }
   // Caméra 3D : centrée sur le bateau, cap de la route moins 20° (trois quarts arrière), lissé, 25°/s au plus (plus vite pour un
-  // grand écart : l'entrée en 3D pivote d'un demi-tour en 1,5 s) ; pitch 66 ; zoom 10,2 constant en route ET aux escales (rien ne
-  // pompe sur une escale de 1,3 s ; au-delà de 10,5 les côtes du fond tournent à l'escalier), rejoint à 3 niveaux/s au plus.
+  // grand écart : l'entrée en 3D pivote d'un demi-tour en 1,5 s) ; pitch 66 ; zoom 10,4 en route et sur une escale courte (rien ne
+  // pompe sur une escale de 1,3 s), 11 pendant la nuit au mouillage : l'île grandit face au pion de taille fixe (lot 3, les
+  // petites îles passaient sous la coque) et le relief du zoom 11 la dessine ; rejoint à 3 niveaux/s au plus.
   function camera3d(dt) {
     var b = cine.etat.bateau, s = dt / 1000, e = ((b.cap - 20 - cine.cap) % 360 + 540) % 360 - 180, l = (25 + 0.6 * Math.abs(e)) * s;
     cine.cap += Math.max(-l, Math.min(l, e * 0.06));
-    cine.zoom += Math.max(-3 * s, Math.min(3 * s, (ZOOM3D - cine.zoom) * 0.08));
+    cine.zoom += Math.max(-3 * s, Math.min(3 * s, ((cine.nuit3d ? 11 : ZOOM3D) - cine.zoom) * 0.08));
     cine.pitch3d = (cine.pitch3d || carte.getPitch()) + Math.max(-30 * s, Math.min(30 * s, PITCH3D - (cine.pitch3d || carte.getPitch())));
     cine.centre[0] = b.lng; cine.centre[1] = b.lat;
     carte.jumpTo({ center: cine.centre, zoom: cine.zoom, bearing: cine.cap, pitch: cine.pitch3d });
@@ -2289,6 +2459,7 @@
     cine.relief = !sansRelief() && relief() && !calme();
     if (cine.relief) try {   // un relief qui ne se charge pas laisse le voyage à plat
       carte.setTerrain({ source: 'relief-terre', exaggeration: 1.8 });
+      sansFuite();
       carte.setSky({ 'sky-color': '#5fb4e6', 'horizon-color': '#e4f4fb', 'fog-color': '#e4f4fb', 'sky-horizon-blend': 0.6, 'horizon-fog-blend': 0.7, 'fog-ground-blend': 0.4, 'atmosphere-blend': 0 });
     } catch (e) { cine.relief = false; }
     charger3d().then(function (ok) {   // la 2D tourne pendant le chargement ; la 3D entre quand les tuiles de la vue sont là (1 s au plus)
@@ -2353,7 +2524,7 @@
     if (s.nm && !cine.scene) carte.getSource('sillage').setData({ type: 'Feature', geometry: { type: 'LineString', coordinates: troncon(s.c, 0, k) } });
     cine.cible = s.nm ? [q[0] + (but[0] - q[0]) * 0.35, q[1] + (but[1] - q[1]) * 0.35, q[2]] : [q[0], q[1], null];
     var d = passage(cine.x), m = d >= 0 ? programme.jours[d] : f, faits = s.nm * cine.t, quand = '';
-    if (s.nm && m.etape && m.depart != null) quand = heure(heureLocale(m.depart + (m.arrivee - m.depart) * k, lieu(m.de)));
+    if (s.nm && m.etape && m.depart != null && !cine.scene) quand = heure(heureLocale(m.depart + (m.arrivee - m.depart) * k, lieu(m.de)));   // en 3D, l'horloge du bandeau
     cine.el.querySelector('.i-cine__chiffres').innerHTML = (s.nm ? '<span>' + nombre(faits, faits < 10 ? 1 : 0) + ' / ' + milles(s.nm, 0) + '</span>' : '<span>' + (cine.x ? T('Nuit sur place') : T('Nuit à bord avant le départ')) + '</span>')
       + (quand ? '<span>' + quand + '</span>' : '') + (s.nm && allureDe(q[2], leg) ? '<span>' + allureDe(q[2], leg) + '</span>' : '') + (cine.cumul[cine.x] + faits ? '<span>' + T('{distance} depuis le départ', { distance: milles(cine.cumul[cine.x] + faits, 0) }) + '</span>' : '');
   }

@@ -239,8 +239,7 @@ def pictos(a):
     Les critères notés (abri, accueil, sanitaires…) sont dans le Portolea score, en étoiles."""
     o = []
     nature = referentiel.LIBELLE_FAIT.get(("nature", a.get("nature", "")), "")
-    visiteurs = {"reservation": "sur réservation", "non": "pas de place visiteurs"}.get(a.get("visiteurs", ""), "")
-    valeur = " · ".join(x for x in (nature, visiteurs) if x)
+    valeur = nature  # l'accueil des visiteurs est un badge (badges()), pas répété ici (23/12)
     o.append(("nature", "sailboat", "Installation", valeur[0].upper() + valeur[1:] if valeur else "Non renseigné",
               "mauvais" if a.get("visiteurs") == "non" else "info" if valeur else "inconnu"))
     places = []

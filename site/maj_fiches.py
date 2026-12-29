@@ -15,11 +15,24 @@ from composants import date_fr
 
 REGISTRE = Path(__file__).resolve().parent / "contenu/maj-fiches.json"
 MARQUE = '<p class="l-maj" data-maj></p>'  # posée par page_lieu.bloc_corrections, remplie ici
+HORS, FIN = "<!--maj:hors-->", "<!--/maj:hors-->"  # encadrent ce qui ne parle pas de la fiche : hors empreinte, puis retirés (23/12)
 NOUVEAU = None  # registre mis à jour par le dernier dater(), écrit par build.py
 
 
 def lire():
     return json.loads(REGISTRE.read_text(encoding="utf-8")) if REGISTRE.exists() else {}
+
+
+def hors(fragment):
+    """Un bloc qui ne date pas la fiche : voisins et leurs notes, rang, avis aux voyageurs."""
+    return f"{HORS}{fragment}{FIN}" if fragment else fragment
+
+
+def durable(contenu):
+    """Ce qui date une fiche : son <main>, sans les blocs `hors` ; l'entête, le pied et les scripts, communs à toutes les pages,
+    n'en font pas partie (23/12 : avant, chaque gabarit retouché redatait tout le site)."""
+    m = re.search(r"<main\b.*?</main>", contenu, re.S)
+    return re.sub(f"{re.escape(HORS)}.*?{re.escape(FIN)}", "", m.group(0) if m else contenu, flags=re.S)
 
 
 def dater(pages, registre, aujourdhui):
@@ -28,16 +41,17 @@ def dater(pages, registre, aujourdhui):
     for page in pages:
         if MARQUE not in page["contenu"]:
             continue
-        empreinte = hashlib.sha256(page["contenu"].encode("utf-8")).hexdigest()[:16]
+        empreinte = hashlib.sha256(durable(page["contenu"]).encode("utf-8")).hexdigest()[:16]
         ancien = registre.get(page["relatif"], {})
-        quand = ancien["date"] if ancien.get("empreinte") == empreinte else aujourdhui.isoformat()
-        nouveau[page["relatif"]] = {"empreinte": empreinte, "date": quand}
+        # une fiche du registre d'avant le 23/12 (clé « empreinte », page entière) garde sa date : rien ne dit qu'elle a changé
+        quand = ancien["date"] if ancien and (ancien.get("durable") == empreinte or "durable" not in ancien) else aujourdhui.isoformat()
+        nouveau[page["relatif"]] = {"durable": empreinte, "date": quand}
         texte = f'<p class="l-maj">Fiche mise à jour le <time datetime="{quand}">{date_fr(quand)}</time></p>'
         page["maj"] = quand  # lastmod du sitemap
         page["contenu"] = re.sub(r'"dateModified": "[^"]*"', f'"dateModified": "{quand}"',  # JSON-LD = date affichée
-                                 page["contenu"].replace(MARQUE, texte))
+                                 page["contenu"].replace(MARQUE, texte).replace(HORS, "").replace(FIN, ""))  # marques retirées : rien pour i18n
         if page.get("contenu_apercu"):
-            page["contenu_apercu"] = page["contenu_apercu"].replace(MARQUE, texte)
+            page["contenu_apercu"] = page["contenu_apercu"].replace(MARQUE, texte).replace(HORS, "").replace(FIN, "")
     return nouveau
 
 

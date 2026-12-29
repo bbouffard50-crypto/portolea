@@ -250,7 +250,8 @@ DEBUTANT_PORT = (("approche", 3, "approche délicate"),)
 
 
 def _ferme_mouillage(a):
-    return "Interdit" if a.get("statut") == "interdit" else None
+    """Sans note : mouillage interdit, ou halte de jour déclarée (fondateur, guide) : D137, 23/12, personne n'y dort."""
+    return "Interdit" if a.get("statut") == "interdit" else "Mouillage de jour" if a.get("nuit") == "jour" else None
 
 
 def _ferme_port(a):
@@ -267,6 +268,7 @@ def _exclu_port(a, notes, usage):
 
 # Par genre : critères et groupes (referentiel), critères calculés, usages, plafonds, filtre débutant, fermeture (pas de note,
 # libellé à la place), raison d'exclusion d'un usage tirée des faits, raison d'exclusion quand le lieu est fermé.
+RAISONS_FERME = {"Interdit": "mouillage interdit", "Mouillage de jour": "mouillage de jour", "Pas de place visiteurs": "pas de place visiteurs"}
 GRILLES = {
     "mouillage": {"criteres": R.CRITERES, "groupes": R.GROUPES, "calcul": CALCUL, "usages": USAGES, "plafonds": PLAFONDS, "debutant": DEBUTANT,
                   "ferme": _ferme_mouillage, "exclu": _exclu_mouillage, "raison_ferme": "mouillage interdit"},
@@ -515,14 +517,14 @@ def evaluer(a, avis=None, genre="mouillage"):
 
     usages, adapte, deconseille = [], [], []
     for cle, (nom, exclusions, poids) in g["usages"].items():
-        raison = g["raison_ferme"] if interdit else g["exclu"](a, notes, cle)
+        raison = RAISONS_FERME[ferme] if interdit else g["exclu"](a, notes, cle)
         raison = raison or next((RAISON_AVIS if c == "surete" and abaisse else r for c, seuil, r in exclusions
                                  if notes.get(c) is not None and notes[c] <= seuil), None)
         poids = {c: p for c, p in poids.items() if c in applicables}
         n, connue = _pondere(notes, poids) if poids else (None, 0.0)
         n = None if raison or n is None or connue < 0.5 else round(n, 1)
         usages.append({"cle": cle, "libelle": nom, "note": n, "exclu": raison})
-        if raison:
+        if raison and not interdit:  # fermé : le libellé le dit une fois, pas une fois par usage (Chub Cay, 23/12)
             deconseille.append((nom, raison))
         elif n is not None and n < SEUIL_DECONSEILLE:
             deconseille.append((nom, "note basse"))
@@ -533,6 +535,9 @@ def evaluer(a, avis=None, genre="mouillage"):
             "confiance": "elevee" if part >= 0.75 else "moyenne" if part >= 0.5 else "estimee", "part_connue": round(part, 2),
             "plafond": plafond, "groupes": groupes, "criteres": crit, "nuit": nuit(a, notes) if mouillage else None, "usages": usages,
             "adapte": adapte, "deconseille": deconseille, "debutant": debutant, "nb_avis": len(avis),
+            # D137 : usage réel pour le classement : halte de jour déclarée (fondateur ou guide), amarrage jamais confirmé
+            "halte_jour": mouillage and a.get("nuit") == "jour",
+            "amarrage_incertain": mouillage and bool(a.get("amarrage")) and all(m.endswith("?") for m in str(a["amarrage"]).split(";")),
             "avis_officiel": {"niveau": officiel["niveau"], "libelle": officiel["libelle"]} if officiel else None}
 
 

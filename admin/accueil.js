@@ -1,4 +1,4 @@
-/* Page « Aujourd'hui » (D136) : ce qui attend une décision, l'état du site, ce qui est à surveiller. Une ligne = un chiffre,
+/* Page « Aujourd'hui » (D141) : ce qui attend une décision, l'état du site, ce qui est à surveiller. Une ligne = un chiffre,
    un titre, un détail en gris, un bouton ; à zéro, la ligne est grise et sans bouton. Chaque groupe se lit sur sa propre API
    et s'affiche dès qu'elle répond : une API en erreur ne cache que sa ligne (« indisponible »).
    Chargé après admin.js (el, api, $, parCle, zones, basculer). */
@@ -124,7 +124,14 @@
 
   // Photos que tu as envoyées, en cours de publication : pas d'API en lecture (le Worker ne fait que déposer dans
   // data/admin/photos-attente/) ; la ligne attend un compteur côté serveur.
-  // Concurrents : ligne réservée à la page Concurrents (#vue-concurrents), affichée quand elle fournira un compteur.
+  // Concurrents (D140) : les mentions des 30 derniers jours, par outil cité
+  function concurrents(l) {
+    const recents = l.map(c => ({ nom: c.nom, n: c.mentions.filter(m => nbJours(m.date) <= 30).length })).filter(c => c.n);
+    const n = recents.reduce((a, c) => a + c.n, 0);
+    poser('concurrents', ligne(n, `Mention${s(n)} de concurrents ces 30 derniers jours`,
+      n ? exemples(recents, c => `${c.nom} (${c.n})`, ', ') : `Aucune mention récente · ${l.length} outil${s(l.length)} suivi${s(l.length)}`,
+      'Voir', () => basculer('concurrents')));
+  }
 
   function charger() {
     const g = ++gen, garde = f => r => { if (g === gen) f(r); };
@@ -132,14 +139,15 @@
     slots = {};
     const TITRES = { avis: 'Avis à relire', photos: 'Photos de membres à valider', suggestions: 'Lieux proposés et corrections de membres',
       signalements: 'Signalements', ecarts: 'Avis qui contredisent une fiche', sources: 'Sites sources en retard ou en erreur',
-      annuaires: 'Annuaires à faire de ton côté', campagne: 'Envois de la campagne aujourd’hui' };
+      annuaires: 'Annuaires à faire de ton côté', campagne: 'Envois de la campagne aujourd’hui',
+      concurrents: 'Mentions de concurrents ces 30 derniers jours' };
     for (const nom of Object.keys(TITRES)) slots[nom] = attente(TITRES[nom]);
     const etatSite = el('div', { class: 'a-jour__site a-jour__site--zero' }, el('p', { class: 'a-aide' }, 'Lecture de GitHub…'));
     $('ac-corps').replaceChildren(
       el('p', { class: 'a-jour__date' }, majuscule(new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))),
       ...groupe('À décider', el('ul', { class: 'a-jour__lignes' }, slots.avis, slots.photos, slots.suggestions, slots.signalements, slots.ecarts)),
       ...groupe('Le site', etatSite),
-      ...groupe('À surveiller', el('ul', { class: 'a-jour__lignes' }, slots.sources, slots.annuaires, slots.campagne)));
+      ...groupe('À surveiller', el('ul', { class: 'a-jour__lignes' }, slots.sources, slots.annuaires, slots.campagne, slots.concurrents)));
 
     const MOD = ['avis', 'photos', 'suggestions', 'signalements'];
     api('api/moderation').then(garde(moderation), garde(err => indisponibles(MOD, MOD.map(k => TITRES[k]), err)));
@@ -148,6 +156,7 @@
     api('api/sources').then(garde(r => sources(r.sources)), garde(err => indisponibles(['sources'], [TITRES.sources], err)));
     api('api/annuaires').then(garde(r => annuaires(r.groupes)), garde(err => indisponibles(['annuaires'], [TITRES.annuaires], err)));
     api('api/campagnes').then(garde(campagne), garde(err => indisponibles(['campagne'], [TITRES.campagne], err)));
+    api('api/concurrents').then(garde(r => concurrents(r.concurrents)), garde(err => indisponibles(['concurrents'], [TITRES.concurrents], err)));
   }
 
   document.addEventListener('accueil', charger);

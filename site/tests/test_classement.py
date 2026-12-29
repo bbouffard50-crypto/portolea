@@ -53,6 +53,20 @@ class Classement(unittest.TestCase):
         self.assertEqual(classement.libelle(ports["rangs"]["mq3"]), "N° 4 sur 12 ports classés · Martinique")
         self.assertIn("ports", classement.VIDE)
 
+    def test_usage_avere(self):
+        """D137 : une halte de jour déclarée ou un amarrage seulement supposé ne se classe pas et n'entre pas au palmarès."""
+        self.assertFalse(classement.eligible(dict(score(7.0), halte_jour=True)))
+        self.assertFalse(classement.eligible(dict(score(7.0), amarrage_incertain=True)))
+        self.assertTrue(classement.eligible(dict(score(7.0), halte_jour=False, amarrage_incertain=False)))
+        d = monde()
+        scores = {f"mq{i}": score(8.0 - i * 0.1) for i in range(12)}
+        scores["mq0"]["halte_jour"] = True
+        scores["mq1"]["amarrage_incertain"] = True
+        c = classement.calculer(d, scores)
+        self.assertNotIn("mq0", c["rangs"])
+        self.assertNotIn("mq1", c["palmares"])
+        self.assertEqual((c["rangs"]["mq2"]["rang"], c["rangs"]["mq2"]["n"]), (1, 10))
+
     def test_estimee_hors_classement_mais_notee(self):
         d = monde()
         scores = {f"mq{i}": score(8.0 - i * 0.1, "estimee" if i == 0 else "elevee") for i in range(12)}

@@ -456,6 +456,19 @@
 .n-scope .i-cine__titre { font: 650 18px/24px var(--font-display); color: var(--encre); }
 .i-cine__jour { margin-right: 4px; color: var(--large); }
 .n-scope .i-cine__chiffres { display: flex; flex-wrap: wrap; gap: 0 12px; color: var(--encre-douce); font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; }
+.i-cine__hud--3d { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: center; }
+.i-cine__hud--3d > p:not(.i-cine__horloge) { grid-column: 1; }
+/* L'horloge du voyage (3D) : l'heure locale de l'image, soleil levé ou lune. */
+.n-scope .i-cine__horloge { display: flex; grid-column: 2; grid-row: 1 / span 2; align-items: center; gap: 6px; color: var(--encre); font: 650 18px/24px var(--font-display);
+  font-variant-numeric: tabular-nums; white-space: nowrap; }
+.i-cine__horloge span { min-width: 6.2ch; text-align: right; }
+.n-scope .i-cine__horloge svg.lucide { width: 20px; height: 20px; color: var(--note); }
+.n-scope .i-cine__horloge--nuit svg.lucide { color: var(--large); }
+@media (max-width: 480px) {   /* téléphone : l'horloge sur la ligne du titre, titre sur une ligne, les chiffres sur toute la largeur */
+  .n-scope .i-cine__horloge { grid-row: 1; font-size: 15px; }
+  .i-cine__hud--3d > .i-cine__titre { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .i-cine__hud--3d > .i-cine__chiffres { grid-column: 1 / -1; }
+}
 .i-cine__frise { display: flex; gap: 3px; margin: 0; padding: 0; list-style: none; }
 .i-cine__frise li { flex: 1; min-width: 0; }
 .i-cine__frise button { display: block; width: 100%; min-height: var(--cible-tactile); padding: 0; border: 0; background: none; cursor: pointer; }

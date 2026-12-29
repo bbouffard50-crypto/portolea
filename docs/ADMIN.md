@@ -1,6 +1,6 @@
 # Outil d’administration (D004, validé)
 
-## Admin simplifiée (D137, 23/12/2026)
+## Admin simplifiée (D141, 23/12/2026)
 Six entrées de menu, les écrans d'expert derrière « Outils » ; la page et ses scripts changent, pas les API ni les données.
 - **Aujourd'hui** (`accueil.js`, page d'ouverture) : avis à relire, photos à valider, lieux et corrections proposés, signalements, avis qui
   contredisent une fiche ; état du site (changements pas encore sur portolea.com, vérification automatique, bouton Publier) ; sites sources en
@@ -10,7 +10,7 @@ Six entrées de menu, les écrans d'expert derrière « Outils » ; la page et s
   « Enregistrer » collant en bas. Photos, vidéos et infos pratiques s'enregistrent aussitôt, le reste avec « Enregistrer ».
 - **Communauté** : À traiter (`vue-moderation`, l'ancien « À valider », avec en bas les avis qui contredisent une fiche), Avis (historique par statut), Membres (deux filtres).
 - **Publier** (`vue-publications`) : portolea.com et le site d'essai, « Mettre à jour le site d'essai » (`construire`) et « Publier sur portolea.com » (`p-promouvoir`), historique sous « Détails ».
-- **Campagne** : Envois, Annuaires, Concurrents (place réservée), Clics vers les partenaires.
+- **Campagne** : Envois, Annuaires, Concurrents (`vue-concurrents`, D140 : ce que les plaisanciers citent), Clics vers les partenaires.
 - **Outils ▾** : tableau d'édition en série (`vue-tableaux`), importer / exporter des fiches (fenêtre `d-import`), tracés Google Earth à rattacher, surveillance des sites sources (`vue-sources`), ajouter un point sur la carte, se déconnecter.
 Chaque écran garde `vue-<nom>` et `voir-<nom>` et se recharge à l'événement `<nom>` que `basculer()` émet à chaque ouverture. Téléphone : le menu passe en bas
 (Aujourd'hui, Fiches, Communauté, Publier, Plus), les tableaux `a-table--cartes` deviennent des cartes. Le reste de ce document décrit les écrans un à un.
@@ -138,6 +138,9 @@ Vue « Campagnes » : un contact par ligne (premier message, relances : envoyé,
 
 ## Annuaires (22/12/2026)
 Vue en lecture seule de `data/campagne/annuaires.csv` (main, lu sur GitHub par le Worker ; `admin/cloudflare/annuaires.js`, `/api/annuaires`) : annuaires où Portolea est **en ligne**, **soumis** en attente de réponse, **à faire de ton côté** (compte, captcha, décision : statut qui nomme le fondateur ou un compte), **à relancer par Claude**, écartés avec le motif. Le groupe vient du début du statut écrit par `etl/annuaires.py` (publié / soumis ou envoyé / écarté / le reste). L'admin locale renvoie 503 (comme Clics). Test : `node --test admin/cloudflare/annuaires.test.mjs` (sur le vrai CSV).
+
+## Concurrents (D140, 23/12/2026)
+Vue « Concurrents » : les concurrents et outils que les plaisanciers citent dans leurs retours (groupes Facebook, messages, avis), dans `data/campagne/concurrents.json` (liste d'entrées : `id`, `nom`, `url`, `type` parmi guide collaboratif / app de navigation / outil officiel / météo / autre, `couverture` (zones), `modele`, `forces` et `faiblesses` citées, `position_portolea` en une phrase, `date_maj`, `mentions`). Tableau trié par nombre de mentions, filtres par type et par zone, détail d'une entrée avec ses mentions et le lien de chaque fil, formulaires d'ajout et d'édition d'une entrée et d'une mention. Une mention garde la date, la source, l'auteur en **prénom + initiale** (« Per F. »), une **citation de 15 mots au plus** et le lien du fil : le serveur refuse un nom complet ou une citation plus longue ; jamais de texte de commentaire, ni photo (D028, RGPD). Les entrées sans mention (Navily, Noonsite…) portent la lecture du projet (docs), pas des citations. En local `admin/concurrents.py` lit et écrit le fichier ; en ligne `admin/cloudflare/concurrents.js` fait un commit sur main par geste (`modifierJSON`), même texte octet pour octet (test croisé `concurrents.test.mjs` ; `admin/tests/test_concurrents.py`). Le robot ouvre la vue.
 
 ## Choix
 Une petite application web d'admin, séparée du site public, construite avec les mêmes briques gratuites :

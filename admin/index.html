@@ -22,6 +22,7 @@
   <script src="sorties.js" defer></script>
   <script src="annuaires.js" defer></script>
   <script src="accueil.js" defer></script>
+  <script src="concurrents.js" defer></script>
 </head>
 <body>
   <header class="a-tete">
@@ -422,8 +423,59 @@
       </details>
     </main>
     <main id="vue-concurrents" class="a-moderation" hidden>
-      <p class="a-aide">La page « Concurrents » (ce que les plaisanciers citent dans leurs retours, données <code>data/campagne/concurrents.json</code>)
-        arrive dans un prochain lot : sa place est réservée ici, et une ligne l’attend sur la page « Aujourd’hui ».</p>
+      <div class="a-moderation__barre">
+        <label>Type <select id="k-type"><option value="">Tous les types</option></select></label>
+        <label>Zone <select id="k-zone"><option value="">Toutes les zones</option></select></label>
+        <button type="button" id="k-ajouter" class="a-bouton">Ajouter un concurrent</button>
+        <button type="button" id="k-rafraichir" class="a-bouton">Rafraîchir</button>
+        <p id="k-resume" class="a-aide"></p>
+      </div>
+      <p class="a-aide">Ce que les plaisanciers citent dans leurs retours (groupes Facebook, messages, avis). Une mention garde la date, la source,
+        le prénom et l’initiale de l’auteur, une citation de 15 mots au plus et le lien du fil : jamais le texte d’un commentaire, ni photo, ni nom complet.</p>
+      <p id="k-message" class="a-message" aria-live="polite"></p>
+      <div class="a-table-defile"><table class="a-table a-sources a-concurrents">
+        <thead><tr><th>Concurrent</th><th>Type</th><th>Couverture</th><th>Modèle</th><th>Mentions</th><th>Dernière mention</th><th>Mis à jour</th></tr></thead>
+        <tbody id="k-corps"></tbody>
+      </table></div>
+      <section id="k-detail" class="a-concurrent" hidden>
+        <div class="a-dialogue__tete"><h2 id="k-titre"></h2>
+          <div class="a-actions"><button type="button" id="k-modifier" class="a-bouton">Modifier</button>
+            <button type="button" id="k-mention" class="a-bouton a-bouton--principal">Ajouter une mention</button></div></div>
+        <div id="k-fiche"></div>
+        <h3>Mentions</h3>
+        <div class="a-table-defile"><table class="a-table a-sources">
+          <thead><tr><th>Source</th><th>Date</th><th>Auteur</th><th>Citation</th><th>Fil</th><th></th></tr></thead>
+          <tbody id="k-mentions"></tbody>
+        </table></div>
+      </section>
+      <dialog id="d-concurrent" class="a-dialogue" aria-labelledby="dk-titre">
+        <div class="a-dialogue__tete"><h2 id="dk-titre">Concurrent</h2><button type="button" class="a-bouton" data-fermer>Fermer</button></div>
+        <form id="f-concurrent" class="a-form">
+          <div class="a-ligne"><label>Nom <input id="k-f-nom" required maxlength="80"></label>
+            <label>Identifiant <input id="k-f-id" required pattern="[a-z0-9][a-z0-9-]{0,39}" maxlength="40"></label></div>
+          <label>Adresse du site <input id="k-f-url" type="url" maxlength="300" placeholder="https://…"></label>
+          <div class="a-ligne"><label>Type <select id="k-f-type"></select></label><label>Modèle <select id="k-f-modele"></select></label></div>
+          <label>Couverture (zones, une par ligne) <textarea id="k-f-couverture" rows="2"></textarea></label>
+          <label>Forces citées par les plaisanciers (une par ligne) <textarea id="k-f-forces" rows="3"></textarea></label>
+          <label>Faiblesses citées (une par ligne) <textarea id="k-f-faiblesses" rows="3"></textarea></label>
+          <label>Ce que Portolea fait autrement (une phrase) <textarea id="k-f-position" rows="2" maxlength="300"></textarea></label>
+          <div class="a-actions"><button type="submit" class="a-bouton a-bouton--principal">Enregistrer</button></div>
+          <p id="k-f-message" class="a-message" aria-live="polite"></p>
+        </form>
+      </dialog>
+      <dialog id="d-mention" class="a-dialogue" aria-labelledby="dkm-titre">
+        <div class="a-dialogue__tete"><h2 id="dkm-titre">Mention</h2><button type="button" class="a-bouton" data-fermer>Fermer</button></div>
+        <form id="f-mention" class="a-form">
+          <div class="a-ligne"><label>Date <input id="k-m-date" type="date" required></label>
+            <label>Source (groupe, page, canal) <input id="k-m-source" required maxlength="80"></label></div>
+          <label>Auteur, prénom et initiale seulement <input id="k-m-auteur" maxlength="32" placeholder="Per F."></label>
+          <label>Citation, 15 mots au plus <textarea id="k-m-citation" rows="2" required maxlength="200"></textarea></label>
+          <p id="k-m-mots" class="a-aide"></p>
+          <label>Lien du fil <input id="k-m-url" type="url" maxlength="300" placeholder="https://www.facebook.com/groups/…"></label>
+          <div class="a-actions"><button type="submit" class="a-bouton a-bouton--principal">Enregistrer</button></div>
+          <p id="k-m-message" class="a-message" aria-live="polite"></p>
+        </form>
+      </dialog>
     </main>
     <main id="vue-sorties" class="a-moderation" hidden>
       <div class="a-moderation__barre">

@@ -1,6 +1,7 @@
 """Classement des mouillages par Portolea score (D045, docs/CLASSEMENT.md) : zone de référence, rang, badge « Top mouillage ».
 Code pur. Classés : les mouillages notés, non interdits, à confiance moyenne ou élevée ; une note estimée reste hors classement,
-comme un lieu que les avis officiels aux voyageurs déconseillent (niveau retenu 3 ou 4, D064)."""
+comme un lieu que les avis officiels aux voyageurs déconseillent (niveau retenu 3 ou 4, D064). D137 : une halte de jour ou un
+mouillage dont l'amarrage n'est pas confirmé ne se classe pas et n'entre pas au palmarès : on ne classe que des mouillages de nuit avérés."""
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -17,9 +18,14 @@ TOP_LARGE, MIN_LARGE = 10, 30  # top 10 quand la zone de référence compte au m
 VIDE = {"notes": {}, "rangs": {}, "par_zone": {}, "palmares": [], "ports": {"notes": {}, "rangs": {}, "par_zone": {}}}
 
 
+def usage_avere(score):
+    """D137 : ni halte de jour déclarée, ni amarrage seulement supposé (« bouee? »)."""
+    return not score.get("halte_jour") and not score.get("amarrage_incertain")
+
+
 def eligible(score):
     return (bool(score) and score["note"] is not None and not score["interdit"] and score["confiance"] in ("elevee", "moyenne")
-            and not avis_officiels.hors_classement(score))
+            and not avis_officiels.hors_classement(score) and usage_avere(score))
 
 
 def _ancetres(d, cle):
@@ -71,7 +77,8 @@ def calculer(d, scores, genre="mouillage"):
     fiches = {k: {"note": s["note"], "libelle": s["libelle"], "confiance": s["confiance"],
                   "forts": [g["libelle"] for g in s["groupes"] if g["note"] is not None and g["note"] >= 8]} for k, s in classes.items()}
     # Le palmarès (« Les meilleurs spots ») : toutes les notes admissibles, classées ou estimées, du mieux noté au moins bon.
-    admissibles = [k for k, s in scores.items() if s and s["note"] is not None and not s["interdit"] and not avis_officiels.hors_classement(s)]
+    admissibles = [k for k, s in scores.items() if s and s["note"] is not None and not s["interdit"] and not avis_officiels.hors_classement(s)
+                   and usage_avere(s)]
     ordre_palmares = list(par_zone.get(None, [])) + sorted((k for k in admissibles if k not in rangs), key=lambda k: (-notes[k], par_cle[k]["nom"]))
     return {"notes": notes, "rangs": rangs, "par_zone": par_zone, "bassin": bassin, "fiches": fiches, "palmares": ordre_palmares}
 

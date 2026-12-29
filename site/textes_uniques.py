@@ -105,6 +105,8 @@ def defauts(source, texte):
         o.append(f"{int(cinq_communs(source, texte) * 100)} % de suites de 5 mots reprises (max {int(CINQ_MAX * 100)} %)")
     if referentiel._NOM.search(texte) or re.search(r"d[’']après les guides|selon (?:les|un|des) (?:guides?|avis)", texte, re.I):
         o.append("source citée")
+    if re.match(r"(?:Deux|Trois|Quatre|Cinq|Six) (?:sites|lieux|baies|mouillages|escales|anses)\b", texte.strip(), re.I):
+        o.append("compte de lieux en tête : une cellule partagée s'affiche sur chaque fiche (Grand Anse, 23/12)")
     perdus = sorted(set(NOMBRE.findall(source)) - set(NOMBRE.findall(texte)), key=len)
     if perdus:
         o.append("chiffres perdus : " + ", ".join(perdus[:6]))

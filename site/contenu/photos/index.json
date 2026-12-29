@@ -915,6 +915,10 @@
   "hauteur": 640,
   "largeur": 960
  },
+ "espagne-galice-sanxenxo-1": {
+  "hauteur": 638,
+  "largeur": 960
+ },
  "espagne-galice-sanxenxo-3": {
   "hauteur": 640,
   "largeur": 960
@@ -1235,6 +1239,10 @@
   "hauteur": 720,
   "largeur": 960
  },
+ "france-bretagne-arradon-2": {
+  "hauteur": 633,
+  "largeur": 960
+ },
  "france-bretagne-arzal-camoel-3": {
   "hauteur": 540,
   "largeur": 960
@@ -1244,6 +1252,10 @@
   "largeur": 960
  },
  "france-bretagne-belon-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "france-bretagne-bertheaume-1": {
   "hauteur": 720,
   "largeur": 960
  },
@@ -1381,6 +1393,10 @@
  },
  "france-bretagne-penerf-2": {
   "hauteur": 1280,
+  "largeur": 960
+ },
+ "france-bretagne-perros-guirec-1": {
+  "hauteur": 720,
   "largeur": 960
  },
  "france-bretagne-plouer-sur-rance-1": {
@@ -1575,8 +1591,16 @@
   "hauteur": 209,
   "largeur": 960
  },
+ "france-corse-vieux-port-de-bastia-1": {
+  "hauteur": 638,
+  "largeur": 960
+ },
  "france-hauts-de-france-dunkerque-bassin-de-la-marine-2": {
   "hauteur": 717,
+  "largeur": 960
+ },
+ "france-hauts-de-france-dunkerque-bassin-du-commerce-1": {
+  "hauteur": 720,
   "largeur": 960
  },
  "france-hauts-de-france-le-crotoy-2": {
@@ -1623,6 +1647,10 @@
   "hauteur": 1280,
   "largeur": 960
  },
+ "france-ile-de-re-port-de-loix-3": {
+  "hauteur": 337,
+  "largeur": 960
+ },
  "france-iles-chausey-iles-chausey-le-sound-3": {
   "hauteur": 720,
   "largeur": 960
@@ -1659,6 +1687,10 @@
   "hauteur": 720,
   "largeur": 960
  },
+ "france-normandie-le-havre-1": {
+  "hauteur": 427,
+  "largeur": 960
+ },
  "france-normandie-port-deauville-1": {
   "hauteur": 303,
   "largeur": 960
@@ -1667,8 +1699,20 @@
   "hauteur": 540,
   "largeur": 960
  },
+ "france-normandie-port-du-havre-antifer-1": {
+  "hauteur": 540,
+  "largeur": 960
+ },
  "france-normandie-port-en-bessin-huppain-1": {
   "hauteur": 275,
+  "largeur": 960
+ },
+ "france-normandie-port-en-bessin-huppain-2": {
+  "hauteur": 717,
+  "largeur": 960
+ },
+ "france-normandie-saint-vaast-la-hougue-1": {
+  "hauteur": 523,
   "largeur": 960
  },
  "france-normandie-saint-valery-en-caux-2": {
@@ -1697,6 +1741,10 @@
  },
  "france-nouvelle-aquitaine-pauillac-1": {
   "hauteur": 720,
+  "largeur": 960
+ },
+ "france-nouvelle-aquitaine-port-bayonne-anglet-2": {
+  "hauteur": 645,
   "largeur": 960
  },
  "france-nouvelle-aquitaine-port-de-mornac-sur-seudre-2": {
@@ -1815,6 +1863,10 @@
   "hauteur": 467,
   "largeur": 960
  },
+ "grece-corfou-kassiopi-harbour-2": {
+  "hauteur": 638,
+  "largeur": 960
+ },
  "grece-cote-ionienne-katakolon-port-1": {
   "hauteur": 640,
   "largeur": 960
@@ -1843,6 +1895,10 @@
   "hauteur": 480,
   "largeur": 960
  },
+ "grece-crete-ile-chrysi-island-boat-landing-1": {
+  "hauteur": 661,
+  "largeur": 960
+ },
  "grece-crete-ile-elafonisi-2": {
   "hauteur": 620,
   "largeur": 960
@@ -1851,12 +1907,20 @@
   "hauteur": 720,
   "largeur": 960
  },
+ "grece-crete-ile-falasarna-harbour-3": {
+  "hauteur": 639,
+  "largeur": 960
+ },
  "grece-crete-ile-heraklion-venetian-harbour-2": {
   "hauteur": 1445,
   "largeur": 960
  },
  "grece-crete-ile-hersonissos-harbour-1": {
   "hauteur": 487,
+  "largeur": 960
+ },
+ "grece-crete-ile-imeri-gramvousa-1": {
+  "hauteur": 720,
   "largeur": 960
  },
  "grece-crete-ile-kali-limenes-1": {
@@ -1911,8 +1975,16 @@
   "hauteur": 549,
   "largeur": 960
  },
+ "grece-crete-marina-of-agios-nikolaos-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
  "grece-crete-marina-sitia-1": {
   "hauteur": 334,
+  "largeur": 960
+ },
+ "grece-crete-yachthafen-chania-1": {
+  "hauteur": 703,
   "largeur": 960
  },
  "grece-cyclades-et-dodecanese-alieytiko-katafygio-foinika-3": {
@@ -1929,6 +2001,10 @@
  },
  "grece-cyclades-et-dodecanese-korthiou-1": {
   "hauteur": 638,
+  "largeur": 960
+ },
+ "grece-cyclades-et-dodecanese-kos-harbour-2": {
+  "hauteur": 586,
   "largeur": 960
  },
  "grece-cyclades-et-dodecanese-mastichari-harbour-2": {
@@ -1957,6 +2033,10 @@
  },
  "grece-kalymnos-pothia-port-1": {
   "hauteur": 638,
+  "largeur": 960
+ },
+ "grece-karpathos-karpathos-diafani-harbour-1": {
+  "hauteur": 720,
   "largeur": 960
  },
  "grece-karpathos-karpathos-diafani-harbour-2": {
@@ -2011,12 +2091,20 @@
   "hauteur": 637,
   "largeur": 960
  },
+ "grece-rhodes-lindos-bay-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
  "grece-skiathos-skiathos-port-3": {
   "hauteur": 720,
   "largeur": 960
  },
  "grece-skopelos-skopelos-port-1": {
   "hauteur": 720,
+  "largeur": 960
+ },
+ "grece-symi-panormitis-bay-1": {
+  "hauteur": 667,
   "largeur": 960
  },
  "grece-tilos-livadia-port-1": {
@@ -2923,6 +3011,10 @@
   "hauteur": 341,
   "largeur": 960
  },
+ "iles-vierges-britanniques-virgin-gorda-the-baths-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
  "iles-vierges-britanniques-virgin-gorda-virgin-gorda-yacht-harbour-1": {
   "hauteur": 720,
   "largeur": 960
@@ -3011,12 +3103,20 @@
   "hauteur": 638,
   "largeur": 960
  },
+ "italie-giglio-giglio-porto-3": {
+  "hauteur": 636,
+  "largeur": 960
+ },
  "italie-ile-d-elbe-porto-azzurro-1": {
   "hauteur": 638,
   "largeur": 960
  },
  "italie-marches-marina-di-porto-san-giorgio-1": {
   "hauteur": 543,
+  "largeur": 960
+ },
+ "italie-ponza-porto-di-ponza-frontone-2": {
+  "hauteur": 720,
   "largeur": 960
  },
  "italie-ponza-porto-di-ponza-frontone-3": {
@@ -3053,6 +3153,10 @@
  },
  "italie-sardaigne-marina-di-porto-rotondo-2": {
   "hauteur": 640,
+  "largeur": 960
+ },
+ "italie-sardaigne-porto-turistico-2": {
+  "hauteur": 720,
   "largeur": 960
  },
  "italie-sardaigne-porto-turistico-marina-di-baunei-e-santa-maria-navarrese-1": {
@@ -4025,6 +4129,10 @@
  },
  "portugal-algarve-lagos-3": {
   "hauteur": 1280,
+  "largeur": 960
+ },
+ "portugal-algarve-portimao-2": {
+  "hauteur": 716,
   "largeur": 960
  },
  "portugal-algarve-portimao-3": {

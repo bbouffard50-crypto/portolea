@@ -5,12 +5,24 @@ itineraire-page.js ouvre la connexion à la demande, garde la saisie et relance 
 tourne dans le navigateur sur /assets/itineraire.json ; le contenu des étapes (photos, textes, avitaillement) vient de
 /assets/itineraire-fiches.json. Sans configuration Supabase : démonstration, le calcul reste ouvert.
 """
+import re as _re
+from pathlib import Path as _Path
+
 import donnees
 import fiche_auto
 import page_compte
 import page_lieu
 import reperes
 from composants import SITE_URL, e, icones, json_ld, noeuds_site, typo
+
+
+
+def bassins_relief():
+    """Les bassins dont le relief du cinéma 3D (etl/relief.py) est là : jeux mer ET terre (les parties -2… ne comptent pas)."""
+    carte = _Path(__file__).resolve().parent / "assets/carte"
+    return sorted(m.group(1) for p in carte.glob("relief-mer-*.pmtiles")
+                  for m in [_re.fullmatch(r"relief-mer-([a-z][a-z-]*[a-z])\.pmtiles", p.name)]
+                  if m and (carte / f"relief-terre-{m.group(1)}.pmtiles").exists())
 
 CHEMIN = f"/{donnees.LANGUE}/itineraires/nouveau/"
 # Icônes que le script dessine (<use href="#i-…">) : les siennes, celles des activités et des genres d'événements.
@@ -242,7 +254,8 @@ def contenu(config):
             f'data-donnees="/assets/itineraire.json?v={page_compte.VERSION}" data-fiches="/assets/itineraire-fiches.json?v={page_compte.VERSION}" data-cotes="/assets/itineraire-cotes.json?v={page_compte.VERSION}" '
             'data-fond="/assets/carte/antilles.pmtiles" data-polices="/assets/carte/polices/" '
             # Cinéma 3D (D086) : relief de toute la zone, moteur 3D et points au large, chargés au clic sur « Dérouler le voyage »
-            f'data-relief="/assets/carte/" data-cine3d="/assets/cine3d.js?v={page_compte.VERSION}" '
+            f'data-relief="/assets/carte/" data-relief-bassins="{" ".join(bassins_relief())}" '
+            f'data-cine3d="/assets/cine3d.js?v={page_compte.VERSION}" '
             f'data-large="/assets/itineraire-large.json?v={page_compte.VERSION}">'
             # La une : la photo, puis la feuille qui mord dessus (titre et formulaire), et les idées de croisière à côté.
             f'<section class="i-une{"" if vue else " i-une--sans"}" data-une>{vue}<div class="i-une__corps">'

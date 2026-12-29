@@ -495,7 +495,7 @@ async function enregistrerZone(e) {
   bouton.disabled = false;
 }
 
-// ---- Coquille (D136) : six entrées de menu, des sections à onglets, les écrans d'expert derrière « Outils » ----
+// ---- Coquille (D141) : six entrées de menu, des sections à onglets, les écrans d'expert derrière « Outils » ----
 // Chaque écran garde son identifiant « vue-<nom> » et son bouton « voir-<nom> » ; un écran se recharge quand on y revient.
 
 const SECTIONS = { accueil: ['accueil'], fiches: ['carte'], communaute: ['moderation', 'avis', 'membres'], publier: ['publications'],

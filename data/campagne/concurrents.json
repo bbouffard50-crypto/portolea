@@ -1,0 +1,291 @@
+[
+ {
+  "couverture": [
+   "Caraïbes"
+  ],
+  "date_maj": "2026-12-23",
+  "faiblesses": [
+   "Certains États exigent encore leur formulaire propre (Trinidad)"
+  ],
+  "forces": [
+   "Pré-déclaration unique reconnue par plusieurs États",
+   "Garde les passeports de l'équipage d'une escale à l'autre"
+  ],
+  "id": "sailclear",
+  "mentions": [
+   {
+    "auteur": "Ian W.",
+    "citation": "SailClear has all crew passport details",
+    "date": "2026-12-22",
+    "source": "Grenada Cruisers",
+    "url": "https://www.facebook.com/groups/1404986086293180/posts/27936290316069396/"
+   },
+   {
+    "auteur": "Mark W.",
+    "citation": "never filled it out when arriving by boat, just SailClear",
+    "date": "2026-12-22",
+    "source": "Grenada Cruisers",
+    "url": "https://www.facebook.com/groups/1404986086293180/posts/27936290316069396/"
+   },
+   {
+    "auteur": "Andrew C.",
+    "citation": "Wrong, Trinidad is now on SailClear",
+    "date": "2026-12-22",
+    "source": "TRINIDAD CRUISERS",
+    "url": "https://www.facebook.com/groups/138065706283722/posts/29593073360356233/"
+   },
+   {
+    "auteur": "Guy D.",
+    "citation": "le formulaire propre de Trinidad reste exigé en plus de SailClear",
+    "date": "2026-12-22",
+    "source": "TRINIDAD CRUISERS",
+    "url": "https://www.facebook.com/groups/138065706283722/posts/29593073360356233/"
+   }
+  ],
+  "modele": "gratuit",
+  "nom": "SailClear",
+  "position_portolea": "Pas un concurrent : Portolea renvoie vers SailClear et les formulaires officiels, au grade exact de la source (obligatoire / conseillé).",
+  "type": "outil officiel",
+  "url": "https://www.sailclear.com"
+ },
+ {
+  "couverture": [
+   "monde"
+  ],
+  "date_maj": "2026-12-23",
+  "faiblesses": [],
+  "forces": [
+   "« Tout y est » pour les croisiéristes au long cours",
+   "Couverture mondiale, positions des bateaux amis"
+  ],
+  "id": "noforeignland",
+  "mentions": [
+   {
+    "auteur": "Per F.",
+    "citation": "It's all in NFL",
+    "date": "2026-12-22",
+    "source": "Linton Bay & San Blas Cruiser Page",
+    "url": "https://www.facebook.com/groups/273094537131080/posts/1829150458192139/"
+   },
+   {
+    "auteur": "Kim E.",
+    "citation": "Just use NFL, everything you need and want is there",
+    "date": "2026-12-22",
+    "source": "Sailing & Cruising in Fiji",
+    "url": "https://www.facebook.com/groups/sailingcruisingfiji/posts/3074317969409846/"
+   }
+  ],
+  "modele": "gratuit",
+  "nom": "NoForeignLand",
+  "position_portolea": "Des fiches rédigées et sourcées (abri par secteur, formalités au grade officiel, itinéraires), là où NFL agrège des points et des avis de membres.",
+  "type": "guide collaboratif",
+  "url": "https://www.noforeignland.com"
+ },
+ {
+  "couverture": [
+   "monde"
+  ],
+  "date_maj": "2026-12-23",
+  "faiblesses": [
+   "Licence des données à vérifier avant tout usage"
+  ],
+  "forces": [
+   "Traces NMEA réelles des bateaux, par mouillage"
+  ],
+  "id": "sailserver",
+  "mentions": [
+   {
+    "auteur": "Faida+ A.",
+    "citation": "donne les traces NMEA des bateaux par mouillage",
+    "date": "2026-12-22",
+    "source": "Linton Bay & San Blas Cruiser Page",
+    "url": "https://www.facebook.com/groups/273094537131080/posts/1829150458192139/"
+   }
+  ],
+  "modele": "",
+  "nom": "Sailserver",
+  "position_portolea": "Pas un concurrent : piste de source de profondeurs à évaluer (licence) ; Portolea prévoit ses propres traces de membres avec tirant d'eau (app mobile).",
+  "type": "autre",
+  "url": "https://app.sailserver.com"
+ },
+ {
+  "couverture": [
+   "monde"
+  ],
+  "date_maj": "2026-12-23",
+  "faiblesses": [],
+  "forces": [
+   "Référence de houle des croisiéristes pour juger l'abri d'une baie"
+  ],
+  "id": "windy",
+  "mentions": [
+   {
+    "auteur": "David C.",
+    "citation": "Carriacou bien protégé de NNW à S d'après la houle Windy",
+    "date": "2026-12-22",
+    "source": "Grenada Cruisers Information",
+    "url": ""
+   }
+  ],
+  "modele": "gratuit avec option payante",
+  "nom": "Windy",
+  "position_portolea": "Portolea ne fait pas de météo : il renvoie aux bulletins officiels et décrit l'abri de chaque mouillage par secteur de houle.",
+  "type": "météo",
+  "url": "https://www.windy.com"
+ },
+ {
+  "couverture": [
+   "monde",
+   "États-Unis"
+  ],
+  "date_maj": "2026-12-23",
+  "faiblesses": [
+   "Fort surtout aux États-Unis et aux Bahamas"
+  ],
+  "forces": [
+   "Avis nombreux, intégrés aux traceurs Garmin"
+  ],
+  "id": "active-captain",
+  "mentions": [],
+  "modele": "gratuit",
+  "nom": "Active Captain (Garmin)",
+  "position_portolea": "Pas lié à un traceur : guide web multilingue, lisible avant le départ, avec les formalités et l'abri par secteur.",
+  "type": "guide collaboratif",
+  "url": "https://activecaptain.garmin.com"
+ },
+ {
+  "couverture": [
+   "monde"
+  ],
+  "date_maj": "2026-12-23",
+  "faiblesses": [
+   "Fils souvent anciens, à fouiller"
+  ],
+  "forces": [
+   "Discussions détaillées par mouillage, en anglais"
+  ],
+  "id": "cruisers-forum",
+  "mentions": [],
+  "modele": "gratuit",
+  "nom": "Cruisers Forum",
+  "position_portolea": "Faits datés et sourcés par fiche plutôt que des discussions à fouiller ; Portolea y relève des faits, jamais les textes.",
+  "type": "autre",
+  "url": "https://www.cruisersforum.com"
+ },
+ {
+  "couverture": [
+   "monde"
+  ],
+  "date_maj": "2026-12-23",
+  "faiblesses": [
+   "Fils anciens, dispersés"
+  ],
+  "forces": [
+   "Forum francophone de référence, récits et conseils"
+  ],
+  "id": "hisse-et-oh",
+  "mentions": [],
+  "modele": "gratuit",
+  "nom": "Hisse et Oh",
+  "position_portolea": "Le forum francophone des récits ; Portolea apporte des fiches structurées et traduites, et n'en reprend jamais les textes.",
+  "type": "autre",
+  "url": "https://www.hisse-et-oh.com"
+ },
+ {
+  "couverture": [
+   "Méditerranée",
+   "Caraïbes",
+   "monde"
+  ],
+  "date_maj": "2026-12-23",
+  "faiblesses": [
+   "Caraïbes : son côté faible"
+  ],
+  "forces": [
+   "Né en Méditerranée, le plus fort sur ce bassin",
+   "Avis structurés, récents, nombreux ; réservation de place dans les ports"
+  ],
+  "id": "navily",
+  "mentions": [],
+  "modele": "gratuit avec option payante",
+  "nom": "Navily",
+  "position_portolea": "Arriver en Méditerranée avec ce que Navily n'a pas (itinéraires, formalités, pages de zone rédigées et sourcées) plutôt qu'avec plus de fiches.",
+  "type": "guide collaboratif",
+  "url": "https://www.navily.com"
+ },
+ {
+  "couverture": [
+   "monde"
+  ],
+  "date_maj": "2026-12-23",
+  "faiblesses": [
+   "Abonnement annuel"
+  ],
+  "forces": [
+   "Cartes avec profondeurs communautaires (SonarChart)"
+  ],
+  "id": "navionics",
+  "mentions": [],
+  "modele": "abonnement",
+  "nom": "Navionics",
+  "position_portolea": "Portolea ne remplace pas la carte : il complète le traceur par l'escale (formalités, abri, services) et renvoie toujours aux cartes officielles.",
+  "type": "app de navigation",
+  "url": "https://www.navionics.com"
+ },
+ {
+  "couverture": [
+   "monde"
+  ],
+  "date_maj": "2026-12-23",
+  "faiblesses": [
+   "Payant : mur d'abonnement sur l'essentiel"
+  ],
+  "forces": [
+   "Formalités par pays, référence des tours-du-mondistes"
+  ],
+  "id": "noonsite",
+  "mentions": [],
+  "modele": "abonnement",
+  "nom": "Noonsite",
+  "position_portolea": "Formalités gratuites, par pays et par port d'entrée, avec le lien du formulaire officiel et sa date de vérification.",
+  "type": "autre",
+  "url": "https://www.noonsite.com"
+ },
+ {
+  "couverture": [
+   "monde"
+  ],
+  "date_maj": "2026-12-23",
+  "faiblesses": [
+   "Abonnement"
+  ],
+  "forces": [
+   "Routage et météo dans une seule app, UX soignée"
+  ],
+  "id": "savvy-navvy",
+  "mentions": [],
+  "modele": "abonnement",
+  "nom": "savvy navvy",
+  "position_portolea": "Portolea ne fait pas de routage ; il donne l'étape : la fiche, l'abri, les formalités, les services.",
+  "type": "app de navigation",
+  "url": "https://www.savvy-navvy.com"
+ },
+ {
+  "couverture": [
+   "États-Unis",
+   "Bahamas"
+  ],
+  "date_maj": "2026-12-23",
+  "faiblesses": [],
+  "forces": [
+   "Référence de l'Intracoastal et de la côte est des États-Unis"
+  ],
+  "id": "waterway-guide",
+  "mentions": [],
+  "modele": "gratuit avec option payante",
+  "nom": "Waterway Guide",
+  "position_portolea": "Couverture monde et gratuite ; Waterway Guide reste la référence des eaux intérieures et de la côte est des États-Unis.",
+  "type": "autre",
+  "url": "https://www.waterwayguide.com"
+ }
+]
