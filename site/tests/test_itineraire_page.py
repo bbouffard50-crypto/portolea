@@ -413,7 +413,7 @@ class Page(unittest.TestCase):
         self.assertIn("else if (e.target.name === 'debut') caleRetour();", SCRIPT)
         self.assertIn("caleRetour(); basculerQuand();", SCRIPT)
         code = ("var form = {debut: {value: '2026-12-12'}, fin: {value: '2026-12-22', min: ''}};\n"
-                + "var debutAvant = '';\n" + fonction(SCRIPT, "caleRetour") + "\nvar r = [];\n"
+                + "var debutAvant = ''; function aujourdhui() { return '2026-12-01'; }\n" + fonction(SCRIPT, "caleRetour") + "\nvar r = [];\n"
                 "function pas(d) { form.debut.value = d; caleRetour(); r.push([form.fin.value, form.fin.min]); }\n"
                 "pas('2026-12-12'); pas('2026-12-15'); pas('2027-02-10'); pas('2027-02-17');\n"
                 "form.fin.value = ''; pas('2027-03-01'); console.log(JSON.stringify(r));")
@@ -423,6 +423,25 @@ class Page(unittest.TestCase):
                              ["2027-02-17", "2027-02-11"],    # repoussé au-delà : sept nuits gardées (15 → 22 déc.)
                              ["2027-02-24", "2027-02-18"],    # le même jour que le retour : il recule d'autant
                              ["", "2027-03-02"]])             # pas de retour saisi : on n'en invente pas
+
+    @unittest.skipUnless(shutil.which("node"), "node absent")
+    def test_pas_d_embarquement_dans_le_passe(self):
+        # Fondateur, 29/12/2026 : un brouillon aux dates passées repart du prochain samedi à la même durée ; le calendrier
+        # de l'embarquement commence aujourd'hui, et une date tapée avant est ramenée à aujourd'hui.
+        self.assertIn("else if (form.debut.value && form.debut.value < aujourdhui()) { debutAvant = form.debut.value; "
+                      "form.debut.value = isoLocal(prochainSamedi()); }", SCRIPT)
+        code = ("var form = {debut: {value: '2026-12-19'}, fin: {value: '2026-12-26', min: ''}};\n"
+                "var debutAvant = ''; function aujourdhui() { return '2026-12-29'; }\n"
+                "function isoLocal(x) { return x.toISOString().slice(0, 10); }\n"
+                "function prochainSamedi() { return new Date('2027-01-02T12:00:00Z'); }\n"
+                + fonction(SCRIPT, "caleRetour") + "\nvar r = [];\n"
+                "if (form.debut.value < aujourdhui()) { debutAvant = form.debut.value; form.debut.value = isoLocal(prochainSamedi()); }\n"
+                "caleRetour(); r.push([form.debut.value, form.debut.min, form.fin.value, form.fin.min]);\n"
+                "form.debut.value = '2026-12-20'; caleRetour(); r.push([form.debut.value, form.fin.value]);\n"
+                "console.log(JSON.stringify(r));")
+        r = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
+        self.assertEqual(r, [["2027-01-02", "2026-12-29", "2027-01-09", "2027-01-03"],   # 19 → 26 déc. périmé : samedi 2 janv., sept nuits gardées
+                             ["2026-12-29", "2027-01-09"]])                                # tapé dans le passé : aujourd'hui, le retour reste
 
     @unittest.skipUnless(shutil.which("node"), "node absent")
     def test_syntaxe_des_scripts(self):
