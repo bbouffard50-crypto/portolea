@@ -72,20 +72,21 @@ class Memoire(unittest.TestCase):
         import tempfile
         from datetime import date, timedelta
         from unittest import mock
+        jour = date.today()  # 29/12 : la date de lecture suit le jour du test, sinon l'illisible B expirait après ILLISIBLE_JOURS
         with tempfile.TemporaryDirectory() as dossier, mock.patch.object(vf, "MEMOIRE", Path(dossier)):
-            ecrits = vf.memoriser("lieu/x", [A, B, C], self.REPONSE, "haiku", "2026-12-22")
+            ecrits = vf.memoriser("lieu/x", [A, B, C], self.REPONSE, "haiku", jour.isoformat())
             self.assertEqual(sorted(f.name for f in ecrits), sorted([f"{A}.json", f"{B}.json"]))  # C sans verdict : à relire
             self.assertEqual(vf.lecture("lieu/x", A)["propositions"][0]["valeur"], "5")
             self.assertIsNone(vf.lecture("lieu/y", A))  # un autre lieu relit la vidéo
             self.assertIsNone(vf.lecture("lieu/x", C))
-            self.assertIsNotNone(vf.lecture("lieu/x", B, date(2026, 12, 25)))  # illisible : retentée après ILLISIBLE_JOURS
-            self.assertIsNone(vf.lecture("lieu/x", B, date(2026, 12, 22) + timedelta(days=vf.ILLISIBLE_JOURS)))
+            self.assertIsNotNone(vf.lecture("lieu/x", B, jour + timedelta(days=3)))  # illisible : retentée après ILLISIBLE_JOURS
+            self.assertIsNone(vf.lecture("lieu/x", B, jour + timedelta(days=vf.ILLISIBLE_JOURS)))
             r = vf.recomposer("lieu/x", [A, B, C])
             self.assertEqual([v["verdict"] for v in r["videos"]], ["ce_lieu", "illisible"])
             self.assertEqual(len(r["propositions"]), 1)
             self.assertEqual(vf.verifier(r, DOSS, VIDEOS, ci.CIBLES)[0][0]["url"], f"{vf.WATCH}{A}&t=95s")
             vf.memoriser("lieu/y", [A], {"videos": [{"id": A, "verdict": "autre_lieu", "raison": "r"}], "propositions": [], "contradictions": []},
-                         "haiku", "2026-12-23")
+                         "haiku", (jour + timedelta(days=1)).isoformat())
             self.assertEqual(sorted(json.loads((Path(dossier) / f"{A}.json").read_text())["lieux"]), ["lieu/x", "lieu/y"])
 
 
