@@ -514,6 +514,20 @@
     champ.value = '';
     dessinerVisites();
   }
+  /* Un départ dans un autre bassin (D116 : chaque bassin est un graphe à part) : les envies sans escale dans celui du nouveau
+     départ ne mènent nulle part, on les retire et on le dit. */
+  function epurerVisites() {
+    var cle = D && form.depart.value.trim() ? trouver(form.depart.value, escales, true) : null;
+    if (!cle || !visites.length) return;
+    var b = lieu(cle).bs || null, retirees = visites.filter(function (v) {
+      var l = lieu(v);
+      return l ? (l.bs || null) !== b : !D.lieux.some(function (q) { return (q.bs || null) === b && (q.z === v || (q.z || '').indexOf(v + '/') === 0); });
+    });
+    if (!retirees.length) return;
+    visites = visites.filter(function (v) { return retirees.indexOf(v) < 0; });
+    dessinerVisites();
+    dire(T('Hors de portée : {liste}.', { liste: enumere(retirees.map(function (v) { return noms[v] || v; })) }));
+  }
   function basculerQuand() {
     var choix = form.quand.value;
     form.querySelectorAll('[data-si]').forEach(function (el) { el.hidden = el.getAttribute('data-si') !== choix; });
@@ -2903,6 +2917,7 @@
     if (e.target.name === 'quand') basculerQuand();
     else if (e.target.name === 'debut') caleRetour();
     else if (e.target.name === 'loue' || e.target.name === 'depart' || e.target.name === 'retour' || e.target === form) heureParDefaut();   // form : port choisi dans la liste
+    if (e.target.name === 'depart' || e.target === form) epurerVisites();
     else if (e.target.name === 'heureDepart') heureChoisie = true;
     else if (e.target.name === 'heureRetour') retourChoisi = true;
     if (moteur && e.target.id !== 'i-visiter') portee();
