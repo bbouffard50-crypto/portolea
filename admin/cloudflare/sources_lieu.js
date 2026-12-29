@@ -1,6 +1,6 @@
 // Sources d'une fiche dans l'admin en ligne : la même logique que admin/sources_lieu.py, sur GitHub (un commit par geste).
-// Sous les 10 ms de calcul d'un Worker gratuit : ni le CSV (300 Ko) ni l'état de la surveillance (500 Ko) ne sont lus en
-// entier ; seules les lignes et les entrées des adresses de la fiche le sont.
+// Sous les 10 ms de calcul d'un Worker gratuit : ni le CSV (400 Ko) ni l'état de la surveillance (1 Mo) ne sont lus en JSON ou
+// champ par champ ; seules les lignes et les entrées des adresses de la fiche le sont.
 
 import { FichierCSV, ecrireCSV, lignesCSV } from "./csv.js";
 import { commitFichiers, github, parCle, lireCorrections, lireTexte } from "./fiches.js";
@@ -23,6 +23,19 @@ function compare(a, b) {
   return 0;
 }
 
+/** rang(ligne brute) > `voulu` (le rang de l'adresse ajoutée) ? Le niveau et la clé, en tête de ligne, tranchent presque
+ * toujours : la ligne n'est lue en entier que pour la même clé, ou une clé entre guillemets. */
+function apres(colonnes, r, voulu) {
+  const v = r.indexOf(","), niveau = r.slice(0, v);
+  const d = compare([niveau !== "pays", niveau !== "ile"], voulu);
+  if (d) return d > 0;
+  if (r[v + 1] !== '"') {
+    const cle = r.slice(v + 1, r.indexOf(",", v + 1));
+    if (cle !== voulu[2]) return cle > voulu[2];
+  }
+  return compare(rang(objet(colonnes, lignesCSV(r)[0])), voulu) > 0;
+}
+
 /** Les lignes (indice, objet) du fichier dont une des clés est dans `cles`, sans lire les autres. */
 function lignesDe(f, cles) {
   const voulues = new Set(cles), o = [];
@@ -35,21 +48,33 @@ function lignesDe(f, cles) {
   return o;
 }
 
-/** L'entrée d'une adresse dans l'état de la surveillance (texte de json.dumps), sans lire les 500 Ko. */
-export function suivi(etat, url) {
-  const res = { vu: null, code: null, prochain: null, change: null, changement: null };
+/** L'entrée de chaque adresse dans l'état de la surveillance (texte de json.dumps), sans le lire en JSON : une passe sur ses
+ * pages, une sur ses changements, quel que soit le nombre d'adresses (une recherche par adresse relisait 1 Mo à chaque fois). */
+function suivis(etat, urls) {
+  const res = new Map(), parTexte = new Map();
+  for (const u of urls) {
+    res.set(u, { vu: null, code: null, prochain: null, change: null, changement: null });
+    parTexte.set(JSON.stringify(u), res.get(u));
+  }
   if (!etat) return res;
-  const cle = JSON.stringify(url);
-  const debut = etat.indexOf(`${cle}:{`);
-  if (debut >= 0) { // une page : {intervalle, echecs, vu, code, empreintes: [...], prochain, change, v}, sans objet imbriqué
-    const p = JSON.parse(etat.slice(debut + cle.length + 1, etat.indexOf("}", debut) + 1));
-    Object.assign(res, { vu: p.vu ?? null, code: p.code ?? null, prochain: p.prochain ?? null, change: p.change ?? null });
+  // "pages":{"<adresse>":{intervalle, echecs, vu, code, empreintes: [...], prochain, change, v},…} : pas d'objet imbriqué
+  for (let i = etat.indexOf('"pages":{') + 9; i >= 9 && etat[i] === '"';) {
+    const fin = etat.indexOf('":{', i), fermant = etat.indexOf("}", fin);
+    if (fin < 0 || fermant < 0) break;
+    const r = parTexte.get(etat.slice(i, fin + 1));
+    if (r) {
+      const p = JSON.parse(etat.slice(fin + 2, fermant + 1));
+      Object.assign(r, { vu: p.vu ?? null, code: p.code ?? null, prochain: p.prochain ?? null, change: p.change ?? null });
+    }
+    i = fermant + 2; // « }, » puis la page suivante ; après la dernière, « }} »
   }
   const liste = etat.indexOf('"changements":[');
-  for (let i = liste < 0 ? -1 : etat.indexOf(`"url":${cle},`, liste); i >= 0; i = etat.indexOf(`"url":${cle},`, i + 1)) {
+  for (let i = liste < 0 ? -1 : etat.indexOf('"url":"', liste); i >= 0; i = etat.indexOf('"url":"', i + 1)) {
+    const r = parTexte.get(etat.slice(i + 6, etat.indexOf('",', i + 7) + 1));
+    if (!r) continue;
     const c = JSON.parse(objetAutour(etat, i));
-    if (c.url === url && (!res.changement || c.date > res.changement.date)) {
-      res.changement = { date: c.date, extrait: [...((c.extraits || [""])[0] || "")].slice(0, EXTRAIT).join("") };
+    if (!r.changement || c.date > r.changement.date) {
+      r.changement = { date: c.date, extrait: [...((c.extraits || [""])[0] || "")].slice(0, EXTRAIT).join("") };
     }
   }
   return res;
@@ -73,10 +98,11 @@ function objetAutour(t, i) {
 export function lireSources(texteCSV, etat, cles) {
   const f = new FichierCSV(texteCSV || "");
   const ordre = new Map(cles.map((c, i) => [c, i]));
-  return lignesDe(f, cles).map(([, x]) => x)
-    .sort((a, b) => ordre.get(a.cle) - ordre.get(b.cle) || compare([a.genre, a.url], [b.genre, b.url]))
-    .map((x) => ({ niveau: x.niveau, cle: x.cle, genre: x.genre, url: x.url, origine: x.origine, statut: x.statut, vu_le: x.vu_le,
-      ...suivi(etat, x.url) }));
+  const lues = lignesDe(f, cles).map(([, x]) => x)
+    .sort((a, b) => ordre.get(a.cle) - ordre.get(b.cle) || compare([a.genre, a.url], [b.genre, b.url]));
+  const suivi = suivis(etat, lues.map((x) => x.url));
+  return lues.map((x) => ({ niveau: x.niveau, cle: x.cle, genre: x.genre, url: x.url, origine: x.origine, statut: x.statut, vu_le: x.vu_le,
+    ...suivi.get(x.url) }));
 }
 
 const lireEtat = (env) => github(env, "/contents/surveillance/etat.json?ref=donnees",
@@ -113,11 +139,11 @@ export function agirTextes(inst, corr, textes, entree, aujourdhui) {
     if (!GENRES.includes(genre)) throw erreur("Genre inconnu.");
     if (meme.length) throw erreur("Cette adresse est déjà dans la liste.");
     const neuve = { niveau, cle, nom, genre, url, origine: "recherche", statut: "valide", code: "", cite_le_lieu: "", vu_le: "" };
-    let bas = 1, haut = f.lignes.length; // première ligne de rang plus grand : le fichier est trié (recherche dichotomique)
-    while (bas < haut) {
-      const m = (bas + haut) >> 1;
-      if (compare(rang(objet(f.colonnes, lignesCSV(f.lignes[m])[0])), rang(neuve)) > 0) haut = m; else bas = m + 1;
-    }
+    // devant la première ligne de rang plus grand, comme le Python : sans dichotomie, le fichier n'est pas toujours trié
+    // (etl/completer_fiches.py ajoute ses adresses à la fin, jusqu'à l'inventaire suivant)
+    const voulu = rang(neuve);
+    let bas = 1;
+    while (bas < f.lignes.length && !apres(f.colonnes, f.lignes[bas], voulu)) bas++;
     f.lignes.splice(bas, 0, ecrireCSV(f.colonnes, [neuve]).split("\r\n").slice(1, -1).join("\r\n"));
     const r = new FichierCSV(textes.recherche);
     r.lignes.push(ecrireCSV(r.colonnes, [{ niveau, cle, nom, genre, url, justification: AJOUTEE, trouve_le: aujourdhui }])

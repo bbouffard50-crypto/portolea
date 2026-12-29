@@ -79,6 +79,9 @@ const zoneV = Object.keys(videos).find((k) => videos[k].length && INST.edition.z
 const simple = INST.edition.lieux.find((x) => !idx[x.ext_key] && x.type === "mouillage").ext_key;
 const zone = INST.edition.zones.find((z) => z.niveau === "ile").ext_key;
 const CLES = [mo, po, deux, simple, zone, zoneV].filter(Boolean);
+// le lieu créé par l'import se pose à côté de `mo` : une position hors des bassins de son pays est refusée (D114), et le
+// premier mouillage de l'index n'est plus aux Antilles
+const PRES = INST.edition.lieux.find((x) => x.ext_key === mo);
 
 test("export : les mêmes fiches que le Python, instantané et fichiers du moment", async () => {
   const py = python({ fichiers: lus, ops: [{ route: "export", cles: CLES }] });
@@ -113,7 +116,7 @@ test("import JSON : mêmes aperçus, mêmes erreurs, mêmes fichiers, puis même
       { cle: po, services: { [svc]: "non" } },
       ...(deux ? [{ cle: deux, videos: [...Z[deux]?.videos || L[deux].videos].reverse() }] : []),
       { cle: simple, activites: [], nom: `${L[simple].nom} bis` },
-      { nom: "Anse d'essai", zone_key: L[mo].zone_key, lat: 14.5, lon: -61.05 },
+      { nom: "Anse d'essai", zone_key: L[mo].zone_key, lat: PRES.lat + 0.01, lon: PRES.lon + 0.01 },
       { cle: mo, bref: L[mo].bref }] };
   const faux_ = { format: "portolea-fiches", zones: [{ cle: "nulle/part" }], lieux: [{ cle: "inconnu/x" }, { cle: simple, services: {} },
     { cle: mo, bref: { inconnu: "x", autre: "y" } }, { nom: L[mo].nom, zone_key: L[mo].zone_key }, 3, { cle: mo, lat: 99 }] };

@@ -11,7 +11,10 @@ if (!existsSync(`${ICI}genere/instantane.json`)) execFileSync("python3", [`${ICI
 const INST = JSON.parse(readFileSync(`${ICI}genere/instantane.json`, "utf-8"));
 const S = await import("./sources_lieu.js");
 const F = await import("./fiches.js");
-const SOURCES = readFileSync(`${RACINE}data/review/sources-reference.csv`, "utf-8");
+// Le fichier du moment, sa seconde moitié passée devant : il n'est pas toujours trié (etl/completer_fiches.py ajoute ses adresses
+// à la fin jusqu'à l'inventaire suivant), et une adresse ajoutée doit y prendre la même place des deux côtés.
+const TRIE = readFileSync(`${RACINE}data/review/sources-reference.csv`, "utf-8").split("\r\n").slice(0, -1);
+const SOURCES = [TRIE[0], ...TRIE.slice(TRIE.length >> 1), ...TRIE.slice(1, TRIE.length >> 1)].join("\r\n") + "\r\n";
 const RECHERCHE = readFileSync(`${RACINE}data/review/sources-reference-recherche.csv`, "utf-8");
 const CORR = readFileSync(`${RACINE}data/admin/corrections.json`, "utf-8");
 const ETAT = { pages: { "https://a.example/x": { intervalle: 7, echecs: 0, vu: "2026-12-14", code: 200, empreintes: ["ab"], prochain: "2026-12-21", change: "2026-12-14", v: 2 } },
@@ -85,10 +88,15 @@ test("mêmes fichiers et même liste que le Python", () => {
 
 test("le Worker ne lit que les lignes de la fiche, sous les 10 ms", () => {
   const cles = [INST.edition.lieux[0].ext_key, INST.edition.lieux[0].zone_key];
-  const etat = JSON.stringify({ ...ETAT, pages: Object.fromEntries(Array.from({ length: 3000 }, (_, i) => [`https://p${i}.example/`, ETAT.pages["https://a.example/x"]])) });
-  S.lireSources(SOURCES, etat, cles);
-  const t = performance.now();
-  S.lireSources(SOURCES, etat, cles);
-  S.agirTextes(INST, F.lireCorrections(CORR), { sources: SOURCES, recherche: RECHERCHE }, { action: "ajouter", cle: cles[0], url: "https://neuve.example/", genre: "port" }, "2026-12-18");
-  assert.ok(performance.now() - t < 10, `${performance.now() - t} ms`);
+  // l'état du 29/12/2026 : 1 900 pages de 600 octets (33 empreintes en moyenne), 1,1 Mo
+  const page = { ...ETAT.pages["https://a.example/x"], empreintes: Array(33).fill("0123456789") };
+  const etat = JSON.stringify({ ...ETAT, pages: Object.fromEntries(Array.from({ length: 3000 }, (_, i) => [`https://p${i}.example/`, page])) });
+  const geste = () => {
+    const t = performance.now();
+    S.lireSources(SOURCES, etat, cles);
+    S.agirTextes(INST, F.lireCorrections(CORR), { sources: SOURCES, recherche: RECHERCHE }, { action: "ajouter", cle: cles[0], url: "https://neuve.example/", genre: "port" }, "2026-12-18");
+    return performance.now() - t;
+  };
+  const ms = Math.min(...Array.from({ length: 5 }, geste)); // le meilleur de 5 : un seul passage mesure aussi la charge de la machine
+  assert.ok(ms < 10, `${ms} ms`);
 });

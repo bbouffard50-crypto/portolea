@@ -105,7 +105,9 @@ ${p(-61.01, 14.41)} ${p(-61.003, 14.41)} ${p(-61.003, 14.42)}</coordinates></Lin
 <Placemark><name><![CDATA[Bouée & corps-mort d'Ailleurs]]></name><Point><coordinates>${p(-61.05, 14.45)}</coordinates></Point></Placemark>
 <Placemark><name>Mouillage Nulle Part</name><Point><coordinates>${p(-61.06, 14.46)}</coordinates></Point></Placemark>
 </Document></kml>`;
-const hors = fabrique.replace(`${p(-61.06, 14.46)}`, `${p(10, 50)}`);
+// hors de tous les bassins : chaque axe est contrôlé seul, et 10° E, 50° N passe depuis les bassins de D114 (longitude de la
+// Méditerranée, latitude de l'Atlantique) ; aucun bassin ne monte à 85° N
+const hors = fabrique.replace(`${p(-61.06, 14.46)}`, `${p(10, 85)}`);
 
 test("import KML et KMZ, puis tracés à rattacher : mêmes aperçus, mêmes erreurs, même fichier que le Python", async () => {
   const zip = execFileSync("python3", ["-c", "import sys,zipfile,io,base64;b=io.BytesIO();z=zipfile.ZipFile(b,'w',zipfile.ZIP_DEFLATED);z.writestr('doc.kml',sys.stdin.read());z.close();print(base64.b64encode(b.getvalue()).decode())"],
