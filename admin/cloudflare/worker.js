@@ -15,6 +15,7 @@ import { lire as lireCampagnes } from "./campagnes.js";
 import { lire as lireSorties } from "./sorties.js";
 import { lire as lireAnnuaires } from "./annuaires.js";
 import { agir as agirConcurrent, lire as lireConcurrents } from "./concurrents.js";
+import { lister as listerRetours, enregistrer as enregistrerRetour } from "./retours.js";
 import { arbitrer, ecartsEnLigne, enregistrerBref, enregistrerLieuServices, lireBref, lireServices } from "./bref.js";
 import { media } from "./medias.js";
 import { construire, mesurer, promouvoir } from "./publier.js";
@@ -80,6 +81,8 @@ export const ROUTES = {
   "GET /api/sorties": (env, inst) => lireSorties(env, inst), // D119 : clics vers une clearance ou une réservation (KV SORTIES)
   "GET /api/annuaires": (env) => lireAnnuaires(env), // où Portolea est inscrit et ce qui reste à faire (data/campagne/annuaires.csv)
   "GET /api/concurrents": (env) => lireConcurrents(env), // ce que les plaisanciers citent (data/campagne/concurrents.json)
+  "GET /api/retours": (env) => listerRetours(env), // D143 : table privée retours_recus
+  "POST /api/retour": (env, inst, e) => enregistrerRetour(env, e),
   "POST /api/concurrent": (env, inst, e) => agirConcurrent(env, e, aujourdhui()),
   "POST /api/photo-fiche": (env, inst, e) => photoVersFiche(env, inst, e, appeler, decider), // lot 4c
   "POST /api/lignes": async (env, inst, e) => {
@@ -103,7 +106,7 @@ const BRANCHE_ESSAI = /^essai-robot-[a-z0-9-]{1,40}$/;
 const COOKIE = "__Host-portolea_admin";
 const PUBLICS = new Set(["/tokens.css"]); // la page de connexion en a besoin
 const STATIQUES = new Set(["/campagnes.js", "/admin.js", "/tableaux.js", "/traces.js", "/moderation.js", "/sources.js", "/membres.js",
-  "/publications.js", "/sorties.js", "/annuaires.js", "/accueil.js", "/concurrents.js", "/admin.css", "/tokens.css"]);
+  "/publications.js", "/sorties.js", "/annuaires.js", "/accueil.js", "/concurrents.js", "/retours.js", "/admin.css", "/tokens.css"]);
 
 const enc = new TextEncoder();
 const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");

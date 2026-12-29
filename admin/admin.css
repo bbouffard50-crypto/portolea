@@ -415,3 +415,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .a-concurrent .a-table-defile { max-height: 24em; }
 .a-concurrent .a-sources td:first-child { min-width: 12em; }
 .a-concurrent .a-sources td:nth-child(4) { min-width: 20em; }
+
+/* Vue « Retours » (D143) : ce qu'on nous dit hors du site, notre réponse, ce qu'on en a fait */
+.a-retours__form { max-width: 900px; margin-bottom: var(--espace-4); padding: var(--espace-3); border: 1px solid var(--trait-fort);
+  border-radius: var(--rayon-s, 6px); background: var(--surface); }
+.a-retours__rang { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--espace-3); }
+.a-retours td:nth-child(n+2):nth-child(-n+4) { min-width: 16em; max-width: 30em; white-space: pre-wrap; overflow-wrap: anywhere; }
+.a-retours .a-aide { margin: 2px 0 0; }
+.a-retours .a-badge { margin-right: var(--espace-1); }

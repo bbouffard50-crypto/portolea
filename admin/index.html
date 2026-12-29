@@ -23,6 +23,7 @@
   <script src="annuaires.js" defer></script>
   <script src="accueil.js" defer></script>
   <script src="concurrents.js" defer></script>
+  <script src="retours.js" defer></script>
 </head>
 <body>
   <header class="a-tete">
@@ -388,6 +389,7 @@
   <div class="a-section" id="section-campagne" hidden>
     <div class="a-onglets a-onglets--section" role="tablist" aria-label="Campagne">
       <button type="button" role="tab" id="voir-campagnes" data-vue="campagnes" aria-selected="true">Envois</button>
+      <button type="button" role="tab" id="voir-retours" data-vue="retours" aria-selected="false">Retours</button>
       <button type="button" role="tab" id="voir-annuaires" data-vue="annuaires" aria-selected="false">Annuaires</button>
       <button type="button" role="tab" id="voir-concurrents" data-vue="concurrents" aria-selected="false">Concurrents</button>
       <button type="button" role="tab" id="voir-sorties" data-vue="sorties" aria-selected="false">Clics vers les partenaires</button>
@@ -437,6 +439,60 @@
           <tbody id="an-ecartes"></tbody>
         </table></div>
       </details>
+    </main>
+    <main id="vue-retours" class="a-moderation" hidden>
+      <div class="a-moderation__barre">
+        <select id="r-filtre" aria-label="Filtrer les retours">
+          <option value="ouverts">À répondre ou à traiter</option><option value="a_repondre">À répondre</option>
+          <option value="a_traiter">À traiter</option><option value="tous">Tous</option>
+        </select>
+        <input type="search" id="r-q" placeholder="Auteur, groupe, texte" aria-label="Chercher dans les retours">
+        <button type="button" id="r-ajouter" class="a-bouton a-bouton--principal">Ajouter un retour</button>
+        <p id="r-resume" class="a-aide"></p>
+      </div>
+      <p id="r-message" class="a-message" aria-live="polite"></p>
+      <form id="r-form" class="a-form a-retours__form" hidden>
+        <h2 id="r-titre"></h2>
+        <fieldset>
+          <legend>Ce qu’on nous a dit</legend>
+          <div class="a-retours__rang">
+            <label>Reçu le <input type="date" id="r-recu" required></label>
+            <label>Canal <select id="r-canal" required></select></label>
+            <label>Nature <select id="r-nature" required></select></label>
+          </div>
+          <div class="a-retours__rang">
+            <label>Groupe, page ou forum <input id="r-origine" maxlength="120" list="r-origines" autocomplete="off"></label>
+            <label>Auteur <input id="r-auteur" maxlength="80" autocomplete="off"></label>
+          </div>
+          <datalist id="r-origines"></datalist>
+          <label>Notre post ou message visé <input id="r-sujet" maxlength="200" autocomplete="off"></label>
+          <label>Lien vers le commentaire <input type="url" id="r-lien" maxlength="500" pattern="https://.*" placeholder="https://" autocomplete="off"></label>
+          <label>Son texte, tel quel <textarea id="r-texte" rows="5" maxlength="4000" required></textarea></label>
+        </fieldset>
+        <fieldset>
+          <legend>Notre réponse</legend>
+          <div class="a-retours__rang">
+            <label>État <select id="r-reponse"></select></label>
+            <label>Répondu le <input type="date" id="r-repondu"></label>
+          </div>
+          <label>Ce qu’on a répondu <textarea id="r-reponse-texte" rows="3" maxlength="4000"></textarea></label>
+        </fieldset>
+        <fieldset>
+          <legend>Ce qu’on en a fait</legend>
+          <label>État <select id="r-suite"></select></label>
+          <label>Fiche corrigée, décision prise, ou pourquoi on n’en fait rien <textarea id="r-suite-note" rows="3" maxlength="2000"></textarea></label>
+        </fieldset>
+        <div class="a-actions">
+          <button type="submit" class="a-bouton a-bouton--principal">Enregistrer</button>
+          <button type="button" id="r-annuler" class="a-bouton">Annuler</button>
+          <button type="button" id="r-supprimer" class="a-bouton" hidden>Supprimer ce retour</button>
+        </div>
+      </form>
+      <div class="a-table-defile"><table class="a-table a-retours">
+        <thead><tr><th>Reçu, d’où</th><th>Qui a dit quoi</th><th>Notre réponse</th><th>Ce qu’on en a fait</th><th></th></tr></thead>
+        <tbody id="r-corps"></tbody>
+      </table></div>
+      <p class="a-aide">Noms et textes restent dans la base privée de Portolea : jamais dans le dépôt, jamais sur le site.</p>
     </main>
     <main id="vue-concurrents" class="a-moderation" hidden>
       <div class="a-moderation__barre">

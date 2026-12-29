@@ -56,6 +56,7 @@ import fiabilite  # noqa: E402  (etl/ : fiabilité des fiches, D142)
 import publications  # noqa: E402
 import campagnes  # noqa: E402
 import concurrents  # noqa: E402
+import retours  # noqa: E402
 import zones_mouillages  # noqa: E402
 
 imp = donnees.imp
@@ -77,7 +78,7 @@ STATIQUES = {"/": (ICI / "index.html", "text/html"), "/admin.js": (ICI / "admin.
              "/campagnes.js": (ICI / "campagnes.js", "text/javascript"),
              "/sorties.js": (ICI / "sorties.js", "text/javascript"), "/annuaires.js": (ICI / "annuaires.js", "text/javascript"),
              "/accueil.js": (ICI / "accueil.js", "text/javascript"),
-             "/concurrents.js": (ICI / "concurrents.js", "text/javascript"),
+             "/concurrents.js": (ICI / "concurrents.js", "text/javascript"), "/retours.js": (ICI / "retours.js", "text/javascript"),
              "/admin.css": (ICI / "admin.css", "text/css"), "/tokens.css": (RACINE / "design-system/tokens.css", "text/css")}
 VALEURS_SERVICE = ("", "oui", "non", "?")
 TARIFS = ("", "gratuit", "payant")
@@ -988,6 +989,11 @@ class Admin(http.server.BaseHTTPRequestHandler):
                                                  "ou dans data/campagne/annuaires-a-valider.md."})
         if url.path == "/api/concurrents":  # vue « Concurrents » : ce que les plaisanciers citent (data/campagne/concurrents.json)
             return self.repondre(200, concurrents.lire())
+        if url.path == "/api/retours":  # vue « Retours » : ce qu'on nous dit hors du site, réponse, suite donnée (D143)
+            try:
+                return self.repondre(200, retours.lister())
+            except ValueError as err:
+                return self.repondre(503, {"erreur": str(err)})
         if url.path == "/api/campagnes":  # vue « Campagnes » : envois et relances du programme de Gmail (D098)
             try:
                 return self.repondre(200, campagnes.lire())
@@ -1036,7 +1042,7 @@ class Admin(http.server.BaseHTTPRequestHandler):
                    "/api/bref": enregistrer_bref,
                    "/api/moderation": decider_moderation, "/api/ecart": arbitrer, "/api/membre": membres.agir,
                    "/api/photo-fiche": photo_vers_fiche, "/api/source-lieu": agir_source,
-                   "/api/reporter": proposition.reporter, "/api/completer": proposition.completer, "/api/concurrent": concurrents.agir,
+                   "/api/reporter": proposition.reporter, "/api/completer": proposition.completer, "/api/concurrent": concurrents.agir, "/api/retour": retours.enregistrer,
                    "/api/promouvoir": publications.promouvoir}
         action = actions.get(urlsplit(self.path).path)
         if not action:

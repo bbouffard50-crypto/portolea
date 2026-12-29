@@ -133,6 +133,15 @@
       'Voir', () => basculer('concurrents')));
   }
 
+  // Retours reçus hors du site (D143) : ceux qui attendent une réponse ou une suite
+  function retours(l) {
+    const ouverts = l.filter(r => r.reponse === 'a_repondre' || r.suite === 'a_traiter' || r.suite === 'en_cours'), n = ouverts.length;
+    const rep = ouverts.filter(r => r.reponse === 'a_repondre').length;
+    poser('retours', ligne(n, `Retour${s(n)} reçu${s(n)} à répondre ou à traiter`,
+      n ? `${rep} à répondre · ${exemples(ouverts, r => [r.auteur, r.origine].filter(Boolean).join(', ') || 'auteur inconnu')}`
+        : `Rien en attente · ${l.length} retour${s(l.length)} dans l’historique`, 'Voir', () => basculer('retours')));
+  }
+
   function charger() {
     const g = ++gen, garde = f => r => { if (g === gen) f(r); };
     $('ac-message').textContent = '';
@@ -140,14 +149,14 @@
     const TITRES = { avis: 'Avis à relire', photos: 'Photos de membres à valider', suggestions: 'Lieux proposés et corrections de membres',
       signalements: 'Signalements', ecarts: 'Avis qui contredisent une fiche', sources: 'Sites sources en retard ou en erreur',
       annuaires: 'Annuaires à faire de ton côté', campagne: 'Envois de la campagne aujourd’hui',
-      concurrents: 'Mentions de concurrents ces 30 derniers jours' };
+      concurrents: 'Mentions de concurrents ces 30 derniers jours', retours: 'Retours reçus à répondre ou à traiter' };
     for (const nom of Object.keys(TITRES)) slots[nom] = attente(TITRES[nom]);
     const etatSite = el('div', { class: 'a-jour__site a-jour__site--zero' }, el('p', { class: 'a-aide' }, 'Lecture de GitHub…'));
     $('ac-corps').replaceChildren(
       el('p', { class: 'a-jour__date' }, majuscule(new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))),
       ...groupe('À décider', el('ul', { class: 'a-jour__lignes' }, slots.avis, slots.photos, slots.suggestions, slots.signalements, slots.ecarts)),
       ...groupe('Le site', etatSite),
-      ...groupe('À surveiller', el('ul', { class: 'a-jour__lignes' }, slots.sources, slots.annuaires, slots.campagne, slots.concurrents)));
+      ...groupe('À surveiller', el('ul', { class: 'a-jour__lignes' }, slots.sources, slots.annuaires, slots.campagne, slots.retours, slots.concurrents)));
 
     const MOD = ['avis', 'photos', 'suggestions', 'signalements'];
     api('api/moderation').then(garde(moderation), garde(err => indisponibles(MOD, MOD.map(k => TITRES[k]), err)));
@@ -156,6 +165,7 @@
     api('api/sources').then(garde(r => sources(r.sources)), garde(err => indisponibles(['sources'], [TITRES.sources], err)));
     api('api/annuaires').then(garde(r => annuaires(r.groupes)), garde(err => indisponibles(['annuaires'], [TITRES.annuaires], err)));
     api('api/campagnes').then(garde(campagne), garde(err => indisponibles(['campagne'], [TITRES.campagne], err)));
+    api('api/retours').then(garde(r => retours(r.retours)), garde(err => indisponibles(['retours'], [TITRES.retours], err)));
     api('api/concurrents').then(garde(r => concurrents(r.concurrents)), garde(err => indisponibles(['concurrents'], [TITRES.concurrents], err)));
   }
 
