@@ -1,0 +1,134 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Stipanska uvala",
+ "nom": "Stipanska uvala",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Stipanska uvala est une baie de la côte sud de Marinkovac, l’une des îles Pakleni, archipel de pins et de criques posé face à l’entrée du port de Hvar, en Croatie. Elle est ouverte au sud et au sud-est, et bien protégée des vents de nord, nord-est, ouest et nord-ouest.",
+   "On mouille sur ancre par 4 à 12 m, sur un fond de sable et d’herbier, de préférence avec une aussière à terre ; la moitié ouest convient mieux pour la nuit. Par jugo (S–SE), la houle entre et la baie devient peu sûre : mieux vaut l’éviter. Le port d’entrée le plus proche est Hvar en été, Split ou Korčula le reste de l’année.",
+   "La belle plage se rejoint les pieds dans l’eau. Restaurant, bar et douches sont sur place. En juillet et août, la baie est très fréquentée de jour comme le soir, et le club de plage diffuse sa musique tard : nuits bruyantes. La crique de Ždrilca est à 0,3 M."
+  ],
+  "histoire": []
+ },
+ "faits": [
+  {
+   "affirmation": "Stipanska uvala est ouverte au sud et au sud-est.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Stipanska uvala est bien protégée des vents de nord, de nord-est, d'ouest et de nord-ouest.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le mouillage à Stipanska uvala se fait sur ancre, par 4 à 12 m de fond.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le fond de Stipanska uvala est constitué de sable et d'herbier.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Stipanska uvala, il est préférable de mouiller avec une aussière à terre.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Stipanska uvala, la moitié ouest de la baie convient mieux pour passer la nuit.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Stipanska uvala, par jugo (vent du sud à sud-est), la houle entre dans la baie qui devient peu sûre ; il vaut mieux éviter la baie dans ces conditions.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le port d'entrée le plus proche de Stipanska uvala est Hvar en été, et Split ou Korčula le reste de l'année.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Un restaurant, un bar et des douches sont disponibles sur place à Stipanska uvala.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La crique de Ždrilca se trouve à 0,3 mille marin de Stipanska uvala.",
+   "type": "securite"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-seek.com/en/Uvala-Stipanska-Marinkovac-Pakleni"
+  },
+  {
+   "n": 1,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 2,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 3,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-seek.com/en/Uvala-Stipanska-Marinkovac-Pakleni"
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-seek.com/en/Uvala-Stipanska-Marinkovac-Pakleni"
+  },
+  {
+   "n": 6,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.dalmatia.hr/?p=17882"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://visithvar.hr/?p=801"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  }
+ ],
+ "autres": 4,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « Stipanska uvala est bien protégée des vents de nord, de nord-est, d'ouest et de nord-ouest. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Le mouillage à Stipanska uvala se fait sur ancre, par 4 à 12 m de fond. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Le fond de Stipanska uvala est constitué de sable et d'herbier. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Stipanska uvala, par jugo (vent du sud à sud-est), la houle entre dans la baie qui devient peu sûre ; il vaut mieux éviter la baie dans ces conditions. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Stipanska uvala est une baie de la côte sud de Marinkovac, l’une des îles Pakleni, archipel de pins et de criques posé face à l’entrée du port de Hvar, en Croatie. Elle est ouverte au sud et au sud-est.",
+   "On mouille de préférence avec une aussière à terre ; la moitié ouest convient mieux pour la nuit. Le port d’entrée le plus proche est Hvar en été, Split ou Korčula le reste de l’année.",
+   "La belle plage se rejoint les pieds dans l’eau. Restaurant, bar et douches sont sur place. En juillet et août, la baie est très fréquentée de jour comme le soir, et le club de plage diffuse sa musique tard : nuits bruyantes. La crique de Ždrilca est à 0,3 M."
+  ],
+  "histoire": []
+ },
+ "refus": []
+}

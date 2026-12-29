@@ -1,0 +1,72 @@
+{
+ "empreinte": "897ddee1b98ef407bab6a16c4b4b330c3ef320da",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Uvala Stončica",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie centrale",
+   "Vis"
+  ],
+  "repere": "43.069, 16.244",
+  "texte_publie": "Un mouillage de Vis, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage sur bouée ou à l’ancre (Type d’installation)",
+    "Ancre ; Bouée (Type de mouillage)",
+    "6 à 24 selon les sources  ;  souvent occupées  ;  gestion du port de Vis, non réservables (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "sable ; roche (Nature du fond)",
+    "2–20 (Profondeur (m, ex. 3–8))",
+    "E ; SE ; S ; SO ; O ; NO (Secteurs abrités du vent)",
+    "N ; NE (Houle venant de)",
+    "Restreint (zone, période) (Statut réglementaire)",
+    "Mouillage interdit à moins de 150 m du large depuis le mouillage  ;  texte source peu clair (Détail du statut (texte court))",
+    "Vis (port d'entrée), à environ 4 nm à l'ouest (Port d’entrée le plus proche)",
+    "Moyen (Trajet en annexe)",
+    "Oui (Débarquement les pieds dans l’eau)",
+    "plongée ; culture et patrimoine (Activités)",
+    "Baie sans route ni voiture, accès par mer ou à pied  ;  un restaurant sur place (Calme : précision)",
+    "Dangers balisés, attention (Approche)",
+    "Calme (Calme)",
+    "Petite plage (Plage)",
+    "Intéressants (Fonds marins)",
+    "Très beau (Paysage)",
+    "Sur place (Restaurant)",
+    "Sur place (Bar ou snack)",
+    "Absent (Gazole)",
+    "Absent (Essence)"
+   ]
+  },
+  "voisins": [
+   "Budikovac (2.6 M)",
+   "Ravnik (3.1 M)",
+   "Luka Rukavac (3.1 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Uvala Stončica est une anse de Vis, en Dalmatie centrale. Elle s'ouvre sur la côte nord-est de l'île, près du cap du même nom, à environ 4 milles à l'est de Vis, le port d'entrée le plus proche. Aucune route ne la dessert : on y vient par la mer ou à pied. Le site est calme et le paysage très beau.",
+   "On mouille à l'ancre ou sur une bouée, par 2 à 20 m, sur sable et roche. Les bouées sont gérées par le port de Vis. On ne peut pas les réserver et elles sont souvent prises. L'anse abrite des vents d'est à nord-ouest en passant par le sud, mais la houle de nord et de nord-est y entre. À l'approche, les dangers sont balisés : restez attentif.",
+   "Au fond de l'anse, une petite plage permet de débarquer les pieds dans l'eau. On y trouve un restaurant et un bar. Les fonds se prêtent à la plongée. Un sentier mène au phare du cap Stončica. Il n'y a ni gazole ni essence."
+  ],
+  "histoire": [
+   [
+    "1865",
+    "Le phare de Stončica est construit sur le cap qui marque l'entrée de l'anse, à la pointe est de Vis ; il sert de feu d'atterrissage pour la région de Split."
+   ]
+  ],
+  "sources": [
+   "https://ibiblio.org/lighthouse/hrdc.htm",
+   "https://blog.medgulets.com/croatia/split/stoncica-bay",
+   "https://www.sea-seek.com/en/Rt-Stoncica-Vis"
+  ],
+  "remarque": "Le nombre de bouées n'est pas donné : les relevés vont de 6 à 24. La règle des 150 m n'est pas reprise, car son texte est flou et aucun site officiel ne la confirme. Sur la date du phare, Wikipédia donne 1866, deux autres pages 1865 ; 1865 est retenu. La hauteur de la tour n'est pas donnée : les pages ne sont pas d'accord. Une page dit l'anse abritée de tous les vents, mais j'ai gardé l'exposition à la houle de nord et nord-est indiquée dans les faits relevés. La page sailingeurope n'a pas pu être lue (erreur 403).",
+  "_tours": 7,
+  "_cout_usd": 0.12130249999999998,
+  "_faux": []
+ },
+ "verifie": true
+}

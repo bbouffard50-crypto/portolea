@@ -1,0 +1,16 @@
+{
+ "sites": [
+  {
+   "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2022_01_8_76.html",
+   "genre": "reglementation",
+   "justification": "Règlement officiel (NN 8/2022) du parc de Telašćica : sidrage interdit dans le parc, amarrage seulement aux emplacements balisés, zones et bouées de plongée."
+  },
+  {
+   "url": "https://www.dugiotok.hr/en/attractions-telascica",
+   "genre": "tourisme",
+   "justification": "Office de tourisme de Sali : présente la baie comme mouillage sûr, avec des corps-morts aménagés pour les bateaux, et renvoie à la billetterie du parc."
+  }
+ ],
+ "_tours": 9,
+ "_cout_usd": 0.09450439999999999
+}

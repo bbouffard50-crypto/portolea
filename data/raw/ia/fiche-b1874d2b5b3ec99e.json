@@ -1,0 +1,61 @@
+{
+ "empreinte": "36936345d577c634a468bd97b8973dfa90adc54c",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Uvala Tiha",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie du Sud"
+  ],
+  "repere": "42.583, 18.221",
+  "texte_publie": "Un mouillage de la Dalmatie du Sud, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage sur bouée ou à l’ancre (Type d’installation)",
+    "Ancre ; Bouée (Type de mouillage)",
+    "Quelques bouées (5 selon une fiche), concessionnaire local, pour yachts jusqu'à 25 m (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "sable ; vase (Nature du fond)",
+    "4–8 (Profondeur (m, ex. 3–8))",
+    "Autorisé (Statut réglementaire)",
+    "Mouillage payant  ;  bouées tenues par un concessionnaire local (Détail du statut (texte court))",
+    "Bruit important des avions de l'aéroport de Dubrovnik voisin (Calme : précision)",
+    "Délicate, de jour seulement (Approche)"
+   ]
+  },
+  "voisins": []
+ },
+ "reponse": {
+  "description": [
+   "Uvala Tiha est un mouillage de la Dalmatie du Sud, en Croatie. La baie occupe le flanc est de Cavtat, bourg de la commune de Konavle à 15 km au sud de Dubrovnik, de l'autre côté de la presqu'île de Rat par rapport au port de la ville. Hôtels et plages bordent son rivage.",
+   "On y trouve quelques bouées, 5 au total, gérées par un concessionnaire local et prévues pour des unités jusqu'à 25 m. On peut aussi mouiller sur ancre par 4 à 8 m, sur fond de sable et de vase, en restant à l'écart des bouées. Le mouillage est payant. L'approche est délicate : on n'entre que de jour. La baie est bien abritée de la plupart des vents, mais pas de la bora ni de la tramontane.",
+   "La vieille ville de Cavtat est toute proche, à pied : quais, restaurants et commerces. Les avions de l'aéroport de Dubrovnik, tout proche, font beaucoup de bruit."
+  ],
+  "histoire": [
+   [
+    "VIe siècle av. J.-C.",
+    "Des colons grecs venus de Corinthe fondent Epidauros sur le site de l'actuelle Cavtat."
+   ],
+   [
+    "228 av. J.-C.",
+    "La ville passe sous domination romaine et prend le nom d'Epidaurum."
+   ],
+   [
+    "VIIe siècle",
+    "Avars et Slaves détruisent la ville, et ses réfugiés vont s'établir sur l'îlot de Laus, à l'origine de Dubrovnik."
+   ]
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Cavtat",
+   "https://enavtika.si/en/luka-tiha-cavtat-dubrovacko-neretvanska",
+   "https://sea-seek.com/en/Uvala-Tiha-Cavtat"
+  ],
+  "remarque": "Les sites lus ne s'accordent pas sur la profondeur : 3 à 4 m sur l'un, 2 à 5 m dans un autre passage du même site, et 6 à 8 m chez un loueur. Le texte garde les 4 à 8 m relevés sur les cartes. Sur 5 bouées, 3 ou 4 seulement seraient en général libres pour les visiteurs. Cette information n'a pas été retenue.",
+  "_tours": 7,
+  "_cout_usd": 0.1660251,
+  "_faux": []
+ },
+ "verifie": true
+}

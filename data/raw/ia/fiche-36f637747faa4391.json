@@ -1,0 +1,58 @@
+{
+ "empreinte": "254fce8c0d935ccb695a69c66130a782fe418750",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Uvala Tripuljak",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie du Nord",
+   "Dugi Otok"
+  ],
+  "repere": "43.898, 15.151",
+  "texte_publie": "Un mouillage de Dugi Otok, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage sur bouée ou à l’ancre (Type d’installation)",
+    "Ancre ; Bouée (Type de mouillage)",
+    "Env. 30 bouées  ;  ticket du parc naturel requis (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Grand plan d’eau (Capacité)",
+    "1,5–10 (Profondeur (m, ex. 3–8))",
+    "N ; NO ; O (Secteurs abrités du vent)",
+    "Autorisé (Statut réglementaire)",
+    "Ticket journalier du parc requis  ;  bouées ou ancre (Détail du statut (texte court))",
+    "Tarif 2015 : 200 HRK/jour jusqu'à 11 m, 350 HRK jusqu'à 18 m (Détail du prix)",
+    "Juillet-août : places vite prises  ;  mai-juin et sept-oct plus calmes (Période chargée)",
+    "Absent (Gazole)",
+    "Absent (Essence)"
+   ]
+  },
+  "voisins": [
+   "Uvala Mir (0.5 M)",
+   "Luka Telašćica (1.0 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Uvala Tripuljak est une anse de la partie ouest de la baie de Telašćica, au sud-est de Dugi Otok, dans le parc naturel du même nom. Elle s'ouvre à 0,5 mille au nord de l'anse de Mir et offre un bon abri par vents de N, NO et O.",
+   "On s'y amarre sur l'une des 30 bouées environ, ou on mouille sur son ancre, par 1,5 à 10 m. Un ticket journalier du parc est exigé ; en 2015, il coûtait 200 HRK par jour jusqu'à 11 m et 350 HRK jusqu'à 18 m. En juillet-août, les bouées sont prises tôt ; mai-juin et septembre-octobre sont plus calmes. Il n'y a ni gazole ni essence : la station la plus proche est à Zaglav, à 9 milles.",
+   "À terre, un court sentier mène au lac salé de Mir, que la mer alimente à travers la roche, et aux hautes falaises de la côte extérieure."
+  ],
+  "histoire": [
+   [
+    "1988",
+    "La baie de Telašćica et ses abords sont classés parc naturel."
+   ]
+  ],
+  "sources": [
+   "https://enavtika.si/en/galerija/sidrisce-tripuljak-dugi-otok",
+   "https://en.wikipedia.org/wiki/Tela%C5%A1%C4%87ica"
+  ],
+  "_tours": 7,
+  "_cout_usd": 0.1495567,
+  "_faux": []
+ },
+ "verifie": true
+}

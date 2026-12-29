@@ -1,0 +1,156 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Prožurska Luka",
+ "nom": "Prožurska Luka",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Prožurska Luka est une petite baie découpée dans la côte nord de Mljet, en Croatie, au pied du hameau de Prožura. Le village du bord de l’eau compte 48 habitants. La baie voisine de Luka Okuklje se trouve à 1,0 mille. La baie est bien abritée, sauf par vent de nord-est. Les fonds vont de 2 à 15 m et la place est comptée : on y loge une dizaine de bateaux.",
+   "L’ancre est interdite et les bouées sont obligatoires. On compte environ 25 bouées, réparties en 2 champs tenus par des konobas, pour une longueur maximale de 15 m. On peut aussi s’amarrer au quai ou prendre une aussière à terre. La bouée est gratuite si l’on dîne au restaurant. En été, la baie est fréquentée : mieux vaut arriver tôt ou réserver auprès des restaurants.",
+   "À terre, les restaurants de poisson donnent directement sur l’eau. On y trouve de l’eau au quai. Une petite plage de galets permet de débarquer les pieds dans l’eau et de se baigner. Le soir, la cuisine locale et les produits de l’île font l’essentiel de l’escale."
+  ],
+  "histoire": []
+ },
+ "faits": [
+  {
+   "affirmation": "La baie voisine de Luka Okuklje se trouve à 1,0 mille de Prožurska Luka.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie de Prožurska Luka est bien abritée, sauf par vent de nord-est.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les fonds de Prožurska Luka vont de 2 à 15 m.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La place est comptée à Prožurska Luka : on y loge une dizaine de bateaux.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'ancre est interdite à Prožurska Luka.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les bouées sont obligatoires à Prožurska Luka.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Prožurska Luka compte environ 25 bouées, réparties en 2 champs tenus par des konobas.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les bouées de Prožurska Luka acceptent une longueur maximale de 15 m.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Prožurska Luka, on peut s'amarrer au quai ou prendre une aussière à terre.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La bouée est gratuite à Prožurska Luka si l'on dîne au restaurant.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En été, Prožurska Luka est fréquentée : mieux vaut arriver tôt ou réserver auprès des restaurants.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "On trouve de l'eau au quai de Prožurska Luka.",
+   "type": "securite"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  },
+  {
+   "n": 1,
+   "statut": "introuvable",
+   "correction": "Les sources ne concordent pas : certaines évoquent une houle venant du nord-est, Marinatips donne la baie exposée au sud-est et conseille d'éviter les forts vents de sud-est et de nord.",
+   "url": "https://www.marinatips.com/catalog/luka-prozura-prozura-opcina-mljet-mljet-croatia"
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://my-sea.com/en/poi/croatia/south-dalmatia/mljet/prozura/konoba-barba-buoy-field/2283383a-3e5b-43d4-b205-c7a35f254a4d"
+  },
+  {
+   "n": 3,
+   "statut": "contredit",
+   "correction": "La capacité dépasse largement une dizaine de bateaux : Konoba Barba annonce 15 postes et Marijina Konoba 7 bouées plus 4 places au ponton, soit environ 25 bouées en tout selon Navily.",
+   "url": "https://enavtika.si/en/gostilna-barba-mljet"
+  },
+  {
+   "n": 4,
+   "statut": "introuvable",
+   "correction": "Aucune source officielle : Navily indique « ancre interdite », alors que la fiche de Konoba Barba dit qu'on peut mouiller sur son ancre près du restaurant si l'on arrive tard.",
+   "url": "https://enavtika.si/en/gostilna-barba-mljet"
+  },
+  {
+   "n": 5,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 6,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.marinatips.com/catalog/luka-prozura-prozura-opcina-mljet-mljet-croatia"
+  },
+  {
+   "n": 7,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.marinatips.com/catalog/luka-prozura-prozura-opcina-mljet-mljet-croatia"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.marinatips.com/catalog/luka-prozura-prozura-opcina-mljet-mljet-croatia"
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/gostilna-marijina-konoba-mljet"
+  },
+  {
+   "n": 11,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  }
+ ],
+ "autres": 5,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « La baie de Prožurska Luka est bien abritée, sauf par vent de nord-est. » → retirer, ou dire sans chiffre ni promesse",
+  "FAUX : « La place est comptée à Prožurska Luka : on y loge une dizaine de bateaux. » → fait juste : La capacité dépasse largement une dizaine de bateaux : Konoba Barba annonce 15 postes et Marijina Konoba 7 bouées plus 4 places au ponton, soit environ 25 bouées en tout selon Navily.",
+  "SÉCURITÉ INTROUVABLE : « L'ancre est interdite à Prožurska Luka. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Les bouées sont obligatoires à Prožurska Luka. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Les bouées de Prožurska Luka acceptent une longueur maximale de 15 m. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « On trouve de l'eau au quai de Prožurska Luka. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Prožurska Luka est une petite baie découpée dans la côte nord de Mljet, en Croatie, au pied du hameau de Prožura. Le village du bord de l’eau compte 48 habitants. La baie voisine de Luka Okuklje se trouve à 1,0 mille. Les fonds vont de 2 à 15 m. La capacité dépasse largement une dizaine de bateaux.",
+   "On compte environ 25 bouées, réparties en 2 champs tenus par des konobas. On peut aussi s’amarrer au quai ou prendre une aussière à terre. La bouée est gratuite si l’on dîne au restaurant. En été, la baie est fréquentée : mieux vaut arriver tôt ou réserver auprès des restaurants.",
+   "À terre, les restaurants de poisson donnent directement sur l’eau. Une petite plage de galets permet de débarquer les pieds dans l’eau et de se baigner. Le soir, la cuisine locale et les produits de l’île font l’essentiel de l’escale."
+  ],
+  "histoire": []
+ },
+ "refus": []
+}

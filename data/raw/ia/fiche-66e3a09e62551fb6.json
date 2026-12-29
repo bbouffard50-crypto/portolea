@@ -1,0 +1,57 @@
+{
+ "empreinte": "1489f3630fd039fea9effea1f1f799745a0e65a4",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Uvala Vrulje",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie du Nord",
+   "Kornati",
+   "Kornat"
+  ],
+  "repere": "43.811, 15.300",
+  "texte_publie": "Un mouillage de Kornat, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage sur bouée ou à l’ancre (Type d’installation)",
+    "Ancre ; Bouée (Type de mouillage)",
+    "18 bouées, posées par le parc national des Kornati  ;  réservation non vérifiée (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "sable ; herbier (Nature du fond)",
+    "2–8 (Profondeur (m, ex. 3–8))",
+    "N ; NE ; E ; SE ; S ; O ; NO (Secteurs abrités du vent)",
+    "Restreint (zone, période) (Statut réglementaire)",
+    "Parc national des Kornati : ancrage interdit hors mouillages désignés  ;  ticket d'entrée requis (Détail du statut (texte court))",
+    "Ticket du parc, 0–11 m : 300 HRK/jour (tarif 2021, à vérifier) (Détail du prix)",
+    "Sur place (Restaurant)",
+    "Absent (Gazole)",
+    "Absent (Essence)"
+   ]
+  },
+  "voisins": [
+   "Uvala Lojena (2.3 M)",
+   "ACI Marina Piškera (3.7 M)",
+   "ACI Marina Žut (4.4 M)",
+   "Uvala Lavsa (4.4 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Uvala Vrulje est un mouillage de Kornat, en Croatie, la plus grande île de l'archipel des Kornati. Il se trouve à peu près au milieu de la côte sud-ouest de l'île, dans le parc national des Kornati. La baie compte deux bras. Le bras est abrite un petit hameau occupé en saison, entouré de quais, qu'on repère facilement depuis le large. Son nom vient d'une source d'eau douce sous-marine, dans la partie ouest de la baie.",
+   "Le parc y a posé 18 bouées. On peut aussi mouiller sur ancre, par 2 à 8 m, sur un fond de sable et d'herbier : il faut éviter de jeter l'ancre dans l'herbier. L'abri est bon par la plupart des vents, mais la baie reste ouverte au sud-ouest.",
+   "À terre, on trouve un restaurant, une petite épicerie de base et un point d'accueil du parc. Il n'y a ni gazole ni essence. Hors saison, les commerces sont fermés."
+  ],
+  "histoire": [],
+  "sources": [
+   "https://www.sea-seek.com/en/Luka-Vrulje-Kornat-",
+   "https://www.kornati.hr/en/national-park-kornati"
+  ],
+  "remarque": "Statut légal : seule l'appartenance au parc national est confirmée par un site officiel. L'obligation du ticket, l'interdiction de mouiller hors des zones désignées et le tarif de 2021 ne le sont pas ; ils ont été omis. Pour l'histoire, aucun fait établi n'a été trouvé à moins de deux milles, d'où la liste vide.",
+  "_tours": 7,
+  "_cout_usd": 0.1507057,
+  "_faux": []
+ },
+ "verifie": true
+}

@@ -1,0 +1,162 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Uvala Tripuljak",
+ "nom": "Uvala Tripuljak",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Uvala Tripuljak est une anse de la partie ouest de la baie de Telašćica, au sud-est de Dugi Otok, dans le parc naturel du même nom. Elle s’ouvre à 0,5 mille au nord de l’anse de Mir et offre un bon abri par vents de N, NO et O.",
+   "On s’y amarre sur l’une des 30 bouées environ, ou on mouille sur son ancre, par 1,5 à 10 m. Un ticket journalier du parc est exigé ; en 2015, il coûtait 200 HRK par jour jusqu’à 11 m et 350 HRK jusqu’à 18 m. En juillet-août, les bouées sont prises tôt ; mai-juin et septembre-octobre sont plus calmes. Il n’y a ni gazole ni essence : la station la plus proche est à Zaglav, à 9 milles.",
+   "À terre, un court sentier mène au lac salé de Mir, que la mer alimente à travers la roche, et aux hautes falaises de la côte extérieure."
+  ],
+  "histoire": [
+   [
+    "1988",
+    "La baie de Telašćica et ses abords sont classés parc naturel."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "Uvala Tripuljak s'ouvre à 0,5 mille au nord de l'anse de Mir.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Uvala Tripuljak offre un bon abri par vents de nord, nord-ouest et ouest.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Tripuljak, on peut s'amarrer sur l'une des 30 bouées environ.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Tripuljak, on peut mouiller sur ancre par 1,5 à 10 m de fond.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Tripuljak, un ticket journalier du parc naturel est exigé.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En 2015, le ticket journalier du parc à Uvala Tripuljak coûtait 200 HRK par jour pour un bateau jusqu'à 11 m.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En 2015, le ticket journalier du parc à Uvala Tripuljak coûtait 350 HRK par jour pour un bateau jusqu'à 18 m.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Tripuljak, les bouées sont prises tôt en juillet et août.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Tripuljak, le mouillage est plus calme en mai-juin et en septembre-octobre.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Uvala Tripuljak ne dispose ni de gazole ni d'essence.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La station de carburant la plus proche d'Uvala Tripuljak se trouve à Zaglav, à 9 milles.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En 1988, la baie de Telašćica et ses abords sont classés parc naturel.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/galerija/sidrisce-tripuljak-dugi-otok"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/galerija/sidrisce-tripuljak-dugi-otok"
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/galerija/sidrisce-tripuljak-dugi-otok"
+  },
+  {
+   "n": 3,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/galerija/sidrisce-tripuljak-dugi-otok"
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://pp-telascica.hr/pricelist/?lang=en"
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/galerija/sidrisce-tripuljak-dugi-otok"
+  },
+  {
+   "n": 6,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/galerija/sidrisce-tripuljak-dugi-otok"
+  },
+  {
+   "n": 7,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 8,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/galerija/sidrisce-tripuljak-dugi-otok"
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/galerija/sidrisce-tripuljak-dugi-otok"
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://pp-telascica.hr/legislation/?lang=en"
+  }
+ ],
+ "autres": 5,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « À Uvala Tripuljak, les bouées sont prises tôt en juillet et août. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Uvala Tripuljak, le mouillage est plus calme en mai-juin et en septembre-octobre. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Uvala Tripuljak est une anse de la partie ouest de la baie de Telašćica, au sud-est de Dugi Otok, dans le parc naturel du même nom. Elle s’ouvre à 0,5 mille au nord de l’anse de Mir et offre un bon abri par vents de N, NO et O.",
+   "On s’y amarre sur l’une des 30 bouées environ, ou on mouille sur son ancre, par 1,5 à 10 m. Un ticket journalier du parc est exigé ; en 2015, il coûtait 200 HRK par jour jusqu’à 11 m et 350 HRK jusqu’à 18 m. Il n’y a ni gazole ni essence : la station la plus proche est à Zaglav, à 9 milles.",
+   "À terre, un court sentier mène au lac salé de Mir, que la mer alimente à travers la roche, et aux hautes falaises de la côte extérieure."
+  ],
+  "histoire": [
+   [
+    "1988",
+    "La baie de Telašćica et ses abords sont classés parc naturel."
+   ]
+  ]
+ },
+ "refus": []
+}

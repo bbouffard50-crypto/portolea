@@ -1,0 +1,153 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Uvala Mezuporat",
+ "nom": "Uvala Mezuporat",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Uvala Mezuporat s’ouvre sur la côte est de Biševo, petite île calcaire au sud-ouest de Vis, en Dalmatie centrale. C’est de cette anse que partent les bateaux agréés pour la Grotte bleue (Modra špilja), toute proche dans l’anse de Balun : un voilier privé ne peut pas y entrer, on débarque ici pour rejoindre une de ces barques.",
+   "L’anse abrite des vents de sud-ouest et d’ouest, mais reste ouverte au nord et à l’est ; par bora ou tramontane, mieux vaut gagner Komiža. On s’amarre sur bouée ou on mouille par 8 m sur un fond d’herbier de posidonie ; un champ de bouées écologiques sert à protéger ces prairies, qui repoussent très lentement. Pas d’eau au quai.",
+   "Le lieu est fréquenté et animé en journée, avec le va-et-vient des vedettes venues voir la grotte, puis se calme le soir. À terre, le sentier géologique de l’île et le plateau intérieur offrent une promenade."
+  ],
+  "histoire": [
+   [
+    "1050",
+    "L’église Saint-Sylvestre est bâtie sur le plateau de Biševo ; des bénédictins fondent ensuite un monastère près d’elle."
+   ],
+   [
+    "1884",
+    "Sur la suggestion du baron Eugen von Ransonnet, on perce une entrée artificielle au-dessus de l’eau pour que les barques puissent entrer dans la Grotte bleue, voisine dans l’anse de Balun."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "Un voilier privé ne peut pas entrer dans la Grotte bleue depuis Uvala Mezuporat : il faut débarquer à Uvala Mezuporat et rejoindre une barque agréée.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'anse d'Uvala Mezuporat (Biševo) est abritée des vents de sud-ouest et d'ouest.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'anse d'Uvala Mezuporat (Biševo) reste ouverte au nord et à l'est.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Par bora ou tramontane, il vaut mieux gagner Komiža plutôt que de rester à Uvala Mezuporat.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Mezuporat, on peut s'amarrer sur bouée ou mouiller par 8 m sur un fond d'herbier de posidonie.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Mezuporat, un champ de bouées écologiques sert à protéger les herbiers de posidonie, qui repoussent très lentement.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il n'y a pas d'eau au quai d'Uvala Mezuporat.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'église Saint-Sylvestre est bâtie en 1050 sur le plateau de Biševo.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "Des bénédictins fondent un monastère près de l'église Saint-Sylvestre, sur le plateau de Biševo, après la construction de celle-ci.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "En 1884, sur la suggestion du baron Eugen von Ransonnet, on perce une entrée artificielle au-dessus de l'eau pour que les barques puissent entrer dans la Grotte bleue, voisine de l'anse de Balun.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://total-croatia-news.com/news/travel/visiting-the-blue-cave-in-2017-what-you-need-to-know/"
+  },
+  {
+   "n": 1,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 2,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 3,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 4,
+   "statut": "introuvable",
+   "correction": "",
+   "url": "https://www.danielis-yachting.com/en/sailing-guide/bisevo/"
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.geopark-vis.com/eng/geostaza-bisevo"
+  },
+  {
+   "n": 6,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.geopark-vis.com/eng/geostaza-bisevo"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.geopark-vis.com/eng/geostaza-bisevo"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://showcaves.com/english/hr/showcaves/Modra.html"
+  }
+ ],
+ "autres": 5,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « L'anse d'Uvala Mezuporat (Biševo) est abritée des vents de sud-ouest et d'ouest. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « L'anse d'Uvala Mezuporat (Biševo) reste ouverte au nord et à l'est. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Par bora ou tramontane, il vaut mieux gagner Komiža plutôt que de rester à Uvala Mezuporat. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Uvala Mezuporat, on peut s'amarrer sur bouée ou mouiller par 8 m sur un fond d'herbier de posidonie. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Il n'y a pas d'eau au quai d'Uvala Mezuporat. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Uvala Mezuporat s’ouvre sur la côte est de Biševo, petite île calcaire au sud-ouest de Vis, en Dalmatie centrale. C’est de cette anse que partent les bateaux agréés pour la Grotte bleue (Modra špilja), toute proche dans l’anse de Balun : un voilier privé ne peut pas y entrer, on débarque ici pour rejoindre une de ces barques.",
+   "Renseignez-vous à Komiža sur l’abri qu’offre l’anse selon le vent, et sur les possibilités d’amarrage et d’avitaillement en eau. Un champ de bouées écologiques sert à protéger les prairies de posidonie, qui repoussent très lentement.",
+   "Le lieu est fréquenté et animé en journée, avec le va-et-vient des vedettes venues voir la grotte, puis se calme le soir. À terre, le sentier géologique de l’île et le plateau intérieur offrent une promenade."
+  ],
+  "histoire": [
+   [
+    "1050",
+    "L’église Saint-Sylvestre est bâtie sur le plateau de Biševo ; des bénédictins fondent ensuite un monastère près d’elle."
+   ],
+   [
+    "1884",
+    "Sur la suggestion du baron Eugen von Ransonnet, on perce une entrée artificielle au-dessus de l’eau pour que les barques puissent entrer dans la Grotte bleue, voisine dans l’anse de Balun."
+   ]
+  ]
+ },
+ "refus": []
+}

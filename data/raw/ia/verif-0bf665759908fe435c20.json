@@ -1,0 +1,134 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Luka Sveta Fuska",
+ "nom": "Luka Sveta Fuska",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Luka Sveta Fuska est une petite baie de la côte sud-ouest de Krk, dans le Kvarner, à l’ouest de la ville de Krk. Le village de Pinezići se trouve sur le plateau, environ 100 m au-dessus. Une route descend jusqu’à l’eau, et la crique attire beaucoup de baigneurs et de petites embarcations locales.",
+   "Le plan d’eau est vaste. Il est abrité des vents de nord-est et de sud-est, donc de la bora et du jugo. On mouille sur ancre dans la baie ou on s’amarre au quai du petit port public, ouvert aux bateaux de 12 m au plus. Le port suit le règlement de l’autorité portuaire de Krk. Au quai, on trouve de l’eau, une cale de halage, une grue et des poubelles.",
+   "Le lieu est animé en journée, avec la circulation sur la route d’accès et les nageurs autour des bateaux. Le soir, une fois la plage vidée, la baie redevient plus calme."
+  ],
+  "histoire": []
+ },
+ "faits": [
+  {
+   "affirmation": "Le plan d'eau de Luka Sveta Fuska est vaste.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le plan d'eau de Luka Sveta Fuska est abrité des vents de nord-est et de sud-est, donc de la bora et du jugo.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Luka Sveta Fuska, on peut mouiller sur ancre dans la baie.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Luka Sveta Fuska, on peut s'amarrer au quai du petit port public.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le petit port public de Luka Sveta Fuska est ouvert aux bateaux de 12 m au plus.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le petit port public de Luka Sveta Fuska suit le règlement de l'autorité portuaire de Krk.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Au quai du petit port public de Luka Sveta Fuska, on trouve de l'eau.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Au quai du petit port public de Luka Sveta Fuska, on trouve une cale de halage.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Au quai du petit port public de Luka Sveta Fuska, on trouve une grue.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Au quai du petit port public de Luka Sveta Fuska, on trouve des poubelles.",
+   "type": "securite"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "introuvable",
+   "correction": "Aucune source ne qualifie le plan d'eau de « vaste ». La ZLUK donne une surface maritime portuaire de 47 910 m² (environ 4,8 ha), ce qui est modeste.",
+   "url": "https://zluk.hr/luka/luka-sv-fuska"
+  },
+  {
+   "n": 1,
+   "statut": "introuvable",
+   "correction": "Seul sea-seek.com, un site participatif avec un texte de 2011, dit que la baie est un abri par bora et sirocco. Aucune source officielle ou datée récente ne le confirme, et la baie s'ouvre à l'ouest.",
+   "url": "https://sea-seek.com/en/Uvala-Sv-Fuska-Krk-"
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://zluk.hr/luka/luka-sv-fuska"
+  },
+  {
+   "n": 3,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://zluk.hr/luka/luka-sv-fuska"
+  },
+  {
+   "n": 4,
+   "statut": "introuvable",
+   "correction": "Aucune source officielle ne donne de longueur maximale de 12 m pour les bateaux admis au port de Sv. Fuska.",
+   "url": ""
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://zluk.hr/luka/luka-sv-fuska"
+  },
+  {
+   "n": 6,
+   "statut": "introuvable",
+   "correction": "La fiche officielle de la ZLUK mentionne l'électricité mais pas l'eau au quai. Seule une photo de 2008 sur sea-seek.com montre un point d'eau du côté est de la baie.",
+   "url": "https://zluk.hr/luka/luka-sv-fuska"
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://zluk.hr/luka/luka-sv-fuska"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://zluk.hr/luka/luka-sv-fuska"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://zluk.hr/luka/luka-sv-fuska"
+  }
+ ],
+ "autres": 6,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « Le plan d'eau de Luka Sveta Fuska est vaste. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Le plan d'eau de Luka Sveta Fuska est abrité des vents de nord-est et de sud-est, donc de la bora et du jugo. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Le petit port public de Luka Sveta Fuska est ouvert aux bateaux de 12 m au plus. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Au quai du petit port public de Luka Sveta Fuska, on trouve de l'eau. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Luka Sveta Fuska est une petite baie de la côte sud-ouest de Krk, dans le Kvarner, à l’ouest de la ville de Krk. Le village de Pinezići se trouve sur le plateau, environ 100 m au-dessus. Une route descend jusqu’à l’eau, et la crique attire beaucoup de baigneurs et de petites embarcations locales.",
+   "On mouille sur ancre dans la baie ou on s’amarre au quai du petit port public. Renseignez-vous à la capitainerie sur l’abri et la taille de bateau admise. Le port suit le règlement de l’autorité portuaire de Krk. Au quai, on trouve une cale de halage, une grue et des poubelles.",
+   "Le lieu est animé en journée, avec la circulation sur la route d’accès et les nageurs autour des bateaux. Le soir, une fois la plage vidée, la baie redevient plus calme."
+  ],
+  "histoire": []
+ },
+ "refus": []
+}

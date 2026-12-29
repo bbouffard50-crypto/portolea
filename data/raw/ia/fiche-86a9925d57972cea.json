@@ -1,0 +1,61 @@
+{
+ "empreinte": "71fe34ec291bde1fad9ba9d5f06ae1d59bc2e90d",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Îlots des Canadells",
+  "genre": "mouillage",
+  "pays": "France",
+  "zones": [
+   "Occitanie"
+  ],
+  "repere": "42.447, 3.171",
+  "texte_publie": "Un mouillage d’Occitanie, France.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage à l’ancre (Type d’installation)",
+    "Ancre (Type de mouillage)",
+    "S ; SO ; O ; NO ; N (Secteurs abrités du vent)",
+    "Technique : récifs, casiers (Approche)",
+    "À proximité (1 à 3 km) (Plein d’eau au quai)"
+   ]
+  },
+  "voisins": [
+   "Anse de Peyrefite (0.9 M)",
+   "Cap l'Abeille (1.9 M)",
+   "Baie de Banyuls (2.8 M)",
+   "Anse de Paulilles (3.9 M)",
+   "Anse Sainte-Catherine (4.3 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Les îlots des Canadells sont des rochers à fleur d'eau au pied du cap Canadell, sur la Côte Vermeille, entre Banyuls-sur-Mer et Cerbère, juste au nord du village de Cerbère. Ce mouillage d'Occitanie, en France, se trouve dans la réserve naturelle marine de Cerbère-Banyuls, au pied d'une côte de schiste abrupte où passe la route d'Espagne.",
+   "On mouille à l'ancre. Le site est abrité des vents de S, SO, O, NO et N, mais reste ouvert à l'est. Faites l'approche avec soin : récifs et casiers de pêche sont nombreux autour des îlots. Dans la réserve, l'ancre est interdite dans la zone de protection renforcée du cap Rédéris et dans l'anse de Peyrefite voisine, qui est équipée de bouées.",
+   "Le cap Canadell est un site de plongée réputé : le tombant descend de 12 m à 32 m environ, avec du corail rouge et des homards. On peut faire le plein d'eau au quai, entre 1 et 3 km du mouillage. Les commerces sont à Cerbère et à Banyuls-sur-Mer."
+  ],
+  "histoire": [
+   [
+    "1974",
+    "Le 26 février 1974, la création de la réserve naturelle marine de Cerbère-Banyuls en fait la première réserve naturelle exclusivement marine de France."
+   ],
+   [
+    "2011",
+    "La réserve est intégrée au périmètre du Parc naturel marin du golfe du Lion."
+   ]
+  ],
+  "sources": [
+   "https://www.tourisme-pyreneesorientales.com/es/destino/reserve-naturelle-marine-de-cerbere-banyuls-cerbere-es-5742660/",
+   "https://www.ledepartement66.fr/wp-content/uploads/2019/07/Reservemarine-brochure-2020.pdf",
+   "https://ledepartement66.fr/wp-content/uploads/2025/01/2022_005_AP_Reglementation-RNM-Cerbere-Banyuls-66.pdf",
+   "https://www.occitanie.developpement-durable.gouv.fr/IMG/pdf/07_avis_rapport_csrpn_zmel_banyuls_public.pdf",
+   "https://www.tourisme-pyreneesorientales.com/activites/plongee-cap-cerbere-cerbere-fr-5786481/"
+  ],
+  "remarque": "Je n'ai pas pu lire l'arrêté préfectoral n°005/2022 (texte compressé illisible). Les interdictions d'ancrage citées, dans la zone de protection renforcée du cap Rédéris et dans l'anse de Peyrefite, viennent des extraits de recherche, pas du texte complet. Je n'ai trouvé aucune règle propre aux îlots des Canadells. Certaines pages sources n'ont pas pu être ouvertes : la plaquette de la réserve était trop lourde et l'article de presse était bloqué (erreur 403). Je n'ai pas lu l'avis CSRPN sur Peyrefite ; seul son extrait de recherche a servi. Les chiffres de plongée (12 à 32 m) viennent des extraits sur le centre de plongée de Cerbère, la page elle-même n'a pas été ouverte. La position juste au nord de Cerbère est déduite du repère et des voisins.",
+  "_tours": 9,
+  "_cout_usd": 0.22361409999999998,
+  "_faux": []
+ },
+ "verifie": true
+}

@@ -1,0 +1,57 @@
+{
+ "empreinte": "107616ba21075749b38dbbcf26f8a7432e6e6252",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Uvala Mezuporat",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie centrale",
+   "Biševo"
+  ],
+  "repere": "42.982, 16.020",
+  "texte_publie": "Un mouillage de Biševo, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage sur bouée ou à l’ancre (Type d’installation)",
+    "Bouée ; Ancre (Type de mouillage)",
+    "herbier (Nature du fond)",
+    "8 (Profondeur (m, ex. 3–8))",
+    "SO ; O (Secteurs abrités du vent)",
+    "excursions ; culture et patrimoine (Activités)",
+    "Animé en journée (Calme)",
+    "Fréquenté (Affluence)",
+    "Absent (Plein d’eau au quai)"
+   ]
+  },
+  "voisins": []
+ },
+ "reponse": {
+  "description": [
+   "Uvala Mezuporat s'ouvre sur la côte est de Biševo, petite île calcaire au sud-ouest de Vis, en Dalmatie centrale. C'est de cette anse que partent les bateaux agréés pour la Grotte bleue (Modra špilja), toute proche dans l'anse de Balun : un voilier privé ne peut pas y entrer, on débarque ici pour rejoindre une de ces barques.",
+   "L'anse abrite des vents de sud-ouest et d'ouest, mais reste ouverte au nord et à l'est ; par bora ou tramontane, mieux vaut gagner Komiža. On s'amarre sur bouée ou on mouille par 8 m sur un fond d'herbier de posidonie ; un champ de bouées écologiques sert à protéger ces prairies, qui repoussent très lentement. Pas d'eau au quai.",
+   "Le lieu est fréquenté et animé en journée, avec le va-et-vient des vedettes venues voir la grotte, puis se calme le soir. À terre, le sentier géologique de l'île et le plateau intérieur offrent une promenade."
+  ],
+  "histoire": [
+   [
+    "1050",
+    "L'église Saint-Sylvestre est bâtie sur le plateau de Biševo ; des bénédictins fondent ensuite un monastère près d'elle."
+   ],
+   [
+    "1884",
+    "Sur la suggestion du baron Eugen von Ransonnet, on perce une entrée artificielle au-dessus de l'eau pour que les barques puissent entrer dans la Grotte bleue, voisine dans l'anse de Balun."
+   ]
+  ],
+  "sources": [
+   "https://www.geopark-vis.com/eng/geostaza-bisevo",
+   "https://en.wikipedia.org/wiki/Blue_Grotto_(Bi%C5%A1evo)",
+   "https://www.yachtscroatia.com/croatia/destinations/split-area/discover-bisevo-croatian-island-we-all-dream-about"
+  ],
+  "_tours": 7,
+  "_cout_usd": 0.1626796,
+  "_faux": []
+ },
+ "verifie": true
+}

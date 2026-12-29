@@ -1,0 +1,71 @@
+{
+ "empreinte": "767e1359618f3678086b81e477d14c16cb653e62",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Skrivena Luka",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie du Sud",
+   "Lastovo"
+  ],
+  "repere": "42.733, 16.889",
+  "texte_publie": "Un mouillage de Lastovo, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage sur bouée ou à l’ancre (Type d’installation)",
+    "Ancre ; Bouée ; Quai (Type de mouillage)",
+    "Quelques bouées (15 à 30 selon les sources), devant le restaurant Porto Rosso (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Grand plan d’eau (Capacité)",
+    "sable vaseux ; herbier (Nature du fond)",
+    "4–12 (Profondeur (m, ex. 3–8))",
+    "À toute marée (Accès selon la marée)",
+    "NO ; SO (Houle venant de)",
+    "Oui (Vent irrégulier (rafales, catabatiques, évitage))",
+    "Bora forte en hiver  ;  vagues à l'entrée par vent de NO (Saison défavorable)",
+    "Autorisé (Statut réglementaire)",
+    "Dans le parc naturel de l'archipel de Lastovo : ticket d'entrée à payer à l'arrivée (Détail du statut (texte court))",
+    "Moyen (Trajet en annexe)",
+    "culture et patrimoine ; marchés et gastronomie ; nature (Activités)",
+    "Juillet et août : la baie se remplit vite, mieux vaut réserver (Période chargée)",
+    "Facile de jour (Approche)",
+    "Fréquenté (Affluence)",
+    "Très beau (Paysage)",
+    "Sur place (Restaurant)",
+    "Sur place (Plein d’eau au quai)",
+    "Sur place (Douches)",
+    "Sur place (Laverie)",
+    "Absent (Supermarché ou épicerie)",
+    "Sur place (Taxi ou bus)"
+   ]
+  },
+  "voisins": [
+   "Uvala Zaklopatica (2.5 M)",
+   "Luka Velji Lago (3.4 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Skrivena Luka, que les habitants appellent Portorus, est une grande baie de la côte sud de Lastovo, dans le parc naturel de l'archipel de Lastovo. Son entrée étroite ne se voit pas du large. Le phare de Struga, sur la falaise du cap, la signale.",
+   "L'approche est facile de jour, à toute marée. On mouille par 4 à 12 m sur un fond de sable vaseux avec des herbiers. On peut aussi prendre l'une des bouées (15 à 30) devant le restaurant Porto Rosso, qui a aussi un quai. Le vent tourne et arrive en rafales. La houle peut entrer de NO et de SO, et un vent de NO lève des vagues à l'entrée. La bora souffle fort en hiver. En juillet et août, la baie se remplit vite : mieux vaut réserver. Les gardes du parc passent à bord vendre le ticket d'entrée.",
+   "À terre, on trouve le restaurant, de l'eau au quai, des douches et une laverie, mais pas d'épicerie. Un taxi ou un bus mène au village de Lastovo. Sous l'eau, on peut voir des gorgones."
+  ],
+  "histoire": [
+   [
+    "1839",
+    "Construction du phare de Struga, sur la falaise qui garde l'entrée de la baie."
+   ]
+  ],
+  "sources": [
+   "https://tz-lastovo.hr/en/vodic-po-lastovu/naselja/skrivena-luka-bay/",
+   "https://en.wikipedia.org/wiki/Skrivena_Luka",
+   "https://www.parkovihrvatske.hr/en/park-prirode-lastovsko-otocje-v2"
+  ],
+  "_tours": 7,
+  "_cout_usd": 0.1613444,
+  "_faux": []
+ },
+ "verifie": true
+}

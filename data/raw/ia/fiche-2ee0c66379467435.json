@@ -1,0 +1,61 @@
+{
+ "empreinte": "d3661f49fd88fabd3fe8dc7d419c23975078da7a",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Uvala Maračol",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Kvarner",
+   "Unije"
+  ],
+  "repere": "44.645, 14.255",
+  "texte_publie": "Un mouillage d’Unije, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage sur bouée (Type d’installation)",
+    "Bouée (Type de mouillage)",
+    "50 bouées, arrière amarré, saison 15 avr.–30 oct.  ;  bouée visiteur signalée (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Grand plan d’eau (Capacité)",
+    "sable (Nature du fond)",
+    "2–12 (Profondeur (m, ex. 3–8))",
+    "16.8 (Longueur maximale (m))",
+    "Reste à flot (Assèche à basse mer)",
+    "N ; NE ; E ; NO ; O (Secteurs abrités du vent)",
+    "S ; SE (Houle venant de)",
+    "Sirocco (S à SE) : seul vent exposé  ;  bouées posées du 15 avr. au 30 oct. (Saison défavorable)",
+    "Bouées obligatoires (Statut réglementaire)",
+    "Bouées seulement : ancre personnelle interdite  ;  saison 15 avr.–30 oct. (Détail du statut (texte court))",
+    "Bouée selon la longueur : env. 40 € (12 m, 2023) à 90 € (15 m, 2025) (Détail du prix)",
+    "Haute saison (été) : bouées très demandées, arriver tôt (Période chargée)",
+    "Fréquenté (Affluence)",
+    "Aucun incident connu (Sûreté)",
+    "À proximité (1 à 3 km) (Restaurant)",
+    "À proximité (1 à 3 km) (Bar ou snack)",
+    "À proximité (1 à 3 km) (Supermarché ou épicerie)",
+    "Absent (Gazole)",
+    "Absent (Essence)"
+   ]
+  },
+  "voisins": []
+ },
+ "reponse": {
+  "description": [
+   "Uvala Maračol est une longue baie inhabitée sur la côte est d'Unije. Unije est une petite île croate du Kvarner, à l'ouest de Lošinj. Ouverte au sud, la baie s'enfonce entre des collines couvertes d'oliviers en terrasses. Elle protège des vents de nord, nord-est, est, nord-ouest et ouest. Seul le sirocco (S à SE) y entre, et il amène la houle.",
+   "Le mouillage se fait uniquement sur bouée : 50 bouées, posées du 15 avr. au 30 oct., chacune avec une amarre arrière. Il est interdit de mouiller sa propre ancre. Le fond est de sable, de 2 à 12 m, et les bateaux jusqu'à 16,8 m sont acceptés. Le prix dépend de la longueur : env. 40 € (12 m, 2023) à 90 € (15 m, 2025). Surveillez l'amarre arrière, qui peut se prendre dans l'hélice. L'été, les bouées partent vite : mieux vaut arriver tôt.",
+   "Un chemin mène à pied au village d'Unije, sur la côte ouest, à environ 1 km. On y trouve des restaurants, des bars et une épicerie. Il n'y a ni gazole ni essence sur place."
+  ],
+  "histoire": [],
+  "sources": [
+   "https://enavtika.si/en/sidrisce-maracol-unije",
+   "https://yachtdigest.com/en/anchorages-croatia/unije"
+  ],
+  "remarque": "Texte ramené à environ 850 caractères. J'ai retiré deux faits que je ne pouvais pas étayer de façon sûre : la station de carburant de Mali Lošinj et la faible profondeur au fond de la baie. Seules les deux pages réellement ouvertes sont citées en sources. Je n'ai trouvé aucun fait historique établi, donc la liste histoire est vide.",
+  "_tours": 2,
+  "_cout_usd": 0.046964599999999995,
+  "_faux": []
+ },
+ "verifie": true
+}

@@ -1,0 +1,60 @@
+{
+ "empreinte": "45580e13386e6f4890c3957c1e64455712143e61",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Prožurska Luka",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie du Sud",
+   "Mljet"
+  ],
+  "repere": "42.731, 17.649",
+  "texte_publie": "Un mouillage de Mljet, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage sur bouée (Type d’installation)",
+    "Bouée ; Quai ; Aussière à terre (Type de mouillage)",
+    "Env. 25 bouées, 2 champs gérés par des konobas, longueur max 15 m (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Une dizaine de bateaux (Capacité)",
+    "2–15 (Profondeur (m, ex. 3–8))",
+    "15 (Longueur maximale (m))",
+    "Bouées obligatoires (Statut réglementaire)",
+    "Ancre interdite  ;  bouées et aussières à terre (Détail du statut (texte court))",
+    "Oui (Débarquement les pieds dans l’eau)",
+    "0 (Prix par nuit (nombre ; 0 = gratuit))",
+    "Gratuit pour les clients des restaurants  ;  autre tarif non trouvé (Détail du prix)",
+    "marchés et gastronomie (Activités)",
+    "Petite plage (Plage)",
+    "Fréquenté (Affluence)",
+    "Sur place (Restaurant)",
+    "Sur place (Plein d’eau au quai)"
+   ]
+  },
+  "voisins": [
+   "Luka Okuklje (1.0 M)",
+   "Luka Saplunara (4.4 M)",
+   "Uvala Prapratna (4.9 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Prožurska Luka est une petite baie découpée dans la côte nord de Mljet, en Croatie, au pied du hameau de Prožura. Le village du bord de l'eau compte 48 habitants. La baie voisine de Luka Okuklje se trouve à 1,0 mille. La baie est bien abritée, sauf par vent de nord-est. Les fonds vont de 2 à 15 m et la place est comptée : on y loge une dizaine de bateaux.",
+   "L'ancre est interdite et les bouées sont obligatoires. On compte environ 25 bouées, réparties en 2 champs tenus par des konobas, pour une longueur maximale de 15 m. On peut aussi s'amarrer au quai ou prendre une aussière à terre. La bouée est gratuite si l'on dîne au restaurant. En été, la baie est fréquentée : mieux vaut arriver tôt ou réserver auprès des restaurants.",
+   "À terre, les restaurants de poisson donnent directement sur l'eau. On y trouve de l'eau au quai. Une petite plage de galets permet de débarquer les pieds dans l'eau et de se baigner. Le soir, la cuisine locale et les produits de l'île font l'essentiel de l'escale."
+  ],
+  "histoire": [],
+  "sources": [
+   "https://www.mljettravel.com/?p=664",
+   "https://en.wikipedia.org/wiki/Pro%C5%BEurska_Luka",
+   "https://enavtika.si/en/gostilna-marijina-konoba-mljet",
+   "https://enavtika.si/en/gostilna-barba-mljet"
+  ],
+  "_tours": 7,
+  "_cout_usd": 0.12093060000000001,
+  "_faux": []
+ },
+ "verifie": true
+}

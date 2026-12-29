@@ -1,0 +1,253 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Šipanska Luka",
+ "nom": "Šipanska Luka",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Šipanska Luka est l’un des deux villages habités de Šipan, la plus grande des îles Élaphites, au nord-ouest de Dubrovnik. Ses maisons de pierre bordent le fond d’une longue baie qui s’ouvre au nord-ouest, à l’extrémité ouest de l’île. Le port d’entrée le plus proche est Dubrovnik (Gruž), à environ 8,3 milles.",
+   "On mouille sur ancre ou sur l’une des 5 bouées environ posées par les restaurants (relevé de 2015). La place suffit pour une dizaine de bateaux. La houle de nord-ouest et les sillages peuvent faire rouler. Le vent est irrégulier : tramontane après les orages d’été, stončica la nuit, rafales sous les orages. Ces gênes restent ponctuelles et dépendent du vent et de la saison.",
+   "À terre, on trouve des restaurants, une épicerie, un distributeur, de l’eau au quai, un dépanneur en électricité et en électronique, ainsi qu’un ferry. On peut monter jusqu’au palais du recteur, au-dessus du village, goûter la cuisine locale ou partir en excursion sur l’île."
+  ],
+  "histoire": [
+   [
+    "1450",
+    "La République de Raguse achève au-dessus du village le palais du recteur, de style gothique tardif, d’où elle administre l’île."
+   ],
+   [
+    "XVe siècle",
+    "Des familles nobles de Dubrovnik construisent des résidences d’été sur Šipan, notamment à Šipanska Luka."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "Le port d'entrée le plus proche de Šipanska Luka est Dubrovnik (Gruž), à environ 8,3 milles.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Šipanska Luka, on peut mouiller sur ancre.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Šipanska Luka, on peut mouiller sur l'une des 5 bouées environ posées par les restaurants, selon un relevé de 2015.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La place de mouillage de Šipanska Luka suffit pour une dizaine de bateaux.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Šipanska Luka, la houle de nord-ouest et les sillages peuvent faire rouler les bateaux au mouillage.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Šipanska Luka, le vent est irrégulier : une tramontane peut se lever après les orages d'été.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Šipanska Luka, une stončica peut souffler la nuit.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Šipanska Luka, des rafales de vent peuvent survenir sous les orages.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les gênes liées au vent et à la houle à Šipanska Luka restent ponctuelles et dépendent du vent et de la saison.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À terre, Šipanska Luka dispose de restaurants.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À terre, Šipanska Luka dispose d'une épicerie.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À terre, Šipanska Luka dispose d'un distributeur (automatique de billets).",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Šipanska Luka, de l'eau est disponible au quai.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Šipanska Luka, un dépanneur en électricité et en électronique est disponible à terre.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Šipanska Luka, un ferry dessert le village.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En 1450, la République de Raguse achève au-dessus de Šipanska Luka le palais du recteur.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "Le palais du recteur de Šipanska Luka est de style gothique tardif.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "Le palais du recteur de Šipanska Luka sert de siège d'où la République de Raguse administre l'île de Šipan.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "Au XVe siècle, des familles nobles de Dubrovnik construisent des résidences d'été sur l'île de Šipan.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "Au XVe siècle, des familles nobles de Dubrovnik construisent notamment des résidences d'été à Šipanska Luka.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "contredit",
+   "correction": "Dubrovnik (Gruž) est bien le port d'entrée ouvert toute l'année le plus proche, mais il se trouve à environ 11 milles à vol d'oiseau de Šipanska Luka (42.729, 17.861), et à environ 12 milles par la mer, pas 8,3.",
+   "url": "repère"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.medgulets.com/croatia/dubrovnik/sipanska-luka"
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.CruisersWiki.org/wiki/Sipan"
+  },
+  {
+   "n": 3,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 4,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 5,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 6,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 7,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 8,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.medgulets.com/croatia/dubrovnik/sipanska-luka"
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.marinatips.com/catalog/sipanska-luka-sipanska-luka-opcina-dubrovnik-sipan-croatia"
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.marinatips.com/catalog/sipanska-luka-sipanska-luka-opcina-dubrovnik-sipan-croatia"
+  },
+  {
+   "n": 12,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.CruisersWiki.org/wiki/Sipan"
+  },
+  {
+   "n": 13,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 14,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.medgulets.com/croatia/dubrovnik/sipanska-luka"
+  },
+  {
+   "n": 15,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://hrcak.srce.hr/file/161611"
+  },
+  {
+   "n": 16,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://tzdubrovnik.hr/lang/en/get/okolica_dubrovnika/62191/シパン島.html"
+  },
+  {
+   "n": 17,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://tzdubrovnik.hr/lang/en/get/okolica_dubrovnika/62191/シパン島.html"
+  },
+  {
+   "n": 18,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://tzdubrovnik.hr/lang/en/get/okolica_dubrovnika/62191/シパン島.html"
+  },
+  {
+   "n": 19,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  }
+ ],
+ "autres": 5,
+ "consignes": [
+  "FAUX : « Le port d'entrée le plus proche de Šipanska Luka est Dubrovnik (Gruž), à environ 8,3 milles. » → fait juste : Dubrovnik (Gruž) est bien le port d'entrée ouvert toute l'année le plus proche, mais il se trouve à environ 11 milles à vol d'oiseau de Šipanska Luka (42.729, 17.861), et à environ 12 milles par la mer, pas 8,3.",
+  "SÉCURITÉ INTROUVABLE : « La place de mouillage de Šipanska Luka suffit pour une dizaine de bateaux. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Šipanska Luka, la houle de nord-ouest et les sillages peuvent faire rouler les bateaux au mouillage. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Šipanska Luka, le vent est irrégulier : une tramontane peut se lever après les orages d'été. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Šipanska Luka, une stončica peut souffler la nuit. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Šipanska Luka, des rafales de vent peuvent survenir sous les orages. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Les gênes liées au vent et à la houle à Šipanska Luka restent ponctuelles et dépendent du vent et de la saison. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Šipanska Luka, un dépanneur en électricité et en électronique est disponible à terre. » → retirer, ou dire sans chiffre ni promesse",
+  "HISTOIRE NON ÉTABLI : « Au XVe siècle, des familles nobles de Dubrovnik construisent notamment des résidences d'été à Šipanska Luka. » → retirer"
+ ],
+ "corrige": {
+  "description": [
+   "Šipanska Luka est l’un des deux villages habités de Šipan, la plus grande des îles Élaphites, au nord-ouest de Dubrovnik. Ses maisons de pierre bordent le fond d’une longue baie qui s’ouvre au nord-ouest, à l’extrémité ouest de l’île. Le port d’entrée le plus proche est Dubrovnik (Gruž), à environ 12 milles par la mer.",
+   "On mouille sur ancre ou sur l’une des 5 bouées environ posées par les restaurants (relevé de 2015).",
+   "À terre, on trouve des restaurants, une épicerie, un distributeur, de l’eau au quai, ainsi qu’un ferry. On peut monter jusqu’au palais du recteur, au-dessus du village, goûter la cuisine locale ou partir en excursion sur l’île."
+  ],
+  "histoire": [
+   [
+    "1450",
+    "La République de Raguse achève au-dessus du village le palais du recteur, de style gothique tardif, d’où elle administre l’île."
+   ]
+  ]
+ },
+ "refus": []
+}

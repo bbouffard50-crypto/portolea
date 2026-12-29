@@ -1,0 +1,16 @@
+{
+ "sites": [
+  {
+   "url": "https://www.parkovihrvatske.hr/en/park-prirode-lastovsko-otocje-v2",
+   "genre": "parc",
+   "justification": "Page du parc naturel : cite Skrivena Luka parmi les lieux de mouillage possibles, billets vendus aux bateaux par les rangers, règles de pêche."
+  },
+  {
+   "url": "https://tz-lastovo.hr/en/vodic-po-lastovu/naselja/skrivena-luka-bay/",
+   "genre": "tourisme",
+   "justification": "Page de l'office de tourisme de Lastovo consacrée à la baie de Skrivena Luka, présentée comme l'une des plus grandes et belles baies de l'île."
+  }
+ ],
+ "_tours": 6,
+ "_cout_usd": 0.0935978
+}

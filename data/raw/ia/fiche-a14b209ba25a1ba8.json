@@ -1,0 +1,65 @@
+{
+ "empreinte": "c6653ae275167594db05ba3c7e466b39605111b2",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Uvala Lučice",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie centrale",
+   "Brač"
+  ],
+  "repere": "43.304, 16.450",
+  "texte_publie": "Un mouillage de Brač, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage sur bouée (Type d’installation)",
+    "Bouée ; Aussière à terre (Type de mouillage)",
+    "32 bouées (nombre variable selon les sources), gérées par les restaurants, jour et nuit (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Grand plan d’eau (Capacité)",
+    "sable (Nature du fond)",
+    "3–40 (Profondeur (m, ex. 3–8))",
+    "35 (Longueur maximale (m))",
+    "N ; NE ; NO (Secteurs abrités du vent)",
+    "S ; SE (Houle venant de)",
+    "Oui (Vent irrégulier (rafales, catabatiques, évitage))",
+    "Jugo (SE) fort  ;  bura et tramontana (nord) (Saison défavorable)",
+    "Autorisé (Statut réglementaire)",
+    "Ancrage permis, parfois payant  ;  bouées tenues par les restaurants (Détail du statut (texte court))",
+    "Court (moins de 200 m) (Trajet en annexe)",
+    "Oui (Débarquement les pieds dans l’eau)",
+    "plongée (Activités)",
+    "Animé le soir (Calme)",
+    "Facile de jour (Approche)",
+    "Rouleur par certaines houles ou sillages (Houle et roulis)",
+    "Claire (Qualité de l’eau)",
+    "Intéressants (Fonds marins)",
+    "Sur place (Restaurant)",
+    "Entrée simple  ;  hauts-fonds près de la pointe Križ et au bout des bras, prudence (Accès selon la marée : hauteur du seuil, horaires, précision)",
+    "Milna, à environ 2,5 km (marina ACI de 183 places) (Port d’entrée le plus proche)",
+    "Bon abri, mais brise katabatique le soir  ;  dans les criques étroites, amarrage à bouée avec ligne à terre (Calme : précision)"
+   ]
+  },
+  "voisins": [
+   "Uvala Osibova (0.8 M)",
+   "ACI Marina Milna (1.3 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Lučice est une grande baie à plusieurs bras sur la côte ouest de Brač, en Croatie, à environ 2,5 km au sud de Milna. L'approche est facile de jour. Prudence aux hauts-fonds près de la pointe Križ et au bout des bras. Le plan d'eau, sur fond de sable, va de 3 à 40 m de profondeur et reçoit des bateaux jusqu'à 35 m.",
+   "Le mouillage est autorisé, parfois payant. Les restaurants gèrent 32 bouées, de jour comme de nuit. Dans les bras étroits, on prend une bouée avec une aussière à terre. La baie est bien abritée des vents de N, NE et NO, mais reçoit la houle de S et SE : évitez-la par fort jugo. Par bura et tramontana, attendez-vous à des rafales, et le soir à une brise catabatique. Certaines houles et les sillages la font rouler.",
+   "L'eau est claire et les fonds sont intéressants pour la plongée. On débarque en annexe sur moins de 200 m. Il y a des restaurants sur place et la baie est animée le soir. Milna, port d'entrée le plus proche, a une marina ACI de 183 places."
+  ],
+  "histoire": [],
+  "sources": [
+   "https://www.croatia-yachting-charter.com/en/anchorages-in-croatia/lucice-bay"
+  ],
+  "_tours": 2,
+  "_cout_usd": 0.0421724,
+  "_faux": []
+ },
+ "verifie": true
+}

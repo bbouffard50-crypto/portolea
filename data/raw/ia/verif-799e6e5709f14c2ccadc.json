@@ -1,0 +1,203 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Luka Tijašćica",
+ "nom": "Luka Tijašćica",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Luka Tijašćica est la plus grande baie de Tijat, une île inhabitée de la Dalmatie du Nord, en Croatie. Tijat se trouve au sud-ouest de Vodice et à l’ouest de Prvić. La baie s’ouvre au sud-est de l’île, et l’ACI marina Vodice est à 2.4 M.",
+   "Elle est bien abritée de la plupart des vents, mais elle reste ouverte à la houle de S et de SE. Par jugo fort, la mer y lève et il vaut mieux ne pas y rester. On y trouve 2 à 10 m d’eau sur un fond de sable, où l’ancre croche bien. La concession gère 18 à 20 bouées payantes, et on compte environ 3 € par mètre de bateau et par nuit. L’ancrage est permis si l’on ne gêne pas les bateaux sur bouée. Par mouillage forain, la baie reçoit une dizaine de bateaux. Elle est fréquentée et se remplit en pleine saison d’été.",
+   "Un restaurant est installé au fond de la baie. Pour les courses, une épicerie se trouve à 1 à 3 km, sur Prvić. Les nuisances sont ponctuelles et dépendent du vent ou de la saison."
+  ],
+  "histoire": []
+ },
+ "faits": [
+  {
+   "affirmation": "L'île de Tijat se trouve au sud-ouest de Vodice.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'île de Tijat se trouve à l'ouest de Prvić.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie Luka Tijašćica s'ouvre au sud-est de l'île de Tijat.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Depuis la baie Luka Tijašćica, l'ACI marina Vodice est à 2,4 M.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie Luka Tijašćica est bien abritée de la plupart des vents.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie Luka Tijašćica reste ouverte à la houle de sud et de sud-est.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Par jugo fort, la mer se lève dans la baie Luka Tijašćica et il vaut mieux ne pas y rester.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Dans la baie Luka Tijašćica, on trouve 2 à 10 m d'eau sur un fond de sable.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le fond de sable de la baie Luka Tijašćica permet à l'ancre de bien croche.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La concession de la baie Luka Tijašćica gère 18 à 20 bouées payantes.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Dans la baie Luka Tijašćica, le tarif des bouées est d'environ 3 € par mètre de bateau et par nuit.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'ancrage est permis dans la baie Luka Tijašćica si l'on ne gêne pas les bateaux sur bouée.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le mouillage forain de la baie Luka Tijašćica accueille une dizaine de bateaux.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie Luka Tijašćica est fréquentée et se remplit en pleine saison d'été.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Un restaurant est installé au fond de la baie Luka Tijašćica.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Une épicerie se trouve à 1 à 3 km de la baie Luka Tijašćica, sur l'île de Prvić.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les nuisances dans la baie Luka Tijašćica sont ponctuelles et dépendent du vent ou de la saison.",
+   "type": "securite"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.medgulets.com/croatia/split/tijat-island"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.medgulets.com/croatia/split/tijat-island"
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-seek.com/en/Luka-Tijascica-Tijat"
+  },
+  {
+   "n": 3,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-tijascica--tijat"
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-seek.com/en/Luka-Tijascica-Tijat"
+  },
+  {
+   "n": 6,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-seek.com/en/Luka-Tijascica-Tijat"
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-tijascica--tijat"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-tijascica--tijat"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-tijascica--tijat"
+  },
+  {
+   "n": 10,
+   "statut": "introuvable",
+   "correction": "Le seul chiffre de 3 € par mètre vient d'un commentaire d'usager de 2025 ; aucune source officielle ne publie ce tarif.",
+   "url": "https://enavtika.si/en/sidrisce-tijascica--tijat"
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-tijascica--tijat"
+  },
+  {
+   "n": 12,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 13,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.medgulets.com/croatia/split/tijat-island"
+  },
+  {
+   "n": 14,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-tijascica--tijat"
+  },
+  {
+   "n": 15,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-tijascica--tijat"
+  },
+  {
+   "n": 16,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  }
+ ],
+ "autres": 1,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « Dans la baie Luka Tijašćica, le tarif des bouées est d'environ 3 € par mètre de bateau et par nuit. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Le mouillage forain de la baie Luka Tijašćica accueille une dizaine de bateaux. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Les nuisances dans la baie Luka Tijašćica sont ponctuelles et dépendent du vent ou de la saison. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Luka Tijašćica est la plus grande baie de Tijat, une île inhabitée de la Dalmatie du Nord, en Croatie. Tijat se trouve au sud-ouest de Vodice et à l’ouest de Prvić. La baie s’ouvre au sud-est de l’île, et l’ACI marina Vodice est à 2.4 M.",
+   "Elle est bien abritée de la plupart des vents, mais elle reste ouverte à la houle de S et de SE. Par jugo fort, la mer y lève et il vaut mieux ne pas y rester. On y trouve 2 à 10 m d’eau sur un fond de sable, où l’ancre croche bien. La concession gère 18 à 20 bouées payantes ; renseignez-vous sur place pour le tarif. L’ancrage est permis si l’on ne gêne pas les bateaux sur bouée. Elle est fréquentée et se remplit en pleine saison d’été.",
+   "Un restaurant est installé au fond de la baie. Pour les courses, une épicerie se trouve à 1 à 3 km, sur Prvić."
+  ],
+  "histoire": []
+ },
+ "refus": []
+}

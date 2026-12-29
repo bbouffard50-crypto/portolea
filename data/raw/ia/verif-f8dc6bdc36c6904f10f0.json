@@ -1,0 +1,113 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Uvala Sakarun",
+ "nom": "Uvala Sakarun",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Uvala Sakarun est une baie ouverte au nord-ouest, sur la côte nord-ouest de Dugi Otok, entre Veli Rat, Soline et Božava. Sa plage de sable blanc d’environ 800 m est bordée de pins. L’eau claire et le fond de sable qui descend en pente douce donnent une couleur turquoise. Le port d’entrée le plus proche est Zadar, à environ 21 milles.",
+   "On prend une bouée ou on mouille sur fond de sable et d’herbier, par 3 à 10 m. On annonce 30 bouées, mais une dizaine seulement étaient en place en 2019. La concession est payante, environ 5 € par mètre et par nuit. La baie roule par houle de nord-ouest et avec le sillage des bateaux d’excursion. Le vent peut tomber en rafales et faire éviter les bateaux.",
+   "En été, le lieu est très fréquenté en journée. Il redevient calme la nuit hors de la pleine saison. On débarque à pied sur la plage, où deux buvettes servent boissons et petite restauration. Il n’y a ni gazole ni essence."
+  ],
+  "histoire": []
+ },
+ "faits": [
+  {
+   "affirmation": "Le port d'entrée le plus proche de la Uvala Sakarun est Zadar, à environ 21 milles.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Dans la Uvala Sakarun, on peut prendre une bouée ou mouiller sur fond de sable et d'herbier, par 3 à 10 m de profondeur.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À la Uvala Sakarun, on annonce 30 bouées, mais une dizaine seulement étaient en place en 2019.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La concession des bouées de la Uvala Sakarun est payante, d'environ 5 € par mètre et par nuit.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La Uvala Sakarun roule par houle de nord-ouest et subit le sillage des bateaux d'excursion.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Dans la Uvala Sakarun, le vent peut tomber en rafales et faire éviter les bateaux au mouillage.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "On débarque à pied sur la plage de la Uvala Sakarun, où deux buvettes servent boissons et petite restauration.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La Uvala Sakarun ne dispose ni de gazole ni d'essence.",
+   "type": "securite"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "Zadar est le port d'entrée permanent le plus proche, à environ 21 milles (eNavtika indique le même chiffre pour Zadar). Božava n'est plus point de passage frontalier saisonnier : la décision qui l'avait créé a été abrogée le 27/04/2023 (NN 42/2023).",
+   "url": "https://enavtika.si/en/sidrisce-sakarun-dugi-otok"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "Mouillage sur sable blanc par 3 à 10 m (Yachtway). Fond de sable avec herbier par endroits, 2 à 10 m, bouées présentes (eNavtika). Attention : un extrait de recherche Navily, que je n'ai pas pu ouvrir (erreur 403), indiquerait que le mouillage sur ancre est interdit. À vérifier auprès du concessionnaire ou de la capitainerie.",
+   "url": "https://yachtway.com/fr/places-to-go/sakarun/"
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "eNavtika annonce 30 bouées, et un témoignage de mai 2019 sur la même page en compte une dizaine en place. Ce chiffre de 2019 repose sur un avis d'utilisateur. Navily annoncerait aujourd'hui environ 60 bouées.",
+   "url": "https://enavtika.si/en/sidrisce-sakarun-dugi-otok"
+  },
+  {
+   "n": 3,
+   "statut": "introuvable",
+   "correction": "Le caractère payant de la concession est confirmé par eNavtika. Le tarif d'environ 5 €/m par nuit ne repose que sur des avis d'usagers (août 2026 sur eNavtika, 2023 sur my-sea). Je n'ai trouvé aucun tarif officiel du concessionnaire.",
+   "url": ""
+  },
+  {
+   "n": 4,
+   "statut": "introuvable",
+   "correction": "Aucune source fiable ne mentionne la houle de nord-ouest ni le sillage des bateaux d'excursion. Les sources se contredisent sur l'exposition : Yachtway la dit exposée à la bora et au nord-ouest, eNavtika et my-sea la disent abritée sauf par vent de sud (jugo).",
+   "url": ""
+  },
+  {
+   "n": 5,
+   "statut": "introuvable",
+   "correction": "Aucune source consultée ne mentionne de rafales qui feraient éviter les bateaux au mouillage à Sakarun.",
+   "url": ""
+  },
+  {
+   "n": 6,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.dugiotok.hr/en/attractions-sakarun"
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "Aucun carburant sur place : selon eNavtika, la station de carburant la plus proche est à Zadar, à 21 milles.",
+   "url": "https://enavtika.si/en/sidrisce-sakarun-dugi-otok"
+  }
+ ],
+ "autres": 5,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « La concession des bouées de la Uvala Sakarun est payante, d'environ 5 € par mètre et par nuit. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « La Uvala Sakarun roule par houle de nord-ouest et subit le sillage des bateaux d'excursion. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Dans la Uvala Sakarun, le vent peut tomber en rafales et faire éviter les bateaux au mouillage. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Uvala Sakarun est une baie ouverte au nord-ouest, sur la côte nord-ouest de Dugi Otok, entre Veli Rat, Soline et Božava. Sa plage de sable blanc d’environ 800 m est bordée de pins. L’eau claire et le fond de sable qui descend en pente douce donnent une couleur turquoise. Le port d’entrée le plus proche est Zadar, à environ 21 milles.",
+   "On prend une bouée ou on mouille sur fond de sable et d’herbier, par 3 à 10 m. On annonce 30 bouées, mais une dizaine seulement étaient en place en 2019. Renseignez-vous sur place sur les conditions des bouées et du mouillage.",
+   "En été, le lieu est très fréquenté en journée. Il redevient calme la nuit hors de la pleine saison. On débarque à pied sur la plage, où deux buvettes servent boissons et petite restauration. Il n’y a ni gazole ni essence."
+  ],
+  "histoire": []
+ },
+ "refus": []
+}

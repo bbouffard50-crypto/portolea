@@ -1,0 +1,16 @@
+{
+ "sites": [
+  {
+   "url": "https://pp-lastovo.hr/moorings/?lang=en",
+   "genre": "parc",
+   "justification": "Page du parc sur les bouées de la baie (écrite « Vejo Lago ») : 15 places, ancrage seulement avec un garde, tarifs par longueur depuis avril 2024."
+  },
+  {
+   "url": "https://tz-lastovo.hr/en/vodic-po-lastovu/naselja/pasadur-2/",
+   "genre": "tourisme",
+   "justification": "Office de tourisme de Lastovo, page Pasadur : cite Velo Lago, son quai, la baignade et l'hôtel Solitudo ; mouillage apprécié des plaisanciers."
+  }
+ ],
+ "_tours": 10,
+ "_cout_usd": 0.11928630000000001
+}

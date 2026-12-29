@@ -1,0 +1,230 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Uvala Zaklopatica",
+ "nom": "Uvala Zaklopatica",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Uvala Zaklopatica est un mouillage de Lastovo, en Croatie, sur la côte nord de l’île, à environ 2 km au nord-ouest du bourg de Lastovo. Un petit village borde la baie, que protège l’îlot de Zaklopatica.",
+   "On entre par l’est, dans un chenal de 7 m ; le passage ouest est peu profond. Les dangers sont balisés, mais restez attentif. 15 bouées payantes reçoivent une dizaine de bateaux de 15 m au plus, sur 2 à 15 m de fond de sable et de roche ; mouiller sur son ancre est interdit. On peut aussi se mettre au quai. Le plan d’eau est calme, mais une forte bora de NE envoie des rafales. Comptez 17 € la nuit jusqu’à 7 m, environ 27 € de 7 à 11 m et 33 € de 11 à 18 m, plus le droit d’entrée au parc.",
+   "À terre, les restaurants ont des terrasses vite pleines en été : réservez. L’épicerie est à 1 à 3 km. Il n’y a ni carburant ni plage. L’eau est claire et les fonds se prêtent à la plongée."
+  ],
+  "histoire": []
+ },
+ "faits": [
+  {
+   "affirmation": "Le mouillage d'Uvala Zaklopatica se trouve à environ 2 km au nord-ouest du bourg de Lastovo.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie d'Uvala Zaklopatica est protégée par l'îlot de Zaklopatica.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Zaklopatica, on entre par l'est, dans un chenal de 7 m de profondeur.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Zaklopatica, le passage ouest est peu profond.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les dangers de l'entrée d'Uvala Zaklopatica sont balisés, mais il faut rester attentif.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Uvala Zaklopatica compte 15 bouées payantes.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les bouées d'Uvala Zaklopatica accueillent une dizaine de bateaux d'au plus 15 m de long.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Zaklopatica, les bouées sont posées sur un fond de sable et de roche, entre 2 et 15 m de profondeur.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Zaklopatica, il est interdit de mouiller sur son ancre.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Zaklopatica, il est possible de s'amarrer au quai.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le plan d'eau d'Uvala Zaklopatica est calme.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Zaklopatica, une forte bora de nord-est envoie des rafales dans le mouillage.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Zaklopatica, le mouillage sur bouée coûte 17 € la nuit pour un bateau jusqu'à 7 m.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Zaklopatica, le mouillage sur bouée coûte environ 27 € la nuit pour un bateau de 7 à 11 m.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Zaklopatica, le mouillage sur bouée coûte 33 € la nuit pour un bateau de 11 à 18 m.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Zaklopatica, le droit d'entrée au parc s'ajoute au tarif du mouillage.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les restaurants de Uvala Zaklopatica ont des terrasses qui se remplissent vite en été ; il est conseillé de réserver.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'épicerie la plus proche d'Uvala Zaklopatica se trouve à 1 à 3 km.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Uvala Zaklopatica ne dispose ni de station de carburant ni de plage.",
+   "type": "securite"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://tz-lastovo.hr/en/vodic-po-lastovu/naselja/zaklopatica-bay/"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://tz-lastovo.hr/en/vodic-po-lastovu/naselja/zaklopatica-bay/"
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-seek.com/en/Uvala-Zaklopatica-Lastovo"
+  },
+  {
+   "n": 3,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.croatia-yachting-charter.com/en/anchorages-in-croatia/zaklopatica-bay"
+  },
+  {
+   "n": 4,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/luka-zaklopatica-lastovo"
+  },
+  {
+   "n": 6,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 7,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 8,
+   "statut": "contredit",
+   "correction": "Selon le règlement du parc naturel, le mouillage sur ancre est autorisé, mais seulement avec l'assistance d'un agent habilité du parc.",
+   "url": "https://pp-lastovo.hr/moorings-price-list/?lang=en"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-seek.com/en/Uvala-Zaklopatica-Lastovo"
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-seek.com/en/Uvala-Zaklopatica-Lastovo"
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.croatia-yachting-charter.com/en/anchorages-in-croatia/zaklopatica-bay"
+  },
+  {
+   "n": 12,
+   "statut": "contredit",
+   "correction": "Le tarif officiel du parc pour une bouée est de 20 € par jour pour un bateau jusqu'à 10 m (17 € correspond à une conversion des anciens tarifs en kunas de 2022).",
+   "url": "https://pp-lastovo.hr/moorings-price-list/?lang=en"
+  },
+  {
+   "n": 13,
+   "statut": "contredit",
+   "correction": "Le tarif officiel du parc est de 20 € par jour jusqu'à 10 m et de 40 € par jour de 10,01 à 20 m.",
+   "url": "https://pp-lastovo.hr/moorings-price-list/?lang=en"
+  },
+  {
+   "n": 14,
+   "statut": "contredit",
+   "correction": "Le tarif officiel du parc pour une bouée est de 40 € par jour pour un bateau de 10,01 à 20 m.",
+   "url": "https://pp-lastovo.hr/moorings-price-list/?lang=en"
+  },
+  {
+   "n": 15,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://pp-lastovo.hr/tickets-price-list/?lang=en"
+  },
+  {
+   "n": 16,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 17,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 18,
+   "statut": "contredit",
+   "correction": "Il n'y a pas de station de carburant (la plus proche est à Ubli, à environ 5 milles), mais l'office de tourisme indique qu'on peut s'y baigner et bronzer.",
+   "url": "https://tz-lastovo.hr/en/vodic-po-lastovu/naselja/zaklopatica-bay/"
+  }
+ ],
+ "autres": 4,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « Les dangers de l'entrée d'Uvala Zaklopatica sont balisés, mais il faut rester attentif. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Les bouées d'Uvala Zaklopatica accueillent une dizaine de bateaux d'au plus 15 m de long. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Uvala Zaklopatica, les bouées sont posées sur un fond de sable et de roche, entre 2 et 15 m de profondeur. » → retirer, ou dire sans chiffre ni promesse",
+  "FAUX : « À Uvala Zaklopatica, il est interdit de mouiller sur son ancre. » → fait juste : Selon le règlement du parc naturel, le mouillage sur ancre est autorisé, mais seulement avec l'assistance d'un agent habilité du parc.",
+  "FAUX : « À Uvala Zaklopatica, le mouillage sur bouée coûte 17 € la nuit pour un bateau jusqu'à 7 m. » → fait juste : Le tarif officiel du parc pour une bouée est de 20 € par jour pour un bateau jusqu'à 10 m (17 € correspond à une conversion des anciens tarifs en kunas de 2022).",
+  "FAUX : « À Uvala Zaklopatica, le mouillage sur bouée coûte environ 27 € la nuit pour un bateau de 7 à 11 m. » → fait juste : Le tarif officiel du parc est de 20 € par jour jusqu'à 10 m et de 40 € par jour de 10,01 à 20 m.",
+  "FAUX : « À Uvala Zaklopatica, le mouillage sur bouée coûte 33 € la nuit pour un bateau de 11 à 18 m. » → fait juste : Le tarif officiel du parc pour une bouée est de 40 € par jour pour un bateau de 10,01 à 20 m.",
+  "SÉCURITÉ INTROUVABLE : « Les restaurants de Uvala Zaklopatica ont des terrasses qui se remplissent vite en été ; il est conseillé de réserver. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « L'épicerie la plus proche d'Uvala Zaklopatica se trouve à 1 à 3 km. » → retirer, ou dire sans chiffre ni promesse",
+  "FAUX : « Uvala Zaklopatica ne dispose ni de station de carburant ni de plage. » → fait juste : Il n'y a pas de station de carburant (la plus proche est à Ubli, à environ 5 milles), mais l'office de tourisme indique qu'on peut s'y baigner et bronzer."
+ ],
+ "corrige": {
+  "description": [
+   "Uvala Zaklopatica est un mouillage de Lastovo, en Croatie, sur la côte nord de l’île, à environ 2 km au nord-ouest du bourg de Lastovo. Un petit village borde la baie, que protège l’îlot de Zaklopatica.",
+   "On entre par l’est, dans un chenal de 7 m ; le passage ouest est peu profond. 15 bouées payantes sont à disposition. Le mouillage sur ancre est autorisé, mais seulement avec l’assistance d’un agent habilité du parc. On peut aussi se mettre au quai. Le plan d’eau est calme, mais une forte bora de NE envoie des rafales. Comptez 20 € par jour pour une bouée jusqu’à 10 m et 40 € par jour de 10,01 à 20 m, plus le droit d’entrée au parc.",
+   "À terre, on trouve des restaurants. Il n’y a pas de station de carburant ; la plus proche est à Ubli, à environ 5 milles. On peut s’y baigner et bronzer. L’eau est claire et les fonds se prêtent à la plongée."
+  ],
+  "histoire": []
+ },
+ "refus": []
+}

@@ -1,0 +1,161 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Uvala Krušćica",
+ "nom": "Uvala Krušćica",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Uvala Krušćica est une petite baie de la côte est de l’île de Cres, au sud-est du village de Merag, d’où partent les ferries pour Valbiska sur l’île de Krk. Des pentes boisées l’entourent et descendent jusqu’à une plage de galets isolée, sans aucun équipement. La ville de Cres et l’ACI Marina Cres se trouvent à environ 2,1 milles à l’ouest à vol d’oiseau, de l’autre côté de l’île.",
+   "La baie protège des vents de NE. On jette l’ancre par 5 à 7 m sur un fond de sable vaseux de bonne tenue, et on reste à flot à basse mer. Plus au large, le fond est couvert d’herbiers de posidonie : il faut mouiller sur la vase et laisser les herbiers intacts. Aucune bouée fixe n’est signalée. En saison, le site est fréquenté.",
+   "À terre, il n’y a ni commerce ni service : prévoyez eau et vivres. Depuis Merag, on rejoint la plage en 15 minutes environ, par une piste puis un sentier en forêt. La crique est reconnue pour la richesse de sa biodiversité, et l’eau claire se prête à la baignade et à la plongée en apnée."
+  ],
+  "histoire": []
+ },
+ "faits": [
+  {
+   "affirmation": "Le village de Merag, proche de Krušćica, est le point de départ des ferries pour Valbiska sur l'île de Krk.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La plage de galets de Krušćica ne dispose d'aucun équipement.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La ville de Cres et l'ACI Marina Cres se trouvent à environ 2,1 milles à l'ouest de Krušćica à vol d'oiseau, de l'autre côté de l'île.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie de Krušćica protège des vents de nord-est.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Krušćica, on jette l'ancre par 5 à 7 m de profondeur sur un fond de sable vaseux de bonne tenue.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Krušćica, on reste à flot à basse mer au mouillage.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Plus au large, le fond autour de Krušćica est couvert d'herbiers de posidonie.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Krušćica, il faut mouiller sur la vase et laisser les herbiers de posidonie intacts.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Aucune bouée fixe n'est signalée à Krušćica.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À terre, Krušćica ne dispose ni de commerce ni de service.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les visiteurs de Krušćica doivent prévoir leur eau et leurs vivres.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Depuis Merag, on rejoint la plage de Krušćica en 15 minutes environ.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'accès à la plage de Krušćica depuis Merag se fait par une piste puis un sentier en forêt.",
+   "type": "securite"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.jadrolinija.hr/en/travel/valbiska_krk_-_merag_cres"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.adriatic.hr/en/the-best-beaches-on-the-island-of-cres-top-6/"
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  },
+  {
+   "n": 3,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://yachtdigest.com/en/anchorages-croatia/rada-kruscica"
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://yachtdigest.com/en/anchorages-croatia/rada-kruscica"
+  },
+  {
+   "n": 6,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://yachtdigest.com/en/anchorages-croatia/rada-kruscica"
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://yachtdigest.com/en/anchorages-croatia/rada-kruscica"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-kruscica-cres"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.adriatic.hr/en/the-best-beaches-on-the-island-of-cres-top-6/"
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.adriatic.hr/en/the-best-beaches-on-the-island-of-cres-top-6/"
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.adriatic.hr/en/the-best-beaches-on-the-island-of-cres-top-6/"
+  },
+  {
+   "n": 12,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.adriatic.hr/en/the-best-beaches-on-the-island-of-cres-top-6/"
+  }
+ ],
+ "autres": 5,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « La baie de Krušćica protège des vents de nord-est. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Uvala Krušćica est une petite baie de la côte est de l’île de Cres, au sud-est du village de Merag, d’où partent les ferries pour Valbiska sur l’île de Krk. Des pentes boisées l’entourent et descendent jusqu’à une plage de galets isolée, sans aucun équipement. La ville de Cres et l’ACI Marina Cres se trouvent à environ 2,1 milles à l’ouest à vol d’oiseau, de l’autre côté de l’île.",
+   "On jette l’ancre par 5 à 7 m sur un fond de sable vaseux de bonne tenue, et on reste à flot à basse mer. Plus au large, le fond est couvert d’herbiers de posidonie : il faut mouiller sur la vase et laisser les herbiers intacts. Aucune bouée fixe n’est signalée. En saison, le site est fréquenté.",
+   "À terre, il n’y a ni commerce ni service : prévoyez eau et vivres. Depuis Merag, on rejoint la plage en 15 minutes environ, par une piste puis un sentier en forêt. La crique est reconnue pour la richesse de sa biodiversité, et l’eau claire se prête à la baignade et à la plongée en apnée."
+  ],
+  "histoire": []
+ },
+ "refus": []
+}

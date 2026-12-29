@@ -1,0 +1,59 @@
+{
+ "empreinte": "2ce45c4db1b8ea14bf52657bbbb383c10dff1ba2",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Anse d'En Baux",
+  "genre": "mouillage",
+  "pays": "France",
+  "zones": [
+   "Occitanie"
+  ],
+  "repere": "42.526, 3.102",
+  "texte_publie": "Un mouillage d’Occitanie, France.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "galets ; sable ; herbier (Nature du fond)",
+    "Petite plage (Plage)",
+    "Intéressants (Fonds marins)",
+    "plongée ; pêche ; glisse (Activités)",
+    "Calme (Calme)",
+    "Crique confidentielle, surtout fréquentée par des locaux (Calme : précision)",
+    "Afflux de baigneurs en été (Période chargée)",
+    "Sur place (Douches)",
+    "À proximité (1 à 3 km) (Restaurant)"
+   ]
+  },
+  "voisins": [
+   "Baie de Collioure (0.4 M)",
+   "Anse Sainte-Catherine (1.6 M)",
+   "Anse de Paulilles (1.7 M)",
+   "Baie de Banyuls (2.9 M)",
+   "Cap l'Abeille (3.8 M)",
+   "Anse de Peyrefite (4.7 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "L'anse d'En Baux est une petite crique de la Côte Vermeille. Elle se trouve sur la commune de Port-Vendres, entre la pointe de Reguers et le cap Gros, à 0,4 mille de la baie de Collioure. Discrète, elle attire surtout des habitués du coin.",
+   "Elle offre un mouillage forain, calme par beau temps, à prendre sur un fond de galets, de sable et d'herbier. Mieux vaut poser l'ancre sur le sable pour épargner l'herbier. Les fonds valent le détour en plongée libre. On y pratique aussi la pêche et les sports de glisse.",
+   "À terre, la petite plage de galets se partage avec des bancs de sable. Des chaussures d'eau sont utiles. Il y a des douches sur place. Les restaurants les plus proches sont à 1 à 3 km, du côté de Collioure ou de Port-Vendres. En été, les baigneurs affluent depuis la route par un sentier et un escalier raides."
+  ],
+  "histoire": [
+   [
+    "1538-1552",
+    "Le fort Saint-Elme est bâti sous Charles Quint sur la colline qui sépare Collioure de Port-Vendres, au-dessus de la crique."
+   ]
+  ],
+  "sources": [
+   "https://www.plages.tv/detail/plage-d-en-baux-port-vendres-66660",
+   "https://www.beachatlas.com/fr/den-baux",
+   "https://bord-de-mer.com/annuaire/fiche/plage-den-baux-port-vendres/"
+  ],
+  "_tours": 5,
+  "_cout_usd": 0.1162903,
+  "_faux": []
+ },
+ "verifie": true
+}

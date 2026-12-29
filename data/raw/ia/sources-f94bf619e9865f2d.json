@@ -1,0 +1,26 @@
+{
+ "sites": [
+  {
+   "url": "https://vinogradisce.com/",
+   "genre": "port",
+   "justification": "Site du concessionnaire du champ de bouées : réservation obligatoire, tarifs nuit et journée par saison, dates de saison, déchets, contacts."
+  },
+  {
+   "url": "https://vinogradisce.com/2018/03/15/pravilnik/",
+   "genre": "reglementation",
+   "justification": "Règlement du mouillage validé par la capitainerie de Split : ancre interdite à moins de 150 m du champ, 3 nœuds au plus, rejets interdits."
+  },
+  {
+   "url": "https://visithvar.hr/see-and-do/vinogradisce-palmizana/",
+   "genre": "tourisme",
+   "justification": "Office de tourisme de Hvar : plage de galets et de sable, accès en bateau dans la baie ou à pied depuis la marina ACI de Palmižana."
+  },
+  {
+   "url": "https://www.dalmatia.hr/activities/uvala-palmizana/",
+   "genre": "tourisme",
+   "justification": "Office de tourisme du comté de Split-Dalmatie : situe la plage dans la baie de Vinogradišće, accessible en bateau ou à pied depuis Palmižana."
+  }
+ ],
+ "_tours": 14,
+ "_cout_usd": 0.30268320000000004
+}

@@ -1,0 +1,68 @@
+{
+ "empreinte": "818653def357b46ce0e02920b19118e0988c6f14",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Cap l'Abeille",
+  "genre": "mouillage",
+  "pays": "France",
+  "zones": [
+   "Occitanie"
+  ],
+  "repere": "42.477, 3.156",
+  "texte_publie": "Un mouillage d’Occitanie, France.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage sur bouée (Type d’installation)",
+    "Bouée (Type de mouillage)",
+    "24 bouées autour du cap (dépliant 2020), gratuites  ;  bouées blanches pour plaisanciers  ;  pas de nuit (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Restreint (zone, période) (Statut réglementaire)",
+    "Réserve naturelle marine : ancrage interdit dans la zone de bouées, amarrage de nuit interdit (Détail du statut (texte court))",
+    "0 (Prix par nuit (nombre ; 0 = gratuit))",
+    "Bouées gratuites selon le dépliant 2020  ;  à vérifier auprès de la réserve (Détail du prix)",
+    "nature (Activités)",
+    "Dangers balisés, attention (Approche)",
+    "Très beaux (Fonds marins)",
+    "Très beau (Paysage)"
+   ]
+  },
+  "voisins": [
+   "Anse de Peyrefite (1.0 M)",
+   "Baie de Banyuls (1.2 M)",
+   "Îlots des Canadells (1.9 M)",
+   "Anse de Paulilles (2.0 M)",
+   "Anse Sainte-Catherine (2.4 M)",
+   "Anse d'En Baux (3.8 M)",
+   "Baie de Collioure (4.0 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Le cap l'Abeille est une pointe rocheuse de la Côte Vermeille, au sud de Banyuls-sur-Mer, au pied des Albères. Il fait partie de la Réserve naturelle marine de Cerbère-Banyuls, où il est classé en zone de protection partielle avec l'anse de Peyrefite. Des dangers sont balisés à l'approche : il faut arriver avec prudence.",
+   "La réserve a posé 24 bouées autour du cap. Elles sont gratuites et les blanches sont destinées aux plaisanciers, une partie des autres étant réservée en priorité aux bateaux de plongée. Il est interdit de jeter l'ancre dans la zone de bouées, et de s'y amarrer la nuit : c'est un arrêt de jour.",
+   "Le cadre est très beau et les fonds rocheux sont riches. On vient ici pour plonger ou nager avec masque et tuba. Le sentier sous-marin de l'anse de Peyrefite se trouve à 1 mille plus au sud."
+  ],
+  "histoire": [
+   [
+    "1974",
+    "La Réserve marine de Cerbère-Banyuls est créée par un arrêté interministériel du 26 février 1974. C'est alors la première réserve marine de France."
+   ],
+   [
+    "1977",
+    "Le Département des Pyrénées-Orientales prend en charge la gestion de la réserve."
+   ]
+  ],
+  "sources": [
+   "https://www.tourisme-pyreneesorientales.com/touristic_sheet/reserve-naturelle-marine-de-cerbere-banyuls-cerbere-fr-5742660/",
+   "https://www.ledepartement66.fr/wp-content/uploads/2020/09/Reservemarine-depliant-2020-2.pdf",
+   "https://www.dirm.mediterranee.developpement-durable.gouv.fr/IMG/pdf/point_4_5_dossier_proposition_labellisation_zpf__rncb.pdf",
+   "https://www.ledepartement66.fr/wp-content/uploads/2019/07/Reservemarine-brochure-2020.pdf"
+  ],
+  "remarque": "J'ai corrigé l'entrée 1974 de l'historique. On lit maintenant « arrêté interministériel » et « première réserve marine de France », au lieu de « d'Europe ». Le reste de la page n'a pas changé. Pour rappel, j'ai pu lire en entier une seule page, la fiche de l'office du tourisme. Pour les autres documents, je n'ai eu que les extraits des résultats de recherche. C'est de là que viennent les 14 bouées sur 24 réservées aux plongeurs, la zone de protection partielle et la gestion par le Département depuis 1977. La gratuité des bouées vient du dépliant 2020 et n'a pas été confirmée pour 2026. Le contact de la réserve est à valider : on trouve le 04 68 88 09 11 et le 04 48 98 00 08. La distance au sentier sous-marin de Peyrefite (1 mille) vient de la liste des voisins.",
+  "_tours": 2,
+  "_cout_usd": 0.0451326,
+  "_faux": []
+ },
+ "verifie": true
+}

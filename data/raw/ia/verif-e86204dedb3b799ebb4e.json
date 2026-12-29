@@ -1,0 +1,135 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Uvala Lojena",
+ "nom": "Uvala Lojena",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Uvala Lojena s’ouvre sur la côte sud-ouest de Levrnaka, îlot inhabité du parc national de Kornati, séparé de Kornat par un étroit chenal. Sa plage de sable coquillier mêlé de galets est la seule plage de sable naturel de l’archipel.",
+   "Le parc y a posé 10 bouées pour des bateaux jusqu’à 16 m. On peut aussi jeter l’ancre dans le sable, par 3 à 14 m. La baie est abritée de la plupart des vents mais ouverte au sud-ouest et à l’ouest. Elle roule avec la houle de sud-est et les sillages : par jugo, mieux vaut ne pas y rester. Le billet du parc est obligatoire, au tarif journalier fixé selon la longueur du bateau.",
+   "À terre, on ne trouve aucun service : prévoir eau et vivres. On débarque les pieds dans l’eau pour se baigner, plonger ou monter au sommet de l’île (117 m environ). Une konoba se trouve de l’autre côté de l’île, dans l’anse de Levrnaka. En juillet et août, la plage est bondée en milieu de journée."
+  ],
+  "histoire": []
+ },
+ "faits": [
+  {
+   "affirmation": "Uvala Lojena s'ouvre sur la côte sud-ouest de Levrnaka, îlot inhabité du parc national de Kornati.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Levrnaka est séparée de Kornat par un étroit chenal.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le parc national de Kornati a posé 10 bouées à Uvala Lojena pour des bateaux jusqu'à 16 m.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Lojena, on peut jeter l'ancre dans le sable par 3 à 14 m de fond.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie d'Uvala Lojena est abritée de la plupart des vents mais ouverte au sud-ouest et à l'ouest.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Uvala Lojena roule avec la houle de sud-est et avec les sillages des bateaux.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Lojena, par jugo (vent du sud-est), il vaut mieux ne pas rester dans la baie.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le billet du parc national de Kornati est obligatoire à Uvala Lojena, au tarif journalier fixé selon la longueur du bateau.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il n'existe aucun service à terre à Uvala Lojena : il faut prévoir eau et vivres.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Une konoba se trouve de l'autre côté de l'île de Levrnaka, dans l'anse de Levrnaka, à distance d'Uvala Lojena.",
+   "type": "securite"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.medgulets.com/croatia/sibenik/lojena-bay"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://cruiserswiki.org/wiki/Levrnaka"
+  },
+  {
+   "n": 2,
+   "statut": "contredit",
+   "correction": "Le parc national de Kornati a installé 13 bouées à Uvala Lojena (Levrnaka), pour des bateaux jusqu'à 16 m, utilisables gratuitement avec un billet valide.",
+   "url": "https://www.np-kornati.hr/index.php?option=com_content&view=article&id=432&Itemid=414&lang=en"
+  },
+  {
+   "n": 3,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://sea-seek.com/en/Uvala-Lojena-Levrnaka"
+  },
+  {
+   "n": 4,
+   "statut": "contredit",
+   "correction": "Uvala Lojena est abritée de la bora mais exposée au jugo (sud-est) et ouverte au sud ; elle convient mieux par vent de nord-ouest.",
+   "url": "https://sea-seek.com/en/Uvala-Lojena-Levrnaka"
+  },
+  {
+   "n": 5,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 6,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://sea-seek.com/en/Uvala-Lojena-Levrnaka"
+  },
+  {
+   "n": 7,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.medgulets.com/croatia/sibenik/lojena-bay"
+  },
+  {
+   "n": 9,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  }
+ ],
+ "autres": 3,
+ "consignes": [
+  "FAUX : « Le parc national de Kornati a posé 10 bouées à Uvala Lojena pour des bateaux jusqu'à 16 m. » → fait juste : Le parc national de Kornati a installé 13 bouées à Uvala Lojena (Levrnaka), pour des bateaux jusqu'à 16 m, utilisables gratuitement avec un billet valide.",
+  "FAUX : « La baie d'Uvala Lojena est abritée de la plupart des vents mais ouverte au sud-ouest et à l'ouest. » → fait juste : Uvala Lojena est abritée de la bora mais exposée au jugo (sud-est) et ouverte au sud ; elle convient mieux par vent de nord-ouest.",
+  "SÉCURITÉ INTROUVABLE : « Uvala Lojena roule avec la houle de sud-est et avec les sillages des bateaux. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Le billet du parc national de Kornati est obligatoire à Uvala Lojena, au tarif journalier fixé selon la longueur du bateau. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Une konoba se trouve de l'autre côté de l'île de Levrnaka, dans l'anse de Levrnaka, à distance d'Uvala Lojena. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Uvala Lojena s’ouvre sur la côte sud-ouest de Levrnaka, îlot inhabité du parc national de Kornati, séparé de Kornat par un étroit chenal. Sa plage de sable coquillier mêlé de galets est la seule plage de sable naturel de l’archipel.",
+   "Le parc y a installé 13 bouées pour des bateaux jusqu’à 16 m, utilisables gratuitement avec un billet valide. On peut aussi jeter l’ancre dans le sable, par 3 à 14 m. La baie est abritée de la bora mais exposée au jugo (sud-est) et ouverte au sud.",
+   "À terre, on ne trouve aucun service : prévoir eau et vivres. On débarque les pieds dans l’eau pour se baigner, plonger ou monter au sommet de l’île (117 m environ). En juillet et août, la plage est bondée en milieu de journée."
+  ],
+  "histoire": []
+ },
+ "refus": []
+}

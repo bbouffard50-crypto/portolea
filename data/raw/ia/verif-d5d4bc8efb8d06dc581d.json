@@ -1,0 +1,178 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Uvala Žuljana",
+ "nom": "Uvala Žuljana",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Uvala Žuljana est une baie en forme de soc de charrue, sur la côte sud de la presqu’île de Pelješac, en Dalmatie du Sud. Le petit village du même nom, qui dépend de la commune de Ston, se trouve au fond de la baie, entouré de collines couvertes de pins et d’oliviers.",
+   "On mouille sur ancre par 2 à 6 m, sur un fond de sable avec des herbiers. Le plan d’eau reste calme, mais des rafales irrégulières descendent des reliefs et font éviter les bateaux : prévoyez de la chaîne et assez de place. Le mouillage est autorisé. La partie sud, sur environ 100 m, est réservée aux bateaux locaux. On y trouve en général quelques bateaux.",
+   "À terre, il y a une petite plage, des restaurants et une épicerie. Il n’y a ni gazole ni essence. Les clubs de plongée du village emmènent sur les sites voisins, dont l’épave protégée du S-57."
+  ],
+  "histoire": [
+   [
+    "XIIe siècle",
+    "Žuljana apparaît dans les écrits dès le XIIe siècle."
+   ],
+   [
+    "1333",
+    "Raguse (Dubrovnik) achète la presqu’île de Pelješac avec Ston, et Žuljana passe sous son autorité."
+   ],
+   [
+    "19 août 1944",
+    "La vedette lance-torpilles allemande S-57 est coulée au large de Pelješac après un combat contre des vedettes britanniques. Son épave se plonge depuis Žuljana."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "Dans l'Uvala Žuljana, on mouille sur ancre par 2 à 6 m, sur un fond de sable avec des herbiers.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le plan d'eau de l'Uvala Žuljana reste calme, mais des rafales irrégulières descendent des reliefs et font éviter les bateaux.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Au mouillage de l'Uvala Žuljana, il est conseillé de prévoir de la chaîne et assez de place pour éviter les bateaux.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le mouillage est autorisé dans l'Uvala Žuljana.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La partie sud de l'Uvala Žuljana, sur environ 100 m, est réservée aux bateaux locaux.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Žuljana, il y a une épicerie.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Žuljana, il n'y a ni gazole ni essence.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'épave du S-57, située sur les sites de plongée voisins de Žuljana, est protégée.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Žuljana apparaît dans les écrits dès le XIIe siècle.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "En 1333, Raguse (Dubrovnik) achète la presqu'île de Pelješac avec Ston.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "En 1333, Žuljana passe sous l'autorité de Raguse (Dubrovnik) à la suite de l'achat de la presqu'île de Pelješac.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "Le 19 août 1944, la vedette lance-torpilles allemande S-57 est coulée au large de Pelješac après un combat contre des vedettes britanniques.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/luka-zuljana-peljesac"
+  },
+  {
+   "n": 1,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 2,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 3,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/luka-zuljana-peljesac"
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/luka-zuljana-peljesac"
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.ston.hr/images/Zuljana_karta.pdf"
+  },
+  {
+   "n": 6,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/luka-zuljana-peljesac"
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/1999_05_47_918.html"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.ston.hr/images/Zuljana_karta.pdf"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Republic_of_Ragusa"
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Pelje%C5%A1ac"
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://h2oglobe.com/location/1b6e749c-45d7-4239-91c1-d797d5259136/motor_torpedo_boat_s_57"
+  }
+ ],
+ "autres": 8,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « Le plan d'eau de l'Uvala Žuljana reste calme, mais des rafales irrégulières descendent des reliefs et font éviter les bateaux. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Au mouillage de l'Uvala Žuljana, il est conseillé de prévoir de la chaîne et assez de place pour éviter les bateaux. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Uvala Žuljana est une baie en forme de soc de charrue, sur la côte sud de la presqu’île de Pelješac, en Dalmatie du Sud. Le petit village du même nom, qui dépend de la commune de Ston, se trouve au fond de la baie, entouré de collines couvertes de pins et d’oliviers.",
+   "On mouille sur ancre par 2 à 6 m, sur un fond de sable avec des herbiers. Le mouillage est autorisé. La partie sud, sur environ 100 m, est réservée aux bateaux locaux. On y trouve en général quelques bateaux.",
+   "À terre, il y a une petite plage, des restaurants et une épicerie. Il n’y a ni gazole ni essence. Les clubs de plongée du village emmènent sur les sites voisins, dont l’épave protégée du S-57."
+  ],
+  "histoire": [
+   [
+    "XIIe siècle",
+    "Žuljana apparaît dans les écrits dès le XIIe siècle."
+   ],
+   [
+    "1333",
+    "Raguse (Dubrovnik) achète la presqu’île de Pelješac avec Ston, et Žuljana passe sous son autorité."
+   ],
+   [
+    "19 août 1944",
+    "La vedette lance-torpilles allemande S-57 est coulée au large de Pelješac après un combat contre des vedettes britanniques. Son épave se plonge depuis Žuljana."
+   ]
+  ]
+ },
+ "refus": []
+}

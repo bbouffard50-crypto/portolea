@@ -1,0 +1,60 @@
+{
+ "empreinte": "89af37a03d544c6a9a7eb48a959b38bd3828e0f4",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Uvala Lavsa",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie du Nord",
+   "Kornati"
+  ],
+  "repere": "43.756, 15.369",
+  "texte_publie": "Un mouillage de Kornati, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage sur bouée ou à l’ancre (Type d’installation)",
+    "Ancre ; Bouée (Type de mouillage)",
+    "6 à 20 bouées selon les fiches  ;  réservées au restaurant (avis 2020)  ;  gestionnaire et tarif inconnus (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Une dizaine de bateaux (Capacité)",
+    "sable ; roche (Nature du fond)",
+    "2–5 (Profondeur (m, ex. 3–8))",
+    "Reste à flot (Assèche à basse mer)",
+    "Restreint (zone, période) (Statut réglementaire)",
+    "Parc national de Kornati : billet journalier requis, à acheter la veille (moins cher en ligne) (Détail du statut (texte court))",
+    "plongée ; marchés et gastronomie (Activités)",
+    "Facile de jour (Approche)",
+    "Sur place (Restaurant)",
+    "Sur place (Bar ou snack)",
+    "Absent (Gazole)",
+    "Absent (Essence)",
+    "Absent (Plein d’eau au quai)"
+   ]
+  },
+  "voisins": [
+   "ACI Marina Piškera (1.0 M)",
+   "Ravni Žakan (3.1 M)",
+   "Uvala Vrulje (4.4 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Uvala Lavsa est une baie longue et étroite qui s'ouvre au nord de Lavsa, île inhabitée des Kornati au sud-ouest de Kornat, à 1.0 M de l'ACI Marina Piškera. Son fond, bordé de quelques maisons occupées l'été, est abrité de tous les vents.",
+   "L'approche est facile de jour. Les fonds diminuent jusqu'à 2–5 m au fond de la baie, où l'on reste à flot sur sable et roche. Attention aux blocs de béton immergés devant les maisons de la rive est. Il y a de la place pour une dizaine de bateaux, à l'ancre ou sur bouée. On compte de 6 à 20 bouées, réservées aux clients du restaurant en 2020.",
+   "À terre, on trouve un restaurant et un bar. Il n'y a ni gazole, ni essence, ni eau à quai. La baie est dans le parc national de Kornati : il faut un billet journalier, à acheter la veille, moins cher en ligne. On y vient pour plonger et pour manger."
+  ],
+  "histoire": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Lavsa",
+   "https://sea-seek.com/en/Uvala-Lavsa",
+   "https://www.kornati.hr/en/national-park-kornati"
+  ],
+  "remarque": "J'ai supprimé la mention « selon les sources » : le nombre de bouées est maintenant donné comme une fourchette (6 à 20). J'ai retiré l'entrée d'histoire sur le marais salant du XIVe siècle. Cette date ne venait que d'un extrait de résultat de recherche, sans que le document ait été ouvert. Le site du parc confirme que Lavsa fait partie du parc national, mais ne donne pas le détail du billet.",
+  "_tours": 2,
+  "_cout_usd": 0.0463084,
+  "_faux": []
+ },
+ "verifie": true
+}

@@ -1,0 +1,66 @@
+{
+ "empreinte": "03e421665a3c11369ea4275073b9def661fb164b",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Sidrište Sveti Ante",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie du Nord",
+   "Silba"
+  ],
+  "repere": "44.358, 14.700",
+  "texte_publie": "Un mouillage de Silba, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage sur bouée (Type d’installation)",
+    "Bouée (Type de mouillage)",
+    "Environ 20 bouées payantes  ;  une fiche en annonce 25  ;  gestion privée, réservation à confirmer (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Une dizaine de bateaux (Capacité)",
+    "N ; NE ; NO (Secteurs abrités du vent)",
+    "S (Houle venant de)",
+    "Éviter les bouées par vent fort de sud ou de nord-ouest, notamment le jugo (Saison défavorable)",
+    "Bouées obligatoires (Statut réglementaire)",
+    "Ancrage interdit, bouées payantes  ;  une fiche le dit saisonnier, à vérifier sur place (Détail du statut (texte court))",
+    "Belle plage (Plage)",
+    "randonnée ; culture et patrimoine (Activités)",
+    "Fréquenté (Affluence)",
+    "Pleine saison estivale : bouées vite prises, arriver tôt (Période chargée)",
+    "Absent (Gazole)",
+    "Absent (Essence)",
+    "À proximité (1 à 3 km) (Restaurant)",
+    "À proximité (1 à 3 km) (Médecin)"
+   ]
+  },
+  "voisins": []
+ },
+ "reponse": {
+  "description": [
+   "Sveti Ante est un mouillage de Silba, en Croatie, petite île de Dalmatie du Nord où les voitures n'ont pas droit de cité. La baie s'ouvre sur la côte sud-ouest de l'île. Une petite chapelle se dresse sur sa rive et une belle plage borde son côté est.",
+   "On s'y amarre sur environ 20 bouées payantes, gérées par un exploitant privé. La baie protège bien des vents de nord, de nord-est et de nord-ouest, mais la houle de sud y entre. Par fort vent de sud, en particulier le jugo, ou par fort nord-ouest, mieux vaut quitter les bouées pour un autre abri. En pleine saison, l'endroit est fréquenté et les bouées sont vite occupées : il faut arriver tôt.",
+   "Le village se rejoint à pied en 30 à 45 minutes. On y trouve restaurants et médecin, mais ni gazole ni essence. À terre, on marche sur les sentiers de l'île et on découvre le village, ancien foyer de marins."
+  ],
+  "histoire": [
+   [
+    "1852",
+    "Après un procès de treize ans, les habitants de Silba rachètent leur île à son dernier propriétaire privé."
+   ],
+   [
+    "XVIIIe siècle",
+    "Silba arme une importante flotte de voiliers, détruite par les Français au début du XIXe siècle."
+   ]
+  ],
+  "sources": [
+   "https://silba.org/silba_bay.htm",
+   "https://en.wikipedia.org/wiki/Silba",
+   "https://www.yachtscroatia.com/silba/"
+  ],
+  "remarque": "Les sources ne s'accordent pas sur la chapelle : un site local la dit dédiée à saint Marc, un autre à saint Antoine (1774). Je ne l'ai donc pas nommée. Selon les fiches, il y a 20 ou 25 bouées : j'ai gardé « environ 20 ». L'interdiction de jeter l'ancre et l'obligation de prendre une bouée ne sont confirmées par aucun site officiel : je ne les ai pas écrites comme une règle. Les profondeurs (2,5 à 10 m) ne viennent que d'une seule fiche d'application : je les ai laissées de côté.",
+  "_tours": 7,
+  "_cout_usd": 0.1705334,
+  "_faux": []
+ },
+ "verifie": true
+}

@@ -1,0 +1,79 @@
+{
+ "empreinte": "1684abd63646060970cb2c41525d3e0f403303b8",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Široka uvala",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie du Nord",
+   "Ist"
+  ],
+  "repere": "44.264, 14.776",
+  "texte_publie": "Un mouillage d’Ist, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage sur bouée ou à l’ancre (Type d’installation)",
+    "Ancre ; Bouée ; Quai (Type de mouillage)",
+    "25 à 30 bouées, sous concession et payantes, saisonnières  ;  jusqu'à 14 m (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Grand plan d’eau (Capacité)",
+    "sable ; roche (Nature du fond)",
+    "2–10 (Profondeur (m, ex. 3–8))",
+    "14 (Longueur maximale (m))",
+    "Oui, à prendre en compte (Courant)",
+    "Courants forts signalés à l'entrée  ;  ferry qui traverse la baie, à surveiller (Courant : de marée ou permanent, force, direction, quand passer)",
+    "Reste à flot (Assèche à basse mer)",
+    "N ; NE ; E ; SE ; O ; NO (Secteurs abrités du vent)",
+    "Vents forts du sud fréquents en été  ;  services réduits dès octobre (Saison défavorable)",
+    "Restreint (zone, période) (Statut réglementaire)",
+    "Ancrage interdit à moins de 150 m du mouillage à bouées  ;  couloir du ferry à laisser libre (Détail du statut (texte court))",
+    "5 (Prix par nuit (nombre ; 0 = gratuit))",
+    "€ (Devise)",
+    "€ par mètre et par nuit sur bouée (juillet 2024)  ;  mouillage libre hors zone (Détail du prix)",
+    "Vigilance habituelle (Sûreté)",
+    "Baie jugée sûre  ;  surveiller le mouillage quand le vent passe au sud (Sûreté : précision)",
+    "Animé en journée (Calme)",
+    "Fréquenté (Affluence)",
+    "Haute saison  ;  peu de places libres dès l'après-midi (Période chargée)",
+    "Rouleur par certaines houles ou sillages (Houle et roulis)",
+    "Délicate, de jour seulement (Approche)",
+    "Sur place (Supermarché ou épicerie)",
+    "Sur place (Boulangerie)",
+    "Sur place (Restaurant)",
+    "Sur place (Bar ou snack)",
+    "Absent (Plein d’eau au quai)",
+    "Absent (Gazole)",
+    "Absent (Essence)",
+    "Sur place (Électricité, électronique)",
+    "Sur place (Distributeur)",
+    "Sur place (Ferry)"
+   ]
+  },
+  "voisins": [
+   "Brguljski zaljev (3.8 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Široka uvala s'ouvre au sud-est d'Ist, petite île de l'archipel de Zadar entre Molat et Škarda. Le seul village de l'île occupe l'isthme au fond de la baie.",
+   "Le champ de 25 à 30 bouées, payantes et saisonnières, accepte les bateaux jusqu'à 14 m pour 5 € par mètre et par nuit (juillet 2024). Hors zone, l'ancre est gratuite par 2 à 10 m sur sable et roche, à plus de 150 m des bouées et hors du couloir du ferry. Entrez de jour : le courant est fort à l'entrée. Les sillages font rouler, et par vent du sud, fréquent l'été, il faut surveiller l'ancre. En saison, plus de place dès l'après-midi.",
+   "Au village : épicerie, boulangerie, restaurants, bar, distributeur, dépannage électronique et ferry. Pas d'eau au quai ni de carburant. Les services ralentissent dès octobre."
+  ],
+  "histoire": [
+   [
+    "29 février 1944",
+    "Dans les eaux d'Ist, les destroyers français libres Le Terrible et Le Malin coulent un cargo et une corvette allemands lors de la bataille d'Ist."
+   ]
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Battle_of_Ist",
+   "https://en.wikipedia.org/wiki/Ist_(island)"
+  ],
+  "_tours": 2,
+  "_cout_usd": 0.0355564,
+  "_faux": []
+ },
+ "verifie": true
+}

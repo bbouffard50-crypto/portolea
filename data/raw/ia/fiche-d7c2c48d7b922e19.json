@@ -1,0 +1,66 @@
+{
+ "empreinte": "7259dd41cdff9d09d0cd6b2aa810656111c4cf6c",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Luka Velji Lago",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie du Sud",
+   "Lastovo"
+  ],
+  "repere": "42.757, 16.819",
+  "texte_publie": "Un mouillage de Lastovo, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage à l’ancre (Type d’installation)",
+    "Ancre ; Aussière à terre (Type de mouillage)",
+    "Grand plan d’eau (Capacité)",
+    "7–15 (Profondeur (m, ex. 3–8))",
+    "Reste à flot (Assèche à basse mer)",
+    "Dangers balisés, attention (Approche)",
+    "N ; NE ; E ; SE ; S ; O ; NO (Secteurs abrités du vent)",
+    "À proximité (1 à 3 km) (Gazole)",
+    "À proximité (1 à 3 km) (Plein d’eau au quai)",
+    "À proximité (1 à 3 km) (Ferry)",
+    "Oui (Clearance sur place)",
+    "Quai d’Ubli, accostage provisoire pour formalités douanières (Port d’entrée le plus proche)",
+    "nature (Activités)"
+   ]
+  },
+  "voisins": [
+   "Uvala Zaklopatica (2.7 M)",
+   "Skrivena Luka (3.4 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Velji Lago est la grande baie qui s'ouvre sur la côte ouest de Lastovo, dans le parc naturel de l'archipel de Lastovo. Elle est fermée par Lastovo à l'est et par l'île de Prežba au nord et à l'ouest. Le village d'Ubli, port d'arrivée des ferries, occupe sa rive sud-est.",
+   "L'approche demande de l'attention : plusieurs hauts-fonds bordent les abords, et celui qui prolonge la pointe sud de l'entrée est marqué par une bouée, à laisser au sud. À l'intérieur, plusieurs coins de mouillage abritent selon le vent, sauf d'un fort sud-ouest. On mouille par 7 à 15 m, souvent avec une aussière à terre ; l'herbe peut gêner la tenue.",
+   "Le quai d'Ubli sert d'accostage provisoire pour les formalités de douane, et l'on y trouve gazole, eau et ferry à 1 à 3 km du mouillage. Les gardes du parc vendent les billets d'entrée aux bateaux. À terre, Ubli offre une petite épicerie, et la côte boisée se prête à la marche."
+  ],
+  "histoire": [
+   [
+    "Ve-VIe siècle",
+    "Une basilique paléochrétienne à nef unique, dédiée à saint Pierre, est construite près du port naturel d'Ubli ; ses vestiges sont aujourd'hui conservés."
+   ],
+   [
+    "2006",
+    "L'archipel de Lastovo, dont fait partie la baie, est proclamé parc naturel par le parlement croate."
+   ]
+  ],
+  "sources": [
+   "https://sea-seek.com/en/Luka-Velji-Lago-Lastovo",
+   "https://en.wikipedia.org/wiki/Ubli,_Lastovo",
+   "https://parkovihrvatske.hr/en/park-prirode-lastovsko-otocje-v2",
+   "https://en.wikipedia.org/wiki/Lastovo"
+  ],
+  "remarque": "La page dédiée à Velji Lago n'a pas pu être lue (accès refusé). La date de 2006 pour le parc vient de Wikipédia : le site officiel des parcs ne la donne pas.",
+  "_tours": 9,
+  "_cout_usd": 0.15671000000000002,
+  "_faux": []
+ },
+ "verifie": true
+}

@@ -1,0 +1,44 @@
+{
+ "empreinte": "55c132767f929ddcda6425e5f2dea65bd6671a4b",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Uvala Brbišćica",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie du Nord",
+   "Dugi Otok"
+  ],
+  "repere": "44.054, 14.991",
+  "texte_publie": "Un mouillage de Dugi Otok, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage à l’ancre (Type d’installation)",
+    "Ancre (Type de mouillage)",
+    "6–13 (Profondeur (m, ex. 3–8))",
+    "Reste à flot (Assèche à basse mer)"
+   ]
+  },
+  "voisins": []
+ },
+ "reponse": {
+  "description": [
+   "Uvala Brbišćica, aussi appelée Brbinjšćica, s'ouvre sur la côte sud-ouest de Dugi Otok, au sud-ouest du village de Brbinj. Cette côte, ouverte au large, offre très peu d'abris ; celui-ci fait exception. La baie est bordée de hautes falaises de calcaire percées de nombreuses grottes.",
+   "On mouille sur ancre par 6 à 13 m d'eau, et le bateau reste à flot. En arrivant, attention à l'îlot de Mežanj, à environ 800 m de la côte : des hauts-fonds et des récifs bordent son côté sud, et il n'y a que 5,9 m d'eau entre l'îlot et la terre. Le mouillage devient dangereux quand souffle le jugo : il faut alors partir.",
+   "La plage est faite de galets et de rochers, et l'eau claire attire les plongeurs en apnée. La grotte marine de Golubinka s'ouvre dans la baie. Le jour y entre par une ouverture dans la voûte. On la visite en kayak par mer calme, de préférence le matin, avant que le maestral se lève l'après-midi."
+  ],
+  "histoire": [],
+  "sources": [
+   "https://www.dugiotok.hr/en/brbinj",
+   "https://visit-croatia.hr/de/destinations/norddalmatien/insel-dugi-otok/brbinjscica",
+   "https://my-sea.com/en/poi/croatia/north-dalmatia/dugi-otok/brbiscica/a5e65857-7e14-4b4d-a1d7-c519d80b2df4"
+  ],
+  "remarque": "Texte ramené à environ 890 caractères : j'ai retiré la phrase sur l'Œil du Dragon (Zmajevo Oko) et resserré la première phrase. Le vent d'après-midi s'appelle maintenant « maestral », le nom qu'on lui donne en Adriatique. Je n'ai pas parlé de la protection spéciale liée à un fossile de dinosaure : un seul site touristique la cite, et aucun site officiel ne la confirme. Les sites ne disent pas la même chose du vent : l'un parle d'un abri contre tous les vents sauf l'est, un autre d'un danger par jugo. Je n'ai gardé que la consigne de partir par jugo. Aucun site n'indique la nature du fond. La page CruisersWiki a refusé l'accès (erreur 403).",
+  "_tours": 2,
+  "_cout_usd": 0.044044200000000006,
+  "_faux": []
+ },
+ "verifie": true
+}

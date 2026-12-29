@@ -1,0 +1,113 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Uvala Kosirina",
+ "nom": "Uvala Kosirina",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Uvala Kosirina est une baie de l’île de Murter, en Croatie, à peu près au milieu de la côte sud-ouest de l’île, entre Betina et Tisno. Elle regarde vers le large et les îles des Kornati. ACI Marina Jezera se trouve à 1.7 M.",
+   "On y mouille sur ancre, aucune bouée n’étant posée, par 2 à 10 m sur un fond de sable, de gravier et de galets. La baie protège des vents de nord et d’est mais reste ouverte au sud et à l’ouest : mieux vaut repartir si le vent tourne dans ces secteurs.",
+   "Un camping occupe le bord de la baie, avec une longue plage de sable et de galets, en partie naturiste, bordée de pins. On débarque en annexe directement sur la plage. Il y a sur place un restaurant, un bar et des glaces. L’endroit est animé et fréquenté en journée, surtout en été."
+  ],
+  "histoire": []
+ },
+ "faits": [
+  {
+   "affirmation": "Uvala Kosirina est une baie de l'île de Murter, en Croatie, située à peu près au milieu de la côte sud-ouest de l'île, entre Betina et Tisno.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "ACI Marina Jezera se trouve à 1,7 M de la baie de Kosirina.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Kosirina, on mouille sur ancre, aucune bouée n'étant posée.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le mouillage à Uvala Kosirina se fait par 2 à 10 m de profondeur sur un fond de sable, de gravier et de galets.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie de Kosirina protège des vents de nord et d'est, mais reste ouverte au sud et à l'ouest.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Kosirina, il vaut mieux repartir si le vent tourne au sud ou à l'ouest.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Kosirina, on débarque en annexe directement sur la plage.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il y a sur place, à Uvala Kosirina, un restaurant, un bar et des glaces.",
+   "type": "securite"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "contredit",
+   "correction": "Uvala Kosirina se trouve à peu près au milieu de la côte sud-ouest de l'île de Murter, à environ 3 km au sud du village de Murter ; Betina et Tisno sont sur la côte nord-est, la baie n'est donc pas entre ces deux localités.",
+   "url": "https://www.adria-planet.com/i/croatia/bay-kosirina-island-murter"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://ports.marinelink.com/ports/port/uvala-kosirina"
+  },
+  {
+   "n": 3,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://ports.marinelink.com/ports/port/uvala-kosirina"
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://ports.marinelink.com/ports/port/uvala-kosirina"
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://ports.marinelink.com/ports/port/uvala-kosirina"
+  },
+  {
+   "n": 6,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 7,
+   "statut": "introuvable",
+   "correction": "",
+   "url": "https://www.beachatlas.com/kosirina-bay"
+  }
+ ],
+ "autres": 4,
+ "consignes": [
+  "FAUX : « Uvala Kosirina est une baie de l'île de Murter, en Croatie, située à peu près au milieu de la côte sud-ouest de l'île, entre Betina et Tisno. » → fait juste : Uvala Kosirina se trouve à peu près au milieu de la côte sud-ouest de l'île de Murter, à environ 3 km au sud du village de Murter ; Betina et Tisno sont sur la côte nord-est, la baie n'est donc pas entre ces deux localités.",
+  "SÉCURITÉ INTROUVABLE : « À Uvala Kosirina, on débarque en annexe directement sur la plage. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Il y a sur place, à Uvala Kosirina, un restaurant, un bar et des glaces. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Uvala Kosirina est une baie de l’île de Murter, en Croatie, à peu près au milieu de la côte sud-ouest de l’île, à environ 3 km au sud du village de Murter. Elle regarde vers le large et les îles des Kornati. ACI Marina Jezera se trouve à 1.7 M.",
+   "On y mouille sur ancre, aucune bouée n’étant posée, par 2 à 10 m sur un fond de sable, de gravier et de galets. La baie protège des vents de nord et d’est mais reste ouverte au sud et à l’ouest : mieux vaut repartir si le vent tourne dans ces secteurs.",
+   "Un camping occupe le bord de la baie, avec une longue plage de sable et de galets, en partie naturiste, bordée de pins. L’endroit est animé et fréquenté en journée, surtout en été."
+  ],
+  "histoire": []
+ },
+ "refus": []
+}

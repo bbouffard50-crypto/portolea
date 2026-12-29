@@ -1,0 +1,58 @@
+{
+ "empreinte": "cc9391fd967268f34f8bef26116b6c9240ecc4cb",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Uvala Donje Čelo",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie du Sud",
+   "Îles Élaphites",
+   "Koločep"
+  ],
+  "repere": "42.679, 18.004",
+  "texte_publie": "Un mouillage de Koločep, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage à l’ancre (Type d’installation)",
+    "Ancre (Type de mouillage)",
+    "4–10 (Profondeur (m, ex. 3–8))",
+    "sable ; herbier (Nature du fond)",
+    "SE ; S ; SO (Secteurs abrités du vent)",
+    "NO (Houle venant de)",
+    "Quelques bouées privées près du restaurant Villa Rose, réservées à ses clients (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Sur place (Restaurant)",
+    "À proximité (1 à 3 km) (Supermarché ou épicerie)"
+   ]
+  },
+  "voisins": [
+   "Uvala Šunj (2.2 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "L'Uvala Donje Čelo est la baie du village du même nom, sur la côte nord-ouest de Koločep, la plus proche de Dubrovnik des îles Élaphites. L'île n'a pas de voitures : une route goudronnée de 1,5 km relie Donje Čelo à Gornje Čelo, l'autre village, et des sentiers la traversent.",
+   "On mouille sur ancre par 4 à 10 m, sur un fond de sable mêlé d'herbier ; mieux vaut viser les taches de sable pour une bonne tenue et pour préserver les herbiers. La baie est abritée des vents de SE, S et SO, mais la houle de NO y entre : on part si le vent s'installe dans ce secteur. Près du restaurant Villa Rose, quelques bouées privées sont réservées à ses clients.",
+   "À terre, le village s'étire le long d'une plage, avec un restaurant au bord de l'eau. Pour une épicerie ou un supermarché, il faut compter 1 à 3 km. Le bateau de ligne relie le village à Dubrovnik en une vingtaine de minutes. Uvala Šunj, sur Lopud, est à 2.2 M."
+  ],
+  "histoire": [
+   [
+    "IXe–XIe siècle",
+    "Koločep compte sept églises préromanes bâties à cette époque."
+   ],
+   [
+    "Époque de la République de Raguse",
+    "L'île est alors un centre important de construction navale."
+   ]
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kolo%C4%8Dep"
+  ],
+  "_tours": 4,
+  "_cout_usd": 0.09578740000000001,
+  "_faux": []
+ },
+ "verifie": true
+}

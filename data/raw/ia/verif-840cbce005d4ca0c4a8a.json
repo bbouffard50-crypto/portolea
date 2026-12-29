@@ -1,0 +1,190 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Uvala Vela Sabuša",
+ "nom": "Uvala Vela Sabuša",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Uvala Vela Sabuša est une baie de la côte sud-ouest d’Ugljan, en Dalmatie du Nord, près de l’extrémité sud-est de l’île et à l’ouest du village de Kukljica. Elle est bordée de pins et de maquis. Sa petite voisine, Mala Sabuša, s’ouvre un peu plus loin sur la même côte.",
+   "On mouille sur ancre par 5 à 10 m, sur un fond de sable qui tient bien. La baie protège des vents de nord et d’est, mais elle est ouverte au sud et à l’ouest. L’endroit est calme et l’on y est souvent seul, sauf de juin à septembre où le monde arrive. Il n’y a pas de formalités d’entrée sur place : le port d’entrée officiel le plus proche est Zadar.",
+   "Au fond de la baie, une plage aménagée en béton donne sur une eau peu profonde, à l’ombre des arbres. Kukljica est à 20 minutes à pied. C’est un village de pêcheurs avec un petit port et des commerces, et le pont de Ždrelac, qui relie Ugljan à Pašman, est tout près."
+  ],
+  "histoire": [
+   [
+    "1514",
+    "Le pèlerinage de Kukljica vers le sanctuaire de Notre-Dame-des-Neiges a lieu chaque 5 août depuis cette année-là."
+   ],
+   [
+    "XIIIe siècle",
+    "L’église Saint-Jérôme, restaurée depuis, date de cette époque. Elle se trouve dans l’anse de Kostanj, près de Kukljica."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "On mouille sur ancre dans Uvala Vela Sabuša par 5 à 10 m de fond.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le fond de Uvala Vela Sabuša est de sable, qui tient bien l'ancre.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Uvala Vela Sabuša protège des vents de nord et d'est.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Uvala Vela Sabuša est ouverte aux vents du sud et de l'ouest.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il n'y a pas de formalités d'entrée à Uvala Vela Sabuša.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le port d'entrée officiel le plus proche de Uvala Vela Sabuša est Zadar.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Au fond de Uvala Vela Sabuša, une plage aménagée en béton donne sur une eau peu profonde.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Kukljica est à 20 minutes à pied de Uvala Vela Sabuša.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Kukljica est un village de pêcheurs doté d'un petit port et de commerces.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le pont de Ždrelac, qui relie Ugljan à Pašman, est tout près de Kukljica.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le pèlerinage de Kukljica vers le sanctuaire de Notre-Dame-des-Neiges a commencé en 1514.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "Le pèlerinage de Kukljica vers le sanctuaire de Notre-Dame-des-Neiges a lieu chaque 5 août.",
+   "type": "evenement"
+  },
+  {
+   "affirmation": "L'église Saint-Jérôme date du XIIIe siècle.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "L'église Saint-Jérôme a été restaurée depuis sa construction au XIIIe siècle.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.marinatips.com/catalog/uvala-vela-sabusa-kukljica-opcina-kukljica-ugljan-croatia"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.marinatips.com/catalog/uvala-vela-sabusa-kukljica-opcina-kukljica-ugljan-croatia"
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.marinatips.com/catalog/uvala-vela-sabusa-kukljica-opcina-kukljica-ugljan-croatia"
+  },
+  {
+   "n": 3,
+   "statut": "contredit",
+   "correction": "Selon le guide Marinatips, la baie est exposée au nord-ouest et il faut être prudent par vent de nord-ouest et de sud-est. Il ne cite ni le sud ni l'ouest.",
+   "url": "https://www.marinatips.com/catalog/uvala-vela-sabusa-kukljica-opcina-kukljica-ugljan-croatia"
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.dalmatia.hr/?p=17882"
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.dalmatia.hr/?p=17882"
+  },
+  {
+   "n": 6,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Kukljica"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Kukljica"
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Kukljica"
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Kukljica"
+  },
+  {
+   "n": 12,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Kukljica"
+  },
+  {
+   "n": 13,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Kukljica"
+  }
+ ],
+ "autres": 8,
+ "consignes": [
+  "FAUX : « Uvala Vela Sabuša est ouverte aux vents du sud et de l'ouest. » → fait juste : Selon le guide Marinatips, la baie est exposée au nord-ouest et il faut être prudent par vent de nord-ouest et de sud-est. Il ne cite ni le sud ni l'ouest.",
+  "SÉCURITÉ INTROUVABLE : « Au fond de Uvala Vela Sabuša, une plage aménagée en béton donne sur une eau peu profonde. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Uvala Vela Sabuša est une baie de la côte sud-ouest d’Ugljan, en Dalmatie du Nord, près de l’extrémité sud-est de l’île et à l’ouest du village de Kukljica. Elle est bordée de pins et de maquis. Sa petite voisine, Mala Sabuša, s’ouvre un peu plus loin sur la même côte.",
+   "On mouille sur ancre par 5 à 10 m, sur un fond de sable qui tient bien. La baie est exposée au nord-ouest, et il faut être prudent par vent de nord-ouest et de sud-est. L’endroit est calme et l’on y est souvent seul, sauf de juin à septembre où le monde arrive. Il n’y a pas de formalités d’entrée sur place : le port d’entrée officiel le plus proche est Zadar.",
+   "Kukljica est à 20 minutes à pied. C’est un village de pêcheurs avec un petit port et des commerces, et le pont de Ždrelac, qui relie Ugljan à Pašman, est tout près."
+  ],
+  "histoire": [
+   [
+    "1514",
+    "Le pèlerinage de Kukljica vers le sanctuaire de Notre-Dame-des-Neiges a lieu chaque 5 août depuis cette année-là."
+   ],
+   [
+    "XIIIe siècle",
+    "L’église Saint-Jérôme, restaurée depuis, date de cette époque. Elle se trouve dans l’anse de Kostanj, près de Kukljica."
+   ]
+  ]
+ },
+ "refus": []
+}

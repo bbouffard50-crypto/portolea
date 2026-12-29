@@ -1,0 +1,63 @@
+{
+ "empreinte": "4d2ebdbc8c8fe6191153c5d605a0170a6c08ea0d",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Ravnik",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie centrale"
+  ],
+  "repere": "43.020, 16.225",
+  "texte_publie": "Un mouillage de la Dalmatie centrale, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage à l’ancre (Type d’installation)",
+    "Ancre ; Aussière à terre (Type de mouillage)",
+    "Aucune bouée signalée (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "20 (Profondeur (m, ex. 3–8))",
+    "N ; SO (Houle venant de)",
+    "Bora (NE) : petits bateaux à l'abri au fond de l'anse  ;  scirocco (SE) : anse intérieure dangereuse (Saison défavorable)",
+    "0 (Prix par nuit (nombre ; 0 = gratuit))",
+    "plongée ; nature (Activités)",
+    "Intéressants (Fonds marins)"
+   ]
+  },
+  "voisins": [
+   "Luka Rukavac (0.4 M)",
+   "Budikovac (0.9 M)",
+   "Uvala Stončica (3.1 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Ravnik est un îlot inhabité de 0,27 km², en Dalmatie centrale (Croatie), au large de la côte sud de Vis, à environ 500 m de la baie de Rukavac. Il est classé paysage remarquable. Sur sa côte ouest s'ouvre la Grotte verte (Zelena špilja), une cavité calcaire à deux grandes entrées. La lumière y tombe par un trou de la voûte et teinte l'eau de vert.",
+   "On mouille gratuitement sur ancre, avec une aussière à terre, par 20 m de fond. Aucune bouée n'est posée. L'anse reçoit la houle du N et du SO. Par bora (NE), les petits bateaux s'abritent au fond de l'anse. Par scirocco (SE), l'anse intérieure devient dangereuse. Luka Rukavac, sur Vis, se trouve à 0,4 M.",
+   "Les fonds sont intéressants et se prêtent à la plongée. À terre, l'îlot sauvage invite à découvrir la nature. La grotte se visite en annexe ou à la nage, de préférence par mer calme."
+  ],
+  "histoire": [
+   [
+    "1967",
+    "La Grotte verte, sur la côte ouest de Ravnik, est protégée comme monument naturel géomorphologique."
+   ],
+   [
+    "XIXe siècle",
+    "La grotte attire déjà des visiteurs, parmi lesquels l'empereur François-Joseph Ier."
+   ]
+  ],
+  "sources": [
+   "https://www.geopark-vis.com/eng/zasticeni-spomenici-prirode-i-znacajni-krajobrazi",
+   "https://blog.medgulets.com/croatia/split/ravnik-island",
+   "https://yachtway.com/places-to-go/cathedral-green-cave-ravnik/",
+   "https://www.lonelyplanet.com/croatia/attractions/green-cave/a/poi-sig/1544225/1326103"
+  ],
+  "_tours": 2,
+  "_cout_usd": 0.0582978,
+  "_faux": [
+   "fait faux : « au large de la côte sud de Vis, à environ 500 m de la baie de Rukavac » → à environ 800 m de Rukavac"
+  ]
+ },
+ "verifie": false
+}

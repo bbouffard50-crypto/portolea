@@ -1,0 +1,68 @@
+{
+ "empreinte": "6e8be738f91dedc4956476e1dd57cf169de21825",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Šipanska Luka",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie du Sud",
+   "Îles Élaphites",
+   "Šipan"
+  ],
+  "repere": "42.729, 17.861",
+  "texte_publie": "Un mouillage de Šipan, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage sur bouée ou à l’ancre (Type d’installation)",
+    "Ancre ; Bouée (Type de mouillage)",
+    "Environ 5 bouées posées par des restaurants (relevé de 2015) (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Une dizaine de bateaux (Capacité)",
+    "NO (Houle venant de)",
+    "Oui (Vent irrégulier (rafales, catabatiques, évitage))",
+    "Tramontane après les orages d'été  ;  stončica nocturne, rafales d'orage (Saison défavorable)",
+    "Dubrovnik (Gruž), environ 8,3 milles (Port d’entrée le plus proche)",
+    "marchés et gastronomie ; excursions (Activités)",
+    "Ponctuelles, selon le vent ou la saison (Nuisances)",
+    "Rouleur par certaines houles ou sillages (Houle et roulis)",
+    "Sur place (Restaurant)",
+    "Sur place (Distributeur)",
+    "Sur place (Supermarché ou épicerie)",
+    "Sur place (Ferry)",
+    "Sur place (Plein d’eau au quai)",
+    "Sur place (Électricité, électronique)"
+   ]
+  },
+  "voisins": []
+ },
+ "reponse": {
+  "description": [
+   "Šipanska Luka est l'un des deux villages habités de Šipan, la plus grande des îles Élaphites, au nord-ouest de Dubrovnik. Ses maisons de pierre bordent le fond d'une longue baie qui s'ouvre au nord-ouest, à l'extrémité ouest de l'île. Le port d'entrée le plus proche est Dubrovnik (Gruž), à environ 8,3 milles.",
+   "On mouille sur ancre ou sur l'une des 5 bouées environ posées par les restaurants (relevé de 2015). La place suffit pour une dizaine de bateaux. La houle de nord-ouest et les sillages peuvent faire rouler. Le vent est irrégulier : tramontane après les orages d'été, stončica la nuit, rafales sous les orages. Ces gênes restent ponctuelles et dépendent du vent et de la saison.",
+   "À terre, on trouve des restaurants, une épicerie, un distributeur, de l'eau au quai, un dépanneur en électricité et en électronique, ainsi qu'un ferry. On peut monter jusqu'au palais du recteur, au-dessus du village, goûter la cuisine locale ou partir en excursion sur l'île."
+  ],
+  "histoire": [
+   [
+    "1450",
+    "La République de Raguse achève au-dessus du village le palais du recteur, de style gothique tardif, d'où elle administre l'île."
+   ],
+   [
+    "XVe siècle",
+    "Des familles nobles de Dubrovnik construisent des résidences d'été sur Šipan, notamment à Šipanska Luka."
+   ]
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/%C5%A0ipanska_Luka",
+   "https://en.wikipedia.org/wiki/%C5%A0ipan",
+   "https://hrcak.srce.hr/file/161611",
+   "https://www.lonelyplanet.com/points-of-interest/sipan/1544910",
+   "https://www.croatiaweek.com/?p=127884"
+  ],
+  "_tours": 8,
+  "_cout_usd": 0.15556220000000004,
+  "_faux": []
+ },
+ "verifie": true
+}

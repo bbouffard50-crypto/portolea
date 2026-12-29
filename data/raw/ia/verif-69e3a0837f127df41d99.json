@@ -1,0 +1,200 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Luka Budava",
+ "nom": "Luka Budava",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Luka Budava est une baie étroite du sud-est de l’Istrie, en Croatie, qui s’ouvre sur le golfe du Kvarner entre Rt Cuf et Rt Seka. Elle s’enfonce vers l’ouest puis le nord-ouest entre des pentes couvertes de maquis et de chênes verts. Au fond, elle se divise en deux anses peu profondes : Uvala Mala Budava au sud-ouest et Uvala Velika Budava au nord-ouest.",
+   "On mouille sur ancre par 3–4 m, sur un fond de vase, avec de la place pour 1 à 3 bateaux. L’abri est bon par vent de SE. L’approche demande de l’attention : des dangers sont balisés et des parcs à moules, signalés par des bouées, occupent la baie, surtout sa rive nord-est. La zone est soumise à des restrictions.",
+   "À terre, pas de village : la côte reste sauvage, propice à la marche et à l’observation de la nature. Les collines voisines gardent les traces d’anciens castellieri, ces villages fortifiés de l’âge du bronze et du fer."
+  ],
+  "histoire": [
+   [
+    "Âge du bronze et du fer",
+    "La gradina de Kaštelir, colline fortifiée, domine la baie de Budava sur l’ancien chemin reliant Nesactium à la mer."
+   ],
+   [
+    "Antiquité",
+    "La baie de Budava était le port de Nesactium, à Vizače, capitale des Histres devenue ensuite ville romaine."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "Au fond de Luka Budava, la baie se divise en deux anses : Uvala Mala Budava au sud-ouest et Uvala Velika Budava au nord-ouest.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les deux anses du fond de Luka Budava, Uvala Mala Budava et Uvala Velika Budava, sont peu profondes.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "On mouille sur ancre à Luka Budava par 3 à 4 m de profondeur.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le fond de mouillage de Luka Budava est de vase.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Luka Budava offre de la place pour 1 à 3 bateaux au mouillage.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'abri de Luka Budava est bon par vent de sud-est.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'approche de Luka Budava demande de l'attention.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Des dangers sont balisés à l'approche de Luka Budava.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Des parcs à moules, signalés par des bouées, occupent la baie de Luka Budava.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les parcs à moules de Luka Budava occupent surtout sa rive nord-est.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie de Luka Budava est soumise à des restrictions.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les collines voisines de Luka Budava gardent les traces d'anciens castellieri, villages fortifiés de l'âge du bronze et du fer.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "La gradina de Kaštelir, colline fortifiée de l'âge du bronze et du fer, domine la baie de Budava sur l'ancien chemin reliant Nesactium à la mer.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "La baie de Luka Budava était le port de Nesactium, à Vizače, capitale des Histres.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "Nesactium, à Vizače, capitale des Histres, est devenue ensuite une ville romaine.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://sail-la-vie.com/destinations/croatia/pula-istria/marcana/luka-budava"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://sail-la-vie.com/destinations/croatia/pula-istria/marcana/luka-budava"
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-seek.com/en/Luka-Budava-Kavranj-"
+  },
+  {
+   "n": 3,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://sail-la-vie.com/destinations/croatia/pula-istria/marcana/luka-budava"
+  },
+  {
+   "n": 4,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://sail-la-vie.com/destinations/croatia/pula-istria/marcana/luka-budava"
+  },
+  {
+   "n": 6,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-seek.com/en/Luka-Budava-Kavranj-"
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://sail-la-vie.com/destinations/croatia/pula-istria/marcana/luka-budava"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://sail-la-vie.com/destinations/croatia/pula-istria/marcana/luka-budava"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://sail-la-vie.com/destinations/croatia/pula-istria/marcana/luka-budava"
+  },
+  {
+   "n": 10,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.svjetskiputnik.hr/10-posebnosti-ekoloske-mreze-luka-budava-u-istri/"
+  },
+  {
+   "n": 12,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.svjetskiputnik.hr/10-posebnosti-ekoloske-mreze-luka-budava-u-istri/"
+  },
+  {
+   "n": 13,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.istra.hr/en/destinations/marcana/experience/blaz-and-budava-cove"
+  },
+  {
+   "n": 14,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.istra.hr/en/destinations/marcana/experience/blaz-and-budava-cove"
+  }
+ ],
+ "autres": 5,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « Luka Budava offre de la place pour 1 à 3 bateaux au mouillage. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « La baie de Luka Budava est soumise à des restrictions. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Luka Budava est une baie étroite du sud-est de l’Istrie, en Croatie, qui s’ouvre sur le golfe du Kvarner entre Rt Cuf et Rt Seka. Elle s’enfonce vers l’ouest puis le nord-ouest entre des pentes couvertes de maquis et de chênes verts. Au fond, elle se divise en deux anses peu profondes : Uvala Mala Budava au sud-ouest et Uvala Velika Budava au nord-ouest.",
+   "On mouille sur ancre par 3–4 m, sur un fond de vase. L’abri est bon par vent de SE. L’approche demande de l’attention : des dangers sont balisés et des parcs à moules, signalés par des bouées, occupent la baie, surtout sa rive nord-est. Renseignez-vous à la capitainerie sur les éventuelles restrictions dans la zone.",
+   "À terre, pas de village : la côte reste sauvage, propice à la marche et à l’observation de la nature. Les collines voisines gardent les traces d’anciens castellieri, ces villages fortifiés de l’âge du bronze et du fer."
+  ],
+  "histoire": [
+   [
+    "Âge du bronze et du fer",
+    "La gradina de Kaštelir, colline fortifiée, domine la baie de Budava sur l’ancien chemin reliant Nesactium à la mer."
+   ],
+   [
+    "Antiquité",
+    "La baie de Budava était le port de Nesactium, à Vizače, capitale des Histres devenue ensuite ville romaine."
+   ]
+  ]
+ },
+ "refus": []
+}

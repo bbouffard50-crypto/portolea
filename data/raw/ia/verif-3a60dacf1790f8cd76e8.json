@@ -1,0 +1,213 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Budikovac",
+ "nom": "Budikovac",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Budikovac est un mouillage de la Dalmatie centrale, en Croatie. Il occupe une petite lagune entre l’îlot de Budikovac et Mali Budikovac, au sud-est de l’île de Vis, à environ 3 km de Rukavac. L’eau y est très claire.",
+   "On y vient de jour, en entrant uniquement par le sud : les passages vers les rochers Senak ne sont pas praticables. Les fonds vont de 1 à 4 m, sable et roche, à l’abri des vents d’est. Douze bouées visiteurs, gérées par le restaurant, reçoivent les bateaux jusqu’à 14,85 m. Au centre, les faibles fonds conviennent aux catamarans ; les voiliers prennent plutôt les bouées extérieures, vite prises en été.",
+   "À terre, on trouve une petite plage de galets et un restaurant ouvert à la saison, mais aucun commerce. Baignade et snorkeling ; prévoyez des chaussons contre les oursins. Le site est animé en milieu de journée, plus calme tôt le matin et en fin d’après-midi. Vis est à 15 min de bateau."
+  ],
+  "histoire": [
+   [
+    "2019",
+    "L’archipel de Vis, dont fait partie Budikovac, est reconnu géoparc mondial par l’UNESCO."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "Le mouillage de Budikovac est à environ 3 km de Rukavac.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'accès au mouillage de Budikovac se fait uniquement de jour.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Budikovac, on entre uniquement par le sud.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les passages vers les rochers Senak, près de Budikovac, ne sont pas praticables.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les fonds du mouillage de Budikovac vont de 1 à 4 m.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les fonds du mouillage de Budikovac sont de sable et de roche.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le mouillage de Budikovac est à l'abri des vents d'est.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Douze bouées visiteurs, gérées par le restaurant, sont disponibles à Budikovac.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les bouées visiteurs de Budikovac reçoivent les bateaux jusqu'à 14,85 m.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Au centre du mouillage de Budikovac, les faibles fonds conviennent aux catamarans.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Budikovac, les voiliers prennent plutôt les bouées extérieures.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les bouées extérieures de Budikovac sont vite prises en été.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Un restaurant ouvert à la saison se trouve à terre à Budikovac.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Aucun commerce n'existe à Budikovac.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Budikovac, il est recommandé de prévoir des chaussons contre les oursins.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'île de Vis est à 15 min de bateau de Budikovac.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En 2019, l'archipel de Vis, dont fait partie Budikovac, est reconnu géoparc mondial par l'UNESCO.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.medgulets.com/croatia/split/budikovac-island"
+  },
+  {
+   "n": 1,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-budikovac-vis"
+  },
+  {
+   "n": 3,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-budikovac-vis"
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-budikovac-vis"
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-budikovac-vis"
+  },
+  {
+   "n": 6,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-budikovac-vis"
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.navily.com/en/mouillage/budikovac/39399"
+  },
+  {
+   "n": 8,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://my-sea.com/en/poi/croatia/central-dalmatia/budikovac-veli/konoba-budikovac-buoys/3f2e3767-8a26-47df-aef5-598f2af4e7cd"
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://my-sea.com/en/poi/croatia/central-dalmatia/budikovac-veli/konoba-budikovac-buoys/3f2e3767-8a26-47df-aef5-598f2af4e7cd"
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://my-sea.com/en/poi/croatia/central-dalmatia/budikovac-veli/konoba-budikovac-buoys/3f2e3767-8a26-47df-aef5-598f2af4e7cd"
+  },
+  {
+   "n": 12,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://my-sea.com/en/poi/croatia/central-dalmatia/budikovac-veli/konoba-budikovac-buoys/3f2e3767-8a26-47df-aef5-598f2af4e7cd"
+  },
+  {
+   "n": 13,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.medgulets.com/croatia/split/budikovac-island"
+  },
+  {
+   "n": 14,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.medgulets.com/croatia/split/budikovac-island"
+  },
+  {
+   "n": 15,
+   "statut": "contredit",
+   "correction": "Budikovac est juste au large de l'île de Vis ; c'est depuis Rukavac, sur Vis, qu'il faut environ 15 minutes de bateau pour y aller.",
+   "url": "https://blog.medgulets.com/croatia/split/budikovac-island"
+  },
+  {
+   "n": 16,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.geopark-vis.com/eng/novosti/godisnjica-unesco-svjetskog-geoparka-viski-arhipelag"
+  }
+ ],
+ "autres": 8,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « L'accès au mouillage de Budikovac se fait uniquement de jour. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Les bouées visiteurs de Budikovac reçoivent les bateaux jusqu'à 14,85 m. » → retirer, ou dire sans chiffre ni promesse",
+  "FAUX : « L'île de Vis est à 15 min de bateau de Budikovac. » → fait juste : Budikovac est juste au large de l'île de Vis ; c'est depuis Rukavac, sur Vis, qu'il faut environ 15 minutes de bateau pour y aller."
+ ],
+ "corrige": {
+  "description": [
+   "Budikovac est un mouillage de la Dalmatie centrale, en Croatie. Il occupe une petite lagune entre l’îlot de Budikovac et Mali Budikovac, au sud-est de l’île de Vis, à environ 3 km de Rukavac. L’eau y est très claire.",
+   "On y entre uniquement par le sud : les passages vers les rochers Senak ne sont pas praticables. Les fonds vont de 1 à 4 m, sable et roche, à l’abri des vents d’est. Douze bouées visiteurs sont gérées par le restaurant. Au centre, les faibles fonds conviennent aux catamarans ; les voiliers prennent plutôt les bouées extérieures, vite prises en été.",
+   "À terre, on trouve une petite plage de galets et un restaurant ouvert à la saison, mais aucun commerce. Baignade et snorkeling ; prévoyez des chaussons contre les oursins. Le site est animé en milieu de journée, plus calme tôt le matin et en fin d’après-midi. Depuis Rukavac, sur Vis, il faut environ 15 min de bateau pour y venir."
+  ],
+  "histoire": [
+   [
+    "2019",
+    "L’archipel de Vis, dont fait partie Budikovac, est reconnu géoparc mondial par l’UNESCO."
+   ]
+  ]
+ },
+ "refus": []
+}

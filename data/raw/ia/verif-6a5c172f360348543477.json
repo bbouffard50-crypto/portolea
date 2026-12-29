@@ -1,0 +1,169 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Uvala Tiha",
+ "nom": "Uvala Tiha",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Uvala Tiha est un mouillage de la Dalmatie du Sud, en Croatie. La baie occupe le flanc est de Cavtat, bourg de la commune de Konavle à 15 km au sud de Dubrovnik, de l’autre côté de la presqu’île de Rat par rapport au port de la ville. Hôtels et plages bordent son rivage.",
+   "On y trouve quelques bouées, 5 au total, gérées par un concessionnaire local et prévues pour des unités jusqu’à 25 m. On peut aussi mouiller sur ancre par 4 à 8 m, sur fond de sable et de vase, en restant à l’écart des bouées. Le mouillage est payant. L’approche est délicate : on n’entre que de jour. La baie est bien abritée de la plupart des vents, mais pas de la bora ni de la tramontane.",
+   "La vieille ville de Cavtat est toute proche, à pied : quais, restaurants et commerces. Les avions de l’aéroport de Dubrovnik, tout proche, font beaucoup de bruit."
+  ],
+  "histoire": [
+   [
+    "VIe siècle av. J.-C.",
+    "Des colons grecs venus de Corinthe fondent Epidauros sur le site de l’actuelle Cavtat."
+   ],
+   [
+    "228 av. J.-C.",
+    "La ville passe sous domination romaine et prend le nom d’Epidaurum."
+   ],
+   [
+    "VIIe siècle",
+    "Avars et Slaves détruisent la ville, et ses réfugiés vont s’établir sur l’îlot de Laus, à l’origine de Dubrovnik."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "Cavtat se trouve à 15 km au sud de Dubrovnik.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Uvala Tiha compte 5 bouées au total, gérées par un concessionnaire local.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les bouées d'Uvala Tiha sont prévues pour des unités jusqu'à 25 m.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Tiha, on peut mouiller sur ancre par 4 à 8 m de fond, sur fond de sable et de vase, en restant à l'écart des bouées.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le mouillage d'Uvala Tiha est payant.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'approche d'Uvala Tiha est délicate et l'entrée dans la baie n'est autorisée que de jour.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie d'Uvala Tiha est bien abritée de la plupart des vents.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie d'Uvala Tiha n'est pas abritée de la bora ni de la tramontane.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Au VIe siècle av. J.-C., des colons grecs venus de Corinthe fondent Epidauros sur le site de l'actuelle Cavtat.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "En 228 av. J.-C., Cavtat passe sous domination romaine et prend le nom d'Epidaurum.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "Au VIIe siècle, des Avars et des Slaves détruisent la ville de Cavtat, et ses réfugiés s'établissent sur l'îlot de Laus, à l'origine de Dubrovnik.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Cavtat"
+  },
+  {
+   "n": 1,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 2,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 3,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://sea-seek.com/en/Uvala-Tiha-Cavtat"
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.marinatips.com/catalog/uvala-tiha-cavtat-opcina-konavle-croatia"
+  },
+  {
+   "n": 5,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 6,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/luka-tiha-cavtat-dubrovacko-neretvanska"
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/luka-tiha-cavtat-dubrovacko-neretvanska"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Cavtat"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Cavtat"
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Cavtat"
+  }
+ ],
+ "autres": 6,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « Uvala Tiha compte 5 bouées au total, gérées par un concessionnaire local. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Les bouées d'Uvala Tiha sont prévues pour des unités jusqu'à 25 m. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « L'approche d'Uvala Tiha est délicate et l'entrée dans la baie n'est autorisée que de jour. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Uvala Tiha est un mouillage de la Dalmatie du Sud, en Croatie. La baie occupe le flanc est de Cavtat, bourg de la commune de Konavle à 15 km au sud de Dubrovnik, de l’autre côté de la presqu’île de Rat par rapport au port de la ville. Hôtels et plages bordent son rivage.",
+   "On y trouve quelques bouées. Renseignez-vous à la capitainerie sur leurs conditions d’utilisation. On peut aussi mouiller sur ancre par 4 à 8 m, sur fond de sable et de vase, en restant à l’écart des bouées. Le mouillage est payant. La baie est bien abritée de la plupart des vents, mais pas de la bora ni de la tramontane.",
+   "La vieille ville de Cavtat est toute proche, à pied : quais, restaurants et commerces. Les avions de l’aéroport de Dubrovnik, tout proche, font beaucoup de bruit."
+  ],
+  "histoire": [
+   [
+    "VIe siècle av. J.-C.",
+    "Des colons grecs venus de Corinthe fondent Epidauros sur le site de l’actuelle Cavtat."
+   ],
+   [
+    "228 av. J.-C.",
+    "La ville passe sous domination romaine et prend le nom d’Epidaurum."
+   ],
+   [
+    "VIIe siècle",
+    "Avars et Slaves détruisent la ville, et ses réfugiés vont s’établir sur l’îlot de Laus, à l’origine de Dubrovnik."
+   ]
+  ]
+ },
+ "refus": []
+}

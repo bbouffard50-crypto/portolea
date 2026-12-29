@@ -1,0 +1,74 @@
+{
+ "empreinte": "6453e8ef5683b19a9645168893dd155d1b504208",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Kamporska draga",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Kvarner",
+   "Rab"
+  ],
+  "repere": "44.799, 14.687",
+  "texte_publie": "Un mouillage de Rab, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage à l’ancre (Type d’installation)",
+    "Ancre (Type de mouillage)",
+    "0 bouée recensée  ;  mouillage libre à l'ancre (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Grand plan d’eau (Capacité)",
+    "sable (Nature du fond)",
+    "2–10 (Profondeur (m, ex. 3–8))",
+    "S ; E (Secteurs abrités du vent)",
+    "N ; NO (Houle venant de)",
+    "Oui (Vent irrégulier (rafales, catabatiques, évitage))",
+    "Autorisé (Statut réglementaire)",
+    "Aucune interdiction trouvée  ;  vérifier auprès de la capitainerie de Rab (Détail du statut (texte court))",
+    "0 (Prix par nuit (nombre ; 0 = gratuit))",
+    "Gratuit d'après une fiche de 2019  ;  tarif à confirmer sur place (Détail du prix)",
+    "Oui (Débarquement les pieds dans l’eau)",
+    "Facile de jour (Approche)",
+    "Belle plage (Plage)",
+    "Sur place (Supermarché ou épicerie)"
+   ]
+  },
+  "voisins": [
+   "ACI Marina Supetarska Draga (1.7 M)",
+   "ACI Marina Rab (4.1 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Kamporska draga est une longue baie de la côte nord-ouest de Rab, en Croatie, ouverte au nord-ouest. Au fond se trouve Kampor, un ancien village de pêcheurs entouré de forêt. L'approche est facile de jour.",
+   "On mouille sur ancre, sans bouée, par 2 à 10 m sur un fond de sable qui tient bien. La baie est vaste. Elle abrite des vents de S et d'E, mais la houle de N et de NO y entre, et les rafales font tourner les bateaux sur leur ancre. Le mouillage est gratuit.",
+   "On débarque en marchant dans l'eau jusqu'à la plage de sable fin de Mel. Le village a une épicerie, des restaurants et des bars. À terre, on peut visiter le monastère franciscain Sainte-Euphémie, qui abrite un musée ethnographique et une bibliothèque ancienne, ou suivre les sentiers de randonnée et de vélo."
+  ],
+  "histoire": [
+   [
+    "1444",
+    "Fondation du monastère franciscain Sainte-Euphémie, sur la rive nord de la baie Sainte-Euphémie, près de Kampor."
+   ],
+   [
+    "1942-1943",
+    "Les autorités italiennes ont installé près de Kampor un camp de concentration, en service de 1942 à septembre 1943."
+   ],
+   [
+    "Après 1945",
+    "L'architecte slovène Edvard Ravnikar a construit un mémorial sur le site de l'ancien camp."
+   ]
+  ],
+  "sources": [
+   "https://www.rab-visit.com/discover-rab/villages/kampor-592/592",
+   "https://enavtika.si/en/sidrisce-kamporska-draga-rab",
+   "https://en.wikipedia.org/wiki/Kampor",
+   "https://www.rab-visit.com/en/monastery-of-st-euphemia-in-kampor/3102",
+   "https://en.wikipedia.com/wiki/Rab_concentration_camp"
+  ],
+  "_tours": 8,
+  "_cout_usd": 0.16431079999999998,
+  "_faux": []
+ },
+ "verifie": true
+}

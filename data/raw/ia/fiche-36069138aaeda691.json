@@ -1,0 +1,64 @@
+{
+ "empreinte": "6ce36f0f8deade6e3818c9da822e7f01e3a530b8",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Uvala Mir",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie du Nord",
+   "Dugi Otok"
+  ],
+  "repere": "43.892, 15.159",
+  "texte_publie": "Un mouillage de Dugi Otok, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage sur bouée ou à l’ancre (Type d’installation)",
+    "Ancre ; Bouée (Type de mouillage)",
+    "Bouées du parc, nombre non précisé  ;  réservation non connue  ;  usage possiblement inclus dans le billet (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "sable (Nature du fond)",
+    "4–15 (Profondeur (m, ex. 3–8))",
+    "N ; NE ; SE ; S ; SO ; O ; NO (Secteurs abrités du vent)",
+    "Restreint (zone, période) (Statut réglementaire)",
+    "Parc naturel : mouillage dans les zones désignées seulement (Détail du statut (texte court))",
+    "Billet du parc par personne, 60 kn en 2021  ;  passage au tarif par bateau signalé, montant non confirmé (Détail du prix)",
+    "Pointe de juillet à août, en pleine saison touristique (Période chargée)",
+    "Facile de jour (Approche)",
+    "Absent (Supermarché ou épicerie)",
+    "Absent (Gazole)",
+    "Absent (Essence)",
+    "Absent (Poubelles)",
+    "Absent (Pharmacie)"
+   ]
+  },
+  "voisins": [
+   "Uvala Tripuljak (0.5 M)",
+   "Luka Telašćica (0.8 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Uvala Mir est une anse de la rive sud-ouest de la baie de Telašćica, au sud-est de Dugi Otok, dans le parc naturel. Sa côte est boisée de pins et d'oliviers. Derrière elle, une étroite bande de terre sépare la mer du lac salé Mir.",
+   "L'approche est facile de jour. On prend une bouée du parc ou on mouille sur fond de sable, par 4 à 15 m. L'anse est abritée des vents de N, NE, SE, S, SO, O et NO. On ne mouille que dans les zones désignées, et le billet du parc se paie par personne (60 kn en 2021). Il y a foule en juillet et en août.",
+   "À terre, un sentier mène au lac Mir et des ânes vivent en liberté autour de l'anse. Une navette du parc conduit au belvédère de Grpašćak, au-dessus des falaises. Il n'y a ni épicerie, ni carburant, ni pharmacie, ni poubelles : faites l'avitaillement avant d'entrer dans la baie."
+  ],
+  "histoire": [
+   [
+    "1988",
+    "La baie de Telašćica, dont fait partie Uvala Mir, est classée parc naturel."
+   ]
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Tela%C5%A1%C4%87ica",
+   "https://dugiotok.hr/en/attractions-telascica",
+   "https://www.zadar.hr/en/experience/explore/guide-to-nature-park-telascica"
+  ],
+  "remarque": "Deux pages n'ont pas pu être lues : le site officiel du parc (erreur 429) et une page de guide nautique (erreur 403). Le statut de parc naturel (1988) vient de Wikipédia. Quant à la règle « mouillage dans les zones désignées seulement », elle vient des faits relevés sur les cartes : aucun site officiel n'a pu la confirmer. Une page parle d'environ 30 bouées dans l'anse et une autre dit que les gardes ramassent les sacs-poubelle, mais ces deux infos ne sont pas reprises parce qu'elles ne sont pas confirmées ou qu'elles contredisent le dossier. Le sentier de 2,5 km signalé entre la baie et le lac n'est pas repris non plus, car la distance semble trop longue.",
+  "_tours": 8,
+  "_cout_usd": 0.1446903,
+  "_faux": []
+ },
+ "verifie": true
+}

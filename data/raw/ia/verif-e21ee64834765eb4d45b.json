@@ -1,0 +1,150 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Sidrište Sveti Ante",
+ "nom": "Sidrište Sveti Ante",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Sveti Ante est un mouillage de Silba, en Croatie, petite île de Dalmatie du Nord où les voitures n’ont pas droit de cité. La baie s’ouvre sur la côte sud-ouest de l’île. Une petite chapelle se dresse sur sa rive et une belle plage borde son côté est.",
+   "On s’y amarre sur environ 20 bouées payantes, gérées par un exploitant privé. La baie protège bien des vents de nord, de nord-est et de nord-ouest, mais la houle de sud y entre. Par fort vent de sud, en particulier le jugo, ou par fort nord-ouest, mieux vaut quitter les bouées pour un autre abri. En pleine saison, l’endroit est fréquenté et les bouées sont vite occupées : il faut arriver tôt.",
+   "Le village se rejoint à pied en 30 à 45 minutes. On y trouve restaurants et médecin, mais ni gazole ni essence. À terre, on marche sur les sentiers de l’île et on découvre le village, ancien foyer de marins."
+  ],
+  "histoire": [
+   [
+    "1852",
+    "Après un procès de treize ans, les habitants de Silba rachètent leur île à son dernier propriétaire privé."
+   ],
+   [
+    "XVIIIe siècle",
+    "Silba arme une importante flotte de voiliers, détruite par les Français au début du XIXe siècle."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "La baie de Sveti Ante s'ouvre sur la côte sud-ouest de l'île de Silba.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Sveti Ante, on s'amarre sur environ 20 bouées payantes gérées par un exploitant privé.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie de Sveti Ante protège bien des vents de nord, de nord-est et de nord-ouest.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La houle de sud entre dans la baie de Sveti Ante.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Sveti Ante, par fort vent de sud, en particulier le jugo, ou par fort vent de nord-ouest, il est préférable de quitter les bouées pour un autre abri.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En pleine saison, le mouillage de Sveti Ante est fréquenté et ses bouées sont vite occupées : il faut arriver tôt.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le village de Silba se rejoint à pied depuis le mouillage de Sveti Ante en 30 à 45 minutes.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le village de Silba dispose de restaurants et d'un médecin, mais ni gazole ni essence.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En 1852, après un procès de treize ans, les habitants de Silba rachètent leur île à son dernier propriétaire privé.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "Au XVIIIe siècle, Silba arme une importante flotte de voiliers, détruite par les Français au début du XIXe siècle.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.yachtscroatia.com/silba/"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.yachtscroatia.com/silba/"
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.yachtscroatia.com/silba/"
+  },
+  {
+   "n": 3,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.marinatips.com/catalog/sveti-ante-silba-opcina-zadar-silba-croatia"
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.yachtscroatia.com/silba/"
+  },
+  {
+   "n": 6,
+   "statut": "contredit",
+   "correction": "Le village de Silba se rejoint à pied depuis le mouillage de Sveti Ante en 20 à 25 minutes environ.",
+   "url": "https://my-sea.com/en/poi/croatia/north-dalmatia/silba/buoy-field-luka-sveti-ante/8572f512-2271-43d6-93ba-6f63df31ddb0"
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.yachtscroatia.com/silba/"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Silba"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Silba"
+  }
+ ],
+ "autres": 4,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « La houle de sud entre dans la baie de Sveti Ante. » → retirer, ou dire sans chiffre ni promesse",
+  "FAUX : « Le village de Silba se rejoint à pied depuis le mouillage de Sveti Ante en 30 à 45 minutes. » → fait juste : Le village de Silba se rejoint à pied depuis le mouillage de Sveti Ante en 20 à 25 minutes environ."
+ ],
+ "corrige": {
+  "description": [
+   "Sveti Ante est un mouillage de Silba, en Croatie, petite île de Dalmatie du Nord où les voitures n’ont pas droit de cité. La baie s’ouvre sur la côte sud-ouest de l’île. Une petite chapelle se dresse sur sa rive et une belle plage borde son côté est.",
+   "On s’y amarre sur environ 20 bouées payantes, gérées par un exploitant privé. La baie protège bien des vents de nord, de nord-est et de nord-ouest. Par fort vent de sud, en particulier le jugo, ou par fort nord-ouest, mieux vaut quitter les bouées pour un autre abri. En pleine saison, l’endroit est fréquenté et les bouées sont vite occupées : il faut arriver tôt.",
+   "Le village se rejoint à pied en 20 à 25 minutes environ. On y trouve restaurants et médecin, mais ni gazole ni essence. À terre, on marche sur les sentiers de l’île et on découvre le village, ancien foyer de marins."
+  ],
+  "histoire": [
+   [
+    "1852",
+    "Après un procès de treize ans, les habitants de Silba rachètent leur île à son dernier propriétaire privé."
+   ],
+   [
+    "XVIIIe siècle",
+    "Silba arme une importante flotte de voiliers, détruite par les Français au début du XIXe siècle."
+   ]
+  ]
+ },
+ "refus": []
+}

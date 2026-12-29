@@ -1,0 +1,251 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Zaljev Pantera",
+ "nom": "Zaljev Pantera",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Zaljev Pantera est la grande baie de la pointe nord-ouest de Dugi Otok, entre le village de Veli Rat et son phare. C’est un vaste plan d’eau peu profond, prolongé au sud par l’uvala Čuna, à laquelle il est relié par un chenal étroit. L’entrée demande de l’attention : les dangers sont balisés.",
+   "Au nord et à l’ouest de la baie, 61 bouées payantes sont en place du 15 avril au 15 octobre, par 1 à 6 m sur fond de sable ; comptez environ 5 €/m la nuit. L’ancre est interdite à moins de 150 m du champ de bouées. L’abri est bon du nord à l’ouest, mais la bora (NE) et le jugo (SE) lèvent du clapot et les sillages font rouler. La baie est très chargée en juillet et août, presque vide le reste de l’année.",
+   "Pas de gazole sur place. Dans un rayon de 1 à 3 km, autour de Veli Rat et de sa marina, on trouve restaurants, bars, épicerie, marché, eau au quai et location de voitures. Le phare, à un demi-mille, est un but de promenade."
+  ],
+  "histoire": [
+   [
+    "1849",
+    "Le phare de Veli Rat est construit sous l’administration autrichienne sur la pointe nord-ouest de Dugi Otok."
+   ],
+   [
+    "1983",
+    "Le cargo italien Michele s’échoue sur un haut-fond près de Veli Rat ; son épave est toujours visible par 5 à 6 m d’eau."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "Zaljev Pantera est un vaste plan d'eau peu profond.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Zaljev Pantera se prolonge au sud par l'uvala Čuna, à laquelle elle est reliée par un chenal étroit.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'entrée de Zaljev Pantera demande de l'attention.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les dangers à l'entrée de Zaljev Pantera sont balisés.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "61 bouées payantes sont installées au nord et à l'ouest de Zaljev Pantera.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les bouées de Zaljev Pantera sont en place du 15 avril au 15 octobre.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les bouées de Zaljev Pantera sont posées par 1 à 6 m de profondeur, sur fond de sable.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le tarif des bouées de Zaljev Pantera est d'environ 5 € par mètre et par nuit.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'ancrage est interdit à moins de 150 m du champ de bouées de Zaljev Pantera.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'abri de Zaljev Pantera est bon du nord à l'ouest.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La bora (vent de nord-est) lève du clapot dans Zaljev Pantera.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le jugo (vent de sud-est) lève du clapot dans Zaljev Pantera.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les sillages des bateaux font rouler dans Zaljev Pantera.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il n'y a pas de gazole à Zaljev Pantera.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Dans un rayon de 1 à 3 km autour de Veli Rat et de sa marina, on trouve une épicerie et un marché.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "De l'eau est disponible au quai de la marina de Veli Rat.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Dans un rayon de 1 à 3 km autour de Veli Rat et de sa marina, on trouve des locations de voitures.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'épave du cargo italien Michele, échoué près de Veli Rat en 1983, est toujours visible par 5 à 6 m d'eau.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En 1849, le phare de Veli Rat est construit sous l'administration autrichienne sur la pointe nord-ouest de Dugi Otok.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "En 1983, le cargo italien Michele s'échoue sur un haut-fond près de Veli Rat.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "introuvable",
+   "correction": "Les sources divergent : 1 à 6 m selon eNavtika, mais 12 à 13 m au centre de la baie selon MedGulets ; « peu profond » n'est pas établi pour l'ensemble du plan d'eau.",
+   "url": "https://blog.medgulets.com/croatia/pantera-bay"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.dugiotok.hr/en/activities-nautics"
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.medgulets.com/croatia/pantera-bay"
+  },
+  {
+   "n": 3,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://my-sea.com/en/poi/croatia/north-dalmatia/dugi-otok/pantera/24c0dbb3-4046-4dac-af2e-bd25e385ca5b"
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-pantera-dugi-otok"
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-pantera-dugi-otok"
+  },
+  {
+   "n": 6,
+   "statut": "introuvable",
+   "correction": "La profondeur de 1 à 6 m est confirmée par eNavtika, mais aucune source ne précise la nature du fond (sable).",
+   "url": "https://enavtika.si/en/sidrisce-pantera-dugi-otok"
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-pantera-dugi-otok"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-pantera-dugi-otok"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-pantera-dugi-otok"
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-pantera-dugi-otok"
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-pantera-dugi-otok"
+  },
+  {
+   "n": 12,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 13,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-pantera-dugi-otok"
+  },
+  {
+   "n": 14,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.baotic-yachting.com/en/marinas/marina-veli-rat-dugi-otok"
+  },
+  {
+   "n": 15,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.medgulets.com/croatia/pantera-bay"
+  },
+  {
+   "n": 16,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.baotic-yachting.com/en/marinas/marina-veli-rat-dugi-otok"
+  },
+  {
+   "n": 17,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/razbitina-wk-michele-dugi-otok"
+  },
+  {
+   "n": 18,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.dugiotok.hr/en/attractions-lighthouse-veli-rat"
+  },
+  {
+   "n": 19,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/razbitina-wk-michele-dugi-otok"
+  }
+ ],
+ "autres": 5,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « Zaljev Pantera est un vaste plan d'eau peu profond. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Les bouées de Zaljev Pantera sont posées par 1 à 6 m de profondeur, sur fond de sable. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Les sillages des bateaux font rouler dans Zaljev Pantera. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Zaljev Pantera est la grande baie de la pointe nord-ouest de Dugi Otok, entre le village de Veli Rat et son phare. C’est un vaste plan d’eau, prolongé au sud par l’uvala Čuna, à laquelle il est relié par un chenal étroit. L’entrée demande de l’attention : les dangers sont balisés.",
+   "Au nord et à l’ouest de la baie, 61 bouées payantes sont en place du 15 avril au 15 octobre ; comptez environ 5 €/m la nuit. L’ancre est interdite à moins de 150 m du champ de bouées. L’abri est bon du nord à l’ouest, mais la bora (NE) et le jugo (SE) lèvent du clapot. La baie est très chargée en juillet et août, presque vide le reste de l’année.",
+   "Pas de gazole sur place. Dans un rayon de 1 à 3 km, autour de Veli Rat et de sa marina, on trouve restaurants, bars, épicerie, marché, eau au quai et location de voitures. Le phare, à un demi-mille, est un but de promenade."
+  ],
+  "histoire": [
+   [
+    "1849",
+    "Le phare de Veli Rat est construit sous l’administration autrichienne sur la pointe nord-ouest de Dugi Otok."
+   ],
+   [
+    "1983",
+    "Le cargo italien Michele s’échoue sur un haut-fond près de Veli Rat ; son épave est toujours visible par 5 à 6 m d’eau."
+   ]
+  ]
+ },
+ "refus": []
+}

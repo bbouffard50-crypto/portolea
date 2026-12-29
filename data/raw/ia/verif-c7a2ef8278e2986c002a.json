@@ -1,0 +1,155 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Uvala Saplun",
+ "nom": "Uvala Saplun",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Saplun est un îlot boisé des Lastovnjaci, à l’est de Lastovo, dans le parc naturel de l’archipel de Lastovo. Au nord de l’îlot, une baie d’eau claire s’ouvre sur une plage de sable, rare dans ces îles du large.",
+   "Approche facile de jour ; seulement 0,5 m entre Saplun et Arženjak Mali. Les gardes du parc gèrent 12 à 15 bouées posées en 2022, par 1 à 10 m sur sable, pour une dizaine de bateaux : 17 € la nuit jusqu’à 7 m (tarif 2022 en kunas), 200 à 250 HRK par jour au-delà. Abri du sud, calme sauf par fort vent de N ou NE, mais houle et sillages font rouler : n’y dormir que par temps sûr.",
+   "On débarque sur la plage, ombragée par les arbres : baignade, jeux de sable, glisse. Pas de gazole ; la station la plus proche est à Ubli, à 10 milles."
+  ],
+  "histoire": []
+ },
+ "faits": [
+  {
+   "affirmation": "L'îlot de Saplun se trouve dans le parc naturel de l'archipel de Lastovo.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'approche de Saplun est facile de jour.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Entre Saplun et Arženjak Mali, la profondeur minimale est de 0,5 m.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les gardes du parc de Lastovo gèrent 12 à 15 bouées de mouillage à Saplun, posées en 2022.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les bouées de mouillage de Saplun sont posées par 1 à 10 m de fond, sur sable.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les bouées de mouillage de Saplun peuvent accueillir une dizaine de bateaux.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le tarif 2022 des bouées de Saplun est de 17 € la nuit pour un bateau jusqu'à 7 m ; le texte indique toutefois ce tarif « en kunas », ce qui ne correspond pas au symbole €.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Saplun, au-delà de 7 m de longueur, le mouillage sur bouée coûte 200 à 250 HRK par jour.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Saplun offre un abri du sud, calme sauf par fort vent de nord ou de nord-est.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Saplun, la houle et les sillages font rouler les bateaux ; il ne faut y dormir que par temps sûr.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il n'y a pas de gazole à Saplun.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La station de carburant la plus proche de Saplun est à Ubli, à 10 milles.",
+   "type": "securite"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://pp-lastovo.hr/moorings/?lang=en"
+  },
+  {
+   "n": 1,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-saplun-lastovnjaci"
+  },
+  {
+   "n": 3,
+   "statut": "contredit",
+   "correction": "Le parc naturel de l'archipel de Lastovo annonce officiellement 12 places sur bouée à Saplun, pour des bateaux jusqu'à 20 m, avec une bouée par place ; aucune source officielle ne confirme l'année 2022.",
+   "url": "https://pp-lastovo.hr/moorings/?lang=en"
+  },
+  {
+   "n": 4,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://pp-lastovo.hr/moorings/?lang=en"
+  },
+  {
+   "n": 6,
+   "statut": "contredit",
+   "correction": "Le tarif de 2022 était de 130 HRK par jour jusqu'à 7 m ; le tarif officiel en vigueur depuis le 1er avril 2024 est de 20 € par jour (valable jusqu'à midi le lendemain) pour un bateau jusqu'à 10 m.",
+   "url": "https://pp-lastovo.hr/moorings-price-list/?lang=en"
+  },
+  {
+   "n": 7,
+   "statut": "contredit",
+   "correction": "Les tarifs en kunas (200 à 250 HRK) sont périmés ; depuis le 1er avril 2024, la bouée coûte 20 € par jour jusqu'à 10 m, 40 € de 10,01 à 20 m et 60 € de 20,01 à 30 m.",
+   "url": "https://pp-lastovo.hr/moorings-price-list/?lang=en"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.marinatips.com/catalog/uvala-saplun-opcina-lastovo-saplun-croatia"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.marinatips.com/catalog/uvala-saplun-opcina-lastovo-saplun-croatia"
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-saplun-lastovnjaci"
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-saplun-lastovnjaci"
+  }
+ ],
+ "autres": 4,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « L'approche de Saplun est facile de jour. » → retirer, ou dire sans chiffre ni promesse",
+  "FAUX : « Les gardes du parc de Lastovo gèrent 12 à 15 bouées de mouillage à Saplun, posées en 2022. » → fait juste : Le parc naturel de l'archipel de Lastovo annonce officiellement 12 places sur bouée à Saplun, pour des bateaux jusqu'à 20 m, avec une bouée par place ; aucune source officielle ne confirme l'année 2022.",
+  "SÉCURITÉ INTROUVABLE : « Les bouées de mouillage de Saplun sont posées par 1 à 10 m de fond, sur sable. » → retirer, ou dire sans chiffre ni promesse",
+  "FAUX : « Le tarif 2022 des bouées de Saplun est de 17 € la nuit pour un bateau jusqu'à 7 m ; le texte indique toutefois ce tarif « en kunas », ce qui ne correspond pas au symbole €. » → fait juste : Le tarif de 2022 était de 130 HRK par jour jusqu'à 7 m ; le tarif officiel en vigueur depuis le 1er avril 2024 est de 20 € par jour (valable jusqu'à midi le lendemain) pour un bateau jusqu'à 10 m.",
+  "FAUX : « À Saplun, au-delà de 7 m de longueur, le mouillage sur bouée coûte 200 à 250 HRK par jour. » → fait juste : Les tarifs en kunas (200 à 250 HRK) sont périmés ; depuis le 1er avril 2024, la bouée coûte 20 € par jour jusqu'à 10 m, 40 € de 10,01 à 20 m et 60 € de 20,01 à 30 m."
+ ],
+ "corrige": {
+  "description": [
+   "Saplun est un îlot boisé des Lastovnjaci, à l’est de Lastovo, dans le parc naturel de l’archipel de Lastovo. Au nord de l’îlot, une baie d’eau claire s’ouvre sur une plage de sable, rare dans ces îles du large.",
+   "Seulement 0,5 m entre Saplun et Arženjak Mali. Le parc naturel annonce 12 places sur bouée, une bouée par place, pour des bateaux jusqu’à 20 m. Depuis le 1er avril 2024, la bouée coûte 20 € par jour jusqu’à 10 m (valable jusqu’à midi le lendemain) et 40 € de 10,01 à 20 m. Abri du sud, calme sauf par fort vent de N ou NE, mais houle et sillages font rouler : n’y dormir que par temps sûr.",
+   "On débarque sur la plage, ombragée par les arbres : baignade, jeux de sable, glisse. Pas de gazole ; la station la plus proche est à Ubli, à 10 milles."
+  ],
+  "histoire": []
+ },
+ "refus": []
+}

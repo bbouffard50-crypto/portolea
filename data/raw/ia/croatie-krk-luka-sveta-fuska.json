@@ -1,0 +1,622 @@
+{
+ "empreinte": "0cd6b96c207c235a7ed54a440ec7eae7411aaf86",
+ "date": "2026-12-23",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Luka Sveta Fuska",
+  "zone": "Croatie · Krk",
+  "position_wgs84": "45.0384, 14.4751",
+  "connu": {},
+  "guide": [],
+  "manquants": [
+   {
+    "champ": "nature",
+    "libelle": "Type d’installation",
+    "genre": "choix",
+    "valeurs": {
+     "marina": "Marina",
+     "ancre": "Mouillage à l’ancre",
+     "bouee": "Mouillage sur bouée",
+     "ancre_bouee": "Mouillage sur bouée ou à l’ancre",
+     "plaisance_public": "Port de plaisance public",
+     "quai": "Quai, ponton",
+     "peche": "Port de pêche",
+     "commerce": "Port de commerce"
+    }
+   },
+   {
+    "champ": "amarrage",
+    "libelle": "Type de mouillage",
+    "genre": "multi",
+    "valeurs": {
+     "ancre": "Ancre",
+     "bouee": "Bouée",
+     "quai": "Quai",
+     "aussiere": "Aussière à terre"
+    }
+   },
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "fond",
+    "libelle": "Nature du fond",
+    "genre": "multi",
+    "valeurs": {
+     "sable": "sable",
+     "sable_vaseux": "sable vaseux",
+     "vase_compacte": "vase compacte",
+     "vase": "vase",
+     "vase_molle": "vase molle",
+     "gravier": "gravier",
+     "galets": "galets",
+     "herbier": "herbier",
+     "corail": "corail",
+     "roche": "roche",
+     "dalle": "dalle rocheuse"
+    }
+   },
+   {
+    "champ": "profondeur",
+    "libelle": "Profondeur (m, ex. 3–8)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "courant",
+    "libelle": "Courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "courant_detail",
+    "libelle": "Courant : de marée ou permanent, force, direction, quand passer",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "assechement",
+    "libelle": "Assèche à basse mer",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Assèche : le bateau échoue à basse mer",
+     "partiel": "Assèche en partie",
+     "non": "Reste à flot"
+    }
+   },
+   {
+    "champ": "acces_maree",
+    "libelle": "Accès selon la marée",
+    "genre": "choix",
+    "valeurs": {
+     "seuil": "Seuil ou barre : passage autour de la pleine mer",
+     "ecluse": "Écluse ou porte : horaires liés à la marée",
+     "non": "À toute marée"
+    }
+   },
+   {
+    "champ": "acces_fenetre",
+    "libelle": "Accès : heures de part et d’autre de la pleine mer (ex. 2)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "acces_detail",
+    "libelle": "Accès selon la marée : hauteur du seuil, horaires, précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "roulis",
+    "libelle": "Houle et roulis",
+    "genre": "choix",
+    "valeurs": {
+     "calme": "Plan d’eau calme",
+     "leger": "Léger roulis",
+     "certaines": "Rouleur par certaines houles ou sillages",
+     "souvent": "Souvent rouleur",
+     "tres": "Très rouleur"
+    }
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "nature",
+    "valeur": "plaisance_public",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.zluk.hr/luka/luka-sv-fuska",
+    "justification": "Port public à quai avec places communales et nautiques, géré par l'autorité portuaire de Krk."
+   },
+   {
+    "champ": "amarrage",
+    "valeur": "quai; ancre",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.zluk.hr/luka/luka-sv-fuska",
+    "justification": "Places à quai (communales et nautiques) et places de mouillage recensées par le gestionnaire du port."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "grande",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.zluk.hr/luka/luka-sv-fuska",
+    "justification": "Environ 150 à 170 places recensées (quai et mouillage) selon les fiches consultées."
+   },
+   {
+    "champ": "longueur_max",
+    "valeur": "12",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.marinatips.com/catalog/fuska-pinezici-opcina-krk-krk-croatia",
+    "justification": "Longueur maximale de 12 m indiquée pour les places communales du quai."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marée très faible en Adriatique, amplitude de quelques dizaines de centimètres."
+   },
+   {
+    "champ": "assechement",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Port public à quai conçu pour un accès à flot ; aucun assèchement signalé dans les sources."
+   },
+   {
+    "champ": "acces_maree",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Port à quai sans seuil ni écluse connu ; accès présumé possible à toute marée."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "NE; SE",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://sea-seek.com/en/Uvala-Sv-Fuska-Krk-",
+    "justification": "Baie citée comme abri contre bora et sirocco ; une autre fiche indique une exposition E et SO (contradictoire)."
+   },
+   {
+    "champ": "vent_irregulier",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "La bora du Kvarner souffle par rafales fortes et irrégulières, en particulier dans les baies ouvertes."
+   },
+   {
+    "champ": "statut",
+    "valeur": "autorise",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.zluk.hr/luka/luka-sv-fuska",
+    "justification": "Port public régi par un règlement de port ; aucune interdiction de mouillage signalée."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Port public : règlement de port de l'autorité portuaire de Krk ; aucune restriction de mouillage trouvée",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.zluk.hr/luka/luka-sv-fuska",
+    "justification": "Le règlement de port encadre l'usage du port ; aucune restriction spécifique au mouillage n'a été trouvée."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_jour",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://sea-seek.com/en/Uvala-Sv-Fuska-Krk-",
+    "justification": "Bruit de la route d'accès signalé ; baie fréquentée par les baigneurs et les bateaux de pêche en journée."
+   },
+   {
+    "champ": "calme_note",
+    "valeur": "Bruit lié à la route d'accès ; baie fréquentée par les baigneurs",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://sea-seek.com/en/Uvala-Sv-Fuska-Krk-",
+    "justification": "Environnement bruyant en raison de l'accès routier, la baie étant fréquentée par les baigneurs."
+   },
+   {
+    "champ": "svc_poubelles",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.zluk.hr/luka/luka-sv-fuska",
+    "justification": "Conteneurs pour déchets solides et liquides présents sur le port."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.zluk.hr/luka/luka-sv-fuska",
+    "justification": "Cale de mise à l'eau et de halage présente sur le port."
+   },
+   {
+    "champ": "svc_grue",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.zluk.hr/luka/luka-sv-fuska",
+    "justification": "Grue présente sur le port, selon la fiche du gestionnaire."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "sur_place",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://sea-seek.com/en/Uvala-Sv-Fuska-Krk-",
+    "justification": "Point d'eau signalé côté est de la baie ; emplacement exact au quai non vérifié."
+   }
+  ],
+  "remarque": "Recherches faites : 3 (français, anglais, croate) et 4 pages lues. Non trouvés, donc laissés vides : profondeur, nature du fond, tirant d'eau, bouées (nombre, gestionnaire), prix par nuit, courant, approche, sûreté, eau, nuisances, plage, fonds marins, paysage, houle, saison, clearance, débarquement, trajet en annexe. Les sources se contredisent sur l'exposition au vent (abri bora/sirocco contre exposition E/SO) : abri_de est donc à confiance faible. Les coordonnées diffèrent légèrement d'une source à l'autre (écart d'environ 20 m), ce qui reste cohérent avec la position fournie. Le total des places varie selon la source (150 ou 170).",
+  "_tours": 9,
+  "_cout_usd": 0.047615899999999996
+ }
+}

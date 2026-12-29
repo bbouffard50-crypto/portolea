@@ -1,0 +1,143 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Brguljski zaljev",
+ "nom": "Brguljski zaljev",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Brguljski zaljev est une grande baie de l’île de Molat, en Dalmatie du Nord, au pied du petit village de Brgulje. L’îlot de Brgulje la ferme du côté du large. Le paysage est très beau. On y arrive de préférence par l’ouest : l’accès par l’est passe entre des îles et des hauts-fonds. Les dangers sont balisés mais il faut rester attentif.",
+   "On prend une des 80 bouées du champ concédé (58 avant son extension), installé entre le village et l’îlot, ou on mouille sur fond de sable par 3 à 6 m. Le mouillage est interdit devant le quai du ferry, à Lucina. Il est permis plus loin, par 3 m. Par sirocco, la mer se lève dans la baie et le mouillage devient inconfortable. Le ferry et l’hydroglisseur lèvent des vagues à chaque passage. En été, la baie est animée en journée et souvent complète.",
+   "À terre, le village a un restaurant et une petite épicerie. On fait le plein d’eau au quai, où accoste le ferry pour Zadar."
+  ],
+  "histoire": []
+ },
+ "faits": [
+  {
+   "affirmation": "L'îlot de Brgulje ferme la baie de Brguljski zaljev du côté du large.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Pour entrer dans Brguljski zaljev, on arrive de préférence par l'ouest ; l'accès par l'est passe entre des îles et des hauts-fonds.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les dangers de l'accès à Brguljski zaljev sont balisés, mais il faut rester attentif.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le champ concédé de Brguljski zaljev compte 80 bouées (58 avant son extension) et est installé entre le village de Brgulje et l'îlot de Brgulje.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Dans Brguljski zaljev, on peut mouiller sur fond de sable par 3 à 6 m de profondeur.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le mouillage est interdit dans Brguljski zaljev devant le quai du ferry, à Lucina.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Dans Brguljski zaljev, le mouillage est permis plus loin du quai du ferry, par 3 m de fond.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Par sirocco, la mer se lève dans Brguljski zaljev et le mouillage y devient inconfortable.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le ferry et l'hydroglisseur lèvent des vagues à chaque passage dans Brguljski zaljev.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À terre, le village de Brgulje dispose d'un restaurant et d'une petite épicerie.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "On fait le plein d'eau au quai de Brguljski zaljev où accoste le ferry pour Zadar.",
+   "type": "securite"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://yachtdigest.com/en/anchorages-croatia/ancoraggio-croazia-brgulje"
+  },
+  {
+   "n": 2,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 3,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.ferrycroatia.com/en/brgulje-gets-more-anchor-points-vrgada-to-become-a-marina/"
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://my-sea.com/en/poi/croatia/north-dalmatia/molat/brgulje/anchorage/f6f32244-beb6-49be-ab3a-a9b537d635ef"
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-seek.com/en/Uvala-Lucina-Brguljski-Z-Molat-"
+  },
+  {
+   "n": 6,
+   "statut": "contredit",
+   "correction": "Le mouillage sur ancre est interdit dans toute l'uvala Lučina ; au-delà du poste du ferry, on peut seulement s'amarrer au quai, par environ 3 m de fond.",
+   "url": "https://www.sea-seek.com/en/Uvala-Lucina-Brguljski-Z-Molat-"
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://yachtdigest.com/en/anchorages-croatia/ancoraggio-croazia-brgulje"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://yachtdigest.com/en/anchorages-croatia/ancoraggio-croazia-brgulje"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://yachtdigest.com/en/anchorages-croatia/ancoraggio-croazia-brgulje"
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-seek.com/en/Uvala-Lucina-Brguljski-Z-Molat-"
+  }
+ ],
+ "autres": 3,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « L'îlot de Brgulje ferme la baie de Brguljski zaljev du côté du large. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Les dangers de l'accès à Brguljski zaljev sont balisés, mais il faut rester attentif. » → retirer, ou dire sans chiffre ni promesse",
+  "FAUX : « Dans Brguljski zaljev, le mouillage est permis plus loin du quai du ferry, par 3 m de fond. » → fait juste : Le mouillage sur ancre est interdit dans toute l'uvala Lučina ; au-delà du poste du ferry, on peut seulement s'amarrer au quai, par environ 3 m de fond."
+ ],
+ "corrige": {
+  "description": [
+   "Brguljski zaljev est une grande baie de l’île de Molat, en Dalmatie du Nord, au pied du petit village de Brgulje. Le paysage est très beau. On y arrive de préférence par l’ouest : l’accès par l’est passe entre des îles et des hauts-fonds.",
+   "On prend une des 80 bouées du champ concédé (58 avant son extension), installé entre le village et l’îlot, ou on mouille sur fond de sable par 3 à 6 m. Le mouillage sur ancre est interdit dans toute l’uvala Lučina. Au-delà du poste du ferry, on peut seulement s’amarrer au quai, par environ 3 m de fond. Par sirocco, la mer se lève dans la baie et le mouillage devient inconfortable. Le ferry et l’hydroglisseur lèvent des vagues à chaque passage. En été, la baie est animée en journée et souvent complète.",
+   "À terre, le village a un restaurant et une petite épicerie. On fait le plein d’eau au quai, où accoste le ferry pour Zadar."
+  ],
+  "histoire": []
+ },
+ "refus": []
+}

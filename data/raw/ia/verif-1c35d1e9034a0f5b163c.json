@@ -1,0 +1,213 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Kamporska draga",
+ "nom": "Kamporska draga",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Kamporska draga est une longue baie de la côte nord-ouest de Rab, en Croatie, ouverte au nord-ouest. Au fond se trouve Kampor, un ancien village de pêcheurs entouré de forêt. L’approche est facile de jour.",
+   "On mouille sur ancre, sans bouée, par 2 à 10 m sur un fond de sable qui tient bien. La baie est vaste. Elle abrite des vents de S et d’E, mais la houle de N et de NO y entre, et les rafales font tourner les bateaux sur leur ancre. Le mouillage est gratuit.",
+   "On débarque en marchant dans l’eau jusqu’à la plage de sable fin de Mel. Le village a une épicerie, des restaurants et des bars. À terre, on peut visiter le monastère franciscain Sainte-Euphémie, qui abrite un musée ethnographique et une bibliothèque ancienne, ou suivre les sentiers de randonnée et de vélo."
+  ],
+  "histoire": [
+   [
+    "1444",
+    "Fondation du monastère franciscain Sainte-Euphémie, sur la rive nord de la baie Sainte-Euphémie, près de Kampor."
+   ],
+   [
+    "1942-1943",
+    "Les autorités italiennes ont installé près de Kampor un camp de concentration, en service de 1942 à septembre 1943."
+   ],
+   [
+    "Après 1945",
+    "L’architecte slovène Edvard Ravnikar a construit un mémorial sur le site de l’ancien camp."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "La baie de Kamporska draga est ouverte au nord-ouest.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'approche de Kamporska draga est facile de jour.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Kamporska draga, on mouille sur ancre, sans bouée.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le mouillage dans Kamporska draga se fait par 2 à 10 m de profondeur.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le fond de sable de Kamporska draga tient bien l'ancre.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie de Kamporska draga est vaste.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Kamporska draga abrite des vents de sud et d'est.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La houle de nord et de nord-ouest entre dans Kamporska draga.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Dans Kamporska draga, les rafales de vent font tourner les bateaux sur leur ancre.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le mouillage dans Kamporska draga est gratuit.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Kamporska draga, on débarque en marchant dans l'eau jusqu'à la plage de sable fin de Mel.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le village de Kampor possède une épicerie.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le monastère franciscain Sainte-Euphémie, sur la rive nord de la baie Sainte-Euphémie près de Kampor, est fondé en 1444.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "Entre 1942 et septembre 1943, les autorités italiennes exploitent près de Kampor un camp de concentration.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "Après 1945, l'architecte slovène Edvard Ravnikar construit un mémorial sur le site de l'ancien camp de concentration de Kampor.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-seek.com/en/Kamporska-Draga-Rab-"
+  },
+  {
+   "n": 1,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 2,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 3,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-seek.com/en/Kamporska-Draga-Rab-"
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-seek.com/en/Kamporska-Draga-Rab-"
+  },
+  {
+   "n": 5,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 6,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-seek.com/en/Kamporska-Draga-Rab-"
+  },
+  {
+   "n": 8,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 9,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 10,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-seek.com/en/Kamporska-Draga-Rab-"
+  },
+  {
+   "n": 12,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.rab-visit.com/en/monastery-of-st-euphemia-in-kampor/3102"
+  },
+  {
+   "n": 13,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Rab_concentration_camp"
+  },
+  {
+   "n": 14,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Rab_concentration_camp"
+  }
+ ],
+ "autres": 7,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « L'approche de Kamporska draga est facile de jour. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Kamporska draga, on mouille sur ancre, sans bouée. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « La baie de Kamporska draga est vaste. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Kamporska draga abrite des vents de sud et d'est. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Dans Kamporska draga, les rafales de vent font tourner les bateaux sur leur ancre. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Le mouillage dans Kamporska draga est gratuit. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Kamporska draga, on débarque en marchant dans l'eau jusqu'à la plage de sable fin de Mel. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Kamporska draga est une longue baie de la côte nord-ouest de Rab, en Croatie, ouverte au nord-ouest. Au fond se trouve Kampor, un ancien village de pêcheurs entouré de forêt.",
+   "On mouille par 2 à 10 m sur un fond de sable qui tient bien. La houle de N et de NO entre dans la baie.",
+   "Le village a une épicerie, des restaurants et des bars. À terre, on peut visiter le monastère franciscain Sainte-Euphémie, qui abrite un musée ethnographique et une bibliothèque ancienne, ou suivre les sentiers de randonnée et de vélo."
+  ],
+  "histoire": [
+   [
+    "1444",
+    "Fondation du monastère franciscain Sainte-Euphémie, sur la rive nord de la baie Sainte-Euphémie, près de Kampor."
+   ],
+   [
+    "1942-1943",
+    "Les autorités italiennes ont installé près de Kampor un camp de concentration, en service de 1942 à septembre 1943."
+   ],
+   [
+    "Après 1945",
+    "L’architecte slovène Edvard Ravnikar a construit un mémorial sur le site de l’ancien camp."
+   ]
+  ]
+ },
+ "refus": []
+}

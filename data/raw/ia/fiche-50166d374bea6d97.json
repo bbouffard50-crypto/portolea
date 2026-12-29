@@ -1,0 +1,52 @@
+{
+ "empreinte": "fad5965dcd665bb65a51f747b24d52942559b528",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Uvala Dubovica",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie centrale",
+   "Hvar"
+  ],
+  "repere": "43.144, 16.534",
+  "texte_publie": "Un mouillage de Hvar, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage à l’ancre (Type d’installation)",
+    "Ancre (Type de mouillage)",
+    "Belle plage (Plage)",
+    "Claire (Qualité de l’eau)",
+    "Intéressants (Fonds marins)",
+    "Très beau (Paysage)",
+    "Calme (Calme)",
+    "Fréquenté (Affluence)",
+    "Pleine saison estivale, très fréquentée par les visiteurs des villes voisines (Période chargée)",
+    "Sur place (Restaurant)",
+    "Sur place (Bar ou snack)",
+    "Absent (Supermarché ou épicerie)"
+   ]
+  },
+  "voisins": [
+   "Uvala Pokonji dol (3.6 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Uvala Dubovica est une petite baie de la côte sud de Hvar, en Croatie, à environ 8 km à l'est de la ville de Hvar et à 3.6 M d'Uvala Pokonji dol. Une longue plage de petits galets borde le fond de la baie, dominé par quelques maisons de pierre et des pentes boisées. Le paysage est très beau.",
+   "On y mouille à l'ancre devant la plage, dans une eau claire. Le plan d'eau est calme par beau temps, mais la baie s'ouvre au sud : par vent de ce secteur, mieux vaut chercher un autre abri. L'été, l'endroit est très fréquenté, par les bateaux comme par les visiteurs venus des villes voisines.",
+   "Les fonds rocheux autour de la baie se prêtent au masque et tuba. À terre, un restaurant et un bar sont installés sur la plage, mais on ne trouve aucune épicerie. Un sentier raide monte à la route Hvar–Stari Grad, et un ancien chemin rejoint le village viticole de Sveta Nedjelja."
+  ],
+  "histoire": [],
+  "sources": [
+   "https://www.visit-hvar.com/destinations/hvar/dubovica",
+   "https://www.total-croatia-news.com/index.php/hvar-blog/item/hvar-beach-of-the-week-3-dubovica"
+  ],
+  "_tours": 5,
+  "_cout_usd": 0.1020094,
+  "_faux": []
+ },
+ "verifie": true
+}

@@ -1,0 +1,677 @@
+{
+ "empreinte": "a87ad7f77bbfe8d2c28be14661476769219df2ed",
+ "date": "2026-12-23",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Uvala Šešula",
+  "zone": "Croatie · Šolta",
+  "position_wgs84": "43.3925, 16.2101",
+  "connu": {},
+  "guide": [],
+  "manquants": [
+   {
+    "champ": "nature",
+    "libelle": "Type d’installation",
+    "genre": "choix",
+    "valeurs": {
+     "marina": "Marina",
+     "ancre": "Mouillage à l’ancre",
+     "bouee": "Mouillage sur bouée",
+     "ancre_bouee": "Mouillage sur bouée ou à l’ancre",
+     "plaisance_public": "Port de plaisance public",
+     "quai": "Quai, ponton",
+     "peche": "Port de pêche",
+     "commerce": "Port de commerce"
+    }
+   },
+   {
+    "champ": "amarrage",
+    "libelle": "Type de mouillage",
+    "genre": "multi",
+    "valeurs": {
+     "ancre": "Ancre",
+     "bouee": "Bouée",
+     "quai": "Quai",
+     "aussiere": "Aussière à terre"
+    }
+   },
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "fond",
+    "libelle": "Nature du fond",
+    "genre": "multi",
+    "valeurs": {
+     "sable": "sable",
+     "sable_vaseux": "sable vaseux",
+     "vase_compacte": "vase compacte",
+     "vase": "vase",
+     "vase_molle": "vase molle",
+     "gravier": "gravier",
+     "galets": "galets",
+     "herbier": "herbier",
+     "corail": "corail",
+     "roche": "roche",
+     "dalle": "dalle rocheuse"
+    }
+   },
+   {
+    "champ": "profondeur",
+    "libelle": "Profondeur (m, ex. 3–8)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "courant",
+    "libelle": "Courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "courant_detail",
+    "libelle": "Courant : de marée ou permanent, force, direction, quand passer",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "assechement",
+    "libelle": "Assèche à basse mer",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Assèche : le bateau échoue à basse mer",
+     "partiel": "Assèche en partie",
+     "non": "Reste à flot"
+    }
+   },
+   {
+    "champ": "acces_maree",
+    "libelle": "Accès selon la marée",
+    "genre": "choix",
+    "valeurs": {
+     "seuil": "Seuil ou barre : passage autour de la pleine mer",
+     "ecluse": "Écluse ou porte : horaires liés à la marée",
+     "non": "À toute marée"
+    }
+   },
+   {
+    "champ": "acces_fenetre",
+    "libelle": "Accès : heures de part et d’autre de la pleine mer (ex. 2)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "acces_detail",
+    "libelle": "Accès selon la marée : hauteur du seuil, horaires, précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "roulis",
+    "libelle": "Houle et roulis",
+    "genre": "choix",
+    "valeurs": {
+     "calme": "Plan d’eau calme",
+     "leger": "Léger roulis",
+     "certaines": "Rouleur par certaines houles ou sillages",
+     "souvent": "Souvent rouleur",
+     "tres": "Très rouleur"
+    }
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "nature",
+    "valeur": "ancre_bouee",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://blog.medgulets.com/croatia/split/sesula-bay",
+    "justification": "Ancrage possible au milieu de la baie ; bouées de mouillage proposées par les konobas aux clients qui réservent une table."
+   },
+   {
+    "champ": "amarrage",
+    "valeur": "ancre;bouee",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://blog.medgulets.com/croatia/split/sesula-bay",
+    "justification": "Mouillage à l'ancre au milieu de la baie et bouées de restaurant, principalement dans la partie nord-est."
+   },
+   {
+    "champ": "bouees",
+    "valeur": "Bouées gratuites des konobas Šišmiš et Šešula, pour les clients qui réservent une table",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://blog.medgulets.com/croatia/split/sesula-bay",
+    "justification": "Les deux konobas du rivage prêtent des bouées aux clients ayant réservé une table ; pas de bouées municipales signalées."
+   },
+   {
+    "champ": "fond",
+    "valeur": "vase;herbier;sable",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://blog.medgulets.com/croatia/split/sesula-bay",
+    "justification": "Vase et herbiers dans le nord-est, zone de mouillage ; sable signalé dans d'autres sources sur la baie."
+   },
+   {
+    "champ": "profondeur",
+    "valeur": "6–8",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://blog.medgulets.com/croatia/split/sesula-bay",
+    "justification": "Environ 7 à 8 m où l'on mouille (nord-est et milieu de la baie) ; plus profond à l'entrée."
+   },
+   {
+    "champ": "longueur_max",
+    "valeur": "50",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.navily.com/fr/mouillage/sesula/17015",
+    "justification": "Longueur maximale indiquée pour le champ de bouées de la baie dans une fiche de mouillage ; à confirmer sur place."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Mer Adriatique : marnage très faible, négligeable en pratique pour un mouillage."
+   },
+   {
+    "champ": "courant",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Baie abritée sans courant notable signalé ; courants de marée faibles en Adriatique."
+   },
+   {
+    "champ": "assechement",
+    "valeur": "non",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Baie à flot en permanence, avec 6 à 8 m d'eau dans la zone de mouillage."
+   },
+   {
+    "champ": "acces_maree",
+    "valeur": "non",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Accès à toute marée : ni seuil ni écluse dans cette baie ouverte sur la mer."
+   },
+   {
+    "champ": "statut",
+    "valeur": "autorise",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.croatia-yachting-charter.com/en/anchorages-in-croatia/sesula-bay",
+    "justification": "Mouillage pratiqué librement ; aucune restriction ni interdiction n'est signalée dans les sources consultées."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Aucune restriction signalée ; bouées souvent posées par les restaurants",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.croatia-yachting-charter.com/en/anchorages-in-croatia/sesula-bay",
+    "justification": "Aucune règle ni restriction signalée sur la baie ; une concession évoquée par une source n'est pas confirmée."
+   },
+   {
+    "champ": "svc_restaurant",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://blog.medgulets.com/croatia/split/sesula-bay",
+    "justification": "Deux konobas sur le rivage, Šišmiš et Šešula, servent sur place et proposent des bouées à leurs clients."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "frequente",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://blog.medgulets.com/croatia/split/sesula-bay",
+    "justification": "L'un des mouillages les plus fréquentés de la côte ouest de Šolta ; une bouée se trouve souvent en début d'après-midi."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Fin d'après-midi et soirée en saison ; arriver tôt",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://blog.medgulets.com/croatia/split/sesula-bay",
+    "justification": "En haute saison la baie se remplit en fin de journée ; mieux vaut arriver tôt l'après-midi pour trouver une bouée."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Baie ouverte sans trou à cyclone connu ; à quitter en cas d'alerte météo."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "court",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Restaurants au bord de la baie : trajet en annexe vraisemblablement court, à vérifier sur place."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "0",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://blog.medgulets.com/croatia/split/sesula-bay",
+    "justification": "Mouillage et bouées gratuits signalés pour les clients des konobas ; prix sans date connue."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "EUR",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "La Croatie utilise l'euro depuis 2023."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "Gratuit ; bouée offerte aux clients qui réservent une table",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://blog.medgulets.com/croatia/split/sesula-bay",
+    "justification": "Bouée gratuite pour les clients des restaurants ; pas de tarif de mouillage municipal signalé."
+   },
+   {
+    "champ": "activites",
+    "valeur": "plongee;gastronomie",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.croatia-yachting-charter.com/en/anchorages-in-croatia/sesula-bay",
+    "justification": "Centre de plongée dans la même anse et restaurants sur le rivage."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Vigilance habituelle pour un mouillage fréquenté ; aucun incident n'est signalé dans les sources consultées."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "agreable",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Petite baie cernée de collines basses, typique de la côte dalmate ; pas de caractère exceptionnel signalé."
+   },
+   {
+    "champ": "roulis",
+    "valeur": "certaines",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://blog.medgulets.com/croatia/split/sesula-bay",
+    "justification": "Ouverte au vent d'ouest qui entre par l'embouchure ; des houles ou sillages de l'ouest peuvent faire rouler."
+   },
+   {
+    "champ": "approche",
+    "valeur": "jour",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://blog.medgulets.com/croatia/split/sesula-bay",
+    "justification": "Entrée profonde (47 m) sans danger balisé signalé ; éviter le câble sous-marin qui traverse le milieu de la baie."
+   }
+  ],
+  "remarque": "Sources web partiellement lues : deux pages (blog medgulets, croatia-yachting-charter) ; la fiche navily renvoie 403, seuls les extraits de recherche ont servi (longueur_max faible). Désaccords entre sources sur l'abri (vent d'ouest seul gênant vs N, NE, SE exposés) et sur le fond (sable vs vase/herbier) : non renseignés abri_de, houle_de, vent_irregulier, capacite, saison, tirant_max et services non vérifiés (épicerie, pharmacie, etc.) faute de source. Câble sous-marin signalé dans une source non lue en entier ; concession évoquée non confirmée.",
+  "_tours": 9,
+  "_cout_usd": 0.04665758999999999
+ }
+}

@@ -1,0 +1,103 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Uvala Brbišćica",
+ "nom": "Uvala Brbišćica",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Uvala Brbišćica, aussi appelée Brbinjšćica, s’ouvre sur la côte sud-ouest de Dugi Otok, au sud-ouest du village de Brbinj. Cette côte, ouverte au large, offre très peu d’abris ; celui-ci fait exception. La baie est bordée de hautes falaises de calcaire percées de nombreuses grottes.",
+   "On mouille sur ancre par 6 à 13 m d’eau, et le bateau reste à flot. En arrivant, attention à l’îlot de Mežanj, à environ 800 m de la côte : des hauts-fonds et des récifs bordent son côté sud, et il n’y a que 5,9 m d’eau entre l’îlot et la terre. Le mouillage devient dangereux quand souffle le jugo : il faut alors partir.",
+   "La plage est faite de galets et de rochers, et l’eau claire attire les plongeurs en apnée. La grotte marine de Golubinka s’ouvre dans la baie. Le jour y entre par une ouverture dans la voûte. On la visite en kayak par mer calme, de préférence le matin, avant que le maestral se lève l’après-midi."
+  ],
+  "histoire": []
+ },
+ "faits": [
+  {
+   "affirmation": "La côte sud-ouest de Dugi Otok est ouverte au large et offre très peu d'abris, la uvala Brbišćica faisant exception.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Brbišćica, on mouille sur ancre par 6 à 13 m d'eau, et le bateau reste à flot.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En arrivant à Brbišćica, il faut faire attention à l'îlot de Mežanj, situé à environ 800 m de la côte.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Des hauts-fonds et des récifs bordent le côté sud de l'îlot de Mežanj, près de la baie de Brbišćica.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il n'y a que 5,9 m d'eau entre l'îlot de Mežanj et la terre à Brbišćica.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le mouillage de Brbišćica devient dangereux quand souffle le jugo ; il faut alors partir.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Pour visiter la grotte de Golubinka, il est préférable de partir le matin, avant que le maestral ne se lève l'après-midi.",
+   "type": "securite"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.dugiotok.hr/en/brbinj"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://my-sea.com/en/poi/croatia/north-dalmatia/dugi-otok/brbiscica/a5e65857-7e14-4b4d-a1d7-c519d80b2df4"
+  },
+  {
+   "n": 2,
+   "statut": "introuvable",
+   "correction": "Aucune source fiable ne place Mežanj à 800 m de Brbišćica : la seule source (mySea) est incohérente (« 800 m de la côte, à un mille ») et d'autres sources placent Mežanj au large de Veli Žal, sur la côte nord-ouest, à plusieurs milles ; à vérifier sur carte marine.",
+   "url": "https://my-sea.com/en/poi/croatia/north-dalmatia/dugi-otok/brbiscica/a5e65857-7e14-4b4d-a1d7-c519d80b2df4"
+  },
+  {
+   "n": 3,
+   "statut": "introuvable",
+   "correction": "Les hauts-fonds et récifs au sud de Mežanj ne sont cités que par mySea, dont la localisation de l'îlot par rapport à Brbišćica est douteuse ; à vérifier sur carte marine.",
+   "url": "https://my-sea.com/en/poi/croatia/north-dalmatia/dugi-otok/brbiscica/a5e65857-7e14-4b4d-a1d7-c519d80b2df4"
+  },
+  {
+   "n": 4,
+   "statut": "introuvable",
+   "correction": "La profondeur de 5,9 m entre Mežanj et la terre ne vient que de mySea, sans source officielle ; rien ne montre que ce passage se trouve à Brbišćica.",
+   "url": "https://my-sea.com/en/poi/croatia/north-dalmatia/dugi-otok/brbiscica/a5e65857-7e14-4b4d-a1d7-c519d80b2df4"
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://my-sea.com/en/poi/croatia/north-dalmatia/dugi-otok/brbiscica/a5e65857-7e14-4b4d-a1d7-c519d80b2df4"
+  },
+  {
+   "n": 6,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.visit-croatia.hr/de/tours/insel-dugi-otok/golubinka-cave/HR-TR-1741"
+  }
+ ],
+ "autres": 7,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « En arrivant à Brbišćica, il faut faire attention à l'îlot de Mežanj, situé à environ 800 m de la côte. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Des hauts-fonds et des récifs bordent le côté sud de l'îlot de Mežanj, près de la baie de Brbišćica. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Il n'y a que 5,9 m d'eau entre l'îlot de Mežanj et la terre à Brbišćica. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Uvala Brbišćica, aussi appelée Brbinjšćica, s’ouvre sur la côte sud-ouest de Dugi Otok, au sud-ouest du village de Brbinj. Cette côte, ouverte au large, offre très peu d’abris ; celui-ci fait exception. La baie est bordée de hautes falaises de calcaire percées de nombreuses grottes.",
+   "On mouille sur ancre par 6 à 13 m d’eau, et le bateau reste à flot. Le mouillage devient dangereux quand souffle le jugo : il faut alors partir.",
+   "La plage est faite de galets et de rochers, et l’eau claire attire les plongeurs en apnée. La grotte marine de Golubinka s’ouvre dans la baie. Le jour y entre par une ouverture dans la voûte. On la visite en kayak par mer calme, de préférence le matin, avant que le maestral se lève l’après-midi."
+  ],
+  "histoire": []
+ },
+ "refus": []
+}

@@ -1,0 +1,234 @@
+{
+ "cible": "fiche:mediterranee-guides/occitanie/Baie de Collioure",
+ "nom": "Baie de Collioure",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Collioure s’ouvre sur la Côte Vermeille, dans les Pyrénées-Orientales, entre Argelès-sur-Mer et Port-Vendres. Le Château royal, le clocher de Notre-Dame-des-Anges et les forts du Miradou et de Saint-Elme encadrent la baie, avec des plages de galets au pied du village. L’Anse d’En Baux est à 0.4 M.",
+   "La baie accueille une dizaine de bateaux, par 1.5 à 6.5 m. Elle protège du NO et de l’O mais roule souvent. Du 1er juin au 30 sept., le mouillage libre est interdit : 13 bouées se réservent à la capitainerie (VHF 9) la veille avant 11 h, pour 24 h au plus. Comptez 60 € la nuit (24 h, 12 m), ou 15 € pour 4 h et 50 € pour 11 h (10 m). Ne mouillez pas dans le secteur de l’émissaire, entre l’azimut 095 et l’azimut 110.",
+   "À terre, on flâne dans les ruelles du vieux quartier, entre les galeries d’art et les terrasses, et on visite le château."
+  ],
+  "histoire": [
+   [
+    "XVIe siècle",
+    "Charles Quint fait bâtir le fort Saint-Elme pour protéger les anses de Collioure et de Port-Vendres."
+   ],
+   [
+    "1659",
+    "Le traité des Pyrénées rattache Collioure à la France."
+   ],
+   [
+    "Fin du XVIIe siècle",
+    "Vauban fait raser la vieille ville pour agrandir le Château royal et remanie les forts Saint-Elme et du Miradou."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "L'Anse d'En Baux se trouve à 0,4 mille marin de la baie de Collioure.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie de Collioure accueille une dizaine de bateaux au mouillage.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le mouillage dans la baie de Collioure se fait par des profondeurs de 1,5 à 6,5 m.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie de Collioure protège du vent de nord-ouest (NO) et d'ouest (O).",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie de Collioure roule souvent, c'est-à-dire qu'elle est souvent agitée par la houle.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Du 1er juin au 30 septembre, le mouillage libre est interdit dans la baie de Collioure.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Dans la baie de Collioure, 13 bouées sont réservées à la capitainerie pendant la période du 1er juin au 30 septembre.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La réservation d'une bouée à Collioure se fait auprès de la capitainerie sur VHF canal 9, la veille avant 11 h.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La réservation d'une bouée à Collioure est valable 24 h au plus.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Collioure, le tarif de la bouée est de 60 € la nuit (24 h) pour un bateau de 12 m.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Collioure, le tarif de la bouée est de 15 € pour 4 h pour un bateau de 10 m.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Collioure, le tarif de la bouée est de 50 € pour 11 h pour un bateau de 10 m.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Dans la baie de Collioure, il est interdit de mouiller dans le secteur de l'émissaire, entre les azimuts 095 et 110.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Charles Quint fait bâtir le fort Saint-Elme au XVIe siècle pour protéger les anses de Collioure et de Port-Vendres.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "Le traité des Pyrénées, en 1659, rattache Collioure à la France.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "À la fin du XVIIe siècle, Vauban fait raser la vieille ville de Collioure pour agrandir le Château royal.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "À la fin du XVIIe siècle, Vauban remanie les forts Saint-Elme et du Miradou à Collioure.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "L'office de tourisme compte environ quinze bouées gérées par la capitainerie (13 selon Bloc Marine). « Une dizaine » est une approximation acceptable.",
+   "url": "https://www.tourisme-collioure.com/mon-sejour/collioure-pratique/venir-a-collioure-et-se-deplacer-collioure/venir-en-bateau-collioure/"
+  },
+  {
+   "n": 2,
+   "statut": "introuvable",
+   "correction": "Aucune source officielle. Selon un blog, 1,5 à 2,5 m est la profondeur du port et 6,5 m celle des bouées : la fourchette mélange port et mouillage.",
+   "url": ""
+  },
+  {
+   "n": 3,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 4,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "De juin à septembre, on ne peut s'amarrer dans la baie que sur une bouée louée.",
+   "url": "https://collioure.fr/zone-de-mouillage-et-reservations/"
+  },
+  {
+   "n": 6,
+   "statut": "introuvable",
+   "correction": "Le chiffre de 13 bouées ne vient que d'un blog et de Bloc Marine. Le site officiel ne cite que les bouées 2, 3 et 4, réservables en ligne, et l'office de tourisme parle d'environ quinze bouées.",
+   "url": ""
+  },
+  {
+   "n": 7,
+   "statut": "contredit",
+   "correction": "De juin à septembre, on loue une bouée soit en ligne (bouées 2, 3 ou 4, au plus tard la veille avant 11 h), soit directement à la capitainerie sans réservation et selon les places ; on la contacte à l'arrivée sur VHF 9 ou au 07 78 73 64 02.",
+   "url": "https://collioure.fr/zone-de-mouillage-et-reservations/"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://collioure.fr/zone-de-mouillage-et-reservations/"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "60 € les 24 h pour un monocoque de moins de 16 m ; un multicoque de moins de 16 m paie 70 €.",
+   "url": "https://collioure.fr/zone-de-mouillage-et-reservations/"
+  },
+  {
+   "n": 10,
+   "statut": "introuvable",
+   "correction": "La page officielle ne donne que des tarifs pour 24 h ; aucun tarif pour 4 h n'est officiellement publié.",
+   "url": ""
+  },
+  {
+   "n": 11,
+   "statut": "introuvable",
+   "correction": "La page officielle ne donne que des tarifs pour 24 h ; aucun tarif pour 11 h n'est officiellement publié.",
+   "url": ""
+  },
+  {
+   "n": 12,
+   "statut": "introuvable",
+   "correction": "Les azimuts 095°–110° depuis le clocher ne figurent que dans Bloc Marine et un blog. Un arrêté préfectoral de 1998 encadre bien le mouillage près des émissaires de Collioure, mais je n'ai pas pu lire son texte.",
+   "url": ""
+  },
+  {
+   "n": 13,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.tourisme-pyreneesorientales.com/fort-saint-elme/collioure/pcular066fs0000s"
+  },
+  {
+   "n": 14,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.historyhit.com/locations/castle-of-collioure/"
+  },
+  {
+   "n": 15,
+   "statut": "confirme",
+   "correction": "Sur les directives de Vauban, la ville haute est rasée en 1671–1673 pour créer un bastion du château et des glacis défensifs.",
+   "url": "https://fr.wikipedia.org/wiki/Château_royal_de_Collioure"
+  },
+  {
+   "n": 16,
+   "statut": "confirme",
+   "correction": "À la même époque, le fort Saint-Elme est perfectionné et le fort du Miradou édifié à l'emplacement de l'ancien fort Sainte-Thérèse.",
+   "url": "https://fr.wikipedia.org/wiki/Château_royal_de_Collioure"
+  }
+ ],
+ "autres": 5,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « Le mouillage dans la baie de Collioure se fait par des profondeurs de 1,5 à 6,5 m. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « La baie de Collioure protège du vent de nord-ouest (NO) et d'ouest (O). » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « La baie de Collioure roule souvent, c'est-à-dire qu'elle est souvent agitée par la houle. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Dans la baie de Collioure, 13 bouées sont réservées à la capitainerie pendant la période du 1er juin au 30 septembre. » → retirer, ou dire sans chiffre ni promesse",
+  "FAUX : « La réservation d'une bouée à Collioure se fait auprès de la capitainerie sur VHF canal 9, la veille avant 11 h. » → fait juste : De juin à septembre, on loue une bouée soit en ligne (bouées 2, 3 ou 4, au plus tard la veille avant 11 h), soit directement à la capitainerie sans réservation et selon les places ; on la contacte à l'arrivée sur VHF 9 ou au 07 78 73 64 02.",
+  "SÉCURITÉ INTROUVABLE : « À Collioure, le tarif de la bouée est de 15 € pour 4 h pour un bateau de 10 m. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Collioure, le tarif de la bouée est de 50 € pour 11 h pour un bateau de 10 m. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Dans la baie de Collioure, il est interdit de mouiller dans le secteur de l'émissaire, entre les azimuts 095 et 110. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Collioure s’ouvre sur la Côte Vermeille, dans les Pyrénées-Orientales, entre Argelès-sur-Mer et Port-Vendres. Le Château royal, le clocher de Notre-Dame-des-Anges et les forts du Miradou et de Saint-Elme encadrent la baie, avec des plages de galets au pied du village. L’Anse d’En Baux est à 0.4 M.",
+   "La baie accueille une dizaine de bateaux. Du 1er juin au 30 sept., le mouillage libre est interdit. On loue une bouée soit en ligne (bouées 2, 3 ou 4, au plus tard la veille avant 11 h), soit directement à la capitainerie sans réservation et selon les places ; contactez-la à l’arrivée sur VHF 9. Comptez 60 € la nuit (24 h, 12 m).",
+   "À terre, on flâne dans les ruelles du vieux quartier, entre les galeries d’art et les terrasses, et on visite le château."
+  ],
+  "histoire": [
+   [
+    "XVIe siècle",
+    "Charles Quint fait bâtir le fort Saint-Elme pour protéger les anses de Collioure et de Port-Vendres."
+   ],
+   [
+    "1659",
+    "Le traité des Pyrénées rattache Collioure à la France."
+   ],
+   [
+    "Fin du XVIIe siècle",
+    "Vauban fait raser la vieille ville pour agrandir le Château royal et remanie les forts Saint-Elme et du Miradou."
+   ]
+  ]
+ },
+ "refus": []
+}

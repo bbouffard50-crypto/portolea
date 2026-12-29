@@ -1,0 +1,168 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Uvala Donje Čelo",
+ "nom": "Uvala Donje Čelo",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "L’Uvala Donje Čelo est la baie du village du même nom, sur la côte nord-ouest de Koločep, la plus proche de Dubrovnik des îles Élaphites. L’île n’a pas de voitures : une route goudronnée de 1,5 km relie Donje Čelo à Gornje Čelo, l’autre village, et des sentiers la traversent.",
+   "On mouille sur ancre par 4 à 10 m, sur un fond de sable mêlé d’herbier ; mieux vaut viser les taches de sable pour une bonne tenue et pour préserver les herbiers. La baie est abritée des vents de SE, S et SO, mais la houle de NO y entre : on part si le vent s’installe dans ce secteur. Près du restaurant Villa Rose, quelques bouées privées sont réservées à ses clients.",
+   "À terre, le village s’étire le long d’une plage, avec un restaurant au bord de l’eau. Pour une épicerie ou un supermarché, il faut compter 1 à 3 km. Le bateau de ligne relie le village à Dubrovnik en une vingtaine de minutes. Uvala Šunj, sur Lopud, est à 2.2 M."
+  ],
+  "histoire": [
+   [
+    "IXe–XIe siècle",
+    "Koločep compte sept églises préromanes bâties à cette époque."
+   ],
+   [
+    "Époque de la République de Raguse",
+    "L’île est alors un centre important de construction navale."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "Une route goudronnée de 1,5 km relie Donje Čelo à Gornje Čelo, les deux villages de Koločep.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Dans l'Uvala Donje Čelo, on mouille sur ancre par 4 à 10 m de profondeur.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le fond de l'Uvala Donje Čelo est un mélange de sable et d'herbier.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Dans l'Uvala Donje Čelo, il faut viser les taches de sable pour bien tenir l'ancre et préserver les herbiers.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'Uvala Donje Čelo est abritée des vents de sud-est, sud et sud-ouest.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La houle de nord-ouest entre dans l'Uvala Donje Čelo ; il faut partir si le vent s'installe dans le secteur nord-ouest.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Près du restaurant Villa Rose à Donje Čelo, quelques bouées privées sont réservées à ses clients.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Donje Čelo, il faut compter 1 à 3 km pour trouver une épicerie ou un supermarché.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le bateau de ligne relie le village de Donje Čelo à Dubrovnik en une vingtaine de minutes.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'Uvala Šunj, sur Lopud, se trouve à 2,2 M de l'Uvala Donje Čelo.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Aux IXe–XIe siècles, Koločep compte sept églises préromanes bâties à cette époque.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "À l'époque de la République de Raguse, Koločep est un centre important de construction navale.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Kolo%C4%8Dep"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://sea-seek.com/en/Uvala-Donje-Celo"
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.navily.com/mouillage/donje-celo/40611"
+  },
+  {
+   "n": 3,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://sea-seek.com/en/Uvala-Donje-Celo"
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://my-sea.com/en/poi/croatia/south-dalmatia/kolocep/kolocep/donje-celo/415511ce-1496-4b75-9ff1-86b3d2f27822"
+  },
+  {
+   "n": 6,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://my-sea.com/en/poi/croatia/south-dalmatia/kolocep/kolocep/villa-rose-buoys/b2e9121b-1525-4ef0-9471-549cfd7908d5"
+  },
+  {
+   "n": 7,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 8,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  },
+  {
+   "n": 10,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Kolo%C4%8Dep"
+  }
+ ],
+ "autres": 6,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « Dans l'Uvala Donje Čelo, il faut viser les taches de sable pour bien tenir l'ancre et préserver les herbiers. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Donje Čelo, il faut compter 1 à 3 km pour trouver une épicerie ou un supermarché. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Le bateau de ligne relie le village de Donje Čelo à Dubrovnik en une vingtaine de minutes. » → retirer, ou dire sans chiffre ni promesse",
+  "HISTOIRE NON ÉTABLI : « Aux IXe–XIe siècles, Koločep compte sept églises préromanes bâties à cette époque. » → retirer"
+ ],
+ "corrige": {
+  "description": [
+   "L’Uvala Donje Čelo est la baie du village du même nom, sur la côte nord-ouest de Koločep, la plus proche de Dubrovnik des îles Élaphites. L’île n’a pas de voitures : une route goudronnée de 1,5 km relie Donje Čelo à Gornje Čelo, l’autre village, et des sentiers la traversent.",
+   "On mouille sur ancre par 4 à 10 m, sur un fond de sable mêlé d’herbier. La baie est abritée des vents de SE, S et SO, mais la houle de NO y entre : on part si le vent s’installe dans ce secteur. Près du restaurant Villa Rose, quelques bouées privées sont réservées à ses clients.",
+   "À terre, le village s’étire le long d’une plage, avec un restaurant au bord de l’eau. Le bateau de ligne relie le village à Dubrovnik. Uvala Šunj, sur Lopud, est à 2.2 M."
+  ],
+  "histoire": [
+   [
+    "Époque de la République de Raguse",
+    "L’île est alors un centre important de construction navale."
+   ]
+  ]
+ },
+ "refus": []
+}

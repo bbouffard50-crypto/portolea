@@ -1,0 +1,64 @@
+{
+ "empreinte": "3d8e82aa63cebcc635faf8d95d31958c00b57d84",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Ždrilca",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie centrale",
+   "Îles Pakleni"
+  ],
+  "repere": "43.157, 16.416",
+  "texte_publie": "Un mouillage des Îles Pakleni, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage sur bouée ou à l’ancre (Type d’installation)",
+    "Ancre ; Bouée (Type de mouillage)",
+    "10 bouées listées  ;  réservation et limite de longueur non précisées (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Une dizaine de bateaux (Capacité)",
+    "sable (Nature du fond)",
+    "2–12 (Profondeur (m, ex. 3–8))",
+    "Oui, à prendre en compte (Courant)",
+    "Fort courant de marée et trafic nautique dans la passe d'entrée  ;  horaires non précisés (Courant : de marée ou permanent, force, direction, quand passer)",
+    "NO ; O (Secteurs abrités du vent)",
+    "Autorisé (Statut réglementaire)",
+    "Ancrer sur sable seulement : herbiers de posidonie protégés (Détail du statut (texte court))",
+    "Oui (Débarquement les pieds dans l’eau)",
+    "marchés et gastronomie (Activités)",
+    "Haute saison : fort trafic d'annexes et de bateaux (Période chargée)",
+    "Fréquenté (Affluence)",
+    "Animé le soir (Calme)",
+    "Belle plage (Plage)",
+    "Délicate, de jour seulement (Approche)",
+    "Sur place (Restaurant)",
+    "Sur place (Supermarché ou épicerie)",
+    "Sur place (Taxi ou bus)",
+    "À proximité (1 à 3 km) (Gazole)"
+   ]
+  },
+  "voisins": [
+   "Stipanska uvala (0.3 M)",
+   "Uvala Vinogradišće (1.2 M)",
+   "Uvala Pokonji dol (1.7 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Ždrilca est une baie au nord-ouest de Marinkovac, dans les îles Pakleni, au large de la ville de Hvar. Les îlots boisés de Planikovac et de Borovac la ferment au large. Stipanska uvala, et sa plage animée, se trouve à 0,3 mille, sur l'autre rive de l'île.",
+   "On entre par le nord, entre Planikovac et Marinkovac, de jour seulement : la passe est délicate, le courant de marée y est fort et les bateaux y circulent beaucoup. La baie offre 10 bouées et de la place pour une dizaine de bateaux. On mouille aussi sur ancre, de 2 à 12 m, en posant l'ancre dans le sable et pas sur les herbiers de posidonie. L'abri vaut par vent de NO et d'O. En haute saison, annexes et bateaux s'y croisent sans cesse.",
+   "On débarque à pied sur la plage. À terre, on trouve des restaurants, une épicerie et des taxis-bateaux pour Hvar. Le soir, l'endroit reste animé. Le gazole se prend à 1 à 3 km."
+  ],
+  "histoire": [],
+  "sources": [
+   "https://total-croatia-news.com/destinations/destinations-hvar/blog-hvar/beach-of-the-week-16-zdrilca/",
+   "https://www.sea-seek.com/fr/Uvala-Zdrilca-Marinkovac-Pakleni"
+  ],
+  "_tours": 6,
+  "_cout_usd": 0.1158755,
+  "_faux": []
+ },
+ "verifie": true
+}

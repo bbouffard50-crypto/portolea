@@ -1,0 +1,161 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Uvala Maračol",
+ "nom": "Uvala Maračol",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Uvala Maračol est une longue baie inhabitée sur la côte est d’Unije. Unije est une petite île croate du Kvarner, à l’ouest de Lošinj. Ouverte au sud, la baie s’enfonce entre des collines couvertes d’oliviers en terrasses. Elle protège des vents de nord, nord-est, est, nord-ouest et ouest. Seul le sirocco (S à SE) y entre, et il amène la houle.",
+   "Le mouillage se fait uniquement sur bouée : 50 bouées, posées du 15 avr. au 30 oct., chacune avec une amarre arrière. Il est interdit de mouiller sa propre ancre. Le fond est de sable, de 2 à 12 m, et les bateaux jusqu’à 16,8 m sont acceptés. Le prix dépend de la longueur : env. 40 € (12 m, 2023) à 90 € (15 m, 2025). Surveillez l’amarre arrière, qui peut se prendre dans l’hélice. L’été, les bouées partent vite : mieux vaut arriver tôt.",
+   "Un chemin mène à pied au village d’Unije, sur la côte ouest, à environ 1 km. On y trouve des restaurants, des bars et une épicerie. Il n’y a ni gazole ni essence sur place."
+  ],
+  "histoire": []
+ },
+ "faits": [
+  {
+   "affirmation": "La baie Uvala Maračol protège des vents de nord, nord-est, est, nord-ouest et ouest.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Seul le sirocco (vents de S à SE) entre dans la baie Uvala Maračol, et il y amène la houle.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le mouillage à Uvala Maračol se fait uniquement sur bouée.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Uvala Maračol compte 50 bouées de mouillage, posées du 15 avril au 30 octobre, chacune avec une amarre arrière.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il est interdit de mouiller sa propre ancre à Uvala Maračol.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le fond de la baie Uvala Maračol est de sable, à des profondeurs de 2 à 12 m.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les bateaux jusqu'à 16,8 m sont acceptés sur les bouées de Uvala Maračol.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le prix du mouillage sur bouée à Uvala Maračol dépend de la longueur du bateau : environ 40 € pour 12 m (2023) à 90 € pour 15 m (2025).",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Maračol, il faut surveiller l'amarre arrière des bouées, qui peut se prendre dans l'hélice.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En été, les bouées de Uvala Maračol partent vite : il vaut mieux arriver tôt.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Un chemin mène à pied de Uvala Maračol au village d'Unije, sur la côte ouest de l'île, à environ 1 km.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le village d'Unije, accessible à pied depuis Uvala Maračol, compte des restaurants, des bars et une épicerie.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il n'y a ni gazole ni essence à Uvala Maračol.",
+   "type": "securite"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.croatiacharter.com/cz/nautical_tourism5.asp"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-maracol-unije"
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-maracol-unije"
+  },
+  {
+   "n": 3,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-maracol-unije"
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-maracol-unije"
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-maracol-unije"
+  },
+  {
+   "n": 6,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.navily.com/en/mouillage/uvala-maracol-unije/18893"
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-maracol-unije"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-maracol-unije"
+  },
+  {
+   "n": 9,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-maracol-unije"
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://my-sea.com/de/poi/kroatien/istrien-und-kvarner/unije/unije/bojenfeld-macarol/71c71961-7b90-4ddf-bf8d-278742f6a41b"
+  },
+  {
+   "n": 12,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-maracol-unije"
+  }
+ ],
+ "autres": 3,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « En été, les bouées de Uvala Maračol partent vite : il vaut mieux arriver tôt. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Uvala Maračol est une longue baie inhabitée sur la côte est d’Unije. Unije est une petite île croate du Kvarner, à l’ouest de Lošinj. Ouverte au sud, la baie s’enfonce entre des collines couvertes d’oliviers en terrasses. Elle protège des vents de nord, nord-est, est, nord-ouest et ouest. Seul le sirocco (S à SE) y entre, et il amène la houle.",
+   "Le mouillage se fait uniquement sur bouée : 50 bouées, posées du 15 avr. au 30 oct., chacune avec une amarre arrière. Il est interdit de mouiller sa propre ancre. Le fond est de sable, de 2 à 12 m, et les bateaux jusqu’à 16,8 m sont acceptés. Le prix dépend de la longueur : env. 40 € (12 m, 2023) à 90 € (15 m, 2025). Surveillez l’amarre arrière, qui peut se prendre dans l’hélice.",
+   "Un chemin mène à pied au village d’Unije, sur la côte ouest, à environ 1 km. On y trouve des restaurants, des bars et une épicerie. Il n’y a ni gazole ni essence sur place."
+  ],
+  "histoire": []
+ },
+ "refus": []
+}

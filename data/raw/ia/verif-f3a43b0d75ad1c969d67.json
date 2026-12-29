@@ -1,0 +1,272 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Ravni Žakan / Kameni Žakan",
+ "nom": "Ravni Žakan",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Ravni Žakan est un petit îlot inhabité, d’environ 0,3 km², à l’entrée sud du parc national des Kornati, en Croatie. L’îlot voisin de Kameni Žakan se trouve de l’autre côté d’un étroit chenal. La baie est à l’abri de la bora, mais ouverte aux vents du sud : on y vient par beau temps, pas par fort sirocco.",
+   "Une dizaine de bateaux tiennent dans la baie, sur 2 à 10 m d’eau claire, avec un fond de roche et de sable. Côté ouest, 14 bouées et 4 muringues sont installées du 15 avril au 15 octobre. La bouée est gratuite avec le ticket du parc, obligatoire et moins cher s’il est acheté à l’avance. L’ancrage est interdit au sud-est de la baie. Le restaurant a un ponton où il vaut mieux réserver en pleine saison.",
+   "À terre, rien pour se ravitailler : ni épicerie, ni gazole, ni eau. La journée est animée par les excursions venues de Šibenik, Vodice et Zadar, et le restaurant est plein en haute saison. Le soir, le plan d’eau est calme. On plonge et on observe les poissons depuis le bord."
+  ],
+  "histoire": [
+   [
+    "1980",
+    "La loi créant le parc national des Kornati, dont Ravni Žakan fait partie, est entrée en vigueur le 13 août 1980."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "L'îlot voisin de Kameni Žakan se trouve de l'autre côté d'un étroit chenal par rapport à Ravni Žakan.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie de Ravni Žakan est à l'abri de la bora.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie de Ravni Žakan est ouverte aux vents du sud.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "On vient mouiller à Ravni Žakan par beau temps, pas par fort sirocco.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Une dizaine de bateaux peuvent tenir dans la baie de Ravni Žakan.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie de Ravni Žakan offre de 2 à 10 m d'eau claire.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le fond de la baie de Ravni Žakan est de roche et de sable.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Côté ouest de la baie de Ravni Žakan, 14 bouées sont installées du 15 avril au 15 octobre.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Côté ouest de la baie de Ravni Žakan, 4 muringues sont installées du 15 avril au 15 octobre.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Ravni Žakan, la bouée est gratuite avec le ticket du parc.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Ravni Žakan, le ticket du parc est obligatoire pour utiliser une bouée.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Ravni Žakan, le ticket du parc acheté à l'avance coûte moins cher que sur place.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'ancrage est interdit au sud-est de la baie de Ravni Žakan.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le restaurant de Ravni Žakan dispose d'un ponton.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Ravni Žakan, il vaut mieux réserver le ponton du restaurant en pleine saison.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À terre, Ravni Žakan n'a pas d'épicerie pour se ravitailler.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À terre, Ravni Žakan n'a pas de gazole pour se ravitailler.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À terre, Ravni Žakan n'a pas d'eau pour se ravitailler.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le restaurant de Ravni Žakan est plein en haute saison.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le soir, le plan d'eau de Ravni Žakan est calme.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Ravni Žakan fait partie du parc national des Kornati, zone protégée.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La loi créant le parc national des Kornati, dont fait partie Ravni Žakan, est entrée en vigueur le 13 août 1980.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.medgulets.com/croatia/sibenik/ravni-zakan-island"
+  },
+  {
+   "n": 1,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 2,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 3,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 4,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-ravni-zakan-w-ravni-zakan"
+  },
+  {
+   "n": 6,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-ravni-zakan-w-ravni-zakan"
+  },
+  {
+   "n": 7,
+   "statut": "contredit",
+   "correction": "Selon le parc national, Ravni Žakan – Zmorašnja ne compte que 5 bouées.",
+   "url": "https://www.np-kornati.hr/index.php?option=com_content&view=article&id=432&Itemid=414&lang=hr"
+  },
+  {
+   "n": 8,
+   "statut": "contredit",
+   "correction": "La liste officielle du parc ne mentionne que 5 bouées à Ravni Žakan – Zmorašnja, sans muringues ni dates ; les 4 muringues et les dates ne viennent que d'un guide non officiel.",
+   "url": "https://www.np-kornati.hr/index.php?option=com_content&view=article&id=432&Itemid=414&lang=hr"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.np-kornati.hr/index.php?option=com_content&view=article&id=432&Itemid=414&lang=hr"
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.np-kornati.hr/index.php?option=com_content&view=article&id=432&Itemid=414&lang=hr"
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.yachting.com/en-gb/news/admission-prices-croatian-national-parks"
+  },
+  {
+   "n": 12,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 13,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.cruiserswiki.org/wiki/Ravni_%C5%BDakan"
+  },
+  {
+   "n": 14,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.medgulets.com/croatia/sibenik/ravni-zakan-island"
+  },
+  {
+   "n": 15,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 16,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 17,
+   "statut": "contredit",
+   "correction": "De l'eau et de l'électricité ont été installées sur le ponton du restaurant de Ravni Žakan.",
+   "url": "https://www.cruiserswiki.org/wiki/Ravni_%C5%BDakan"
+  },
+  {
+   "n": 18,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 19,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 20,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.np-kornati.hr/index.php?option=com_content&view=article&id=432&Itemid=414&lang=hr"
+  },
+  {
+   "n": 21,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.kornati.hr/en/national-park-kornati"
+  }
+ ],
+ "autres": 3,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « La baie de Ravni Žakan est à l'abri de la bora. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « La baie de Ravni Žakan est ouverte aux vents du sud. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « On vient mouiller à Ravni Žakan par beau temps, pas par fort sirocco. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Une dizaine de bateaux peuvent tenir dans la baie de Ravni Žakan. » → retirer, ou dire sans chiffre ni promesse",
+  "FAUX : « Côté ouest de la baie de Ravni Žakan, 14 bouées sont installées du 15 avril au 15 octobre. » → fait juste : Selon le parc national, Ravni Žakan – Zmorašnja ne compte que 5 bouées.",
+  "FAUX : « Côté ouest de la baie de Ravni Žakan, 4 muringues sont installées du 15 avril au 15 octobre. » → fait juste : La liste officielle du parc ne mentionne que 5 bouées à Ravni Žakan – Zmorašnja, sans muringues ni dates ; les 4 muringues et les dates ne viennent que d'un guide non officiel.",
+  "SÉCURITÉ INTROUVABLE : « L'ancrage est interdit au sud-est de la baie de Ravni Žakan. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À terre, Ravni Žakan n'a pas d'épicerie pour se ravitailler. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À terre, Ravni Žakan n'a pas de gazole pour se ravitailler. » → retirer, ou dire sans chiffre ni promesse",
+  "FAUX : « À terre, Ravni Žakan n'a pas d'eau pour se ravitailler. » → fait juste : De l'eau et de l'électricité ont été installées sur le ponton du restaurant de Ravni Žakan.",
+  "SÉCURITÉ INTROUVABLE : « Le restaurant de Ravni Žakan est plein en haute saison. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Le soir, le plan d'eau de Ravni Žakan est calme. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Ravni Žakan est un petit îlot inhabité, d’environ 0,3 km², à l’entrée sud du parc national des Kornati, en Croatie. L’îlot voisin de Kameni Žakan se trouve de l’autre côté d’un étroit chenal.",
+   "On mouille dans la baie sur 2 à 10 m d’eau claire, avec un fond de roche et de sable. La baie compte 5 bouées. La bouée est gratuite avec le ticket du parc, obligatoire et moins cher s’il est acheté à l’avance. Le restaurant a un ponton où il vaut mieux réserver en pleine saison.",
+   "Le ponton du restaurant dispose d’eau et d’électricité. La journée est animée par les excursions venues de Šibenik, Vodice et Zadar. On plonge et on observe les poissons depuis le bord."
+  ],
+  "histoire": [
+   [
+    "1980",
+    "La loi créant le parc national des Kornati, dont Ravni Žakan fait partie, est entrée en vigueur le 13 août 1980."
+   ]
+  ]
+ },
+ "refus": []
+}

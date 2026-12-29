@@ -1,0 +1,196 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Uvala Osibova",
+ "nom": "Uvala Osibova",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Uvala Osibova est une baie profonde et calme de la côte ouest de Brač, en Dalmatie centrale, à 1,2 mille de l’ACI Marina Milna. Elle s’enfonce dans une côte boisée et reste peu bâtie. La baie voisine, Uvala Lučice, se trouve à 0,8 mille.",
+   "Le mouillage se fait uniquement sur l’une des 5 bouées de la concession, ouvertes du 15 avril au 30 octobre. L’ancre est interdite ailleurs dans la baie. Les fonds vont de 2 à 20 m, sur du sable. L’abri est bon par vents de N, NE, E, SE, O et NO, mais la baie est ouverte au sud et au sud-ouest. Comptez 27 par nuit ; en 2022, le tarif était de 200 kn pour 0 à 9 m et de 250 kn pour 8 à 11 m.",
+   "Il n’y a ni commerce ni carburant sur place : pour l’avitaillement, il faut aller à Milna. On trouve des restaurants entre 1 et 3 km. Un sentier d’environ 2 km relie la baie à Milna, et on s’y baigne dans une eau claire."
+  ],
+  "histoire": [
+   [
+    "fin du XVIIIe siècle",
+    "La famille Skarneo fait construire 14 chapelles de pierre, les stations d’un chemin de croix, le long du sentier qui va de Milna à Osibova."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "Uvala Osibova se trouve à 1,2 mille de l'ACI Marina Milna.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie voisine d'Uvala Osibova, Uvala Lučice, se trouve à 0,8 mille de celle-ci.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Osibova, le mouillage se fait uniquement sur l'une des 5 bouées de la concession, ouvertes du 15 avril au 30 octobre.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Osibova, l'ancre est interdite partout ailleurs que sur les bouées de la concession.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les fonds de la baie d'Uvala Osibova vont de 2 à 20 m et sont de sable.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'abri de la baie d'Uvala Osibova est bon par vents de N, NE, E, SE, O et NO.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie d'Uvala Osibova est ouverte au sud et au sud-ouest.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le tarif de mouillage à Uvala Osibova est de 27 par nuit (unité non précisée dans le texte source).",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En 2022, le tarif de mouillage à Uvala Osibova était de 200 kn pour une longueur de 0 à 9 m.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En 2022, le tarif de mouillage à Uvala Osibova était de 250 kn pour une longueur de 8 à 11 m.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Uvala Osibova n'a ni commerce ni station-service à carburant.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Pour l'avitaillement depuis Uvala Osibova, il faut aller à Milna.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "On trouve des restaurants à 1 à 3 km d'Uvala Osibova.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Un sentier d'environ 2 km relie Uvala Osibova à Milna.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À la fin du XVIIIe siècle, la famille Skarneo fait construire 14 chapelles de pierre, les stations d'un chemin de croix, le long du sentier qui va de Milna à Osibova.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  },
+  {
+   "n": 2,
+   "statut": "introuvable",
+   "correction": "Les sources se contredisent. eNavtika (fiche de 2017) indique 5 bouées ouvertes du 15/4 au 30/10, mais mySea compte 20 bouées et deux avis de 2023 disent qu'elles avaient disparu. À vérifier auprès du concessionnaire.",
+   "url": "https://enavtika.si/en/sidrisce-osibova-brac"
+  },
+  {
+   "n": 3,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-osibova-brac"
+  },
+  {
+   "n": 4,
+   "statut": "introuvable",
+   "correction": "La profondeur de 2 à 20 m est confirmée par eNavtika. La nature sableuse du fond n'est confirmée par aucune source.",
+   "url": "https://enavtika.si/en/sidrisce-osibova-brac"
+  },
+  {
+   "n": 5,
+   "statut": "introuvable",
+   "correction": "Les sources disent seulement que la baie est abritée de tous les vents sauf ceux du sud. Aucune source ne garantit un bon abri par vent de SE.",
+   "url": "https://enavtika.si/en/sidrisce-osibova-brac"
+  },
+  {
+   "n": 6,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-osibova-brac"
+  },
+  {
+   "n": 7,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-osibova-brac"
+  },
+  {
+   "n": 9,
+   "statut": "contredit",
+   "correction": "Le tarif de 250 kn pour 8 à 11 m date de 2017, pas de 2022. En 2022, seul le tarif de 200 kn pour 0 à 9 m est publié.",
+   "url": "https://enavtika.si/en/sidrisce-osibova-brac"
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/sidrisce-osibova-brac"
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://tz-milna.hr/nautics/?lang=en"
+  },
+  {
+   "n": 12,
+   "statut": "introuvable",
+   "correction": "D'après eNavtika, la taverne la plus proche est dans la baie voisine de Lučice, à environ 0,45 mille (moins de 1 km).",
+   "url": "https://enavtika.si/en/sidrisce-osibova-brac"
+  },
+  {
+   "n": 13,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.dalmatia.hr/?p=13861"
+  },
+  {
+   "n": 14,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.dalmatia.hr/?p=13861"
+  }
+ ],
+ "autres": 3,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « À Uvala Osibova, le mouillage se fait uniquement sur l'une des 5 bouées de la concession, ouvertes du 15 avril au 30 octobre. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Les fonds de la baie d'Uvala Osibova vont de 2 à 20 m et sont de sable. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « L'abri de la baie d'Uvala Osibova est bon par vents de N, NE, E, SE, O et NO. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Le tarif de mouillage à Uvala Osibova est de 27 par nuit (unité non précisée dans le texte source). » → retirer, ou dire sans chiffre ni promesse",
+  "FAUX : « En 2022, le tarif de mouillage à Uvala Osibova était de 250 kn pour une longueur de 8 à 11 m. » → fait juste : Le tarif de 250 kn pour 8 à 11 m date de 2017, pas de 2022. En 2022, seul le tarif de 200 kn pour 0 à 9 m est publié.",
+  "SÉCURITÉ INTROUVABLE : « On trouve des restaurants à 1 à 3 km d'Uvala Osibova. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Uvala Osibova est une baie profonde et calme de la côte ouest de Brač, en Dalmatie centrale, à 1,2 mille de l’ACI Marina Milna. Elle s’enfonce dans une côte boisée et reste peu bâtie. La baie voisine, Uvala Lučice, se trouve à 0,8 mille.",
+   "Le mouillage se fait sur les bouées de la concession ; renseignez-vous sur place pour les conditions et la période d’ouverture. L’ancre est interdite ailleurs dans la baie. La baie est ouverte au sud et au sud-ouest. En 2022, le tarif publié était de 200 kn pour 0 à 9 m ; celui de 250 kn pour 8 à 11 m date de 2017.",
+   "Il n’y a ni commerce ni carburant sur place : pour l’avitaillement, il faut aller à Milna. Un sentier d’environ 2 km relie la baie à Milna, et on s’y baigne dans une eau claire."
+  ],
+  "histoire": [
+   [
+    "fin du XVIIIe siècle",
+    "La famille Skarneo fait construire 14 chapelles de pierre, les stations d’un chemin de croix, le long du sentier qui va de Milna à Osibova."
+   ]
+  ]
+ },
+ "refus": []
+}

@@ -1,0 +1,71 @@
+{
+ "empreinte": "5b5b87ddd529c7719e0eee95f4e8be85cb0b1488",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Ravni Žakan",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie du Nord",
+   "Kornati"
+  ],
+  "repere": "43.720, 15.420",
+  "texte_publie": "Un mouillage de Kornati, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage sur bouée ou à l’ancre (Type d’installation)",
+    "Ancre ; Bouée (Type de mouillage)",
+    "14 bouées + 4 muringues (côté ouest)  ;  parc national  ;  15 avr.–15 oct.  ;  ticket requis (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Une dizaine de bateaux (Capacité)",
+    "roche ; sable (Nature du fond)",
+    "2–10 (Profondeur (m, ex. 3–8))",
+    "Restreint (zone, période) (Statut réglementaire)",
+    "Parc national : ticket requis  ;  ancrage interdit au sud-est de la baie (Détail du statut (texte court))",
+    "0 (Prix par nuit (nombre ; 0 = gratuit))",
+    "Bouée gratuite avec ticket du parc  ;  ticket acheté à l'avance moins cher (Détail du prix)",
+    "plongée ; nature (Activités)",
+    "Quelques bateaux (Affluence)",
+    "Pleine saison : réserver une place sur le ponton à l'avance (Période chargée)",
+    "Claire (Qualité de l’eau)",
+    "Absent (Supermarché ou épicerie)",
+    "Absent (Boulangerie)",
+    "Absent (Marché)",
+    "Absent (Pharmacie)",
+    "Absent (Médecin)",
+    "Absent (Eau en bidons)",
+    "Absent (Gazole)",
+    "Absent (Essence)",
+    "Plan d’eau calme (Houle et roulis)",
+    "Animé en journée (Calme)",
+    "Excursions à la journée depuis Šibenik, Vodice et Zadar  ;  restaurant très fréquenté en haute saison (Calme : précision)"
+   ]
+  },
+  "voisins": [
+   "Uvala Lavsa (3.1 M)",
+   "ACI Marina Piškera (4.0 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Ravni Žakan est un petit îlot inhabité, d'environ 0,3 km², à l'entrée sud du parc national des Kornati, en Croatie. L'îlot voisin de Kameni Žakan se trouve de l'autre côté d'un étroit chenal. La baie est à l'abri de la bora, mais ouverte aux vents du sud : on y vient par beau temps, pas par fort sirocco.",
+   "Une dizaine de bateaux tiennent dans la baie, sur 2 à 10 m d'eau claire, avec un fond de roche et de sable. Côté ouest, 14 bouées et 4 muringues sont installées du 15 avril au 15 octobre. La bouée est gratuite avec le ticket du parc, obligatoire et moins cher s'il est acheté à l'avance. L'ancrage est interdit au sud-est de la baie. Le restaurant a un ponton où il vaut mieux réserver en pleine saison.",
+   "À terre, rien pour se ravitailler : ni épicerie, ni gazole, ni eau. La journée est animée par les excursions venues de Šibenik, Vodice et Zadar, et le restaurant est plein en haute saison. Le soir, le plan d'eau est calme. On plonge et on observe les poissons depuis le bord."
+  ],
+  "histoire": [
+   [
+    "1980",
+    "La loi créant le parc national des Kornati, dont Ravni Žakan fait partie, est entrée en vigueur le 13 août 1980."
+   ]
+  ],
+  "sources": [
+   "https://www.kornati.hr/en/national-park-kornati",
+   "https://blog.medgulets.com/croatia/sibenik/ravni-zakan-island"
+  ],
+  "_tours": 8,
+  "_cout_usd": 0.1495244,
+  "_faux": []
+ },
+ "verifie": true
+}

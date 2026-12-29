@@ -1,0 +1,242 @@
+{
+ "cible": "fiche:mediterranee-guides/occitanie/Anse Sainte-Catherine",
+ "nom": "Anse Sainte-Catherine",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Petite crique de galets au pied du cap Béar, sur la Côte Vermeille, à 0,2 mille au sud-ouest de la pointe, juste sous le phare et le sémaphore. Elle s’ouvre vers le sud, face à l’anse de Paulilles, à 0,8 mille, et au littoral qui file jusqu’à Banyuls-sur-Mer. Elle se trouve dans le périmètre du Parc naturel marin du golfe du Lion.",
+   "On mouille par beau temps devant la plage, par 3 à 5 m, sur un fond de sable et d’herbier : posez l’ancre dans le sable pour épargner la posidonie. Le site est exposé aux vents de sud et la marée est négligeable. Au large du cap Béar, une zone de câbles de 1,5 mille de large interdit le mouillage et le chalut ; vérifiez ses limites sur la carte. L’anse est fréquentée en été.",
+   "L’eau est claire et les fonds se prêtent au masque et tuba. Le trajet en annexe jusqu’à la plage est court. À terre, ni douche ni service : un sentier raide grimpe au phare en 5 à 10 minutes."
+  ],
+  "histoire": [
+   [
+    "1836",
+    "Un premier phare, petite tour cylindrique à feu fixe, est édifié sur le cap Béar."
+   ],
+   [
+    "1905",
+    "Trop souvent pris dans la brume, il est remplacé par l’actuelle tour de pierre de 27 m, à environ 80 m au-dessus de la mer."
+   ],
+   [
+    "2012",
+    "Le phare du cap Béar est classé monument historique."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "L'Anse Sainte-Catherine se situe à 0,2 mille au sud-ouest de la pointe du cap Béar, juste sous le phare et le sémaphore.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'Anse Sainte-Catherine s'ouvre vers le sud, face à l'anse de Paulilles, située à 0,8 mille.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Depuis l'Anse Sainte-Catherine, le littoral file vers le sud jusqu'à Banyuls-sur-Mer.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'Anse Sainte-Catherine se trouve dans le périmètre du Parc naturel marin du golfe du Lion.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Par beau temps, on peut mouiller devant la plage de l'Anse Sainte-Catherine, par 3 à 5 m de fond.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le fond devant la plage de l'Anse Sainte-Catherine est un fond de sable et d'herbier.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Devant la plage de l'Anse Sainte-Catherine, il faut poser l'ancre dans le sable pour épargner la posidonie.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'Anse Sainte-Catherine est exposée aux vents de sud.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La marée est négligeable à l'Anse Sainte-Catherine.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Au large du cap Béar, une zone de câbles de 1,5 mille de large interdit le mouillage et le chalut.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les limites de la zone de câbles au large du cap Béar doivent être vérifiées sur la carte.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le trajet en annexe jusqu'à la plage de l'Anse Sainte-Catherine est court.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À terre, l'Anse Sainte-Catherine ne dispose ni de douche ni de service.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Un sentier raide grimpe de l'Anse Sainte-Catherine au phare du cap Béar en 5 à 10 minutes.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'actuelle tour de pierre du phare du cap Béar mesure 27 m de haut et se trouve à environ 80 m au-dessus de la mer.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En 1836, un premier phare, petite tour cylindrique à feu fixe, est édifié sur le cap Béar.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "En 1905, le phare du cap Béar, trop souvent pris dans la brume, est remplacé par l'actuelle tour de pierre.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "En 2012, le phare du cap Béar est classé monument historique.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-seek.com/fr/Cap-Bear"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  },
+  {
+   "n": 3,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://ofb.gouv.fr/le-parc-naturel-marin-du-golfe-du-lion"
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-seek.com/fr/Cap-Bear"
+  },
+  {
+   "n": 5,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 6,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 7,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 8,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://sea-seek.com/en/Cap-Bear"
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://sea-seek.com/en/Cap-Bear"
+  },
+  {
+   "n": 11,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 12,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 13,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.plages.tv/detail/anse-de-ste-catherine-port-vendres-66660"
+  },
+  {
+   "n": 14,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.tourisme-pyreneesorientales.com/destination/phare-du-cap-bear-port-vendres-fr-5744205/"
+  },
+  {
+   "n": 15,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://monumentum.fr/monument-historique/pa66000034/port-vendres-phare-du-cap-bear-situe-a-la-pointe-du-cap-bear"
+  },
+  {
+   "n": 16,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.tourisme-pyreneesorientales.com/destination/phare-du-cap-bear-port-vendres-fr-5744205/"
+  },
+  {
+   "n": 17,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.pop.culture.gouv.fr/notice/merimee/PA66000034"
+  }
+ ],
+ "autres": 3,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « Le fond devant la plage de l'Anse Sainte-Catherine est un fond de sable et d'herbier. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Devant la plage de l'Anse Sainte-Catherine, il faut poser l'ancre dans le sable pour épargner la posidonie. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « L'Anse Sainte-Catherine est exposée aux vents de sud. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « La marée est négligeable à l'Anse Sainte-Catherine. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Le trajet en annexe jusqu'à la plage de l'Anse Sainte-Catherine est court. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À terre, l'Anse Sainte-Catherine ne dispose ni de douche ni de service. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Petite crique de galets au pied du cap Béar, sur la Côte Vermeille, à 0,2 mille au sud-ouest de la pointe, juste sous le phare et le sémaphore. Elle s’ouvre vers le sud, face à l’anse de Paulilles, à 0,8 mille, et au littoral qui file jusqu’à Banyuls-sur-Mer. Elle se trouve dans le périmètre du Parc naturel marin du golfe du Lion.",
+   "On mouille par beau temps devant la plage, par 3 à 5 m. Au large du cap Béar, une zone de câbles de 1,5 mille de large interdit le mouillage et le chalut ; vérifiez ses limites sur la carte. L’anse est fréquentée en été.",
+   "L’eau est claire et les fonds se prêtent au masque et tuba. À terre, un sentier raide grimpe au phare en 5 à 10 minutes."
+  ],
+  "histoire": [
+   [
+    "1836",
+    "Un premier phare, petite tour cylindrique à feu fixe, est édifié sur le cap Béar."
+   ],
+   [
+    "1905",
+    "Trop souvent pris dans la brume, il est remplacé par l’actuelle tour de pierre de 27 m, à environ 80 m au-dessus de la mer."
+   ],
+   [
+    "2012",
+    "Le phare du cap Béar est classé monument historique."
+   ]
+  ]
+ },
+ "refus": []
+}

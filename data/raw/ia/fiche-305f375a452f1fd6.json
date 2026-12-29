@@ -1,0 +1,60 @@
+{
+ "empreinte": "19c7632fe643fbfbe6e2d95a2cd77d928a1fbfe5",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Uvala Saplun",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie du Sud"
+  ],
+  "repere": "42.780, 16.986",
+  "texte_publie": "Un mouillage de la Dalmatie du Sud, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage sur bouée ou à l’ancre (Type d’installation)",
+    "Ancre ; Bouée (Type de mouillage)",
+    "12 à 15 bouées selon les sources (ajoutées 2022), gérées par les gardes du parc naturel de Lastovo (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Une dizaine de bateaux (Capacité)",
+    "sable (Nature du fond)",
+    "1–10 (Profondeur (m, ex. 3–8))",
+    "À toute marée (Accès selon la marée)",
+    "S (Secteurs abrités du vent)",
+    "Bouées obligatoires (Statut réglementaire)",
+    "Ancre interdite dans la baie et à moins de 150 m du large (Détail du statut (texte court))",
+    "Oui (Débarquement les pieds dans l’eau)",
+    "17 (Prix par nuit (nombre ; 0 = gratuit))",
+    "€ (Devise)",
+    "2022 en kunas (≈17 € pour ≤7 m)  ;  200 à 250 HRK au-delà, par jour (Détail du prix)",
+    "glisse (Activités)",
+    "Claire (Qualité de l’eau)",
+    "Belle plage (Plage)",
+    "Très beau (Paysage)",
+    "Rouleur par certaines houles ou sillages (Houle et roulis)",
+    "Facile de jour (Approche)",
+    "Absent (Gazole)",
+    "Calme sauf vents forts du N et NE  ;  site assez exposé, nuit seulement si la météo le permet (Calme : précision)"
+   ]
+  },
+  "voisins": []
+ },
+ "reponse": {
+  "description": [
+   "Saplun est un îlot boisé des Lastovnjaci, à l'est de Lastovo, dans le parc naturel de l'archipel de Lastovo. Au nord de l'îlot, une baie d'eau claire s'ouvre sur une plage de sable, rare dans ces îles du large.",
+   "Approche facile de jour ; seulement 0,5 m entre Saplun et Arženjak Mali. Les gardes du parc gèrent 12 à 15 bouées posées en 2022, par 1 à 10 m sur sable, pour une dizaine de bateaux : 17 € la nuit jusqu'à 7 m (tarif 2022 en kunas), 200 à 250 HRK par jour au-delà. Abri du sud, calme sauf par fort vent de N ou NE, mais houle et sillages font rouler : n'y dormir que par temps sûr.",
+   "On débarque sur la plage, ombragée par les arbres : baignade, jeux de sable, glisse. Pas de gazole ; la station la plus proche est à Ubli, à 10 milles."
+  ],
+  "histoire": [],
+  "sources": [
+   "https://enavtika.si/en/sidrisce-saplun-lastovnjaci",
+   "https://lastovo.org/en/izlet-na-saplun",
+   "https://www.parkovihrvatske.hr/en/park-prirode-lastovsko-otocje-v2"
+  ],
+  "_tours": 7,
+  "_cout_usd": 0.1674656,
+  "_faux": []
+ },
+ "verifie": true
+}

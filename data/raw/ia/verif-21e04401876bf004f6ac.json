@@ -1,0 +1,231 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Luka Krijal",
+ "nom": "Luka Krijal",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Luka Krijal est le port principal de Premuda, petite île étroite de l’archipel de Zadar, en Dalmatie du Nord. Ce mouillage de la côte sud-ouest, petit et peu profond, est dominé par la chapelle Sveti Krijal et son cimetière. Il dessert le seul village de l’île, qui compte une soixantaine d’habitants à l’année.",
+   "Les fonds vont de 2 à 5 m et l’abri, plutôt calme, couvre les vents du nord-est au sud puis à l’ouest. On y tient une dizaine de bateaux, sur bouée ou à l’ancre. Selon les relevés, on compte de 8 à 63 bouées, mais celles du port sont réservées aux habitants. Une escale courte reste possible le long du quai du ferry, du côté intérieur. Un courant traverse le chenal entre l’écueil et l’île : il faut en tenir compte à l’approche.",
+   "À terre, on trouve une épicerie, un restaurant et un bar, mais pas de carburant, ni gazole ni essence. Le ferry relie l’île à Zadar. Les plongeurs viennent pour les grottes sous-marines de la Katedrala, éclairées par des ouvertures dans la voûte."
+  ],
+  "histoire": [
+   [
+    "XVIe–XVIIe siècles",
+    "Des raids de corsaires ottomans dépeuplent Premuda, qui ne compte plus que 26 habitants en 1608."
+   ],
+   [
+    "Jusqu’au XVIIIe siècle",
+    "La chapelle Saint-Cyriaque (Sveti Krijal), qui surplombe le port, sert d’église paroissiale à l’île."
+   ],
+   [
+    "1857",
+    "L’île atteint son maximum de population avec 577 habitants."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "Le mouillage de Luka Krijal est petit et peu profond.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les fonds du mouillage de Luka Krijal vont de 2 à 5 m.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'abri du mouillage de Luka Krijal est plutôt calme.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'abri du mouillage de Luka Krijal couvre les vents du nord-est au sud, puis à l'ouest.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le mouillage de Luka Krijal peut accueillir une dizaine de bateaux, sur bouée ou à l'ancre.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Selon les relevés, on compte de 8 à 63 bouées au mouillage de Luka Krijal.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les bouées du port de Luka Krijal sont réservées aux habitants.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Une escale courte est possible à Luka Krijal, le long du quai du ferry, du côté intérieur.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Un courant traverse le chenal entre l'écueil et l'île à Luka Krijal.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À l'approche de Luka Krijal, il faut tenir compte du courant qui traverse le chenal entre l'écueil et l'île.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À terre à Luka Krijal, on trouve une épicerie, un restaurant et un bar.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il n'y a pas de carburant à Luka Krijal, ni gazole ni essence.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le ferry qui dessert Luka Krijal relie Premuda à Zadar.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Entre les XVIe et XVIIe siècles, des raids de corsaires ottomans dépeuplent Premuda.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "En 1608, Premuda ne compte plus que 26 habitants.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "Jusqu'au XVIIIe siècle, la chapelle Saint-Cyriaque (Sveti Krijal), qui surplombe le port de Luka Krijal, sert d'église paroissiale à Premuda.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "En 1857, Premuda atteint son maximum de population avec 577 habitants.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.marinatips.com/catalog/krijal-premuda-opcina-zadar-premuda-croatia"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/luka-krijal-o-premuda"
+  },
+  {
+   "n": 2,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 3,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 4,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 5,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 6,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/luka-krijal-o-premuda"
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.marinatips.com/catalog/krijal-premuda-opcina-zadar-premuda-croatia"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.marinatips.com/catalog/krijal-premuda-opcina-zadar-premuda-croatia"
+  },
+  {
+   "n": 9,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/luka-krijal-o-premuda"
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/luka-krijal-o-premuda"
+  },
+  {
+   "n": 12,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://croatiaferries.com/krijal-ferry-port.htm"
+  },
+  {
+   "n": 13,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Premuda"
+  },
+  {
+   "n": 14,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Premuda"
+  },
+  {
+   "n": 15,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.medgulets.com/croatia/zadar/san-ciriaco-chapel"
+  },
+  {
+   "n": 16,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Premuda"
+  }
+ ],
+ "autres": 6,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « L'abri du mouillage de Luka Krijal est plutôt calme. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « L'abri du mouillage de Luka Krijal couvre les vents du nord-est au sud, puis à l'ouest. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Le mouillage de Luka Krijal peut accueillir une dizaine de bateaux, sur bouée ou à l'ancre. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Selon les relevés, on compte de 8 à 63 bouées au mouillage de Luka Krijal. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À l'approche de Luka Krijal, il faut tenir compte du courant qui traverse le chenal entre l'écueil et l'île. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Luka Krijal est le port principal de Premuda, petite île étroite de l’archipel de Zadar, en Dalmatie du Nord. Ce mouillage de la côte sud-ouest, petit et peu profond, est dominé par la chapelle Sveti Krijal et son cimetière. Il dessert le seul village de l’île, qui compte une soixantaine d’habitants à l’année.",
+   "Les fonds vont de 2 à 5 m. Les bouées du port sont réservées aux habitants. Une escale courte reste possible le long du quai du ferry, du côté intérieur. Avant l’approche, renseignez-vous sur place sur l’abri et les courants du chenal.",
+   "À terre, on trouve une épicerie, un restaurant et un bar, mais pas de carburant, ni gazole ni essence. Le ferry relie l’île à Zadar. Les plongeurs viennent pour les grottes sous-marines de la Katedrala, éclairées par des ouvertures dans la voûte."
+  ],
+  "histoire": [
+   [
+    "XVIe–XVIIe siècles",
+    "Des raids de corsaires ottomans dépeuplent Premuda, qui ne compte plus que 26 habitants en 1608."
+   ],
+   [
+    "Jusqu’au XVIIIe siècle",
+    "La chapelle Saint-Cyriaque (Sveti Krijal), qui surplombe le port, sert d’église paroissiale à l’île."
+   ],
+   [
+    "1857",
+    "L’île atteint son maximum de population avec 577 habitants."
+   ]
+  ]
+ },
+ "refus": []
+}

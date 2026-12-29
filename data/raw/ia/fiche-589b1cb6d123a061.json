@@ -1,0 +1,73 @@
+{
+ "empreinte": "0084c77886bd51178656d2ffb41ee8190e57884d",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Anse Sainte-Catherine",
+  "genre": "mouillage",
+  "pays": "France",
+  "zones": [
+   "Occitanie"
+  ],
+  "repere": "42.513, 3.135",
+  "texte_publie": "Un mouillage d’Occitanie, France.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage à l’ancre (Type d’installation)",
+    "Ancre (Type de mouillage)",
+    "sable ; herbier (Nature du fond)",
+    "3–5 (Profondeur (m, ex. 3–8))",
+    "Non, négligeable (Marée)",
+    "Court (moins de 200 m) (Trajet en annexe)",
+    "Restreint (zone, période) (Statut réglementaire)",
+    "Zone de câbles au large du cap Béar : mouillage et chalut interdits sur 1,5 mille de large  ;  vérifier la carte. (Détail du statut (texte court))",
+    "nature (Activités)",
+    "Claire (Qualité de l’eau)",
+    "Intéressants (Fonds marins)",
+    "Fréquenté (Affluence)",
+    "Absent (Douches)"
+   ]
+  },
+  "voisins": [
+   "Anse de Paulilles (0.8 M)",
+   "Anse d'En Baux (1.6 M)",
+   "Baie de Banyuls (1.8 M)",
+   "Baie de Collioure (1.9 M)",
+   "Cap l'Abeille (2.4 M)",
+   "Anse de Peyrefite (3.3 M)",
+   "Îlots des Canadells (4.3 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Petite crique de galets au pied du cap Béar, sur la Côte Vermeille, à 0,2 mille au sud-ouest de la pointe, juste sous le phare et le sémaphore. Elle s'ouvre vers le sud, face à l'anse de Paulilles, à 0,8 mille, et au littoral qui file jusqu'à Banyuls-sur-Mer. Elle se trouve dans le périmètre du Parc naturel marin du golfe du Lion.",
+   "On mouille par beau temps devant la plage, par 3 à 5 m, sur un fond de sable et d'herbier : posez l'ancre dans le sable pour épargner la posidonie. Le site est exposé aux vents de sud et la marée est négligeable. Au large du cap Béar, une zone de câbles de 1,5 mille de large interdit le mouillage et le chalut ; vérifiez ses limites sur la carte. L'anse est fréquentée en été.",
+   "L'eau est claire et les fonds se prêtent au masque et tuba. Le trajet en annexe jusqu'à la plage est court. À terre, ni douche ni service : un sentier raide grimpe au phare en 5 à 10 minutes."
+  ],
+  "histoire": [
+   [
+    "1836",
+    "Un premier phare, petite tour cylindrique à feu fixe, est édifié sur le cap Béar."
+   ],
+   [
+    "1905",
+    "Trop souvent pris dans la brume, il est remplacé par l'actuelle tour de pierre de 27 m, à environ 80 m au-dessus de la mer."
+   ],
+   [
+    "2012",
+    "Le phare du cap Béar est classé monument historique."
+   ]
+  ],
+  "sources": [
+   "https://www.sea-seek.com/fr/Cap-Bear",
+   "https://www.plages.tv/detail/anse-de-ste-catherine-port-vendres-66660",
+   "https://fr.wikipedia.org/wiki/Phare_du_cap_Béar",
+   "https://ofb.gouv.fr/le-parc-naturel-marin-du-golfe-du-lion"
+  ],
+  "_tours": 7,
+  "_cout_usd": 0.1761647,
+  "_faux": []
+ },
+ "verifie": true
+}

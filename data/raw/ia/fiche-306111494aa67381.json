@@ -1,0 +1,49 @@
+{
+ "empreinte": "650b60d9f0a7c83b663964f29524ff11718f6596",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Uvala Veliki Pokrivenik",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie centrale",
+   "Hvar"
+  ],
+  "repere": "43.150, 16.886",
+  "texte_publie": "Un mouillage de Hvar, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage à l’ancre (Type d’installation)",
+    "Ancre ; Quai (Type de mouillage)",
+    "sable (Nature du fond)",
+    "6 (Profondeur (m, ex. 3–8))",
+    "E ; SE ; S ; SO ; O ; NO (Secteurs abrités du vent)",
+    "N ; NE (Houle venant de)",
+    "Oui (Vent irrégulier (rafales, catabatiques, évitage))",
+    "Facile de jour (Approche)",
+    "Oui (Débarquement les pieds dans l’eau)",
+    "marchés et gastronomie (Activités)",
+    "Sur place (Restaurant)"
+   ]
+  },
+  "voisins": []
+ },
+ "reponse": {
+  "description": [
+   "Uvala Veliki Pokrivenik est un mouillage de Hvar, en Croatie. Cette grande baie de la côte nord de l'île s'ouvre à l'est de Jelsa, entre la pointe Tanki rat et le cap Zarače. Le rivage est peu bâti : des falaises, une plage de galets et une petite grotte.",
+   "L'approche est facile de jour. Passez au large de Tanki rat, que prolongent des hauts-fonds de moins de 3 m. On mouille par 6 m sur fond de sable, de préférence dans le sud-est de la baie. L'abri est bon de l'est au nord-ouest, en passant par le sud. La houle entre par nord et nord-est, et la bora rend la baie intenable. Les rafales font éviter le bateau. Les petites unités peuvent s'amarrer au quai de la rive est.",
+   "On débarque les pieds dans l'eau. La plage et la grotte se prêtent à la baignade et au snorkeling. Un restaurant est installé sur place, et Jelsa est à 25 km par la route."
+  ],
+  "histoire": [],
+  "sources": [
+   "https://www.sea-seek.com/en/Uvala-Pokrivenik-Hvar",
+   "https://total-croatia-news.com/destinations/destinations-hvar/blog-hvar/hvar-news/25-reasons-to-visit-jelsa-in-2016-15-pokrivenik/"
+  ],
+  "_tours": 2,
+  "_cout_usd": 0.035364599999999996,
+  "_faux": []
+ },
+ "verifie": true
+}

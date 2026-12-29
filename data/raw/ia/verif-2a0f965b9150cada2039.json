@@ -1,0 +1,141 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Uvala Polje",
+ "nom": "Uvala Polje",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Uvala Polje est une petite baie de l’Istrie, en Croatie, au sud de la péninsule. Elle s’ouvre au pied du cap Kamenjak, près de l’entrée de l’espace protégé, à environ 1,7 km au sud-sud-ouest du village de Premantura. Le paysage est très beau : côte basse, rochers plats, garrigue. L’eau est claire. Uvala Portić est à 0,7 M et la marina ACI de Pomer à 2,2 M.",
+   "On mouille sur ancre. Le fond porte des herbiers de posidonie, protégés dans l’espace de Kamenjak : il est interdit d’y jeter l’ancre, ni sur les algues. Il faut repérer une tache de sable avant de mouiller. Les vedettes et les jet-skis doivent rester à 300 m du rivage. Un môle en béton borde la baie.",
+   "La baie est fréquentée et animée en journée. À terre, une petite plage de galets et de rochers, et un bar de plage au milieu de la baie. On peut se baigner, faire de la randonnée et partir à la découverte de la nature du cap. Les visiteurs doivent quitter l’espace protégé avant 22 h."
+  ],
+  "histoire": [
+   [
+    "1996",
+    "Le cap Kamenjak, au sud de Premantura, devient un espace naturel protégé."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "Uvala Polje se situe à environ 1,7 km au sud-sud-ouest du village de Premantura.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Uvala Portić se trouve à 0,7 mille marin d'Uvala Polje.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La marina ACI de Pomer se trouve à 2,2 milles marins d'Uvala Polje.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "On mouille sur ancre à Uvala Polje.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le fond de la baie d'Uvala Polje porte des herbiers de posidonie, protégés dans l'espace protégé de Kamenjak.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il est interdit de jeter l'ancre sur les herbiers de posidonie ou sur les algues à Uvala Polje.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Polje, il faut repérer une tache de sable avant de mouiller.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Uvala Polje, les vedettes et les jet-skis doivent rester à 300 m du rivage.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Dans l'espace protégé de Kamenjak, les visiteurs doivent quitter les lieux avant 22 h.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En 1996, le cap Kamenjak, au sud de Premantura, devient un espace naturel protégé.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  },
+  {
+   "n": 3,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.medgulets.com/sailing-guides/croatia/istria/premantura"
+  },
+  {
+   "n": 4,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://my-sea.com/en/poi/croatia/istria-and-kvarner/premantura/anchorage/698809e3-8bd7-4dee-9ffe-c4329b3f7a6c"
+  },
+  {
+   "n": 6,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://kamenjak.hr/en/plan-a-visit/code-of-conduct-for-visitors"
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://kamenjak.hr/en/plan-a-visit/code-of-conduct-for-visitors"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://kamenjak.hr/en/plan-a-visit/code-of-conduct-for-visitors"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.istra-istria.hr/media/filer_public/78/5a/785a598a-d3dc-46a6-aadc-166f036ccba8/odredbeprovodjenjedonjikamenjak.pdf"
+  }
+ ],
+ "autres": 10,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « Le fond de la baie d'Uvala Polje porte des herbiers de posidonie, protégés dans l'espace protégé de Kamenjak. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Uvala Polje est une petite baie de l’Istrie, en Croatie, au sud de la péninsule. Elle s’ouvre au pied du cap Kamenjak, près de l’entrée de l’espace protégé, à environ 1,7 km au sud-sud-ouest du village de Premantura. Le paysage est très beau : côte basse, rochers plats, garrigue. L’eau est claire. Uvala Portić est à 0,7 M et la marina ACI de Pomer à 2,2 M.",
+   "On mouille sur ancre. Renseignez-vous sur place sur les règles de mouillage dans l’espace de Kamenjak. Il faut repérer une tache de sable avant de mouiller. Les vedettes et les jet-skis doivent rester à 300 m du rivage. Un môle en béton borde la baie.",
+   "La baie est fréquentée et animée en journée. À terre, une petite plage de galets et de rochers, et un bar de plage au milieu de la baie. On peut se baigner, faire de la randonnée et partir à la découverte de la nature du cap. Les visiteurs doivent quitter l’espace protégé avant 22 h."
+  ],
+  "histoire": [
+   [
+    "1996",
+    "Le cap Kamenjak, au sud de Premantura, devient un espace naturel protégé."
+   ]
+  ]
+ },
+ "refus": []
+}

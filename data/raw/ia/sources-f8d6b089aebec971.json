@@ -1,0 +1,16 @@
+{
+ "sites": [
+  {
+   "url": "https://www.ville-agde.fr/la-mairie/environnement/la-reserve-marine-du-roc-de-brescou",
+   "genre": "commune",
+   "justification": "Page de la ville d'Agde sur la réserve intégrale de 310 ha : pêche, plongée, mouillage et dragage interdits, zone non balisée, arrêtés de 2019 et 2020 cités."
+  },
+  {
+   "url": "https://www.ville-agde.fr/la-mairie/securite/reglementation-maritime-sur-le-littoral-agathois",
+   "genre": "reglementation",
+   "justification": "Page de la ville d'Agde sur la réglementation maritime locale : accès, baignade, plongée et navigation interdits autour du fort de Brescou (arrêtés 2018)."
+  }
+ ],
+ "_tours": 16,
+ "_cout_usd": 0.20823870000000003
+}

@@ -1,0 +1,64 @@
+{
+ "empreinte": "f44f48c1bec7785220e4bf3ac4b5c99568365716",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Brguljski zaljev",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie du Nord",
+   "Molat"
+  ],
+  "repere": "44.218, 14.836",
+  "texte_publie": "Un mouillage de Molat, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage sur bouée ou à l’ancre (Type d’installation)",
+    "Ancre ; Bouée (Type de mouillage)",
+    "80 points de mouillage approuvés à Brgulje (58 avant) (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Grand plan d’eau (Capacité)",
+    "sable (Nature du fond)",
+    "3–6 (Profondeur (m, ex. 3–8))",
+    "Restreint (zone, période) (Statut réglementaire)",
+    "Interdit devant le quai du ferry (Lucina)  ;  mouillage permis au-delà, par 3 m (Détail du statut (texte court))",
+    "Rouleur par certaines houles ou sillages (Houle et roulis)",
+    "Dangers balisés, attention (Approche)",
+    "Sirocco (vent du SE) : vagues dans la baie, mouillage inconfortable (Saison défavorable)",
+    "SE ; S (Houle venant de)",
+    "Souvent plein (Affluence)",
+    "Été : souvent complet (Période chargée)",
+    "Animé en journée (Calme)",
+    "Arrivée de l'hydroglisseur et du ferry : vagues  ;  animé l'été (Calme : précision)",
+    "Ponctuelles, selon le vent ou la saison (Nuisances)",
+    "Sur place (Restaurant)",
+    "Sur place (Supermarché ou épicerie)",
+    "Sur place (Plein d’eau au quai)",
+    "Sur place (Ferry)",
+    "Très beau (Paysage)"
+   ]
+  },
+  "voisins": [
+   "Široka uvala (3.8 M)",
+   "Zaljev Pantera (4.2 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Brguljski zaljev est une grande baie de l'île de Molat, en Dalmatie du Nord, au pied du petit village de Brgulje. L'îlot de Brgulje la ferme du côté du large. Le paysage est très beau. On y arrive de préférence par l'ouest : l'accès par l'est passe entre des îles et des hauts-fonds. Les dangers sont balisés mais il faut rester attentif.",
+   "On prend une des 80 bouées du champ concédé (58 avant son extension), installé entre le village et l'îlot, ou on mouille sur fond de sable par 3 à 6 m. Le mouillage est interdit devant le quai du ferry, à Lucina. Il est permis plus loin, par 3 m. Par sirocco, la mer se lève dans la baie et le mouillage devient inconfortable. Le ferry et l'hydroglisseur lèvent des vagues à chaque passage. En été, la baie est animée en journée et souvent complète.",
+   "À terre, le village a un restaurant et une petite épicerie. On fait le plein d'eau au quai, où accoste le ferry pour Zadar."
+  ],
+  "histoire": [],
+  "sources": [
+   "https://hr.wikipedia.org/wiki/Brgulje",
+   "https://www.ferrycroatia.com/en/brgulje-gets-more-anchor-points-vrgada-to-become-a-marina/",
+   "https://yachtdigest.com/en/anchorages-croatia/ancoraggio-croazia-brgulje"
+  ],
+  "_tours": 7,
+  "_cout_usd": 0.1230935,
+  "_faux": []
+ },
+ "verifie": true
+}

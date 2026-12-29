@@ -1,0 +1,124 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Uvala Šunj",
+ "nom": "Uvala Šunj",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Uvala Šunj est une large baie sur la côte sud-est de Lopud, une des îles Élaphites au nord-ouest de Dubrovnik. Elle s’ouvre sur le large et sur l’îlot de Sveti Andrija. Une longue plage de sable la ferme au fond, sous une colline couverte de maquis où se trouve l’église Notre-Dame de Šunj.",
+   "L’approche est facile de jour. On mouille sur fond de sable par 3 à 12 m. Le plan d’eau est grand et quelques bateaux s’y retrouvent. Le roulis reste léger. Il est interdit de mouiller dans la partie de la baie qui borde la plage, derrière la barrière. Aucun frais de mouillage n’est connu et il n’y a pas de gazole.",
+   "On débarque en annexe directement sur le sable, dans une eau très claire. La baie est calme et isolée, mais beaucoup plus fréquentée en journée les beaux jours d’été. La plage propose des transats en location, un restaurant, un bar et des glaces. Le village de Lopud et son ferry se trouvent de l’autre côté de l’île, accessibles à pied sur une île sans voitures."
+  ],
+  "histoire": []
+ },
+ "faits": [
+  {
+   "affirmation": "L'approche de la baie Uvala Šunj est facile de jour.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Dans la baie Uvala Šunj, on mouille sur fond de sable par 3 à 12 m de profondeur.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le plan d'eau de la baie Uvala Šunj est grand et quelques bateaux s'y retrouvent ; le roulis y reste léger.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il est interdit de mouiller dans la partie de la baie Uvala Šunj qui borde la plage, derrière la barrière.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Aucun frais de mouillage n'est connu dans la baie Uvala Šunj.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il n'y a pas de gazole (carburant) à la baie Uvala Šunj.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "On débarque en annexe directement sur le sable à la plage de la baie Uvala Šunj, dans une eau très claire.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie Uvala Šunj est calme et isolée, mais beaucoup plus fréquentée en journée les beaux jours d'été.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le village de Lopud et son ferry se trouvent de l'autre côté de l'île de Lopud, accessibles à pied depuis la baie Uvala Šunj sur une île sans voitures.",
+   "type": "securite"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "introuvable",
+   "correction": "Aucune source ne dit que l'approche est facile. Les guides signalent des roches devant la pointe sud, Hrid Skupjeli et l'îlot Veli Skupio à l'ESE, avec des hauts-fonds à l'est, ainsi que des roches le long de la rive nord.",
+   "url": ""
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "Mouillage entre 3 et 12 m sur fond de sable, en partie couvert d'herbiers. Il faut éviter le fond de la baie, où il y a très peu d'eau à cause des bancs de sable.",
+   "url": "https://sea-seek.com/en/Uvala-Sunj-Lopud"
+  },
+  {
+   "n": 2,
+   "statut": "introuvable",
+   "correction": "Aucune source sur le roulis. La baie est ouverte au SE, et il faut la quitter quand le vent tourne au sud (jugo).",
+   "url": ""
+  },
+  {
+   "n": 3,
+   "statut": "confirme",
+   "correction": "En été, la zone de baignade devant la plage est balisée et séparée, et on ne doit pas y mouiller. Ce n'est pas une source officielle : à vérifier auprès de la capitainerie de Dubrovnik.",
+   "url": "https://my-sea.com/en/poi/croatia/south-dalmatia/lopud/sunj/b6e0a03d-4b47-4fbc-8737-cc31a5f043a6"
+  },
+  {
+   "n": 4,
+   "statut": "introuvable",
+   "correction": "Aucune source officielle sur les frais. Un guide non officiel parle de bouées saisonnières payantes, posées par les restaurants (environ 15 à 25 € la nuit), et de mouillage sur ancre gratuit.",
+   "url": ""
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "Pas de carburant sur place. La station la plus proche est à Orsan (Dubrovnik), à environ 6 M.",
+   "url": "https://enavtika.si/en/sidrisce-sunj-lopud"
+  },
+  {
+   "n": 6,
+   "statut": "introuvable",
+   "correction": "La plage de sable et l'eau très peu profonde qui descend en pente douce sont confirmées. En revanche, aucune source fiable ne parle de la clarté de l'eau ni du débarquement en annexe.",
+   "url": ""
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "La baie est très fréquentée en été, surtout en juillet et août et en journée, avec les excursionnistes venus de Dubrovnik. Elle est plus calme le matin et en fin d'après-midi.",
+   "url": "https://www.absolute-croatia.com/elaphiti-islands/lopud/parks-beaches/sunj-beach"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "Šunj est de l'autre côté de l'île par rapport au port et au village de Lopud, à environ 1,6 à 2 km, soit 20 à 30 minutes à pied. L'île est sans voitures.",
+   "url": "https://www.absolute-croatia.com/elaphiti-islands/lopud/parks-beaches/sunj-beach"
+  }
+ ],
+ "autres": 4,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « L'approche de la baie Uvala Šunj est facile de jour. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Le plan d'eau de la baie Uvala Šunj est grand et quelques bateaux s'y retrouvent ; le roulis y reste léger. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Aucun frais de mouillage n'est connu dans la baie Uvala Šunj. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « On débarque en annexe directement sur le sable à la plage de la baie Uvala Šunj, dans une eau très claire. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Uvala Šunj est une large baie sur la côte sud-est de Lopud, une des îles Élaphites au nord-ouest de Dubrovnik. Elle s’ouvre sur le large et sur l’îlot de Sveti Andrija. Une longue plage de sable la ferme au fond, sous une colline couverte de maquis où se trouve l’église Notre-Dame de Šunj.",
+   "On mouille sur fond de sable par 3 à 12 m. Il est interdit de mouiller dans la partie de la baie qui borde la plage, derrière la barrière. Il n’y a pas de gazole.",
+   "La baie est calme et isolée, mais beaucoup plus fréquentée en journée les beaux jours d’été. La plage propose des transats en location, un restaurant, un bar et des glaces. Le village de Lopud et son ferry se trouvent de l’autre côté de l’île, accessibles à pied sur une île sans voitures."
+  ],
+  "histoire": []
+ },
+ "refus": []
+}

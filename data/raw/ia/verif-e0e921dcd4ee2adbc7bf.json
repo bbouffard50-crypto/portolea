@@ -1,0 +1,204 @@
+{
+ "cible": "fiche:mediterranee-guides/occitanie/Les Tables",
+ "nom": "Les Tables",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Les Tables est un mouillage d’Occitanie, en France, au pied du cap d’Agde, à 0.6 M du port du Cap d’Agde et à 0.7 M du roc de Brescou. Il est situé dans l’aire marine protégée de la côte agathoise, une côte volcanique bordée de roches noires et d’herbiers.",
+   "On s’y amarre seulement sur bouée, l’ancre est interdite. Plus de 40 bouées sont réparties entre Brescou et Les Tables réunis. Elles sont gratuites et classées par taille, jusqu’à 17 m. Aux Tables, il y a de la place pour une dizaine de bateaux. Le fond mêle sable, herbier et roche. La zone est ouverte du 15 avril au 15 octobre, de jour seulement, et la vitesse est limitée à 5 nœuds. Les vents de sud-ouest rendent le secteur dangereux.",
+   "C’est un arrêt de jour pour se baigner ou plonger sur les fonds rocheux. Le trajet en annexe jusqu’au port est moyen."
+  ],
+  "histoire": [
+   [
+    "fin du XVIe siècle",
+    "Un fort est bâti sur l’îlot volcanique de Brescou, au large du cap d’Agde. Il servira plus tard de prison d’État."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "Le mouillage des Tables est situé à 0,6 mille marin du port du Cap d'Agde.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le mouillage des Tables est situé à 0,7 mille marin du roc de Brescou.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le mouillage des Tables se trouve dans l'aire marine protégée de la côte agathoise.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Aux Tables, on s'amarre uniquement sur bouée : le mouillage à l'ancre y est interdit.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Plus de 40 bouées sont réparties entre Brescou et les Tables, considérés ensemble.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les bouées de mouillage entre Brescou et les Tables sont gratuites.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les bouées de mouillage entre Brescou et les Tables sont classées par taille, jusqu'à 17 m.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le mouillage des Tables offre de la place pour une dizaine de bateaux.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le fond du mouillage des Tables mêle sable, herbier et roche.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La zone des Tables est ouverte du 15 avril au 15 octobre.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La zone des Tables n'est ouverte que de jour.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Dans la zone des Tables, la vitesse est limitée à 5 nœuds.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Aux Tables, les vents de sud-ouest rendent le secteur dangereux.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le trajet en annexe depuis les Tables jusqu'au port est qualifié de moyen.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À la fin du XVIe siècle, un fort est bâti sur l'îlot volcanique de Brescou, au large du cap d'Agde.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "Le fort de Brescou servira plus tard de prison d'État.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://app.amp-agde.fr/sujet/zones-de-mouillages"
+  },
+  {
+   "n": 3,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://app.amp-agde.fr/sujet/zones-de-mouillages"
+  },
+  {
+   "n": 4,
+   "statut": "contredit",
+   "correction": "Le site officiel de l'AMP compte 39 mouillages écologiques au total : 33 à Brescou, dont 2 réservés aux clubs de plongée, et 6 aux Tables.",
+   "url": "https://app.amp-agde.fr/sujet/zones-de-mouillages"
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://echo-des-tribunes.com/herault-tribune/articles/cap-dagde-creation-dune-zone-de-mouillage-et-dequipements-legers-zmel"
+  },
+  {
+   "n": 6,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://app.amp-agde.fr/sujet/zones-de-mouillages"
+  },
+  {
+   "n": 7,
+   "statut": "contredit",
+   "correction": "Le secteur des Tables ne compte que 6 bouées de mouillage écologique, et l'amarrage à couple y est interdit : 6 bateaux au plus.",
+   "url": "https://app.amp-agde.fr/sujet/zones-de-mouillages"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://yachtdigest.com/en/anchorages-gulf-of-the-lion/cap-dagde-brescou-les-tables"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://app.amp-agde.fr/sujet/zones-de-mouillages"
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://app.amp-agde.fr/sujet/zones-de-mouillages"
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://app.amp-agde.fr/sujet/zones-de-mouillages"
+  },
+  {
+   "n": 12,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 13,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 14,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.techno-science.net/fr/definitions/fort-de-brescou"
+  },
+  {
+   "n": 15,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://pop.culture.gouv.fr/notice/merimee/IA06001389"
+  }
+ ],
+ "autres": 3,
+ "consignes": [
+  "FAUX : « Plus de 40 bouées sont réparties entre Brescou et les Tables, considérés ensemble. » → fait juste : Le site officiel de l'AMP compte 39 mouillages écologiques au total : 33 à Brescou, dont 2 réservés aux clubs de plongée, et 6 aux Tables.",
+  "FAUX : « Le mouillage des Tables offre de la place pour une dizaine de bateaux. » → fait juste : Le secteur des Tables ne compte que 6 bouées de mouillage écologique, et l'amarrage à couple y est interdit : 6 bateaux au plus.",
+  "SÉCURITÉ INTROUVABLE : « Aux Tables, les vents de sud-ouest rendent le secteur dangereux. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Le trajet en annexe depuis les Tables jusqu'au port est qualifié de moyen. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Les Tables est un mouillage d’Occitanie, en France, au pied du cap d’Agde, à 0.6 M du port du Cap d’Agde et à 0.7 M du roc de Brescou. Il est situé dans l’aire marine protégée de la côte agathoise, une côte volcanique bordée de roches noires et d’herbiers.",
+   "On s’y amarre seulement sur bouée, l’ancre est interdite. Brescou et Les Tables comptent 39 bouées au total : 33 à Brescou, dont 2 réservées aux clubs de plongée, et 6 aux Tables. Elles sont gratuites et classées par taille, jusqu’à 17 m. Aux Tables, l’amarrage à couple est interdit : 6 bateaux au plus. Le fond mêle sable, herbier et roche. La zone est ouverte du 15 avril au 15 octobre, de jour seulement, et la vitesse est limitée à 5 nœuds.",
+   "C’est un arrêt de jour pour se baigner ou plonger sur les fonds rocheux."
+  ],
+  "histoire": [
+   [
+    "fin du XVIe siècle",
+    "Un fort est bâti sur l’îlot volcanique de Brescou, au large du cap d’Agde. Il servira plus tard de prison d’État."
+   ]
+  ]
+ },
+ "refus": []
+}

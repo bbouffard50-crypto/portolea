@@ -1,0 +1,132 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Uvala Dubovica",
+ "nom": "Uvala Dubovica",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Uvala Dubovica est une petite baie de la côte sud de Hvar, en Croatie, à environ 8 km à l’est de la ville de Hvar et à 3.6 M d’Uvala Pokonji dol. Une longue plage de petits galets borde le fond de la baie, dominé par quelques maisons de pierre et des pentes boisées. Le paysage est très beau.",
+   "On y mouille à l’ancre devant la plage, dans une eau claire. Le plan d’eau est calme par beau temps, mais la baie s’ouvre au sud : par vent de ce secteur, mieux vaut chercher un autre abri. L’été, l’endroit est très fréquenté, par les bateaux comme par les visiteurs venus des villes voisines.",
+   "Les fonds rocheux autour de la baie se prêtent au masque et tuba. À terre, un restaurant et un bar sont installés sur la plage, mais on ne trouve aucune épicerie. Un sentier raide monte à la route Hvar–Stari Grad, et un ancien chemin rejoint le village viticole de Sveta Nedjelja."
+  ],
+  "histoire": []
+ },
+ "faits": [
+  {
+   "affirmation": "Uvala Dubovica se situe à environ 8 km à l'est de la ville de Hvar.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Uvala Dubovica se trouve à environ 3,6 M d'Uvala Pokonji dol.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "On mouille à l'ancre devant la plage d'Uvala Dubovica, dans une eau claire.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le plan d'eau de la baie d'Uvala Dubovica est calme par beau temps.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie d'Uvala Dubovica s'ouvre au sud : par vent de sud, il vaut mieux chercher un autre abri.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Un restaurant et un bar sont installés sur la plage d'Uvala Dubovica.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "On ne trouve aucune épicerie à Uvala Dubovica.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Un sentier raide monte depuis la baie d'Uvala Dubovica jusqu'à la route Hvar–Stari Grad.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Un ancien chemin relie la baie d'Uvala Dubovica au village viticole de Sveta Nedjelja.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'été, la baie d'Uvala Dubovica est très fréquentée, par les bateaux comme par les visiteurs venus des villes voisines.",
+   "type": "evenement"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://visithvar.hr/see-and-do/dubovica-3/"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "repère"
+  },
+  {
+   "n": 2,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.yachtcharterfleet.com/hvar/see-and-do/beach/dubovica-beach.htm"
+  },
+  {
+   "n": 3,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 4,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://total-croatia-news.com/destinations/destinations-hvar/blog-hvar/hvar-beach-of-the-week-3-dubovica/"
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://visithvar.hr/see-and-do/dubovica-3/"
+  },
+  {
+   "n": 6,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://total-croatia-news.com/destinations/destinations-hvar/blog-hvar/hvar-beach-of-the-week-3-dubovica/"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://total-croatia-news.com/destinations/destinations-hvar/blog-hvar/hvar-beach-of-the-week-3-dubovica/"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://total-croatia-news.com/destinations/destinations-hvar/blog-hvar/hvar-beach-of-the-week-3-dubovica/"
+  }
+ ],
+ "autres": 4,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « Le plan d'eau de la baie d'Uvala Dubovica est calme par beau temps. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « On ne trouve aucune épicerie à Uvala Dubovica. » → retirer, ou dire sans chiffre ni promesse"
+ ],
+ "corrige": {
+  "description": [
+   "Uvala Dubovica est une petite baie de la côte sud de Hvar, en Croatie, à environ 8 km à l’est de la ville de Hvar et à 3.6 M d’Uvala Pokonji dol. Une longue plage de petits galets borde le fond de la baie, dominé par quelques maisons de pierre et des pentes boisées. Le paysage est très beau.",
+   "On y mouille à l’ancre devant la plage, dans une eau claire. La baie s’ouvre au sud : par vent de ce secteur, mieux vaut chercher un autre abri. L’été, l’endroit est très fréquenté, par les bateaux comme par les visiteurs venus des villes voisines.",
+   "Les fonds rocheux autour de la baie se prêtent au masque et tuba. À terre, un restaurant et un bar sont installés sur la plage. Un sentier raide monte à la route Hvar–Stari Grad, et un ancien chemin rejoint le village viticole de Sveta Nedjelja."
+  ],
+  "histoire": []
+ },
+ "refus": []
+}

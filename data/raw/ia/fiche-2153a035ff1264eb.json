@@ -1,0 +1,58 @@
+{
+ "empreinte": "c0fd528115b6290147c353a4da0e9e53ad3f0471",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Pointe de l'Espiguette",
+  "genre": "mouillage",
+  "pays": "France",
+  "zones": [
+   "Occitanie"
+  ],
+  "repere": "43.504, 4.111",
+  "texte_publie": "Un mouillage d’Occitanie, France.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "sable (Nature du fond)",
+    "5 (Profondeur (m, ex. 3–8))",
+    "Restreint (zone, période) (Statut réglementaire)",
+    "Bande littorale des 300 m encadrée (arrêté 144/2022)  ;  amarrage interdit sur bouées de balisage (Détail du statut (texte court))",
+    "Dangers balisés, attention (Approche)",
+    "Correcte (Qualité de l’eau)",
+    "Grau-du-Roi (passe, 2,5 milles au 22°)  ;  Port Camargue à 1,2 mille au 17° (Port d’entrée le plus proche)"
+   ]
+  },
+  "voisins": [
+   "Halte Nautique du Grau du Roi (2.4 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "La pointe de l'Espiguette est un mouillage d'Occitanie, en France. Elle ferme à l'est le golfe d'Aigues-Mortes, sur la commune du Grau-du-Roi. Sa longue flèche de sable bordée de dunes sauvages fait partie du Grand Site de la Camargue gardoise. Port Camargue se trouve à 1,2 mille au nord-nord-est, la passe du Grau-du-Roi à 2,5 milles dans la même direction, et la Halte Nautique du Grau du Roi à 2,4 milles.",
+   "On mouille par 5 m environ, sur un fond de sable. Les dangers de l'approche sont balisés, mais il faut rester attentif. L'arrêté 144/2022 encadre la bande littorale des 300 m. Il est interdit de s'amarrer aux bouées de balisage.",
+   "L'eau est de qualité correcte. À terre, la plage s'étend sur des kilomètres, sans aucun aménagement. Le phare carré, haut de 27 m, se dresse aujourd'hui loin du rivage, au milieu des dunes."
+  ],
+  "histoire": [
+   [
+    "1869",
+    "Le phare de l'Espiguette, une tour carrée de 27 m, est construit à 150 m du rivage. Le sable accumulé depuis l'a éloigné d'environ 700 m de la mer."
+   ],
+   [
+    "9 octobre 2012",
+    "Le phare de l'Espiguette est classé monument historique."
+   ]
+  ],
+  "sources": [
+   "https://fr.wikipedia.org/wiki/Phare_de_l%27Espiguette",
+   "https://ville-legrauduroi.fr/app/uploads/sites/10/2023/06/2022-Arrete-Prefectoral-PREMAR.pdf",
+   "https://www.tourismegard.com/fr/fiche/patrimoine-naturel/la-plage-de-l-espiguette-site-classe-le-grau-du-roi_TFO6143330/",
+   "https://www.objectifgard.com/patrimoine/fait-du-soir-une-presence-humaine-au-coeur-dune-nature-sauvage-144354.php"
+  ],
+  "remarque": "J'ai corrigé la page refusée : j'ai remplacé les caps en degrés (17° et 22°) par la direction « nord-nord-est », et « 2.4 M » par « 2,4 milles ». J'ai aussi retiré deux points que je n'avais pas pu vérifier : l'abri par vent d'est à l'ouest de la flèche, et les zones de mouillage délimitées par l'arrêté 144/2022. La phrase reprise du texte publié est conservée dans le premier paragraphe. Deux remarques : ce lieu se trouve en Méditerranée (Gard), pas aux Antilles. Et je n'ai pas lu en entier les deux dernières sources (office de tourisme du Gard, Objectif Gard), seulement des extraits de recherche.",
+  "_tours": 2,
+  "_cout_usd": 0.0540846,
+  "_faux": []
+ },
+ "verifie": true
+}

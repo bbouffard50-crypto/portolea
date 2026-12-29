@@ -1,0 +1,21 @@
+{
+ "sites": [
+  {
+   "url": "https://www.tourisme-leucate.com/decouvrir/la-nature/les-plages-de-la-franqui/",
+   "genre": "tourisme",
+   "justification": "Office de tourisme de Leucate : baignade surveillée à La Franqui, et aux Coussoules un découpage en zones baignade, tampon, chars à voile et navigation."
+  },
+  {
+   "url": "https://www.tourisme-leucate.com/decouvrir/leucate-en-mediterranee/leucate-5-entites/la-franqui/",
+   "genre": "tourisme",
+   "justification": "Page de l'office sur le village : eau claire et peu profonde, falaise du cap des Trois Frères, Grazel relié à l'étang, spot de kite et de planche."
+  },
+  {
+   "url": "https://www.tourisme-occitanie.com/leucate-la-franqui/leucate",
+   "genre": "tourisme",
+   "justification": "Comité régional du tourisme : La Franqui, station très ventée (environ 300 jours de vent par an), plage des Coussoules, Mondial du Vent fin avril."
+  }
+ ],
+ "_tours": 16,
+ "_cout_usd": 0.387535
+}

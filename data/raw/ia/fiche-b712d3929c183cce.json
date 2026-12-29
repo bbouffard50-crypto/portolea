@@ -1,0 +1,61 @@
+{
+ "empreinte": "c5be149229b2459be6b3cf0b0c407956f360ba75",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Uvala Sakarun",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie du Nord",
+   "Dugi Otok"
+  ],
+  "repere": "44.132, 14.874",
+  "texte_publie": "Un mouillage de Dugi Otok, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage sur bouée ou à l’ancre (Type d’installation)",
+    "Ancre ; Bouée (Type de mouillage)",
+    "30 bouées annoncées, concession payante (avis 2019 : une dizaine) (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "sable ; herbier (Nature du fond)",
+    "3–10 (Profondeur (m, ex. 3–8))",
+    "Reste à flot (Assèche à basse mer)",
+    "Zadar, environ 21 milles nautiques (Port d’entrée le plus proche)",
+    "Sur place (Bar ou snack)",
+    "Absent (Gazole)",
+    "Absent (Essence)",
+    "Concession : paiement par bouée, env. 5 €/m la nuit selon avis récents (Détail du prix)",
+    "Plage remarquable (Plage)",
+    "Très beau (Paysage)",
+    "Calme (Calme)",
+    "Fréquenté (Affluence)",
+    "Pleine saison, surtout en journée (Période chargée)",
+    "Calme la nuit hors pleine saison  ;  animé en journée en été (Calme : précision)",
+    "Cristalline (Qualité de l’eau)",
+    "Rouleur par certaines houles ou sillages (Houle et roulis)",
+    "Oui (Débarquement les pieds dans l’eau)",
+    "NO (Houle venant de)",
+    "Oui (Vent irrégulier (rafales, catabatiques, évitage))"
+   ]
+  },
+  "voisins": [
+   "Zaljev Pantera (1.6 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Uvala Sakarun est une baie ouverte au nord-ouest, sur la côte nord-ouest de Dugi Otok, entre Veli Rat, Soline et Božava. Sa plage de sable blanc d'environ 800 m est bordée de pins. L'eau claire et le fond de sable qui descend en pente douce donnent une couleur turquoise. Le port d'entrée le plus proche est Zadar, à environ 21 milles.",
+   "On prend une bouée ou on mouille sur fond de sable et d'herbier, par 3 à 10 m. On annonce 30 bouées, mais une dizaine seulement étaient en place en 2019. La concession est payante, environ 5 € par mètre et par nuit. La baie roule par houle de nord-ouest et avec le sillage des bateaux d'excursion. Le vent peut tomber en rafales et faire éviter les bateaux.",
+   "En été, le lieu est très fréquenté en journée. Il redevient calme la nuit hors de la pleine saison. On débarque à pied sur la plage, où deux buvettes servent boissons et petite restauration. Il n'y a ni gazole ni essence."
+  ],
+  "histoire": [],
+  "sources": [
+   "https://dugiotok.hr/en/attractions-sakarun"
+  ],
+  "_tours": 2,
+  "_cout_usd": 0.0539338,
+  "_faux": []
+ },
+ "verifie": true
+}

@@ -1,0 +1,16 @@
+{
+ "sites": [
+  {
+   "url": "https://www.medulinriviera.info/beaches/kamenjak/",
+   "genre": "tourisme",
+   "justification": "Office de tourisme de Medulin : la page des plages de Kamenjak a une section Portić (photos, services sur place, paysage protégé). Rien sur le mouillage."
+  },
+  {
+   "url": "https://kamenjak.hr/hr/planiraj-posjet/rekreacija",
+   "genre": "parc",
+   "justification": "Gestionnaire de l'aire protégée de Kamenjak : la page loisirs cite la crique de Mali Portić parmi les bars de plage du cap."
+  }
+ ],
+ "_tours": 16,
+ "_cout_usd": 0.32898630000000006
+}

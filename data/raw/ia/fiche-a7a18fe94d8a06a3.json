@@ -1,0 +1,53 @@
+{
+ "empreinte": "d48691d5fd8ab7311f2ddb7c7d21177fd7ffc913",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Anse de La Franqui",
+  "genre": "mouillage",
+  "pays": "France",
+  "zones": [
+   "Occitanie"
+  ],
+  "repere": "42.930, 3.045",
+  "texte_publie": "Un mouillage d’Occitanie, France.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "sable (Nature du fond)",
+    "Belle plage (Plage)",
+    "Claire (Qualité de l’eau)",
+    "glisse ; randonnée ; culture et patrimoine (Activités)",
+    "Sur place (Restaurant)",
+    "Sur place (Bar ou snack)",
+    "Tramontane (NO) parfois coup de vent  ;  vent de mer SE en été, avec vagues (Saison défavorable)"
+   ]
+  },
+  "voisins": []
+ },
+ "reponse": {
+  "description": [
+   "L'anse de La Franqui s'ouvre au pied de la falaise du cap Leucate, sur la commune de Leucate, dans l'Aude. Au nord, la plage des Coussoules étire son sable sur des kilomètres. Le village, première station balnéaire de l'Aude, garde ses pins centenaires et son front de mer piéton.",
+   "On mouille sur fond de sable, dans une eau claire, devant une belle plage. La tramontane de nord-ouest y souffle fort et tourne parfois au coup de vent. L'été, le vent de mer de sud-est lève des vagues et rend l'anse inconfortable : il faut surveiller la météo.",
+   "À terre, le front de mer offre bars, snacks et restaurants. Le site est réputé pour le kitesurf, la planche à voile et le wingfoil. Des escaliers montent au plateau, d'où des sentiers rejoignent le phare et Leucate. On peut voir la redoute de la Franqui, la villa natale d'Henry de Monfreid et le cap des Trois Frères."
+  ],
+  "histoire": [
+   [
+    "XVIIIe siècle",
+    "La redoute de la Franqui, un fort de guet construit sur la falaise, surveille la côte ; elle est inscrite aux monuments historiques en 1967."
+   ],
+   [
+    "14 novembre 1879",
+    "L'écrivain et navigateur Henry de Monfreid naît à La Franqui, où il passe son enfance."
+   ]
+  ],
+  "sources": [
+   "https://pop.culture.gouv.fr/notice/merimee/PA00102741",
+   "https://en.tourisme-leucate.com/discover/leucate-in-the-mediterranean/the-villages/la-franqui"
+  ],
+  "_tours": 5,
+  "_cout_usd": 0.10572650000000001,
+  "_faux": []
+ },
+ "verifie": true
+}

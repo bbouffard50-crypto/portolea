@@ -1,0 +1,75 @@
+{
+ "empreinte": "a416326dfc7efb635725f9b03170f735997b8046",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Uvala Zaklopatica",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie du Sud",
+   "Lastovo"
+  ],
+  "repere": "42.774, 16.876",
+  "texte_publie": "Un mouillage de Lastovo, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage sur bouée (Type d’installation)",
+    "Bouée ; Quai (Type de mouillage)",
+    "15 bouées de mouillage (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Une dizaine de bateaux (Capacité)",
+    "sable ; roche (Nature du fond)",
+    "2–15 (Profondeur (m, ex. 3–8))",
+    "15 (Longueur maximale (m))",
+    "À toute marée (Accès selon la marée)",
+    "Entrée est, chenal de 7 m  ;  le chenal ouest est peu profond (Accès selon la marée : hauteur du seuil, horaires, précision)",
+    "N ; E ; SE ; S ; SO ; O ; NO (Secteurs abrités du vent)",
+    "Oui (Vent irrégulier (rafales, catabatiques, évitage))",
+    "Bora de NE, forte (Saison défavorable)",
+    "Bouées obligatoires (Statut réglementaire)",
+    "Ancre personnelle interdite  ;  bouée payante  ;  droit d'entrée au parc (Détail du statut (texte court))",
+    "17 (Prix par nuit (nombre ; 0 = gratuit))",
+    "€ (Devise)",
+    "0–7 m  ;  7–11 m ≈ 27 €  ;  11–18 m ≈ 33 € (tarifs 2022, HRK convertis) (Détail du prix)",
+    "plongée ; nature ; marchés et gastronomie (Activités)",
+    "Haute saison : terrasse des restaurants vite pleine, réserver (Période chargée)",
+    "Plan d’eau calme (Houle et roulis)",
+    "Dangers balisés, attention (Approche)",
+    "Calme (Calme)",
+    "Fréquenté (Affluence)",
+    "Claire (Qualité de l’eau)",
+    "Pas de plage (Plage)",
+    "Intéressants (Fonds marins)",
+    "Très beau (Paysage)",
+    "Sur place (Restaurant)",
+    "À proximité (1 à 3 km) (Supermarché ou épicerie)",
+    "Absent (Essence)",
+    "Absent (Gazole)"
+   ]
+  },
+  "voisins": [
+   "Skrivena Luka (2.5 M)",
+   "Luka Velji Lago (2.7 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Uvala Zaklopatica est un mouillage de Lastovo, en Croatie, sur la côte nord de l'île, à environ 2 km au nord-ouest du bourg de Lastovo. Un petit village borde la baie, que protège l'îlot de Zaklopatica.",
+   "On entre par l'est, dans un chenal de 7 m ; le passage ouest est peu profond. Les dangers sont balisés, mais restez attentif. 15 bouées payantes reçoivent une dizaine de bateaux de 15 m au plus, sur 2 à 15 m de fond de sable et de roche ; mouiller sur son ancre est interdit. On peut aussi se mettre au quai. Le plan d'eau est calme, mais une forte bora de NE envoie des rafales. Comptez 17 € la nuit jusqu'à 7 m, environ 27 € de 7 à 11 m et 33 € de 11 à 18 m, plus le droit d'entrée au parc.",
+   "À terre, les restaurants ont des terrasses vite pleines en été : réservez. L'épicerie est à 1 à 3 km. Il n'y a ni carburant ni plage. L'eau est claire et les fonds se prêtent à la plongée."
+  ],
+  "histoire": [],
+  "sources": [
+   "https://tz-lastovo.hr/en/vodic-po-lastovu/naselja/zaklopatica-bay/",
+   "https://hr.wikipedia.org/wiki/Zaklopatica_(Lastovo)",
+   "https://hr.wikipedia.org/wiki/Zaklopatica",
+   "https://lastovo.org/en/za-nauticare"
+  ],
+  "remarque": "J'ai raccourci la description à environ 850 caractères. J'ai retiré trois éléments : le nombre d'habitants, la vue sur Korčula et la mention de la cuisine dalmate. Je n'ai consulté aucun site officiel du parc naturel. La description ne nomme donc pas le parc et ne donne pas son statut légal. Elle reprend seulement les règles fournies : bouées obligatoires, ancre interdite et droit d'entrée. Les tarifs datent de 2022 et ont été convertis depuis les kunas. La partie histoire est vide, car je n'ai trouvé aucun fait historique établi.",
+  "_tours": 2,
+  "_cout_usd": 0.0734698,
+  "_faux": []
+ },
+ "verifie": true
+}

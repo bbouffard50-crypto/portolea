@@ -1,0 +1,225 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Skrivena Luka",
+ "nom": "Skrivena Luka",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Skrivena Luka, que les habitants appellent Portorus, est une grande baie de la côte sud de Lastovo, dans le parc naturel de l’archipel de Lastovo. Son entrée étroite ne se voit pas du large. Le phare de Struga, sur la falaise du cap, la signale.",
+   "L’approche est facile de jour, à toute marée. On mouille par 4 à 12 m sur un fond de sable vaseux avec des herbiers. On peut aussi prendre l’une des bouées (15 à 30) devant le restaurant Porto Rosso, qui a aussi un quai. Le vent tourne et arrive en rafales. La houle peut entrer de NO et de SO, et un vent de NO lève des vagues à l’entrée. La bora souffle fort en hiver. En juillet et août, la baie se remplit vite : mieux vaut réserver. Les gardes du parc passent à bord vendre le ticket d’entrée.",
+   "À terre, on trouve le restaurant, de l’eau au quai, des douches et une laverie, mais pas d’épicerie. Un taxi ou un bus mène au village de Lastovo. Sous l’eau, on peut voir des gorgones."
+  ],
+  "histoire": [
+   [
+    "1839",
+    "Construction du phare de Struga, sur la falaise qui garde l’entrée de la baie."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "L'entrée étroite de Skrivena Luka ne se voit pas du large.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le phare de Struga, sur la falaise du cap, signale l'entrée de Skrivena Luka.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'approche de Skrivena Luka est facile de jour, à toute marée.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "On mouille à Skrivena Luka par 4 à 12 m de fond, sur un fond de sable vaseux avec des herbiers.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Skrivena Luka, on peut prendre l'une des bouées numérotées 15 à 30, devant le restaurant Porto Rosso.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le restaurant Porto Rosso, à Skrivena Luka, dispose d'un quai.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Skrivena Luka, le vent tourne et arrive en rafales.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Skrivena Luka, la houle peut entrer de nord-ouest et de sud-ouest.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À l'entrée de Skrivena Luka, un vent de nord-ouest lève des vagues.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La bora souffle fort en hiver à Skrivena Luka.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "En juillet et août, la baie de Skrivena Luka se remplit vite : il vaut mieux réserver.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Les gardes du parc passent à bord des bateaux à Skrivena Luka pour vendre le ticket d'entrée.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À terre à Skrivena Luka, il y a un restaurant.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Skrivena Luka, il y a de l'eau au quai.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À terre à Skrivena Luka, il y a des douches et une laverie.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il n'y a pas d'épicerie à Skrivena Luka.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Un taxi ou un bus mène de Skrivena Luka au village de Lastovo.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le phare de Struga a été construit en 1839, sur la falaise qui garde l'entrée de la baie de Skrivena Luka.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://tz-lastovo.hr/en/vodic-po-lastovu/naselja/skrivena-luka-bay/"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.parkovihrvatske.hr/en/park-prirode-lastovsko-otocje-v2"
+  },
+  {
+   "n": 2,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 3,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-seek.com/en/Uvala-Skrivena-Luka-Lastovo"
+  },
+  {
+   "n": 4,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.marinatips.com/catalog/porto-rosso-skrivena-luka-opcina-lastovo-lastovo-croatia"
+  },
+  {
+   "n": 6,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 7,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 8,
+   "statut": "contredit",
+   "correction": "Ce sont les vents de sud-ouest qui lèvent une forte mer à l'entrée de Skrivena Luka.",
+   "url": "https://my-sea.com/en/poi/croatia/south-dalmatia/lastovo/skrivena-luka/f6681f69-9fae-4599-8a65-efa981770f65"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://my-sea.com/en/poi/croatia/south-dalmatia/lastovo/skrivena-luka/f6681f69-9fae-4599-8a65-efa981770f65"
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.medgulets.com/croatia/dubrovnik/skrivena-luka"
+  },
+  {
+   "n": 11,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.yachtscroatia.com/croatia/itineraries-and-guides/lastovo"
+  },
+  {
+   "n": 12,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.yachtscroatia.com/croatia/itineraries-and-guides/lastovo"
+  },
+  {
+   "n": 13,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.marinatips.com/catalog/porto-rosso-skrivena-luka-opcina-lastovo-lastovo-croatia"
+  },
+  {
+   "n": 14,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.marinatips.com/catalog/porto-rosso-skrivena-luka-opcina-lastovo-lastovo-croatia"
+  },
+  {
+   "n": 15,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.medgulets.com/croatia/dubrovnik/skrivena-luka"
+  },
+  {
+   "n": 16,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.medgulets.com/croatia/dubrovnik/skrivena-luka"
+  },
+  {
+   "n": 17,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://tz-lastovo.hr/en/vodic-po-lastovu/naselja/skrivena-luka-bay/"
+  }
+ ],
+ "autres": 2,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « L'approche de Skrivena Luka est facile de jour, à toute marée. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Skrivena Luka, on peut prendre l'une des bouées numérotées 15 à 30, devant le restaurant Porto Rosso. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Skrivena Luka, le vent tourne et arrive en rafales. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « À Skrivena Luka, la houle peut entrer de nord-ouest et de sud-ouest. » → retirer, ou dire sans chiffre ni promesse",
+  "FAUX : « À l'entrée de Skrivena Luka, un vent de nord-ouest lève des vagues. » → fait juste : Ce sont les vents de sud-ouest qui lèvent une forte mer à l'entrée de Skrivena Luka."
+ ],
+ "corrige": {
+  "description": [
+   "Skrivena Luka, que les habitants appellent Portorus, est une grande baie de la côte sud de Lastovo, dans le parc naturel de l’archipel de Lastovo. Son entrée étroite ne se voit pas du large. Le phare de Struga, sur la falaise du cap, la signale.",
+   "On mouille par 4 à 12 m sur un fond de sable vaseux avec des herbiers. On peut aussi prendre l’une des bouées devant le restaurant Porto Rosso, qui a aussi un quai. Ce sont les vents de sud-ouest qui lèvent une forte mer à l’entrée. La bora souffle fort en hiver. En juillet et août, la baie se remplit vite : mieux vaut réserver. Les gardes du parc passent à bord vendre le ticket d’entrée.",
+   "À terre, on trouve le restaurant, de l’eau au quai, des douches et une laverie, mais pas d’épicerie. Un taxi ou un bus mène au village de Lastovo. Sous l’eau, on peut voir des gorgones."
+  ],
+  "histoire": [
+   [
+    "1839",
+    "Construction du phare de Struga, sur la falaise qui garde l’entrée de la baie."
+   ]
+  ]
+ },
+ "refus": []
+}

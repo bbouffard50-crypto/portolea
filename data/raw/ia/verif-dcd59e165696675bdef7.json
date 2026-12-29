@@ -1,0 +1,241 @@
+{
+ "cible": "fiche:mediterranee-guides/croatie/Uvala Pomena",
+ "nom": "Uvala Pomena",
+ "genre": "fiche",
+ "date": "2026-12-23",
+ "avant": {
+  "description": [
+   "Pomena est un petit village à l’extrémité ouest de Mljet, dans la partie centrale du parc national. Sa baie, fermée au large par l’îlot Pomeštak et d’autres îlots, est la porte d’entrée commode vers les lacs du parc.",
+   "La baie reçoit une dizaine de bateaux, soit environ 10 places, dont 2 bouées signalées ; ailleurs, on mouille sur ancre ou avec une aussière à terre, par 6 m sur fond de vase. L’approche est facile de jour. L’abri est bon, mais une houle d’O et de NO entre par vent frais, les vents de N et NE sont à éviter et un courant fort peut se faire sentir par endroits. Le mouillage est payant, sauf pour les visiteurs du parc national.",
+   "À terre, on trouve un restaurant sur place et un hôtel en bord de plage ; le village est animé en journée. Des sentiers mènent à Malo jezero et Veliko jezero, où l’îlot Sainte-Marie abrite un ancien monastère bénédictin. On vient aussi pour la randonnée et les excursions."
+  ],
+  "histoire": [
+   [
+    "1177-1198",
+    "Des bénédictins bâtissent un monastère sur l’îlot Sainte-Marie, dans le Veliko jezero, et leur église est consacrée en 1198."
+   ],
+   [
+    "1809",
+    "Le monastère de l’îlot Sainte-Marie est fermé sous l’administration napoléonienne."
+   ],
+   [
+    "1960",
+    "Le parc national de Mljet, qui englobe Pomena, est proclamé le 11 novembre 1960."
+   ]
+  ]
+ },
+ "faits": [
+  {
+   "affirmation": "La baie de Pomena est fermée au large par l'îlot Pomeštak et d'autres îlots.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie de Pomena est la porte d'entrée commode vers les lacs du parc national de Mljet.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie de Pomena peut accueillir une dizaine de bateaux, soit environ 10 places.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie de Pomena compte 2 bouées signalées pour le mouillage.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Hors des bouées de la baie de Pomena, on mouille sur ancre ou avec une aussière à terre.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le mouillage dans la baie de Pomena se fait par 6 m de profondeur sur fond de vase.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "L'approche de la baie de Pomena est facile de jour.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "La baie de Pomena offre un bon abri.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Pomena, une houle d'ouest et de nord-ouest entre dans la baie par vent frais.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "À Pomena, les vents de nord et de nord-est sont à éviter.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Un courant fort peut se faire sentir par endroits dans la baie de Pomena.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Le mouillage à Pomena est payant, sauf pour les visiteurs du parc national.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il y a un restaurant sur place à Pomena.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Il y a un hôtel en bord de plage à Pomena.",
+   "type": "securite"
+  },
+  {
+   "affirmation": "Entre 1177 et 1198, des bénédictins bâtissent un monastère sur l'îlot Sainte-Marie, dans le Veliko jezero.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "En 1198, l'église du monastère bénédictin de l'îlot Sainte-Marie est consacrée.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "En 1809, le monastère de l'îlot Sainte-Marie est fermé sous l'administration napoléonienne.",
+   "type": "histoire"
+  },
+  {
+   "affirmation": "Le parc national de Mljet, qui englobe Pomena, est proclamé le 11 novembre 1960.",
+   "type": "histoire"
+  }
+ ],
+ "verifs": [
+  {
+   "n": 0,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-seek.com/en/Luka-Pomena-Mljet"
+  },
+  {
+   "n": 1,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.medgulets.com/croatia/dubrovnik/pomena-village"
+  },
+  {
+   "n": 2,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 3,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 4,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 5,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.medgulets.com/croatia/dubrovnik/pomena-village"
+  },
+  {
+   "n": 6,
+   "statut": "introuvable",
+   "correction": "",
+   "url": ""
+  },
+  {
+   "n": 7,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.sea-seek.com/en/Luka-Pomena-Mljet"
+  },
+  {
+   "n": 8,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.cruiserswiki.org/wiki/Pomena"
+  },
+  {
+   "n": 9,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.marinatips.com/catalog/uvala-pomena-pomena-opcina-mljet-mljet-croatia"
+  },
+  {
+   "n": 10,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://www.marinatips.com/catalog/uvala-pomena-pomena-opcina-mljet-mljet-croatia"
+  },
+  {
+   "n": 11,
+   "statut": "contredit",
+   "correction": "Pomena est dans le parc national de Mljet ; tout bateau qui y navigue ou mouille doit acheter un billet du parc, dont le prix dépend de la longueur du bateau et du nombre de jours, sans exemption pour les visiteurs du parc.",
+   "url": "https://np-mljet.hr/informacije-za-nauticare/"
+  },
+  {
+   "n": 12,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://enavtika.si/en/luka-pomena-mljet"
+  },
+  {
+   "n": 13,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://blog.medgulets.com/croatia/dubrovnik/pomena-village"
+  },
+  {
+   "n": 14,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://np-mljet.hr/otok-sveta-marija/"
+  },
+  {
+   "n": 15,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://np-mljet.hr/otok-sveta-marija/"
+  },
+  {
+   "n": 16,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://np-mljet.hr/otok-sveta-marija/"
+  },
+  {
+   "n": 17,
+   "statut": "confirme",
+   "correction": "",
+   "url": "https://en.wikipedia.org/wiki/Mljet_National_Park"
+  }
+ ],
+ "autres": 5,
+ "consignes": [
+  "SÉCURITÉ INTROUVABLE : « La baie de Pomena peut accueillir une dizaine de bateaux, soit environ 10 places. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « La baie de Pomena compte 2 bouées signalées pour le mouillage. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « Hors des bouées de la baie de Pomena, on mouille sur ancre ou avec une aussière à terre. » → retirer, ou dire sans chiffre ni promesse",
+  "SÉCURITÉ INTROUVABLE : « L'approche de la baie de Pomena est facile de jour. » → retirer, ou dire sans chiffre ni promesse",
+  "FAUX : « Le mouillage à Pomena est payant, sauf pour les visiteurs du parc national. » → fait juste : Pomena est dans le parc national de Mljet ; tout bateau qui y navigue ou mouille doit acheter un billet du parc, dont le prix dépend de la longueur du bateau et du nombre de jours, sans exemption pour les visiteurs du parc."
+ ],
+ "corrige": {
+  "description": [
+   "Pomena est un petit village à l’extrémité ouest de Mljet, dans la partie centrale du parc national. Sa baie, fermée au large par l’îlot Pomeštak et d’autres îlots, est la porte d’entrée commode vers les lacs du parc.",
+   "On mouille par 6 m sur fond de vase. L’abri est bon, mais une houle d’O et de NO entre par vent frais, les vents de N et NE sont à éviter et un courant fort peut se faire sentir par endroits. Tout bateau qui navigue ou mouille dans le parc national doit acheter un billet du parc, dont le prix dépend de la longueur du bateau et du nombre de jours.",
+   "À terre, on trouve un restaurant sur place et un hôtel en bord de plage ; le village est animé en journée. Des sentiers mènent à Malo jezero et Veliko jezero, où l’îlot Sainte-Marie abrite un ancien monastère bénédictin. On vient aussi pour la randonnée et les excursions."
+  ],
+  "histoire": [
+   [
+    "1177-1198",
+    "Des bénédictins bâtissent un monastère sur l’îlot Sainte-Marie, dans le Veliko jezero, et leur église est consacrée en 1198."
+   ],
+   [
+    "1809",
+    "Le monastère de l’îlot Sainte-Marie est fermé sous l’administration napoléonienne."
+   ],
+   [
+    "1960",
+    "Le parc national de Mljet, qui englobe Pomena, est proclamé le 11 novembre 1960."
+   ]
+  ]
+ },
+ "refus": []
+}

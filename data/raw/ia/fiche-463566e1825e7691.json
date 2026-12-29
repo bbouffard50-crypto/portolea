@@ -1,0 +1,75 @@
+{
+ "empreinte": "101793ba78c687335a6d1797d84bf20ff1499d89",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Zaljev Pantera",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Dalmatie du Nord",
+   "Dugi Otok"
+  ],
+  "repere": "44.149, 14.844",
+  "texte_publie": "Un mouillage de Dugi Otok, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage sur bouée ou à l’ancre (Type d’installation)",
+    "Bouée ; Ancre (Type de mouillage)",
+    "61 bouées  ;  nuitée payante  ;  ouvert 15 avril–15 octobre (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Grand plan d’eau (Capacité)",
+    "sable (Nature du fond)",
+    "1–6 (Profondeur (m, ex. 3–8))",
+    "N ; NO ; O (Secteurs abrités du vent)",
+    "NE ; SE (Houle venant de)",
+    "Restreint (zone, période) (Statut réglementaire)",
+    "Ancre interdite à moins de 150 m du mouillage  ;  bouées payantes du 15 avril au 15 octobre (Détail du statut (texte court))",
+    "€ (Devise)",
+    "Bouée : environ 5 €/m la nuit (avis de juin 2025)  ;  tarif 2022 en kunas, dépassé (Détail du prix)",
+    "culture et patrimoine ; marchés et gastronomie (Activités)",
+    "Fréquenté (Affluence)",
+    "Juillet et août, très chargé  ;  presque vide le reste de l'année (Période chargée)",
+    "Presque vide hors juillet et août  ;  animé en pleine saison (Calme : précision)",
+    "Rouleur par certaines houles ou sillages (Houle et roulis)",
+    "Dangers balisés, attention (Approche)",
+    "À proximité (1 à 3 km) (Restaurant)",
+    "À proximité (1 à 3 km) (Supermarché ou épicerie)",
+    "À proximité (1 à 3 km) (Marché)",
+    "À proximité (1 à 3 km) (Bar ou snack)",
+    "À proximité (1 à 3 km) (Plein d’eau au quai)",
+    "À proximité (1 à 3 km) (Location de voitures)",
+    "Absent (Gazole)"
+   ]
+  },
+  "voisins": [
+   "Uvala Sakarun (1.6 M)",
+   "Brguljski zaljev (4.2 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Zaljev Pantera est la grande baie de la pointe nord-ouest de Dugi Otok, entre le village de Veli Rat et son phare. C'est un vaste plan d'eau peu profond, prolongé au sud par l'uvala Čuna, à laquelle il est relié par un chenal étroit. L'entrée demande de l'attention : les dangers sont balisés.",
+   "Au nord et à l'ouest de la baie, 61 bouées payantes sont en place du 15 avril au 15 octobre, par 1 à 6 m sur fond de sable ; comptez environ 5 €/m la nuit. L'ancre est interdite à moins de 150 m du champ de bouées. L'abri est bon du nord à l'ouest, mais la bora (NE) et le jugo (SE) lèvent du clapot et les sillages font rouler. La baie est très chargée en juillet et août, presque vide le reste de l'année.",
+   "Pas de gazole sur place. Dans un rayon de 1 à 3 km, autour de Veli Rat et de sa marina, on trouve restaurants, bars, épicerie, marché, eau au quai et location de voitures. Le phare, à un demi-mille, est un but de promenade."
+  ],
+  "histoire": [
+   [
+    "1849",
+    "Le phare de Veli Rat est construit sous l'administration autrichienne sur la pointe nord-ouest de Dugi Otok."
+   ],
+   [
+    "1983",
+    "Le cargo italien Michele s'échoue sur un haut-fond près de Veli Rat ; son épave est toujours visible par 5 à 6 m d'eau."
+   ]
+  ],
+  "sources": [
+   "https://enavtika.si/en/sidrisce-pantera-dugi-otok",
+   "https://en.wikipedia.org/wiki/Veli_Rat"
+  ],
+  "_tours": 8,
+  "_cout_usd": 0.1887631,
+  "_faux": []
+ },
+ "verifie": true
+}

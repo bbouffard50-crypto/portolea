@@ -1,0 +1,58 @@
+{
+ "empreinte": "d735b57c1e5dc7fc8571129edbba4c8c5c2debbf",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Uvala Krivica",
+  "genre": "mouillage",
+  "pays": "Croatie",
+  "zones": [
+   "Kvarner",
+   "Lošinj"
+  ],
+  "repere": "44.499, 14.494",
+  "texte_publie": "Un mouillage de Lošinj, Croatie.",
+  "guide": [],
+  "faits_web": {
+   "faits_sources": [
+    "Mouillage sur bouée ou à l’ancre (Type d’installation)",
+    "Ancre ; Bouée ; Aussière à terre (Type de mouillage)",
+    "10 bouées selon la fiche (35 annoncées)  ;  gestionnaire Marina Cikat, Mali Lošinj (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Une dizaine de bateaux (Capacité)",
+    "1–4 (Profondeur (m, ex. 3–8))",
+    "À toute marée (Accès selon la marée)",
+    "N ; NE ; E ; SE ; NO (Secteurs abrités du vent)",
+    "S ; SO (Houle venant de)",
+    "Restreint (zone, période) (Statut réglementaire)",
+    "Ancrage libre interdit à moins de 150 m des bouées  ;  amarrage au champ payant (Détail du statut (texte court))",
+    "50 (Prix par nuit (nombre ; 0 = gratuit))",
+    "€ (Devise)",
+    "Par nuit  ;  40 € en 2024 jusqu'à 9 m  ;  50 € en espèces en 2025 (avis) (Détail du prix)",
+    "Facile, même de nuit (Approche)",
+    "Souvent plein (Affluence)"
+   ]
+  },
+  "voisins": [
+   "Uvala Balvanida (0.5 M)",
+   "Uvala Čikat (2.6 M)",
+   "Ilovik – Sveti Petar (3.1 M)"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Uvala Krivica est une crique étroite de la côte sud-ouest de Lošinj, en Croatie, entre Mali Lošinj et Veli Lošinj. Bordée de pins, elle n'a ni route ni village : on y vient par la mer, ou à pied depuis Veli Lošinj par un sentier vallonné d'environ 1 h 30. Uvala Balvanida s'ouvre à 0.5 M.",
+   "L'approche est simple, même de nuit, et le fond remonte régulièrement vers le fond de la baie, de 4 à 1 m. L'abri est bon des secteurs N, NE, E, SE et NO, bora comprise ; la houle de S et SO y entre. Le champ, géré par la marina Čikat de Mali Lošinj, compte 10 bouées (35 annoncées) pour une dizaine de bateaux. Faute de place, beaucoup prennent une bouée par l'avant et une aussière à terre. Ancrer librement est interdit à moins de 150 m des bouées. La nuit coûte 50 €, payée en espèces en 2025 (40 € en 2024 jusqu'à 9 m) ; demandez un reçu. La baie est souvent pleine.",
+   "À terre, une mince grève sous les pins. L'eau claire, riche en vie marine, se prête au snorkeling et à la plongée."
+  ],
+  "histoire": [],
+  "sources": [
+   "https://www.sea-help.eu/en/news-general/buoy-field-anchor-bay-krivica-losinj/",
+   "https://www.timeout.com/croatia/attractions/krivica",
+   "https://enavtika.si/en/sidrisce-krivica-losinj"
+  ],
+  "_tours": 5,
+  "_cout_usd": 0.10271870000000002,
+  "_faux": []
+ },
+ "verifie": true
+}
