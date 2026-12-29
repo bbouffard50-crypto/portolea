@@ -2174,6 +2174,30 @@
   },
   "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Prickly Bay et chantiers du sud de Grenade": {
    "nom": "Prickly Bay"
+  },
+  "atlantique-guides/normandie/Deauville-Trouville": {
+   "nom": "Deauville — bassin Morny",
+   "modifie_le": "2026-12-23"
+  },
+  "portolea/0a5dd387": {
+   "nom": "Trouville-sur-Mer",
+   "type": "port_marina",
+   "sous_type": "Port / quai",
+   "zone_key": "FR/region:Normandie",
+   "lat": 49.3649401,
+   "lon": 0.0817859,
+   "coord_status": "ok",
+   "note": "Ajout du 23/12/2026 à la demande du fondateur : Trouville séparée de Deauville. Faits : portsducalvados.fr/ports/deauville-trouville (port de pêche, marché aux poissons, bac, chenal, VHF 9, courant) ; ponton visiteurs au bassin Morny d’après le règlement d’exploitation ; rive droite, quais bd Fernand Moureaux, halle 1936/1992/2006 d’après fr.wikipedia.org/wiki/Trouville-sur-Mer. Position = Marché aux Poissons OSM w86519390. Aucune place de plaisance côté Trouville trouvée dans les sources : à confirmer.",
+   "statut_publication": "publie",
+   "description": "Trouville-sur-Mer est sur la rive droite de la Touques, face à Deauville. Ses quais, le long du boulevard Fernand Moureaux, accueillent le port de pêche, la partie la plus ancienne de la ville. Le gestionnaire, Ports du Calvados, n’y annonce aucune place visiteurs : le ponton visiteurs du port départemental est au bassin Morny, à Deauville, sur l’autre rive, et un bac relie les deux villes. On entre par le même chenal balisé de la Touques, sur VHF 9 ; en début de flot, un courant traversier porte au NE jusqu’à 2 nœuds en vives-eaux. À terre, la halle aux poissons, bâtie en 1936 et inscrite aux monuments historiques en 1992, tient un marché chaque matin. Elle a été reconstruite à l’identique après l’incendie du 24 septembre 2006.",
+   "activites": [
+    "visite",
+    "gastronomie"
+   ],
+   "nature_repere": "repere",
+   "nouveau": true,
+   "modifie_le": "2026-12-23",
+   "autres_noms": "Trouville ; port de pêche de Trouville"
   }
  },
  "rattachements": {},
