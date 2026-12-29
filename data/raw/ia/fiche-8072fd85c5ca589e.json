@@ -1,0 +1,77 @@
+{
+ "empreinte": "6f45215a49afd7765d170923f95341d4f01b1dcd",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Caneel Bay",
+  "genre": "mouillage",
+  "pays": "Îles Vierges américaines",
+  "zones": [
+   "St John"
+  ],
+  "repere": "18.343, -64.788",
+  "texte_publie": "Les coffres du NPS, utilisables la nuit, sont attribués d'après la baie et la taille du bateau ; à Lind Point, un périmètre de mouillage figure sur la carte, avec des modalités variant selon la longueur. Le sable clair et les prairies sous-marines se trouvent par 4 à 10 m, les passes profondes du Pillsbury Sound longent la zone, tandis que des récifs bordiers s'étirent près des pointes. Le site se protège des alizés d'est et de sud-est mais subit les houles hivernales venues du nord.",
+  "guide": [
+   "Services et visite : Courses, restauration et voiture à Cruz Bay ; pas de pompe ou levage présumés sur les bouées. Sentiers et plages du parc. Débarquement en annexe au quai dédié de Cruz Bay ; supermarchés, boulangeries, laveries et bureau des douanes/immigration US. Aucun commerce dans les criques du parc."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Bouées NPS, environ 20 à 22  ;  26 $ la nuit, payées au ponton flottant  ;  bleues-rouges réservées au resort (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "18,3 (Longueur maximale (m))",
+    "À quitter en cas d’alerte (Abri cyclonique)",
+    "Bouées obligatoires (Statut réglementaire)",
+    "Bouées NPS prioritaires pour ≤60 pi si libres  ;  bouées bleues-rouges réservées au resort (Détail du statut (texte court))",
+    "26 (Prix par nuit (nombre ; 0 = gratuit))",
+    "US$ (Devise)",
+    "17 h–7 h  ;  paiement avant la nuit  ;  demi-tarif Golden Age et Access Passport (Détail du prix)",
+    "Vitesse max 5 mph et pas de sillage à moins de 150 m des bouées (Calme : précision)"
+   ]
+  },
+  "voisins": [
+   "Hawksnest Bay (0.4 M)",
+   "Cruz Bay (0.9 M)",
+   "Trunk Bay (1.2 M)",
+   "Cinnamon Bay (1.8 M)",
+   "Maho Bay (2.5 M)",
+   "Francis Bay (2.6 M)",
+   "Leinster Bay (3.7 M)",
+   "American Yacht Harbor (3.8 M)"
+  ],
+  "meme_ligne": [
+   "Cruz Bay",
+   "Lind Point",
+   "Hawksnest Bay"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Caneel Bay s'ouvre sur la côte nord-ouest de St John, dans le parc national des Îles Vierges, à 0,9 M au nord-est de Cruz Bay. Abritée des alizés d'est et de sud-est, elle reçoit la houle de nord en hiver. Le fond de sable clair et d'herbiers se tient par 4 à 10 m ; les passes profondes du Pillsbury Sound longent la baie et des récifs frangent les pointes.",
+   "Les coffres du NPS, obligatoires et utilisables de nuit, sont attribués selon la baie et la taille du bateau (18,3 m au plus). La nuit, de 17 h à 7 h, coûte 26 US$, payés au ponton flottant avant la nuit. Les bouées bleues et rouges sont réservées au resort. Près des bouées : 5 mph, sans sillage, sur 150 m. À Lind Point, la carte porte une zone de mouillage aux règles variant selon la longueur. Quitter la baie en cas d'alerte cyclonique.",
+   "À terre : sentiers et plages du parc, sans commerce. Courses, restaurants, location de voiture, douane et immigration sont à Cruz Bay, qui a un quai pour les annexes."
+  ],
+  "histoire": [
+   [
+    "1733",
+    "Pendant l'insurrection des esclaves de St John, des colons voisins se réfugient sur la plantation de Little Cinnamon Bay, à l'emplacement actuel de Caneel Bay."
+   ],
+   [
+    "1952",
+    "Laurance Rockefeller achète la plantation de Caneel Bay, de 573 acres, puis cède des terres pour créer le parc national, inauguré en 1956."
+   ],
+   [
+    "2017",
+    "L'ouragan Irma endommage gravement l'hôtel de Caneel Bay, qui n'a pas rouvert depuis."
+   ]
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Caneel_Bay",
+   "https://www.nps.gov/viis/caneelbay.htm",
+   "https://home.nps.gov/viis/learn/timeline.htm"
+  ],
+  "remarque": "J'ai raccourci la description à environ 950 caractères. J'ai gardé tous les faits et chiffres du texte publié, ainsi que ceux des faits fournis. Je n'ai lu en entier que la page Wikipédia. Les deux pages du NPS citées ne sont connues que par les résultats de recherche. Les règles des coffres (prix, horaires, 18,3 m, 150 m) viennent des faits fournis : aucune page que j'ai lue ne les confirme. L'hôtel est fermé depuis l'ouragan Irma. J'ai quand même gardé que les bouées bleues et rouges sont réservées au resort, comme le disent les faits fournis.",
+  "_tours": 2,
+  "_cout_usd": 0.06458459999999999,
+  "_faux": []
+ },
+ "verifie": true
+}

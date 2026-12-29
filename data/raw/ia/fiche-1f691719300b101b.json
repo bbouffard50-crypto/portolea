@@ -1,0 +1,85 @@
+{
+ "empreinte": "57e3ca426e5b2206c3d6eca51d3ee4d02dd030e9",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Treasure Cay Marina",
+  "genre": "mouillage",
+  "pays": "Bahamas",
+  "zones": [
+   "Abacos",
+   "Great Abaco"
+  ],
+  "repere": "26.671, -77.282",
+  "texte_publie": "Le plan d'eau offre peu de fond ; il reste à confirmer dans quel état se trouvent précisément le chenal et l'appontement.",
+  "guide": [
+   "Services et visite : À Little Harbour, visite du village et de la fonderie/galerie ; Cherokee a une station à terre, pas un quai carburant confirmé. Pas de levage confirmé à ces escales."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Quelques anciennes bouées restantes depuis Dorian (une vingtaine avant), non inspectées depuis des années (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "sable ; herbier (Nature du fond)",
+    "1.8–3.7 (Profondeur (m, ex. 3–8))",
+    "Trou à cyclone reconnu (Abri cyclonique)",
+    "Restreint (zone, période) (Statut réglementaire)",
+    "Barrière fermée 22h–5h  ;  s'enregistrer auprès de la marina (avis plaisancier) (Détail du statut (texte court))",
+    "Délicate, de jour seulement (Approche)",
+    "Sur place (Supermarché ou épicerie)",
+    "Sur place (Restaurant)",
+    "Sur place (Bar ou snack)",
+    "Sur place (Laverie)",
+    "Sur place (Gazole)",
+    "Sur place (Essence)",
+    "Une dizaine de bateaux (Capacité)",
+    "1.8 (Tirant d’eau maximal (m))",
+    "Marée d'environ 0,6 à 0,8 m  ;  courant de marée faible, négligeable au mouillage intérieur (Courant : de marée ou permanent, force, direction, quand passer)",
+    "Reste à flot (Assèche à basse mer)",
+    "Seuil ou barre : passage autour de la pleine mer (Accès selon la marée)",
+    "Approche 1,8 m (6 ft) minimum  ;  certains accès seulement à pleine mer  ;  à confirmer (Accès selon la marée : hauteur du seuil, horaires, précision)",
+    "0 (Prix par nuit (nombre ; 0 = gratuit))",
+    "Animé le soir (Calme)",
+    "Rouleur par certaines houles ou sillages (Houle et roulis)",
+    "Sur place (Boulangerie)",
+    "Sur place (Glace)",
+    "Sur place (Douches)",
+    "Sur place (Médecin)",
+    "Sur place (Location de voitures)"
+   ]
+  },
+  "voisins": [],
+  "meme_ligne": [
+   "Little Harbour",
+   "Cherokee Sound"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Treasure Cay est une presqu'île de la côte nord-est de Great Abaco, sur la mer d'Abaco. Son port intérieur, peu profond, sert de trou à cyclone. L'approche est délicate et se fait de jour, avec 1,8 m minimum ; le tirant d'eau maximal est de 1,8 m et le seuil se passe vers la pleine mer, pour une marée de 0,6 à 0,8 m. L'état du chenal et de l'appontement reste incertain : on se renseigne avant d'entrer.",
+   "Une dizaine de bateaux mouillent gratuitement par 1,8 à 3,7 m, sur sable et herbier, sans courant notable. Il reste quelques bouées sur la vingtaine d'avant Dorian, non inspectées depuis des années. Les sillages font parfois rouler. On s'enregistre à la marina, dont la barrière ferme de 22h à 5h.",
+   "Le soir est animé. À terre : épicerie, boulangerie, restaurant, bar, glace, laverie, douches, gazole, essence, médecin et location de voitures. La grande plage de sable de Treasure Cay est toute proche."
+  ],
+  "histoire": [
+   [
+    "1783",
+    "Environ 600 loyalistes venus des États-Unis fondent Carleton Point, à la pointe nord de la presqu'île, nommée d'après Sir Guy Carleton."
+   ],
+   [
+    "1785",
+    "Un ouragan frappe la colonie, qui est ensuite abandonnée."
+   ],
+   [
+    "2019",
+    "L'ouragan Dorian ravage les Abacos et la plupart des bouées du port de Treasure Cay disparaissent."
+   ]
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Treasure_Cay",
+   "https://www.waterwayguide.com/anchorage/2-989/treasure-cay-inside",
+   "https://southernboating.com/destinations/bahamas/the-road-to-recovery"
+  ],
+  "_tours": 2,
+  "_cout_usd": 0.046524600000000006,
+  "_faux": []
+ },
+ "verifie": true
+}

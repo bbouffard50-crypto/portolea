@@ -1,0 +1,49 @@
+{
+ "empreinte": "5e16a46d52da36178ae035f6b3d0208a641ee810",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Runaway Bay",
+  "genre": "mouillage",
+  "pays": "Antigua-et-Barbuda",
+  "zones": [
+   "Antigua"
+  ],
+  "repere": "17.145, -61.859",
+  "texte_publie": "On mouille sous le vent là où le sable est dégagé et où la réglementation l'autorise ; la houle venant du nord jusqu'à l'ouest rend l'endroit inconfortable.",
+  "guide": [
+   "Approvisionnement, chantier, déplacements et visite : Acheter et louer une voiture à St John’s, plages et musée ; plein/levage à orienter vers un chantier ou marina dédiée."
+  ],
+  "faits_web": {},
+  "voisins": [
+   "Dickenson Bay (1.0 M)",
+   "Saint John’s Harbour (1.2 M)",
+   "Heritage Quay (1.6 M)",
+   "Deep Bay (2.0 M)",
+   "Five Islands Harbour (3.6 M)",
+   "Hermitage Bay (4.1 M)",
+   "Jolly Harbour Marina (4.9 M)"
+  ],
+  "meme_ligne": [
+   "Saint John’s Harbour",
+   "Heritage Quay",
+   "Dickenson Bay"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Runaway Bay s'ouvre sur la côte nord-ouest d'Antigua, entre Corbison Point, qui la sépare de Dickenson Bay au nord, et l'entrée de Saint John's Harbour au sud. Une longue plage de sable blanc, abîmée par plusieurs ouragans et encore en train de se reconstituer, borde la baie. Derrière elle s'étend l'étang salé de McKinnon's, fréquenté par les oiseaux d'eau.",
+   "On jette l'ancre sous le vent de la côte, sur une zone de sable bien dégagée, et seulement là où la réglementation le permet. Le mouillage reste ouvert : dès que la houle arrive du nord à l'ouest, il devient inconfortable.",
+   "À terre, Saint John's est tout près. On y fait les courses, on y loue une voiture, et on peut visiter son musée ou rejoindre d'autres plages. Pour le carburant ou une sortie d'eau, il faut prévoir un chantier ou une marina équipée."
+  ],
+  "histoire": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Runaway_Beach",
+   "https://en.wikipedia.org/wiki/McKinnon%27s_Pond"
+  ],
+  "_tours": 7,
+  "_cout_usd": 0.11025860000000001,
+  "_faux": []
+ },
+ "verifie": true
+}

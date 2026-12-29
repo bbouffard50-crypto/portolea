@@ -1,0 +1,72 @@
+{
+ "empreinte": "2ddf309cea116efdb4444a6efa3321d9882b1214",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Christiansted Harbor",
+  "genre": "mouillage",
+  "pays": "Îles Vierges américaines",
+  "zones": [
+   "St Croix"
+  ],
+  "repere": "17.753, -64.703",
+  "texte_publie": "Le mouillage relève des règles du DPNR, sinon on s'amarre à quai ; les passes traversent le récif. Frederiksted reste ouvert aux houles venues de l'ouest.",
+  "guide": [
+   "Services et visite : Eau, fuel et pièces par les installations de St Croix sur confirmation, courses/voiture en ville ; pas de service à Buck Island. Snorkeling et fort de Christiansted."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Bouées publiques gratuites <60 pieds, jour seulement, 3 h max  ;  autres bouées : permis DPNR (my.onlinemooring.com/VI) (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "sable (Nature du fond)",
+    "3 (Profondeur (m, ex. 3–8))",
+    "À quitter en cas d’alerte (Abri cyclonique)",
+    "Restreint (zone, période) (Statut réglementaire)",
+    "Zones désignées  ;  14 j ou plus sur 6 mois : permis DPNR (Détail du statut (texte court))",
+    "Vols d’annexe signalés (Sûreté)",
+    "Trois vols d'annexe en une seule nuit signalés en décembre 2023 (Sûreté : précision)",
+    "Claire (Qualité de l’eau)"
+   ]
+  },
+  "voisins": [
+   "Green Cay Marina (2.8 M)",
+   "Salt River Marina (3.6 M)",
+   "Buck Island Reef – West Beach (4.8 M)"
+  ],
+  "meme_ligne": [
+   "Green Cay Marina",
+   "Frederiksted",
+   "Buck Island Reef – West Beach"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Christiansted, ville principale de St Croix, borde la côte nord de l'île derrière une barrière de récif. Les passes traversent ce récif ; on entre de jour par le chenal balisé au nord du fort Louise Augusta, puis on contourne Protestant Cay. Le mouillage relève des règles du DPNR, sinon on s'amarre à quai. L'ancre tient dans le sable par 3 m environ, en eau claire. Les bouées publiques sont gratuites de jour pour moins de 60 pieds, 3 h au plus. Les autres bouées, et tout séjour de 14 j ou plus sur 6 mois, exigent un permis du DPNR. On part en cas d'alerte cyclonique. Trois vols d'annexe en une nuit ont été signalés en décembre 2023.",
+   "En ville : courses et location de voiture ; eau, carburant et pièces via les installations de l'île, sur confirmation. Fort Christiansvaern et snorkeling. Aucun service à Buck Island. À l'ouest, Frederiksted reste ouvert aux houles d'ouest."
+  ],
+  "histoire": [
+   [
+    "1735",
+    "Le plan en damier de Christiansted est tracé par les Danois à partir de mai 1735."
+   ],
+   [
+    "1738-1749",
+    "Le fort Christiansvaern est bâti sur les restes d'un ouvrage français détruit par un ouragan."
+   ],
+   [
+    "1952",
+    "Le front de mer historique devient site national protégé, aujourd'hui Christiansted National Historic Site."
+   ]
+  ],
+  "sources": [
+   "https://noonsite.com/place/us-virgin-islands/st-croix/christiansted/view/docking",
+   "https://www.gotostcroix.com/boaters-cruisers/moorings-anchoring-sites",
+   "https://dpnr.vi.gov/environmental-enforcement/anchoring-mooring/",
+   "https://www.usharbors.com/harbor/us-virgin-islands/christiansted-harbor-st-croix-vi/",
+   "https://en.wikipedia.org/wiki/Christiansted_National_Historic_Site"
+  ],
+  "_tours": 4,
+  "_cout_usd": 0.0866848,
+  "_faux": []
+ },
+ "verifie": true
+}

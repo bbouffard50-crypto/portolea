@@ -1,0 +1,72 @@
+{
+ "empreinte": "60162d424832b318e60f33386ec66e9ce37476a3",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Blowing Point",
+  "genre": "port ou marina",
+  "pays": "Anguilla",
+  "zones": [
+   "Anguilla"
+  ],
+  "repere": "18.171, -63.093",
+  "texte_publie": "Sur les baies ouest/sud, le mouillage n’est possible que dans un secteur approprié et par temps convenable ; il faut éviter la route des ferries comme l’espace balisé réservé aux nageurs.",
+  "guide": [
+   "Eau, carburant, réparations, commerce et sorties : Restaurants, plages et véhicules à terre, pas de portique ou quai carburant confirmé."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Non (club privé, pêche, commerce) (Accueil des visiteurs)",
+    "Bouée du port (Type de poste)",
+    "Souvent agité (Abri du bassin)",
+    "Non (Clearance sur place)",
+    "Road Bay (Anguilla), port d'entrée désigné pour les yachts (Port d’entrée le plus proche)",
+    "Animé en journée (Calme)",
+    "excursions (Activités)",
+    "Sur place (Douches)",
+    "Sur place (Wifi)"
+   ]
+  },
+  "voisins": [
+   "Rendezvous Bay (1.0 M)",
+   "Road Bay (1.7 M)",
+   "Meads Bay (2.7 M)",
+   "Sandy Island (2.9 M)",
+   "Crocus Bay (3.2 M)",
+   "Little Bay (3.7 M)",
+   "Rocher Créole (3.8 M)",
+   "Baie de Grand-Case (4.6 M)"
+  ],
+  "meme_ligne": [
+   "Shoal Bay East",
+   "Rendezvous Bay",
+   "Meads Bay",
+   "Sombrero Island"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Blowing Point est un village de la côte sud d'Anguilla, face à Saint-Martin. Il abrite le principal terminal de ferries de l'île : la traversée vers Marigot dure environ 20 minutes, avec des départs dès 7 h, à peu près toutes les demi-heures. La baie est animée en journée et son plan d'eau souvent agité.",
+   "Le port n'accueille pas les plaisanciers de passage : il sert aux ferries, à la pêche, au commerce et à un club privé. Sur les baies sud et ouest, on ne mouille que dans un secteur adapté et par temps favorable, à l'écart de la route des ferries et de la zone balisée pour les baigneurs. Les formalités ne se font pas ici mais à Road Bay, à 1,7 mille. Rendezvous Bay s'ouvre à 1 mille à l'ouest.",
+   "À terre : restaurants, plages, location de véhicules et départs d'excursions. Aucun poste à carburant n'est confirmé."
+  ],
+  "histoire": [
+   [
+    "28 juin 2021",
+    "La première pierre du nouveau terminal de ferries de Blowing Point est posée."
+   ],
+   [
+    "30 janvier 2023",
+    "Le nouveau terminal de ferries entre en service."
+   ]
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Blowing_Point,_Anguilla"
+  ],
+  "remarque": "J'ai lu une seule page en entier (Wikipédia). Les dates de 2021 et de 2023 viennent des résultats de recherche (presse locale et Caribbean Journal) : les pages elles-mêmes n'ont pas pu être ouvertes (erreurs 403 et 404). Douches et wifi sur place ne sont pas repris dans la description, car ils semblaient contredire le fait que le port n'accueille pas les visiteurs.",
+  "_tours": 7,
+  "_cout_usd": 0.1426716,
+  "_faux": []
+ },
+ "verifie": true
+}

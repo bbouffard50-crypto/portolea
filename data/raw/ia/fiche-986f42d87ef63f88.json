@@ -1,0 +1,70 @@
+{
+ "empreinte": "ac23ff7f35149f5d8a528011056b6dc49488206f",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Black Point Marina",
+  "genre": "port ou marina",
+  "pays": "États-Unis",
+  "zones": [
+   "Floride"
+  ],
+  "repere": "25.539, -80.328",
+  "texte_publie": "Il faut se renseigner sur la réglementation locale concernant le mouillage, la nage et les zones d'herbes marines, et éviter l'amalgame entre Marine Stadium Marina et le bassin. La passe d'accès offre peu de fond, et la mise à l'eau dépend de l'équipement disponible. Du côté d'Elliott Key / Boca Chita, les bassins du parc sont exigus : on contrôle la taille admise, la condition du ponton et les modalités pour passer la nuit.",
+  "guide": [
+   "Approvisionnement, chantier, déplacements et visite : Faire eau et carburant avant les îlots ; pas de chantier au parc. Balades, pique-nique et récif avec accès autorisé."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Oui (Accueil des visiteurs)",
+    "16 (écoute)  ;  9 (travail) (Canal VHF)",
+    "1.5 (Tirant d’eau à l’entrée (m))",
+    "Catway ou ponton flottant (Type de poste)",
+    "200 (Places au total (nombre))",
+    "20 (Places visiteurs (nombre))",
+    "16.8 (Longueur maximale (m))",
+    "1.7 (Tirant d’eau aux postes (m))",
+    "Non (Clearance sur place)",
+    "2.45 (Prix pour un voilier de 12 m (nombre ; 0 = gratuit))",
+    "US$ (Devise)",
+    "Par pied et par nuit (Unité du prix)",
+    "Hors taxes de vente  ;  eau et électricité non précisées (Ce que le prix comprend (eau, électricité, wifi))",
+    "plongée ; pêche ; nature (Activités)",
+    "Gratuit (Plein d’eau au quai : tarif)",
+    "Sur place (Wifi)"
+   ]
+  },
+  "voisins": [],
+  "meme_ligne": [
+   "Virginia Key",
+   "Marine Stadium Basin",
+   "Marine Stadium Marina",
+   "Elliott Key Harbor",
+   "Boca Chita Harbor"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Marina publique du comté de Miami-Dade, Black Point s'ouvre sur la rive ouest de la baie de Biscayne, au sud de Miami, en bordure du parc national de Biscayne. Le chenal d'accès est peu profond : 1,5 m. Elle compte 200 places sur catways ou pontons flottants, dont 20 pour les visiteurs, avec 1,7 m aux postes et 16,8 m de longueur maximale. VHF 16, travail sur le 9. L'escale coûte 2,45 US$ le pied par nuit, hors taxes. Eau gratuite au quai, wifi et carburant ; pas de clearance. La mise à l'eau dépend du matériel disponible.",
+   "Ne confondez pas Marine Stadium Marina avec le bassin voisin, à Virginia Key. Mouillage, baignade et herbiers sont réglementés : renseignez-vous. Faites eau et carburant avant les îlots, car le parc n'a pas de chantier. À Elliott Key et Boca Chita, les bassins du parc sont étroits : vérifiez la taille admise, l'état du ponton et les règles pour la nuit. À terre : jetée de pêche, pistes cyclables, pique-nique, restaurant ; on y voit des lamantins."
+  ],
+  "histoire": [
+   [
+    "1972",
+    "Un référendum du comté de Miami-Dade approuve la création d'une marina à Black Point."
+   ],
+   [
+    "1992",
+    "L'ouragan Andrew détruit la marina."
+   ]
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Black_Point_Marina",
+   "https://www.nps.gov/bisc/planyourvisit/nearby-marinas-access-for-boaters.htm"
+  ],
+  "_tours": 7,
+  "_cout_usd": 0.1042997,
+  "_faux": []
+ },
+ "verifie": true
+}

@@ -1,0 +1,80 @@
+{
+ "empreinte": "60562e0ff8bdece064b5462d3e0b416692e1cd76",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "The Bight (Norman Island)",
+  "genre": "mouillage",
+  "pays": "Îles Vierges britanniques",
+  "zones": [
+   "Norman Island"
+  ],
+  "repere": "18.316, -64.618",
+  "texte_publie": "Les nuitées se passent sur des coffres payants. La baie, large et profonde, présente des sondes de 5 à 15 m et protège remarquablement quasiment quelles que soient les conditions. Ces corps-morts relèvent soit des BVI, soit d'exploitants privés.",
+  "guide": [
+   "Services et visite : Repas possibles à The Bight selon ouverture ; aucun plein/chantier aux sites de snorkeling. Restaurants de plage et bar flottant *Willy T* ; grottes de *The Caves* et *The Indians* pour le snorkeling."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Environ 150 bouées  ;  réservation Dockwa ou sur place  ;  gestionnaire Norman Island Moorings (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Grand plan d’eau (Capacité)",
+    "E ; NE ; SE (Secteurs abrités du vent)",
+    "Oui (Vent irrégulier (rafales, catabatiques, évitage))",
+    "Bouées obligatoires (Statut réglementaire)",
+    "Bouées commerciales payantes  ;  ancrage limité à l'eau profonde entre les bouées (Détail du statut (texte court))",
+    "Oui (Débarquement les pieds dans l’eau)",
+    "30 (Prix par nuit (nombre ; 0 = gratuit))",
+    "Tarif de 2013 cité par un blog  ;  grille actuelle non publiée, à vérifier (Détail du prix)",
+    "Animé le soir (Calme)",
+    "Musique de Pirates Bight et du bar flottant jusque tard le soir (Calme : précision)",
+    "Souvent plein (Affluence)",
+    "Relèves des charters : plus aucune bouée libre (récit de 2013) (Période chargée)"
+   ]
+  },
+  "voisins": [
+   "The Caves (Norman Island) (0.4 M)",
+   "Privateer Bay (0.5 M)",
+   "Benures Bay (0.7 M)",
+   "The Indians (1.2 M)",
+   "Little Harbour (Peter Island) (2.5 M)",
+   "Great Harbour (Peter Island) (3.1 M)",
+   "Deadman’s Bay (3.6 M)",
+   "Coral Bay (4.2 M)"
+  ],
+  "meme_ligne": [
+   "Benures Bay",
+   "The Caves (Norman Island)",
+   "The Indians",
+   "Pelican Island"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "The Bight est une grande baie fermée qui s'ouvre vers le nord-ouest sur la côte de Norman Island, une île privée sans habitants permanents, au sud du chenal Sir Francis Drake. Large et profonde, avec des fonds de 5 à 15 m, elle protège très bien dans presque toutes les conditions. Les alizés d'est à sud-est passent par-dessus les collines et tombent en rafales qui font éviter les bateaux.",
+   "Pour la nuit, il faut prendre un coffre payant. On en compte environ 150 : certains dépendent des BVI, d'autres d'exploitants privés. On ne peut mouiller sur son ancre que dans l'eau profonde entre les bouées. La baie est souvent pleine, et les jours de relève des charters, il faut arriver tôt.",
+   "À terre, on débarque les pieds dans l'eau. Le soir, la musique du restaurant de plage et du bar flottant Willy T porte tard. Juste à l'ouest de la baie, The Caves offre un bon snorkeling, tout comme The Indians, plus au nord-ouest. Il n'y a ni carburant ni chantier."
+  ],
+  "histoire": [
+   [
+    "1750",
+    "Une partie du trésor du galion espagnol Nuestra Señora de Guadalupe fut enterrée sur Norman Island, puis déterrée par des habitants de Tortola."
+   ],
+   [
+    "2017",
+    "Le bar flottant Willy T, ancré dans la baie, fut détruit par l'ouragan Irma en septembre."
+   ],
+   [
+    "2019",
+    "Après un refus du gouvernement des BVI en 2018, le nouveau Willy T reçut l'autorisation de revenir s'ancrer dans The Bight."
+   ]
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Norman_Island"
+  ],
+  "remarque": "Le tarif de 30 par nuit n'est pas repris : il date de 2013 et la grille actuelle n'est pas publiée. Selon le principe de la règle, l'interdiction d'ancrer entre les bouées est rédigée comme une contrainte pratique, sans la présenter comme un statut légal confirmé. Une seule page a été lue.",
+  "_tours": 4,
+  "_cout_usd": 0.0792637,
+  "_faux": []
+ },
+ "verifie": true
+}

@@ -1,0 +1,65 @@
+{
+ "empreinte": "798ddfb8d29ad96f312a1dfe0c5fa2e861f2922c",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Puerto de Mayagüez",
+  "genre": "mouillage",
+  "pays": "Porto Rico",
+  "zones": [
+   "Porto Rico"
+  ],
+  "repere": "18.205, -67.174",
+  "texte_publie": "Selon l'endroit, on trouve des marinas, une rade ou des mouillages. À Guánica et à La Parguera, les récifs, les herbiers et les hauts-fonds exigent de la vigilance, tandis que Rincón devient parfois inconfortable en cas de houle. L'attribution des places et les formalités se font sur consigne.",
+  "guide": [
+   "Services et visite : Courses, voitures et pièces surtout dans l’ouest urbain ; kayak au départ de La Parguera avec opérateur local."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "8–9 (Profondeur (m, ex. 3–8))",
+    "Grand plan d’eau (Capacité)",
+    "Restreint (zone, période) (Statut réglementaire)",
+    "Port commercial : poste et formalités sur instruction  ;  zone de sécurité fédérale citée (33 CFR 165.778) (Détail du statut (texte court))",
+    "Oui (Clearance sur place)",
+    "Mayagüez : mouiller au centre de la baie, au sud de Boca Morena (Port d’entrée le plus proche)",
+    "Urbain ou industriel (Paysage)"
+   ]
+  },
+  "voisins": [],
+  "meme_ligne": [
+   "Bahía de Guánica",
+   "La Parguera",
+   "Bahía de Boquerón",
+   "Puerto Real (Cabo Rojo)",
+   "Rincón"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Mayagüez, sur la côte ouest de Porto Rico, borde une grande baie ouverte sur le passage de Mona. Le port de commerce, au décor urbain et industriel, jouxte le centre-ville. Sur cette côte, on trouve selon l'endroit des marinas, une rade ou des mouillages.",
+   "On mouille au milieu de la baie, au sud de Boca Morena, par 8 à 9 m d'eau, à l'écart des quais et du chenal. Une zone de sécurité fédérale entoure les installations portuaires. Mayagüez est port d'entrée : l'attribution des places et les formalités se font sur consigne. Plus au sud, à Guánica et à La Parguera, récifs, herbiers et hauts-fonds exigent de la vigilance ; au nord, Rincón devient parfois inconfortable par houle.",
+   "À terre, l'ouest urbain offre le plus de choix pour les courses, la location de voitures et les pièces détachées. Des sorties en kayak partent de La Parguera avec un opérateur local."
+  ],
+  "histoire": [
+   [
+    "1836",
+    "La municipalité de Mayagüez dispose déjà d'un quai et d'un entrepôt sur la baie."
+   ],
+   [
+    "1935",
+    "Le terminal maritime moderne, le Mayagüez Shipping Terminal, est construit."
+   ]
+  ],
+  "sources": [
+   "https://www.noonsite.com/Countries/PuertoRico/Mayaguez",
+   "https://www.usharbors.com/harbor/puerto-rico/mayaguez-pr/",
+   "https://cbp.gov/travel/pleasure-boats-private-flyers/pleasure-boat-locations/pr-us-vi",
+   "https://www.law.cornell.edu/cfr/text/33/165.778",
+   "https://en.wikipedia.org/wiki/Port_of_Mayagüez"
+  ],
+  "_tours": 2,
+  "_cout_usd": 0.0431844,
+  "_faux": []
+ },
+ "verifie": true
+}

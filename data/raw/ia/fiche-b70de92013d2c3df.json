@@ -1,0 +1,85 @@
+{
+ "empreinte": "7393c5e6865c38f6c4578880539c945ceb588046",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Marina Cienfuegos",
+  "genre": "port ou marina",
+  "pays": "Cuba",
+  "zones": [
+   "Cuba"
+  ],
+  "repere": "22.134, -80.455",
+  "texte_publie": "L’accostage ou le mouillage n’est possible qu’après autorisation, dans la baie et aux abords du port. Les anciens tarifs ne sont pas retenus.",
+  "guide": [
+   "Eau, carburant, chantier, courses et visite : Eau, carbu et éventuelle assistance à Cienfuegos sur confirmation. Courses, taxi et patrimoine à terre ; levage à chiffrer."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Oui (Accueil des visiteurs)",
+    "2 (Tirant d’eau à l’entrée (m))",
+    "16  ;  19 (ou 19A) (Canal VHF)",
+    "36 (Places au total (nombre))",
+    "3 (Tirant d’eau aux postes (m))",
+    "Téléphone ou VHF (Réservation)",
+    "S (Houle venant de)",
+    "24 h sur 24 (Gardiennage)",
+    "Cienfuegos même : arrivée officielle, immigration et frais d'arrivée (Port d’entrée le plus proche)",
+    "Dangers balisés, attention (Approche)",
+    "Bon état (État des installations)",
+    "Calme, clapot par vent fort (Abri du bassin)",
+    "Le long d’un quai ; Catway ou ponton flottant (Type de poste)",
+    "Sur place (Plein d’eau au quai)",
+    "Sur place (Gazole)",
+    "Sur place (Essence)",
+    "Sur place (Douches)",
+    "Sur place (Wifi)",
+    "Sur place (Huiles usagées)",
+    "Sur place (Tri sélectif)",
+    "Sur place (Restaurant)",
+    "Sur place (Bar ou snack)",
+    "À proximité (1 à 3 km) (Supermarché ou épicerie)"
+   ]
+  },
+  "voisins": [
+   "Alborán (0.5 M)",
+   "Bahía de Cienfuegos (1.2 M)"
+  ],
+  "meme_ligne": [
+   "Bahía de Cienfuegos",
+   "Puerto de Casilda",
+   "Trinidad"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "La Marina Cienfuegos occupe la pointe de Punta Gorda, quartier résidentiel avancé dans la baie fermée de Cienfuegos, sur la côte sud de Cuba, face aux reliefs de l'Escambray. C'est aussi le port d'entrée : arrivée officielle, immigration et frais se règlent sur place.",
+   "On y trouve 36 places, à quai ou sur catways et pontons flottants, avec 2 m à l'entrée et 3 m aux postes. L'approche suit des dangers balisés, avec prudence. Le bassin est calme, agité d'un clapot par vent fort ; la houle vient du S. Réservation par téléphone ou VHF 16, puis 19 (ou 19A). Accoster ou mouiller, dans la baie comme aux abords du port, exige une autorisation. Les anciens tarifs ne sont plus valables.",
+   "Eau, gazole et essence au quai, douches, wifi, huiles usagées, tri sélectif, bar, restaurant, gardiennage 24 h sur 24 ; épicerie à 1 à 3 km. Levage et assistance sont à négocier. Taxi vers le centre historique."
+  ],
+  "histoire": [
+   [
+    "1819",
+    "Des colons français venus de Bordeaux et de Louisiane fondent la ville, d'abord nommée Fernandina de Jagua."
+   ],
+   [
+    "1913-1917",
+    "Construction du Palacio de Valle, de style néo-mauresque, à Punta Gorda."
+   ],
+   [
+    "2005",
+    "Le centre historique urbain de Cienfuegos est inscrit au patrimoine mondial de l'UNESCO."
+   ]
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Cienfuegos",
+   "https://www.noonsite.com/?p=58229",
+   "https://marinas.com/view/marina/7ecq4m2_Marlin_Marina_Cienfuegos_Cuba"
+  ],
+  "remarque": "La fiche ecured n'a pas pu être lue (site injoignable). Les pages noonsite et marinas.com n'ont pas été ouvertes : seul leur résumé dans les résultats de recherche a servi. Ce résumé confirme Punta Gorda, les 36 places, la VHF 19/16, l'ouverture 24 h sur 24 et l'Escambray. Attention : une autre « Marina Marlin Punta Gorda » existe à Santiago de Cuba, à ne pas confondre avec celle-ci.",
+  "_tours": 5,
+  "_cout_usd": 0.0939594,
+  "_faux": []
+ },
+ "verifie": true
+}

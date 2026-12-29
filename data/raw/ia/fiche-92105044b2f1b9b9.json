@@ -1,0 +1,65 @@
+{
+ "empreinte": "7b86bde25df0819c22dc8c7697b4e358f273392e",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "The Caves (Norman Island)",
+  "genre": "mouillage",
+  "pays": "Îles Vierges britanniques",
+  "zones": [
+   "Norman Island"
+  ],
+  "repere": "18.316, -64.625",
+  "texte_publie": "Seules des bouées de jour sont disponibles, et les règles de The Bight ne s'appliquent pas ici. Ces bouées sont payantes et dépendent des BVI ou d'exploitants privés.",
+  "guide": [
+   "Services et visite : Repas possibles à The Bight selon ouverture ; aucun plein/chantier aux sites de snorkeling. Restaurants de plage et bar flottant *Willy T* ; grottes de *The Caves* et *The Indians* pour le snorkeling."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Plusieurs bouées NPS (parc national), dont une pour l’annexe  ;  mouillage de jour (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Bouées obligatoires (Statut réglementaire)",
+    "Bouées NPT de jour  ;  ancrage déconseillé  ;  durée limitée à 90 min (à confirmer) (Détail du statut (texte court))"
+   ]
+  },
+  "voisins": [
+   "Privateer Bay (0.2 M)",
+   "The Bight (Norman Island) (0.4 M)",
+   "The Indians (1.0 M)",
+   "Benures Bay (1.0 M)",
+   "Little Harbour (Peter Island) (2.6 M)",
+   "Great Harbour (Peter Island) (3.4 M)",
+   "Coral Bay (3.9 M)",
+   "Deadman’s Bay (3.9 M)"
+  ],
+  "meme_ligne": [
+   "The Bight (Norman Island)",
+   "Benures Bay",
+   "The Indians",
+   "Pelican Island"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "The Caves s'ouvrent au pied des falaises de Treasure Point, sur la côte ouest de Norman Island, juste à l'extérieur de l'entrée de The Bight. Trois grottes à fleur d'eau s'enfoncent dans la roche : plus on avance, plus il fait sombre. Le site est très fréquenté pour le snorkeling et la plongée, avec beaucoup de petits poissons.",
+   "On y vient seulement pour la journée. Le site n'offre que des bouées de jour, payantes, qui relèvent des BVI ou d'exploitants privés. Plusieurs bouées du parc national sont posées, dont une réservée aux annexes. Mouiller sur ancre est déconseillé, et les règles de The Bight ne valent pas ici. Les bouées sont vite prises : il vaut mieux arriver tôt, ou laisser le bateau à The Bight et venir en annexe.",
+   "Il n'y a ni carburant ni chantier. Pour un repas, il faut retourner à The Bight, aux heures d'ouverture des restaurants. Le courant peut être fort devant les falaises."
+  ],
+  "histoire": [
+   [
+    "1750",
+    "Owen Lloyd enterre sur Norman Island une partie du trésor du galion espagnol Nuestra Señora de Guadalupe, que des habitants de Tortola déterrent ensuite en partie."
+   ]
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Norman_Island",
+   "https://blogs.baruch.cuny.edu/bvislandertraveller/?p=13",
+   "https://www.fodors.com/world/caribbean/british-virgin-islands/norman-island",
+   "https://theculturetrip.com/caribbean/british-virgin-islands/articles/uncovering-rhone-marine-park-and-norman-island-the-best-places-to-scuba-dive-in-the-british-virgin-islands"
+  ],
+  "remarque": "Aucune page officielle du National Parks Trust n'a été trouvée. Les mentions « bouées obligatoires » et « limite de 90 min » n'apparaissent que sur des sites tiers et ne figurent donc pas dans le texte. Le texte dit seulement que l'ancrage est déconseillé.",
+  "_tours": 6,
+  "_cout_usd": 0.116563,
+  "_faux": []
+ },
+ "verifie": true
+}

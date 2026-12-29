@@ -1,0 +1,73 @@
+{
+ "empreinte": "b45d4176d7ff7bf7a3c7939559826e2f28f362d3",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Boca Chita Harbor",
+  "genre": "port ou marina",
+  "pays": "États-Unis",
+  "zones": [
+   "Floride",
+   "Boca Chita Key"
+  ],
+  "repere": "25.524, -80.175",
+  "texte_publie": "Il faut se renseigner sur les prescriptions locales relatives au mouillage, à la nage et aux herbiers, sans mélanger Marine Stadium Marina avec le bassin. Elliott Key / Boca Chita offrent de petits bassins dépendant du parc : on contrôle la taille admise du bateau, l’état du quai et les conditions pour y passer la nuit.",
+  "guide": [
+   "Approvisionnement, chantier, déplacements et visite : Faire eau et carburant avant les îlots ; pas de chantier au parc. Balades, pique-nique et récif avec accès autorisé."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Oui (Accueil des visiteurs)",
+    "1.2 (Tirant d’eau à l’entrée (m))",
+    "Assujetti à la marée (Chenal)",
+    "Oui, à prendre en compte (Marée)",
+    "Le long d’un quai ; À couple (Type de poste)",
+    "10.7 (Longueur maximale (m))",
+    "1.2 (Tirant d’eau aux postes (m))",
+    "À l’arrivée seulement (Réservation)",
+    "60 (Prix pour un voilier de 12 m (nombre ; 0 = gratuit))",
+    "US$ (Devise)",
+    "Par nuit et par bateau (Unité du prix)",
+    "Rien d'inclus à confirmer  ;  pas d'électricité à l'île selon le NPS (Ce que le prix comprend (eau, électricité, wifi))",
+    "culture et patrimoine ; nature ; plongée (Activités)",
+    "Délicate, de jour seulement (Approche)",
+    "Absent (Électricité au quai)",
+    "Absent (Douches)",
+    "Absent (Supermarché ou épicerie)",
+    "Absent (Restaurant)",
+    "Absent (Bar ou snack)",
+    "Absent (Distributeur)"
+   ]
+  },
+  "voisins": [
+   "Elliott Key Harbor (4.4 M)"
+  ],
+  "meme_ligne": [
+   "Virginia Key",
+   "Marine Stadium Basin",
+   "Marine Stadium Marina",
+   "Black Point Marina",
+   "Elliott Key Harbor"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Boca Chita Key est un petit îlot du parc national de Biscayne, au sud de Miami. Un phare de 65 pieds domine son bassin tenu par le parc, à ne pas confondre avec Marine Stadium Marina, sur Virginia Key. Elliott Key, à 4,4 M, a aussi un petit port.",
+   "L'entrée n'a que 1,2 m à basse mer : on y entre de jour seulement, en tenant compte de la marée. On s'amarre au quai ou à couple, deux au plus, sans réservation. La longueur est limitée à 10,7 m. Vérifiez l'état du quai et les règles pour la nuit. La nuitée coûte 60 US$ par bateau, camping inclus. Un droit de jour de 25 US$ s'ajoute du vendredi au lundi.",
+   "L'île n'a ni eau, ni électricité, ni douches, ni commerce, ni chantier : faites l'eau et le carburant avant. Animaux interdits, déchets à remporter, moustiques. On s'y promène, on pique-nique, on plonge sur le récif. Renseignez-vous sur les règles de mouillage, de nage et de protection des herbiers."
+  ],
+  "histoire": [
+   [
+    "années 1930",
+    "Mark Honeywell fait construire le phare ornemental de Boca Chita Key."
+   ]
+  ],
+  "sources": [
+   "https://www.nps.gov/bisc/planyourvisit/bocachita.htm"
+  ],
+  "_tours": 5,
+  "_cout_usd": 0.08835420000000001,
+  "_faux": []
+ },
+ "verifie": true
+}

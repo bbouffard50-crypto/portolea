@@ -1,0 +1,99 @@
+{
+ "empreinte": "b3567694bdc463cdc6fd6f91184d601e6edaaa54",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Chub Cay Marina",
+  "genre": "port ou marina",
+  "pays": "Bahamas",
+  "zones": [
+   "Berry Islands",
+   "Chub Cay"
+  ],
+  "repere": "25.411, -77.905",
+  "texte_publie": "Les formalités de douane et d’immigration sont accessibles aux plaisanciers extérieurs au club chaque jour entre 7 h et 17 h. Avant de s’approcher, il faut appeler sur VHF 68 et détenir l’autorisation écrite du club. Aucun emplacement n’est proposé aux bateaux de passage. Le club facture 200 USD hors taxes pour la clearance (informations de son site vérifiées le 22 décembre 2026). Les abords dépendent de la marée, et le fond, sable ou herbiers, varie selon la rive.",
+  "guide": [
+   "Services et visite : Demander le stock d’eau, d’essence et de gazole au club, commerces limités. Aux cayes isolées telles que Hoffman’s Cay et Little Harbour Cay, ne compter ni sur pompe ni sur transport ; excursions de jour plutôt qu’un abri par front."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Non (club privé, pêche, commerce) (Accueil des visiteurs)",
+    "108 (Places au total (nombre))",
+    "0 (Places visiteurs (nombre))",
+    "48.8 (Longueur maximale (m))",
+    "68 (travail)  ;  16 (urgence) (Canal VHF)",
+    "Obligatoire (Réservation)",
+    "30 A, 50 A, 100 A (Ampérage (16 A, 32 A, 50 A…))",
+    "Oui (Aide à l’amarrage)",
+    "Oui (Accès contrôlé aux pontons)",
+    "Chub Cay même : douane 7h–17h  ;  déclaration Click2Clear avant l'arrivée (Port d’entrée le plus proche)",
+    "Île privée : entrée ou amarrage sans permission écrite facturés 5 000 USD (Sûreté : précision)",
+    "15 déc.–19 avr. (tarif wahoo le plus élevé) (Période chargée)",
+    "plongée ; pêche (Activités)",
+    "2.50 (Prix pour un voilier de 12 m (nombre ; 0 = gratuit))",
+    "US$ (Devise)",
+    "Par pied et par nuit (Unité du prix)",
+    "Eau et électricité comptées à part, au compteur (Ce que le prix comprend (eau, électricité, wifi))",
+    "Payant (Électricité au quai : tarif)",
+    "Payant (Plein d’eau au quai : tarif)",
+    "Payant (Gazole : tarif)",
+    "Payant (Essence : tarif)",
+    "Payant (Glace : tarif)",
+    "Sur place (Électricité au quai)",
+    "Sur place (Laverie)",
+    "Sur place (Glace)",
+    "Sur place (Supermarché ou épicerie)",
+    "Sur place (Restaurant)",
+    "3,6 (Tirant d’eau à l’entrée (m))",
+    "Balisé (Chenal)",
+    "Oui, à prendre en compte (Marée)",
+    "Oui, à prendre en compte (Courant)",
+    "Courants de marée forts sur les bancs au changement de marée  ;  force, horaires et sens non précisés. (Courant : de marée ou permanent, force, direction, quand passer)",
+    "Reste à flot (Assèche à basse mer)",
+    "À toute marée (Accès selon la marée)",
+    "Catway ou ponton flottant ; Le long d’un quai (Type de poste)",
+    "3,6 (Tirant d’eau aux postes (m))",
+    "Acceptés (Catamarans)",
+    "Bassin derrière un môle en pierre haut  ;  vent et courant de marée peuvent créer du clapot. (Calme : précision)",
+    "Calme, clapot par vent fort (Abri du bassin)",
+    "Dangers balisés, attention (Approche)"
+   ]
+  },
+  "voisins": [],
+  "meme_ligne": [
+   "Frazer’s Hog Cay",
+   "Hoffman’s Cay",
+   "Little Harbour Cay"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Chub Cay est une île privée au sud des Berry Islands, à environ 35 milles au nord-ouest de Nassau, gérée comme un club de membres. Sa marina de 108 places s'abrite derrière un haut môle en pierre ; par vent fort, le vent et le courant de marée y lèvent du clapot.",
+   "Aucun bateau de passage n'y trouve de place. Les non-membres peuvent y faire douane et immigration chaque jour de 7 h à 17 h, après une déclaration Click2Clear, avec l'autorisation écrite du club et un appel préalable sur VHF 68. Au 22 décembre 2026, le club demandait 200 USD hors taxes pour la clearance. Entrer sans permission est facturé 5 000 USD. Les abords dépendent de la marée, avec de forts courants sur les bancs ; le fond, sable ou herbiers, change d'une rive à l'autre.",
+   "Le club vend essence, gazole, eau et glace, mais mieux vaut lui demander son stock. Les commerces sont limités."
+  ],
+  "histoire": [
+   [
+    "1992",
+    "L'ouragan Andrew détruit une grande partie des installations du club de l'île, qui ne sont jamais reconstruites."
+   ],
+   [
+    "2004",
+    "Des investisseurs rachètent le club de Chub Cay en juillet."
+   ],
+   [
+    "2013",
+    "Un nouveau propriétaire achète Chub Cay en novembre et lance une rénovation complète de l'île et de sa marina."
+   ]
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Chub_Cay",
+   "https://chubcay.com/marina",
+   "https://soundingsonline.com/news/club-has-big-plans-for-bahamian-getaway/"
+  ],
+  "_tours": 2,
+  "_cout_usd": 0.048144599999999996,
+  "_faux": []
+ },
+ "verifie": true
+}

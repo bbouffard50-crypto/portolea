@@ -1,0 +1,65 @@
+{
+ "empreinte": "bd218c184ccdd9be729f07093df18366ab25abef",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Benures Bay",
+  "genre": "mouillage",
+  "pays": "Îles Vierges britanniques",
+  "zones": [
+   "Norman Island"
+  ],
+  "repere": "18.322, -64.607",
+  "texte_publie": "Le mouillage sur sable n'est possible qu'aux endroits où il est autorisé. Les bouées, payantes, relèvent des BVI ou d'exploitants privés.",
+  "guide": [
+   "Services et visite : Repas possibles à The Bight selon ouverture ; aucun plein/chantier aux sites de snorkeling. Restaurants de plage et bar flottant *Willy T* ; grottes de *The Caves* et *The Indians* pour le snorkeling."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Quelques bouées  ;  nombre, gestionnaire et réservation non publiés (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "1 à 3 bateaux (Capacité)",
+    "Calme (Calme)",
+    "Eau calme  ;  l'un des mouillages les plus tranquilles des BVI selon un blog (Calme : précision)",
+    "Plan d’eau calme (Houle et roulis)",
+    "Fréquenté (Affluence)",
+    "Haute saison des charters : arriver tôt pour trouver une place (Période chargée)",
+    "Très beau (Paysage)",
+    "Cristalline (Qualité de l’eau)",
+    "randonnée ; nature ; glisse (Activités)"
+   ]
+  },
+  "voisins": [
+   "The Bight (Norman Island) (0.7 M)",
+   "The Caves (Norman Island) (1.0 M)",
+   "Privateer Bay (1.2 M)",
+   "The Indians (1.4 M)",
+   "Little Harbour (Peter Island) (2.0 M)",
+   "Great Harbour (Peter Island) (2.5 M)",
+   "Deadman’s Bay (2.9 M)",
+   "Coral Bay (4.8 M)"
+  ],
+  "meme_ligne": [
+   "The Bight (Norman Island)",
+   "The Caves (Norman Island)",
+   "The Indians",
+   "Pelican Island"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Benures Bay est une petite baie de la côte nord-est de Norman Island, à l'est de l'entrée de The Bight, au pied de collines couvertes de végétation. Abritée des alizés, elle offre un plan d'eau calme et une eau très claire, et compte parmi les coins les plus paisibles des îles Vierges britanniques.",
+   "La baie ne reçoit que 1 à 3 bateaux. On jette l'ancre sur fond de sable, uniquement dans les zones où le mouillage est autorisé. Quelques bouées payantes y sont posées ; elles relèvent des BVI ou d'exploitants privés. En haute saison des charters, mieux vaut arriver tôt pour trouver une place.",
+   "La plage est rocheuse. Les récifs coralliens du bord abritent poissons et tortues, à observer avec masque et tuba. Des sentiers partent de la plage et montent sur les hauteurs de l'île, avec vue sur la baie. Il n'y a ni carburant ni chantier sur place ; The Bight se trouve à 0.7 mille."
+  ],
+  "histoire": [],
+  "sources": [
+   "https://yachtwarriors.com/destinations/british-virgin-islands/islands/benures-bay-norman-island",
+   "https://blog.mailasail.com/aqualuna/posts/2019/3/16/428-18-19-3n-064-w36-4",
+   "https://www.noonsite.com/place/british-virgin-islands/other-islands/norman-island/view/docking"
+  ],
+  "_tours": 5,
+  "_cout_usd": 0.0837119,
+  "_faux": []
+ },
+ "verifie": true
+}

@@ -1,0 +1,66 @@
+{
+ "empreinte": "a298cd5df8cb9d5663e9766fbf93f740356d02fc",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Montego Bay Yacht Club",
+  "genre": "port ou marina",
+  "pays": "Jamaïque",
+  "zones": [
+   "Jamaïque"
+  ],
+  "repere": "18.462, -77.942",
+  "texte_publie": "La marina compte 40 emplacements ; contact sur les canaux 16 / 68 ou au +1 876 979 8038 . Comme l’escale est un port d’entrée, les agents de l’immigration, de la douane et de la santé rejoignent le quai lorsqu’on les appelle en VHF. Le mouillage se fait uniquement sur le sable, dans la zone permise, avec de la houle et des récifs sur le pourtour.",
+  "guide": [
+   "Services et visite : Eau et électricité, gasoil et SP ; ateliers et accastillage de base. Fairview à 5 min en taxi pour les courses ; gros ravitaillement, voiture et plages de Montego Bay."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Oui (Accueil des visiteurs)",
+    "Balisé (Chenal)",
+    "Catway ou ponton flottant ; Le long d’un quai (Type de poste)",
+    "18 (Longueur maximale (m))",
+    "1.8 (Tirant d’eau aux postes (m))",
+    "45 (Prix pour un voilier de 12 m (nombre ; 0 = gratuit))",
+    "US$ (Devise)",
+    "Par pied et par nuit (Unité du prix)",
+    "Sur place à la marina, sur appel VHF 16. Gratuit jours ouvrables 9h-16h  ;  heures supplémentaires au-delà. (Port d’entrée le plus proche)",
+    "Téléphone ou VHF (Réservation)",
+    "Réserver en saison (Disponibilité des places)",
+    "Calme, clapot par vent fort (Abri du bassin)",
+    "Facile, même de nuit (Approche)",
+    "Sur place (Douches)",
+    "Sur place (Wifi)"
+   ]
+  },
+  "voisins": [
+   "Montego Bay (0.2 M)",
+   "Bogue Lagoon (0.7 M)"
+  ],
+  "meme_ligne": [
+   "Montego Bay",
+   "Bogue Lagoon"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Le club se trouve à Montego Freeport, au sud-ouest du centre de Montego Bay, sur la côte nord-ouest de la Jamaïque. On y entre par un chenal balisé, facile même de nuit. La marina a 40 places, sur catway ou le long du quai, jusqu'à 18 m et 1,8 m de tirant d'eau. Contact sur les canaux 16 / 68 ou au +1 876 979 8038 ; réservez en saison. Le bassin est calme, avec du clapot par vent fort. Dehors, on mouille seulement sur le sable de la zone permise, où entre la houle et que bordent des récifs.",
+   "C'est un port d'entrée : immigration, douane et santé viennent au quai sur appel VHF, gratuitement en semaine de 9h à 16h. Sur place : eau, électricité, gasoil et SP, douches, wifi, ateliers, accastillage de base, bar-restaurant et piscine. Courses à Fairview, à 5 min en taxi ; Montego Bay offre le gros ravitaillement, la location de voiture et les plages."
+  ],
+  "histoire": [
+   [
+    "2006",
+    "Le club est rénové, avec un nouveau bâtiment, des jardins et une petite piscine."
+   ]
+  ],
+  "sources": [
+   "https://www.moonjamaica.com/node/1047",
+   "https://www.jamaicaobserver.com/2026/11/15/marina-palms-puts-spotlight-montego-bays-waterfront/"
+  ],
+  "remarque": "Un article de 2026 relie l'ouragan Melissa (octobre 2025) à un site voisin de Montego Freeport, pas au club lui-même. Aucune page lue ne dit si la marina fonctionne normalement aujourd'hui : son état est à confirmer.",
+  "_tours": 6,
+  "_cout_usd": 0.1086289,
+  "_faux": []
+ },
+ "verifie": true
+}

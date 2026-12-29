@@ -1,0 +1,58 @@
+{
+ "empreinte": "7079c2d264133f28baa0a7f8d66381faa45ffd92",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Anse des Flamands",
+  "genre": "mouillage",
+  "pays": "Saint-Barthélemy",
+  "zones": [
+   "Saint-Barthélemy"
+  ],
+  "repere": "17.920, -62.857",
+  "texte_publie": "Les rades n'offrent pas la même exposition au vent et à la houle. On y relève des récifs, une zone de baignade et les servitudes liées à l'aéroport de Saint-Jean. Prendre une bouée ou passer la nuit n'est envisageable qu'après vérification des limites, des autorisations et de la météo. Il faut respecter les bouées de la réserve et s'interdire de mouiller sur les herbiers, sur le corail ou à proximité des câbles.",
+  "guide": [
+   "Services et déplacements : Plages, commerces et location selon accès routier ; pas de plein ou portique en rade confirmé."
+  ],
+  "faits_web": {},
+  "voisins": [
+   "Anse du Colombier (0.8 M)",
+   "Anse de Corossol (0.8 M)",
+   "Anse des Cayes (0.9 M)",
+   "Anse de Public (1.0 M)",
+   "Baie de Saint-Jean (1.4 M)",
+   "Port de Gustavia (1.5 M)",
+   "Rade de Gustavia (1.5 M)",
+   "Anse du Gouverneur (2.7 M)"
+  ],
+  "meme_ligne": [
+   "Baie de Saint-Jean",
+   "Anse de Corossol",
+   "Anse des Cayes"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "L'anse des Flamands s'ouvre sur la côte nord-ouest de Saint-Barthélemy, à l'est de l'anse du Colombier. Une longue plage de sable clair borde le quartier de Flamands, face à l'île Chevreau, dite aussi île Bonhomme. Tournée vers le nord, elle n'a pas la même exposition au vent et à la houle que les autres rades de l'île.",
+   "On y relève des récifs, et une zone de baignade occupe le devant de la plage ; les servitudes de l'aéroport de Saint-Jean touchent aussi le secteur. Avant de prendre une bouée ou de rester la nuit, vérifiez les limites, les autorisations et la météo. Respectez les bouées de la réserve et ne mouillez jamais sur les herbiers, le corail ou près des câbles.",
+   "À terre, la route dessert plages, commerces et location ; pas de plein de carburant ni de portique en rade."
+  ],
+  "histoire": [
+   [
+    "1996",
+    "Création de la réserve naturelle nationale de Saint-Barthélemy, qui englobe une partie de l'anse du Colombier voisine."
+   ]
+  ],
+  "sources": [
+   "https://www.agencedelenvironnement.fr/en/page/regulatory-zones",
+   "https://en.wikipedia.org/wiki/Anse_des_Flamands",
+   "https://en.wikipedia.org/wiki/Nature_Reserve_of_Saint_Barth%C3%A9lemy",
+   "https://www.agencedelenvironnement.fr/upload/Depliant-RN-2023-FR-US-68409571444b2.pdf"
+  ],
+  "remarque": "Aucun site officiel ne dit si le mouillage est autorisé dans l'anse des Flamands. La brochure de la réserve (PDF) n'a pas pu être lue. Le site de l'Agence territoriale de l'environnement indique seulement qu'on ne peut ancrer dans la réserve que dans certaines parties de Colombier et de Fourchue. Aucun statut légal propre aux Flamands n'est donc écrit dans la fiche. La mention de l'aéroport de Saint-Jean vient du texte publié et a été gardée, même si elle paraît peu adaptée à cette baie.",
+  "_tours": 8,
+  "_cout_usd": 0.18962860000000004,
+  "_faux": []
+ },
+ "verifie": true
+}

@@ -1,0 +1,74 @@
+{
+ "empreinte": "798bb93a95464559400d70eeaf27d0c826e4ad56",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Manchioneel Bay",
+  "genre": "mouillage",
+  "pays": "Îles Vierges britanniques",
+  "zones": [
+   "Cooper Island"
+  ],
+  "repere": "18.384, -64.515",
+  "texte_publie": "",
+  "guide": [
+   "Services et visite : Resto et petit appoint à Cooper ou Scrub selon ouverture ; avion/location accessibles depuis Beef, pas de plein ni chantier aux îlots de plongée."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "37 bouées : 17 blanches au premier arrivé, 20 orange réservables (BoatyBall)  ;  max 60 pi, 20 tonneaux (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Grand plan d’eau (Capacité)",
+    "18 (Longueur maximale (m))",
+    "E ; NE (Secteurs abrités du vent)",
+    "Souvent plein (Affluence)",
+    "Bouées blanches souvent pleines dès midi (Période chargée)",
+    "Animé en journée (Calme)",
+    "Court (moins de 200 m) (Trajet en annexe)",
+    "Absent (Poubelles)"
+   ]
+  },
+  "voisins": [
+   "RMS Rhone (1.5 M)",
+   "Deadman’s Bay (3.6 M)",
+   "Hodge's Creek Marina (3.8 M)",
+   "Trellis Bay (3.9 M)",
+   "James Young Marina (4.3 M)",
+   "Great Harbour (Peter Island) (4.4 M)",
+   "Marina Cay (4.7 M)",
+   "The Baths (4.8 M)"
+  ],
+  "meme_ligne": [
+   "Cooper Island",
+   "Ginger Island",
+   "Beef Island",
+   "Guana Island",
+   "Cam Bay",
+   "Scrub Island Marina",
+   "Marina Cay",
+   "The Dogs",
+   "Fallen Jerusalem Island"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Manchioneel Bay s'ouvre sur la côte ouest de Cooper Island, face à Salt Island, en bordure du Sir Francis Drake Channel. Le plan d'eau est vaste et abrité des vents d'est et de nord-est. Une plage de sable le borde, au pied d'un petit hôtel. La baie est animée en journée et souvent pleine.",
+   "On s'y amarre sur 37 bouées. Les 17 blanches sont prises au premier arrivé et souvent toutes occupées dès midi. Les 20 orange se réservent. Elles acceptent au plus 60 pieds (18 m) et 20 tonneaux. L'annexe a moins de 200 m à faire jusqu'aux pontons.",
+   "À terre, selon les horaires, on trouve un restaurant de plage, un bar à rhum avec une microbrasserie, un café et une boutique. Il n'y a pas de poubelles : les déchets restent à bord. On ne trouve ni carburant ni chantier ; l'aéroport et les loueurs sont à Beef Island. On peut nager avec masque et tuba depuis la plage."
+  ],
+  "histoire": [
+   [
+    "1867",
+    "Le paquebot RMS Rhone a sombré pendant un ouragan au large de Salt Island, à 1,5 mille environ de la baie ; son épave est un site de plongée."
+   ]
+  ],
+  "sources": [
+   "https://cooperislandbeachclub.com/yachtsmen/",
+   "https://en.wikipedia.org/wiki/Cooper_Island_(British_Virgin_Islands)"
+  ],
+  "remarque": "J'ai ramené la description à environ 770 caractères. J'ai retiré l'interdiction de mouiller dans le champ de bouées, parce qu'aucun site officiel ne la confirme. J'ai aussi retiré quelques détails secondaires : le wifi, la glace, le centre de plongée et la position des bouées orange. Les sites ne donnent pas tous le même nombre de bouées. J'ai gardé 37, le chiffre du club de plage, qui correspond aux faits relevés sur les cartes. La date du naufrage du Rhone (1867) vient de mes connaissances : je ne l'ai pas vérifiée pendant cette recherche. Je n'ai pas fait de nouvelle recherche pour cette correction.",
+  "_tours": 2,
+  "_cout_usd": 0.04747660000000001,
+  "_faux": []
+ },
+ "verifie": true
+}

@@ -1,0 +1,67 @@
+{
+ "empreinte": "2519444468c49ea1f1154b3da800a5ac42028548",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "La Sagesse Bay",
+  "genre": "mouillage",
+  "pays": "Grenade",
+  "zones": [
+   "Grenade"
+  ],
+  "repere": "12.021, -61.671",
+  "texte_publie": "Poste utilisable seulement par temps calme et peu visité par les plaisanciers à voile ; une nuit sur place n'est pas assurée, situation constatée le 22 décembre 2026.",
+  "guide": [
+   "Services, chantier et excursions : Restaurants, taxi et plage de La Sagesse ; pas d’essence à compter sans confirmation."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Non (Clearance sur place)"
+   ]
+  },
+  "voisins": [
+   "Saint David’s Harbour (0.5 M)",
+   "Port Egmont (3.0 M)",
+   "Le Phare Bleu Marina (3.3 M)",
+   "Whisper Cove Marina (3.7 M)",
+   "Woburn Bay (3.8 M)",
+   "Clarkes Court Boatyard and Marina (4.0 M)",
+   "Hog Island (4.3 M)",
+   "Port Louis Marina (4.8 M)"
+  ],
+  "meme_ligne": [
+   "Saint David’s Harbour",
+   "Grenada Marine"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "La Sagesse Bay s'ouvre sur la côte sud-est de Grenade, dans la paroisse de Saint David, à 0,5 mille à l'est de Saint David's Harbour. Une longue plage bordée de cocotiers ferme la baie. Derrière elle s'étendent un étang salé, des mangroves et des broussailles sèches où l'on observe de nombreux oiseaux. Au large, des récifs coralliens brisent une partie de la houle.",
+   "Le mouillage ne se prend que par temps calme et les voiliers de passage y viennent rarement. Le 22 décembre 2026, rien ne garantissait qu'on puisse y passer la nuit. Le mouillage abrité le plus proche se trouve à Saint David's Harbour. Aucune formalité d'entrée n'est possible sur place.",
+   "À terre, on trouve la plage, des restaurants, dont celui de l'hôtel installé dans l'ancien domaine, et des taxis. Ne comptez pas trouver d'essence sans l'avoir confirmé avant. On peut faire du snorkeling sur le récif."
+  ],
+  "histoire": [
+   [
+    "1987",
+    "L'ancien domaine colonial de La Sagesse est racheté pour devenir un hôtel-restaurant."
+   ],
+   [
+    "2004",
+    "L'ouragan Ivan ravage Grenade et endommage la végétation et les installations de la baie."
+   ]
+  ],
+  "sources": [
+   "https://www.internationalparks.org/grenada/La%20Sagesse",
+   "https://www.caribjournal.com/2026/10/12/la-sagesse-beach-hotel-grenada/",
+   "https://caribbeanbirdingtrail.org/?p=7782",
+   "https://protectedplanet.net/14188",
+   "https://issuu.com/caribbean-compass/docs/compass_online_may11/24",
+   "https://issuu.com/landmarine/docs/grenada/40"
+  ],
+  "remarque": "Recherches peu fructueuses sur le mouillage lui-même : je n'ai pu lire aucune page en entier (la page internationalparks.org a renvoyé une erreur 429). Les faits viennent des extraits des résultats de recherche. Le statut protégé n'apparaît pas dans le texte, car les registres se contredisent : aire établie en 1991 pour l'un, simple projet pour l'autre, et aucun site officiel ne le confirme. La date du 22 décembre 2026 est gardée parce qu'elle figure dans le texte publié. Les dates 1987 et 2004 en histoire ne reposent chacune que sur une seule source.",
+  "_tours": 6,
+  "_cout_usd": 0.1408025,
+  "_faux": []
+ },
+ "verifie": true
+}
