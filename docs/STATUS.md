@@ -31,8 +31,8 @@
   ports de Méditerranée française déjà en production (lot 4581501 identique sur prod). Fiches nouvelles en ligne seulement si elles passent D130.
 - 23/12 Complétion des 75 mouillages Croatie/Occitanie (« Compléter d'abord ») : sources (+91), faits (IA + tarifs officiels Telašćica, Kornati, Lastovo),
   74 textes Opus, traductions EN/DE/ES/PL. 28/75 passent D130 et sont admis ; 47 restent sur dev seulement (prix 34, fond 15, statut 12, source 9).
-  29/12 : sur main pour dev ; le fondateur veut les 28 en prod, mais sous le code de prod (sans D131) leurs textes font 28 à 44 car. : D130 refuse,
-  la mise en prod attend D131 en prod ou une décision du fondateur.
+  29/12 : EN PRODUCTION avec D131 (tag prod 9c31b950, arbre de main, promotion verte) : les 28 en 200 dans les 5 langues, texte D131
+  visible sur les 28 ; les 47 restent en 404 (D130). Le robot du commit composé prod + D131 avait trouvé 0 lien mort sur 14 163 pages.
 
 Historique complet des lots : `docs/STATUS-historique.md` (chercher par date ou Dxxx, ne pas lire en entier). État au 17/12/2026.
 
