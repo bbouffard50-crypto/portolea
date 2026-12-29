@@ -2,7 +2,7 @@
 - 23/12 Admin simplifiée (D141, 31 choix du fondateur) déployée sur admin.portolea.com le 23/12 sur le « Oui, déploie » du fondateur (robot VERT 50/50), fusionnée dans main le 29/12 (f17d1858, avec la page Concurrents D140) et redéployée, robot VERT 50/50 : six entrées (Aujourd'hui,
   Fiches, Communauté, Publier, Campagne, Outils), fiche unique à sections, menu bas sur téléphone, mots du quotidien ; tests admin verts.
   29/12 : oui du fondateur (« je valide les 2 choses »), décision renumérotée D141 (main avait pris D137), page Concurrents D140 fusionnée
-  dans l'onglet Campagne avec sa ligne « Aujourd'hui » (mentions des 30 jours). À faire : fusion dans main et mise en ligne sur son oui ; ligne « photos à valider » sans API.
+  dans l'onglet Campagne avec sa ligne « Aujourd'hui » (mentions des 30 jours). Fait le 29/12 : fusion dans main (f17d1858) et mise en ligne, robot VERT 50/50. À faire : ligne « photos à valider » sans API.
 - 23/12 Normandie (oui du fondateur) : « Deauville-Trouville » renommée « Deauville — bassin Morny » (adresse gardée), fiche Trouville-sur-Mer
   ajoutée (port de pêche, quais, halle ; aucune place de plaisance trouvée côté Trouville, à confirmer) ; ~1 350 blocs en attente traduits par langue.
 - 23/12 Mise en production du lot « retours Facebook » sur le « Oui, prod » du fondateur : lot composé sur le tag prod (6ac1130, sans bourse ni D131/D139),
