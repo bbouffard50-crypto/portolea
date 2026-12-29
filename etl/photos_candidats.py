@@ -90,6 +90,20 @@ def texte(meta, cle):
     return html.unescape(re.sub(r"<[^>]+>", "", meta.get(cle, {}).get("value", ""))).strip()
 
 
+def auteur(artiste):
+    """Le nom de l'auteur sans la mention du wiki d'origine (« X at English Wikipedia », « Y (Wikipedia:User:Y on en.wikipedia) ») :
+    le crédit exigé par la licence est le nom, et les fiches ne nomment aucune source (D036)."""
+    a = re.sub(r"\s*\((?:[^()]*\b(?:wiki[mp]edia|commons)\b[^()]*)\)", "", artiste, flags=re.I)
+    a = re.sub(r"\s+(?:at|on|from|sur|auf)\s+(?:the\s+)?(?:\w+\s+)?wiki[mp]edia\b.*$", "", a, flags=re.I)
+    return a.strip()[:80]
+
+
+def lien_licence(url):
+    """Le lien de licence en https, sans la page « deed » : le site ne sort que vers creativecommons.org et Commons."""
+    url = re.sub(r"^http://", "https://", url or "")
+    return re.sub(r"/deed(?:\.\w+)?$", "/", url)
+
+
 def licence(meta):
     nom = texte(meta, "LicenseShortName")
     if nom.lower() in ("public domain", "pd"):
@@ -112,8 +126,8 @@ def candidates(reponse, nom):
             continue
         description = re.sub(r"\s+", " ", texte(meta, "ImageDescription"))[:160]
         res.append({"id": f"{nom}-{len(res) + 1}", "titre": p["title"].removeprefix("File:").rsplit(".", 1)[0],
-                    "description": description, "auteur": texte(meta, "Artist")[:80] or "auteur inconnu",
-                    "licence": nom_licence, "licence_url": meta.get("LicenseUrl", {}).get("value", info["descriptionurl"]),
+                    "description": description, "auteur": auteur(texte(meta, "Artist")) or "auteur inconnu",
+                    "licence": nom_licence, "licence_url": lien_licence(meta.get("LicenseUrl", {}).get("value", info["descriptionurl"])),
                     "page": info["descriptionurl"], "fichier": info["thumburl"], "largeur": info["thumbwidth"]})
         if len(res) == RETENUES:
             break

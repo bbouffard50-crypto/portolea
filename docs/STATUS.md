@@ -1,4 +1,7 @@
 # État du projet
+- 29/12 Crédits photo de main (lot photos du 23/12) : 6 auteurs « … at English Wikipedia » ramenés au nom, 259 liens de licence en https sans
+  « deed », 106 couvertures d'itinéraire pointant des photos retirées purgées (65 escales rendues au choix automatique) ; etl/photos_candidats.py
+  nettoie désormais à la source (+ test). Ces 4 tests rouges bloquaient toute promotion et la nocturne (le build prod superpose le contenu de main).
 - 23/12 Admin simplifiée (D141, 31 choix du fondateur) déployée sur admin.portolea.com le 23/12 sur le « Oui, déploie » du fondateur (robot VERT 50/50), branche `claude/admin-simple-924bbe` : six entrées (Aujourd'hui,
   Fiches, Communauté, Publier, Campagne, Outils), fiche unique à sections, menu bas sur téléphone, mots du quotidien ; tests admin verts.
   29/12 : oui du fondateur (« je valide les 2 choses »), décision renumérotée D141 (main avait pris D137), page Concurrents D140 fusionnée
