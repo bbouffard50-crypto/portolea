@@ -13,6 +13,7 @@ let carte = null, repere = null;
 let polygones = [], polygone = [], dessin = false; // zone de mouillage (D026) : polygones tracés, puis celui en cours (sommets [lon, lat])
 let ouvert = null;                  // { genre: 'lieu' | 'zone', x } en cours de modification
 let sale = false, ajout = false, ongletActif = 'lieux';
+let fiab = {};                      // fiabilité par clé de lieu (/api/fiabilite, D142) : { note, raisons, verifiee_le, … }
 
 function el(tag, attrs = {}, ...enfants) {
   const n = document.createElement(tag);
@@ -78,12 +79,35 @@ function charger(etat) {
   afficherZones();
   if (ongletActif === 'zones') majCarte(E.lieux);
   document.dispatchEvent(new Event('etat')); // tableaux.js
+  if (!Object.keys(fiab).length) chargerFiabilite();
+}
+
+async function chargerFiabilite() {
+  try {
+    const r = await api('api/fiabilite');
+    fiab = Object.fromEntries(r.fiches.map(f => [f.k, f]));
+    document.dispatchEvent(new CustomEvent('fiabilite', { detail: r })); // sources.js
+    afficherLieux();
+    if (ouvert && ouvert.genre === 'lieu') ligneFiabilite(ouvert.x);
+  } catch { /* sans fiabilité : la liste s'affiche sans note */ }
+}
+
+function ligneFiabilite(x) {
+  const f = fiab[x.k];
+  $('l-fiabilite').textContent = !x.k ? 'Nouvelle fiche : à vérifier contre ses sources.' : f
+    ? `Note ${f.note}${f.raisons.length ? ` · ${f.raisons.join(' · ')}` : ' · rien à signaler'}` +
+      (x.verifiee_le ? ` · vérifiée le ${dateFr(x.verifiee_le)}` : f.relue ? ' · fiche relue' : '')
+    : x.verifiee_le ? `Vérifiée le ${dateFr(x.verifiee_le)}` : 'Jamais vérifiée.';
+  etatSection('l-sec-fiabilite', !x.k ? '' : f ? `note ${f.note}${x.verifiee_le || f.relue ? ', vérifiée' : ', jamais vérifiée'}`
+    : x.verifiee_le ? 'vérifiée' : 'jamais vérifiée');
 }
 
 function filtres() {
   const q = norm($('q').value), pays = $('f-pays').value, type = $('f-type').value, coord = $('f-coord').value, pub = $('f-pub').value;
+  const note = $('f-note').value;
+  const fiable = x => !note || (note === 'jamais' ? fiab[x.k] && !fiab[x.k].verifiee_le && !fiab[x.k].relue : (fiab[x.k] || {}).note === note);
   return E.lieux.filter(x => (!q || norm(`${x.nom} ${x.url || ''}`).includes(q)) && (!pays || zones[x.zone].pays === pays)
-    && (!type || x.type === type) && (!coord || x.coord === coord) && (!pub || x.pub === pub));
+    && (!type || x.type === type) && (!coord || x.coord === coord) && (!pub || x.pub === pub) && fiable(x));
 }
 
 function badges(x) {
@@ -91,7 +115,10 @@ function badges(x) {
   if (x.coord !== 'ok') b.push([x.coord, x.coord === 'nc' ? 'sans position' : 'à vérifier']);
   if (x.pub !== 'publie') b.push([x.pub, PUB[x.pub].toLowerCase()]);
   if (x.modifie_le) b.push(['modifie', 'modifié']);
-  return b.map(([c, t]) => el('span', { class: `a-badge a-badge--${c}` }, t));
+  const out = b.map(([c, t]) => el('span', { class: `a-badge a-badge--${c}` }, t));
+  const f = fiab[x.k];
+  if (f && f.note !== 'A') out.push(el('span', { class: `a-badge a-badge--${f.note}`, title: f.raisons.join(' · ') }, f.note));
+  return out;
 }
 
 function afficherLieux() {
@@ -354,6 +381,8 @@ async function ouvrirLieu(x, centrer, section) { // section : celle à déplier 
   $('l-description').value = x.description || '';
   casesActivites($('l-activites'), x.activites || []);
   etatSection('l-sec-texte', x.description ? 'votre texte' : 'texte tiré des guides');
+  $('l-verifiee').checked = false;
+  ligneFiabilite(x);
   $('l-voir').hidden = !x.url;
   if (x.url) $('l-voir').href = E.site + x.url;
   aidePosition();
@@ -404,7 +433,8 @@ async function enregistrerLieu(e) {
   const corps = { k: ouvert.x.k, nom: $('l-nom').value, sous_type: $('l-type').value, zone_key: $('l-zone').value,
     lat: $('l-lat').value.replace(',', '.'), lon: $('l-lon').value.replace(',', '.'), coord_status: $('l-coord').value,
     statut_publication: $('l-pub').value, note: $('l-note').value, nature_repere: $('l-nature').value,
-    zone: [...polygones, ...(polygone.length >= 3 ? [polygone] : [])] };
+    zone: [...polygones, ...(polygone.length >= 3 ? [polygone] : [])],
+    verifiee_le: $('l-verifiee').checked ? new Date().toISOString().slice(0, 10) : ouvert.x.verifiee_le || null };
   const texte = { description: $('l-description').value, activites: activitesCochees($('l-activites')) }; // api/lignes, après api/lieu
   dessin = false;
   if (!$('l-services').hidden) {
@@ -417,6 +447,7 @@ async function enregistrerLieu(e) {
     sale = false;
     charger(r.etat);
     rappeler();
+    chargerFiabilite(); // la note de la fiche enregistrée (en ligne : celle du dernier déploiement)
     // description et activités passent par api/lignes (le tableau d'édition en série), avec les valeurs que la fiche vient d'écrire
     if (texte.description !== (avant.description || '') || JSON.stringify(texte.activites) !== JSON.stringify(avant.activites || [])) {
       const r2 = await api('api/lignes', { lieux: [{ ...origine('lieu', r.k), ...texte }], zones: [] });
@@ -660,7 +691,7 @@ function initCarte() {
 if (window.maplibregl) initCarte();
 else $('carte').append(el('p', { class: 'a-aide' }, 'Carte indisponible (pas de connexion ?) : les formulaires restent utilisables.'));
 
-for (const id of ['q', 'f-pays', 'f-type', 'f-coord', 'f-pub']) $(id).addEventListener('input', afficherLieux);
+for (const id of ['q', 'f-pays', 'f-type', 'f-coord', 'f-pub', 'f-note']) $(id).addEventListener('input', afficherLieux);
 $('q-zones').addEventListener('input', afficherZones);
 $('onglet-lieux').addEventListener('click', () => onglet('lieux'));
 $('onglet-zones').addEventListener('click', () => onglet('zones'));

@@ -1,7 +1,63 @@
 /* Vue « Sources » : chaque collecte (scraping, API, agents web), son dernier passage, son bilan, les pages qu'elle nourrit et
-   son prochain passage planifié (admin/sources.py, /api/sources). Chargé après admin.js (el, api, $). */
+   son prochain passage planifié (admin/sources.py, /api/sources) ; en tête, la fiabilité des fiches (etl/fiabilite.py,
+   /api/fiabilite, D142) : indicateurs et fiches à vérifier d'abord. Chargé après admin.js (el, api, $, dateFr, fiab). */
 'use strict';
 (() => {
+  let fiabilite = null, montrees = 0;  // réponse de /api/fiabilite (reçue par admin.js), lignes « à vérifier » affichées
+  const PAGE = 50, NOTES = ['A', 'B', 'C', 'D'];
+  const pct = (n, total) => total ? ` (${Math.round(100 * n / total)} %)` : '';
+  const chiffre = (n, texte, classe) => el('li', classe ? { class: classe } : {}, el('strong', {}, String(n)), texte);
+
+  function chiffres(i) {
+    const s = i.surveillance;
+    const items = [
+      ...NOTES.map(n => chiffre(i.notes[n], `fiches en ${n}${pct(i.notes[n], i.fiches)}`)),
+      chiffre(i.completes, `fiches avec leurs 3 sources${pct(i.completes, i.fiches)}`),
+      chiffre(i.ports_site, `ports avec leur propre site sur ${i.ports}${pct(i.ports_site, i.ports)}`),
+      chiffre(i.liens.confirmes, `liens confirmés (la page cite le lieu) sur ${i.liens.total} · ${i.liens.actifs} seulement actifs`),
+      chiffre(i.liens.morts + i.liens.bloques, `liens morts ou bloqués à remplacer · ${i.liens.a_verifier} à vérifier`),
+      chiffre(i.verifiees, `fiches vérifiées (12 mois)${pct(i.verifiees, i.fiches)}`),
+      chiffre(i.jamais_verifiees, `fiches jamais vérifiées`),
+      chiffre(i.attente_site, `propositions des sites en attente (mail du lundi)`),
+      chiffre(i.attente_faits, `faits d’agents à relire · ${i.faits_acceptes} acceptés, ${i.faits_refuses} refusés`),
+      s ? chiffre(s.pages, `pages surveillées · passage du ${dateFr(s.date)} · ${s.changements_7j} changement${s.changements_7j > 1 ? 's' : ''} sur 7 jours` +
+        (s.en_retard ? ` · ${s.en_retard} en retard` : '') + (s.en_echec ? ` · ${s.en_echec} en échec` : ''))
+        : chiffre('—', 'surveillance : état absent'),
+    ];
+    $('s-chiffres').replaceChildren(...items);
+  }
+
+  const aVerifier = fiches => fiches.filter(f => f.note !== 'A').sort((a, b) =>
+    NOTES.indexOf(b.note) - NOTES.indexOf(a.note) || b.enjeu - a.enjeu || (a.verifiee_le || '').localeCompare(b.verifiee_le || '') || a.nom.localeCompare(b.nom, 'fr'));
+
+  function ligneFiche(f) {
+    const fiche = el('td', {}, el('button', { type: 'button', class: 'a-lien', 'data-k': f.k }, f.nom),
+      aide(`${E.libelles[f.type] || f.type} · ${f.pays_nom}${f.publie ? '' : ' · hors du site'}`));
+    const note = el('td', {}, el('span', { class: `a-badge a-badge--${f.note}` }, f.note));
+    const pourquoi = el('td', {}, f.raisons.join(' · '));
+    const quand = el('td', {}, f.verifiee_le ? dateFr(f.verifiee_le) : f.relue ? 'fiche relue' : 'jamais');
+    const faits = el('td', {}, f.attente ? `${f.attente}${f.attente_site ? ` dont ${f.attente_site} du site` : ''}` : '');
+    return el('tr', {}, fiche, note, pourquoi, quand, faits);
+  }
+
+  function afficherFiabilite() {
+    if (!fiabilite) return;
+    chiffres(fiabilite.indicateurs);
+    const liste = aVerifier(fiabilite.fiches);
+    montrees = Math.min(liste.length, Math.max(montrees, PAGE));
+    $('s-verifier').replaceChildren(...liste.slice(0, montrees).map(ligneFiche));
+    $('s-verifier-aide').textContent = `${liste.length} fiche${liste.length > 1 ? 's' : ''} hors A, les ports publiés et jamais vérifiés d’abord · ` +
+      `état du ${dateFr(fiabilite.date)}`;
+    $('s-verifier-plus').hidden = montrees >= liste.length;
+  }
+
+  document.addEventListener('fiabilite', e => { fiabilite = e.detail; afficherFiabilite(); });
+  $('s-verifier-plus').addEventListener('click', () => { montrees += PAGE; afficherFiabilite(); });
+  $('s-verifier').addEventListener('click', e => {  // ouvrir la fiche dans la vue carte (admin.js, tableaux.js)
+    const b = e.target.closest('[data-k]');
+    if (b && parCle[b.dataset.k]) { basculer('carte'); ouvrirLieu(parCle[b.dataset.k], true); }
+  });
+
 
   const quand = iso => new Date(iso).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
   const ilYa = iso => {

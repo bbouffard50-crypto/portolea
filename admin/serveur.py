@@ -52,6 +52,7 @@ import services_port  # noqa: E402
 import services_ports  # noqa: E402
 import sources_lieu  # noqa: E402
 import sources as collectes  # noqa: E402  (sources() plus bas : zones et lieux des sources)
+import fiabilite  # noqa: E402  (etl/ : fiabilité des fiches, D142)
 import publications  # noqa: E402
 import campagnes  # noqa: E402
 import concurrents  # noqa: E402
@@ -144,7 +145,8 @@ def etat():
                    "description": x.get("description") or "", "activites": x.get("activites") or [],
                    "nature": x.get("nature_repere") or "", "polygone": x.get("zone") or [],  # « zone » : l'île ou la zone
                    "reperes": x.get("reperes") or [],
-                   "modifie_le": corr["lieux"].get(x["ext_key"], {}).get("modifie_le")} for x in lieux],
+                   "modifie_le": corr["lieux"].get(x["ext_key"], {}).get("modifie_le"),
+                   "verifiee_le": x.get("verifiee_le")} for x in lieux],
         "zones": [{"k": z["ext_key"], "nom": donnees.nom_zone(z), "niveau": z["niveau"], "pays": z["pays"], "parent": z["parent"],
                    "texte": z.get("texte") or "", "activites": z.get("activites") or [], "url": d["chemins"][z["ext_key"]],
                    "modifie_le": corr["zones"].get(z["ext_key"], {}).get("modifie_le")} for z in zones],
@@ -250,7 +252,7 @@ def preparer_lieu(entree, zones, lieux_src, corr, courants):
         source = None
     else:
         raise ValueError("Lieu inconnu.")
-    entree = {**{k: courants.get(cle, {}).get(k) for k in ("description", "activites", "zone", "reperes")}, **entree}
+    entree = {**{k: courants.get(cle, {}).get(k) for k in ("description", "activites", "zone", "reperes", "verifiee_le")}, **entree}
     return cle, corrections.verifier_lieu(entree, source, zones), source
 
 
@@ -974,6 +976,8 @@ class Admin(http.server.BaseHTTPRequestHandler):
             return self.repondre(200, collectes.mesurer(donnees.charger()))
         if url.path == "/api/sources-lieu":  # sources d'une fiche : la sienne, puis celles de ses zones et de son pays
             return self.repondre(200, {"sources": sources_lieu.lire(parse_qs(url.query).get("cle", []))})
+        if url.path == "/api/fiabilite":  # bloc « Fiabilité » de la vue Sources et notes des lieux (D142)
+            return self.repondre(200, fiabilite.mesurer(donnees.charger()))
         if url.path == "/api/publications":  # vue « Publications » : ce poste, dev, prod, constructions en cours (D095)
             return self.repondre(200, publications.mesurer(SITE, "force" in parse_qs(url.query)))
         if url.path == "/api/sorties":  # vue « Clics » (D119) : l'espace KV SORTIES n'est lu que par l'admin en ligne

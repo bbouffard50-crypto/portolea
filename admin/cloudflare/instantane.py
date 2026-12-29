@@ -215,6 +215,9 @@ if __name__ == "__main__":
     # vue « Sources » (lot 4a) : l'état des collectes au déploiement
     (ICI / "genere/sources.json").write_text(json.dumps(serveur.collectes.mesurer(serveur.donnees.charger()), ensure_ascii=False,
                                                         separators=(",", ":")), encoding="utf-8")
+    # bloc « Fiabilité » (D142) : sources, vérifications et faits en attente par fiche, au déploiement
+    (ICI / "genere/fiabilite.json").write_text(json.dumps(serveur.fiabilite.mesurer(serveur.donnees.charger()), ensure_ascii=False,
+                                                          separators=(",", ":")), encoding="utf-8")
     parties = export()  # lot 4b
     (ICI / "genere/instantane.json").write_text(json.dumps({**instantane(), "export": parties}, ensure_ascii=False, separators=(",", ":")),
                                                 encoding="utf-8")

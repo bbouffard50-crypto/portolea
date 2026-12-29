@@ -7,7 +7,7 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import { arrondi } from "./evaluation.js";
 
 export const CHAMPS_LIEU = ["nom", "type", "sous_type", "zone_key", "lat", "lon", "coord_status", "note", "statut_publication",
-  "description", "activites", "nature_repere", "zone", "reperes", "autres_noms"];
+  "description", "activites", "nature_repere", "zone", "reperes", "autres_noms", "verifiee_le"];
 const CHAMPS_ZONE = ["nom", "parent", "texte", "activites"];
 const NATURES = ["mouillage", "repere"];
 const MIN_SOMMETS = 3;
@@ -21,6 +21,12 @@ const MAX_NOM = 150, MAX_NOTE = 1000, MAX_TEXTE = 1500;
 export const DEPOT = "bbouffard50-crypto/portolea", FICHIER = "data/admin/corrections.json";
 
 const erreur = (m) => new RangeError(m);
+// D142 : le jour où le fondateur a vérifié la fiche contre ses sources (AAAA-MM-JJ), ou rien
+const dateIso = (v) => {
+  if (!v) return null;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || Number.isNaN(Date.parse(v))) throw erreur("Date de vérification invalide (AAAA-MM-JJ).");
+  return v;
+};
 const longueur = (t) => [...t].length; // len() de Python : en caractères, pas en unités UTF-16
 const vide = (v) => v === null || v === undefined;
 
@@ -193,7 +199,7 @@ export function verifierLieu(edition, entree, source, zones) {
   }
   return { nom, type, sous_type: sousType, zone_key: entree.zone_key, lat, lon, coord_status: statut, note: texte(entree.note, MAX_NOTE, "Note"),
     statut_publication: entree.statut_publication, description: texte(entree.description, MAX_TEXTE, "Description"),
-    activites: activites(edition, entree.activites), nature_repere: nature, zone: z, reperes: r };
+    activites: activites(edition, entree.activites), nature_repere: nature, zone: z, reperes: r, verifiee_le: dateIso(entree.verifiee_le) };
 }
 
 export function verifierZone(edition, entree, z, zones) {
@@ -248,7 +254,7 @@ const ligneEtat = (E, corr) => (x) => ({ k: x.ext_key, nom: x.nom, type: x.type,
       lon: x.lon ?? null, coord: x.coord_status, note: x.note || "", pub: x.statut_publication,
       url: x.statut_publication === "publie" ? E.chemins_lieux[x.ext_key] ?? null : null, // donnees.charger : publiés seulement
       description: x.description || "", activites: x.activites || [], nature: x.nature_repere || "", polygone: x.zone || [],
-      reperes: x.reperes || [], modifie_le: (corr.lieux[x.ext_key] || {}).modifie_le ?? null });
+      reperes: x.reperes || [], modifie_le: (corr.lieux[x.ext_key] || {}).modifie_le ?? null, verifiee_le: x.verifiee_le ?? null });
 
 export function etat(inst, corr) {
   const E = inst.edition;
@@ -298,7 +304,7 @@ export function preparerLieu(inst, entree, corr, courants) {
   else if ((corr.lieux[cle] || {}).nouveau) source = null;
   else throw erreur("Lieu inconnu.");
   const cour = courants[cle] || {};
-  const e = { ...Object.fromEntries(["description", "activites", "zone", "reperes"].map((k) => [k, cour[k] ?? null])), ...entree };
+  const e = { ...Object.fromEntries(["description", "activites", "zone", "reperes", "verifiee_le"].map((k) => [k, cour[k] ?? null])), ...entree };
   return [cle, verifierLieu(E, e, source, parCle(E.zones)), source];
 }
 

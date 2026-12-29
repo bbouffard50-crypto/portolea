@@ -92,6 +92,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .a-badge--brouillon { background: var(--haut-fond); color: var(--large-fonce); }
 .a-badge--archive { background: var(--danger-fond); color: var(--danger); }
 .a-badge--modifie { background: var(--succes-fond); color: var(--succes); }
+.a-badge--A { background: var(--succes-fond); color: var(--succes); }
+.a-badge--B { background: var(--haut-fond); color: var(--large-fonce); }
+.a-badge--C { background: var(--alerte-fond); color: var(--alerte); }
+.a-badge--D { background: var(--danger-fond); color: var(--danger); }
+.a-fiabilite { margin-bottom: var(--espace-3); }
+.a-verifier { max-width: 1400px; margin-bottom: var(--espace-3); }
+.a-verifier td { vertical-align: top; }
+.a-case { display: flex; gap: var(--espace-2); align-items: center; }
 
 .a-form { display: flex; flex-direction: column; gap: var(--espace-3); }
 .a-form h2 { margin: 0; font: 600 22px/1.25 var(--font-display, inherit); }

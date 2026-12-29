@@ -67,6 +67,7 @@ export const ROUTES = {
   "GET /api/export": () => { throw new RangeError("Export : utilisez le lien « tout exporter » de la page (les fiches viennent par parties)."); },
   "POST /api/export": async (env, inst, e) => json(await exporter(env, inst, e.partie, Array.isArray(e.cles) ? e.cles : null)),
   "GET /api/sources": async (env) => json(await tableau(env, "sources")),
+  "GET /api/fiabilite": async (env) => json(await tableau(env, "fiabilite")), // D142 : fiabilité des fiches au déploiement
   "POST /api/import": async (env, inst, e) => {
     const r = await (e.kml ? importerKML : importer)(env, inst, e, aujourdhui());
     if (!r.corr) return r;

@@ -84,6 +84,14 @@
                 <option value="brouillon">Brouillons</option>
                 <option value="archive">Archivés</option>
               </select>
+              <select id="f-note" aria-label="Fiabilité" title="Fiabilité (Outils › Surveillance des sites sources) : sources de la fiche et vérification par le fondateur">
+                <option value="">Toute fiabilité</option>
+                <option value="A">A — sources complètes, vérifiée</option>
+                <option value="B">B — sources complètes, à vérifier</option>
+                <option value="C">C — une source manque</option>
+                <option value="D">D — aucune source</option>
+                <option value="jamais">Jamais vérifiées</option>
+              </select>
               <select id="f-coord" aria-label="Position" hidden>
                 <option value="">Toutes les positions</option>
                 <option value="ok">Position vérifiée</option>
@@ -233,6 +241,14 @@
             <div class="a-fiche__corps">
               <label>Note <textarea id="l-note" rows="3" maxlength="1000"></textarea></label>
               <p class="a-aide">Jamais affichée sur le site.</p>
+            </div>
+          </details>
+          <details class="a-fiche__section" id="l-sec-fiabilite" data-section="fiabilite">
+            <summary>Fiabilité <small></small></summary>
+            <div class="a-fiche__corps">
+              <p id="l-fiabilite" class="a-aide"></p>
+              <label class="a-case"><input type="checkbox" id="l-verifiee"> J’ai vérifié cette fiche aujourd’hui contre ses sources</label>
+              <p class="a-aide">Compte 12 mois pour la note. Jamais affiché sur le site.</p>
             </div>
           </details>
           <div class="a-actions a-actions--fixes">
@@ -530,9 +546,23 @@
         <p id="s-resume" class="a-aide"></p>
       </div>
       <p id="s-message" class="a-message" aria-live="polite"></p>
+      <section class="a-fiabilite">
+        <h2 class="a-ecarts__titre">Fiabilité des fiches</h2>
+        <p id="s-fiab-aide" class="a-aide">A : sources complètes et fiche vérifiée depuis moins de 12 mois · B : sources complètes, pas vérifiée
+          ou une proposition du site attend · C : une source manque ou son lien est mort · D : aucune source qui s’ouvre.</p>
+        <ul id="s-chiffres" class="a-chiffres"></ul>
+        <h3 class="a-ecarts__titre">À vérifier d’abord</h3>
+        <p id="s-verifier-aide" class="a-aide"></p>
+        <div class="a-table-defile"><table class="a-table a-verifier">
+          <thead><tr><th>Fiche</th><th>Note</th><th>Pourquoi</th><th>Vérifiée le</th><th>Faits en attente</th></tr></thead>
+          <tbody id="s-verifier"></tbody>
+        </table></div>
+        <button type="button" id="s-verifier-plus" class="a-bouton" hidden>Voir 50 de plus</button>
+      </section>
+      <h2 class="a-ecarts__titre">Collectes</h2>
       <div class="a-table-defile"><table class="a-table a-sources a-table--cartes">
         <thead><tr><th>Source</th><th>Dernier passage</th><th>Bilan et pages</th><th>Prochain passage</th></tr></thead>
-        <tbody id="s-corps"></tbody>
+        <tbody id="s-corps"></tbody
       </table></div>
     </main>
   </div>

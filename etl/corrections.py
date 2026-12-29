@@ -17,7 +17,7 @@ import import_points_gps as imp
 
 FICHIER = Path(__file__).resolve().parent.parent / "data/admin/corrections.json"
 CHAMPS_LIEU = ("nom", "type", "sous_type", "zone_key", "lat", "lon", "coord_status", "note", "statut_publication",
-               "description", "activites", "nature_repere", "zone", "reperes", "autres_noms")
+               "description", "activites", "nature_repere", "zone", "reperes", "autres_noms", "verifiee_le")
 # D026 : le point d'un lieu est soit dans le mouillage, soit un repère à proximité (bourg, quai, pointe, îlet) ; la zone de
 # mouillage, facultative, est un polygone [[lon, lat], …] tracé par le fondateur.
 NATURES = ("mouillage", "repere")
@@ -229,6 +229,12 @@ def verifier_lieu(entree, source, zones):
     if zone and nature != "repere" and type_ == "mouillage":
         lat, lon = centroide(zone)  # le point d'un mouillage délimité est le centre de sa zone (D026) ; un port garde son quai
         coord = "ok"
+    verifiee_le = entree.get("verifiee_le") or None  # D142 : le jour où le fondateur a vérifié la fiche contre ses sources
+    if verifiee_le is not None:
+        try:
+            date.fromisoformat(verifiee_le)
+        except (TypeError, ValueError):
+            raise ValueError("Date de vérification invalide (AAAA-MM-JJ).") from None
     cles = imp.bassin.par_pays().get(entree["zone_key"].split("/")[0], [])
     if cles and lat is not None and not any(imp.bassin.contient(imp.bassin.charger(c), lat, lon) for c in cles):
         # D109, D114 : dans l'emprise d'un des bassins de son pays, pas ailleurs
@@ -237,7 +243,7 @@ def verifier_lieu(entree, source, zones):
             "coord_status": coord, "note": _texte(entree.get("note"), MAX_NOTE, "Note"),
             "statut_publication": entree["statut_publication"],
             "description": _texte(entree.get("description"), MAX_TEXTE, "Description"), "activites": _activites(entree.get("activites")),
-            "nature_repere": nature, "zone": zone, "reperes": reperes}
+            "nature_repere": nature, "zone": zone, "reperes": reperes, "verifiee_le": verifiee_le}
 
 
 def verifier_zone(entree, zone, zones):
