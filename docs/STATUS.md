@@ -1,5 +1,5 @@
 # État du projet
-- 23/12 Admin simplifiée (D141, 31 choix du fondateur) déployée sur admin.portolea.com le 23/12 sur le « Oui, déploie » du fondateur (robot VERT 50/50), branche `claude/admin-simple-924bbe` : six entrées (Aujourd'hui,
+- 23/12 Admin simplifiée (D141, 31 choix du fondateur) déployée sur admin.portolea.com le 23/12 sur le « Oui, déploie » du fondateur (robot VERT 50/50), fusionnée dans main le 29/12 (f17d1858, avec la page Concurrents D140) et redéployée, robot VERT 50/50 : six entrées (Aujourd'hui,
   Fiches, Communauté, Publier, Campagne, Outils), fiche unique à sections, menu bas sur téléphone, mots du quotidien ; tests admin verts.
   29/12 : oui du fondateur (« je valide les 2 choses »), décision renumérotée D141 (main avait pris D137), page Concurrents D140 fusionnée
   dans l'onglet Campagne avec sa ligne « Aujourd'hui » (mentions des 30 jours). À faire : fusion dans main et mise en ligne sur son oui ; ligne « photos à valider » sans API.
