@@ -1,0 +1,70 @@
+{
+ "empreinte": "c3c39964db67991bd5f74e6c47cd9324d3aa2fc5",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Bahía de Guánica",
+  "genre": "mouillage",
+  "pays": "Porto Rico",
+  "zones": [
+   "Porto Rico"
+  ],
+  "repere": "17.960, -66.911",
+  "texte_publie": "Selon l’endroit, on trouve des marinas, un mouillage en rade ou un point où jeter l’ancre ; autour de Guánica et de La Parguera, il faut se méfier des récifs, des herbiers et des petits fonds ; à Rincón, la houle peut rendre le site inconfortable.",
+  "guide": [
+   "Services et visite : Courses, voitures et pièces surtout dans l’ouest urbain ; kayak au départ de La Parguera avec opérateur local."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "DRNA : bouées de mouillage installées, Guánica inclus  ;  nombre et gestion à vérifier (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "6–8 (Profondeur (m, ex. 3–8))",
+    "Restreint (zone, période) (Statut réglementaire)",
+    "Zone de réserve naturelle (DRNA)  ;  réglementation locale à vérifier avant mouillage (Détail du statut (texte court))",
+    "Trou à cyclone reconnu (Abri cyclonique)",
+    "Vigilance habituelle (Sûreté)",
+    "Article 2020 : peu de surveillance marine à Guánica, surtout le week-end (Sûreté : précision)",
+    "Animé en journée (Calme)",
+    "Jet-skis et vedettes rapides signalés dans la zone en 2020 (Calme : précision)"
+   ]
+  },
+  "voisins": [],
+  "meme_ligne": [
+   "La Parguera",
+   "Bahía de Boquerón",
+   "Puerto Real (Cabo Rojo)",
+   "Puerto de Mayagüez",
+   "Rincón"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "La baie de Guánica entaille la côte sud-ouest de Porto Rico, à l'ouest de Ponce. Étroite, elle s'enfonce loin entre des collines sèches jusqu'au bourg, ce qui lui vaut le surnom de fjord tropical. C'est un trou à cyclone reconnu.",
+   "On mouille par 6 à 8 m. Aux abords de Guánica, comme près de La Parguera plus à l'ouest, récifs, herbiers et petits fonds imposent une approche de jour. Le plan d'eau est animé en journée, avec jet-skis et vedettes rapides, et la surveillance en mer reste faible, surtout le week-end. Sur cette côte, on trouve selon l'endroit une marina, une rade ou un simple mouillage ; à Rincón, la houle peut rendre l'escale inconfortable.",
+   "À terre, la forêt sèche de Guánica se parcourt à pied, et les cayes de Caña Gorda, à l'est, se prêtent au snorkeling. Courses, location de voitures et pièces se trouvent surtout dans les villes de l'ouest ; à La Parguera, un opérateur local propose du kayak."
+  ],
+  "histoire": [
+   [
+    "1893",
+    "Le phare de Guánica est allumé à Punta Meseta, à l'entrée de la baie ; il est éteint en 1950 et n'est plus qu'une ruine."
+   ],
+   [
+    "25 juillet 1898",
+    "Les troupes américaines débarquent à Guánica, ce qui ouvre la campagne de Porto Rico pendant la guerre hispano-américaine."
+   ],
+   [
+    "XXe siècle",
+    "La Central Guánica, l'une des plus grandes sucreries des Caraïbes, tourne à Ensenada, sur la baie, jusqu'à sa fermeture en 1982."
+   ]
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Gu%C3%A1nica,_Puerto_Rico",
+   "https://en.wikipedia.org/wiki/Gu%C3%A1nica_Light",
+   "https://lighthousefriends.com/light.asp?ID=1176"
+  ],
+  "remarque": "Pour cette version, je n'ai fait aucune nouvelle recherche. J'ai corrigé la date de fermeture de la sucrerie (1982) et sa description (« des Caraïbes ») comme demandé. J'ai aussi retiré les chiffres que je n'avais pas vérifiés : 20 milles de Ponce, 400 m de large, 2 milles de long. Les dates du phare (1893, éteint en 1950) viennent seulement des extraits de recherche lus lors de la version précédente. J'ai retiré Fodor's des sources parce que je ne l'ai jamais ouvert ; la page Wikipédia du phare et lighthousefriends ne sont connues aussi que par ces extraits. Je n'ai pas mis le statut de réserve du DRNA ni les bouées de mouillage, faute d'un site officiel qui les confirme.",
+  "_tours": 2,
+  "_cout_usd": 0.0521326,
+  "_faux": []
+ },
+ "verifie": true
+}

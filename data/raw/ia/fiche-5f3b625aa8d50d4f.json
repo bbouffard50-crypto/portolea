@@ -1,0 +1,55 @@
+{
+ "empreinte": "97569f300e9927d0dbb2288ffbdfe03f4cbe5c22",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Massacre",
+  "genre": "mouillage",
+  "pays": "Dominique",
+  "zones": [
+   "Dominique"
+  ],
+  "repere": "15.348, -61.392",
+  "texte_publie": "Le site se trouve immédiatement au nord de Roseau. Le fond est sableux ; il faut contrôler la profondeur et le comportement du bateau sur son ancre, car les rafales catabatiques gênent davantage quand plusieurs unités sont à l’ancre. Les vents d’est sont bien tenus à distance, mais le ressac venu de l’ouest pénètre ; on ne peut pas compter sur une place assurée pour la nuit.",
+  "guide": [
+   "Services, déplacements et visite : Accès en annexe au rivage, sans infrastructure dédiée à Massacre ; avitaillement à Roseau, proche par la route ou en annexe."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Aucune bouée dédiée connue à Massacre  ;  bouées privées à Roseau (Markus au nord, Seacat au sud) (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "culture et patrimoine (Activités)"
+   ]
+  },
+  "voisins": [
+   "Mahaut (1.0 M)",
+   "Roseau (2.9 M)"
+  ],
+  "meme_ligne": [
+   "Mahaut"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Massacre est un village de la paroisse de Saint Paul, sur la côte ouest de la Dominique, tout de suite au nord de Roseau, à l'embouchure de la rivière du même nom ; Mahaut se trouve à 1 mille plus au nord. Le relief protège bien des vents d'est, mais le ressac d'ouest entre dans la rade et on ne peut pas compter y trouver une place sûre pour la nuit.",
+   "On mouille sur fond de sable. Contrôlez la profondeur et le comportement du bateau sur son ancre : les rafales catabatiques qui descendent des mornes gênent davantage quand plusieurs bateaux sont à l'ancre. Aucune bouée n'est réservée à Massacre ; les bouées privées se trouvent à Roseau, au nord et au sud de la rade.",
+   "On débarque en annexe sur la grève, sans aucun équipement prévu. Pour l'avitaillement, on va à Roseau, proche par la route ou en annexe. Le nom du village rappelle un épisode de l'histoire des Kalinagos."
+  ],
+  "histoire": [
+   [
+    "1674",
+    "Des colons anglais tuent environ 100 Kalinagos dans le village fondé par Thomas « Indian » Warner, assassiné par son demi-frère Phillip Warner, gouverneur d'Antigua."
+   ],
+   [
+    "Après 1674",
+    "Les Français donnent au lieu le nom de Massacre en souvenir de cette tuerie."
+   ]
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Massacre,_Dominica"
+  ],
+  "_tours": 4,
+  "_cout_usd": 0.0685931,
+  "_faux": []
+ },
+ "verifie": true
+}

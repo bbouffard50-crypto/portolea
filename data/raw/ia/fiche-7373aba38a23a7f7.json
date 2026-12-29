@@ -1,0 +1,63 @@
+{
+ "empreinte": "7e1f5163942e115d0e03a867177137d0cede4d42",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Bahía de Boquerón",
+  "genre": "mouillage",
+  "pays": "Porto Rico",
+  "zones": [
+   "Porto Rico"
+  ],
+  "repere": "18.019, -67.191",
+  "texte_publie": "Selon l’endroit, on trouve des marinas, un mouillage en rade ou un point où jeter l’ancre ; autour de Guánica et de La Parguera, il faut se méfier des récifs, des herbiers et des petits fonds ; à Rincón, la houle peut rendre le site inconfortable.",
+  "guide": [
+   "Services et visite : Courses, voitures et pièces surtout dans l’ouest urbain ; kayak au départ de La Parguera avec opérateur local."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "4–6 (Profondeur (m, ex. 3–8))",
+    "N ; NE ; E ; SE ; S (Secteurs abrités du vent)",
+    "SO ; O ; NO (Houle venant de)",
+    "Sur place (Essence)",
+    "Sur place (Plein d’eau au quai)",
+    "Sur place (Douches)",
+    "Belle plage (Plage)"
+   ]
+  },
+  "voisins": [
+   "Club Náutico de Boquerón (1.0 M)",
+   "Puerto Real (Cabo Rojo) (3.0 M)",
+   "Marina Pescaderia (3.3 M)"
+  ],
+  "meme_ligne": [
+   "Bahía de Guánica",
+   "La Parguera",
+   "Puerto Real (Cabo Rojo)",
+   "Puerto de Mayagüez",
+   "Rincón"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "La baie de Boquerón s'ouvre sur le passage de la Mona, côte ouest de Porto Rico, dans la commune de Cabo Rojo. Le village de Boquerón et sa plage publique bordent la rive est. Dans la région, on trouve selon l'endroit une marina, une rade ou un simple point de mouillage. Sur la côte sud, vers Guánica et La Parguera, récifs, herbiers et petits fonds exigent de la prudence. À Rincón, la houle peut rendre l'escale inconfortable.",
+   "On mouille par 4 à 6 m devant le village, à l'abri des vents du nord au sud en passant par l'est. La houle de sud-ouest, d'ouest ou de nord-ouest entre dans la baie. Carburant, eau à quai et douches sur place ; le club nautique est à 1 mille.",
+   "À terre, la rue piétonne du village aligne bars et restaurants de fruits de mer. Pour les courses, les voitures et les pièces, il faut aller dans les villes de l'ouest. Le kayak se pratique au départ de La Parguera avec un loueur local."
+  ],
+  "histoire": [
+   [
+    "1899",
+    "Le premier recensement américain compte 1 185 habitants dans le quartier de Boquerón."
+   ]
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Boquer%C3%B3n_Bay",
+   "https://en.wikipedia.org/wiki/Boquer%C3%B3n,_Cabo_Rojo,_Puerto_Rico",
+   "https://es.wikipedia.org/wiki/Boquerón_(Cabo_Rojo)"
+  ],
+  "_tours": 6,
+  "_cout_usd": 0.1038622,
+  "_faux": []
+ },
+ "verifie": true
+}

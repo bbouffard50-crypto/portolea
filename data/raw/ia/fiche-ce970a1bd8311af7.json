@@ -1,0 +1,64 @@
+{
+ "empreinte": "5169b75890da397a2fe24e139815149b8f9ee8d3",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Meads Bay",
+  "genre": "mouillage",
+  "pays": "Anguilla",
+  "zones": [
+   "Anguilla"
+  ],
+  "repere": "18.185, -63.139",
+  "texte_publie": "Sur les baies ouest/sud, le mouillage n’est possible que dans un secteur approprié et par temps convenable ; il faut éviter la route des ferries comme l’espace balisé réservé aux nageurs.",
+  "guide": [
+   "Eau, carburant, réparations, commerce et sorties : Restaurants, plages et véhicules à terre, pas de portique ou quai carburant confirmé."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Restreint (zone, période) (Statut réglementaire)",
+    "Hors Road Bay : permis de croisière exigé  ;  pas de mouillage de nuit (Détail du statut (texte court))",
+    "Non (Clearance sur place)",
+    "Road Bay (Sandy Ground), seul port d'entrée de l'île (Port d’entrée le plus proche)",
+    "marchés et gastronomie (Activités)",
+    "Absent (Plein d’eau au quai)",
+    "Absent (Travel-lift)",
+    "Absent (Aire de carénage)",
+    "16.7 (Longueur maximale (m))"
+   ]
+  },
+  "voisins": [
+   "Rendezvous Bay (1.8 M)",
+   "Sandy Island (2.0 M)",
+   "Blowing Point (2.7 M)",
+   "Road Bay (2.7 M)",
+   "Crocus Bay (4.5 M)",
+   "Little Bay (4.7 M)"
+  ],
+  "meme_ligne": [
+   "Shoal Bay East",
+   "Rendezvous Bay",
+   "Blowing Point",
+   "Sombrero Island"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Meads Bay est une longue plage de sable clair sur la côte nord-ouest d'Anguilla, à 2.7 milles à l'ouest-sud-ouest de Road Bay. Hôtels et restaurants la bordent. Juste derrière s'étend Meads Bay Pond, une lagune saumâtre où nichent des sternes.",
+   "Sur les baies de l'ouest et du sud, on ne mouille que dans un secteur adapté et par temps convenable, à l'écart de la route des ferries et de la zone balisée pour les nageurs. Les formalités se font à Road Bay (Sandy Ground), seul port d'entrée de l'île. Ici, un permis de croisière est exigé et le mouillage de nuit est interdit : l'escale se fait à la journée. La longueur des bateaux est limitée à 16.7 m.",
+   "À terre, on trouve des restaurants de plage et des véhicules à louer. Il n'y a ni eau ni carburant à quai, ni travel-lift, ni aire de carénage. Des tortues luth pondent parfois sur la plage : respectez les nids balisés."
+  ],
+  "histoire": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Meads_Bay_Pond",
+   "https://www.anguilla-beaches.com/meads-bay.html",
+   "https://www.gov.ai/document/forms/customs/Customs_Cruising%20Permit.pdf",
+   "https://theanguillian.com/?p=66900"
+  ],
+  "remarque": "J'ai raccourci la description à environ 840 caractères. J'ai retiré la mangrove, le village de Long Bay et le détail des repas pour gagner de la place. J'ai corrigé la direction en « ouest-sud-ouest » d'après le repère. La distance de 2.7 milles reste celle des voisins indiqués. Je n'ai pas fait de nouvelle recherche. Le permis de croisière et l'interdiction de mouiller la nuit viennent tels quels des faits relevés. Aucun fait historique établi n'a été trouvé, donc la liste « histoire » est vide.",
+  "_tours": 2,
+  "_cout_usd": 0.047548599999999996,
+  "_faux": []
+ },
+ "verifie": true
+}

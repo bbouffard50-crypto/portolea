@@ -1,0 +1,83 @@
+{
+ "empreinte": "81bb0b2e004545d57d40c846e69c73f3de6debf9",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Spanish Cay Marina",
+  "genre": "port ou marina",
+  "pays": "Bahamas",
+  "zones": [
+   "Abacos",
+   "Spanish Cay"
+  ],
+  "repere": "26.939, -77.525",
+  "texte_publie": "Le site figure parmi les points d'arrivée de la liste officielle. Pour les autres abris ou criques septentrionales, il faut s'appuyer sur une cartographie récente, car les bassins y sont peu profonds ; l'état des pontons et la taxe d'accès restent à vérifier, et aucun barème d'ensemble n'existe.",
+  "guide": [
+   "Services et visite : Appeler pour eau et carburant, peu de secours logistiques. Birding, pêche et plages ; autres cays du nord à traiter comme autonomes, pas de levage vérifié."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Oui (Accueil des visiteurs)",
+    "2.7 (Tirant d’eau à l’entrée (m))",
+    "16 (écoute, aussi hors bureau)  ;  12 (travail) (Canal VHF)",
+    "81 (Places au total (nombre))",
+    "76 (Longueur maximale (m))",
+    "2.4 (Tirant d’eau aux postes (m))",
+    "Acceptés (Catamarans)",
+    "En ligne (Réservation)",
+    "E ; SE (Houle venant de)",
+    "110 V ; 220 V (Tension au quai)",
+    "30 A, 50 A, 100 A (monophasé)  ;  100 A triphasé (Ampérage (16 A, 32 A, 50 A…))",
+    "De jour (Gardiennage)",
+    "Oui (Aide à l’amarrage)",
+    "Oui (Clearance sur place)",
+    "Dédouanement sur place, à la marina (dock master) (Port d’entrée le plus proche)",
+    "108 (Prix pour un voilier de 12 m (nombre ; 0 = gratuit))",
+    "US$ (Devise)",
+    "Par nuit et par bateau (Unité du prix)",
+    "Rien d'inclus : eau (0,35 $/gal) et électricité facturées à part (Ce que le prix comprend (eau, électricité, wifi))",
+    "Du 15 mars au 15 sept. : tarif le plus élevé (3,75 $/pi/jour) (Période chargée)",
+    "Calme, clapot par vent fort (Abri du bassin)",
+    "Bon état (État des installations)",
+    "Chaleureux, aide à l’amarrage (Accueil)",
+    "Payant (Plein d’eau au quai : tarif)",
+    "Payant (Électricité au quai : tarif)",
+    "Sur place (Électricité au quai)",
+    "Sur place (Essence)",
+    "Sur place (Restaurant)",
+    "Sur place (Shipchandler)"
+   ]
+  },
+  "voisins": [],
+  "meme_ligne": [
+   "Fox Town",
+   "Walker’s Cay Marina",
+   "Grand Cay",
+   "Little Abaco Island"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Spanish Cay, île privée d'environ 3 milles au nord des Abacos, fait face à Coopers Town. Sa marina est un port d'entrée officiel : douane et immigration se règlent sur place auprès du dock master, en VHF 16 (veille aussi hors bureau) puis 12. Le chenal donne 2,7 m d'eau, les postes 2,4 m. Bassin calme, clapot par fort vent d'E ou de SE.",
+   "81 places, jusqu'à 76 m, catamarans acceptés ; réservation en ligne et aide à l'amarrage. Un voilier de 12 m paie 108 US$ la nuit, eau (0,35 $/gal) et électricité en sus ; du 15 mars au 15 sept., 3,75 $/pi/jour. Courant 110 V et 220 V, 30 A à 100 A, triphasé possible. Taxe d'entrée et état des pontons : appelez avant.",
+   "Carburant, eau sur appel, shipchandler, restaurant et gardiennage de jour, mais peu d'autre aide technique et pas de levage. À terre : plages, oiseaux, pêche. Les autres abris du nord sont peu profonds et sans barème commun : carte récente et autonomie de rigueur."
+  ],
+  "histoire": [
+   [
+    "Années 1960",
+    "L'île, propriété de la Couronne britannique, est achetée par l'homme d'affaires texan Clint Murchison, propriétaire des Dallas Cowboys."
+   ]
+  ],
+  "sources": [
+   "https://www.spanishcay.com/marina.htm",
+   "https://waterwayguide.com/marina/spanish-cay-marina-and-point-house-restaurant",
+   "https://www.noonsite.com/business/spanish-cay-marina/",
+   "https://www.frommers.com/destinations/spanish-cay/",
+   "https://en.wikipedia.org/wiki/Spanish_Cay_Airport"
+  ],
+  "_tours": 2,
+  "_cout_usd": 0.053716400000000004,
+  "_faux": []
+ },
+ "verifie": true
+}

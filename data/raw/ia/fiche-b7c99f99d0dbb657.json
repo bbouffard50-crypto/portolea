@@ -1,0 +1,70 @@
+{
+ "empreinte": "4db2167f7556a8c8a40f76655eea2475b825518e",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Rock Sound",
+  "genre": "mouillage",
+  "pays": "Bahamas",
+  "zones": [
+   "Eleuthera",
+   "Eleuthera"
+  ],
+  "repere": "24.831, -76.240",
+  "texte_publie": "",
+  "guide": [
+   "Services et visite : Villages, boutiques et livraison/achat à terre selon disponibilité ; eau et carburant direct non garantis à chaque arrêt. Voiture/taxi sur arrangement, cavernes et Ocean Hole à Rock Sound."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Grand plan d’eau (Capacité)",
+    "2–3 (Profondeur (m, ex. 3–8))",
+    "2 (Tirant d’eau maximal (m))",
+    "Oui, à prendre en compte (Marée)",
+    "SO ; O ; NO (Secteurs abrités du vent)",
+    "Oui (Clearance sur place)",
+    "Rock Sound même : douane et immigration au port (annuaire marinelink). (Port d’entrée le plus proche)",
+    "Court (moins de 200 m) (Trajet en annexe)",
+    "nature ; culture et patrimoine ; marchés et gastronomie (Activités)",
+    "Dangers balisés, attention (Approche)",
+    "Plage peu engageante (Plage)",
+    "Sur place (Supermarché ou épicerie)",
+    "Sur place (Marché)",
+    "Sur place (Restaurant)",
+    "Sur place (Gazole)",
+    "Sur place (Essence)",
+    "Sur place (Mécanique)",
+    "Sur place (Laverie)",
+    "À proximité (1 à 3 km) (Aéroport)",
+    "Absent (Ferry)"
+   ]
+  },
+  "voisins": [],
+  "meme_ligne": [
+   "Governor’s Harbour",
+   "Hatchet Bay"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Rock Sound est le principal bourg du sud d'Eleuthera. Il borde une vaste baie peu profonde sur la côte ouest de l'île. Les équipages qui descendent vers le sud y font souvent leur dernier avitaillement. La baie est abritée des vents de sud-ouest, d'ouest et de nord-ouest.",
+   "L'approche passe entre des dangers balisés et demande de l'attention. La marée compte : avec 2 à 3 m de fond, le tirant d'eau est limité à 2 m. On mouille sur un grand plan d'eau devant le quai public, à moins de 200 m en annexe. Rock Sound est un port d'entrée : douane et immigration sont sur place.",
+   "À terre, on trouve un supermarché, un marché, des restaurants, du gazole et de l'essence, un mécanicien et une laverie. L'aéroport est à 1 à 3 km, mais aucun ferry ne dessert le village. Eau et carburant ne sont pas toujours disponibles au quai. La plage est peu attrayante. Voiture ou taxi se prennent sur arrangement pour visiter les grottes et l'Ocean Hole, un trou bleu d'eau salée soumis à la marée."
+  ],
+  "histoire": [
+   [
+    "Avant la fin du XIXe siècle",
+    "Le village s'appelait Wreck Sound, un nom lié aux récifs et au sauvetage des cargaisons des navires échoués."
+   ]
+  ],
+  "sources": [
+   "https://www.kupi.com/en-ae/explore/bahamas/rock-sound/history",
+   "https://en.wikipedia.org/wiki/Rock_Sound,_Bahamas"
+  ],
+  "remarque": "J'ai raccourci la description à environ 840 caractères. J'ai retiré les points qui ne venaient que des extraits de recherche, faute d'avoir pu lire les pages : l'abri du nord-ouest par vent de nord, le quai en bois et les galeries de l'Ocean Hole. J'ai aussi retiré « baie ouverte à l'ouest », qui contredisait l'abri d'ouest. L'ancien nom Wreck Sound vient d'un site touristique non officiel.",
+  "_tours": 2,
+  "_cout_usd": 0.0479926,
+  "_faux": []
+ },
+ "verifie": true
+}

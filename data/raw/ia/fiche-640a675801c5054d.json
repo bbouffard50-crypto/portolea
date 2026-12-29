@@ -1,0 +1,62 @@
+{
+ "empreinte": "e4f7950d7402d13b6f1ab81f78ad9184f7c9d9da",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Pirate’s Bay",
+  "genre": "mouillage",
+  "pays": "Trinité-et-Tobago",
+  "zones": [
+   "Tobago"
+  ],
+  "repere": "11.330, -60.552",
+  "texte_publie": "Il s'agit d'un point d'entrée situé au nord. Le fond de sable et de vase tient l'ancre, par 25 à 50 pi selon l'endroit choisi dans la rade. Il faut dégager l'espace utilisé par les pêcheurs à la senne. L'escale reste soumise à l'autorisation et à l'état de la mer, et aucun tarif n'est confirmé.",
+  "guide": [
+   "Services, chantier et visite : Besoins de base au village, taxi, randonnée et plage. Pas de quai carburant signalé à Tobago ; eau et essence/diesel par bidons à organiser, pas de levage."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "15 bouées ERIC en 2 zones  ;  réservation sur tobago-moorings.com (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Grand plan d’eau (Capacité)",
+    "6–16 (Profondeur (m, ex. 3–8))",
+    "20 (Longueur maximale (m))",
+    "Restreint (zone, période) (Statut réglementaire)",
+    "Mouillage interdit dans les zones de bouées ERIC  ;  zone de pêche prioritaire (Détail du statut (texte court))",
+    "15 (Prix par nuit (nombre ; 0 = gratuit))",
+    "US$ (Devise)",
+    "Tarif ERIC approximatif, non daté  ;  paiement en ligne ou au bureau ERIC (Détail du prix)",
+    "Très beau (Paysage)"
+   ]
+  },
+  "voisins": [
+   "Man O’ War Bay (0.5 M)",
+   "Bloody Bay (4.9 M)"
+  ],
+  "meme_ligne": [
+   "Charlotteville",
+   "Man O’ War Bay"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Pirate's Bay borde la rive nord de Man O' War Bay, à la pointe nord-est de Tobago, tout près de Charlotteville, point d'entrée du nord de l'île. Plage au pied de pentes boisées, eau claire et récif propice au snorkeling.",
+   "Le fond de sable et de vase tient bien, par 25 à 50 pi selon l'endroit de la rade. Laissez libre l'espace des pêcheurs à la senne. L'institut ERIC gère 20 bouées en deux zones, l'une le long de Buccary Reef : on n'y mouille pas, réservation en ligne, tarif à partir d'environ 12 US$ la nuit. L'escale dépend de l'autorisation et de l'état de la mer.",
+   "La plage n'a aucun service. Charlotteville se rejoint en annexe ou par un sentier et un long escalier : courses de base, taxi, randonnée. Pas de quai carburant à Tobago : eau, essence et gazole en bidons, pas de levage."
+  ],
+  "histoire": [
+   [
+    "Août 2022",
+    "L'ERIC et la Direction des ressources marines et des pêches commencent à poser des bouées d'amarrage dans Man O' War Bay pour protéger les récifs des ancres."
+   ]
+  ],
+  "sources": [
+   "https://www.guardian.co.tt/news/yacht-mooring-buoy-installed-at-charlotteville-6.2.1527382.3ed2dc0d62",
+   "https://www.noonsite.com/news/tobago-new-mooring-field-for-mano-war-bay/",
+   "https://www.lonelyplanet.com/points-of-interest/pirate-s-bay/1398564"
+  ],
+  "_tours": 2,
+  "_cout_usd": 0.0330366,
+  "_faux": []
+ },
+ "verifie": true
+}

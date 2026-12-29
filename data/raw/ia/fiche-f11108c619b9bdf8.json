@@ -1,0 +1,69 @@
+{
+ "empreinte": "858e2e44cbfd973420186862ad429ca2e5205f0c",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Montego Bay",
+  "genre": "port ou marina",
+  "pays": "Jamaïque",
+  "zones": [
+   "Jamaïque"
+  ],
+  "repere": "18.464, -77.946",
+  "texte_publie": "Les agents de l’immigration, de la douane et de la santé viennent jusqu’à la marina quand on les appelle en VHF, l’escale étant un port d’entrée. On ne mouille que sur le sable et seulement dans la zone permise, avec de la houle et des récifs sur le pourtour.",
+  "guide": [
+   "Services et visite : Eau et électricité, gasoil et SP ; ateliers et accastillage de base. Fairview à 5 min en taxi pour les courses ; gros ravitaillement, voiture et plages de Montego Bay."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Sur réservation seulement (Accueil des visiteurs)",
+    "Balisé (Chenal)",
+    "Pendilles, cul au quai (Type de poste)",
+    "18 (Longueur maximale (m))",
+    "3 (Tirant d’eau aux postes (m))",
+    "Téléphone ou VHF (Réservation)",
+    "Oui (Clearance sur place)",
+    "Montego Bay même, port d'entrée officiel  ;  Kingston et Port Antonio aussi (Port d’entrée le plus proche)",
+    "30 (Aéroport (minutes en taxi))",
+    "Calme, clapot par vent fort (Abri du bassin)",
+    "Réserver en saison (Disponibilité des places)"
+   ]
+  },
+  "voisins": [
+   "Montego Bay Yacht Club (0.2 M)",
+   "Bogue Lagoon (0.9 M)"
+  ],
+  "meme_ligne": [
+   "Montego Bay Yacht Club",
+   "Bogue Lagoon"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "La marina occupe le fond de la baie de Montego Bay, sur la côte nord-ouest de la Jamaïque. Son chenal d'accès, balisé, passe entre les récifs. C'est un port d'entrée : appelés en VHF, les agents de l'immigration, de la douane et de la santé viennent jusqu'au ponton.",
+   "Les postes se prennent cul au quai sur pendilles, avec 3 m d'eau et 18 m de longueur au plus. Les visiteurs ne sont reçus que sur réservation, par téléphone ou VHF, à faire tôt en saison. Le bassin est calme, avec du clapot par vent fort. Pour mouiller, on jette l'ancre uniquement dans le sable de la zone autorisée ; la houle y entre et des récifs bordent le pourtour.",
+   "On trouve aux postes l'eau et l'électricité, du gasoil et de l'essence, des ateliers et un peu d'accastillage. Fairview, à 5 min de taxi, dépanne pour les courses ; le centre de Montego Bay sert au gros avitaillement, à la location de voiture et aux plages. L'aéroport est à 30 minutes en taxi."
+  ],
+  "histoire": [
+   [
+    "1494",
+    "Lors de son deuxième voyage, Christophe Colomb nomme la baie « Golfo de Buen Tiempo », le golfe du beau temps."
+   ],
+   [
+    "Période espagnole",
+    "Le port exporte du saindoux, du cuir et du bœuf, d'où viendrait le nom de Montego, tiré de l'espagnol « manteca »."
+   ],
+   [
+    "1831-1832",
+    "La révolte de Noël menée par Samuel Sharpe embrase les plantations autour de Montego Bay, où il est pendu en 1832."
+   ]
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Montego_Bay"
+  ],
+  "_tours": 2,
+  "_cout_usd": 0.051560600000000005,
+  "_faux": []
+ },
+ "verifie": true
+}

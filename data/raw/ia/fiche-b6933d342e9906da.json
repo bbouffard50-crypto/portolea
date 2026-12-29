@@ -1,0 +1,57 @@
+{
+ "empreinte": "08644b4ad4932edcc82db2177cbc72e5a585a4a1",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Little Bay",
+  "genre": "mouillage",
+  "pays": "Anguilla",
+  "zones": [
+   "Anguilla"
+  ],
+  "repere": "18.229, -63.071",
+  "texte_publie": "On prend une bouée du parc lorsqu'il en reste ; il ne faut supposer ni nuitée ni droit d'ancrage.",
+  "guide": [
+   "Eau, carburant, réparations, commerce et sorties : Falaise et snorkeling par mer calme ; aucun service nautique à Little Bay, taxi depuis une plage accessible."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Nombre inconnu  ;  Dept. of Fisheries and Marine Resources  ;  permis requis  ;  max 55 ft (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "16.7 (Longueur maximale (m))",
+    "Non (Clearance sur place)",
+    "Road Bay (Customs et Immigration), Anguilla (Port d’entrée le plus proche)",
+    "EC$ (Devise)",
+    "Inclus au permis de croisière  ;  selon tonnage et durée (jour à trois mois) (Détail du prix)"
+   ]
+  },
+  "voisins": [
+   "Crocus Bay (0.5 M)",
+   "Road Bay (2.2 M)",
+   "Shoal Bay East (2.4 M)",
+   "Sandy Island (2.9 M)",
+   "Blowing Point (3.7 M)",
+   "Rendezvous Bay (4.0 M)",
+   "Meads Bay (4.7 M)"
+  ],
+  "meme_ligne": [
+   "Crocus Bay"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Little Bay est une petite anse de la côte nord-ouest d'Anguilla, juste à l'ouest de Crocus Bay, de l'autre côté du promontoire. Sa plage étroite se niche au pied de hautes falaises ; on n'y accède que par la mer ou à la corde depuis le haut. La baie fait partie des parcs marins gérés par le Department of Fisheries and Marine Resources.",
+   "On prend une bouée du parc s'il en reste une libre ; leur nombre n'est pas connu et elles sont limitées à 55 pieds (16,7 m). Le permis requis est compris dans le permis de croisière ; la clearance se fait à Road Bay. Rien n'autorise à y passer la nuit ni à y mouiller sur ancre. L'anse devient exposée dès que la houle se lève.",
+   "Par mer calme, on nage le long des falaises au-dessus des coraux. Aucun service nautique ni commerce sur place : pour gagner le reste de l'île, on prend un taxi depuis une plage desservie par la route."
+  ],
+  "histoire": [],
+  "sources": [
+   "https://naturalresources.gov.ai/?p=99",
+   "https://naturalresources.gov.ai/wp-content/uploads/2022/02/NEW-MPA-Brochure.pdf"
+  ],
+  "remarque": "J'ai corrigé la position : la baie est juste à l'ouest de Crocus Bay, de l'autre côté du promontoire. J'ai aussi raccourci le texte pour rester sous 900 caractères. Crocus Bay n'est plus citée comme exemple de plage pour le taxi. Je n'ai trouvé aucun fait historique établi.",
+  "_tours": 2,
+  "_cout_usd": 0.041360400000000005,
+  "_faux": []
+ },
+ "verifie": true
+}

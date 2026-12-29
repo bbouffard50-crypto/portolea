@@ -1,0 +1,65 @@
+{
+ "empreinte": "7df2dcd1702765b7e151ea050c319439b7beefd4",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Puerto de San Juan",
+  "genre": "mouillage",
+  "pays": "Porto Rico",
+  "zones": [
+   "Porto Rico"
+  ],
+  "repere": "18.453, -66.114",
+  "texte_publie": "Port actif où se trouvent marinas et postes d'accueil : il est exclu d'attendre, de jeter l'ancre ou de s'amarrer à un quai sans consigne. La baie présente des fonds de nature variable. On compte 130 places, écoute sur VHF 16, téléphone +1 787 721 8062 , ouverture quotidienne de 8 h–17 h. Les formalités d'entrée aux États-Unis passent par CBP ROAM ou par la douane de San Juan. Tarif de marina sur devis.",
+  "guide": [
+   "Services et visite : Gasoil et SP à haut débit, eau et électricité, douches et WC modernes, laverie, eaux noires pompées fixe et mobile. West Marine San Juan ; courses complètes, Walmart, SuperMax à 5–10 min en taxi, locations, spécialistes et chantiers en agglomération. Vieux San Juan par la route ou bateau public."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Quai (Type de mouillage)",
+    "Aucune bouée visiteur signalée  ;  accostage à quai à la San Juan Bay Marina (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Grand plan d’eau (Capacité)",
+    "vase molle (Nature du fond)",
+    "9–10 (Profondeur (m, ex. 3–8))",
+    "24 (Longueur maximale (m))",
+    "Juin à novembre (saison cyclonique) (Saison défavorable)",
+    "Restreint (zone, période) (Statut réglementaire)",
+    "Mouillage seulement dans la zone désignée du chenal San Antonio  ;  accostage sur permis (projet) (Détail du statut (texte court))",
+    "Dangers balisés, attention (Approche)"
+   ]
+  },
+  "voisins": [
+   "Club Náutico de San Juan (1.5 M)"
+  ],
+  "meme_ligne": [
+   "Cataño",
+   "Bayamón"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Au nord-est de Porto Rico, la baie de San Juan est un grand plan d'eau abrité. On y entre sous les remparts d'El Morro, au pied du Vieux San Juan. Le port est très actif et compte marinas et postes d'accueil : interdit d'attendre, de mouiller ou de s'amarrer à un quai sans consigne. Les dangers sont balisés, mais il faut surveiller le trafic.",
+   "Les fonds sont de nature variable, souvent de la vase molle, avec 9 à 10 m. La marina offre 130 places, jusqu'à 24 m ; VHF 16, téléphone +1 787 721 8062, ouvert tous les jours de 8 h–17 h, tarif sur devis. L'entrée aux États-Unis se déclare via CBP ROAM ou à la douane de San Juan. La saison cyclonique va de juin à novembre.",
+   "À quai : gasoil, essence, eau, électricité, douches, laverie et pompage des eaux noires. Accastillage et supermarchés sont à quelques minutes en taxi. Le Vieux San Juan se rejoint par la route ou en bateau public."
+  ],
+  "histoire": [
+   [
+    "1521",
+    "La ville de San Juan Bautista de Puerto Rico est établie sur l'îlot qui ferme la baie au nord."
+   ],
+   [
+    "1539",
+    "Début de la construction du Castillo San Felipe del Morro, qui garde l'entrée de la baie."
+   ]
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/San_Juan_Bay",
+   "https://www.waterwayguide.com/marina/san-juan-bay-marina",
+   "https://marinas.com/view/marina/x1crpj_San_Juan_Bay_Marina_San_Juan_PR_United_States"
+  ],
+  "_tours": 4,
+  "_cout_usd": 0.0878944,
+  "_faux": []
+ },
+ "verifie": true
+}

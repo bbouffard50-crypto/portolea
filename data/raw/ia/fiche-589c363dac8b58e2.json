@@ -1,0 +1,73 @@
+{
+ "empreinte": "016cc924ffb902b9aa9bf8c8f5ba2b42fd29b136",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Great Bay",
+  "genre": "mouillage",
+  "pays": "Sint Maarten",
+  "zones": [
+   "Sint Maarten"
+  ],
+  "repere": "18.019, -63.052",
+  "texte_publie": "Il faut séparer l'activité marchande de la plaisance : on s'amarre au quai désigné, sans entraver les navires de croisière ni les navettes. Maho ne constitue pas un point de repli.",
+  "guide": [
+   "Services, sortie d’eau et sorties : Avitaillement, locations et commerces à Philipsburg ; ravitaillement nautique et levage à chercher dans le lagon."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Ancre ; Quai (Type de mouillage)",
+    "sable (Nature du fond)",
+    "2–9 (Profondeur (m, ex. 3–8))",
+    "S ; SE (Houle venant de)",
+    "Restreint (zone, période) (Statut réglementaire)",
+    "Mouillage interdit dans le chenal, près du chenal et dans le bassin d'évitage (PSG, juil. 2025) (Détail du statut (texte court))",
+    "À quitter en cas d’alerte (Abri cyclonique)",
+    "Juin–novembre (cyclones)  ;  abri limité, houle du S/SE (Saison défavorable)",
+    "Abri limité  ;  houle S/SE  ;  roulis possible par le trafic de bateaux (Calme : précision)",
+    "Fréquenté (Affluence)"
+   ]
+  },
+  "voisins": [
+   "Groot Baai Marina (0.5 M)",
+   "Dr. A. C. Wathey Cruise Facility (0.6 M)",
+   "Little Bay (0.7 M)",
+   "Cole Bay (1.9 M)",
+   "Simpson Bay Lagoon (2.1 M)",
+   "Lagoon Marina (Island Water World) (2.1 M)",
+   "Simpson Bay Marina (2.3 M)",
+   "Port de Plaisance (2.5 M)"
+  ],
+  "meme_ligne": [
+   "Philipsburg",
+   "Little Bay",
+   "Maho Beach"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Great Bay est la large baie ouverte au sud de Sint Maarten, devant Philipsburg, capitale de la partie néerlandaise. Le port de croisière occupe son côté est ; à l'ouest, la presqu'île de Fort Amsterdam la sépare de Little Bay.",
+   "On mouille sur sable par 2 à 9 m, ou l'on s'amarre au quai prévu pour la plaisance, sans gêner paquebots ni navettes : trafic commercial et yachts restent séparés. Mouillage interdit dans le chenal dragué du nord-est, dans son bassin d'évitage balisé de jaune et à leurs abords. L'abri est limité : houle de S à SE et sillages font rouler, et on part dès une alerte cyclonique. Maho n'offre pas de repli.",
+   "À terre, Philipsburg fournit avitaillement, locations et boutiques ; pour l'accastillage et la sortie d'eau, il faut gagner le lagon de Simpson Bay."
+  ],
+  "histoire": [
+   [
+    "1631",
+    "Les Néerlandais bâtissent Fort Amsterdam, fort triangulaire en pierre, sur la presqu'île entre Great Bay et Little Bay."
+   ],
+   [
+    "1644",
+    "Peter Stuyvesant échoue à reprendre le fort aux Espagnols et y perd une jambe."
+   ]
+  ],
+  "sources": [
+   "https://www.thedailyherald.sx/islands/port-st-maarten-issues-guidelines-for-dredged-channel-in-great-bay",
+   "https://en.wikipedia.org/wiki/Fort_Amsterdam_(Sint_Maarten)",
+   "https://en.wikipedia.org/wiki/Philipsburg,_Sint_Maarten"
+  ],
+  "_tours": 7,
+  "_cout_usd": 0.13838260000000002,
+  "_faux": []
+ },
+ "verifie": true
+}

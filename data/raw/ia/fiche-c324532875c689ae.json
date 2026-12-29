@@ -1,0 +1,74 @@
+{
+ "empreinte": "f26f4a52758e33523ae63125a55c2561db127f22",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Saint John’s Harbour",
+  "genre": "mouillage",
+  "pays": "Antigua-et-Barbuda",
+  "zones": [
+   "Antigua"
+  ],
+  "repere": "17.126, -61.863",
+  "texte_publie": "Le port reste en activité ; sans autorisation préalable, on n'accoste pas au quai réservé aux paquebots.",
+  "guide": [
+   "Approvisionnement, chantier, déplacements et visite : Acheter et louer une voiture à St John’s, plages et musée ; plein/levage à orienter vers un chantier ou marina dédiée."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "3–4 (Profondeur (m, ex. 3–8))",
+    "2.7 (Tirant d’eau maximal (m))",
+    "Restreint (zone, période) (Statut réglementaire)",
+    "Éviter le cercle d'évitage des paquebots  ;  fermeture aux yachts (2021) à vérifier (Détail du statut (texte court))",
+    "0 (Prix par nuit (nombre ; 0 = gratuit))",
+    "Mouillage gratuit  ;  droits de port et formalités à part (Détail du prix)",
+    "Dangers balisés, attention (Approche)"
+   ]
+  },
+  "voisins": [
+   "Heritage Quay (1.0 M)",
+   "Runaway Bay (1.2 M)",
+   "Deep Bay (1.4 M)",
+   "Dickenson Bay (2.2 M)",
+   "Five Islands Harbour (2.5 M)",
+   "Hermitage Bay (3.0 M)",
+   "Jolly Harbour Marina (3.7 M)"
+  ],
+  "meme_ligne": [
+   "Heritage Quay",
+   "Dickenson Bay",
+   "Runaway Bay"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Saint John’s Harbour s'ouvre sur la côte ouest d'Antigua, au pied de la capitale. C'est le premier port du pays, pour le commerce comme pour la croisière : un chenal dragué mène au port en eau profonde et aux quais des paquebots. Le port reste en activité. Fort James garde la rive nord de l'entrée.",
+   "Les voiliers mouillent dans la partie intérieure, entre le port en eau profonde et le front de mer. On y trouve 3–4 m sur un plateau de vase qui tient bien, pour un tirant d'eau de 2.7 m au plus. L'approche est balisée, mais demande de l'attention. Restez hors du cercle d'évitage des paquebots. Le mouillage est gratuit ; droits de port et formalités se paient à part. Sans autorisation préalable, on n'accoste pas au quai des paquebots.",
+   "En ville, on fait ses courses, on loue une voiture, on visite le musée et on rejoint les plages voisines. Pour le gasoil ou une sortie d'eau, il faut aller dans une marina ou un chantier équipé."
+  ],
+  "histoire": [
+   [
+    "1666",
+    "Lors de leur invasion d'Antigua, les Français tentent une attaque contre le port, qu'on appelle alors « The Cove »."
+   ],
+   [
+    "1706–1739",
+    "Les Britanniques construisent Fort James à l'entrée du port pour le protéger ; en 1773, il compte 36 canons."
+   ],
+   [
+    "1779",
+    "Fort Barrington est élevé sur Goat Hill, au sud de l'entrée du port. On le nomme d'après l'amiral Samuel Barrington."
+   ]
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/St._John%27s_Harbour,_Antigua_and_Barbuda",
+   "https://en.wikipedia.org/wiki/Fort_James,_Antigua_and_Barbuda",
+   "https://en.wikipedia.org/wiki/Fort_Barrington,_Antigua_and_Barbuda",
+   "https://www.noonsite.com/place/antigua-barbuda/antigua/st-johns-antigua/"
+  ],
+  "_tours": 6,
+  "_cout_usd": 0.1251263,
+  "_faux": []
+ },
+ "verifie": true
+}

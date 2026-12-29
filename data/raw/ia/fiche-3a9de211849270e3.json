@@ -1,0 +1,59 @@
+{
+ "empreinte": "ef50fa0e872908b2d06f4daa0cce59d1c71670e4",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Grand Anse Bay",
+  "genre": "mouillage",
+  "pays": "Grenade",
+  "zones": [
+   "Grenade"
+  ],
+  "repere": "12.026, -61.762",
+  "texte_publie": "Le plan d'eau est occupé en priorité par la zone d'amarrage Gren-Moor ; on ne peut mouiller l'ancre que dans le secteur nord réservé à cet effet, au nord de 12°02,05′N. Une eau calme n'est pas assurée ; le fond mêle sable et herbiers, et des nageurs fréquentent les lieux. On gagne la plage en annexe ; à pied, restaurants nombreux, banques, pharmacies et supermarchés sont accessibles.",
+  "guide": [
+   "Services, chantier et excursions : Courses, restauration, voiture et plage ; eau et fuel à demander au quai désigné, aucun portique lourd ici."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Champ Gren-Moor, Pandy Beach  ;  gestionnaire Gren-Moor Ltd  ;  réservation en ligne ou VHF 16 (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "5–15 (Profondeur (m, ex. 3–8))",
+    "Restreint (zone, période) (Statut réglementaire)",
+    "Ancrage interdit au sud de 12°02,05′N et au nord des feux de St George’s (Détail du statut (texte court))",
+    "Court (moins de 200 m) (Trajet en annexe)"
+   ]
+  },
+  "voisins": [
+   "Morne Rouge Bay (0.8 M)",
+   "Port Louis Marina (1.3 M)",
+   "Secret Harbour Marina (1.5 M)",
+   "Clarkes Court Boatyard and Marina (1.6 M)",
+   "The Carenage (1.7 M)",
+   "Prickley Bay Marina (1.7 M)",
+   "Mount Hartman Bay (1.8 M)",
+   "Prickly Bay (1.8 M)"
+  ],
+  "meme_ligne": [
+   "Morne Rouge Bay",
+   "True Blue Bay"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Grand Anse Bay s'ouvre sur la côte sous le vent du sud-ouest de la Grenade, entre St George's au nord et Morne Rouge Bay au sud. Une longue plage de sable clair borde la baie, avec des hôtels et des restaurants en arrière.",
+   "Le champ de bouées Gren-Moor, géré par Gren-Moor Ltd, occupe l'essentiel du plan d'eau ; on réserve une bouée en ligne ou sur la VHF 16. L'ancre n'est permise que dans le secteur nord délimité à cet effet. Les fonds vont de 5 à 15 m, sur du sable mêlé d'herbiers. Le plan d'eau n'est pas toujours calme, et des nageurs fréquentent la baie : on y circule avec prudence.",
+   "La plage est à moins de 200 m en annexe. À pied, on trouve de nombreux restaurants, des banques, des pharmacies et des supermarchés ; on peut aussi louer une voiture. L'eau et le gasoil se demandent au quai désigné. Il n'y a aucun moyen de levage lourd sur place."
+  ],
+  "histoire": [],
+  "sources": [
+   "https://waterwayguide.com/reviews/2-4332/grand-anse",
+   "https://marinas.com/view/marina/ywczly6_Gren-Moor_St_Georges_Grenada",
+   "https://nowgrenada.com/2018/01/grenada-inches-closer-to-2020-coastal-conservation-goal/"
+  ],
+  "remarque": "J'ai retiré la latitude qui bornait la zone de mouillage, et le texte parle maintenant d'un secteur nord délimité. J'ai aussi enlevé la phrase sur la houle et le clapot, que rien ne venait étayer. Je n'ai pas fait de nouvelle recherche pour cette correction. Comme dans la version précédente, j'ai laissé de côté le statut d'aire marine protégée, faute de site officiel, et le prix de la bouée, car les sources ne donnent pas le même chiffre.",
+  "_tours": 2,
+  "_cout_usd": 0.048672599999999996,
+  "_faux": []
+ },
+ "verifie": true
+}

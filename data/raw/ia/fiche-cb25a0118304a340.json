@@ -1,0 +1,79 @@
+{
+ "empreinte": "6097af5a465a0e80956f67f4c6dd3669f5acb9aa",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Schottegat",
+  "genre": "port ou marina",
+  "pays": "Curaçao",
+  "zones": [
+   "Curaçao"
+  ],
+  "repere": "12.118, -68.927",
+  "texte_publie": "Avant d'engager le passage vers Willemstad, il faut contacter Fort Nassau Port Control sur VHF 12. Les formalités d'arrivée, services douaniers et contrôle de l'immigration, se règlent à Willemstad. Pour sa clientèle, le chantier publie des tarifs 2026 libellés en USD ainsi qu'une taxe portuaire de 25 USD/semaine, à ne pas confondre avec l'autorisation de mouiller.",
+  "guide": [
+   "Services et visite : Eau et électricité aux pontons. Douches et WC, pompage eaux noires à Curaçao Marine. Carburant : quai pétrolier / Curaçao Marine, gasoil et SP. Portique 60 t, préciser type de coque, largeur et tirant ; Budget Marine, Island Water World, voileries, gréeurs, motoristes, réparation de coque. Mangusa à Willemstad, centre historique, véhicules."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Oui (Accueil des visiteurs)",
+    "Balisé (Chenal)",
+    "Pont ponton ouvert sur demande VHF 12, environ 10 à 20 min d'attente (Pont, écluse, horaires d’entrée)",
+    "110 V ; 220 V (Tension au quai)",
+    "US$ (Devise)",
+    "Par pied et par nuit (Unité du prix)",
+    "16 (Prix pour un voilier de 12 m (nombre ; 0 = gratuit))",
+    "Électricité et eau en sus  ;  caution de clé 10 US$ (tarif non daté) (Ce que le prix comprend (eau, électricité, wifi))",
+    "Dangers balisés, attention (Approche)",
+    "Sur place (Wifi)",
+    "Sur place (Stockage à sec)",
+    "Payant (Plein d’eau au quai : tarif)",
+    "Payant (Électricité au quai : tarif)",
+    "Payant (Wifi : tarif)"
+   ]
+  },
+  "voisins": [
+   "Kleine werf (0.7 M)",
+   "Royal Marine Services (2.4 M)",
+   "Piscadera Bay (2.6 M)",
+   "Blue Bay (3.4 M)",
+   "Jan Thiel Bay (3.7 M)",
+   "The Village Marina (4.2 M)",
+   "Asiento Marina (4.3 M)",
+   "Kima Kalki Marina (4.6 M)"
+  ],
+  "meme_ligne": [
+   "Willemstad",
+   "Curaçao Marine Zone"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Le Schottegat est la vaste rade intérieure de Willemstad, au bout de la baie de Sint Anna. La raffinerie d'Isla et le chantier de Curaçao Marine bordent ses rives. Avant d'engager le passage vers Willemstad, appeler Fort Nassau Port Control sur VHF 12. Le chenal est balisé. Le pont flottant s'ouvre à la demande sur ce canal, avec 10 à 20 min d'attente.",
+   "Aux pontons : eau et électricité en 110 V et 220 V (payantes), wifi, douches, WC et pompage des eaux noires. Gasoil et essence au quai pétrolier ou au chantier. Levage jusqu'à 60 t (indiquer le type de coque, la largeur et le tirant d'eau), stockage à terre, shipchandlers, voileries, gréeurs et motoristes. Le chantier affiche ses tarifs 2026 en USD. S'y ajoute une taxe portuaire de 25 USD/semaine, distincte de l'autorisation de mouiller.",
+   "Douane et immigration se règlent à Willemstad. On y trouve aussi le supermarché Mangusa, le centre historique et des loueurs de voitures."
+  ],
+  "histoire": [
+   [
+    "1915",
+    "Royal Dutch Shell construit la raffinerie d'Isla sur les rives du Schottegat."
+   ],
+   [
+    "1985",
+    "Shell cède la raffinerie au gouvernement de Curaçao, qui la loue ensuite à la compagnie vénézuélienne PDVSA."
+   ],
+   [
+    "1997",
+    "Le centre historique de Willemstad et son port sont inscrits au patrimoine mondial de l'UNESCO."
+   ]
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Willemstad"
+  ],
+  "remarque": "Correction faite : en 1985, Shell cède la raffinerie au gouvernement de Curaçao, qui la loue ensuite à PDVSA. Ce fait a maintenant sa propre entrée, datée 1985. J'ai retiré l'entrée sur le fort Nassau pour rester à 3 entrées et parce que ses dates ne venaient que d'extraits de recherche. Le tarif de 16 US$ par pied et par nuit, qui semble incohérent, n'est toujours pas repris. Le « portique » du dossier est rendu par « levage jusqu'à 60 t ».",
+  "_tours": 2,
+  "_cout_usd": 0.0856818,
+  "_faux": []
+ },
+ "verifie": true
+}

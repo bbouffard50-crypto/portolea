@@ -1,0 +1,58 @@
+{
+ "empreinte": "1581df500f3b64f90e2cfe223b222aa289b86c7c",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "North Sound",
+  "genre": "mouillage",
+  "pays": "Îles Caïmans",
+  "zones": [
+   "Grand Cayman"
+  ],
+  "repere": "19.359, -81.271",
+  "texte_publie": "Les places en marina ou à quai s’obtiennent après autorisation ; la traversée de la barrière corallienne et l’irrégularité des fonds sont à prendre en compte.",
+  "guide": [
+   "Services et visite : Demander carburant, eau et manutention adaptés à votre gabarit ; commerces, location et réparateurs surtout sur Grand Cayman."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Ancre ; Quai (Type de mouillage)",
+    "Grand plan d’eau (Capacité)",
+    "235 bouées publiques à Grand Cayman (Dept Environment)  ;  gratuites 3 h  ;  ≤60 pi (1 broche), ≤100 pi (2) (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "corail (Nature du fond)",
+    "2.5–3 (Profondeur (m, ex. 3–8))",
+    "3 (Tirant d’eau maximal (m))",
+    "Juin–novembre (cyclones)  ;  entrée déconseillée par vent du N ou plus de 20 nœuds (Saison défavorable)",
+    "Non (Clearance sur place)",
+    "George Town (Grand Cayman), avant de débarquer dans North Sound (Port d’entrée le plus proche)",
+    "Rouleur par certaines houles ou sillages (Houle et roulis)"
+   ]
+  },
+  "voisins": [
+   "Stingray City (2.2 M)"
+  ],
+  "meme_ligne": [
+   "Camana Bay",
+   "Cayman Islands Yacht Club",
+   "Stingray City"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "North Sound est le grand lagon peu profond du nord de Grand Cayman, fermé au large par une barrière de corail. Les fonds, irréguliers, vont de 2,5 à 3 m sur du corail ; tirant d'eau maximal 3 m. Franchissez la barrière par beau temps, jamais par vent du nord ni au-delà de 20 nœuds. Cyclones de juin à novembre.",
+   "Les formalités se font d'abord à George Town, pas sur place. On mouille sur ancre hors du corail. Grand Cayman compte 235 bouées publiques, gratuites 3 h : une broche jusqu'à 60 pieds, deux jusqu'à 100 pieds. Places en marina ou à quai sur autorisation. Houles et sillages rendent parfois le plan d'eau rouleur.",
+   "Demandez carburant, eau et manutention adaptés à la taille du bateau ; commerces, location et réparateurs sont surtout ailleurs sur l'île. Rum Point et Kaibo offrent plage, bars et restaurants. Stingray City est à 2,2 milles."
+  ],
+  "histoire": [],
+  "sources": [
+   "https://caymanresident.com/things-to-do/boating/best-places-to-boat",
+   "https://protectedplanet.net/12790",
+   "https://caymanlawschool.ky/n0c-storage/legislation2/marine_conservation_marine_parks_regulations_2007_revision.pdf"
+  ],
+  "remarque": "La description passe à 850 caractères environ, sous la limite. J'ai retiré trois phrases. 1) Little Sound : aucune page officielle actuelle ne confirmait l'interdiction de l'ancre. 2) Stingray City « en annexe » : aucune page lue ne le disait, c'était une déduction de la distance. 3) Les mangroves, les canaux et le kayak : je les ai retirés pour réduire la longueur. Le fond est maintenant décrit comme « corail » seulement, comme dans les faits cartographiques. Tous les faits du texte publié restent : l'autorisation pour une place en marina ou à quai, la traversée de la barrière et les fonds irréguliers. La liste histoire reste vide.",
+  "_tours": 2,
+  "_cout_usd": 0.0596006,
+  "_faux": []
+ },
+ "verifie": true
+}

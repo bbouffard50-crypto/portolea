@@ -1,0 +1,87 @@
+{
+ "empreinte": "be121c5facd3e676e53e3bd4e82328b877b57b04",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Marina Santiago de Cuba",
+  "genre": "port ou marina",
+  "pays": "Cuba",
+  "zones": [
+   "Cuba"
+  ],
+  "repere": "19.978, -75.878",
+  "texte_publie": "La marina et les formalités d’entrée dépendent d’un accord préalable. La plaisance n’est pas admise à Guantánamo.",
+  "guide": [
+   "Eau, carburant, chantier, courses et visite : Eau, carburant et courses à organiser à Santiago ; pas de levage ni de plein planifié à Marea. Excursions à terre seulement si autorisées."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Sur réservation seulement (Accueil des visiteurs)",
+    "Balisé (Chenal)",
+    "16 et 19 (72 aussi signalé) (Canal VHF)",
+    "Non, négligeable (Marée)",
+    "Le long d’un quai ; Catway ou ponton flottant (Type de poste)",
+    "3 (Tirant d’eau aux postes (m))",
+    "espagnol ; anglais (Langues parlées)",
+    "75 (Prix pour un voilier de 12 m (nombre ; 0 = gratuit))",
+    "US$ (Devise)",
+    "Par nuit et par bateau (Unité du prix)",
+    "Électricité et eau au ponton (rapport 2025) (Ce que le prix comprend (eau, électricité, wifi))",
+    "Calme, clapot par vent fort (Abri du bassin)",
+    "Dangers balisés, attention (Approche)",
+    "Très beau (Paysage)",
+    "Compris dans la nuitée (Plein d’eau au quai : tarif)",
+    "Compris dans la nuitée (Électricité au quai : tarif)",
+    "Payant (Gazole : tarif)",
+    "Sur place (Plein d’eau au quai)",
+    "Sur place (Électricité au quai)",
+    "Sur place (Gazole)",
+    "Sur place (Essence)",
+    "Sur place (Douches)",
+    "Sur place (Toilettes)",
+    "Sur place (Médecin)",
+    "À proximité (1 à 3 km) (Ferry)"
+   ]
+  },
+  "voisins": [
+   "Marina Marlin (0.5 M)",
+   "Bahía de Santiago de Cuba (2.5 M)"
+  ],
+  "meme_ligne": [
+   "Marea del Portillo",
+   "Bahía de Santiago de Cuba",
+   "Bahía de Guantánamo"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "La marina s'abrite dans la baie de Santiago de Cuba, sur la côte sud-est de l'île, en dedans du goulet que garde le château du Morro, dans un très beau cadre. L'escale se fait sur réservation : la place et les formalités d'entrée dépendent d'un accord préalable. La baie de Guantánamo, plus à l'est, est fermée à la plaisance.",
+   "Le chenal est balisé mais l'approche demande de l'attention. VHF 16 ou 19, le 72 aussi. Marée négligeable. On s'amarre à quai ou sur catway, par 3 m. Le bassin est calme, avec du clapot par vent fort. Compter 75 US$ la nuit pour un 12 m, eau et électricité comprises. Gazole payant, essence, douches, toilettes et médecin sur place ; on parle espagnol et anglais.",
+   "Un ferry part à 1 à 3 km. Eau, carburant et courses s'organisent à Santiago ; toute sortie à terre doit être autorisée."
+  ],
+  "histoire": [
+   [
+    "1638",
+    "Début de la construction du château de San Pedro de la Roca (le Morro), qui commande l'entrée de la baie."
+   ],
+   [
+    "octobre 1662",
+    "Des flibustiers anglais venus de la Jamaïque tiennent Santiago environ six jours et rasent la forteresse."
+   ],
+   [
+    "1997",
+    "Le château de San Pedro de la Roca est inscrit au patrimoine mondial de l'UNESCO."
+   ]
+  ],
+  "sources": [
+   "https://www.noonsite.com/place/cuba/santiago-de-cuba/view/clearance",
+   "https://en.wikipedia.org/wiki/Castillo_de_San_Pedro_de_la_Roca",
+   "https://whc.unesco.org/en/list/841"
+  ],
+  "remarque": "Fait de 1662 corrigé : environ six jours d'occupation, du 19 au 25 octobre, et forteresse rasée. J'ai aussi retiré la distance d'environ 10 km jusqu'à la ville, qu'aucune source ne confirmait.",
+  "_tours": 2,
+  "_cout_usd": 0.0395166,
+  "_faux": []
+ },
+ "verifie": true
+}

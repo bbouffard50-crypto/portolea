@@ -1,0 +1,65 @@
+{
+ "empreinte": "4ffa90f228e5002a704d4d90e3a52f17e3abd22d",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Bahía de las Calderas",
+  "genre": "mouillage",
+  "pays": "République dominicaine",
+  "zones": [
+   "Hispaniola"
+  ],
+  "repere": "18.223, -70.532",
+  "texte_publie": "Une crique praticable par beau temps ne doit pas être assimilée à un port officiellement habilité.",
+  "guide": [
+   "Services, déplacements et visite : Ravitaillement et transport à terre sur arrangement ; pas de pompe à flot ni de chantier vérifiés dans les îles. Visite de la région de Jaragua par opérateur."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Ancre (Type de mouillage)",
+    "6 (Profondeur (m, ex. 3–8))",
+    "Grand plan d’eau (Capacité)",
+    "Non (Clearance sur place)",
+    "Barahona : sortie internationale impossible à Las Salinas (rapport 2010) (Port d’entrée le plus proche)",
+    "Court (moins de 200 m) (Trajet en annexe)",
+    "Dangers balisés, attention (Approche)",
+    "Plan d’eau calme (Houle et roulis)",
+    "Calme (Calme)",
+    "Côte peu développée  ;  mouillage près du ponton de l'hôtel Salinas (Calme : précision)",
+    "Quelques bateaux (Affluence)",
+    "Agréable (Paysage)"
+   ]
+  },
+  "voisins": [
+   "Ceramar Shipyard (1.0 M)"
+  ],
+  "meme_ligne": [
+   "Las Salinas",
+   "Bahía de Ocoa",
+   "Barahona",
+   "Isla Beata",
+   "Isla Alto Velo"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "La baie de Las Calderas s'ouvre sur la côte sud d'Hispaniola, à l'ouest de Baní. La péninsule de Las Calderas la ferme à l'est, avec ses dunes, ses mangroves et ses salines. La Marine dominicaine y a une base navale : on reste à distance de la zone militaire.",
+   "On approche en surveillant les dangers balisés. On mouille sur ancre par 6 m, dans un grand plan d'eau calme et sans houle, près du ponton de l'hôtel de Las Salinas. L'annexe fait moins de 200 m jusqu'à la rive. La côte est peu bâtie et peu de bateaux s'y arrêtent. Le chantier Ceramar est à 1.0 M.",
+   "Cette crique praticable par beau temps n'est pas un port officiellement habilité. On n'y fait pas les formalités, et en 2010 on ne pouvait pas quitter le pays depuis Las Salinas ; le port d'entrée le plus proche est Barahona. Pas de pompe à flot ; vivres et transport sur arrangement. Des opérateurs proposent des visites de la région de Jaragua."
+  ],
+  "histoire": [
+   [
+    "1996",
+    "Les dunes de la péninsule de Las Calderas sont classées monument naturel par le décret 233-96."
+   ]
+  ],
+  "sources": [
+   "https://es.hispanopedia.com/wiki/Dunas_de_Ban%C3%AD"
+  ],
+  "remarque": "Description raccourcie à environ 900 caractères. Seule la page lue reste dans les sources. La mention de la base navale de Las Calderas repose sur des résultats de recherche (presse, GlobalSecurity) qui n'ont pas été ouverts. Le classement de 1996 vient d'un miroir de Wikipédia et non d'un site officiel. La phrase « pas de chantier » a été retirée, car le chantier Ceramar est à 1.0 M.",
+  "_tours": 2,
+  "_cout_usd": 0.0540524,
+  "_faux": []
+ },
+ "verifie": true
+}

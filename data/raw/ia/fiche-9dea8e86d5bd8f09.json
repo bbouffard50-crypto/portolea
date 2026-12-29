@@ -1,0 +1,82 @@
+{
+ "empreinte": "aae9bf5e285b647a35c95746bad5ec64e4436d66",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Bahía de Cienfuegos",
+  "genre": "mouillage",
+  "pays": "Cuba",
+  "zones": [
+   "Cuba"
+  ],
+  "repere": "22.128, -80.475",
+  "texte_publie": "L’accostage ou le mouillage n’est possible qu’après autorisation, dans la baie et aux abords du port. Les anciens tarifs ne sont pas retenus.",
+  "guide": [
+   "Eau, carburant, chantier, courses et visite : Eau, carbu et éventuelle assistance à Cienfuegos sur confirmation. Courses, taxi et patrimoine à terre ; levage à chiffrer."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "2–5 (Profondeur (m, ex. 3–8))",
+    "2 (Tirant d’eau maximal (m))",
+    "Oui, à prendre en compte (Marée)",
+    "E ; NE (Secteurs abrités du vent)",
+    "Trou à cyclone reconnu (Abri cyclonique)",
+    "Ancre devant la marina après instruction  ;  chenal balisé, pas de pilote obligatoire (Détail du statut (texte court))",
+    "Oui (Clearance sur place)",
+    "Marina Cienfuegos (Punta Gorda)  ;  statut à confirmer (Port d’entrée le plus proche)",
+    "Vols d’annexe signalés (Sûreté)",
+    "Relever et verrouiller l'annexe la nuit  ;  peu d'essence à bord de l'annexe (Sûreté : précision)",
+    "Bruyant la nuit (Calme)",
+    "Musique forte la nuit au club voisin de la marina (Calme : précision)",
+    "Dangers balisés, attention (Approche)",
+    "Plan d’eau calme (Houle et roulis)",
+    "50 postes à la marina Marlin (Punta Gorda), 60 m max  ;  bouées du mouillage non confirmées (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "60 (Longueur maximale (m))",
+    "Fort dans le chenal d'entrée  ;  attendre le flot ou le jusant pour entrer  ;  mouillage exposé au courant (Courant : de marée ou permanent, force, direction, quand passer)",
+    "Reste à flot (Assèche à basse mer)",
+    "À toute marée (Accès selon la marée)",
+    "Pas de seuil signalé  ;  chenal d'entrée profond et balisé, mouillage à 2 à 5 m (Accès selon la marée : hauteur du seuil, horaires, précision)"
+   ]
+  },
+  "voisins": [
+   "Marina Cienfuegos (1.2 M)",
+   "Alborán (1.3 M)"
+  ],
+  "meme_ligne": [
+   "Marina Cienfuegos",
+   "Puerto de Casilda",
+   "Trinidad"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "La baie de Cienfuegos, sur la côte sud de Cuba, est un vaste plan d'eau presque fermé, relié à la mer par un chenal étroit. On mouille au fond de la baie, près de la presqu'île de Punta Gorda, devant la Marina Cienfuegos. L'eau y reste plate et la baie sert de trou à cyclone.",
+   "On ne s'amarre ni ne mouille, dans la baie comme aux abords du port, qu'après autorisation. Les formalités se font sur place et les anciens tarifs ne sont pas retenus. Le chenal d'entrée est balisé et le pilote n'est pas obligatoire, mais le courant y est fort : il faut choisir son moment de marée. L'ancre se pose où on vous l'indique, par 2 à 5 m, à l'abri des vents d'E et de NE, avec un tirant d'eau de 2 m au plus. Le bateau reste exposé au courant.",
+   "À terre, on trouve de l'eau, du carburant, des courses et des taxis, et la ville ancienne se visite. La nuit, la musique d'un club voisin porte loin. Des vols d'annexe sont signalés : relevez-la et cadenassez-la."
+  ],
+  "histoire": [
+   [
+    "1819",
+    "Des colons d'origine française menés par Luis De Clouet fondent la ville au bord de la baie sous le nom de Fernandina de Jagua."
+   ],
+   [
+    "1917",
+    "Le négociant Acisclo del Valle achève à Punta Gorda son palais, qui mêle les styles mauresque, gothique et vénitien."
+   ],
+   [
+    "2005",
+    "L'UNESCO inscrit le centre historique de Cienfuegos sur la liste du patrimoine mondial."
+   ]
+  ],
+  "sources": [
+   "https://whc.unesco.org/ES/list/1202",
+   "https://en.wikipedia.org/wiki/Historic_Centre_of_Cienfuegos",
+   "https://www.cubanet.org/cultura/cienfuegos-y-algunos-de-sus-lugares-mas-representativos/",
+   "https://oncubanews.com/cuba/cienfuegos-la-perla-del-sur-de-cuba"
+  ],
+  "_tours": 3,
+  "_cout_usd": 0.08433969999999999,
+  "_faux": []
+ },
+ "verifie": true
+}

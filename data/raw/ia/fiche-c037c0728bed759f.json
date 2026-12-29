@@ -1,0 +1,45 @@
+{
+ "empreinte": "73fb69086321bc8134ce2cec2a3043a1537842cf",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Bloody Bay",
+  "genre": "mouillage",
+  "pays": "Jamaïque",
+  "zones": [
+   "Jamaïque"
+  ],
+  "repere": "18.348, -78.335",
+  "texte_publie": "Aucun tarif, aucune bouée pour la nuit ni aucun ponton de service ne sont assurés.",
+  "guide": [
+   "Services et visite : Courses à terre, taxis et voitures à Negril ; aucun plein à flot, levage ou accastillage confirmé dans ces anses."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "3 (Profondeur (m, ex. 3–8))"
+   ]
+  },
+  "voisins": [],
+  "meme_ligne": [
+   "Lucea Harbour",
+   "Negril"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Bloody Bay est une large anse de la côte ouest de la Jamaïque, au nord de Negril. Elle forme la moitié nord de Seven Mile Beach et se termine au sud à Rutland Point, au large duquel se trouve l'îlot de Booby Cay ; Long Bay lui fait suite vers le sud. Le rivage de sable blanc est bordé de grands hôtels et l'eau y est claire.",
+   "On mouille par 3 m environ sur fond de sable, de bonne tenue, à l'abri de la pointe nord. Venant du sud, passez au large de Booby Cay : entre l'îlot et la côte, le fond tombe par endroits à 2 m ou moins. Aucun tarif, aucune bouée pour la nuit ni aucun ponton de service ne sont assurés.",
+   "On se baigne depuis le bord. Courses, taxis et location de voitures se trouvent à Negril, à quelques milles au sud. Pas de carburant à flot, ni levage ni accastillage dans l'anse."
+  ],
+  "histoire": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Capture_of_John_Rackham",
+   "https://blog.mailasail.com/dawnbreaker/posts/2022/4/30/2050-bloody-bay"
+  ],
+  "remarque": "J'ai corrigé la géographie : Bloody Bay est la moitié nord de Seven Mile Beach. Elle se termine au sud à Rutland Point, avec Booby Cay au large, et Long Bay lui fait suite. La section histoire reste vide, car l'origine du nom et le lieu exact de la capture de Rackham (1720) ne sont pas établis. Je ne parle pas du statut de parc marin : le site officiel de la NEPA n'a pas pu être lu (erreur de certificat).",
+  "_tours": 2,
+  "_cout_usd": 0.0343446,
+  "_faux": []
+ },
+ "verifie": true
+}

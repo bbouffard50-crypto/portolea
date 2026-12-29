@@ -1,4 +1,9 @@
 # État du projet
+- 29/12 D131 après D138, en production sur le oui du fondateur : les 80 textes étoffés caducs des pages découpées (D138) refaits par `rediger_fiches.py --lieux`
+  (Opus rédige, Sonnet vérifie ; dossier avec les escales de la même ligne, « meme_ligne »), puis vérifiés fait par fait (4 agents, 1 210 faits : 729 justifiés
+  par les guides, 420 confirmés sur le web, 54 sans source retirés, 7 contredits corrigés ; rapport `d131-verification-faits.md` des notes), 420 blocs traduits
+  par langue. Guides corrigés à la source : Port St Charles 4,1 m à marée basse, Montego Bay YC +1 876 278 8913, St John’s port d’entrée (ABYMA, Douanes),
+  Treasure Cay marina non reconstruite (rachat 30/11/2026, 154 places prévues), Saint-Jean / Anse des Cayes hors Réserve, mouillage interdit dans l’axe de la piste.
 - 29/12 D144 Voyage déroulé, panneau d'escale EN PRODUCTION (tag prod 5c16243c, promotion 52626395305 verte, oui du fondateur « Oui, en prod ») : à chaque
   arrivée, un panneau reprend les blocs de la feuille du jour (photos créditées, Portolea score, agenda, mouillage, à faire, à terre, avitaillement, vidéos) ;
   colonne à droite à l'ordinateur, feuille du bas au téléphone ; l'escale dure le temps de lire (9 s au plus), un geste met en pause. Relecture indépendante

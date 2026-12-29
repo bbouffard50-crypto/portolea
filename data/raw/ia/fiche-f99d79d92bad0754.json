@@ -1,0 +1,73 @@
+{
+ "empreinte": "b2beca2b48b6f0d3c5f0eecade7710b9b9113df8",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Hatchet Bay",
+  "genre": "mouillage",
+  "pays": "Bahamas",
+  "zones": [
+   "Eleuthera",
+   "Eleuthera"
+  ],
+  "repere": "25.349, -76.493",
+  "texte_publie": "",
+  "guide": [
+   "Services et visite : Villages, boutiques et livraison/achat à terre selon disponibilité ; eau et carburant direct non garantis à chaque arrêt. Voiture/taxi sur arrangement, cavernes et Ocean Hole à Rock Sound."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "2 bouées à Farrington's Boaters Haven (est)  ;  les autres pourries (2017) (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Grand plan d’eau (Capacité)",
+    "3–6 (Profondeur (m, ex. 3–8))",
+    "N ; NE ; E ; SE ; S ; SO ; O ; NO (Secteurs abrités du vent)",
+    "Trou à cyclone reconnu (Abri cyclonique)",
+    "Délicate, de jour seulement (Approche)",
+    "0 (Prix par nuit (nombre ; 0 = gratuit))",
+    "Bouées louées par un restaurant en 2015  ;  ancrage libre, tarif actuel inconnu (Détail du prix)",
+    "culture et patrimoine (Activités)",
+    "Sur place (Supermarché ou épicerie)",
+    "Sur place (Eau en bidons)",
+    "Sur place (Restaurant)",
+    "Sur place (Électricité, électronique)",
+    "Reste à flot (Assèche à basse mer)",
+    "Ancrage libre  ;  aucune restriction trouvée. Bouées anciennes hors service depuis 2017. (Détail du statut (texte court))",
+    "Non (Clearance sur place)",
+    "Belle plage (Plage)",
+    "À proximité (1 à 3 km) (Laverie)"
+   ]
+  },
+  "voisins": [],
+  "meme_ligne": [
+   "Governor’s Harbour",
+   "Rock Sound"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Hatchet Bay est un ancien étang salé de la côte ouest d'Eleuthera, entre Gregory Town et Governor's Harbour, près du village d'Alice Town. On y entre par une passe étroite taillée dans la falaise. Les silos de l'ancienne plantation la signalent. L'entrée se fait de jour seulement et devient agitée quand le courant s'oppose au vent.",
+   "Le plan d'eau reste à flot avec 3 à 6 m et abrite de tous les secteurs : c'est un trou à cyclone reconnu. Le mouillage est gratuit. La tenue est médiocre sur un fond encombré de débris, et un orin est utile. Les anciennes bouées sont hors service depuis 2017, sauf 2 à l'est, à Farrington's Boaters Haven.",
+   "Alice Town a une épicerie, de l'eau en bidons, des restaurants et un dépannage électrique. La laverie est à 1 à 3 km et il n'y a pas de clearance. L'eau et le gasoil au quai ne sont pas garantis. En voiture ou en taxi, on visite les grottes de Hatchet Bay et les ruines de la plantation."
+  ],
+  "histoire": [
+   [
+    "après 1918",
+    "Une passe est creusée dans la roche pour relier l'étang fermé à la mer et charger de la pierre extraite sur place."
+   ],
+   [
+    "1984",
+    "Le gouvernement ferme la plantation de Hatchet Bay, qui avait fait vivre Alice Town avec ses élevages, ses commerces et sa centrale électrique."
+   ]
+  ],
+  "sources": [
+   "https://sailmagazine.com/?p=14520",
+   "https://www.bahamas.com/vendor/hatchet-bay-silos",
+   "https://www.tribune242.com/comments/cr/124/17578/",
+   "https://waterwayguide.com/land-area/332/hatchet-bay-eleuthera-bah"
+  ],
+  "_tours": 2,
+  "_cout_usd": 0.0426126,
+  "_faux": []
+ },
+ "verifie": true
+}

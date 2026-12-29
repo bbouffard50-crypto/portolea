@@ -1,0 +1,51 @@
+{
+ "empreinte": "af6a254ec420fc88120599fcd0e2f709aaf78d1b",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Anse des Cayes",
+  "genre": "mouillage",
+  "pays": "Saint-Barthélemy",
+  "zones": [
+   "Saint-Barthélemy"
+  ],
+  "repere": "17.912, -62.843",
+  "texte_publie": "Les rades n'offrent pas la même exposition au vent et à la houle. On y relève des récifs, une zone de baignade et les servitudes liées à l'aéroport de Saint-Jean. Prendre une bouée ou passer la nuit n'est envisageable qu'après vérification des limites, des autorisations et de la météo. Il faut respecter les bouées de la réserve et s'interdire de mouiller sur les herbiers, sur le corail ou à proximité des câbles.",
+  "guide": [
+   "Services et déplacements : Plages, commerces et location selon accès routier ; pas de plein ou portique en rade confirmé."
+  ],
+  "faits_web": {},
+  "voisins": [
+   "Baie de Saint-Jean (0.5 M)",
+   "Anse de Public (0.8 M)",
+   "Anse de Corossol (0.9 M)",
+   "Anse des Flamands (0.9 M)",
+   "Port de Gustavia (1.0 M)",
+   "Rade de Gustavia (1.0 M)",
+   "Anse du Colombier (1.7 M)",
+   "Anse du Gouverneur (1.9 M)"
+  ],
+  "meme_ligne": [
+   "Baie de Saint-Jean",
+   "Anse de Corossol",
+   "Anse des Flamands"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "L'Anse des Cayes est une petite crique de la côte nord de Saint-Barthélemy, entre l'Anse des Flamands à l'ouest et la Baie de Saint-Jean à l'est. Son fond est en grande partie tapissé de coraux, qui lui ont donné son nom, et de gros rochers ferment un bout de la plage. Par houle de nord, une vague de récif s'y lève et attire les surfeurs.",
+   "Sur cette côte, chaque rade reçoit le vent et la houle à sa manière. Récifs, zone de baignade et servitudes de l'aéroport de Saint-Jean réduisent la place disponible. On ne prend une bouée ou ne reste la nuit qu'après avoir vérifié les limites, les autorisations et la météo. Les bouées de la réserve sont à respecter, et l'ancre ne se jette jamais sur les herbiers, sur le corail ou près des câbles.",
+   "Un hôtel avec restaurant borde la plage. Les autres plages, les commerces et les loueurs se rejoignent par la route. Aucun poste de carburant ni portique n'est signalé dans la rade."
+  ],
+  "histoire": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Anse_des_Cayes",
+   "https://www.agencedelenvironnement.fr/en/page/regulatory-zones"
+  ],
+  "remarque": "Plusieurs pages n'ont pas pu être ouvertes (office du tourisme : erreur 404 ; agrégateur de plages : erreur 403). Les faits sur le corail, les rochers, le surf et l'hôtel viennent des résumés de recherche. On n'a pas pu confirmer si la crique fait partie de la réserve naturelle : la mention des bouées de la réserve est reprise du texte publié. Aucun fait historique établi n'a été trouvé.",
+  "_tours": 10,
+  "_cout_usd": 0.1851792,
+  "_faux": []
+ },
+ "verifie": true
+}

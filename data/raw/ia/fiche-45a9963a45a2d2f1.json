@@ -1,0 +1,69 @@
+{
+ "empreinte": "d8059c3161378923905b10aac45d363486fdc23e",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Puerto de Casilda",
+  "genre": "port ou marina",
+  "pays": "Cuba",
+  "zones": [
+   "Cuba"
+  ],
+  "repere": "21.754, -79.990",
+  "texte_publie": "Cette escale constitue un lieu à part : il ne faut pas supposer qu'on y accomplit les formalités d'entrée internationales valables pour Trinidad. Les anciens tarifs ont été mis de côté.",
+  "guide": [
+   "Eau, carburant, chantier, courses et visite : Eau, carbu et éventuelle assistance à Cienfuegos sur confirmation. Courses, taxi et patrimoine à terre ; levage à chiffrer."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Oui (Accueil des visiteurs)",
+    "Téléphone ou VHF (Réservation)",
+    "16 (Canal VHF)",
+    "Catway ou ponton flottant (Type de poste)",
+    "6 (Places au total (nombre))",
+    "Acceptés (Catamarans)",
+    "Non (Clearance sur place)",
+    "10 (Aéroport (minutes en taxi))",
+    "plongée ; culture et patrimoine (Activités)",
+    "Absent (Gazole)",
+    "Absent (Essence)",
+    "Sur place (Plein d’eau au quai)",
+    "Technique : récifs, casiers (Approche)",
+    "Balisé (Chenal)",
+    "Calme, clapot par vent fort (Abri du bassin)",
+    "Vétustes (État des installations)"
+   ]
+  },
+  "voisins": [
+   "Marlin Marina Trinidad (1.1 M)"
+  ],
+  "meme_ligne": [
+   "Marina Cienfuegos",
+   "Bahía de Cienfuegos",
+   "Trinidad"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Casilda est le petit port de Trinidad, à 5 km au sud de la ville, dans la baie de Casilda que ferme la péninsule d'Ancón ; la Marlin Marina Trinidad est à 1,1 mille. L'approche demande de l'attention : récifs et casiers bordent un chenal balisé. Le bassin est calme, avec du clapot par vent fort. Il offre 6 places sur catway ou ponton flottant, catamarans compris, et des installations vétustes. Réservation par téléphone ou sur le canal VHF 16.",
+   "C'est une escale à part : on n'y fait pas la clearance, et les formalités d'entrée internationales de Trinidad n'y sont pas acquises. Les anciens tarifs ont été abandonnés. Il y a de l'eau au quai, mais ni gazole ni essence. Pour le carburant et une éventuelle assistance, il faut aller à Cienfuegos, après confirmation. Un levage se chiffre au cas par cas. À terre : taxis, courses, l'aéroport à 10 minutes, la vieille ville de Trinidad et de la plongée sur les récifs."
+  ],
+  "histoire": [
+   [
+    "1808",
+    "Andrés Valdés Pino fonde le village de Casilda près de la ferme Peralta."
+   ],
+   [
+    "18 août 1963",
+    "Un avion venu des États-Unis bombarde les dépôts de carburant du port de Casilda."
+   ]
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Casilda_(Trinidad)"
+  ],
+  "_tours": 6,
+  "_cout_usd": 0.09228150000000002,
+  "_faux": []
+ },
+ "verifie": true
+}

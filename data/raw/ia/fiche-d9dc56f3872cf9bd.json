@@ -1,0 +1,63 @@
+{
+ "empreinte": "bebd286af9cdbd7560045199b97f267f029be402",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Dickenson Bay",
+  "genre": "mouillage",
+  "pays": "Antigua-et-Barbuda",
+  "zones": [
+   "Antigua"
+  ],
+  "repere": "17.160, -61.850",
+  "texte_publie": "On mouille sous le vent là où le sable est dégagé et où la réglementation l'autorise ; la houle venant du nord jusqu'à l'ouest rend l'endroit inconfortable.",
+  "guide": [
+   "Approvisionnement, chantier, déplacements et visite : Acheter et louer une voiture à St John’s, plages et musée ; plein/levage à orienter vers un chantier ou marina dédiée."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "2.8 (Profondeur (m, ex. 3–8))",
+    "Facile de jour (Approche)",
+    "Non (Clearance sur place)",
+    "English Harbour ou Jolly Harbour (St John's fermé aux yachts privés depuis 2021) (Port d’entrée le plus proche)",
+    "Court (moins de 200 m) (Trajet en annexe)",
+    "Oui (Débarquement les pieds dans l’eau)",
+    "Fréquenté (Affluence)",
+    "Animé en journée (Calme)",
+    "Très beau (Paysage)",
+    "Claire (Qualité de l’eau)",
+    "Grand plan d’eau (Capacité)",
+    "Aucune bouée signalée pour la baie  ;  mouillage à l'ancre (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)"
+   ]
+  },
+  "voisins": [
+   "Runaway Bay (1.0 M)",
+   "Saint John’s Harbour (2.2 M)",
+   "Heritage Quay (2.3 M)",
+   "Deep Bay (3.0 M)",
+   "Five Islands Harbour (4.6 M)"
+  ],
+  "meme_ligne": [
+   "Saint John’s Harbour",
+   "Heritage Quay",
+   "Runaway Bay"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Dickenson Bay est une large baie de sable blanc sur la côte nord-ouest d'Antigua, juste au nord de Runaway Bay et à environ 2 milles de Saint John’s Harbour. Des hôtels bordent le rivage et un récif s'étend au large.",
+   "L'approche est facile de jour. Il n'y a pas de bouée : on mouille sous le vent sur une tache de sable dégagée, là où la réglementation le permet, par environ 2.8 m. Une houle du nord à l'ouest rend la baie inconfortable. Les formalités ne se font pas ici : l'entrée se fait à English Harbour ou à Jolly Harbour, car St John's est fermé aux yachts privés depuis 2021.",
+   "L'annexe parcourt moins de 200 m et l'on débarque sur la plage les pieds dans l'eau. L'eau est claire. La baie est fréquentée et animée le jour, avec des bars et des restaurants. On fait ses courses, on loue une voiture et on visite le musée à St John's. Pour le carburant ou un levage, il faut aller dans une marina ou un chantier."
+  ],
+  "histoire": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Dickenson_Bay",
+   "https://visitantiguabarbuda.com/destinations/dickenson-bay"
+  ],
+  "remarque": "La description a été ramenée à environ 830 caractères. Elle garde tous les faits du texte publié : le mouillage sous le vent, sur sable dégagé, là où la réglementation l'autorise, et l'inconfort par houle du nord à l'ouest. Elle garde aussi les chiffres du dossier : 2.8 m, moins de 200 m et 2021. Je n'ai trouvé aucun fait historique établi, la liste « histoire » reste donc vide.",
+  "_tours": 2,
+  "_cout_usd": 0.0420566,
+  "_faux": []
+ },
+ "verifie": true
+}

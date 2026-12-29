@@ -1,0 +1,77 @@
+{
+ "empreinte": "d5b27e6f00cd41aa2db7c82e3ca840c9f5c7f797",
+ "date": "2026-12-23",
+ "modele": "opus",
+ "dossier": {
+  "nom": "Little Harbour",
+  "genre": "mouillage",
+  "pays": "Bahamas",
+  "zones": [
+   "Abacos",
+   "Great Abaco"
+  ],
+  "repere": "26.333, -77.017",
+  "texte_publie": "Selon les places libres, le ressaut d'entrée et le niveau de marée, on mouille soi-même ou l'on se voit désigner une bouée.",
+  "guide": [
+   "Services et visite : À Little Harbour, visite du village et de la fonderie/galerie ; Cherokee a une station à terre, pas un quai carburant confirmé. Pas de levage confirmé à ces escales."
+  ],
+  "faits_web": {
+   "faits_sources": [
+    "Pete's Pub, environ 15 bouées, paiement au bar (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+    "Une dizaine de bateaux (Capacité)",
+    "sable ; herbier (Nature du fond)",
+    "1,8–3 (Profondeur (m, ex. 3–8))",
+    "Trou à cyclone reconnu (Abri cyclonique)",
+    "Court (moins de 200 m) (Trajet en annexe)",
+    "35 (Prix par nuit (nombre ; 0 = gratuit))",
+    "US$ (Devise)",
+    "Bouées Pete's Pub, paiement au bar  ;  à partir de 35–40 $/jour (avr. 2026) (Détail du prix)",
+    "Dangers balisés, attention (Approche)",
+    "Plan d’eau calme (Houle et roulis)",
+    "Belle plage (Plage)",
+    "Sur place (Bar ou snack)",
+    "1,2 (Tirant d’eau maximal (m))",
+    "Reste à flot (Assèche à basse mer)",
+    "Seuil ou barre : passage autour de la pleine mer (Accès selon la marée)",
+    "2 (Accès : heures de part et d’autre de la pleine mer (ex. 2))",
+    "Entrée ≈1,07 m (3,5 pi) à basse mer, chenal non rectiligne  ;  tirant >1,2 m : passer près de la pleine mer (Accès selon la marée : hauteur du seuil, horaires, précision)",
+    "Calme (Calme)",
+    "Lieu décrit comme calme et détendu  ;  bar de plage décontracté, vagues audibles sur la plage nord (Calme : précision)",
+    "Fréquenté (Affluence)",
+    "Très beau (Paysage)",
+    "Sur place (Restaurant)"
+   ]
+  },
+  "voisins": [
+   "Cherokee Sound (4.2 M)"
+  ],
+  "meme_ligne": [
+   "Treasure Cay Marina",
+   "Cherokee Sound"
+  ]
+ },
+ "reponse": {
+  "description": [
+   "Little Harbour est une petite baie presque fermée de la côte est de Great Abaco, au sud de la mer d'Abaco, à 4,2 milles de Cherokee Sound. Quelques maisons et ateliers d'artistes bordent ses rives. Le plan d'eau reste calme et la baie est connue comme trou à cyclone.",
+   "L'entrée, balisée mais sinueuse, passe sur un seuil d'environ 1,07 m à basse mer. Au-delà de 1,2 m de tirant d'eau, on entre dans les 2 heures qui encadrent la pleine mer. À l'intérieur, on trouve 1,8 à 3 m sur sable et herbier, avec de la place pour une dizaine de bateaux. Selon les places libres, le seuil et la marée, on mouille sur son ancre ou l'on reçoit une bouée. Le pub en gère environ 15, à partir de 35 à 40 US$ la nuit, à régler au bar.",
+   "La terre est à quelques mètres en annexe. On y trouve une belle plage, un bar-restaurant décontracté souvent fréquenté, une galerie et la fonderie de bronze, seule en activité aux Bahamas. La visite du village complète l'escale. Du côté nord, on entend la houle sur la plage océane."
+  ],
+  "histoire": [
+   [
+    "1951",
+    "Le sculpteur canadien Randolph Johnston et sa femme Margot s'installent à Little Harbour après être arrivés à la voile."
+   ],
+   [
+    "Années 1950",
+    "Randolph Johnston construit sur place une fonderie de bronze à la cire perdue, toujours exploitée par sa famille."
+   ]
+  ],
+  "sources": [
+   "https://www.bahamas.com/experiences/johnston-art-foundry-abacos"
+  ],
+  "_tours": 7,
+  "_cout_usd": 0.12229010000000001,
+  "_faux": []
+ },
+ "verifie": true
+}
