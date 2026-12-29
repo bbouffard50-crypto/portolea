@@ -1,4 +1,10 @@
 # État du projet
+- 29/12 Pointe de main EN PRODUCTION (tag prod 9c31b950, promotion 52587661076 verte, « Oui, corrige + recette + prod » puis « Réparer main ») :
+  B6 (supprimer son avis efface aussi les fichiers photo du bucket, un seul DELETE avec la liste des chemins, recette docs/recettes/2026-12-23-aa387f8.md),
+  D119 (sorties affiliées/clearance comptées par sendBeacon, sans cookie), D125 lot 1 (« Préparer sa croisière » par bassin, 5 langues), correctif
+  `etl/videos.py` (vidéo sans durée), photos du 23/12 et crédits nettoyés, D131, registre des collectes (photos_elargi, annuaires_textes), 209 traductions,
+  test vidéos daté rendu relatif ; plus les lots déjà promus séparément (D139, Trouville/Deauville, dates de l'itinéraire). Bourse : rien (branche non fusionnée).
+  Vérifié en ligne : /fr/preparer-sa-croisiere/, avis.js (prefixes), data-sortie + /api/sortie, Trouville FR/EN. Reste : effacer le signalement de test 7 (Supabase).
 - 29/12 Lot « retours Facebook » EN PRODUCTION (tag prod 3766ab42, promotion 52558158501 verte, oui du fondateur « Oui, corrige et relance ») :
   D137, D138, fiches Grenade/Panama/clearances, Tyrrel Bay, photos refusées retirées, date de mise à jour sur le contenu durable. Hors prod : Linton Bay,
   Portobelo (D130), textes étoffés D131, bourse, D139 (recomposé ensuite par sa session), Trouville/Deauville (idem). Leçon : le build prod superpose le
@@ -32,7 +38,7 @@ Historique complet des lots : `docs/STATUS-historique.md` (chercher par date ou 
 
 ## En production (portolea.com)
 - Site live depuis le 03/12 ; D112 (repères de carte), D115 (type d'installation ports/mouillages), lien Facebook, D117 (avis de port, lien vidéo) promus ; fiche Pointe du Bout corrigée.
-- Pas en prod : globe D109 (attend les points mondiaux du fondateur), D114 (4 bassins par océan), D116 (itinéraire monde), D118 (marées), D119, D120 lot 1.
+- 29/12 : prod = pointe de main (9c31b950) ; B6, D119, D125 lot 1 promus. Pas en prod : D120 bourse lots 2–9 (branche `bourse`), 47 mouillages Croatie/Occitanie sous le seuil D130.
 
 ## Sur dev, en attente de validation
 - D131 sur dev (22/12, lots 1 et 2) : le lot n'avait jamais été commité (`page_lieu.etoffee`, scripts, CSV) ; 2 041 fiches port/mouillage sur 2 050 ont une
