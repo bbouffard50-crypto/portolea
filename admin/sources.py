@@ -54,7 +54,7 @@ SOURCES = [
                 "lot": "data/raw/ia/*.json"},
      "pages": "Champs vides des fiches de mouillage et de port, textes des îles"},
     {"id": "commons", "nom": "Photos libres", "fournisseur": "Wikimedia Commons", "licence": "CC BY, CC BY-SA, domaine public",
-     "scripts": ["photos_candidats.py", "photos.py", "terre.py"], "sorties": ["data/review/photos-candidats.json", "site/contenu/photos-escales.json"],
+     "scripts": ["photos_candidats.py", "photos_elargi.py", "photos.py", "terre.py"], "sorties": ["data/review/photos-candidats.json", "site/contenu/photos-escales.json"],
      "impact": {"mode": "cles", "fichier": "site/contenu/photos-escales.json"}, "pages": "Galerie des fiches (après validation)"},
     {"id": "youtube", "nom": "Vidéos", "fournisseur": "YouTube Data API v3", "licence": "lecteur intégré",
      "scripts": ["videos.py", "revue_videos.py"], "sorties": ["data/raw/videos/api/*", "data/review/videos-candidats.json", "site/contenu/videos-escales.json"],

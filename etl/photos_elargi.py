@@ -96,8 +96,8 @@ def candidate(page, nom, numero, source):
     if not base.LICENCES.fullmatch(nom_licence):
         return None
     return {"id": f"{nom}-{numero}", "titre": page["title"].removeprefix("File:").rsplit(".", 1)[0],
-            "description": re.sub(r"\s+", " ", texte(meta, "ImageDescription"))[:160], "auteur": texte(meta, "Artist")[:80] or "auteur inconnu",
-            "licence": nom_licence, "licence_url": meta.get("LicenseUrl", {}).get("value", info["descriptionurl"]),
+            "description": re.sub(r"\s+", " ", texte(meta, "ImageDescription"))[:160], "auteur": base.auteur(texte(meta, "Artist")) or "auteur inconnu",
+            "licence": nom_licence, "licence_url": base.lien_licence(meta.get("LicenseUrl", {}).get("value", info["descriptionurl"])),  # comme photos_candidats (29/12)
             "page": info["descriptionurl"], "fichier": info["thumburl"].split("?")[0], "largeur": info["thumbwidth"], "source": source}
 
 
