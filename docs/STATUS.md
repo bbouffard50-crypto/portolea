@@ -1,4 +1,7 @@
 # État du projet
+- 29/12 D144 Voyage déroulé, panneau d'escale (validé par le fondateur : « Oui, en prod ») : à chaque arrivée, un panneau reprend les blocs de la feuille du
+  jour (photos créditées, Portolea score, agenda de la nuit, mouillage et infos clés, à faire, à terre, avitaillement, vidéos) ; colonne à droite à l'ordinateur,
+  feuille du bas au téléphone ; l'escale dure le temps de lire (9 s au plus), un geste met en pause. Aucun texte nouveau. Non fait : points forts, services.
 - 29/12 Lot « retours Facebook » EN PRODUCTION (tag prod 3766ab42, promotion 52558158501 verte, oui du fondateur « Oui, corrige et relance ») :
   D137, D138, fiches Grenade/Panama/clearances, Tyrrel Bay, photos refusées retirées, date de mise à jour sur le contenu durable. Hors prod : Linton Bay,
   Portobelo (D130), textes étoffés D131, bourse, D139 (recomposé ensuite par sa session), Trouville/Deauville (idem). Leçon : le build prod superpose le
