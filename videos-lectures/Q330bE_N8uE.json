@@ -1,0 +1,30 @@
+{
+ "id": "Q330bE_N8uE",
+ "lieux": {
+  "mediterranee-guides/croatie/Luka Telašćica": {
+   "contradictions": [],
+   "date": "2026-12-29",
+   "modele": "gemini-3.5-flash-lite",
+   "propositions": [
+    {
+     "champ": "activites",
+     "confiance": "moyenne",
+     "justification": "La video montre des vues panoramiques et une randonnee vers les falaises.",
+     "seconde": 114,
+     "url": "https://www.youtube.com/watch?v=Q330bE_N8uE&t=114s",
+     "valeur": "randonnee; observation; excursion"
+    },
+    {
+     "champ": "fonds_marins",
+     "confiance": "moyenne",
+     "justification": "La video montre des images sous-marines riches en poissons.",
+     "seconde": 146,
+     "url": "https://www.youtube.com/watch?v=Q330bE_N8uE&t=146s",
+     "valeur": "exceptionnels"
+    }
+   ],
+   "raison": "La video montre une excursion en bâteau vers la baie de Telašćica.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

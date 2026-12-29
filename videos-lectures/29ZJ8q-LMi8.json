@@ -1,0 +1,22 @@
+{
+ "id": "29ZJ8q-LMi8",
+ "lieux": {
+  "mediterranee-guides/croatie/Uvala Lučice": {
+   "contradictions": [],
+   "date": "2026-12-29",
+   "modele": "gemini-3.5-flash-lite",
+   "propositions": [
+    {
+     "champ": "activites",
+     "confiance": "moyenne",
+     "justification": "La video mentionne la possibilite de faire de la randonnee vers les collines avoisinantes.",
+     "seconde": 414,
+     "url": "https://www.youtube.com/watch?v=29ZJ8q-LMi8",
+     "valeur": "randonnee"
+    }
+   ],
+   "raison": "La video presente la baie et les environs d'Uvala Lucice sur l'ile de Brac en Croatie.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

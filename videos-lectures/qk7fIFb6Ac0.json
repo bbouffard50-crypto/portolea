@@ -1,0 +1,22 @@
+{
+ "id": "qk7fIFb6Ac0",
+ "lieux": {
+  "mediterranee-guides/chypre/Petra tou Romiou": {
+   "contradictions": [],
+   "date": "2026-12-29",
+   "modele": "gemini-3.5-flash-lite",
+   "propositions": [
+    {
+     "champ": "paysage",
+     "confiance": "haute",
+     "justification": "Les images aeriennes et cotieres montrent des falaises blanches et des rochers remarquables.",
+     "seconde": 10,
+     "url": "https://www.youtube.com/watch?v=qk7fIFb6Ac0&t=10s",
+     "valeur": "exceptionnel"
+    }
+   ],
+   "raison": "La video montre clairement le site de Petra tou Romiou et ses environs cotiers.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

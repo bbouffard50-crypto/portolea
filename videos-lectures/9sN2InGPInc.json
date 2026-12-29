@@ -1,0 +1,22 @@
+{
+ "id": "9sN2InGPInc",
+ "lieux": {
+  "mediterranee-guides/croatie/Luka Telašćica": {
+   "contradictions": [],
+   "date": "2026-12-29",
+   "modele": "gemini-3.5-flash-lite",
+   "propositions": [
+    {
+     "champ": "paysage",
+     "confiance": "haute",
+     "justification": "Les images aeriennes montrent des falaises et des vues spectaculaires.",
+     "seconde": 5,
+     "url": "https://www.youtube.com/watch?v=9sN2InGPInc&t=5s",
+     "valeur": "exceptionnel"
+    }
+   ],
+   "raison": "La video montre clairement les paysages de Telašćica, notamment ses falaises et son lac.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "id": "B4oHj7Pu6Sk",
+ "lieux": {
+  "mediterranee-guides/croatie/Uvala Sakarun": {
+   "contradictions": [],
+   "date": "2026-12-29",
+   "modele": "gemini-3.5-flash-lite",
+   "propositions": [
+    {
+     "champ": "nature",
+     "confiance": "haute",
+     "justification": "La video montre un bateau au mouillage dans la baie.",
+     "seconde": 56,
+     "url": "https://www.youtube.com/watch?v=B4oHj7Pu6Sk&t=56s",
+     "valeur": "ancre"
+    },
+    {
+     "champ": "profondeur",
+     "confiance": "haute",
+     "justification": "La video indique une profondeur d'environ six metres.",
+     "seconde": 334,
+     "url": "https://www.youtube.com/watch?v=B4oHj7Pu6Sk&t=334s",
+     "valeur": "6"
+    },
+    {
+     "champ": "prix_montant",
+     "confiance": "haute",
+     "justification": "Le tour en bateau revient a 422 euros pour sept personnes en 2025.",
+     "seconde": 706,
+     "url": "https://www.youtube.com/watch?v=B4oHj7Pu6Sk",
+     "valeur": "422"
+    },
+    {
+     "champ": "prix_devise",
+     "confiance": "haute",
+     "justification": "Le montant est indique en euros en 2025.",
+     "seconde": 706,
+     "url": "https://www.youtube.com/watch?v=B4oHj7Pu6Sk",
+     "valeur": "EUR"
+    },
+    {
+     "champ": "eau",
+     "confiance": "haute",
+     "justification": "L'eau est decrite et montree comme extremement claire et cristalline.",
+     "seconde": 102,
+     "url": "https://www.youtube.com/watch?v=B4oHj7Pu6Sk&t=102s",
+     "valeur": "cristalline"
+    },
+    {
+     "champ": "plage",
+     "confiance": "haute",
+     "justification": "La plage est presentee comme un site terrestre exceptionnel.",
+     "seconde": 56,
+     "url": "https://www.youtube.com/watch?v=B4oHj7Pu6Sk&t=56s",
+     "valeur": "remarquable"
+    },
+    {
+     "champ": "paysage",
+     "confiance": "haute",
+     "justification": "Le paysage environnant est qualifie d'incroyable et irréel.",
+     "seconde": 108,
+     "url": "https://www.youtube.com/watch?v=B4oHj7Pu6Sk&t=108s",
+     "valeur": "exceptionnel"
+    }
+   ],
+   "raison": "La video montre et decrit le site d'Uvala Sakarun en Croatie.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

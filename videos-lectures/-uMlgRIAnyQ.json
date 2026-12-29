@@ -1,0 +1,30 @@
+{
+ "id": "-uMlgRIAnyQ",
+ "lieux": {
+  "mediterranee-guides/chypre/Petra tou Romiou": {
+   "contradictions": [],
+   "date": "2026-12-29",
+   "modele": "gemini-3.5-flash-lite",
+   "propositions": [
+    {
+     "champ": "paysage",
+     "confiance": "haute",
+     "justification": "Les images aeriennes montrent un paysage ctier et des rochers spectaculaires.",
+     "seconde": 5,
+     "url": "https://www.youtube.com/watch?v=-uMlgRIAnyQ&t=5s",
+     "valeur": "exceptionnel"
+    },
+    {
+     "champ": "eau",
+     "confiance": "moyenne",
+     "justification": "L'eau transparente est visible tout au long de la video autour des rochers.",
+     "seconde": 15,
+     "url": "https://www.youtube.com/watch?v=-uMlgRIAnyQ&t=15s",
+     "valeur": "cristalline"
+    }
+   ],
+   "raison": "La video montre clairement Petra tou Romiou et ses environs a Paphos.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

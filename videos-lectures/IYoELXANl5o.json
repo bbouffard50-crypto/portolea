@@ -1,0 +1,46 @@
+{
+ "id": "IYoELXANl5o",
+ "lieux": {
+  "mediterranee-guides/croatie/Uvala Dubovica": {
+   "contradictions": [],
+   "date": "2026-12-29",
+   "modele": "gemini-3.5-flash-lite",
+   "propositions": [
+    {
+     "champ": "activites",
+     "confiance": "haute",
+     "justification": "La video mentionne le snorkelling, la randonnee sur les sentiers et la presence d'un restaurant.",
+     "seconde": 134,
+     "url": "https://www.youtube.com/watch?v=IYoELXANl5o&t=134s",
+     "valeur": "plongee;randonnee;gastronomie"
+    },
+    {
+     "champ": "eau",
+     "confiance": "haute",
+     "justification": "La video precise que l'eau est cristalline et montre des images aeriennes transparentes.",
+     "seconde": 30,
+     "url": "https://www.youtube.com/watch?v=IYoELXANl5o&t=30s",
+     "valeur": "cristalline"
+    },
+    {
+     "champ": "plage",
+     "confiance": "haute",
+     "justification": "La video presente la plage comme l'une des plus belles de Croatie.",
+     "seconde": 16,
+     "url": "https://www.youtube.com/watch?v=IYoELXANl5o&t=16s",
+     "valeur": "remarquable"
+    },
+    {
+     "champ": "paysage",
+     "confiance": "haute",
+     "justification": "Les vues aeriennes montrent un cadre naturel de type carte postale.",
+     "seconde": 20,
+     "url": "https://www.youtube.com/watch?v=IYoELXANl5o&t=20s",
+     "valeur": "exceptionnel"
+    }
+   ],
+   "raison": "La video decrit et montre en detail la plage de Dubovica sur l'ile de Hvar en Croatie.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

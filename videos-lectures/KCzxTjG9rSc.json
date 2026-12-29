@@ -1,0 +1,38 @@
+{
+ "id": "KCzxTjG9rSc",
+ "lieux": {
+  "mediterranee-guides/croatie/Uvala Krušćica": {
+   "contradictions": [],
+   "date": "2026-12-29",
+   "modele": "gemini-3.5-flash-lite",
+   "propositions": [
+    {
+     "champ": "plage",
+     "confiance": "haute",
+     "justification": "On voit nettement une belle plage de galets et de sable encadree par la vegetaion.",
+     "seconde": 11,
+     "url": "https://www.youtube.com/watch?v=KCzxTjG9rSc&t=11s",
+     "valeur": "belle"
+    },
+    {
+     "champ": "paysage",
+     "confiance": "haute",
+     "justification": "Le mouillage est entoure de collines boisees et d'une eau turquoise.",
+     "seconde": 6,
+     "url": "https://www.youtube.com/watch?v=KCzxTjG9rSc&t=6s",
+     "valeur": "tres_beau"
+    },
+    {
+     "champ": "eau",
+     "confiance": "haute",
+     "justification": "L'eau de la crique apparait extremement claire et transparente.",
+     "seconde": 7,
+     "url": "https://www.youtube.com/watch?v=KCzxTjG9rSc&t=7s",
+     "valeur": "cristalline"
+    }
+   ],
+   "raison": "La video montre clairement la plage et la baignade a Uvala Kruscica sur l'ile de Cres.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

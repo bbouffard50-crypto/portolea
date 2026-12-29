@@ -1,0 +1,30 @@
+{
+ "id": "gHYRbH-I8To",
+ "lieux": {
+  "caraibes-gps/4.06/Malgretoute": {
+   "contradictions": [],
+   "date": "2026-12-29",
+   "modele": "gemini-3.5-flash-lite",
+   "propositions": [
+    {
+     "champ": "affluence",
+     "confiance": "moyenne",
+     "justification": "On voit plusieurs personnes sur la plage et des baigneurs.",
+     "seconde": 35,
+     "url": "https://www.youtube.com/watch?v=gHYRbH-I8To&t=35s",
+     "valeur": "frequente"
+    },
+    {
+     "champ": "eau",
+     "confiance": "haute",
+     "justification": "L'eau est transparente et laisse voir les fonds le long de la cote.",
+     "seconde": 20,
+     "url": "https://www.youtube.com/watch?v=gHYRbH-I8To&t=20s",
+     "valeur": "claire"
+    }
+   ],
+   "raison": "La video montre clairement la plage et la baie de Malgretoute a Sainte-Lucie.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

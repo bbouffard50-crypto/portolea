@@ -1,0 +1,22 @@
+{
+ "id": "pPLJeypkav8",
+ "lieux": {
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Saint-Pierre : Quartier du Fort, Poudrière, Le Mouillage": {
+   "contradictions": [],
+   "date": "2026-12-29",
+   "modele": "gemini-3.5-flash-lite",
+   "propositions": [
+    {
+     "champ": "paysage",
+     "confiance": "haute",
+     "justification": "Le reportage decrit un magnifique panorama de la mer des Caraibes.",
+     "seconde": 222,
+     "url": "https://www.youtube.com/watch?v=pPLJeypkav8&t=222s",
+     "valeur": "exceptionnel"
+    }
+   ],
+   "raison": "La video decrit clairement la ville de Saint-Pierre en Martinique.",
+   "verdict": "ce_lieu"
+  }
+ }
+}
