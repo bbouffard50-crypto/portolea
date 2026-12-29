@@ -608,17 +608,23 @@
   }
   var STYLES_AVANT = { mix: 'equilibre', famille: 'farniente', culture: 'terroir', sport: 'cap' };
   /* « J'ai mes dates » par défaut (fondateur, 27/11/2026) : embarquement le prochain samedi, retour du bateau sept jours après. */
+  function isoLocal(x) { return x.getFullYear() + '-' + ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2); }
+  function aujourdhui() { return isoLocal(new Date()); }
+  function prochainSamedi() { var d = new Date(); d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7 || 7)); return d; }
   function datesParDefaut() {
-    var d = new Date(), iso = function (x) { return x.getFullYear() + '-' + ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2); };
-    d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7 || 7));
-    form.debut.value = iso(d);
+    var d = prochainSamedi();
+    form.debut.value = isoLocal(d);
     d.setDate(d.getDate() + 7);
-    form.fin.value = iso(d);
+    form.fin.value = isoLocal(d);
   }
   /* Le retour du bateau suit l'embarquement : son calendrier n'offre aucun jour plus tôt, et un embarquement repoussé au-delà
-     du retour emporte le retour avec lui, à la même durée (sept nuits si rien ne la donne). */
+     du retour emporte le retour avec lui, à la même durée (sept nuits si rien ne la donne). On n'embarque pas dans le passé :
+     le calendrier commence aujourd'hui, et une date tapée avant est ramenée à aujourd'hui (fondateur, 29/12/2026). */
   var debutAvant = '';
   function caleRetour() {
+    var jour = aujourdhui();
+    form.debut.min = jour;
+    if (form.debut.value && form.debut.value < jour) form.debut.value = jour;
     var j = 86400000, debut = Date.parse(form.debut.value), fin = Date.parse(form.fin.value), avant = Date.parse(debutAvant);
     if (debut) {
       form.fin.min = new Date(debut + j).toISOString().slice(0, 10);
@@ -3014,6 +3020,7 @@
   lireRetour();
   var repris = restaurer();
   if (!form.debut.value && !form.fin.value) datesParDefaut();
+  else if (form.debut.value && form.debut.value < aujourdhui()) { debutAvant = form.debut.value; form.debut.value = isoLocal(prochainSamedi()); }   // brouillon périmé : on repart du prochain samedi, caleRetour garde la durée
   caleRetour(); basculerQuand(); heureParDefaut();
   var enCours = !!(memo(CLE_LANCER) || memo(CLE_BROUILLON));
   if (enCours || /[?&](depart|arrivee|mois)=/.test(location.search)) demarrer();
