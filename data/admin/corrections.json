@@ -1,6 +1,10 @@
 {
  "a_rattacher": [],
  "lieux": {
+  "atlantique-guides/normandie/Deauville-Trouville": {
+   "modifie_le": "2026-12-23",
+   "nom": "Deauville — bassin Morny"
+  },
   "caraibes-gps/1.07/Honeymoon Harbour": {
    "description": "Gun Cay est une île étroite et inhabitée au sud de Bimini, à environ 9 milles, juste au nord de North Cat Cay. Son phare, construit en 1836, se dresse à l'extrémité sud. Honeymoon Harbour est la petite anse au nord de l'île, avec une plage et un ponton. On y mouille de jour sur ancre, sur le sable. Les raies de l'anse attirent les visiteurs venus de Bimini. Il n'y a ni eau, ni commerce, ni service : il faut tout apporter et tout remporter. C'est une halte de jour, pas un abri pour la nuit. Les formalités d'entrée se font à Bimini ou à la marina de Cat Cay, toutes deux ports d'entrée.",
    "lat": 25.5869165,
@@ -413,6 +417,12 @@
    "sous_type": "Champ de bouées",
    "type": "mouillage"
   },
+  "caraibes-gps/3.25/Antigua Yacht Club Marina": {
+   "autres_noms": "Antigua Yacht Club Marina ; AYC Marina",
+   "modifie_le": "2026-12-13",
+   "nom": "Antigua Superyacht Marina",
+   "note": "Renommée Antigua Superyacht Marina & Resort : aycmarinaresort.com renvoie vers https://www.asmarinaresort.com, lu le 13/12/2026 (VHF 68/09, +1 268 460 1544). L'adresse de la page garde l'ancien nom."
+  },
   "caraibes-gps/4.22/Hog Island": {
    "lat": 11.99994,
    "lon": -61.74118,
@@ -487,6 +497,29 @@
    "sous_type": "Point de mouillage publié",
    "type": "mouillage"
   },
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Clifton : Anchorage Yacht Club, Bougainvilla et Lambi’s Dock": {
+   "autres_noms": "Anchorage Yacht Club ; Clifton",
+   "description": "Quai de l’hôtel Anchorage Yacht Club, au fond de Clifton Harbour : une quinzaine de places, VHF 16 ou 68, réservation par téléphone. Eau (payante), électricité, gazole et essence sur place. Tarifs non publiés : appeler avant de s’engager. L’hôtel compte une quinzaine de chambres, un restaurant, un bar et une école de kitesurf.",
+   "modifie_le": "2026-12-04",
+   "nom": "Clifton – Anchorage Yacht Club",
+   "note": "Lot Union Island v2 (04/12/2026) : quai séparé de la rade Clifton Harbour. Infos Noonsite et sites de charter ; contenu validé par le fondateur le 17/12/2026.",
+   "sous_type": "Quai de yacht-club",
+   "type": "port_marina"
+  },
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Clifton : Bougainvilla Dock": {
+   "autres_noms": "Bougainvilla ; Bougainvillea ; quai Bougainvilla ; Clifton",
+   "modifie_le": "2026-12-15",
+   "nom": "Clifton – Bougainvilla Dock",
+   "note": "Ajout du 15/12/2026 à la demande du fondateur : quai où l’on fait de l’eau, séparé de l’Anchorage Yacht Club. Faits tirés de la page services de l’hôtel (grenadines-bougainvilla.com/yacht-services), position = ponton OSM w25000681 devant l’hôtel, confirmée par le fondateur le 17/12/2026.",
+   "sous_type": "Quai d’hôtel",
+   "type": "port_marina"
+  },
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Clifton Harbour, Union Island": {
+   "modifie_le": "2026-12-04",
+   "note": "Lot Union Island v2 : rade d’entrée (douane) ; le quai Anchorage est un port à part.",
+   "sous_type": "Rade (zone d’ancrage principale)",
+   "type": "mouillage"
+  },
   "guides-gp-vc-gd/grenadines-1-bequia-union.md/Palm Island / Prune Island": {
    "lat": 12.5852,
    "lon": -61.4012,
@@ -524,6 +557,21 @@
    "note": "Requalifié en mouillage le 25/11/2026 (fondateur) ; tag OSM d'origine : place=islet. Position estimée devant la plage sud-ouest, 4 à 8 m (guide), à confirmer.",
    "sous_type": "Point de mouillage publié",
    "type": "mouillage"
+  },
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Richmond Bay / Belmont / Big Sand / Bloody Bay / Anchorage Bay, Union Island": {
+   "modifie_le": "2026-12-04",
+   "nom": "Richmond Bay",
+   "note": "Nom court : Belmont, Big Sand, Bloody Bay et Anchorage Bay sont des plages ou baies de la même côte (guide Grenadines 1, JSON Union Island du 04/12/2026)."
+  },
+  "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Prickly Bay et chantiers du sud de Grenade": {
+   "nom": "Prickly Bay"
+  },
+  "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Tyrell Bay Marina & Boatyard": {
+   "coord_status": "ok",
+   "lat": 12.46195,
+   "lon": -61.48423,
+   "modifie_le": "2026-12-13",
+   "note": "Sans coordonnées, la fiche n'était pas construite (404 depuis la recherche). Point : carte du site officiel https://www.tyrellbaymarinacarriacou.com/ (12.4619498, -61.48423), concordant avec le nœud OSM 5557752642 « Tyrell Bay Marina Carriacou » (12.46229, -61.48418), lus le 13/12/2026."
   },
   "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Grande Baie, Le Gosier": {
    "modifie_le": "2026-11-26",
@@ -1615,7 +1663,7 @@
    ]
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Saint-Pierre : Quartier du Fort, Poudrière, Le Mouillage": {
-   "modifie_le": "2026-11-23",
+   "modifie_le": "2026-12-29",
    "nature_repere": "repere",
    "note": "Position OSM à vérifier : Saint-Pierre | Tag OSM d'origine : place=village"
   },
@@ -2097,6 +2145,11 @@
    "modifie_le": "2026-11-26",
    "statut_publication": "archive"
   },
+  "osm/n3213289768": {
+   "modifie_le": "2026-12-13",
+   "note": "Doublon OSM de caraibes-gps/2.27/Marina Casa de Campo (même marina, à 300 m) : la fiche affichait sa jumelle comme escale la plus proche. Archivé le 13/12/2026 avant la campagne « vérifiez votre fiche ».",
+   "statut_publication": "archive"
+  },
   "osm/n9897256591": {
    "modifie_le": "2026-11-26",
    "statut_publication": "archive"
@@ -2104,6 +2157,26 @@
   "osm/w375459494": {
    "modifie_le": "2026-11-28",
    "statut_publication": "archive"
+  },
+  "portolea/0a5dd387": {
+   "activites": [
+    "visite",
+    "gastronomie"
+   ],
+   "autres_noms": "Trouville ; port de pêche de Trouville",
+   "coord_status": "ok",
+   "description": "Trouville-sur-Mer est sur la rive droite de la Touques, face à Deauville. Ses quais, le long du boulevard Fernand Moureaux, accueillent le port de pêche, la partie la plus ancienne de la ville. Le gestionnaire, Ports du Calvados, n’y annonce aucune place visiteurs : le ponton visiteurs du port départemental est au bassin Morny, à Deauville, sur l’autre rive, et un bac relie les deux villes. On entre par le même chenal balisé de la Touques, sur VHF 9 ; en début de flot, un courant traversier porte au NE jusqu’à 2 nœuds en vives-eaux. À terre, la halle aux poissons, bâtie en 1936 et inscrite aux monuments historiques en 1992, tient un marché chaque matin. Elle a été reconstruite à l’identique après l’incendie du 24 septembre 2006.",
+   "lat": 49.3649401,
+   "lon": 0.0817859,
+   "modifie_le": "2026-12-23",
+   "nature_repere": "repere",
+   "nom": "Trouville-sur-Mer",
+   "note": "Ajout du 23/12/2026 à la demande du fondateur : Trouville séparée de Deauville. Faits : portsducalvados.fr/ports/deauville-trouville (port de pêche, marché aux poissons, bac, chenal, VHF 9, courant) ; ponton visiteurs au bassin Morny d’après le règlement d’exploitation ; rive droite, quais bd Fernand Moureaux, halle 1936/1992/2006 d’après fr.wikipedia.org/wiki/Trouville-sur-Mer. Position = Marché aux Poissons OSM w86519390. Aucune place de plaisance côté Trouville trouvée dans les sources : à confirmer.",
+   "nouveau": true,
+   "sous_type": "Port / quai",
+   "statut_publication": "publie",
+   "type": "port_marina",
+   "zone_key": "FR/region:Normandie"
   },
   "portolea/ad104fb0": {
    "activites": [
@@ -2125,79 +2198,6 @@
    "type": "mouillage",
    "zone": null,
    "zone_key": "VG/ile:Norman Island"
-  },
-  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Richmond Bay / Belmont / Big Sand / Bloody Bay / Anchorage Bay, Union Island": {
-   "nom": "Richmond Bay",
-   "modifie_le": "2026-12-04",
-   "note": "Nom court : Belmont, Big Sand, Bloody Bay et Anchorage Bay sont des plages ou baies de la même côte (guide Grenadines 1, JSON Union Island du 04/12/2026)."
-  },
-  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Clifton : Anchorage Yacht Club, Bougainvilla et Lambi’s Dock": {
-   "nom": "Clifton – Anchorage Yacht Club",
-   "type": "port_marina",
-   "sous_type": "Quai de yacht-club",
-   "autres_noms": "Anchorage Yacht Club ; Clifton",
-   "description": "Quai de l’hôtel Anchorage Yacht Club, au fond de Clifton Harbour : une quinzaine de places, VHF 16 ou 68, réservation par téléphone. Eau (payante), électricité, gazole et essence sur place. Tarifs non publiés : appeler avant de s’engager. L’hôtel compte une quinzaine de chambres, un restaurant, un bar et une école de kitesurf.",
-   "modifie_le": "2026-12-04",
-   "note": "Lot Union Island v2 (04/12/2026) : quai séparé de la rade Clifton Harbour. Infos Noonsite et sites de charter ; contenu validé par le fondateur le 17/12/2026."
-  },
-  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Clifton : Bougainvilla Dock": {
-   "nom": "Clifton – Bougainvilla Dock",
-   "type": "port_marina",
-   "sous_type": "Quai d’hôtel",
-   "autres_noms": "Bougainvilla ; Bougainvillea ; quai Bougainvilla ; Clifton",
-   "modifie_le": "2026-12-15",
-   "note": "Ajout du 15/12/2026 à la demande du fondateur : quai où l’on fait de l’eau, séparé de l’Anchorage Yacht Club. Faits tirés de la page services de l’hôtel (grenadines-bougainvilla.com/yacht-services), position = ponton OSM w25000681 devant l’hôtel, confirmée par le fondateur le 17/12/2026."
-  },
-  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Clifton Harbour, Union Island": {
-   "type": "mouillage",
-   "sous_type": "Rade (zone d’ancrage principale)",
-   "modifie_le": "2026-12-04",
-   "note": "Lot Union Island v2 : rade d’entrée (douane) ; le quai Anchorage est un port à part."
-  },
-  "osm/n3213289768": {
-   "modifie_le": "2026-12-13",
-   "note": "Doublon OSM de caraibes-gps/2.27/Marina Casa de Campo (même marina, à 300 m) : la fiche affichait sa jumelle comme escale la plus proche. Archivé le 13/12/2026 avant la campagne « vérifiez votre fiche ».",
-   "statut_publication": "archive"
-  },
-  "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Tyrell Bay Marina & Boatyard": {
-   "coord_status": "ok",
-   "lat": 12.46195,
-   "lon": -61.48423,
-   "modifie_le": "2026-12-13",
-   "note": "Sans coordonnées, la fiche n'était pas construite (404 depuis la recherche). Point : carte du site officiel https://www.tyrellbaymarinacarriacou.com/ (12.4619498, -61.48423), concordant avec le nœud OSM 5557752642 « Tyrell Bay Marina Carriacou » (12.46229, -61.48418), lus le 13/12/2026."
-  },
-  "caraibes-gps/3.25/Antigua Yacht Club Marina": {
-   "autres_noms": "Antigua Yacht Club Marina ; AYC Marina",
-   "modifie_le": "2026-12-13",
-   "nom": "Antigua Superyacht Marina",
-   "note": "Renommée Antigua Superyacht Marina & Resort : aycmarinaresort.com renvoie vers https://www.asmarinaresort.com, lu le 13/12/2026 (VHF 68/09, +1 268 460 1544). L'adresse de la page garde l'ancien nom."
-  },
-  "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Prickly Bay et chantiers du sud de Grenade": {
-   "nom": "Prickly Bay"
-  },
-  "atlantique-guides/normandie/Deauville-Trouville": {
-   "nom": "Deauville — bassin Morny",
-   "modifie_le": "2026-12-23"
-  },
-  "portolea/0a5dd387": {
-   "nom": "Trouville-sur-Mer",
-   "type": "port_marina",
-   "sous_type": "Port / quai",
-   "zone_key": "FR/region:Normandie",
-   "lat": 49.3649401,
-   "lon": 0.0817859,
-   "coord_status": "ok",
-   "note": "Ajout du 23/12/2026 à la demande du fondateur : Trouville séparée de Deauville. Faits : portsducalvados.fr/ports/deauville-trouville (port de pêche, marché aux poissons, bac, chenal, VHF 9, courant) ; ponton visiteurs au bassin Morny d’après le règlement d’exploitation ; rive droite, quais bd Fernand Moureaux, halle 1936/1992/2006 d’après fr.wikipedia.org/wiki/Trouville-sur-Mer. Position = Marché aux Poissons OSM w86519390. Aucune place de plaisance côté Trouville trouvée dans les sources : à confirmer.",
-   "statut_publication": "publie",
-   "description": "Trouville-sur-Mer est sur la rive droite de la Touques, face à Deauville. Ses quais, le long du boulevard Fernand Moureaux, accueillent le port de pêche, la partie la plus ancienne de la ville. Le gestionnaire, Ports du Calvados, n’y annonce aucune place visiteurs : le ponton visiteurs du port départemental est au bassin Morny, à Deauville, sur l’autre rive, et un bac relie les deux villes. On entre par le même chenal balisé de la Touques, sur VHF 9 ; en début de flot, un courant traversier porte au NE jusqu’à 2 nœuds en vives-eaux. À terre, la halle aux poissons, bâtie en 1936 et inscrite aux monuments historiques en 1992, tient un marché chaque matin. Elle a été reconstruite à l’identique après l’incendie du 24 septembre 2006.",
-   "activites": [
-    "visite",
-    "gastronomie"
-   ],
-   "nature_repere": "repere",
-   "nouveau": true,
-   "modifie_le": "2026-12-23",
-   "autres_noms": "Trouville ; port de pêche de Trouville"
   }
  },
  "rattachements": {},
