@@ -1,4 +1,8 @@
 # État du projet
+- 29/12 Lot « retours Facebook » EN PRODUCTION (tag prod 3766ab42, promotion 52558158501 verte, oui du fondateur « Oui, corrige et relance ») :
+  D137, D138, fiches Grenade/Panama/clearances, Tyrrel Bay, photos refusées retirées, date de mise à jour sur le contenu durable. Hors prod : Linton Bay,
+  Portobelo (D130), textes étoffés D131, bourse, D139 (recomposé ensuite par sa session), Trouville/Deauville (idem). Leçon : le build prod superpose le
+  contenu de main mais pas itineraire-couvertures.json ni les tests → les prendre depuis main dans le commit promu.
 - 29/12 D142 Fiabilité des fiches (commité sur le oui du fondateur, réintégré dans l'admin simplifiée D141, admin en ligne déployé) : `etl/fiabilite.py` + test (10 verts) ; note A–D par fiche, case « vérifiée aujourd'hui » (`verifiee_le` dans corrections.json, Python et Worker), bloc Fiabilité en tête de Outils › Surveillance des sites sources, pastille et filtre dans la liste des lieux ; `/api/fiabilite` local et instantané `genere/fiabilite.json` en ligne. État : A 134, B 719, C 604, D 23 sur 1 480. Échecs de tests antérieurs au lot, non liés : test_serveur (message « hors des bassins », notes à espace final des fiches Atlantique), test_sources (6 scripts non déclarés), parité Worker (ordre des lieux « nouveau »).
 - 29/12 Crédits photo de main (lot photos du 23/12) : 6 auteurs « … at English Wikipedia » ramenés au nom, 259 liens de licence en https sans
   « deed », 106 couvertures d'itinéraire pointant des photos retirées purgées (65 escales rendues au choix automatique) ; etl/photos_candidats.py
