@@ -1630,8 +1630,10 @@
     if (!ev.p && !ev.j && ev.m.indexOf(m) >= 0) return { rang: 2, quand: T('{quoi}, dates à confirmer', { quoi: ev.q }) };
     return null;
   }
+  var agendaJours = {};   // l'agenda de chaque nuit, tel que la feuille du jour le dit : le panneau d'escale du voyage déroulé le reprend
   function evenements() {
     var page = document.querySelector('.s-page'), source = page && page.getAttribute('data-evenements');
+    agendaJours = {};
     if (!source || !window.fetch) return;
     agenda = agenda || lire_(source);
     var p = programme;
@@ -1647,7 +1649,7 @@
         }).filter(Boolean).sort(function (u, w) { return u.rang - w.rang; }).slice(0, 2);
         proches.forEach(function (o) { dits[o.cle] = 1; });
         if (!proches.length) return;
-        boite.innerHTML = '<ul class="i-agenda">' + proches.map(function (o) {
+        boite.innerHTML = agendaJours[x] = '<ul class="i-agenda">' + proches.map(function (o) {
           var ev = o.ev;
           return '<li>' + ico('calendar-days') + '<span><strong>' + esc(ev.n) + '</strong>, ' + esc(o.quand) + (ev.v ? ' (' + esc(ev.v) + ')' : '')
             + (ev.c ? '<small class="i-agenda__conseil">' + esc(ev.c) + '</small>' : '') + '</span></li>';
@@ -2163,7 +2165,7 @@
     reperes.forEach(function (m) { m.getElement().classList.remove('i-repere--sous-bateau'); m.setOpacity('1', '0.2'); });   // les valeurs de MapLibre
     if (cine.etiquette3d) cine.etiquette3d.setOffset([0, -22]).setOpacity('1', '0.2');
     if (cine.horloge3d) { cine.horloge3d.parentNode.classList.remove('i-cine__hud--3d'); cine.horloge3d.remove(); cine.horloge3d = null; }
-    if (cine.nuit3d && cine.attente > 1300) cine.attente = 1300;   // la nuit menait l'escale : la 2D reprend son minuteur
+    if (cine.nuit3d && cine.attente > 1300) cine.attente = cine.carton ? Math.max(1300, cine.duree - cine.nuit3d.t) : 1300;   // la nuit menait l'escale : la 2D reprend son minuteur (panneau ouvert : le temps de lire qui restait)
     cine.nuit3d = null;
     try { cine.scene.retirer(); } catch (e) { /* déjà retirée (abandon) */ }
     cine.scene = null;
@@ -2358,9 +2360,14 @@
     if (cine.attente > 0 && (!s.nm || s.a >= 1) && cine.x < programme.jours.length - 1) {
       n = cine.nuit3d;
       if (!n) {
-        n = cine.nuit3d = { h: h, fin: finNuit3d(cine.x, h), titre: false };
+        n = cine.nuit3d = { h: h, fin: finNuit3d(cine.x, h), titre: false, k: 1, t: 0, ms: 0 };
+        if (cine.carton) {   // la nuit dure le temps de lire le panneau d'escale : son heure file d'autant moins vite (ms à ×1)
+          for (x = h; x < n.fin; x += 0.05) n.ms += 50 / filer3d(x, b.lat);
+          n.t = Math.max(0, cine.duree - cine.attente);   // le premier jour, la 2D a déjà compté le temps du chargement de la 3D
+          if (n.ms) { n.k = Math.min(1, n.ms / (cine.duree - n.t)); n.ms = n.t + n.ms / n.k; }
+        }
       }
-      if (!cine.pause) n.h = Math.min(n.fin, n.h + filer3d(n.h, b.lat) * dt * (cine.vite ? 2 : 1) / 1000);
+      if (!cine.pause) { n.h = Math.min(n.fin, n.h + n.k * filer3d(n.h, b.lat) * dt * (cine.vite ? 2 : 1) / 1000); n.t += dt * (cine.vite ? 2 : 1); }
       h = n.h; cine.attente = n.h < n.fin ? 1e9 : 1e-3;
     }
     e.heure = h % 24; e.jour = cine.jour3d;
@@ -2519,6 +2526,10 @@
     cine.x = x; cine.t = 0; cine.attente = 0; cine.s = s; cine.f = f;
     cine.ms = calme() || !s.nm ? 0 : Math.min(7000, Math.max(2500, s.nm * 90));
     if (cine.etiquette) { cine.etiquette.remove(); cine.etiquette = null; }
+    retirerEscale();
+    // La photo de l'escale du soir se charge pendant la route (mêmes tailles que vue()) : le panneau l'affiche dès l'arrivée.
+    var soir = s.nm && (f.nuit || (x === programme.jours.length - 1 && f.vers)), ph = soir && photoDe(soir);
+    if (ph) document.createElement('div').innerHTML = image(ph.photo, '(min-width: 1100px) 660px, 100vw', '', true);
     ['trace-fond', 'trace', 'trace-fait'].forEach(function (id) { carte.setFilter(id, ['<', ['get', 'j'], montre]); });   // la route à venir ne se voit pas
     carte.setFilter('trace-jour', ['==', ['get', 'j'], -1]);
     var vers = d >= 0 ? programme.jours[d].vers : f.vers, ici = f.nuit || f.vers || demande.depart;
@@ -2552,8 +2563,10 @@
   function arriver() {
     allumer(cine.x, true);
     cine.attente = calme() ? 2000 : cine.cible && cine.s.nm ? 1300 : 1500;
+    // Le panneau d'escale se lit le temps de l'escale : la pause d'arrivée en 2D, la nuit en 3D, qui s'étire d'autant (regler3d).
+    if (cine.carton) cine.attente = cine.duree;
   }
-  /* L'escale du soir s'allume ; à l'arrivée, son étiquette (photo, nom, île, pictos) et, au premier soir dans un pays, son tampon. */
+  /* L'escale du soir s'allume ; à l'arrivée, son étiquette (nom, île, pictos), son panneau et, au premier soir dans un pays, son tampon. */
   function allumer(x, anime) {
     var f = programme.jours[x], cle = f.nuit || (x === programme.jours.length - 1 ? f.vers : null);
     reperes.forEach(function (m) { var e = m.getElement(); if ((' ' + e.getAttribute('data-jours') + ' ').indexOf(' ' + x + ' ') >= 0) e.classList.add('i-repere--vu'); });
@@ -2565,13 +2578,60 @@
         + drapeau(l.p) + '<span>' + esc(pays(l.p)) + '</span></li>');
     }
     if (!anime || (!trajet(x).nm && x)) return;   // un jour sur place : l'escale est déjà nommée
-    var p = photoDe(cle), pictos = [repereDe(l, 18)], e = document.createElement('div');
+    var pictos = [repereDe(l, 18)], e = document.createElement('div');
     if (f.avit && f.avit.ici) pictos.push(ico('shopping-basket'));
     if (entrees(x).some(function (fo) { return fo.type === 'entree'; })) pictos.push(ico('stamp'));
     e.className = 'i-cine__etiquette';
-    e.innerHTML = '<div class="i-cine__carton">' + (p && !p.de ? '<span class="i-cine__vignette">' + image(p.photo, '56px', '') + '</span>' : '')
-      + '<span class="i-cine__nom"><strong>' + esc(court(cle)) + '</strong><span>' + esc(ile(l)) + '</span><span class="i-cine__pictos">' + pictos.join('') + '</span></span></div>';
+    e.innerHTML = '<div class="i-cine__carton"><span class="i-cine__nom"><strong>' + esc(court(cle)) + '</strong><span>' + esc(ile(l)) + '</span><span class="i-cine__pictos">' + pictos.join('') + '</span></span></div>';
     cine.etiquette = new maplibregl.Marker({ element: e, anchor: 'bottom', offset: [0, -22] }).setLngLat([l.lo, l.la]).addTo(carte);
+    if (x < programme.jours.length - 1 || cle !== demande.depart) escale(x, cle);   // de retour à la base, le bilan suit : pas de panneau
+  }
+  /* Le panneau de l'escale (D144, fondateur, 29/12/2026) : à l'arrivée, tout ce que la page sait du lieu, dans l'ordre où on le regarde. Ses
+     photos, son nom et son Portolea score, le rendez-vous de cette nuit-là, puis les blocs de la feuille du jour, tels quels (le
+     mouillage ou le port et ses faits, à faire, à terre, avitaillement, vidéos) ; sans photo, les vidéos montent en tête. Le film
+     repart seul à la fin de l'escale (la jauge du pied) ; un geste dans le panneau le met en pause, le temps de lire. */
+  function escale(x, cle) {
+    var f = programme.jours[x], l = lieu(cle), vues = photoDe(cle) ? vue(f, x, cle) : '', films = blocVideos(cle), ca = document.createElement('aside');
+    if (vues.indexOf('<figure') !== 0) vues = '';   // sans photo, la feuille dessine une planche ; ici, la carte est déjà derrière
+    ca.className = 'i-cine__escale'; ca.setAttribute('aria-label', court(cle));
+    ca.innerHTML = '<div class="i-cine__escale-corps">' + vues
+      + '<header class="i-cine__escale-tete"><div><h3 class="i-jour__titre">' + esc(court(cle)) + '</h3>'
+      + '<p class="i-jour__lieu">' + drapeau(l.p) + '<span>' + esc(ile(l)) + (ile(l) !== pays(l.p) ? ', ' + esc(pays(l.p)) : '') + '</span></p></div>'
+      + (l.note != null && f.nuit ? '<p class="i-cine__escale-note"><strong>' + nombre(l.note) + '<small>/10</small></strong><span>Portolea score</span></p>' : '') + '</header>'
+      + (agendaJours[x] ? '<div class="i-cine__escale-agenda">' + agendaJours[x] + '</div>' : '') + (vues ? '' : films)
+      + blocMouillage(cle, f.rouleuse) + blocFaire(cle, x).replace(' data-agenda="' + x + '"', '') + blocTerre(cle) + (f.nuit ? blocVivres(f, x) : '') + (vues ? films : '') + '</div>'
+      + '<div class="i-cine__escale-pied"><span class="i-cine__escale-temps" aria-hidden="true"><i></i></span>'
+      + '<button type="button" class="n-btn n-btn--discret" data-cine="replier">' + T('Fermer') + '</button>'
+      + '<button type="button" class="n-btn n-btn--primaire" data-cine="suivant">' + T('Jour suivant') + ico('chevron-right') + '</button></div>';
+    // Un geste dans le panneau (toucher, molette, clavier) : le film attend. La feuille du téléphone, elle, ne s'agrandit qu'une fois
+    // le geste fini (clic, défilement, molette) : agrandie dès l'appui, elle glissait sous le doigt et le clic touchait autre chose.
+    function geste(g) {
+      if (cine.carton !== ca || g.target.closest('[data-cine]')) return;
+      if (!cine.pause) { pauser(true); cine.tenu = true; }
+      if (g.type !== 'pointerdown' && g.type !== 'focusin') ca.classList.add('i-cine__escale--tenue');
+    }
+    ['pointerdown', 'wheel', 'focusin', 'click'].forEach(function (ev) { ca.addEventListener(ev, geste, { passive: true }); });
+    ca.querySelector('.i-cine__escale-corps').addEventListener('scroll', geste, { passive: true });
+    cine.el.appendChild(ca); cine.el.classList.add('i-cine--escale');
+    cine.carton = ca; cine.jauge = ca.querySelector('.i-cine__escale-temps i');
+    cine.duree = Math.min(9000, 4000 + 8 * ca.textContent.length + (vues || films ? 2000 : 0));   // ms à ×1 : le temps d'un coup d'œil, plus court quand il y a peu à lire
+  }
+  /* Le panneau s'en va : au jour suivant, au bilan, ou fermé par le lecteur (l'escale reprend alors son pas d'avant). S'il tenait
+     le film en pause, le film repart. */
+  function retirerEscale(ferme) {
+    var ca = cine.carton, b;
+    if (!ca) return;
+    cine.carton = null; b = ca.contains(document.activeElement);
+    if (cine.tenu) pauser(false);   // une pause demandée au bouton, elle, reste
+    ca.remove(); cine.el.classList.remove('i-cine--escale');
+    if (b && (b = cine.el.querySelector('[data-cine="suivant"]'))) b.focus({ preventScroll: true });   // le clavier garde sa place, sur la commande du haut
+    if (ferme && cine.nuit3d) cine.nuit3d.k = 1; else if (ferme) cine.attente = Math.min(cine.attente, 1300);
+  }
+  function pauser(oui) {
+    var b = cine.el.querySelector('[data-cine="pause"]');
+    cine.pause = oui; cine.tenu = false;   // tenu : c'est un geste dans le panneau d'escale qui retient le film (il le pose juste après)
+    b.innerHTML = ico(oui ? 'play' : 'pause'); b.setAttribute('aria-label', oui ? T('Reprendre') : T('Pause'));
+    if (!oui && cine.carton) cine.carton.classList.remove('i-cine__escale--tenue');
   }
   /* Une image : le temps passe (sauf en pause), la caméra rejoint sa cible en douceur. */
   function avancer(dt) {
@@ -2580,6 +2640,8 @@
       var v = cine.vite ? 2 : 1;
       if (cine.attente > 0) { cine.attente -= dt * v; if (cine.attente <= 0) suivant(); }
       else if (cine.ms) { cine.t = Math.min(1, cine.t + dt * v / cine.ms); placerCinema(); if (cine.t >= 1) { cine.ms = 0; arriver(); } }
+      // la jauge du panneau d'escale : la part de l'escale écoulée (la nuit en 3D, la pause d'arrivée sinon)
+      if (cine.carton) cine.jauge.style.transform = 'scaleX(' + Math.min(1, cine.nuit3d ? cine.nuit3d.t / cine.nuit3d.ms : 1 - cine.attente / cine.duree) + ')';
     }
     if (!cine || !cine.cible) return;
     if (cine.scene && !cine.fin) { regler3d(dt); return; }
@@ -2599,6 +2661,7 @@
     var p = programme, escales = [], iles = [];
     cine.fin = true;
     if (cine.etiquette) { cine.etiquette.remove(); cine.etiquette = null; }
+    retirerEscale();
     p.jours.forEach(function (f) { if (f.nuit && escales.indexOf(f.nuit) < 0) { escales.push(f.nuit); if (iles.indexOf(lieu(f.nuit).z) < 0) iles.push(lieu(f.nuit).z); } });
     ['trace-fond', 'trace', 'trace-fait'].forEach(function (id) { carte.setFilter(id, null); });
     carte.getSource('sillage').setData({ type: 'Feature', geometry: { type: 'LineString', coordinates: [] } });
@@ -2653,17 +2716,16 @@
     var quoi = b.getAttribute('data-cine');
     if (!carte.style && quoi !== 'quitter') return;   // contexte WebGL perdu : rien que la sortie, le temps que la carte revienne
     if (b.hasAttribute('data-cine-jour')) aller(+b.getAttribute('data-cine-jour'));
-    else if (quoi === 'pause') {
-      cine.pause = !cine.pause;
-      b.innerHTML = ico(cine.pause ? 'play' : 'pause'); b.setAttribute('aria-label', cine.pause ? T('Reprendre') : T('Pause'));
-    }
+    else if (quoi === 'pause') pauser(!cine.pause);
+    else if (quoi === 'replier') retirerEscale(true);
     else if (quoi === 'vite') { cine.vite = !cine.vite; b.setAttribute('aria-pressed', String(cine.vite)); }
-    else if (quoi === 'suivant') { if (!cine.fin) suivant(); }
+    else if (quoi === 'suivant') { if (cine.pause && b.closest('.i-cine__escale')) pauser(false); if (!cine.fin) suivant(); }   // le bouton du panneau relance le film
     else if (quoi === 'revoir') aller(0);
     else if (quoi === 'quitter') arreter();
   }
   function toucheCinema(e) {
     if (!cine || document.querySelector('dialog[open]')) return;   // la fenêtre d'envoi garde ses touches
+    if (e.key !== 'Escape' && e.target.closest && e.target.closest('.i-cine__escale-corps')) return;   // dans le panneau d'escale, les touches servent ce qu'on y lit (photos, dépliants)
     if (e.key === 'Escape') { e.preventDefault(); arreter(); }
     else if (e.key === 'ArrowRight' && !cine.fin && carte.style) { e.preventDefault(); suivant(); }
     else if (e.key === ' ' && !/^(BUTTON|INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) { e.preventDefault(); cine.el.querySelector('[data-cine="pause"]').click(); }

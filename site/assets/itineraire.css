@@ -434,7 +434,7 @@
 .i-cote--cinema .i-carte { flex: 1; height: auto; border: 0; border-radius: 0; }
 .i-cote--cinema .i-lire, .i-cote--cinema .maplibregl-ctrl-top-right { display: none !important; }  /* les commandes du voyage prennent la place du zoom */
 .n-scope .i-cote--cinema .i-carte__mention { padding: 6px 16px calc(6px + env(safe-area-inset-bottom)); background: var(--surface); }
-.i-cine { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.i-cine { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
 .i-cine button, .i-cine__fin, .i-cine__hud { pointer-events: auto; }
 .i-cine__haut { position: absolute; top: calc(12px + env(safe-area-inset-top)); left: 12px; right: 12px; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .i-cine__passeport { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; margin: 0; padding: 0; list-style: none; }
@@ -484,11 +484,56 @@
 @keyframes i-tangue { 0%, 100% { transform: rotate(-5deg) translateY(0); } 50% { transform: rotate(5deg) translateY(-1.5px); } }
 @keyframes i-allume { from { box-shadow: 0 0 0 0 var(--lagon); } to { box-shadow: 0 0 0 16px transparent; } }
 .i-cine__etiquette { z-index: 4; pointer-events: none; }
-.i-cine__carton { display: flex; align-items: center; gap: 8px; max-width: 240px; padding: 6px 12px 6px 6px; border-radius: var(--rayon-m); background: var(--surface); color: var(--encre);
+.i-cine__carton { display: flex; align-items: center; gap: 8px; max-width: 240px; padding: 6px 12px; border-radius: var(--rayon-m); background: var(--surface); color: var(--encre);
   box-shadow: var(--ombre-1); font: 400 13px/18px var(--font-texte); animation: i-monte 0.5s cubic-bezier(.2, 1.4, .4, 1) both; transform-origin: 50% 100%; }
 @keyframes i-monte { from { transform: translateY(10px) scale(0.7); opacity: 0; } to { transform: none; opacity: 1; } }
-.i-cine__vignette { flex: none; width: 48px; height: 48px; border-radius: var(--rayon-s, 6px); overflow: hidden; }
-.i-cine__vignette img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Le panneau de l'escale (D144) : à l'ordinateur (et au téléphone couché), une colonne à droite sous les commandes, et le bandeau du jour
+   se centre dans la place qui reste. Au téléphone debout, une feuille montée du bas : elle laisse le bateau visible, s'agrandit
+   dès qu'on la lit (le film est alors en pause) et, du bandeau, ne reste que l'horloge, en haut. Dedans, les blocs de la feuille
+   du jour gardent leur dessin. */
+.i-cine { --i-escale: clamp(340px, 30vw, 440px); }
+.i-cine__escale { --i-bord: var(--espace-4); position: absolute; z-index: 5; top: calc(72px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right)); display: flex; flex-direction: column;
+  width: var(--i-escale); max-height: calc(100% - 120px - env(safe-area-inset-top)); border: 1px solid var(--trait); border-radius: var(--rayon-l); background: var(--surface);
+  color: var(--encre); box-shadow: var(--ombre-1); overflow: hidden; pointer-events: auto; animation: i-escale 0.32s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes i-escale { from { transform: translateX(24px); opacity: 0; } }
+@keyframes i-escale-bas { from { transform: translateY(100%); } }
+.i-cine__escale-corps { display: flex; flex: 1; flex-direction: column; gap: var(--espace-4); min-height: 0; padding: 0 var(--i-bord) var(--espace-4); overflow-y: auto; overscroll-behavior: contain; }
+.n-scope .i-cine__escale-corps > * { flex: none; margin-top: 0; margin-bottom: 0; }
+.n-scope .i-cine__escale .i-jour__vue { margin: 0 calc(-1 * var(--i-bord)); border-radius: 0; aspect-ratio: 3 / 2; }  /* la photo, à fond perdu en tête du panneau */
+.i-cine__escale .i-jour__vue .l-photo__credit { right: auto; bottom: 8px; left: 8px; max-width: calc(100% - 96px); }  /* le médaillon du score mord sur le coin droit */
+.i-cine__escale-tete { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--espace-3); }
+.i-cine__escale-tete:first-child { padding-top: var(--espace-4); }
+.i-cine__escale-tete > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.n-scope .i-cine__escale-tete h3, .n-scope .i-cine__escale-tete p { margin: 0; }
+.n-scope .i-cine__escale .i-jour__titre { font-size: 24px; line-height: 30px; }
+/* Le Portolea score : le médaillon des cartes de l'accueil, son nom dessous. */
+.i-cine__escale-note { display: flex; flex: none; flex-direction: column; align-items: center; gap: 6px; color: var(--encre-douce); font: 500 12px/14px var(--font-texte); white-space: nowrap; }
+.i-cine__escale-note strong { display: flex; align-items: baseline; justify-content: center; width: 56px; height: 56px; padding-top: 17px; border-radius: 50%; background: var(--surface); color: var(--encre);
+  box-shadow: 0 0 0 3px var(--lagon); font: 650 19px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.i-cine__escale-note small { color: var(--encre-douce); font-size: 11px; font-weight: 500; }
+.n-scope .i-jour__vue + .i-cine__escale-tete .i-cine__escale-note { position: relative; z-index: 2; margin-top: -44px; }
+.i-cine__escale-agenda { padding: var(--espace-3); border-radius: var(--rayon-m); background: var(--haut-fond); }
+.i-cine__escale .i-films .l-video:only-child:not(.l-video--court) { flex-basis: 100%; }  /* une seule vidéo : sur toute la largeur */
+.i-cine__escale-pied { position: relative; display: flex; flex: none; gap: var(--espace-2); padding: var(--espace-3) var(--i-bord); border-top: 3px solid var(--trait); }
+.i-cine__escale-pied .n-btn--primaire { flex: 1; }
+/* La jauge : la part de l'escale écoulée avant que le film reparte seul. */
+.i-cine__escale-temps { position: absolute; top: -3px; right: 0; left: 0; height: 3px; }
+.i-cine__escale-temps i { display: block; height: 100%; background: var(--lagon); transform: scaleX(0); transform-origin: 0 50%; }
+@media (min-width: 900px), (min-width: 640px) and (orientation: landscape) { .i-cine--escale .i-cine__bas { right: calc(24px + var(--i-escale) + env(safe-area-inset-right)); } }
+@media (max-width: 639px), (max-width: 899px) and (orientation: portrait) {
+  .i-cine__escale { top: auto; right: 0; bottom: 0; left: 0; width: auto; height: 46%; max-height: none; border-width: 1px 0 0; border-radius: var(--rayon-l) var(--rayon-l) 0 0;
+    box-shadow: var(--ombre-2); transition: height 0.24s ease-out; animation-name: i-escale-bas; }
+  .i-cine__escale--tenue { height: calc(100% - 124px - env(safe-area-inset-top)); }  /* sous les commandes et l'horloge */
+  .i-cine__escale::before { content: ""; position: absolute; z-index: 3; top: 6px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: var(--encre-douce);
+    box-shadow: 0 0 0 1px var(--surface); }  /* la poignée : la feuille se tire, comme toute feuille du bas ; lisible en thème clair comme en thème Nuit */
+  .n-scope .i-cine__escale .i-jour__vue { aspect-ratio: 2 / 1; max-height: 26vh; }  /* tablette debout : le nom reste au-dessus du pied */
+  .i-cine--escale .i-cine__bas { top: calc(68px + env(safe-area-inset-top)); right: auto; bottom: auto; }
+  .i-cine--escale .i-cine__titre, .i-cine--escale .i-cine__chiffres, .i-cine--escale .i-cine__frise, .i-cine--escale .i-cine__hud:not(.i-cine__hud--3d) { display: none; }
+}
+@media (max-height: 520px) and (orientation: landscape) {  /* téléphone couché : la photo en bandeau, le nom et la note se lisent sans défiler */
+  .n-scope .i-cine__escale .i-jour__vue { aspect-ratio: 7 / 2; }
+  .i-cine__escale-pied { padding-top: 6px; padding-bottom: 6px; }
+}
 .i-cine__nom { display: flex; flex-direction: column; min-width: 0; }
 .i-cine__nom strong { overflow: hidden; font-size: 14px; white-space: nowrap; text-overflow: ellipsis; }
 .i-cine__nom > span:not(.i-cine__pictos) { color: var(--encre-douce); }
@@ -503,7 +548,7 @@
 .i-cine__totaux li { display: flex; flex-direction: column; color: var(--encre-douce); font-size: 14px; line-height: 20px; }
 .i-cine__totaux strong { color: var(--encre); font: 650 24px/30px var(--font-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
 @media (min-width: 900px) { .i-cine__fin { left: 24px; transform: translateY(-50%); } }
-@media (prefers-reduced-motion: reduce) { .i-jour__corps { transition: none; } .i-voiles--faseye .i-voile, .i-cote--cinema .i-bateau svg, .i-tampon--frappe, .i-cote--cinema .i-repere--vu, .i-cine__carton { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .i-jour__corps, .i-cine__escale { transition: none; } .i-voiles--faseye .i-voile, .i-cote--cinema .i-bateau svg, .i-tampon--frappe, .i-cote--cinema .i-repere--vu, .i-cine__carton, .i-cine__escale { animation: none; } }
 .i-papier { display: none; }  /* la carte du voyage : sur le papier, où la carte interactive ne s'imprime pas */
 /* Le papier (ou le PDF) : un livret qui se lit sans l'écran. Tout ce qui est colonne ou grille à l'écran devient des blocs qui
    se suivent, les gap des marges : une journée tenue d'un seul tenant laissait des pages à moitié vides, WebKit ne coupe ni

@@ -391,6 +391,44 @@ class Page(unittest.TestCase):
         import fiche_auto
         self.assertFalse([k for k in fiche_auto.archives()[1] if k.startswith("relief-")])   # les altitudes ne sont pas un fond
 
+    def test_cinema_panneau_d_escale(self):
+        # D144, fondateur, 29/12/2026 : à chaque escale du voyage déroulé, un panneau montre le lieu avec tout ce que la feuille du jour
+        # en sait (photos créditées, Portolea score, agenda de la nuit, mouillage et infos clés, à faire, à terre, avitaillement,
+        # vidéos), sans texte nouveau à traduire. Le lire retient le film ; « Jour suivant » le relance.
+        escale = fonction(SCRIPT, "escale")
+        for morceau in ("vue(f, x, cle)", "blocVideos(cle)", "agendaJours[x]", "blocMouillage(cle, f.rouleuse)", "blocFaire(cle, x)", "blocTerre(cle)",
+                        "blocVivres(f, x)", "i-cine__escale-note", 'data-cine="replier"', 'data-cine="suivant"', "pauser(true)"):
+            self.assertIn(morceau, escale, morceau)
+        self.assertEqual(sorted(set(re.findall(r"T\('([^']+)'", escale))), ["Fermer", "Jour suivant"])
+        self.assertIn("agendaJours[x] = '<ul class=\"i-agenda\">'", fonction(SCRIPT, "evenements"))
+        self.assertIn("if (x < programme.jours.length - 1 || cle !== demande.depart) escale(x, cle);", fonction(SCRIPT, "allumer"))  # de retour à la base, le bilan suit
+        self.assertIn("if (cine.carton) cine.attente = cine.duree;", fonction(SCRIPT, "arriver"))  # l'escale dure le temps de lire
+        regler = fonction(SCRIPT, "regler3d")
+        self.assertIn("n.k = Math.min(1, n.ms / (cine.duree - n.t))", regler)  # en 3D, la nuit s'étire d'autant, jamais ne s'accélère
+        self.assertIn("n.k * filer3d(n.h, b.lat)", regler)
+        for nom in ("debutJour", "finCinema"):
+            self.assertIn("retirerEscale();", fonction(SCRIPT, nom), nom)
+        clic = fonction(SCRIPT, "clicCinema")
+        self.assertIn("else if (quoi === 'replier') retirerEscale(true);", clic)
+        self.assertIn("if (cine.pause && b.closest('.i-cine__escale')) pauser(false);", clic)
+        # Relecture avant la production : la feuille ne s'agrandit qu'une fois le geste fini (agrandie dès l'appui, elle glissait sous le
+        # doigt et le clic touchait autre chose) ; une pause demandée au bouton reste une pause quand le panneau s'en va ; dans le
+        # panneau, les touches servent ce qu'on y lit ; la 3D perdue en pleine escale laisse le temps de lire.
+        self.assertIn("if (g.type !== 'pointerdown' && g.type !== 'focusin') ca.classList.add('i-cine__escale--tenue');", escale)
+        self.assertIn("ca.querySelector('.i-cine__escale-corps').addEventListener('scroll', geste", escale)
+        self.assertIn("if (!cine.pause) { pauser(true); cine.tenu = true; }", escale)
+        self.assertIn("if (cine.tenu) pauser(false);", fonction(SCRIPT, "retirerEscale"))
+        self.assertIn("cine.pause = oui; cine.tenu = false;", fonction(SCRIPT, "pauser"))
+        self.assertIn("e.key !== 'Escape' && e.target.closest && e.target.closest('.i-cine__escale-corps')", fonction(SCRIPT, "toucheCinema"))
+        self.assertIn("cine.carton ? Math.max(1300, cine.duree - cine.nuit3d.t) : 1300", fonction(SCRIPT, "sortir3d"))
+        self.assertIn("right: calc(12px + env(safe-area-inset-right))", STYLES)  # téléphone couché : la colonne évite l'encoche
+        # Au-dessus de l'étiquette de la carte ; feuille du bas sur téléphone, qui s'ouvre quand on la touche ; mouvement réduit respecté.
+        self.assertRegex(STYLES, r"\.i-cine \{[^}]*z-index: 5")
+        self.assertIn(".i-cine__etiquette { z-index: 4;", STYLES)
+        self.assertRegex(STYLES, r"\.i-cine__escale--tenue \{ height: calc\(100% - 124px")
+        self.assertRegex(STYLES, r"prefers-reduced-motion: reduce\)[^\n]*\.i-cine__escale")
+        self.assertRegex(STYLES, r"\.i-cine__escale-pied \.n-btn--primaire \{[^}]*flex: 1")
+
     @unittest.skipUnless(shutil.which("node"), "node absent")
     def test_route_3d_sans_demi_tour(self):
         # Le pion reculait : un point au large porté au-delà du suivant (aller-retour de 2,4 km), un virage à angle droit.
