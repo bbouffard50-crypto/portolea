@@ -642,10 +642,10 @@ class Page(unittest.TestCase):
         code = ("var form = { type: { value: 'cata' }, coque: { value: 'mono' }, allure: { value: 'semi' }, taille: { value: '44' }, tirant: { value: '' } };\n"
                 "var racine = { querySelector: function () { return { value: '' }; } }, suivis = [], gardes = 0, erreurs = [], portBon = false;\n"
                 "var window = { portolea: { suivre: function (n, p) { suivis.push(n + ':' + (p.etape || p.message)); } } };\n"
-                "var ETAPES = ['depart', 'quand', 'ou', 'bateau', 'barre', 'style'], faites = {}, ouverte = 'depart';\n"
+                "var ETAPES = ['depart', 'quand', 'ou', 'bateau', 'barre', 'style'], faites = {}, ouverte = 'depart', flotte = [], menuFlotte = null;\n"
                 "function lireDepart() { if (!portBon) throw new Error('port'); } function lireQuand() {} function ajouterVisite() {}\n"
                 "function garderProfil() { gardes++; } function brouillon() {} function erreur(t) { erreurs.push(t); } function ouvrirEtape(nom) { ouverte = nom; }\n"
-                + tables + "\n".join(fonction(SCRIPT, n) for n in ("coqueDe", "tirantEstime", "bateauChoisi", "prochaine", "continuer"))
+                + tables + "\n".join(fonction(SCRIPT, n) for n in ("coqueDe", "tirantEstime", "bateauFlotte", "bateauChoisi", "prochaine", "continuer"))
                 + "\nvar r = { tirants: [] };\n"
                 "bateauChoisi(); r.tirants.push([form.type.value, form.tirant.value]);\n"
                 "form.coque.value = 'cata'; bateauChoisi(); r.tirants.push([form.type.value, form.tirant.value]);\n"
@@ -664,6 +664,71 @@ class Page(unittest.TestCase):
         self.assertEqual(r["apresBateau"], ["barre", 2.1, 0])       # tirant d'eau vide : l'estimation ; le profil attend ses trois réponses
         self.assertEqual(r["fin"], [None, 1])                       # tout est dit : plus d'étape ouverte, le profil est gardé
         self.assertEqual(r["suivis"], ["itineraire_saisie_invalide:port"] + ["itineraire_etape:" + n for n in ("depart", "quand", "ou", "bateau", "barre", "style")])
+
+    @unittest.skipUnless(shutil.which("node"), "node absent")
+    def test_bateau_de_la_flotte(self):
+        """Fondateur, 30/12/2026 : pour un loueur, le bateau se dit une fois, dans « Quel bateau ? ». Le menu de sa flotte y arrive
+        sur le bateau gardé, sinon le premier ; la fiche répond aux questions à sa place (coque, longueur, tirant d'eau), et ce
+        qu'elle n'a pas se demande. « Autre bateau » rend les questions. Un calcul déjà parti garde le bateau décrit."""
+        envoi = (ICI.parent / "assets/itineraire-envoi.js").read_text(encoding="utf-8")
+        self.assertIn("""page.querySelector('[data-etape="bateau"] [data-etape-corps]')""", envoi)   # le menu, dans l'étape du bateau
+        self.assertIn("new CustomEvent('portolea:flotte', { detail: { bateaux: flotte, menu: select } })", envoi)
+        self.assertNotRegex(envoi, r"form\.(type|longueur|tirant)\b")   # les champs de l'étape sont ceux du générateur, lui seul les écrit
+        self.assertIn("document.addEventListener('portolea:flotte', function (e) { flotteArrive(e.detail); });", SCRIPT)
+        self.assertIn("longueur: (bf && +bf.longueur_m) || PIEDS[form.taille.value] || 13", SCRIPT)   # longueur exacte : des ports la limitent
+        tables = re.search(r"  var PIEDS = .*?\};\n", SCRIPT, re.S).group()
+        code = ("var grille = { hidden: false }, cLong = { hidden: false, parentNode: grille }, cTir = { hidden: false, parentNode: grille };\n"
+                "var cartes = { hidden: false }, siMoteur = { hidden: true }, ligne = { textContent: '', hidden: true }, gestes = [];\n"
+                "var form, racine = { querySelector: function () { return siMoteur; } }, menu, flotte, menuFlotte, choixFlotte;\n"
+                "var demande = null, auRetour = false, programme = null, resultat = { hidden: true }, moteur = null, soumis = 0, LANGUE = 'fr';\n"
+                "function Event(type, o) { this.type = type; this.remonte = !!(o && o.bubbles); }\n"
+                "function T(t, v) { return t.replace(/\\{(\\w+)\\}/g, function (_, k) { return v[k]; }); }\n"
+                "function dessinerEtapes() {} function portee() {} function soumettre() { soumis++; }\n"
+                "var BATEAUX = [{ id: 3, modele: 'Dufour 412', type: 'mono', longueur_m: 12.4, tirant_m: 2.1 }, { id: 7, modele: 'Lagoon 42', type: 'cata', longueur_m: 12.8, tirant_m: 1.25 },\n"
+                "  { id: 9, modele: 'Trawler', type: 'moteur_lent', longueur_m: null, tirant_m: null }];\n"
+                "function neuf(garde, parti, retour) {   // une page qui s'ouvre : catamaran 13 m par défaut, le choix gardé, un calcul déjà parti, un retour de connexion\n"
+                "  form = { type: { value: 'cata' }, coque: { value: 'cata' }, allure: { value: 'semi' },\n"
+                "    taille: { value: '44', closest: function () { return cLong; } }, tirant: { value: '1.3', closest: function () { return cTir; } },\n"
+                "    querySelector: function () { return { closest: function () { return cartes; } }; } };\n"
+                "  menu = { value: '', parentNode: { querySelector: function () { return ligne; } }, dispatchEvent: function (e) { gestes.push(e.type + (e.remonte ? '+' : '')); } };\n"
+                "  flotte = []; menuFlotte = null; choixFlotte = garde; demande = parti ? {} : null; auRetour = !!retour; programme = null; resultat.hidden = true; soumis = 0; gestes = [];\n"
+                "  flotteArrive({ bateaux: BATEAUX, menu: menu });\n"
+                "}\n"
+                "function vue() { return [menu.value, choixFlotte, form.type.value, form.taille.value, +form.tirant.value, cartes.hidden, siMoteur.hidden, cLong.hidden, cTir.hidden, grille.hidden, ligne.hidden ? null : ligne.textContent]; }\n"
+                + tables + "\n".join(fonction(SCRIPT, n) for n in ("metres", "coqueDe", "tirantEstime", "tailleDe", "bateauChoisi", "bateauMontre", "bateauFlotte", "suivreFlotte", "flotteArrive"))
+                + "\nvar r = {};\n"
+                "neuf(null); r.premier = vue(); r.gestes = gestes.slice();\n"
+                "menu.value = '1'; suivreFlotte(); r.lagoon = vue();\n"
+                "menu.value = '2'; suivreFlotte(); r.trawler = vue();\n"
+                "form.taille.value = '34'; bateauChoisi(); r.trawler34 = [form.type.value, +form.tirant.value, siMoteur.hidden];\n"
+                "form.tirant.value = '1.6'; suivreFlotte(true); r.corrige = +form.tirant.value; suivreFlotte(); r.estime = +form.tirant.value;\n"
+                "menu.value = 'autre'; suivreFlotte(); r.autre = vue();\n"
+                "neuf(7); r.garde = vue();\n"
+                "neuf('autre'); r.gardeAutre = vue();\n"
+                "neuf(null, true); r.parti = vue(); neuf(null, false, true); r.retour = vue(); neuf(7, false, true); r.retourGarde = vue().slice(0, 3);\n"
+                "neuf(99); r.disparu = vue().slice(0, 2);\n"
+                "form.type.value = 'cata'; form.taille.value = '44'; form.tirant.value = '1.25'; choixFlotte = 7; programme = {}; resultat.hidden = false; flotte = []; flotteArrive({ bateaux: BATEAUX, menu: menu }); r.memeFiche = soumis;\n"
+                "form.tirant.value = '1.1'; flotteArrive({ bateaux: BATEAUX, menu: menu }); r.ficheCorrigee = [soumis, +form.tirant.value];\n"
+                "r.metres = [metres(12.8), metres(1.25), metres(2), metres(2.1)]; LANGUE = 'en'; r.metres.push(metres(1.25));\n"
+                "console.log(JSON.stringify(r));")
+        r = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
+        # menu, choix gardé, type, taille, tirant d'eau ; cachés : cartes de coque, allure, longueur, tirant d'eau, leur grille ; la fiche sous le menu
+        self.assertEqual(r["premier"], ["0", 3, "mono", "40", 2.1, True, True, True, True, True, "12,4 m · tirant d’eau 2,1 m"])   # rien de dit : le premier bateau
+        self.assertEqual(r["gestes"], ["change"])                    # le dossier envoyé suit, sans passer pour un geste du formulaire
+        self.assertEqual(r["lagoon"], ["1", 3, "cata", "44", 1.25, True, True, True, True, True, "12,8 m · tirant d’eau 1,25 m"])
+        self.assertEqual(r["trawler"], ["2", 3, "moteur_lent", "44", 1.2, True, True, False, False, False, None])   # fiche sans longueur ni tirant d'eau : demandés, estimés
+        self.assertEqual(r["trawler34"], ["moteur_lent", 1, True])   # la longueur change : le type de la fiche reste, l'allure ne se demande pas
+        self.assertEqual([r["corrige"], r["estime"]], [1.6, 1])      # même bateau qu'à la dernière visite : le tirant d'eau corrigé reste ; un autre : l'estimation
+        self.assertEqual(r["autre"], ["autre", 3, "moteur_lent", "34", 1, False, False, False, False, False, None])   # les questions reviennent
+        self.assertEqual(r["garde"], ["1", 7, "cata", "44", 1.25, True, True, True, True, True, "12,8 m · tirant d’eau 1,25 m"])
+        self.assertEqual(r["gardeAutre"], ["autre", "autre", "cata", "44", 1.3, False, True, False, False, False, None])   # décrit à la main : rien ne bouge
+        self.assertEqual(r["parti"], ["autre", None, "cata", "44", 1.3, False, True, False, False, False, None])   # calcul déjà parti : le bateau décrit reste, rien n'est retenu
+        self.assertEqual(r["retour"], r["parti"])                    # demande qui attendait le retour de la connexion : pareil, que la flotte arrive avant ou après le calcul
+        self.assertEqual(r["retourGarde"], ["1", 7, "cata"])         # le bateau gardé, lui, revient
+        self.assertEqual(r["disparu"], ["0", 3])                     # bateau retiré de la flotte : le premier
+        self.assertEqual(r["memeFiche"], 0)                          # la fiche n'a pas changé : le programme affiché reste
+        self.assertEqual(r["ficheCorrigee"], [1, 1.25])              # tirant d'eau corrigé dans « Ma flotte » : le programme affiché se recalcule
+        self.assertEqual(r["metres"], ["12,8", "1,25", "2", "2,1", "1.25"])
 
     @unittest.skipUnless(shutil.which("node"), "node absent")
     def test_syntaxe_des_scripts(self):

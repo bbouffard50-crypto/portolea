@@ -133,6 +133,7 @@
   var esc = window.portolea.esc;
   function ico(nom) { return '<svg class="lucide" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-' + nom + '"></use></svg>'; }
   function nombre(x, decimales) { return x.toFixed(decimales == null ? 1 : decimales).replace('.', LANGUE.slice(0, 2) === 'en' ? '.' : ',').replace(/[.,]0$/, ''); }
+  function metres(x) { return String(Math.round(x * 100) / 100).replace('.', LANGUE.slice(0, 2) === 'en' ? '.' : ','); }   // 12,8 ; 1,25 ; 2 : la fiche d'un bateau, au centimètre
   function milles(x, decimales) { return x < 2 ? T('{n} mille', { n: nombre(x, decimales) }) : T('{n} milles', { n: nombre(x, decimales) }); }
   /* « noce|nocy » (polonais) : 2 à 4 (sauf 12 à 14), puis les autres nombres. */
   function pluriel(n, mot, mots) {
@@ -624,7 +625,7 @@
   var CHAMPS = ['depart', 'retour', 'quand', 'debut', 'fin', 'nuits', 'mois', 'type', 'taille', 'tirant', 'barre', 'style', 'heureDepart', 'heureRetour'];
   function brouillon() {
     var b = { visites: visites, reglages: reglages, exclure: form.exclureDifficiles.checked, echouage: form.echouage.checked, heureChoisie: heureChoisie, retourChoisi: retourChoisi,
-      etapes: ETAPES.filter(function (n) { return faites[n]; }), nuitEnMer: nuitEnMer };
+      etapes: ETAPES.filter(function (n) { return faites[n]; }), nuitEnMer: nuitEnMer, flotte: choixFlotte };
     CHAMPS.forEach(function (c) { b[c] = form[c].value; });
     try { sessionStorage.setItem(CLE_BROUILLON, JSON.stringify(b)); } catch (e) { /* stockage refusé : tant pis */ }
   }
@@ -662,6 +663,7 @@
     CHAMPS.forEach(function (c) { if (b[c] != null && b[c] !== '' && form[c]) form[c].value = b[c]; });
     form.exclureDifficiles.checked = !!b.exclure;
     form.echouage.checked = !!b.echouage;
+    if (b.flotte != null) choixFlotte = b.flotte;
     (b.etapes || []).forEach(function (n) { faites[n] = 1; }); nuitEnMer = !!b.nuitEnMer;   // les étapes déjà passées restent repliées
     visites = b.visites || []; reglages = b.reglages || {}; heureChoisie = !!b.heureChoisie;
     retourChoisi = b.retourChoisi != null ? !!b.retourChoisi : !!b.heureRetour && b.heureRetour !== '10:00';   // brouillon d'avant D066
@@ -713,7 +715,8 @@
     // Le bateau, le skipper et le style (D147). Embarquement à 17 h comme en location : le formulaire ne demande pas si le bateau
     // est loué (fondateur, 27/11 et 29/12/2026). Une nuit en mer acceptée d'un geste vaut pour cette croisière (`nuitEnMer`).
     d.loue = true;
-    d.bateau = { type: form.type.value || 'cata', longueur: PIEDS[form.taille.value] || 13, tirant: Math.min(5, Math.max(0.3, +form.tirant.value || tirantEstime())) };
+    var bf = bateauFlotte();   // sa longueur exacte : des ports la limitent
+    d.bateau = { type: form.type.value || 'cata', longueur: (bf && +bf.longueur_m) || PIEDS[form.taille.value] || 13, tirant: Math.min(5, Math.max(0.3, +form.tirant.value || tirantEstime())) };
     d.barre = form.barre.value === 'pro' ? 'pro' : nuitEnMer ? 'large' : 'cotier';
     d.style = form.style.value; d.exclureDifficiles = form.exclureDifficiles.checked;
     d.echouage = form.echouage.checked;   // D118 : mouillages qui assèchent
@@ -796,16 +799,56 @@
   /* La coque, l'allure ou la longueur changent : le type que lit le moteur suit (cata, mono, moteur_lent…) et le tirant d'eau
      repart de l'estimation (fondateur, 29/12/2026 : un monocoque cale plus qu'un catamaran, le champ le montre). */
   function bateauChoisi() {
+    var b = bateauFlotte();   // bateau de la flotte dont la fiche n'a pas la longueur : son tirant d'eau reste celui de la fiche
     form.type.value = form.coque.value === 'moteur' ? 'moteur_' + (form.allure.value || 'semi') : form.coque.value;
-    racine.querySelector('[data-si-moteur]').hidden = form.coque.value !== 'moteur';
-    form.tirant.value = tirantEstime();
+    racine.querySelector('[data-si-moteur]').hidden = !!b || form.coque.value !== 'moteur';
+    form.tirant.value = (b && b.tirant_m) || tirantEstime();
   }
   /* L'inverse, après un brouillon, le profil gardé ou « Mes bateaux » : les cartes suivent le type. */
   function bateauMontre() {
     var type = form.type.value || 'cata';
     form.coque.value = coqueDe(type);
     if (/^moteur_/.test(type)) form.allure.value = type.slice(7);
-    racine.querySelector('[data-si-moteur]').hidden = form.coque.value !== 'moteur';
+    racine.querySelector('[data-si-moteur]').hidden = !!bateauFlotte() || form.coque.value !== 'moteur';
+  }
+  /* ---- bateau de la flotte (itineraire-envoi.js, D055), pour un membre d'une entreprise : il se choisit ici, dans l'étape
+     « Quel bateau ? », et sa fiche répond aux questions à sa place ; « Autre bateau » les rend (fondateur, 30/12/2026).
+     `choixFlotte` : le numéro du bateau choisi, 'autre' pour un bateau décrit à la main, null tant que rien n'est dit. ---- */
+  var flotte = [], menuFlotte = null, choixFlotte = null;
+  function bateauFlotte() { return (menuFlotte && flotte[+menuFlotte.value]) || null; }
+  /* Le bateau du menu passe dans les champs que lit le calcul. Les questions dont sa fiche a la réponse se cachent et la
+     fiche se lit sous le menu ; une longueur ou un tirant d'eau qu'elle n'a pas se demandent comme pour tout bateau.
+     `garde` : c'est le bateau de la dernière fois, un tirant d'eau corrigé à la main reste. */
+  function suivreFlotte(garde) {
+    var b = bateauFlotte(), longueur = form.taille.closest('.n-champ'), tirant = form.tirant.closest('.n-champ'), faits = [];
+    if (b) {
+      form.type.value = b.type;
+      if (b.longueur_m) { form.taille.value = tailleDe(b.longueur_m); faits.push(metres(b.longueur_m) + ' m'); }
+      if (b.tirant_m) { form.tirant.value = b.tirant_m; faits.push(T('tirant d’eau {m} m', { m: metres(b.tirant_m) })); }
+      else if (!garde) form.tirant.value = tirantEstime();
+    }
+    bateauMontre();
+    form.querySelector('[name="coque"]').closest('.i-choix').hidden = !!b;
+    longueur.hidden = !!(b && b.longueur_m); tirant.hidden = !!(b && b.tirant_m);
+    longueur.parentNode.hidden = longueur.hidden && tirant.hidden;
+    var ligne = menuFlotte.parentNode.querySelector('[data-flotte-faits]');
+    ligne.textContent = faits.join(' · '); ligne.hidden = !faits.length;
+    dessinerEtapes();
+  }
+  /* La flotte arrive, peu après la page : le bateau gardé s'il y est encore, sinon le premier. « Autre bateau » déjà dit, un
+     calcul déjà parti ou une demande qui attendait le retour de la connexion laissent le bateau décrit. Une fiche corrigée
+     depuis la dernière visite change les champs : le programme affiché se recalcule, comme pour les bases. */
+  function flotteArrive(detail) {
+    var avant = form.type.value + form.taille.value + form.tirant.value;
+    flotte = detail.bateaux; menuFlotte = detail.menu;
+    var b = choixFlotte === 'autre' ? null : flotte.filter(function (x) { return x.id === choixFlotte; })[0] || (demande || auRetour ? null : flotte[0]) || null;
+    var garde = !!b && b.id === choixFlotte;
+    menuFlotte.value = b ? String(flotte.indexOf(b)) : 'autre';
+    menuFlotte.dispatchEvent(new Event('change'));   // sans remonter au formulaire : itineraire-envoi.js retient le bateau du dossier
+    if (b) choixFlotte = b.id;
+    suivreFlotte(garde);
+    if (moteur) portee();
+    if (programme && !resultat.hidden && form.type.value + form.taille.value + form.tirant.value !== avant) soumettre();
   }
   function lireProfil() {
     var p = null;
@@ -813,13 +856,14 @@
     return p && p.v === 2 ? p : null;   // un profil d'avant le parcours en étapes : les questions reviennent
   }
   function garderProfil() {
-    var p = { v: 2, echouage: form.echouage.checked };
+    var p = { v: 2, echouage: form.echouage.checked, flotte: choixFlotte };
     PROFIL.forEach(function (c) { p[c] = form[c].value; });
     try { localStorage.setItem(CLE_PROFIL, JSON.stringify(p)); } catch (e) { /* stockage refusé : les questions reviendront */ }
   }
   function appliquerProfil(p) {
     PROFIL.forEach(function (c) { if (p[c] != null && p[c] !== '') form[c].value = p[c]; });
     form.echouage.checked = !!p.echouage;
+    if (p.flotte != null) choixFlotte = p.flotte;
   }
   /* Le libellé du choix coché (carte ou pastille : son texte, sans la précision) ou de l'option choisie. */
   function libelleChoisi(nom) {
@@ -839,7 +883,7 @@
         + ' · ' + pluriel(Math.round((Date.parse(form.fin.value) - Date.parse(form.debut.value)) / 86400000), T('nuit'), T('nuits'));
     }
     if (nom === 'ou') return !visites.length ? T('Portolea compose le tour') : D ? enumere(visites.map(function (v) { return noms[v] || v; })) : pluriel(visites.length, T('destination'), T('destinations'));
-    if (nom === 'bateau') return [libelleChoisi('coque'), libelleChoisi('taille'), T('tirant d’eau {m} m', { m: nombre(+form.tirant.value || 0) })].join(' · ');
+    if (nom === 'bateau') return [bateauFlotte() ? libelleChoisi('flotte') : libelleChoisi('coque') + ' · ' + libelleChoisi('taille'), T('tirant d’eau {m} m', { m: metres(+form.tirant.value || 0) })].join(' · ');
     return libelleChoisi(nom);
   }
   /* L'état de chaque étape : ouverte, faite (repliée sur sa réponse, avec son crayon) ou à venir. Le message d'erreur et le
@@ -880,7 +924,7 @@
       if (nom === 'depart') lireDepart({}); else if (nom === 'quand') lireQuand({});
     } catch (e) { erreur(e.message); window.portolea.suivre('itineraire_saisie_invalide', { message: String(e.message).slice(0, 100) }); return; }
     if (nom === 'ou' && visiter.value.trim()) { ajouterVisite(); if (visiter.value.trim()) return; }   // un nom tapé sans « Ajouter » : pris s'il est connu
-    if (nom === 'bateau' && !(+form.tirant.value >= 0.3 && +form.tirant.value <= 5)) form.tirant.value = tirantEstime();
+    if (nom === 'bateau' && !(bateauFlotte() || {}).tirant_m && !(+form.tirant.value >= 0.3 && +form.tirant.value <= 5)) form.tirant.value = tirantEstime();
     faites[nom] = 1;
     if (faites.bateau && faites.barre && faites.style) garderProfil();
     brouillon();
@@ -3154,6 +3198,8 @@
   });
   form.addEventListener('change', function (e) {
     saisis[e.target.name] = 1;
+    if (e.target === menuFlotte) { choixFlotte = bateauFlotte() ? bateauFlotte().id : 'autre'; reglages = {}; suivreFlotte(); }
+    else if (/^(coque|allure|taille|tirant)$/.test(e.target.name) && !bateauFlotte()) choixFlotte = 'autre';   // décrit à la main, même sans session : la flotte ne le remplacera pas au retour
     if (e.target.name === 'coque' || e.target.name === 'allure') reglages = {};   // les vitesses réglées valent pour un type de bateau
     if (e.target.name === 'coque' || e.target.name === 'allure' || e.target.name === 'taille') bateauChoisi();
     if (e.target.name === 'barre') nuitEnMer = false;
@@ -3175,6 +3221,7 @@
     if (form.heureDepart.value + form.heureRetour.value !== avant) soumettre();
     else if (vitrine(demande.depart) || vitrine(demande.retour || demande.depart)) afficher();
   });
+  document.addEventListener('portolea:flotte', function (e) { flotteArrive(e.detail); });
   racine.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.id === 'i-visiter') { e.preventDefault(); demarrer().then(ajouterVisite, horsLigne); } });
   racine.addEventListener('click', function (e) {
     var c = function (s) { return e.target.closest(s); }, b;
@@ -3250,7 +3297,7 @@
       if (!cfg.url || !session() || repris) return null;
       return membre().then(function (profil) {   // « Mes bateaux » (D120) préremplit l'étape du bateau, tant que l'appareil n'en garde pas un et sans reprendre un champ touché
         var b = profil.bateau || {};
-        if (lireProfil() || (!b.longueur_m && !b.type)) return;
+        if (lireProfil() || bateauFlotte() || (!b.longueur_m && !b.type)) return;
         if (b.type && !saisis.coque) form.type.value = /cata/i.test(b.type) ? 'cata' : /moteur/i.test(b.type) ? 'moteur_semi' : 'mono';
         if (b.longueur_m && !saisis.taille) form.taille.value = tailleDe(b.longueur_m);
         bateauMontre();

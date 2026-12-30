@@ -647,7 +647,12 @@ services, horaires) ; URL et détail dans les colonnes internes des tables.
   « Continuer » puis « Créer mon itinéraire ») que le script déplace dans l'étape ouverte (`ouvrirEtape`, `continuer`).
   Choix en cartes à picto (`_choix`). *Quel bateau* : catamaran, monocoque, bateau à moteur (et sa vitesse), longueur en
   pieds et mètres, tirant d'eau estimé d'après coque et longueur (`TIRANTS`, recalculé à chaque changement, corrigeable),
-  « peut s'échouer » ; on ne demande pas si le bateau est loué (`d.loue = true`, décision du 27/11). *Qui est le skipper* :
+  « peut s'échouer » ; on ne demande pas si le bateau est loué (`d.loue = true`, décision du 27/11). Membre d'une entreprise
+  (30/12, essai du fondateur sur dev) : le menu « Bateau de la flotte » de `itineraire-envoi.js` se pose en tête de cette étape
+  (événement `portolea:flotte`), sur le bateau gardé, sinon le premier ; sa fiche répond pour la coque, la longueur et le tirant
+  d'eau, ces questions se cachent (`suivreFlotte`) et ce que la fiche n'a pas se demande ; « Autre bateau » rend les questions.
+  Le calcul lit la longueur exacte de la fiche. Une demande qui attendait le retour de la connexion garde le bateau décrit
+  (`flotteArrive`). *Qui est le skipper* :
   un professionnel (`pro`) ou « moi ou un équipier » (`cotier` ; `large` seulement après le geste « Autoriser la navigation de nuit »
   du programme, `nuitEnMer`). *Quel style* : les quatre styles D071, une ligne chacun. Les heures sont sous « Préciser les
   heures » dans l'étape des dates, « J'exclus les mouillages difficiles » dans celle du style. Bateau, skipper et style sont
