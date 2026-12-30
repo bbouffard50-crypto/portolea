@@ -49,11 +49,11 @@
 },
 "/fr/anguilla/meads-bay/": {
 "date": "2026-12-30",
-"durable": "abad90c70bd101dd"
+"durable": "0f8c285daaf1cba3"
 },
 "/fr/anguilla/prickly-pear-cays/mouillage/": {
-"date": "2026-12-29",
-"durable": "d9ac12c40d7b6b0b"
+"date": "2026-12-30",
+"durable": "c91e16064a97aa11"
 },
 "/fr/anguilla/rendezvous-bay/": {
 "date": "2026-12-30",
@@ -69,7 +69,7 @@
 },
 "/fr/anguilla/shoal-bay-east/": {
 "date": "2026-12-30",
-"durable": "5b532a5f6b2ea696"
+"durable": "3bab2d21f246fab2"
 },
 "/fr/antigua-et-barbuda/antigua/antigua-yacht-club-marina/": {
 "date": "2026-12-29",
@@ -324,8 +324,8 @@
 "durable": "9e28564e9088694e"
 },
 "/fr/bahamas/big-major-cay/mouillage/": {
-"date": "2026-12-29",
-"durable": "8c7dc6583294ea52"
+"date": "2026-12-30",
+"durable": "71f9bf33654d6c55"
 },
 "/fr/bahamas/cambridge-cay/mouillage/": {
 "date": "2026-12-29",
@@ -360,8 +360,8 @@
 "durable": "deae96910b2fed7f"
 },
 "/fr/bahamas/elbow-cay/hope-town-harbour/": {
-"date": "2026-12-29",
-"durable": "28ddfc5b0431d4e9"
+"date": "2026-12-30",
+"durable": "3dd417bd8d1e8c4a"
 },
 "/fr/bahamas/elbow-cay/lubbers-marina/": {
 "date": "2026-12-29",
@@ -453,7 +453,7 @@
 },
 "/fr/bahamas/great-abaco/treasure-cay-marina/": {
 "date": "2026-12-30",
-"durable": "9978182f6f91dfbb"
+"durable": "cbd1fe7806599122"
 },
 "/fr/bahamas/great-exuma/elizabeth-harbour/": {
 "date": "2026-12-29",
@@ -465,7 +465,7 @@
 },
 "/fr/bahamas/great-guana-cay-abacos/mouillage/": {
 "date": "2026-12-30",
-"durable": "d92c5c18c5439c70"
+"durable": "a936a5e3e78f8b51"
 },
 "/fr/bahamas/great-guana-cay-exumas/black-point/": {
 "date": "2026-12-29",
@@ -497,15 +497,15 @@
 },
 "/fr/bahamas/green-turtle-cay/black-sound/": {
 "date": "2026-12-30",
-"durable": "9ce1dbded29cf1ec"
+"durable": "385df7a5c97212d5"
 },
 "/fr/bahamas/green-turtle-cay/green-turtle-club-marina/": {
 "date": "2026-12-30",
-"durable": "b5fbee5e4721486c"
+"durable": "f55539ac9da0f3dc"
 },
 "/fr/bahamas/green-turtle-cay/white-sound/": {
 "date": "2026-12-30",
-"durable": "201ca1d83fdb3a52"
+"durable": "de39d41f18ae7eff"
 },
 "/fr/bahamas/gun-cay/honeymoon-harbour/": {
 "date": "2026-12-29",
@@ -725,23 +725,23 @@
 },
 "/fr/barbade/bridgetown-deep-water-harbour/": {
 "date": "2026-12-30",
-"durable": "45327b55994ed84f"
+"durable": "53231aa16c57bd61"
 },
 "/fr/barbade/careenage/": {
 "date": "2026-12-30",
-"durable": "0445fd1c07ccba16"
+"durable": "60126a02a6cbe040"
 },
 "/fr/barbade/carlisle-bay/": {
 "date": "2026-12-30",
-"durable": "969c91506bc89d23"
+"durable": "39aec140ecbb78f4"
 },
 "/fr/barbade/paynes-bay/": {
-"date": "2026-12-29",
-"durable": "3265fd17c3fd9da6"
+"date": "2026-12-30",
+"durable": "589f3f30b858e37c"
 },
 "/fr/barbade/pebbles-beach/": {
 "date": "2026-12-30",
-"durable": "c5f9c59aaae3c5cc"
+"durable": "f717108237b9750d"
 },
 "/fr/barbade/port-ferdinand-marina/": {
 "date": "2026-12-30",
@@ -753,11 +753,11 @@
 },
 "/fr/barbade/shallow-draft/": {
 "date": "2026-12-30",
-"durable": "db26c8cf0850248d"
+"durable": "c487b8df185b22b2"
 },
 "/fr/barbade/the-careenage/": {
 "date": "2026-12-30",
-"durable": "5d09a2e62403e1a9"
+"durable": "e8d6da96d48ffb4e"
 },
 "/fr/cap-vert/boa-vista/sal-rei/": {
 "date": "2026-12-29",
@@ -1143,10 +1143,6 @@
 "date": "2026-12-30",
 "durable": "45f378c38ec4e4ed"
 },
-"/fr/cuba/bahia-de-guantanamo/": {
-"date": "2026-12-30",
-"durable": "f28a11c075cd57fa"
-},
 "/fr/cuba/bahia-de-santiago-de-cuba/": {
 "date": "2026-12-30",
 "durable": "b5737d5d26276e0b"
@@ -1190,10 +1186,6 @@
 "/fr/cuba/darsena/": {
 "date": "2026-12-29",
 "durable": "a34bc9093f11f466"
-},
-"/fr/cuba/golfo-de-guacanayabo/": {
-"date": "2026-12-29",
-"durable": "99a1ce2d2ff3371e"
 },
 "/fr/cuba/isla-de-la-juventud/base-nautica-pesca-fly-avaloncuba/": {
 "date": "2026-12-29",
@@ -1280,8 +1272,8 @@
 "durable": "787aa12c722adb0d"
 },
 "/fr/curacao/blue-bay/": {
-"date": "2026-12-29",
-"durable": "7053e3fe4cb1acd4"
+"date": "2026-12-30",
+"durable": "19c46265fa186581"
 },
 "/fr/curacao/canao-harbour/": {
 "date": "2026-12-29",
@@ -1293,7 +1285,7 @@
 },
 "/fr/curacao/fuik-bay/": {
 "date": "2026-12-30",
-"durable": "f7ad3fb3a8d64d9f"
+"durable": "720092c2aa358e2e"
 },
 "/fr/curacao/jan-thiel-bay/": {
 "date": "2026-12-29",
@@ -1343,21 +1335,17 @@
 "date": "2026-12-29",
 "durable": "060a330c3ab6c129"
 },
-"/fr/dominique/champagne-beach/": {
-"date": "2026-12-29",
-"durable": "68907685a3defefd"
-},
 "/fr/dominique/douglas-bay/": {
 "date": "2026-12-29",
 "durable": "80bc8c772953b752"
 },
 "/fr/dominique/dublanc/": {
-"date": "2026-12-29",
-"durable": "3c6f1e589bf42310"
+"date": "2026-12-30",
+"durable": "2c20c740347b820a"
 },
 "/fr/dominique/mahaut/": {
 "date": "2026-12-30",
-"durable": "66b9988e71b83d36"
+"durable": "074496e459a5d59a"
 },
 "/fr/dominique/marigot-port-and-fisheries-complex/": {
 "date": "2026-12-29",
@@ -1365,19 +1353,19 @@
 },
 "/fr/dominique/massacre/": {
 "date": "2026-12-30",
-"durable": "99cc41c945a301d7"
+"durable": "c37fef6f6c453b64"
 },
 "/fr/dominique/prince-rupert-bay/": {
 "date": "2026-12-29",
 "durable": "6bf07f9ea36da7dd"
 },
 "/fr/dominique/roseau/": {
-"date": "2026-12-29",
-"durable": "702c0607e7941118"
+"date": "2026-12-30",
+"durable": "1d2f634c9cec8fc0"
 },
 "/fr/dominique/soufriere-bay/": {
-"date": "2026-12-29",
-"durable": "b5708b8da2605926"
+"date": "2026-12-30",
+"durable": "769e6288e75d0fd6"
 },
 "/fr/dominique/toucari-bay/": {
 "date": "2026-12-29",
@@ -1864,8 +1852,8 @@
 "durable": "209da059ef691831"
 },
 "/fr/etats-unis/bahia-honda-key/mouillage/": {
-"date": "2026-12-29",
-"durable": "51e4d4ed6d2a9ce5"
+"date": "2026-12-30",
+"durable": "71bbee4c4782ac44"
 },
 "/fr/etats-unis/bahia-honda-key/newfound-harbor/": {
 "date": "2026-12-29",
@@ -4480,8 +4468,8 @@
 "durable": "28b01aecd26d7d03"
 },
 "/fr/grenade/beausejour-bay/": {
-"date": "2026-12-29",
-"durable": "474484c06c13fd6d"
+"date": "2026-12-30",
+"durable": "526425c78c1c9c6c"
 },
 "/fr/grenade/carriacou/anse-la-roche/": {
 "date": "2026-12-29",
@@ -4492,8 +4480,8 @@
 "durable": "56c30c1eddbbc141"
 },
 "/fr/grenade/carriacou/hillsborough-bay/": {
-"date": "2026-12-29",
-"durable": "7e426918085c5fce"
+"date": "2026-12-30",
+"durable": "59ec08cb5c475fe3"
 },
 "/fr/grenade/carriacou/l-esterre-bay-paradise-beach-lauriston-point/": {
 "date": "2026-12-29",
@@ -4508,40 +4496,40 @@
 "durable": "239efc26b3613603"
 },
 "/fr/grenade/carriacou/windward-watering-bay/": {
-"date": "2026-12-29",
-"durable": "f4c98aefbe768b42"
+"date": "2026-12-30",
+"durable": "eb822057ced5cc9d"
 },
 "/fr/grenade/clarkes-court-boatyard-and-marina/": {
 "date": "2026-12-29",
 "durable": "38fc7ff0351944ec"
 },
 "/fr/grenade/dragon-bay/": {
-"date": "2026-12-29",
-"durable": "167c8027f51a6dd4"
+"date": "2026-12-30",
+"durable": "e7b97209c24f1fc7"
 },
 "/fr/grenade/gouyave-bay/": {
-"date": "2026-12-29",
-"durable": "7b76732b4d74276f"
+"date": "2026-12-30",
+"durable": "e059bb7200d8752d"
 },
 "/fr/grenade/grand-anse-bay/": {
 "date": "2026-12-30",
 "durable": "bd552ccd99bcd33b"
 },
 "/fr/grenade/grand-mal-bay/": {
-"date": "2026-12-29",
-"durable": "5bb1793fc4120f01"
+"date": "2026-12-30",
+"durable": "238fe9361bf74fa3"
 },
 "/fr/grenade/grenadines/isle-de-ronde-ronde-island-corn-store-bay/": {
-"date": "2026-12-29",
-"durable": "08a63fa3af49c81e"
+"date": "2026-12-30",
+"durable": "51ec2a246c535063"
 },
 "/fr/grenade/grenville-harbour/": {
 "date": "2026-12-30",
 "durable": "4d15af3b89a2c196"
 },
 "/fr/grenade/halifax-harbour/": {
-"date": "2026-12-29",
-"durable": "a1ad5aedfca30b57"
+"date": "2026-12-30",
+"durable": "780d95ce701b783d"
 },
 "/fr/grenade/hog-island/mouillage/": {
 "date": "2026-12-29",
@@ -4554,10 +4542,6 @@
 "/fr/grenade/le-phare-bleu-marina/": {
 "date": "2026-12-29",
 "durable": "86127a41f6f0fa1d"
-},
-"/fr/grenade/molinere-bay/": {
-"date": "2026-12-29",
-"durable": "e7a6567f423a2239"
 },
 "/fr/grenade/morne-rouge-bay/": {
 "date": "2026-12-29",
@@ -4600,8 +4584,8 @@
 "durable": "26f774cb45302c3a"
 },
 "/fr/grenade/the-carenage/": {
-"date": "2026-12-29",
-"durable": "e73780f8c8a7ad46"
+"date": "2026-12-30",
+"durable": "a7fc04b66c1458d6"
 },
 "/fr/grenade/true-blue-bay/": {
 "date": "2026-12-30",
@@ -4628,12 +4612,12 @@
 "durable": "2132c1890138317e"
 },
 "/fr/guadeloupe/basse-terre/anse-du-bourg-de-bouillante-source-chaude-du-cure/": {
-"date": "2026-12-29",
-"durable": "ac992bea097347b7"
+"date": "2026-12-30",
+"durable": "6a0748aa1375ff8c"
 },
 "/fr/guadeloupe/basse-terre/baillif-bologne-pointe-des-peres/": {
-"date": "2026-12-29",
-"durable": "f6ff8ad3af3c51b0"
+"date": "2026-12-30",
+"durable": "0ca87a23d73bb907"
 },
 "/fr/guadeloupe/basse-terre/deshaies-baie-et-quai-du-bourg/": {
 "date": "2026-12-29",
@@ -4648,76 +4632,68 @@
 "durable": "59db907549874fb8"
 },
 "/fr/guadeloupe/basse-terre/grande-anse-de-trois-rivieres/": {
-"date": "2026-12-29",
-"durable": "7a8d9a3f0fc144d1"
+"date": "2026-12-30",
+"durable": "5cf58fab852476d2"
 },
 "/fr/guadeloupe/basse-terre/ilets-pigeon-reserve-cousteau-cur-marin/": {
 "date": "2026-12-29",
 "durable": "365541f99cbfe7ef"
 },
 "/fr/guadeloupe/basse-terre/petit-bourg-port-communal-et-port-a-sec/": {
-"date": "2026-12-29",
-"durable": "38b07bb7a7afeb30"
+"date": "2026-12-30",
+"durable": "81b0802330a9277f"
 },
 "/fr/guadeloupe/basse-terre/port-de-basse-terre/": {
-"date": "2026-12-29",
-"durable": "11f5a34c5fb6e1de"
+"date": "2026-12-30",
+"durable": "b3aee24086e0542d"
 },
 "/fr/guadeloupe/basse-terre/port-de-goyave/": {
-"date": "2026-12-29",
-"durable": "4fb8aa31b4a056c5"
+"date": "2026-12-30",
+"durable": "3424f551219bea31"
 },
 "/fr/guadeloupe/basse-terre/port-de-peche-baillargent/": {
 "date": "2026-12-29",
 "durable": "1e25c8aa1f599442"
 },
 "/fr/guadeloupe/basse-terre/port-de-peche-de-trois-rivieres/": {
-"date": "2026-12-29",
-"durable": "e21238cb1cf08a5c"
+"date": "2026-12-30",
+"durable": "6fc24ae131d4cf04"
 },
 "/fr/guadeloupe/basse-terre/riviere-sens-gourbeyre-marina-sud-ancrage/": {
-"date": "2026-12-29",
-"durable": "c05ab6612e0b8ac2"
+"date": "2026-12-30",
+"durable": "e2a655f8379f9b14"
 },
 "/fr/guadeloupe/basse-terre/vieux-fort-anse-dupuy-pointe-du-vieux-fort/": {
-"date": "2026-12-29",
-"durable": "d4634867b7b52f66"
-},
-"/fr/guadeloupe/grande-terre/anse-a-la-gourde-le-helleuxgros-sable-pointe-des-chateaux/": {
-"date": "2026-12-29",
-"durable": "9eac9f85d482b067"
+"date": "2026-12-30",
+"durable": "c3025ba9684977f5"
 },
 "/fr/guadeloupe/grande-terre/anse-accul-plage-de-la-caravelle/": {
 "date": "2026-12-29",
 "durable": "d43d8975c6c66a85"
 },
-"/fr/guadeloupe/grande-terre/anse-bertrand-bourg-porte-d-enfer-grande-vigie/": {
-"date": "2026-12-29",
-"durable": "c6931442277ec08d"
-},
 "/fr/guadeloupe/grande-terre/anse-champagne-anse-du-mancenillier/": {
-"date": "2026-12-29",
-"durable": "b24bb2beb7f1eb9b"
+"date": "2026-12-30",
+"durable": "fbfa26559cee7c24"
 },
 "/fr/guadeloupe/grande-terre/la-datcha-anse-tabarin-le-gosier/": {
-"date": "2026-12-29",
-"durable": "815bc9a456ad2746"
+"date": "2026-12-30",
+"durable": "63be5242857a5eb0"
 },
 "/fr/guadeloupe/grande-terre/le-moule-port-de-peche/": {
-"date": "2026-12-29",
-"durable": "0cf1ae454188305c"
+"date": "2026-12-30",
+"durable": "864ba4a60027de99"
 },
 "/fr/guadeloupe/grande-terre/marina-bas-du-fort-le-gosier/": {
-"date": "2026-12-29",
-"durable": "af2a68412b46bc21"
+"date": "2026-12-30",
+"durable": "bc3054d528923a07"
 },
 "/fr/guadeloupe/grande-terre/pointe-fouillole-lagon-bleu/": {
-"date": "2026-12-29",
-"durable": "ef7d481c5c9787fc"
+"date": "2026-12-30",
+"durable": "9bb94367ae0d64d4"
 },
 "/fr/guadeloupe/grande-terre/port-autonome-de-pointe-a-pitre/": {
-"date": "2026-12-29",
-"durable": "1179a7dc5027f3b8"
+"date": "2026-12-30",
+"durable": "2b8355174429f264"
 },
 "/fr/guadeloupe/grande-terre/port-de-peche-de-bergevin/": {
 "date": "2026-12-29",
@@ -4728,8 +4704,8 @@
 "durable": "a73873f204e8ffb7"
 },
 "/fr/guadeloupe/grande-terre/port-de-peche-de-saint-francois/": {
-"date": "2026-12-29",
-"durable": "3f28ad8e4ee47c97"
+"date": "2026-12-30",
+"durable": "3452b3f94e0bf3c3"
 },
 "/fr/guadeloupe/grande-terre/port-de-peche-de-sainte-anne/": {
 "date": "2026-12-29",
@@ -4740,20 +4716,20 @@
 "durable": "77f55fc6d5e67ffd"
 },
 "/fr/guadeloupe/grande-terre/saint-francois-marina-de-la-grande-saline/": {
-"date": "2026-12-29",
-"durable": "a05673bdcfc815ba"
+"date": "2026-12-30",
+"durable": "fb786746e713fb09"
 },
 "/fr/guadeloupe/la-desirade/anse-des-galets-pointe-des-colibris/": {
-"date": "2026-12-29",
-"durable": "031eaeda85d5c455"
+"date": "2026-12-30",
+"durable": "2957950ed507a8c8"
 },
 "/fr/guadeloupe/la-desirade/baie-mahault-pointe-double-est-de-la-desirade/": {
 "date": "2026-12-29",
 "durable": "a76d2e07dcf33d78"
 },
 "/fr/guadeloupe/la-desirade/beausejour-port-de-la-desirade-secteur-grande-anse/": {
-"date": "2026-12-29",
-"durable": "e2cfc057a58bed36"
+"date": "2026-12-30",
+"durable": "161dcacfba7f9168"
 },
 "/fr/guadeloupe/la-desirade/plage-du-souffleur-anse-petite-riviere/": {
 "date": "2026-12-29",
@@ -4804,8 +4780,8 @@
 "durable": "6005007547f4424f"
 },
 "/fr/guadeloupe/petite-terre/ilets-de-petite-terre/": {
-"date": "2026-12-29",
-"durable": "6b274b29452948b9"
+"date": "2026-12-30",
+"durable": "2cbcfcca33329f48"
 },
 "/fr/guadeloupe/port-de-blachon/": {
 "date": "2026-12-29",
@@ -4836,52 +4812,48 @@
 "durable": "713f84705822de12"
 },
 "/fr/guadeloupe/terre-de-bas/anse-fidelin-fideling-terre-de-bas/": {
-"date": "2026-12-29",
-"durable": "dd90cfe585720262"
+"date": "2026-12-30",
+"durable": "ab9a8a06e9410774"
 },
 "/fr/guadeloupe/terre-de-bas/figuier-rodrigue-grande-anse-de-terre-de-haut-et-grand-ilet/": {
-"date": "2026-12-29",
-"durable": "6a8e83c26b426fc3"
+"date": "2026-12-30",
+"durable": "1db71404cfae6a81"
 },
 "/fr/guadeloupe/terre-de-bas/grande-anse-terre-de-bas/": {
-"date": "2026-12-29",
-"durable": "fca64d1e7181d35d"
+"date": "2026-12-30",
+"durable": "502ad745d4fbd164"
 },
 "/fr/guadeloupe/terre-de-bas/petite-anse-bord-de-mer-terre-de-bas/": {
-"date": "2026-12-29",
-"durable": "3564c466503b7023"
+"date": "2026-12-30",
+"durable": "6e90b29ebe7b3f6a"
 },
 "/fr/guadeloupe/terre-de-haut/anse-galet/": {
-"date": "2026-12-29",
-"durable": "29ec92bb6dff7c3d"
+"date": "2026-12-30",
+"durable": "c5ea96fed50a7526"
 },
 "/fr/guadeloupe/terre-de-haut/anse-marigot/": {
-"date": "2026-12-29",
-"durable": "e380859f09a23d9f"
-},
-"/fr/guadeloupe/terre-de-haut/baie-de-pompierre/": {
-"date": "2026-12-29",
-"durable": "a5a6f30302eba1f9"
+"date": "2026-12-30",
+"durable": "313de8c3a8737243"
 },
 "/fr/guadeloupe/terre-de-haut/bourg-coquelet-anse-mire/": {
-"date": "2026-12-29",
-"durable": "025da79112809fad"
+"date": "2026-12-30",
+"durable": "f2a63d3d54e60225"
 },
 "/fr/guadeloupe/terre-de-haut/ilet-a-cabrit-anse-sous-le-vent/": {
-"date": "2026-12-29",
-"durable": "5eff29f665431c35"
+"date": "2026-12-30",
+"durable": "258b245c32032578"
 },
 "/fr/guadeloupe/terre-de-haut/pain-de-sucre-anse-a-cointe-petite-anse-de-terre-de-haut/": {
-"date": "2026-12-29",
-"durable": "4f27e89a2b30d765"
+"date": "2026-12-30",
+"durable": "65ccfb6928af6c99"
 },
 "/fr/guadeloupe/terre-de-haut/port-de-l-anse-des-muries/": {
-"date": "2026-12-29",
-"durable": "a3dd40eb7f4c4eeb"
+"date": "2026-12-30",
+"durable": "81b6d1b82db1d1e1"
 },
 "/fr/guadeloupe/terre-de-haut/port-du-fond-cure/": {
-"date": "2026-12-29",
-"durable": "66a7878f067b0564"
+"date": "2026-12-30",
+"durable": "362f7167bb7ca57f"
 },
 "/fr/guernesey/beaucette-marina/": {
 "date": "2026-12-29",
@@ -4907,10 +4879,6 @@
 "date": "2026-12-29",
 "durable": "fee1ff4381bd581d"
 },
-"/fr/haiti/golfe-de-la-gonave/": {
-"date": "2026-12-29",
-"durable": "19c9cfe577458f64"
-},
 "/fr/haiti/ile-a-vache/les-cayes/": {
 "date": "2026-12-29",
 "durable": "6bfb63b9ee5234ce"
@@ -4925,35 +4893,35 @@
 },
 "/fr/iles-caimans/grand-cayman/camana-bay/": {
 "date": "2026-12-30",
-"durable": "91c5a696413b9718"
+"durable": "48db52a3d8af02bb"
 },
 "/fr/iles-caimans/grand-cayman/captain-marvins/": {
-"date": "2026-12-29",
-"durable": "d3e2132bc8e2934a"
+"date": "2026-12-30",
+"durable": "9b758c49a6621465"
 },
 "/fr/iles-caimans/grand-cayman/george-town-harbour/": {
-"date": "2026-12-29",
-"durable": "5e82a57b4be1d854"
+"date": "2026-12-30",
+"durable": "f1b80743718df772"
 },
 "/fr/iles-caimans/grand-cayman/governors-creek/": {
-"date": "2026-12-29",
-"durable": "122245813cc9e7ba"
+"date": "2026-12-30",
+"durable": "1b0110843724efe8"
 },
 "/fr/iles-caimans/grand-cayman/morgans-harbour-marina/": {
-"date": "2026-12-29",
-"durable": "698fcb55f887c1cf"
+"date": "2026-12-30",
+"durable": "66f633a7e47f610f"
 },
 "/fr/iles-caimans/grand-cayman/north-sound/": {
 "date": "2026-12-30",
 "durable": "e6eee77c94f7fbd5"
 },
 "/fr/iles-caimans/grand-cayman/salt-creek/": {
-"date": "2026-12-29",
-"durable": "1ab9531a26c0180a"
+"date": "2026-12-30",
+"durable": "50cf0969ec332cd2"
 },
 "/fr/iles-caimans/grand-cayman/spanish-bay-reef/": {
-"date": "2026-12-29",
-"durable": "ee127b565b704cd8"
+"date": "2026-12-30",
+"durable": "aef7ca0f8f9753ff"
 },
 "/fr/iles-caimans/grand-cayman/spotts-port-terminal/": {
 "date": "2026-12-29",
@@ -4963,13 +4931,9 @@
 "date": "2026-12-30",
 "durable": "dd9d64df74faddc6"
 },
-"/fr/iles-caimans/grand-cayman/west-bay-anchorage/": {
-"date": "2026-12-29",
-"durable": "3d19819df9478bad"
-},
 "/fr/iles-caimans/little-cayman/bloody-bay/": {
-"date": "2026-12-29",
-"durable": "b485427ed0344fe7"
+"date": "2026-12-30",
+"durable": "b59fe65a8703cced"
 },
 "/fr/iles-caimans/little-cayman/south-hole-sound/": {
 "date": "2026-12-29",
@@ -5053,15 +5017,15 @@
 },
 "/fr/iles-vierges-americaines/st-john/hawksnest-bay/": {
 "date": "2026-12-30",
-"durable": "cbf6c77da7835740"
+"durable": "589ba1fd49cc5c88"
 },
 "/fr/iles-vierges-americaines/st-john/hurricane-hole/": {
 "date": "2026-12-30",
-"durable": "e4069a622f5e8963"
+"durable": "f4987f99e788222a"
 },
 "/fr/iles-vierges-americaines/st-john/leinster-bay/": {
-"date": "2026-12-29",
-"durable": "7d126ca2f090311a"
+"date": "2026-12-30",
+"durable": "2d87be43fbbc1cd9"
 },
 "/fr/iles-vierges-americaines/st-john/maho-bay/": {
 "date": "2026-12-29",
@@ -5109,7 +5073,7 @@
 },
 "/fr/iles-vierges-britanniques/cooper-island/manchioneel-bay/": {
 "date": "2026-12-30",
-"durable": "abd9c14820532c57"
+"durable": "03268cb8c2c75b1d"
 },
 "/fr/iles-vierges-britanniques/great-camanoe/mouillage/": {
 "date": "2026-12-29",
@@ -5133,39 +5097,31 @@
 },
 "/fr/iles-vierges-britanniques/norman-island/benures-bay/": {
 "date": "2026-12-30",
-"durable": "bf0a76e8ce6a05f0"
+"durable": "c2d55b18a0158de0"
 },
 "/fr/iles-vierges-britanniques/norman-island/privateer-bay/": {
-"date": "2026-12-29",
-"durable": "0081a7852d21886e"
+"date": "2026-12-30",
+"durable": "c10343fecc44112e"
 },
 "/fr/iles-vierges-britanniques/norman-island/the-bight-norman-island/": {
 "date": "2026-12-30",
-"durable": "e3962079742cdb01"
-},
-"/fr/iles-vierges-britanniques/norman-island/the-caves-norman-island/": {
-"date": "2026-12-30",
-"durable": "e1efee7350c1ff23"
+"durable": "d4a3c2e47892dc63"
 },
 "/fr/iles-vierges-britanniques/peter-island/deadmans-bay/": {
 "date": "2026-12-30",
-"durable": "e6caf5fbfec63773"
+"durable": "53506691cc4b23f5"
 },
 "/fr/iles-vierges-britanniques/peter-island/great-harbour-peter-island/": {
 "date": "2026-12-30",
-"durable": "28a73a10d0692af8"
+"durable": "7f27ba1a9cc61b33"
 },
 "/fr/iles-vierges-britanniques/peter-island/little-harbour-peter-island/": {
 "date": "2026-12-30",
-"durable": "655918fdfea687ff"
+"durable": "c30c5a1b022e8eaf"
 },
 "/fr/iles-vierges-britanniques/saba-rock/port/": {
 "date": "2026-12-29",
 "durable": "eaaead9f0ef73aca"
-},
-"/fr/iles-vierges-britanniques/salt-island/rms-rhone/": {
-"date": "2026-12-30",
-"durable": "bbf9e753ce6bc14b"
 },
 "/fr/iles-vierges-britanniques/sandy-cay/mouillage/": {
 "date": "2026-12-29",
@@ -5180,44 +5136,44 @@
 "durable": "dc1781eef637173a"
 },
 "/fr/iles-vierges-britanniques/the-indians/mouillage/": {
-"date": "2026-12-29",
-"durable": "0c731e5c133a87d0"
+"date": "2026-12-30",
+"durable": "526166320a0db1f5"
 },
 "/fr/iles-vierges-britanniques/tortola/brewers-bay/": {
-"date": "2026-12-29",
-"durable": "6ca239d3887529e1"
+"date": "2026-12-30",
+"durable": "fd05f4baf131491e"
 },
 "/fr/iles-vierges-britanniques/tortola/cane-garden-bay/": {
-"date": "2026-12-29",
-"durable": "25be9634b3ab71b2"
+"date": "2026-12-30",
+"durable": "2a87d97f92858602"
 },
 "/fr/iles-vierges-britanniques/tortola/hodges-creek-marina/": {
-"date": "2026-12-29",
-"durable": "6a725005d56e7a0e"
+"date": "2026-12-30",
+"durable": "274847f6ed24abe7"
 },
 "/fr/iles-vierges-britanniques/tortola/nanny-cay-marina/": {
-"date": "2026-12-29",
-"durable": "351fffdc1df89f43"
+"date": "2026-12-30",
+"durable": "3ddb8b381528cf0a"
 },
 "/fr/iles-vierges-britanniques/tortola/prospect-reef-marina/": {
-"date": "2026-12-29",
-"durable": "13e5fa88188520d6"
+"date": "2026-12-30",
+"durable": "f26567594ff35edf"
 },
 "/fr/iles-vierges-britanniques/tortola/road-harbour/": {
-"date": "2026-12-29",
-"durable": "46c4b2512a7fbb60"
+"date": "2026-12-30",
+"durable": "08525b79c1446f03"
 },
 "/fr/iles-vierges-britanniques/tortola/sopers-hole/": {
 "date": "2026-12-29",
 "durable": "9a4708d029282be2"
 },
 "/fr/iles-vierges-britanniques/tortola/sunsail-tortola/": {
-"date": "2026-12-29",
-"durable": "55f19f6e01685ebb"
+"date": "2026-12-30",
+"durable": "4d84147ac0cca7c1"
 },
 "/fr/iles-vierges-britanniques/tortola/wickhams-cay/": {
-"date": "2026-12-29",
-"durable": "6bbfec20e792870c"
+"date": "2026-12-30",
+"durable": "34e6ad345011f4f2"
 },
 "/fr/iles-vierges-britanniques/virgin-gorda/leverick-bay/": {
 "date": "2026-12-29",
@@ -5663,10 +5619,6 @@
 "date": "2026-12-30",
 "durable": "b72b99f20dc17ae7"
 },
-"/fr/jamaique/bogue-lagoon/": {
-"date": "2026-12-30",
-"durable": "efac706cd5021561"
-},
 "/fr/jamaique/bowden-harbour/": {
 "date": "2026-12-29",
 "durable": "d7cc8c122b8fb9bf"
@@ -5693,11 +5645,11 @@
 },
 "/fr/jamaique/montego-bay-yacht-club/": {
 "date": "2026-12-30",
-"durable": "51a7bdb5800c0e88"
+"durable": "535b0501850e4946"
 },
 "/fr/jamaique/montego-bay/": {
 "date": "2026-12-30",
-"durable": "55e45a14b30648b3"
+"durable": "188ef85ef9dabc9c"
 },
 "/fr/jamaique/ocho-rios-cruise-ship-terminal/": {
 "date": "2026-12-29",
@@ -6016,48 +5968,48 @@
 "durable": "83b952f5f8fdfefc"
 },
 "/fr/martinique/anses-d-arlet-et-diamant/anse-cafard-grande-anse-du-diamant/": {
-"date": "2026-12-29",
-"durable": "f2da44d8e34d8e39"
+"date": "2026-12-30",
+"durable": "dc565cd7838b2d60"
 },
 "/fr/martinique/anses-d-arlet-et-diamant/anse-chaudiere/": {
-"date": "2026-12-29",
-"durable": "3f6e0ad83b3f9ab1"
+"date": "2026-12-30",
+"durable": "722f591f1062a27c"
 },
 "/fr/martinique/anses-d-arlet-et-diamant/anse-du-bourg-des-anses-d-arlet/": {
-"date": "2026-12-29",
-"durable": "9c060fc97d4a8682"
+"date": "2026-12-30",
+"durable": "641f48c1537fed64"
 },
 "/fr/martinique/anses-d-arlet-et-diamant/anse-dufour/": {
-"date": "2026-12-29",
-"durable": "7fc75efac9d19ace"
+"date": "2026-12-30",
+"durable": "4709742c174ce991"
 },
 "/fr/martinique/anses-d-arlet-et-diamant/anse-noire/": {
-"date": "2026-12-29",
-"durable": "e778d63aec7a0939"
+"date": "2026-12-30",
+"durable": "dc10b60a413f738c"
 },
 "/fr/martinique/anses-d-arlet-et-diamant/cap-salomon/": {
-"date": "2026-12-29",
-"durable": "c45632513ad3aa46"
+"date": "2026-12-30",
+"durable": "aaa6dd609db76bb3"
 },
 "/fr/martinique/anses-d-arlet-et-diamant/grande-anse-d-arlet-incluant-la-rade-exterieure/": {
-"date": "2026-12-29",
-"durable": "41e454a2e51bad58"
+"date": "2026-12-30",
+"durable": "43f0b291823cc5f7"
 },
 "/fr/martinique/anses-d-arlet-et-diamant/la-cherry-taupiniere/": {
-"date": "2026-12-29",
-"durable": "eb44e24ed6f95614"
+"date": "2026-12-30",
+"durable": "58d11721cd5343a1"
 },
 "/fr/martinique/anses-d-arlet-et-diamant/petite-anse-d-arlet/": {
-"date": "2026-12-29",
-"durable": "b5dc413d20c59374"
+"date": "2026-12-30",
+"durable": "73c569dd5961c985"
 },
 "/fr/martinique/baie-de-fort-de-france/anse-a-buf-secteur-vers-l-ilet-a-ramiers/": {
-"date": "2026-12-29",
-"durable": "859f339d6fc2bb1c"
+"date": "2026-12-30",
+"durable": "ff49929cddd79352"
 },
 "/fr/martinique/baie-de-fort-de-france/anse-a-l-ane/": {
-"date": "2026-12-29",
-"durable": "5c50817199143dbf"
+"date": "2026-12-30",
+"durable": "e23f05aa369f203e"
 },
 "/fr/martinique/baie-de-fort-de-france/bourg-des-trois-ilets/": {
 "date": "2026-12-29",
@@ -6092,8 +6044,8 @@
 "durable": "4aa1127eb1efd809"
 },
 "/fr/martinique/baie-de-fort-de-france/schlcher-case-navire-fond-lahaye/": {
-"date": "2026-12-29",
-"durable": "17bc314f4aaca1c3"
+"date": "2026-12-30",
+"durable": "4ae465a094dcbdea"
 },
 "/fr/martinique/baie-de-fort-de-france/trois-ilets-marina-de-la-pointe-du-bout/": {
 "date": "2026-12-29",
@@ -6108,12 +6060,12 @@
 "durable": "77e6c2145a69ab3a"
 },
 "/fr/martinique/cote-atlantique/baie-des-raisiniers/": {
-"date": "2026-12-29",
-"durable": "32569515d06e6850"
+"date": "2026-12-30",
+"durable": "b498fdf372a1de4a"
 },
 "/fr/martinique/cote-atlantique/baie-du-galion-spoutourne/": {
-"date": "2026-12-29",
-"durable": "a0a982fe0b64f0c9"
+"date": "2026-12-30",
+"durable": "9f39cf8b32bb2b24"
 },
 "/fr/martinique/cote-atlantique/caye-pariade/": {
 "date": "2026-12-29",
@@ -6148,8 +6100,8 @@
 "durable": "18468cfa4777b48d"
 },
 "/fr/martinique/cote-atlantique/la-trinite-baie-du-bourg-port-du-cosmy/": {
-"date": "2026-12-29",
-"durable": "921f8de4a96d733c"
+"date": "2026-12-30",
+"durable": "aa7173b9d162b639"
 },
 "/fr/martinique/cote-atlantique/le-francois-marina-de-pointe-bateau/": {
 "date": "2026-12-29",
@@ -6171,13 +6123,9 @@
 "date": "2026-12-29",
 "durable": "96b6b9b4de15a3a9"
 },
-"/fr/martinique/cote-atlantique/sainte-marie-marigot-basse-pointe/": {
-"date": "2026-12-29",
-"durable": "f7e2957e9692f654"
-},
 "/fr/martinique/cote-atlantique/tartane-la-crique/": {
-"date": "2026-12-29",
-"durable": "2e390a211963f764"
+"date": "2026-12-30",
+"durable": "bb0c558ab5fe721a"
 },
 "/fr/martinique/cote-sud/anse-caritan/": {
 "date": "2026-12-29",
@@ -6192,32 +6140,32 @@
 "durable": "efdb4413a919d910"
 },
 "/fr/martinique/cote-sud/anse-michel/": {
-"date": "2026-12-29",
-"durable": "5c879023e3d2ca21"
+"date": "2026-12-30",
+"durable": "3c4d3f837dad7370"
 },
 "/fr/martinique/cote-sud/baie-des-anglais-ilets-hardy-perce-burgaux-et-poirier/": {
-"date": "2026-12-29",
-"durable": "07ec63378bbc39d9"
+"date": "2026-12-30",
+"durable": "8f79580f0f70d059"
 },
 "/fr/martinique/cote-sud/baie-des-mulets/": {
 "date": "2026-12-29",
 "durable": "0b041eed2bd6e649"
 },
 "/fr/martinique/cote-sud/cap-chevalier-ilet-chevalier/": {
-"date": "2026-12-29",
-"durable": "3116c4f38891d758"
+"date": "2026-12-30",
+"durable": "a757fdd6ed883f9b"
 },
 "/fr/martinique/cote-sud/cul-de-sac-du-marin-rade-la-duprey-et-secteur-interieur/": {
-"date": "2026-12-29",
-"durable": "0444f7c0bb701b6e"
+"date": "2026-12-30",
+"durable": "4a2848618135e42d"
 },
 "/fr/martinique/cote-sud/grande-anse-des-salines/": {
-"date": "2026-12-29",
-"durable": "c5de692ddcc2cf39"
+"date": "2026-12-30",
+"durable": "01aa5ea41c2d2ff2"
 },
 "/fr/martinique/cote-sud/le-marin-port-de-plaisance/": {
-"date": "2026-12-29",
-"durable": "9e120952a5e75ae5"
+"date": "2026-12-30",
+"durable": "c824901e8d426642"
 },
 "/fr/martinique/cote-sud/petite-grenade-cul-de-sac-de-petite-grenade/": {
 "date": "2026-12-29",
@@ -6236,12 +6184,12 @@
 "durable": "da3815fc2beb4511"
 },
 "/fr/martinique/cote-sud/sainte-luce-devant-le-bourg/": {
-"date": "2026-12-29",
-"durable": "1342a0325d7249db"
+"date": "2026-12-30",
+"durable": "5ec256801a8764b2"
 },
 "/fr/martinique/nord-caraibe/anse-a-voile-anse-couleuvre-anse-ceron/": {
-"date": "2026-12-29",
-"durable": "20930a56c1ed39d1"
+"date": "2026-12-30",
+"durable": "c8d637754647156a"
 },
 "/fr/martinique/nord-caraibe/bellefontaine/": {
 "date": "2026-12-29",
@@ -6252,20 +6200,20 @@
 "durable": "3f786010669f9750"
 },
 "/fr/martinique/nord-caraibe/grand-riviere/": {
-"date": "2026-12-29",
-"durable": "15ae06d530f048c4"
+"date": "2026-12-30",
+"durable": "a4947e7c06eb012e"
 },
 "/fr/martinique/nord-caraibe/le-carbet-grande-anse-et-le-coin/": {
-"date": "2026-12-29",
-"durable": "80eb8ca9d22c70b9"
+"date": "2026-12-30",
+"durable": "f2b2ae254acc77a9"
 },
 "/fr/martinique/nord-caraibe/le-precheur-la-charmeuse/": {
-"date": "2026-12-29",
-"durable": "4803c11d7718d87c"
+"date": "2026-12-30",
+"durable": "b34e09b5ffa549d9"
 },
 "/fr/martinique/nord-caraibe/saint-pierre-quartier-du-fort-poudriere-le-mouillage/": {
-"date": "2026-12-29",
-"durable": "dff071c1fee5e196"
+"date": "2026-12-30",
+"durable": "3b294dd3a0c0f31f"
 },
 "/fr/maurice/black-river-tamarin/": {
 "date": "2026-12-29",
@@ -6377,7 +6325,7 @@
 },
 "/fr/montserrat/little-bay-port/": {
 "date": "2026-12-30",
-"durable": "296e223128b6f300"
+"durable": "b0222a91499f670c"
 },
 "/fr/montserrat/rendezvous-bay/": {
 "date": "2026-12-30",
@@ -6564,8 +6512,8 @@
 "durable": "9c14525b3e871576"
 },
 "/fr/panama/gardi-sugdub/carti-gardi-sugdub/": {
-"date": "2026-12-29",
-"durable": "1ca842026a63f376"
+"date": "2026-12-30",
+"durable": "a0de1ac10096aa91"
 },
 "/fr/panama/green-island/mouillage/": {
 "date": "2026-12-29",
@@ -6584,28 +6532,24 @@
 "durable": "7fddf9026d7359da"
 },
 "/fr/panama/ustupu/ustupu-ogobsucun/": {
-"date": "2026-12-29",
-"durable": "fad3906f79598929"
+"date": "2026-12-30",
+"durable": "aadee1bddcdb8bf5"
 },
 "/fr/papouasie-nouvelle-guinee/misima/bwagaoia/": {
 "date": "2026-12-29",
 "durable": "91c8a5daf60efa21"
 },
 "/fr/pays-bas-caribeens/bonaire/harbour-village-marina/": {
-"date": "2026-12-29",
-"durable": "cbcdb256290317b0"
+"date": "2026-12-30",
+"durable": "e291f6572f322499"
 },
 "/fr/pays-bas-caribeens/bonaire/kralendijk-bouees-visiteurs/": {
-"date": "2026-12-29",
-"durable": "e6d4f0b0d22bd0b4"
-},
-"/fr/pays-bas-caribeens/bonaire/lac-bay/": {
-"date": "2026-12-29",
-"durable": "ee1ae8aaeeba3a8a"
+"date": "2026-12-30",
+"durable": "22575992ed67d9ab"
 },
 "/fr/pays-bas-caribeens/klein-bonaire/no-name-beach/": {
-"date": "2026-12-29",
-"durable": "ffa6fd9fdd41dfdf"
+"date": "2026-12-30",
+"durable": "efffe1fcc307ecdf"
 },
 "/fr/pays-bas-caribeens/saba/fort-bay-harbour/": {
 "date": "2026-12-29",
@@ -6724,8 +6668,8 @@
 "durable": "33b143a603897a99"
 },
 "/fr/porto-rico/cayo-icacos/mouillage/": {
-"date": "2026-12-29",
-"durable": "4b730ed73a7ba262"
+"date": "2026-12-30",
+"durable": "5d71171797bfa44d"
 },
 "/fr/porto-rico/cayo-luis-pena/mouillage/": {
 "date": "2026-12-29",
@@ -6736,16 +6680,16 @@
 "durable": "e99013eeae22ffc1"
 },
 "/fr/porto-rico/club-nautico-de-san-juan/": {
-"date": "2026-12-29",
-"durable": "d7a27ed5ff2bdd25"
+"date": "2026-12-30",
+"durable": "d2d6e51eba9f03a2"
 },
 "/fr/porto-rico/club-nautico-la-parguera/": {
 "date": "2026-12-29",
 "durable": "9da8c4a67b9def33"
 },
 "/fr/porto-rico/congrejos-yacht-club/": {
-"date": "2026-12-29",
-"durable": "e51a8a57bdbf894c"
+"date": "2026-12-30",
+"durable": "8a4084025fee6792"
 },
 "/fr/porto-rico/culebra/bahia-tamarindo/": {
 "date": "2026-12-29",
@@ -6776,8 +6720,8 @@
 "durable": "974a4640997086a5"
 },
 "/fr/porto-rico/isla-palominos/mouillage/": {
-"date": "2026-12-29",
-"durable": "f59dd5f60d2fa63f"
+"date": "2026-12-30",
+"durable": "f6f6f27e70a32190"
 },
 "/fr/porto-rico/la-parguera/": {
 "date": "2026-12-30",
@@ -6792,8 +6736,8 @@
 "durable": "e44da3598a2416bb"
 },
 "/fr/porto-rico/marina-puerto-chico/": {
-"date": "2026-12-29",
-"durable": "1e26713993a4acd4"
+"date": "2026-12-30",
+"durable": "1f12ae67d8bd34b1"
 },
 "/fr/porto-rico/puerto-de-las-americas-rafael-cordero-santiago/": {
 "date": "2026-12-29",
@@ -6809,23 +6753,23 @@
 },
 "/fr/porto-rico/puerto-de-san-juan/": {
 "date": "2026-12-30",
-"durable": "6ab6a305bd6bc06d"
+"durable": "900e35804f60f09c"
 },
 "/fr/porto-rico/puerto-real-cabo-rojo/": {
 "date": "2026-12-30",
 "durable": "cb80f570b0705678"
 },
 "/fr/porto-rico/safe-harbor-puerto-del-rey/": {
-"date": "2026-12-29",
-"durable": "72fd30f9b5bd101a"
+"date": "2026-12-30",
+"durable": "19a8006ac8fedffb"
 },
 "/fr/porto-rico/salinas/": {
 "date": "2026-12-29",
 "durable": "d8860fcf29a5fde7"
 },
 "/fr/porto-rico/sunbay-marina/": {
-"date": "2026-12-29",
-"durable": "ec704677908f136e"
+"date": "2026-12-30",
+"durable": "df45070b9799811c"
 },
 "/fr/porto-rico/the-yacht-club-marina-at-palmas-del-mar/": {
 "date": "2026-12-29",
@@ -7376,24 +7320,20 @@
 "durable": "a42f3ee22d3943bf"
 },
 "/fr/saint-martin/baie-de-marigot/": {
-"date": "2026-12-29",
-"durable": "2e3170649b54b6d5"
+"date": "2026-12-30",
+"durable": "fb3a4ae35db845e0"
 },
 "/fr/saint-martin/baie-longue/": {
-"date": "2026-12-29",
-"durable": "ef179ef001abb2f1"
+"date": "2026-12-30",
+"durable": "3c013e61644b90d5"
 },
 "/fr/saint-martin/baie-orientale/": {
 "date": "2026-12-29",
 "durable": "80c5c51fcfd69d21"
 },
 "/fr/saint-martin/baie-rouge/": {
-"date": "2026-12-29",
-"durable": "7fba022754c812ad"
-},
-"/fr/saint-martin/buoy/": {
-"date": "2026-12-29",
-"durable": "a663748bd52a3abf"
+"date": "2026-12-30",
+"durable": "c04101c750e2c472"
 },
 "/fr/saint-martin/captain-olivers-marina/": {
 "date": "2026-12-29",
@@ -7408,12 +7348,12 @@
 "durable": "9233dc040133ca7c"
 },
 "/fr/saint-martin/marina-fort-louis/": {
-"date": "2026-12-29",
-"durable": "13f88f1030399ba8"
+"date": "2026-12-30",
+"durable": "b0c0314ce633d301"
 },
 "/fr/saint-martin/marina-royale/": {
-"date": "2026-12-29",
-"durable": "7436b48c1a9c8fe5"
+"date": "2026-12-30",
+"durable": "559c1ed138bc7fa9"
 },
 "/fr/saint-martin/petite-clef/mouillage/": {
 "date": "2026-12-29",
@@ -7444,8 +7384,8 @@
 "durable": "47012c5b8c35d578"
 },
 "/fr/saint-vincent-et-les-grenadines/bequia/port-elizabeth-admiralty-bay-mouillage-principal/": {
-"date": "2026-12-29",
-"durable": "deebaea2f71e3f4f"
+"date": "2026-12-30",
+"durable": "eb70f89e55379d60"
 },
 "/fr/saint-vincent-et-les-grenadines/bequia/princess-margaret-bay-tony-gibbons-beach/": {
 "date": "2026-12-29",
@@ -7455,37 +7395,33 @@
 "date": "2026-12-29",
 "durable": "8d229c07369540fa"
 },
-"/fr/saint-vincent-et-les-grenadines/canouan/canouan-cote-est-carenage-bay-windward-bay-godahl-beach-et-grand-cols-reef/": {
-"date": "2026-12-29",
-"durable": "9b2bba13ebf02878"
-},
 "/fr/saint-vincent-et-les-grenadines/canouan/canouan-glossy-bay-sandy-lane-yacht-club/": {
-"date": "2026-12-29",
-"durable": "aebec37d66790a48"
+"date": "2026-12-30",
+"durable": "363aabefbbcff148"
 },
 "/fr/saint-vincent-et-les-grenadines/canouan/canouan-grand-bay-charlestown/": {
-"date": "2026-12-29",
-"durable": "63734a4b21d04118"
+"date": "2026-12-30",
+"durable": "110d175d0a23df37"
 },
 "/fr/saint-vincent-et-les-grenadines/canouan/canouan-mahault-bay-nord/": {
-"date": "2026-12-29",
-"durable": "739736185726542e"
+"date": "2026-12-30",
+"durable": "01870f7117e58b13"
 },
 "/fr/saint-vincent-et-les-grenadines/canouan/canouan-riley-bay-et-friendship-bay/": {
-"date": "2026-12-29",
-"durable": "22e86c4b65f75264"
+"date": "2026-12-30",
+"durable": "71b4d38177cedd14"
 },
 "/fr/saint-vincent-et-les-grenadines/canouan/grand-bay/": {
-"date": "2026-12-29",
-"durable": "8da54f0d2f2baaaf"
+"date": "2026-12-30",
+"durable": "92b9b7f9a19e6c97"
 },
 "/fr/saint-vincent-et-les-grenadines/grenadines/ashton-harbour/": {
 "date": "2026-12-29",
 "durable": "828f9adddb1506a1"
 },
 "/fr/saint-vincent-et-les-grenadines/grenadines/baliceaux-balliceaux-landing-bay-et-cote-sous-le-vent/": {
-"date": "2026-12-29",
-"durable": "d9096ef267e45f68"
+"date": "2026-12-30",
+"durable": "14d5f007db033a4e"
 },
 "/fr/saint-vincent-et-les-grenadines/grenadines/palm-island-prune-island/": {
 "date": "2026-12-29",
@@ -7495,29 +7431,17 @@
 "date": "2026-12-29",
 "durable": "5e1c2049e8960d67"
 },
-"/fr/saint-vincent-et-les-grenadines/mayreau/carnash-bay-et-plage-dite-careenage-dans-certains-guides/": {
-"date": "2026-12-29",
-"durable": "f24c6e8f5bca1a95"
-},
 "/fr/saint-vincent-et-les-grenadines/mayreau/saline-bay-ouest/": {
-"date": "2026-12-29",
-"durable": "af4238d713579b95"
+"date": "2026-12-30",
+"durable": "cbe033332013f9a5"
 },
 "/fr/saint-vincent-et-les-grenadines/mayreau/salt-whistle-bay-nord-ouest/": {
-"date": "2026-12-29",
-"durable": "c9596827cb121060"
-},
-"/fr/saint-vincent-et-les-grenadines/mayreau/twassante-bay-et-cote-au-vent-de-mayreau/": {
-"date": "2026-12-29",
-"durable": "d718fe81a3505452"
+"date": "2026-12-30",
+"durable": "81fc7a5030f61274"
 },
 "/fr/saint-vincent-et-les-grenadines/mustique/mustique-britannia-bay-lovell/": {
-"date": "2026-12-29",
-"durable": "019d82ad18bae4d3"
-},
-"/fr/saint-vincent-et-les-grenadines/mustique/mustique-endeavour-bay-macaroni-bay-et-cote-au-vent/": {
-"date": "2026-12-29",
-"durable": "8bd3a01fe6dae702"
+"date": "2026-12-30",
+"durable": "9f964a7cf0931812"
 },
 "/fr/saint-vincent-et-les-grenadines/saint-vincent/blue-lagoon-saint-vincent/": {
 "date": "2026-12-29",
@@ -7544,16 +7468,16 @@
 "durable": "723f67126c869de0"
 },
 "/fr/saint-vincent-et-les-grenadines/tobago-cays/baradal-reserve-des-tortues/": {
-"date": "2026-12-29",
-"durable": "c7a7df5272e54871"
+"date": "2026-12-30",
+"durable": "d3270a44c57b01b7"
 },
 "/fr/saint-vincent-et-les-grenadines/tobago-cays/petit-bateau-cote-interieur/": {
-"date": "2026-12-29",
-"durable": "c8bfea907eda1110"
+"date": "2026-12-30",
+"durable": "25b6e5826e4e2dd9"
 },
 "/fr/saint-vincent-et-les-grenadines/tobago-cays/petit-rameau-chenal-interieur/": {
-"date": "2026-12-29",
-"durable": "29bcd44c65496dd1"
+"date": "2026-12-30",
+"durable": "5b4912474cfb8e7f"
 },
 "/fr/saint-vincent-et-les-grenadines/union-island/chatham-bay-union-island/": {
 "date": "2026-12-29",
@@ -7576,8 +7500,8 @@
 "durable": "85008e48ec2397db"
 },
 "/fr/sainte-lucie/anse-chastanet/": {
-"date": "2026-12-29",
-"durable": "296c038ea2a055a7"
+"date": "2026-12-30",
+"durable": "e015c96b378ac5c6"
 },
 "/fr/sainte-lucie/anse-cochon/": {
 "date": "2026-12-29",
@@ -7588,8 +7512,8 @@
 "durable": "35923b0145a6b087"
 },
 "/fr/sainte-lucie/anse-mamin/": {
-"date": "2026-12-29",
-"durable": "6213bfe2e2324db8"
+"date": "2026-12-30",
+"durable": "eb443206e64ffd55"
 },
 "/fr/sainte-lucie/castries-harbour/": {
 "date": "2026-12-29",
@@ -7624,8 +7548,8 @@
 "durable": "0a82f1961b94b560"
 },
 "/fr/sainte-lucie/soufriere-bay/": {
-"date": "2026-12-29",
-"durable": "25136e5ad9a9bbdf"
+"date": "2026-12-30",
+"durable": "6a54e423a6b2b6ed"
 },
 "/fr/samoa-americaines/tutuila/pago-pago/": {
 "date": "2026-12-29",
@@ -8004,40 +7928,36 @@
 "durable": "c61932735c18ce31"
 },
 "/fr/turks-et-caicos/providenciales/blue-haven-marina/": {
-"date": "2026-12-29",
-"durable": "84c1fe5b17609665"
+"date": "2026-12-30",
+"durable": "d85dec10c5be22ad"
 },
 "/fr/turks-et-caicos/providenciales/grace-bay/": {
-"date": "2026-12-29",
-"durable": "5d08d5be081b95dd"
+"date": "2026-12-30",
+"durable": "b4ee6eba38788e3b"
 },
 "/fr/turks-et-caicos/providenciales/hawksbill-marina/": {
-"date": "2026-12-29",
-"durable": "f5939270b0734acc"
+"date": "2026-12-30",
+"durable": "c6ca27f2262da8a3"
 },
 "/fr/turks-et-caicos/providenciales/leeward-passage/": {
-"date": "2026-12-29",
-"durable": "edfc4cf55678c4ee"
-},
-"/fr/turks-et-caicos/providenciales/long-bay/": {
-"date": "2026-12-29",
-"durable": "26cad6421cad8dbf"
+"date": "2026-12-30",
+"durable": "5967a93af8f03400"
 },
 "/fr/turks-et-caicos/providenciales/sapodilla-bay/": {
-"date": "2026-12-29",
-"durable": "3408e61ec27d0c98"
+"date": "2026-12-30",
+"durable": "969ee51809e83053"
 },
 "/fr/turks-et-caicos/providenciales/south-bank-marina/": {
-"date": "2026-12-29",
-"durable": "fe02534cc7ca3545"
+"date": "2026-12-30",
+"durable": "5b176523e1a108a9"
 },
 "/fr/turks-et-caicos/providenciales/south-side-marina/": {
-"date": "2026-12-29",
-"durable": "4208288f210b14fa"
+"date": "2026-12-30",
+"durable": "c843278fa729f4d2"
 },
 "/fr/turks-et-caicos/providenciales/turtle-cove-marina/": {
-"date": "2026-12-29",
-"durable": "8e5bde62d536a285"
+"date": "2026-12-30",
+"durable": "19858749971471c8"
 },
 "/fr/turks-et-caicos/salt-cay/deanes-dock/": {
 "date": "2026-12-29",
