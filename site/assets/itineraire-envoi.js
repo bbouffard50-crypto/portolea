@@ -78,31 +78,27 @@
       document.dispatchEvent(new CustomEvent('portolea:bases', { detail: { nom: entreprise.nom, verifiee: !!entreprise.verifiee_le, bases: bases } }));
     }).catch(function () {});   // migration 013 pas encore exécutée : le générateur garde ses heures habituelles
   }
+  /* Le menu se pose en tête de l'étape « Quel bateau ? » du générateur (itineraire-page.js), qui choisit le bateau montré
+     d'abord et fait répondre sa fiche aux questions de l'étape (fondateur, 30/12/2026 : le bateau se dit une fois). */
   function choixFlotte() {
-    var form = page.querySelector('form[data-form]'), avant = form && form.querySelector('details.i-plus');
-    if (!form || !avant || form.querySelector('[data-flotte-choix]')) return;
+    var etape = page.querySelector('[data-etape="bateau"] [data-etape-corps]');
+    if (!etape || etape.querySelector('[data-flotte-choix]')) return;
     var bloc = document.createElement('div');
-    bloc.className = 'n-champ k-flotte-choix';
+    bloc.className = 'n-champ';
     bloc.setAttribute('data-flotte-choix', '');
     bloc.innerHTML = '<label class="n-champ__label" for="i-flotte"></label>'
-      + '<select class="n-champ__saisie" id="i-flotte"><option value="" disabled selected>' + T('Sélectionner le bateau') + '</option></select>'
+      + '<select class="n-champ__saisie" id="i-flotte" name="flotte"></select><p class="n-champ__aide t-petit" data-flotte-faits hidden></p>'
       + '<p class="t-petit">' + T('Mes bateaux n’y sont pas ?') + ' <button class="n-btn n-btn--discret" type="button" data-flotte-relancer>' + T('Relancer l’analyse de mon site') + '</button> '
       + '<a href="/' + LANGUE + '/compte/#entreprise">' + T('Gérer ma flotte') + '</a></p>';
     bloc.querySelector('label').textContent = T('Bateau de la flotte de {nom}', { nom: entreprise.nom });   // nom saisi par le pro : en texte
     var select = bloc.querySelector('select');
     flotte.forEach(function (b, x) { var o = document.createElement('option'); o.value = String(x); o.textContent = libelleBateau(b); select.appendChild(o); });
-    // En dernier, pour un bateau absent de la liste (fondateur, 27/11/2026) : le formulaire garde alors son type et sa longueur.
+    // En dernier, pour un bateau absent de la liste (fondateur, 27/11/2026) : l'étape rend alors ses questions.
     var autre = document.createElement('option'); autre.value = 'autre'; autre.textContent = T('Autre bateau'); select.appendChild(autre);
-    select.addEventListener('change', function () {
-      bateauChoisi = /^\d+$/.test(select.value) ? flotte[+select.value] : null;
-      if (!bateauChoisi) return;
-      form.type.value = bateauChoisi.type;  // le générateur lit ces champs au calcul
-      if (bateauChoisi.longueur_m) form.longueur.value = bateauChoisi.longueur_m;
-      if (bateauChoisi.tirant_m) form.tirant.value = bateauChoisi.tirant_m;
-      ['type', 'longueur', 'tirant'].forEach(function (n) { var c = form.querySelector('[name="' + n + '"]'); if (c) c.dispatchEvent(new Event('change', { bubbles: true })); });
-    });
+    select.addEventListener('change', function () { bateauChoisi = flotte[+select.value] || null; });   // la fiche jointe au dossier envoyé
     bloc.querySelector('[data-flotte-relancer]').addEventListener('click', relancer);
-    avant.parentNode.insertBefore(bloc, avant);
+    etape.insertBefore(bloc, etape.firstChild);
+    document.dispatchEvent(new CustomEvent('portolea:flotte', { detail: { bateaux: flotte, menu: select } }));
   }
   function relancer() {
     sb.rafraichir().then(function (s) {

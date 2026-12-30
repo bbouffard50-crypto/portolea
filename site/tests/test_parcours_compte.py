@@ -1,5 +1,9 @@
-"""Parcours de création de compte (D097) : compte à l'entrée de la page itinéraire, inscription à une case, première
-personnalisation dans la fenêtre d'envoi, marque saisie affichée sans vérification (migration 022). Contrôles hors base."""
+"""Parcours de création de compte (D097) : compte demandé après les six questions de la page itinéraire (D147, 29/12/2026 ;
+à l'entrée auparavant), inscription à une case, première personnalisation dans la fenêtre d'envoi, marque saisie affichée
+sans vérification (migration 022). Contrôles hors base."""
+import json
+import shutil
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -17,14 +21,81 @@ M022 = (RACINE / "db/migrations/022_marque_saisie.sql").read_text(encoding="utf-
 PY = (ICI.parent / "page_itineraire.py").read_text(encoding="utf-8")
 
 
+def fonction(source, nom):
+    """Une fonction de premier niveau d'un script (deux espaces d'indentation), accolades comptées : sans accolade dans ses chaînes."""
+    debut = source.index("\n  function " + nom + "(") + 1
+    profondeur, i = 0, source.index("{", debut)
+    while True:
+        profondeur += {"{": 1, "}": -1}.get(source[i], 0)
+        if profondeur == 0:
+            return source[debut:i + 1]
+        i += 1
+
+
 class ParcoursCompte(unittest.TestCase):
-    def test_compte_a_l_entree(self):
-        # Le bloc de connexion précède le formulaire ; le fournisseur ramène sur la page, plus par l'espace membre.
-        self.assertIn("{acces}{formulaire()}", PY)
+    def test_compte_apres_les_questions(self):
+        """Fondateur, 29/12/2026 (revient sur l'entrée de D097, qui arrêtait le visiteur avant la première question) : les six
+        questions d'abord ; le bloc de connexion prend ensuite la place du formulaire, la demande dite au-dessus de ses boutons."""
+        self.assertIn("{acces}{attente}{formulaire()}", PY)
+        self.assertNotIn("function porte(", PAGE)  # plus de mur à l'entrée
         self.assertIn("sb.connecter(f, location.origin + location.pathname)", PAGE)  # D102 : le fournisseur ramène sur cette page
         self.assertNotIn("portolea.retour", PAGE)
-        self.assertIn("if (cfg.url && !session()) porte();", PAGE)
         self.assertIn("window.portolea.enteteMembre();", PAGE)  # l'en-tête passe à « Mon espace » dès le retour
+        html = page_itineraire.construire()[0]["contenu"]
+        bloc = html[html.index('data-etat="connexion"'):html.index("data-form")]
+        for attendu in ("Créez votre compte gratuit pour voir votre itinéraire", "data-acces-demande", "data-acces-erreur", "data-fournisseurs-liste", "data-acces-retour"):
+            self.assertIn(attendu, bloc, attendu)
+        # Au retour du fournisseur, la demande gardée dans l'onglet repart d'elle-même : « Calcul du programme… » tient la place
+        # du formulaire, puis le programme (membre) ou la fenêtre de bienvenue, qui relance le calcul (nouveau membre).
+        self.assertIn("if (auRetour) etat('attente');", PAGE)
+        self.assertIn("if (memo(CLE_LANCER)) { memo(CLE_LANCER, null); soumettre(); return null; }", fonction(PAGE, "demarrer"))
+        self.assertIn("if (memo(CLE_LANCER)) { memo(CLE_LANCER, null); soumettre(); }", fonction(PAGE, "inscrire"))
+        # « Modifier ma demande », dans le bloc : le formulaire revient, la demande n'attend plus.
+        retour = PAGE[PAGE.index("c('[data-acces-retour]')"):]
+        self.assertLess(retour.index("memo(CLE_LANCER, null); etat('');"), retour.index("else if"))
+
+    @unittest.skipUnless(shutil.which("node"), "node absent")
+    def test_aiguillage_vers_le_programme(self):
+        """Le visiteur qui crée son compte par ce parcours arrive à son programme : visiteur, membre, nouveau membre, session
+        expirée et connexion refusée, joués sur les fonctions de la page."""
+        code = ("var stock = {}, sessionStorage = { getItem: function (k) { return k in stock ? stock[k] : null; }, setItem: function (k, v) { stock[k] = String(v); }, removeItem: function (k) { delete stock[k]; } };\n"
+                "var CLE_LANCER = 'portolea.itineraire.lancer', suivis = [], appels = [], refus = '', demande = null, faites = {}, ouverte = null, signaux = null, cfg = { url: 'x' };\n"
+                "function el(nom) { return { hidden: true, textContent: '', getAttribute: function () { return nom; }, scrollIntoView: function () {}, focus: function () {}, querySelector: function () { return this; } }; }\n"
+                "var blocs = { connexion: el('connexion'), attente: el('attente') }, alerte = el(''), recap = el(''), form = { hidden: false };\n"
+                "var racine = { querySelectorAll: function () { return [blocs.connexion, blocs.attente]; },\n"
+                "  querySelector: function (s) { return s === '[data-acces-erreur]' ? alerte : s === '[data-acces-demande]' ? recap : blocs.connexion; } };\n"
+                "var window = { portolea: { suivre: function (n) { suivis.push(n); } } };\n"
+                "function T(t) { return t; } function lire() { return { debut: '2027-01-02', fin: '2027-01-09', nuits: 5, style: 'equilibre' }; }\n"
+                "function enBref(n) { return 'Le Marin · ' + n + ' nuits'; } function prochaine() { return null; } function ouvrirEtape() {} function brouillon() {}\n"
+                "function erreur() { appels.push('erreur'); } function calculer() { appels.push('calculer'); } function bienvenue() { appels.push('bienvenue'); }\n"
+                "var connecte = false, profil = null;   // profil : null, à créer ; 'expire', session refusée par le service\n"
+                "function oublier() { appels.push('oublier'); connecte = false; } function session() { return connecte ? {} : null; }\n"
+                "function membre() { return profil === 'expire' ? Promise.reject({ statut: 401 }) : profil ? Promise.resolve(profil) : Promise.reject(new Error('profil')); }\n"
+                + "\n".join(fonction(PAGE, n) for n in ("memo", "etat", "demanderCompte", "soumettre"))
+                + "\nfunction vue() { return { connexion: !blocs.connexion.hidden, attente: !blocs.attente.hidden, formulaire: !form.hidden, lancer: memo(CLE_LANCER),\n"
+                "  appels: appels.splice(0), suivis: suivis.splice(0), demande: recap.textContent, alerte: alerte.hidden ? null : alerte.textContent }; }\n"
+                "function tour() { return new Promise(function (ok) { setTimeout(ok, 0); }); }\n"
+                "(async function () {\n"
+                "  var r = {};\n"
+                "  soumettre(); r.visiteur = vue();\n"                                                      # « Créer mon itinéraire », sans compte
+                "  connecte = true; profil = { pseudo: 'x' }; memo(CLE_LANCER, null); soumettre(); r.attente = vue(); await tour(); r.membre = vue();\n"   # retour d'un membre
+                "  profil = null; soumettre(); await tour(); r.nouveau = vue();\n"                           # retour d'un nouveau membre
+                "  profil = { pseudo: 'x' }; memo(CLE_LANCER, null); soumettre(); await tour(); r.inscrit = vue();\n"   # sa case cochée (inscrire())
+                "  profil = 'expire'; soumettre(); await tour(); r.expiree = vue();\n"
+                "  refus = 'Connexion refusée : annulée'; soumettre(); r.refusee = vue(); soumettre(); r.ensuite = vue();\n"
+                "  console.log(JSON.stringify(r));\n"
+                "})();")
+        r = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
+        bloc = {"connexion": True, "attente": False, "formulaire": False, "lancer": "1", "appels": [], "suivis": ["itineraire_connexion_demandee"],
+                "demande": "Le Marin · 7 nuits", "alerte": None}   # les dates disent les nuits ; la demande attend dans l'onglet
+        self.assertEqual(r["visiteur"], bloc)
+        self.assertEqual([r["attente"][k] for k in ("connexion", "attente", "formulaire")], [False, True, False])   # « Calcul du programme… »
+        self.assertEqual([r["membre"]["appels"], r["membre"]["lancer"]], [["calculer"], None])
+        self.assertEqual([r["nouveau"]["appels"], r["nouveau"]["lancer"], r["nouveau"]["connexion"]], [["bienvenue"], "1", False])   # la fenêtre, puis le calcul
+        self.assertEqual(r["inscrit"]["appels"], ["calculer"])
+        self.assertEqual(r["expiree"], dict(bloc, appels=["oublier"]))
+        self.assertEqual(r["refusee"], dict(bloc, suivis=["itineraire_connexion_refusee"], alerte="Connexion refusée : annulée"))
+        self.assertEqual(r["ensuite"], bloc)   # le refus ne se redit pas
 
     def test_inscription_a_une_case(self):
         f = page_compte.finalisation()

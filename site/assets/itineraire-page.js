@@ -1,13 +1,16 @@
 /* Portolea — page « Préparer un itinéraire » (D040, docs/ITINERAIRE.md §0, §1 et §8). HTML : site/page_itineraire.py.
-   Après site.js, carte.js et itineraire.js (le moteur : window.portolea.itineraire). Le compte se crée à l'entrée
-   (fondateur, 12/12/2026) : sans session, le bloc de connexion tient la place du formulaire, le fournisseur ramène sur cette
-   page et l'inscription s'y termine (pseudo, une case). Session perdue en route : saisie gardée, calcul relancé au retour.
+   Après site.js, carte.js et itineraire.js (le moteur : window.portolea.itineraire). Le compte se crée après les six
+   questions (fondateur, 29/12/2026 ; à l'entrée depuis le 12/12) : sans session, « Créer mon itinéraire » ouvre le bloc de
+   connexion à la place du formulaire, le fournisseur ramène sur cette page, l'inscription s'y termine (pseudo, une case) et
+   le programme se calcule. Session perdue en route : saisie gardée, calcul relancé au retour.
    Sans configuration Supabase : démonstration, calcul ouvert.
    Rendu du programme : en tête, les destinations hors de portée (pourquoi, et la demande adaptée d'un geste) et les réserves
-   (zone déconseillée, nuits en mer) ; couverture (vues, titre, chiffres, pays, envoi et impression), frise des jours, carte du
-   tracé qui suit la lecture et où le bateau fait la route, table des journées, « avant de partir » (formalités, avitaillement,
-   vent), puis une journée par feuille : photo de l'escale ou planche de carte, trois chiffres, clearance (où, quand), fil heure
-   par heure, à faire sur place, avitaillement, mouillage, vidéos, calcul, escale à échanger. Variantes, réglage des vitesses, GPX.
+   (zone déconseillée, nuits en mer) ; couverture (vues, titre, la demande et ses réglages, seul endroit où la modifier :
+   style, vitesse, « Modifier ma demande » ; chiffres, envoi et impression, pays), table des journées sous les
+   onglets des variantes, carte du tracé qui suit la lecture et où le bateau fait la route, « avant de partir » (formalités,
+   avitaillement, vent), puis une journée par feuille : photo de l'escale ou planche de carte, trois chiffres, clearance (où,
+   quand), fil heure par heure, à faire sur place, avitaillement, mouillage, vidéos, calcul, escale à échanger ; la frise des
+   jours se colle en haut de l'écran pendant leur lecture. Réglage des vitesses, GPX.
    Le contenu des étapes vient de /assets/itineraire-fiches.json (site/itineraire_donnees.py) et les côtes des planches de
    /assets/itineraire-cotes.json (etl/portes_passage.py --cotes) : sans eux, le programme reste complet. */
 (function () {
@@ -54,7 +57,9 @@
     memo(CLE_ADRESSE, location.search);
     sb.connecter(f, location.origin + location.pathname);
   }
-  /* Retour du fournisseur : jetons dans le fragment (comme compte.js), rangés puis effacés de l'adresse. */
+  /* Retour du fournisseur : jetons dans le fragment (comme compte.js), rangés puis effacés de l'adresse. Un refus (ou une
+     connexion annulée) se dit dans le bloc de connexion, qui revient avec la demande. */
+  var refus = '';
   function lireRetour() {
     var p = new URLSearchParams(location.hash.slice(1));
     if (!p.get('access_token') && !p.get('error')) return;
@@ -63,15 +68,26 @@
     if (p.get('error')) {
       var texte = p.get('error_description') || p.get('error');
       try { texte = decodeURIComponent(texte); } catch (e) { /* déjà décodé */ }
-      erreur(T('Connexion refusée : {texte}', { texte: texte }));
+      refus = T('Connexion refusée : {texte}', { texte: texte });
       return;
     }
     garder({ access_token: p.get('access_token'), refresh_token: p.get('refresh_token'), expires_at: Math.floor(Date.now() / 1000) + (parseInt(p.get('expires_in'), 10) || 3600) });
     window.portolea.enteteMembre();
     window.portolea.suivre('login', {});
   }
-  /* Le compte à l'entrée : sans session, le bloc de connexion à la place du formulaire (ses boutons viennent avec les données). */
-  function porte() { form.hidden = true; etat('connexion'); demarrer().catch(function () {}); }
+  /* Le compte après les six questions (fondateur, 29/12/2026, revient sur l'entrée de D097) : le bloc de connexion prend la
+     place du formulaire, la demande dite au-dessus de ses boutons ; le fournisseur ramène ici, où le programme se calcule. */
+  function demanderCompte() {
+    var alerte = racine.querySelector('[data-acces-erreur]');
+    window.portolea.suivre(refus ? 'itineraire_connexion_refusee' : 'itineraire_connexion_demandee', {});
+    alerte.textContent = refus; alerte.hidden = !refus; refus = '';
+    memo(CLE_LANCER, '1');
+    racine.querySelector('[data-acces-demande]').textContent = enBref(demande.fin ? Math.round((Date.parse(demande.fin) - Date.parse(demande.debut)) / 86400000) : demande.nuits);
+    etat('connexion');
+    var bloc = racine.querySelector('[data-etat="connexion"]');
+    bloc.scrollIntoView({ block: 'start' });   // son titre sous l'en-tête du site (scroll-margin-top)
+    bloc.querySelector('h2').focus({ preventScroll: true });
+  }
 
   /* ---- bienvenue : l'inscription se termine ici (D038 : conditions, confidentialité et âge acceptés avant toute écriture) ---- */
   var accueil = null, profilCree = false;
@@ -117,6 +133,7 @@
   var esc = window.portolea.esc;
   function ico(nom) { return '<svg class="lucide" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-' + nom + '"></use></svg>'; }
   function nombre(x, decimales) { return x.toFixed(decimales == null ? 1 : decimales).replace('.', LANGUE.slice(0, 2) === 'en' ? '.' : ',').replace(/[.,]0$/, ''); }
+  function metres(x) { return String(Math.round(x * 100) / 100).replace('.', LANGUE.slice(0, 2) === 'en' ? '.' : ','); }   // 12,8 ; 1,25 ; 2 : la fiche d'un bateau, au centimètre
   function milles(x, decimales) { return x < 2 ? T('{n} mille', { n: nombre(x, decimales) }) : T('{n} milles', { n: nombre(x, decimales) }); }
   /* « noce|nocy » (polonais) : 2 à 4 (sauf 12 à 14), puis les autres nombres. */
   function pluriel(n, mot, mots) {
@@ -232,7 +249,11 @@
     }
     if (t) el.scrollIntoView({ block: 'nearest' });
   }
-  function etat(nom) { racine.querySelectorAll('[data-etat]').forEach(function (el) { el.hidden = el.getAttribute('data-etat') !== nom; }); }
+  /* L'état de la page : le bloc de connexion, ou l'attente du calcul, tient la place du formulaire. */
+  function etat(nom) {
+    racine.querySelectorAll('[data-etat]').forEach(function (el) { el.hidden = el.getAttribute('data-etat') !== nom; });
+    form.hidden = nom === 'connexion' || nom === 'attente';
+  }
   function fuseau(l) { return l.fz || D.fuseaux[l.p] || 'America/Martinique'; }   // fz : fuseau de la région (D116)
   function heureLocale(ms, l) { return I.hhmm(((ms + I.decalage(fuseau(l), ms) * 60000) % 86400000 + 86400000) % 86400000 / 60000); }
 
@@ -601,9 +622,10 @@
   }
 
   /* ---- brouillon : la saisie survit à la connexion et au rechargement ---- */
-  var CHAMPS = ['depart', 'retour', 'quand', 'debut', 'fin', 'nuits', 'mois', 'type', 'longueur', 'tirant', 'style', 'heureDepart', 'heureRetour'];
+  var CHAMPS = ['depart', 'retour', 'quand', 'debut', 'fin', 'nuits', 'mois', 'type', 'taille', 'tirant', 'barre', 'style', 'heureDepart', 'heureRetour'];
   function brouillon() {
-    var b = { visites: visites, reglages: reglages, nuit: form.nuit.checked, exclure: form.exclureDifficiles.checked, echouage: form.echouage.checked, heureChoisie: heureChoisie, retourChoisi: retourChoisi };
+    var b = { visites: visites, reglages: reglages, exclure: form.exclureDifficiles.checked, echouage: form.echouage.checked, heureChoisie: heureChoisie, retourChoisi: retourChoisi,
+      etapes: ETAPES.filter(function (n) { return faites[n]; }), nuitEnMer: nuitEnMer, flotte: choixFlotte };
     CHAMPS.forEach(function (c) { b[c] = form[c].value; });
     try { sessionStorage.setItem(CLE_BROUILLON, JSON.stringify(b)); } catch (e) { /* stockage refusé : tant pis */ }
   }
@@ -638,10 +660,11 @@
     try { b = JSON.parse(sessionStorage.getItem(CLE_BROUILLON)); } catch (e) { b = null; }
     if (!b) return false;
     if (STYLES_AVANT[b.style]) b.style = STYLES_AVANT[b.style];   // brouillon d'avant les quatre styles (D071)
-    CHAMPS.forEach(function (c) { if (b[c] != null && b[c] !== '') form[c].value = b[c]; });
-    form.nuit.checked = b.nuit === true || b.nuit === 'utile' || b.nuit === 'voulue';
+    CHAMPS.forEach(function (c) { if (b[c] != null && b[c] !== '' && form[c]) form[c].value = b[c]; });
     form.exclureDifficiles.checked = !!b.exclure;
     form.echouage.checked = !!b.echouage;
+    if (b.flotte != null) choixFlotte = b.flotte;
+    (b.etapes || []).forEach(function (n) { faites[n] = 1; }); nuitEnMer = !!b.nuitEnMer;   // les étapes déjà passées restent repliées
     visites = b.visites || []; reglages = b.reglages || {}; heureChoisie = !!b.heureChoisie;
     retourChoisi = b.retourChoisi != null ? !!b.retourChoisi : !!b.heureRetour && b.heureRetour !== '10:00';   // brouillon d'avant D066
     return true;
@@ -663,28 +686,39 @@
 
   /* Plusieurs escales répondent à la saisie : on le dit, plutôt que d'en prendre une au hasard. */
   function plusieurs(saisie) { return saisie.trim() && trouver(saisie, escales) ? T('Plusieurs escales répondent à « {saisie} » : ', { saisie: saisie.trim() }) : ''; }
-  function lire() {
-    var d = { depart: trouver(form.depart.value, escales, true), visiter: visites.slice(), reglages: reglages };
-    if (!d.depart) throw new Error(plusieurs(form.depart.value) ? plusieurs(form.depart.value) + T('choisissez le port de départ dans la liste.')
+  /* La demande se lit étape par étape (D147) : « Continuer » contrôle la sienne, l'envoi les relit toutes ; une faute porte son étape. */
+  function faute(etape, message) { var e = new Error(message); e.etape = etape; return e; }
+  function lireDepart(d) {
+    d.depart = trouver(form.depart.value, escales, true);
+    if (!d.depart) throw faute('depart', plusieurs(form.depart.value) ? plusieurs(form.depart.value) + T('choisissez le port de départ dans la liste.')
       : T('Choisissez le port de départ dans la liste.'));
     if (form.retour.value.trim()) {
       d.retour = trouver(form.retour.value, escales, true);
-      if (!d.retour) throw new Error(plusieurs(form.retour.value) ? plusieurs(form.retour.value) + T('choisissez le port de retour dans la liste.')
+      if (!d.retour) throw faute('depart', plusieurs(form.retour.value) ? plusieurs(form.retour.value) + T('choisissez le port de retour dans la liste.')
         : T('Port de retour inconnu : choisissez dans la liste, ou laissez vide pour revenir au départ.'));
     }
+    return d;
+  }
+  function lireQuand(d) {
     if (form.quand.value === 'dates') {
-      if (!form.debut.value || !form.fin.value) throw new Error(T('Indiquez les deux dates, ou choisissez « Pas encore de dates ».'));
-      if (form.fin.value <= form.debut.value) throw new Error(T('La date de retour du bateau doit être après la date d’embarquement.'));
+      if (!form.debut.value || !form.fin.value) throw faute('quand', T('Indiquez les deux dates, ou choisissez « Pas encore de dates ».'));
+      if (form.fin.value <= form.debut.value) throw faute('quand', T('La date de retour du bateau doit être après la date d’embarquement.'));
       d.debut = form.debut.value; d.fin = form.fin.value;
     } else {
       d.nuits = +form.nuits.value; d.mois = +form.mois.value;
-      if (!(d.nuits >= 1 && d.nuits <= 30) || d.nuits % 1) throw new Error(T('Indiquez un nombre de nuits entier, de 1 à 30.'));
+      if (!(d.nuits >= 1 && d.nuits <= 30) || d.nuits % 1) throw faute('quand', T('Indiquez un nombre de nuits entier, de 1 à 30.'));
     }
-    d.bateau = { type: form.type.value, longueur: +form.longueur.value || 12.8, tirant: +form.tirant.value || 1.3 };
-    // Un style de croisière fixe le rythme et le choix des escales ; le moteur compte un équipage expérimenté (D071).
-    d.loue = true; d.niveau = 'confirme'; d.style = form.style.value; d.exclureDifficiles = form.exclureDifficiles.checked;
+    return d;
+  }
+  function lire() {
+    var d = lireQuand(lireDepart({ visiter: visites.slice(), reglages: reglages }));
+    // Le bateau, le skipper et le style (D147). Embarquement à 17 h comme en location : le formulaire ne demande pas si le bateau
+    // est loué (fondateur, 27/11 et 29/12/2026). Une nuit en mer acceptée d'un geste vaut pour cette croisière (`nuitEnMer`).
+    d.loue = true;
+    d.bateau = bateauLu();
+    d.barre = form.barre.value === 'pro' ? 'pro' : nuitEnMer ? 'large' : 'cotier';
+    d.style = form.style.value; d.exclureDifficiles = form.exclureDifficiles.checked;
     d.echouage = form.echouage.checked;   // D118 : mouillages qui assèchent
-    d.nuit = form.nuit.checked ? 'utile' : 'non';
     d.heureDepart = form.heureDepart.value || '17:00'; d.heureRetour = form.heureRetour.value || '10:00';
     return d;
   }
@@ -722,7 +756,7 @@
       var absents = p.souhaits.filter(function (s) { return !s.atteint; }).map(function (s) { return s.inconnu ? s.cle : capitale(avecArticle(s.cle)); });
       annoncer(T('Programme calculé : {nuits}, {milles}.', { nuits: pluriel(p.nuits, T('nuit'), T('nuits')), milles: milles(p.total.nm, 0) }) + (absents.length ? ' ' + T('Hors de portée : {liste}.', { liste: enumere(absents) }) : ''));
       guide = Date.now() + 2500;   // le retour en haut de page ne fait pas défiler la carte de jour en jour : elle garde le voyage entier
-      racine.querySelector('[data-rappel]').scrollIntoView({ behavior: calme() ? 'auto' : 'smooth', block: 'start' });
+      resultat.scrollIntoView({ behavior: calme() ? 'auto' : 'smooth', block: 'start' });
       rendreFocus();
     }, 30);
   }
@@ -732,7 +766,7 @@
     if (avant.fin) form.fin.value = avant.fin;
     if (avant.nuits) form.nuits.value = avant.nuits;
     if (avant.style) form.style.value = avant.style;
-    form.nuit.checked = !!avant.nuit && avant.nuit !== 'non';
+    if (avant.barre) { form.barre.value = avant.barre === 'pro' ? 'pro' : 'cotier'; nuitEnMer = avant.barre === 'large'; }
     var v = programme && programme.vitesses;   // le panneau des vitesses reprend les valeurs du programme affiché
     if (v) racine.querySelectorAll('[data-reglage]').forEach(function (c) {
       var k = c.getAttribute('data-reglage');
@@ -748,15 +782,200 @@
     if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
     try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
   }
+  /* ---- parcours en étapes (D147, fondateur 29/12/2026) : six questions courtes, une seule ouverte ; une étape passée se
+     replie sur sa réponse, qu'un toucher rouvre. Le bateau, le skipper et le style sont gardés sur l'appareil : à la croisière
+     suivante il reste le départ, les dates et la destination. ---- */
+  var CLE_PROFIL = 'portolea.itineraire.profil', PROFIL = ['type', 'taille', 'tirant', 'barre', 'style'];
+  var ETAPES = ['depart', 'quand', 'ou', 'bateau', 'barre', 'style'], faites = {}, ouverte = null, nuitEnMer = false;
+  // Longueur retenue par taille (pieds, puis mètres) et tirant d'eau usuel par coque et par taille, en mètres : une estimation
+  // prudente (quille standard), que l'équipage corrige s'il connaît le sien.
+  var PIEDS = { 28: 9, 34: 10.5, 40: 12, 44: 13, 48: 14.5, 54: 16 },
+      TIRANTS = { cata: { 28: 1, 34: 1.1, 40: 1.2, 44: 1.3, 48: 1.4, 54: 1.5 }, mono: { 28: 1.5, 34: 1.8, 40: 2, 44: 2.1, 48: 2.3, 54: 2.5 },
+                  moteur: { 28: 0.9, 34: 1, 40: 1.1, 44: 1.2, 48: 1.3, 54: 1.5 } };
+  function coqueDe(type) { return type === 'cata' || type === 'mono' ? type : 'moteur'; }
+  function tirantEstime() { return TIRANTS[coqueDe(form.type.value)][form.taille.value] || 1.3; }
+  function tailleDe(metres) { return Object.keys(PIEDS).sort(function (x, y) { return Math.abs(PIEDS[x] - metres) - Math.abs(PIEDS[y] - metres); })[0]; }
+  /* La coque, l'allure ou la longueur changent : le type que lit le moteur suit (cata, mono, moteur_lent…) et le tirant d'eau
+     repart de l'estimation (fondateur, 29/12/2026 : un monocoque cale plus qu'un catamaran, le champ le montre). */
+  function bateauChoisi() {
+    var b = bateauFlotte();   // bateau de la flotte dont la fiche n'a pas la longueur : son tirant d'eau reste celui de la fiche
+    form.type.value = form.coque.value === 'moteur' ? 'moteur_' + (form.allure.value || 'semi') : form.coque.value;
+    racine.querySelector('[data-si-moteur]').hidden = !!b || form.coque.value !== 'moteur';
+    form.tirant.value = (b && b.tirant_m) || tirantEstime();
+  }
+  /* L'inverse, après un brouillon, le profil gardé ou « Mes bateaux » : les cartes suivent le type. */
+  function bateauMontre() {
+    var type = form.type.value || 'cata';
+    form.coque.value = coqueDe(type);
+    if (/^moteur_/.test(type)) form.allure.value = type.slice(7);
+    racine.querySelector('[data-si-moteur]').hidden = !!bateauFlotte() || form.coque.value !== 'moteur';
+  }
+  /* ---- bateau de la flotte (itineraire-envoi.js, D055), pour un membre d'une entreprise : il se choisit ici, dans l'étape
+     « Quel bateau ? », et sa fiche répond aux questions à sa place ; « Autre bateau » les rend (fondateur, 30/12/2026).
+     `choixFlotte` : le numéro du bateau choisi ; 'autre' pour « Autre bateau » ; 'decrit' pour un bateau décrit à la main sans
+     la liste sous les yeux (hors session, flotte pas encore validée), gardé le temps de cette demande, pas sur l'appareil ;
+     null tant que rien n'est dit. ---- */
+  var flotte = [], menuFlotte = null, choixFlotte = null;
+  function bateauFlotte() { return (menuFlotte && flotte[+menuFlotte.value]) || null; }
+  /* Le bateau que lit le calcul. Celui de la flotte donne la longueur exacte de sa fiche : des ports la limitent. */
+  function bateauLu() {
+    var b = bateauFlotte();
+    return { type: form.type.value || 'cata', longueur: (b && +b.longueur_m) || PIEDS[form.taille.value] || 13, tirant: Math.min(5, Math.max(0.3, +form.tirant.value || tirantEstime())) };
+  }
+  /* Le bateau du menu passe dans les champs que lit le calcul. Les questions dont sa fiche a la réponse se cachent et la
+     fiche se lit sous le menu ; une longueur ou un tirant d'eau qu'elle n'a pas se demandent comme pour tout bateau.
+     `meme` : c'est le bateau de la dernière fois, la longueur donnée à la main reste ; `corrige` : son tirant d'eau aussi. Pour
+     un autre bateau, la longueur que la fiche n'a pas repart de la tranche par défaut, pas de celle du bateau d'avant. */
+  function suivreFlotte(meme, corrige) {
+    var b = bateauFlotte(), longueur = form.taille.closest('.n-champ'), tirant = form.tirant.closest('.n-champ'), faits = [];
+    if (b) {
+      form.type.value = b.type;
+      if (b.longueur_m) { form.taille.value = tailleDe(b.longueur_m); faits.push(metres(b.longueur_m) + ' m'); }
+      else if (!meme) form.taille.value = tailleDe(13);
+      if (b.tirant_m) { form.tirant.value = b.tirant_m; faits.push(T('tirant d’eau {m} m', { m: metres(b.tirant_m) })); }
+      else if (!corrige) form.tirant.value = tirantEstime();
+    }
+    bateauMontre();
+    form.querySelector('[name="coque"]').closest('.i-choix').hidden = !!b;
+    longueur.hidden = !!(b && b.longueur_m); tirant.hidden = !!(b && b.tirant_m);
+    longueur.parentNode.hidden = longueur.hidden && tirant.hidden;
+    var ligne = menuFlotte.parentNode.querySelector('[data-flotte-faits]');
+    ligne.textContent = faits.join(' · '); ligne.hidden = !faits.length;
+    dessinerEtapes();
+  }
+  /* La flotte arrive, peu après la page : le bateau gardé s'il y est encore, sinon le premier. « Autre bateau » déjà dit, un
+     bateau décrit à la main, un calcul déjà parti ou une demande qui attendait le retour de la connexion laissent le bateau
+     décrit. Le bateau que lit le calcul a changé (fiche corrigée depuis la dernière visite, ou calcul parti avant la flotte,
+     donc sur la longueur de la tranche et non celle de la fiche) : le programme affiché se recalcule, comme pour les bases,
+     et un calcul qui attend son tour part avec ce bateau. Les vitesses réglées à la main valent pour un type de bateau. */
+  function flotteArrive(detail) {
+    var avant = JSON.stringify(bateauLu()), type = form.type.value;
+    flotte = detail.bateaux; menuFlotte = detail.menu;
+    var b = choixFlotte === 'autre' || choixFlotte === 'decrit' ? null
+      : flotte.filter(function (x) { return x.id === choixFlotte; })[0] || (demande || auRetour ? null : flotte[0]) || null;
+    var meme = !!b && b.id === choixFlotte, corrige = meme && +form.tirant.value !== tirantEstime();   // estimé la dernière fois : il suit la fiche
+    menuFlotte.value = b ? String(flotte.indexOf(b)) : 'autre';
+    menuFlotte.dispatchEvent(new Event('change'));   // sans remonter au formulaire : itineraire-envoi.js retient le bateau du dossier
+    if (b) choixFlotte = b.id;
+    suivreFlotte(meme, corrige);
+    if (form.type.value !== type) reglages = {};
+    if (moteur) portee();
+    var lu = bateauLu();
+    if (!demande || JSON.stringify(lu) === avant) return;
+    if (programme && !resultat.hidden) soumettre();
+    else demande = Object.assign({}, demande, { bateau: lu, reglages: reglages });
+  }
+  /* Un geste dans l'étape du bateau. Le menu : ce bateau, ou « Autre bateau ». Une question remplie à la main sans bateau de
+     la flotte : « Autre bateau » si la liste était sous les yeux, sinon un bateau décrit, que la flotte ne remplacera pas au
+     retour de la connexion. */
+  function bateauSaisi(cible) {
+    if (cible === menuFlotte) { choixFlotte = bateauFlotte() ? bateauFlotte().id : 'autre'; reglages = {}; suivreFlotte(); }
+    else if (/^(coque|allure|taille|tirant)$/.test(cible.name) && !bateauFlotte() && choixFlotte !== 'autre') choixFlotte = flotte.length ? 'autre' : 'decrit';
+  }
+  function lireProfil() {
+    var p = null;
+    try { p = JSON.parse(localStorage.getItem(CLE_PROFIL)); } catch (e) { p = null; }
+    return p && p.v === 2 ? p : null;   // un profil d'avant le parcours en étapes : les questions reviennent
+  }
+  function garderProfil() {
+    var p = { v: 2, echouage: form.echouage.checked, flotte: choixFlotte === 'decrit' ? null : choixFlotte };
+    PROFIL.forEach(function (c) { p[c] = form[c].value; });
+    try { localStorage.setItem(CLE_PROFIL, JSON.stringify(p)); } catch (e) { /* stockage refusé : les questions reviendront */ }
+  }
+  function appliquerProfil(p) {
+    PROFIL.forEach(function (c) { if (p[c] != null && p[c] !== '') form[c].value = p[c]; });
+    form.echouage.checked = !!p.echouage;
+    if (p.flotte != null) choixFlotte = p.flotte;
+  }
+  /* Le libellé du choix coché (carte ou pastille : son texte, sans la précision) ou de l'option choisie. */
+  function libelleChoisi(nom) {
+    var el = form.querySelector('[name="' + nom + '"]:checked'), sel = form[nom];
+    if (el) return [].map.call(el.parentNode.childNodes, function (n) { return n.nodeType === 3 || n.tagName === 'SPAN' ? n.textContent : ''; }).join('').trim();
+    return sel && sel.selectedOptions && sel.selectedOptions[0] ? sel.selectedOptions[0].textContent : '';
+  }
+  function blocEtape(nom) { return racine.querySelector('[data-etape="' + nom + '"]'); }
+  function prochaine() { return ETAPES.filter(function (n) { return !faites[n]; })[0] || null; }
+  function jourCourt(iso, annee) { var o = { day: 'numeric', month: 'long', timeZone: 'UTC' }; if (annee) o.year = 'numeric'; return window.portolea.date(iso, o); }
+  /* La réponse d'une étape, en une ligne. */
+  function resume(nom) {
+    if (nom === 'depart') return form.retour.value.trim() ? T('{depart}, retour à {retour}', { depart: form.depart.value.trim(), retour: form.retour.value.trim() }) : form.depart.value.trim();
+    if (nom === 'quand') {
+      if (form.quand.value !== 'dates') return T('{duree} en {mois}', { duree: pluriel(+form.nuits.value || 0, T('nuit'), T('nuits')), mois: MOIS[form.mois.value - 1] });
+      return T('Du {debut} au {fin}', { debut: jourCourt(form.debut.value), fin: jourCourt(form.fin.value, true) })
+        + ' · ' + pluriel(Math.round((Date.parse(form.fin.value) - Date.parse(form.debut.value)) / 86400000), T('nuit'), T('nuits'));
+    }
+    if (nom === 'ou') return !visites.length ? T('Portolea compose le tour') : D ? enumere(visites.map(function (v) { return noms[v] || v; })) : pluriel(visites.length, T('destination'), T('destinations'));
+    if (nom === 'bateau') {   // le bateau de la flotte par son nom ; la longueur que sa fiche n'a pas se lit ici aussi
+      var b = bateauFlotte();
+      return [b ? libelleChoisi('flotte') : libelleChoisi('coque'), b && b.longueur_m ? '' : libelleChoisi('taille'), T('tirant d’eau {m} m', { m: metres(+form.tirant.value || 0) })].filter(Boolean).join(' · ');
+    }
+    return libelleChoisi(nom);
+  }
+  /* L'état de chaque étape : ouverte, faite (repliée sur sa réponse, avec son crayon) ou à venir. Le message d'erreur et le
+     bouton suivent l'étape ouverte : « Continuer » tant qu'une autre attend, « Créer mon itinéraire » ensuite. */
+  function dessinerEtapes() {
+    var attend = ETAPES.filter(function (n) { return !faites[n] && n !== ouverte; }).length;
+    ETAPES.forEach(function (nom) {
+      var el = blocEtape(nom), ouvert = nom === ouverte, faite = !!faites[nom] && !ouvert, crayon = el.querySelector('[data-etape-ouvrir]');
+      el.classList.toggle('i-jalon--ouvert', ouvert);
+      el.classList.toggle('i-jalon--fait', faite);
+      el.querySelector('[data-etape-corps]').hidden = !ouvert;
+      el.querySelector('[data-etape-resume]').textContent = faite ? resume(nom) : '';
+      crayon.hidden = !faite; crayon.setAttribute('aria-expanded', String(ouvert));
+    });
+    racine.querySelector('[data-etape-suite]').hidden = !attend;
+    racine.querySelector('[data-creer]').hidden = !!attend;
+    if (form.retour.value.trim()) racine.querySelector('[data-retour]').open = true;
+  }
+  /* `nom` vide : toutes les étapes sont repliées, le bouton « Créer mon itinéraire » ferme le formulaire. */
+  function ouvrirEtape(nom, focus) {
+    var pied = racine.querySelector('[data-pied]');
+    ouverte = nom; erreur('');
+    (nom ? blocEtape(nom).querySelector('[data-etape-corps]') : form).appendChild(pied);
+    dessinerEtapes();
+    if (nom === 'ou' && moteur) portee();
+    if (!focus) return;
+    var cible = nom ? blocEtape(nom) : pied.querySelector('[data-creer]');   // l'étape, pas son premier champ : le clavier du téléphone ne s'ouvre pas seul
+    if (nom) cible.setAttribute('tabindex', '-1');
+    try { cible.focus({ preventScroll: true }); } catch (e) { cible.focus(); }
+    cible.scrollIntoView({ behavior: calme() ? 'auto' : 'smooth', block: 'nearest' });
+  }
+  /* « Continuer » : l'étape ouverte se contrôle (le port se choisit dans la liste, le retour suit l'embarquement), se replie
+     sur sa réponse et laisse la place à la première qui attend. Chaque étape passée se compte (D078 : où le parcours perd du monde). */
+  function continuer() {
+    var nom = ouverte, visiter = racine.querySelector('#i-visiter');
+    if (!nom) return;
+    try {
+      if (nom === 'depart') lireDepart({}); else if (nom === 'quand') lireQuand({});
+    } catch (e) { erreur(e.message); window.portolea.suivre('itineraire_saisie_invalide', { message: String(e.message).slice(0, 100) }); return; }
+    if (nom === 'ou' && visiter.value.trim()) { ajouterVisite(); if (visiter.value.trim()) return; }   // un nom tapé sans « Ajouter » : pris s'il est connu
+    if (nom === 'bateau' && !(bateauFlotte() || {}).tirant_m && !(+form.tirant.value >= 0.3 && +form.tirant.value <= 5)) form.tirant.value = tirantEstime();
+    faites[nom] = 1;
+    if (faites.bateau && faites.barre && faites.style) garderProfil();
+    brouillon();
+    window.portolea.suivre('itineraire_etape', { etape: nom });
+    ouvrirEtape(prochaine(), true);
+  }
+  /* Un toucher sur l'en-tête : une étape passée se rouvre ; celle qui est ouverte se replie quand plus rien n'attend. */
+  function rouvrir(nom) {
+    if (nom === ouverte) { if (!prochaine()) ouvrirEtape(null); }
+    else if (faites[nom]) ouvrirEtape(nom, true);
+  }
   function soumettre() {
-    try { demande = lire(); } catch (e) { erreur(e.message); window.portolea.suivre('itineraire_saisie_invalide', { message: String(e.message).slice(0, 100) }); return; }
+    try { demande = lire(); } catch (e) {
+      etat('');   // le formulaire revient, même au retour de la connexion
+      if (e.etape && e.etape !== ouverte) ouvrirEtape(e.etape);   // la faute se lit dans son étape
+      erreur(e.message); window.portolea.suivre('itineraire_saisie_invalide', { message: String(e.message).slice(0, 100) }); return;
+    }
+    faites.depart = faites.quand = faites.ou = 1;   // le voyage est dit (formulaire, idée de croisière, retour de connexion) : « Modifier ma demande » le montre replié
+    ouvrirEtape(prochaine());
     signaux = { changees: [], rythme: demande.style || demande.rythme, enregistre: false };   // le style a remplacé le rythme (D071) : même champ des retours
     brouillon();
     if (!cfg.url) { calculer(); return; }
-    if (!session()) { window.portolea.suivre('itineraire_connexion_demandee', {}); memo(CLE_LANCER, '1'); etat('connexion'); racine.querySelector('[data-etat="connexion"]').scrollIntoView({ block: 'center' }); return; }
+    if (!session()) { demanderCompte(); return; }
     etat('attente');
     membre().then(function () { calculer(); }, function (e) {
-      if (e.message === 'anonyme' || e.statut === 401) { oublier(); memo(CLE_LANCER, '1'); etat('connexion'); }
+      if (e.message === 'anonyme' || e.statut === 401) { oublier(); demanderCompte(); }
       else if (e.message === 'profil') { memo(CLE_LANCER, '1'); etat(''); bienvenue(); }
       else { etat(''); erreur(T('Connexion à votre compte impossible pour l’instant : réessayez dans un moment.')); }
     });
@@ -794,7 +1013,7 @@
       if (doute) details.push(doute);
       return [T('Sortie {pays} {quand}', { pays: deLe(l.p), quand: quand }), details.join(' ')];
     }
-    quand = fo.quand === 'arrivee' ? T('à l’arrivée') : T('le lendemain matin, dès l’ouverture');
+    quand = fo.quand === 'arrivee' ? T('à l’arrivée') : fo.quand === 'retour' ? T('au port de retour, le matin de la restitution') : T('le lendemain matin, dès l’ouverture');
     details.push(T('{ou} : comptez {duree}{heure}.', { ou: ou, duree: duree(fo.duree / 60), heure: fo.debut ? T(', vers {heure}', { heure: heure(heureLocale(fo.debut, l)) }) : '' }));
     if (ouvert) details.push(ouvert);
     if (c && c.n) details.push(esc(T(c.n)) + '.');
@@ -1111,6 +1330,7 @@
     var aHeure = function (fo) { return fo.debut ? heure(heureLocale(fo.debut, lieu(fo.lieu))) : ''; };
     entrees(x - 1).forEach(function (fo) {   // l'entrée remise à ce matin : dite « ce matin », pas « le lendemain matin »
       if (fo.type === 'entree' && fo.quand === 'lendemain') officiel(fo, aHeure(fo), false, formalite(fo)[0].replace(T('le lendemain matin'), T('ce matin')));
+      if (fo.type === 'entree' && fo.quand === 'retour') officiel(fo, aHeure(fo), false, formalite(fo)[0]);   // l'attestation visée au port, à la restitution (D147)
     });
     (f.formalites || []).forEach(function (fo) {
       if (fo.type !== 'sortie') return;
@@ -1257,7 +1477,7 @@
     return vues;
   }
   function couverture(p) {
-    var jours = p.jours, premier = jours[0].date, dernier = jours[jours.length - 1].date, b = demande.bateau, vues = vuesVoyage(p, 3);
+    var jours = p.jours, premier = jours[0].date, dernier = jours[jours.length - 1].date, vues = vuesVoyage(p, 3);
     var quand = p.datesSupposees ? T('En {mois}, dates à préciser', { mois: MOIS[p.meteo.mois - 1] }) : T('Du {debut} au {fin}', { debut: dateLongue(premier), fin: dateLongue(dernier, true) });
     // Sans dates, le moteur suppose un embarquement le samedi : les heures des bureaux et des ponts en dépendent, on le dit.
     var suppose = p.datesSupposees ? ' ' + T('Programme calculé pour un embarquement un samedi : heures des bureaux à revoir avec vos dates.') : '';
@@ -1270,21 +1490,18 @@
           + '<figcaption class="l-photo__credit">' + esc(court(v.cle)) + '. ' + credit(v.photo) + '</figcaption></figure>';
       }).join('') + '</div>';
     }
-    h += '<div class="i-feuille i-couv__feuille"><p class="i-surtitre">' + (vitrine(demande.depart) ? T('Votre croisière avec {nom}', { nom: esc(pro.nom) }) : T('Votre croisière')) + ' · ' + pluriel(p.nuits, T('nuit'), T('nuits')) + '</p><h2 class="i-couv__titre">' + esc(titreVoyage(p)) + '</h2>'
+    h += '<div class="i-feuille i-couv__feuille"><div class="i-couv__mots"><p class="i-surtitre">' + (vitrine(demande.depart) ? T('Votre croisière avec {nom}', { nom: esc(pro.nom) }) : T('Votre croisière')) + ' · ' + pluriel(p.nuits, T('nuit'), T('nuits')) + '</p><h2 class="i-couv__titre">' + esc(titreVoyage(p)) + '</h2>'
       + '<p class="i-couv__resume">' + quand + T(', au départ {lieu}', { lieu: esc(de(court(demande.depart))) })
       + (demande.retour && demande.retour !== demande.depart ? T(', bateau rendu {lieu}', { lieu: esc(a(court(demande.retour))) }) : '') + '.' + suppose + '</p>'
+      + demandeDite(p) + '</div>'
       + '<ul class="i-totaux"><li><strong>' + nombre(p.total.nm, 0) + '</strong> ' + T('milles') + '</li><li><strong>' + duree(p.total.heures) + '</strong> ' + T('de mer') + '</li>'
       + '<li><strong>' + escalesVues.length + '</strong> ' + (escalesVues.length > 1 ? T('escales') : T('escale')) + '</li><li><strong>' + iles.length + '</strong> ' + (iles.length > 1 ? T('îles ou côtes') : T('île')) + '</li></ul>'
+      // Garder, envoyer, imprimer : sous les chiffres au téléphone, à côté du titre à l'ordinateur.
+      + '<div class="v-actions i-actions i-actions--tete">' + actions() + '</div>'
       + souhaits(p) + ruban(p)
       + '<ul class="i-badges"><li class="n-badge">' + ico('gauge') + T('Niveau {n} sur 3', { n: p.niveau }) + '</li>'
-      + '<li class="n-badge">' + ico('sailboat') + esc({ cata: T('Catamaran'), mono: T('Monocoque'), moteur_lent: T('Trawler'), moteur_semi: T('Vedette'), moteur_rapide: T('Moteur rapide') }[b.type]) + ' ' + nombre(b.longueur) + ' m</li>'
-      + (p.skipper ? '<li class="n-badge">' + ico('ship-wheel') + T('Skipper professionnel') + '</li>' : '')
-      + (STYLES[p.rythme] ? '<li><button type="button" class="n-badge i-badge-reglage" data-reglages-ouvrir="style">' + STYLES[p.rythme] + '<span class="i-badge-reglage__geste"> · ' + T('changer') + '</span></button></li>'
-        : '<li class="n-badge">' + T('Rythme {rythme}', { rythme: { detente: T('détente'), equilibre: T('équilibré'), intense: T('intense') }[p.rythme] }) + '</li>')
-      + '<li><button type="button" class="n-badge i-badge-reglage" data-reglages-ouvrir="vitesse">' + ico('gauge') + vitesseDe(p) + '<span class="i-badge-reglage__geste"> · ' + T('ajuster') + '</span></button></li>'
       + (p.total.nuitsEnMer ? '<li class="n-badge">' + ico('moon') + T('{duree} en mer', { duree: pluriel(p.total.nuitsEnMer, T('nuit'), T('nuits')) }) + '</li>' : '')
-      + (p.total.aubes ? '<li class="n-badge">' + ico('sun') + T('{n} à l’aube', { n: pluriel(p.total.aubes, T('départ'), T('départs')) }) + '</li>' : '') + '</ul>'
-      + '<div class="v-actions i-actions i-actions--tete">' + actions() + '</div></div></header>';
+      + (p.total.aubes ? '<li class="n-badge">' + ico('sun') + T('{n} à l’aube', { n: pluriel(p.total.aubes, T('départ'), T('départs')) }) + '</li>' : '') + '</ul></div></header>';
     return h;
   }
   /* Garder, envoyer, imprimer : en tête du programme comme à sa fin. */
@@ -1445,8 +1662,7 @@
         + '<span class="i-frise__barre"><span style="width:' + (f.etape ? Math.max(6, Math.round(100 * f.etape.nm / maxi)) : 0) + '%"></span></span>'
         + '<span class="i-frise__signes">' + (clearances(x).length ? '<span class="i-frise__signe i-frise__signe--formalites" title="' + esc(T('Clearance')) + '">' + ico('stamp') + '</span>' : '')
         + (v.ici && (x === 0 || v.sans >= 2) ? '<span class="i-frise__signe i-frise__signe--vivres" title="' + esc(T('Avitaillement')) + '">' + ico('shopping-basket') + '</span>' : '') + '</span></button></li>';
-    }).join('') + '</ol><button type="button" class="i-frise__reglages" data-reglages-ouvrir="style" aria-label="' + esc(T('Réglages du programme : style et vitesse')) + '">'
-      + ico('sliders-horizontal') + '<span>' + T('Réglages') + '</span></button></nav>';
+    }).join('') + '</ol></nav>';
   }
   /* Avant de partir, dans la feuille du premier jour : les formalités du voyage, le plan d'avitaillement, le vent de la saison. */
   function preparer(p) {
@@ -1506,17 +1722,21 @@
       + '</article></div></section>';
     return h;
   }
+  /* Les façons de faire ce voyage : des onglets au-dessus du coup d'œil, le programme conseillé puis une ou deux variantes,
+     chacune dite par les escales que le conseillé n'a pas (fondateur, 29/12/2026 : un bloc de moins, et plus de titre qui en
+     compte trois quand il y en a deux). */
   function variantes() {
     if (!principal.variantes || !principal.variantes.length) return '';
-    return '<section class="i-variantes"><h3 class="t-h3">' + T('Trois façons de faire ce voyage') + '</h3><ul>' + [principal].concat(principal.variantes).map(function (q, x) {
-      var etapes = q.escales.filter(function (c, i, t) { return t.indexOf(c) === i; }).map(function (c) { return esc(court(c)); });
-      return '<li><button type="button" class="i-variante' + (q === programme ? ' i-variante--choisie' : '') + '" data-variante="' + x + '" aria-pressed="' + (q === programme) + '">'
+    return '<div class="i-variantes" role="group" aria-label="' + esc(T('Variantes du programme')) + '">' + [principal].concat(principal.variantes).map(function (q, x) {
+      var propres = q.escales.filter(function (c, i, e) { return e.indexOf(c) === i && principal.escales.indexOf(c) < 0; }).map(function (c) { return esc(court(c)); });
+      return '<button type="button" class="i-variante' + (q === programme ? ' i-variante--choisie' : '') + '" data-variante="' + x + '" aria-pressed="' + (q === programme) + '">'
         + '<strong>' + (x ? T('Variante {n}', { n: x }) : T('Programme conseillé')) + '</strong><span>' + T('{distance} milles, {duree} de mer', { distance: nombre(q.total.nm, 0), duree: duree(q.total.heures) }) + '</span>'
-        + '<span class="i-variante__etapes">' + etapes.slice(0, 6).join(' · ') + (etapes.length > 6 ? '…' : '') + '</span></button></li>';
-    }).join('') + '</ul></section>';
+        + (propres.length ? '<span class="i-variante__etapes">' + T('par {lieux}', { lieux: propres.slice(0, 2).join(', ') + (propres.length > 2 ? '…' : '') }) + '</span>' : '') + '</button>';
+    }).join('') + '</div>';
   }
-  /* Style et vitesse se règlent dans un même panneau, ouvert d'en haut du programme (rappel, couverture, frise) : en bas de
-     quatorze journées, personne ne les trouvait (fondateur, 27/11/2026). `part` : la partie qui reçoit le focus. */
+  /* Style et vitesse se règlent dans un même panneau, ouvert d'en haut du programme : en bas de quatorze journées, personne
+     ne les trouvait (fondateur, 27/11/2026). Un seul accès, les pastilles de la couverture (fondateur, 29/12/2026 : une barre
+     au-dessus, des badges et un bouton de la frise le répétaient). `part` : la partie qui reçoit le focus. */
   function vitesseDe(p) { return T('{n} nœuds', { n: nombre(p.vitesses.voile || p.vitesses.moteur) }); }
   function boutonsReglages(p) {
     return '<button type="button" class="i-pastille-reglage" data-reglages-ouvrir="style">' + ico('sliders-horizontal') + '<span><span class="i-pastille-reglage__mot">' + T('Style :') + ' </span><strong>' + (STYLES[p.rythme] || T('Équilibré')) + '</strong></span></button>'
@@ -1557,26 +1777,34 @@
     if (champ) champ.focus();
   }
   function fermerReglages() { if (panneau && panneau.open) panneau.close(); }
-  /* La demande en une ligne, sous laquelle le programme prend la page. */
-  function rappel() {
-    var b = demande.bateau, morceaux = [court(demande.depart) + (demande.retour && demande.retour !== demande.depart ? ' → ' + court(demande.retour) : ''), pluriel(programme.nuits, T('nuit'), T('nuits'))];
+  /* Le bateau et qui le mène, en quelques mots. */
+  function bateauDit() {
+    var b = demande.bateau;
+    return { cata: T('catamaran'), mono: T('monocoque'), moteur_lent: T('trawler'), moteur_semi: T('vedette'), moteur_rapide: T('moteur rapide') }[b.type] + ' ' + nombre(b.longueur) + ' m'
+      + (demande.barre === 'pro' ? T(', avec skipper professionnel') : '');
+  }
+  /* La demande en une ligne, dans le bloc de connexion qui précède le programme. */
+  function enBref(nuits) {
+    var morceaux = [court(demande.depart) + (demande.retour && demande.retour !== demande.depart ? ' → ' + court(demande.retour) : ''), pluriel(nuits, T('nuit'), T('nuits'))];
     (demande.visiter || []).forEach(function (z) {
       var nom = D.zones[z] || (lieu(z) ? court(z) : z);
       if (morceaux.indexOf(nom) < 0) morceaux.push(nom);   // « Grenadines » de la Grenade et de Saint-Vincent : un seul nom
     });
-    morceaux.push({ cata: T('catamaran'), mono: T('monocoque'), moteur_lent: T('trawler'), moteur_semi: T('vedette'), moteur_rapide: T('moteur rapide') }[b.type] + ' ' + nombre(b.longueur) + ' m'
-      + (demande.skipper ? T(', avec skipper') : ''));
-    racine.querySelector('[data-rappel-texte]').textContent = morceaux.join(' · ');
-    racine.querySelector('[data-rappel-reglages]').innerHTML = boutonsReglages(programme);
-    racine.querySelector('[data-rappel]').hidden = false;
-    racine.classList.add('i-page--programme');
+    morceaux.push(bateauDit());
+    return morceaux.join(' · ');
+  }
+  /* La demande sur la couverture (fondateur, 29/12/2026 : une barre la redisait au-dessus du programme) : seulement ce que le
+     titre et les dates ne disent pas, le bateau et qui le mène, puis les trois gestes qui la changent. */
+  function demandeDite(p) {
+    return '<div class="i-couv__demande"><p>' + esc(capitale(bateauDit())) + '</p>' + boutonsReglages(p)
+      + '<button type="button" class="i-pastille-reglage" data-modifier>' + ico('pencil') + '<span>' + T('Modifier ma demande') + '</span></button></div>';
   }
   function modifier() {
     demanderAvis('modifie');
     racine.classList.remove('i-page--programme');
-    racine.querySelector('[data-rappel]').hidden = true;
     form.scrollIntoView({ block: 'start' });
-    form.depart.focus();
+    var cible = form.querySelector('[data-etape-ouvrir]:not([hidden])') || form.querySelector('[data-creer]');   // les étapes sont repliées : le premier crayon
+    if (cible) cible.focus();
   }
   function afficher() {
     if (carte && carte.portoleaFond !== fondDe(lieu(demande.depart))) { carte.remove(); carte = null; navire = null; reperes = []; }   // D116 : autre bassin, autre fond
@@ -1585,11 +1813,11 @@
     photos = {};
     arreter();
     if (garde && garde.parentNode) garde.parentNode.removeChild(garde);
-    resultat.innerHTML = manques(p) + reserves(p) + couverture(p) + variantes()
+    resultat.innerHTML = manques(p) + reserves(p) + couverture(p)
       + '<div class="i-papier" data-planche="papier">' + plancheVoyage(p, 900, 380) + '</div>'   // la carte du voyage, sur le papier seulement
       + frise(p)
       + '<div class="i-corps"><div class="i-colonne">'
-      + '<h3 class="i-rubrique">' + T('Le voyage en un coup d’œil') + '</h3>' + table(p)
+      + '<h3 class="i-rubrique">' + T('Le voyage en un coup d’œil') + '</h3>' + variantes() + table(p)
       + '<h3 class="i-rubrique">' + T('Le programme, jour par jour') + '</h3><ol class="i-jours">' + p.jours.map(journee).join('') + '</ol>'
       + '<div class="v-actions i-actions">' + actions() + '<button class="n-btn n-btn--discret" type="button" data-modifier>' + T('Modifier ma demande') + '</button></div>' + blocAvis() + '</div>'
       + '<aside class="i-cote" aria-label="' + esc(T('Carte du tracé')) + '"><div class="i-carte" id="i-carte"></div>'
@@ -1597,7 +1825,7 @@
       + '<button type="button" class="n-btn n-btn--secondaire i-lire" data-carte hidden>' + ico('map') + '<span>' + T('Carte interactive') + '</span></button>'
       + '<button type="button" class="n-btn n-btn--secondaire i-lire" data-lire>' + ico('play') + '<span>' + T('Dérouler le voyage') + '</span></button></aside></div>';
     resultat.hidden = false;
-    rappel();
+    racine.classList.add('i-page--programme');   // la une se retire : la couverture porte la demande
     var hote = document.getElementById('i-carte');
     if (garde) {   // la carte déjà chargée reprend sa place et reçoit le nouveau tracé
       hote.parentNode.replaceChild(garde, hote);
@@ -1983,11 +2211,19 @@
     }
     if (defile) { guide = Date.now() + 1200; document.getElementById('i-jour-' + x).scrollIntoView({ behavior: calme() ? 'auto' : 'smooth', block: 'start' }); }
   }
-  /* La carte et la frise suivent la lecture : la journée qui occupe le haut de l'écran devient le jour montré. */
+  /* La carte et la frise suivent la lecture : la journée qui occupe le haut de l'écran devient le jour montré. La frise ne se
+     montre, collée en haut de l'écran, que pendant la lecture des journées : au-dessus, « Le voyage en un coup d'œil » dit
+     déjà les jours (fondateur, 29/12/2026). */
+  var veilleFrise = null;
   function suivre() {
     if (veille) veille.disconnect();
+    if (veilleFrise) veilleFrise.disconnect();
     if (!window.IntersectionObserver) return;
-    var courant = -1;
+    var courant = -1, bande = resultat.querySelector('.i-frise');
+    veilleFrise = new IntersectionObserver(function (entrees) {
+      bande.classList.toggle('i-frise--vue', entrees[entrees.length - 1].isIntersecting);
+    }, { rootMargin: '-160px 0px -55% 0px' });
+    veilleFrise.observe(resultat.querySelector('.i-jours'));
     veille = new IntersectionObserver(function (entrees) {
       if (Date.now() < guide || lecture) return;
       entrees.forEach(function (en) {
@@ -2889,7 +3125,7 @@
     var avant = demande, plus = { imposes: {} };
     if (c.nuits && demande.debut) form.fin.value = plus.fin = new Date(Date.parse(demande.debut) + c.nuits * 86400000).toISOString().slice(0, 10);
     else if (c.nuits) form.nuits.value = plus.nuits = c.nuits;
-    if (c.nuit) { plus.nuit = 'utile'; form.nuit.checked = true; }
+    if (c.nuit && demande.barre !== 'pro') { plus.barre = 'large'; nuitEnMer = true; }   // une nuit en mer acceptée : pour cette croisière, pas pour le profil gardé
     demande = Object.assign({}, demande, plus);
     brouillon();
     calculer(avant);
@@ -2979,10 +3215,18 @@
   effacable(form.depart, T('Effacer le port de départ'));
   effacable(form.retour, T('Effacer le port de retour'));
   suggestions(racine.querySelector('#i-visiter'), function () { return candidats.destinations; }, false, ajouterVisite);
-  form.addEventListener('submit', function (e) { e.preventDefault(); quandPret(soumettre); });
+  // « Entrée » dans un champ : l'étape ouverte continue tant qu'une autre attend ; « Créer mon itinéraire » lance le calcul.
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (racine.querySelector('[data-creer]').hidden) { demarrer().then(continuer, horsLigne); return; }
+    quandPret(function () { ETAPES.forEach(function (n) { faites[n] = 1; }); garderProfil(); soumettre(); });
+  });
   form.addEventListener('change', function (e) {
     saisis[e.target.name] = 1;
-    if (e.target.name === 'type') reglages = {};   // les vitesses réglées valent pour un type de bateau
+    bateauSaisi(e.target);
+    if (e.target.name === 'coque' || e.target.name === 'allure') reglages = {};   // les vitesses réglées valent pour un type de bateau
+    if (e.target.name === 'coque' || e.target.name === 'allure' || e.target.name === 'taille') bateauChoisi();
+    if (e.target.name === 'barre') nuitEnMer = false;
     if (e.target.name === 'quand') basculerQuand();
     else if (e.target.name === 'debut') caleRetour();
     else if (e.target.name === 'loue' || e.target.name === 'depart' || e.target.name === 'retour' || e.target === form) heureParDefaut();   // form : port choisi dans la liste
@@ -3001,6 +3245,7 @@
     if (form.heureDepart.value + form.heureRetour.value !== avant) soumettre();
     else if (vitrine(demande.depart) || vitrine(demande.retour || demande.depart)) afficher();
   });
+  document.addEventListener('portolea:flotte', function (e) { flotteArrive(e.detail); });
   racine.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.id === 'i-visiter') { e.preventDefault(); demarrer().then(ajouterVisite, horsLigne); } });
   racine.addEventListener('click', function (e) {
     var c = function (s) { return e.target.closest(s); }, b;
@@ -3021,6 +3266,8 @@
     else if ((b = c('[data-carte]'))) { b.disabled = true; b.lastChild.textContent = T('Chargement de la carte…'); tracer(); }
     else if ((b = c('[data-reglages-ouvrir]'))) ouvrirReglages(b.getAttribute('data-reglages-ouvrir'));
     else if (c('[data-reglages-fermer]')) fermerReglages();
+    else if (c('[data-etape-suite]')) demarrer().then(continuer, horsLigne);
+    else if ((b = c('[data-etape-tete]'))) rouvrir(b.parentNode.getAttribute('data-etape'));
     else if ((b = c('[data-style]'))) {
       fermerReglages();
       var avant = demande;
@@ -3033,15 +3280,21 @@
     else if ((b = c('[data-autres]'))) autres(b);
     else if ((b = c('[data-choisir]'))) choisir(b.getAttribute('data-choisir'), +b.getAttribute('data-nuit'));
     else if ((b = c('[data-variante]'))) {
-      programme = [principal].concat(principal.variantes)[+b.getAttribute('data-variante')];
+      var rang = b.getAttribute('data-variante'), haut = b.getBoundingClientRect().top;
+      programme = [principal].concat(principal.variantes)[+rang];
       afficher();
       annoncer(T('{choix} : {distance}, {duree} de mer.', { choix: programme === principal ? T('Programme conseillé') : T('Variante'), distance: milles(programme.total.nm, 0), duree: duree(programme.total.heures) }));
-      racine.querySelector('[data-rappel]').scrollIntoView({ block: 'start' });
-      rendreFocus();
+      b = resultat.querySelector('[data-variante="' + rang + '"]');   // l'onglet reste sous le doigt : la couverture a pu changer de hauteur
+      window.scrollBy(0, b.getBoundingClientRect().top - haut);
+      b.focus({ preventScroll: true });
     }
     else if (c('[data-recalculer]')) { recalculer(false); fermerReglages(); }
     else if (c('[data-reglages-defaut]')) { recalculer(true); fermerReglages(); }
     else if (c('[data-modifier]')) modifier();
+    else if (c('[data-acces-retour]')) {   // du bloc de connexion au formulaire : les réponses sont là, repliées
+      memo(CLE_LANCER, null); etat('');
+      (form.querySelector('[data-etape-ouvrir]:not([hidden])') || form.querySelector('[data-creer]')).focus();
+    }
     else if (c('[data-gpx]')) gpx();
     else if (c('[data-enregistrer]') && window.portolea.envoyerItineraire) {  // D048 : itineraire-envoi.js
       window.portolea.envoyerItineraire({ demande: demande, programme: programme, titre: titreVoyage(programme), lieu: lieu, court: court, ile: ile, pays: pays,
@@ -3063,14 +3316,17 @@
     if (pret) return pret;
     pret = charger().then(function () {
       depuisAdresse();
-      dessinerVisites(); basculerQuand(); heureParDefaut();
-      if (memo(CLE_LANCER) && (session() || !cfg.url)) { memo(CLE_LANCER, null); soumettre(); return null; }
+      dessinerVisites(); basculerQuand(); heureParDefaut(); dessinerEtapes();
+      if (memo(CLE_LANCER)) { memo(CLE_LANCER, null); soumettre(); return null; }   // sans session : le bloc de connexion revient
       if (!cfg.url || !session() || repris) return null;
-      return membre().then(function (profil) {
+      return membre().then(function (profil) {   // « Mes bateaux » (D120) préremplit l'étape du bateau, tant que l'appareil n'en garde pas un et sans reprendre un champ touché
         var b = profil.bateau || {};
-        if (b.longueur_m && !saisis.longueur) form.longueur.value = b.longueur_m;
-        if (b.tirant_eau_m && !saisis.tirant) form.tirant.value = b.tirant_eau_m;
-        if (b.type && !saisis.type) form.type.value = /cata/i.test(b.type) ? 'cata' : /moteur/i.test(b.type) ? 'moteur_semi' : 'mono';
+        if (lireProfil() || bateauFlotte() || (!b.longueur_m && !b.type)) return;
+        if (b.type && !saisis.coque) form.type.value = /cata/i.test(b.type) ? 'cata' : /moteur/i.test(b.type) ? 'moteur_semi' : 'mono';
+        if (b.longueur_m && !saisis.taille) form.taille.value = tailleDe(b.longueur_m);
+        bateauMontre();
+        if (!saisis.tirant) form.tirant.value = b.tirant_eau_m || tirantEstime();
+        dessinerEtapes();
       }, function () { /* profil illisible : le formulaire garde ses valeurs */ });
     });
     pret.catch(function () { pret = null; });   // hors ligne : le message vient à l'envoi, le geste suivant réessaie
@@ -3081,12 +3337,19 @@
   // des données n'est pas écrasée. « Pas encore de dates » part du mois en cours ; le brouillon et ?mois= passent après.
   form.mois.value = new Date().getMonth() + 1;
   lireRetour();
+  var auRetour = !!memo(CLE_LANCER);   // retour du fournisseur, une demande attend : le calcul s'annonce à la place du
+  if (auRetour) etat('attente');       // formulaire, sans attendre les données (sans session, le bloc de connexion revient)
+  var profilMemo = lireProfil();
+  if (profilMemo) { appliquerProfil(profilMemo); faites.bateau = faites.barre = faites.style = 1; }   // déjà venu : il reste le voyage à dire
   var repris = restaurer();
+  bateauMontre();
   if (!form.debut.value && !form.fin.value) datesParDefaut();
   else if (form.debut.value && form.debut.value < aujourdhui()) { debutAvant = form.debut.value; form.debut.value = isoLocal(prochainSamedi()); }   // brouillon périmé : on repart du prochain samedi, caleRetour garde la durée
   caleRetour(); basculerQuand(); heureParDefaut();
+  ouvrirEtape(prochaine());   // la première étape qui attend ; brouillon complet : toutes repliées, « Créer mon itinéraire »
+  if (refus && !auRetour) { erreur(refus); refus = ''; }   // refus sans demande en attente (autre onglet) : dit dans le formulaire
   var enCours = !!(memo(CLE_LANCER) || memo(CLE_BROUILLON));
-  if (enCours || /[?&](depart|arrivee|mois)=/.test(location.search)) demarrer();
+  if (enCours || /[?&](depart|arrivee|mois)=/.test(location.search)) demarrer().catch(function () { if (auRetour) { etat(''); horsLigne(); } });
   else {
     ['focusin', 'pointerdown', 'keydown'].forEach(function (ev) { racine.addEventListener(ev, demarrer, { passive: true }); });
     var apres = function () { setTimeout(demarrer, 2500); };   // les listes prêtes à la première frappe ; jamais en économie de données
@@ -3094,9 +3357,9 @@
       if (document.readyState === 'complete') apres(); else window.addEventListener('load', apres);
     }
   }
-  if (cfg.url && !session()) porte();
-  else if (cfg.url) membre().catch(function (e) {   // session sans profil : l'inscription se termine ici ; session morte : la porte
+  // Sans session, le formulaire reste ouvert : le compte se demande à l'envoi (demanderCompte).
+  if (cfg.url && session()) membre().catch(function (e) {   // session sans profil : l'inscription se termine ici ; session morte : un visiteur
     if (e.message === 'profil') bienvenue();
-    else if (e.message === 'anonyme' || e.statut === 401) { oublier(); porte(); }
+    else if (e.message === 'anonyme' || e.statut === 401) oublier();
   });
 })();

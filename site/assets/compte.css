@@ -72,7 +72,6 @@
 .k-itin__liens code { overflow-wrap: anywhere; }
 .k-corriger { flex-basis: 100%; }
 .k-corriger summary { cursor: pointer; color: var(--large); }
-.k-flotte-choix { margin-bottom: var(--espace-3); }
 .k-dialogue { width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: var(--espace-5); border: 1px solid var(--trait); border-radius: var(--rayon-l); background: var(--surface); color: var(--encre); box-shadow: var(--ombre-1); }
 .k-dialogue::backdrop { background: rgb(0 0 0 / .45); }
 @media (min-width: 900px) {
