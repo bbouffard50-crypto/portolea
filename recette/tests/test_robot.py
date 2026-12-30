@@ -70,6 +70,16 @@ class TestSite(FauxSite):
         self.page("fr/ile/index.html", "fr", "", '<a href="../absent/">x</a><img srcset="/a.webp 1x, /assets/carte/a.pmtiles 2x">')
         self.assertEqual(sorted(self.titres()), ["Lien interne mort : /a.webp", "Lien interne mort : /fr/absent/"])
 
+    def test_srcset_lu_comme_le_navigateur(self):
+        # Une image inscrite dans la page (data:…;base64,…) porte une virgule qui ne sépare rien : la page itinéraire (D147)
+        # en pose une et le robot y voyait un lien mort. La virgule qui sépare deux images suit l'adresse ou son descripteur.
+        vide = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+        self.page("fr/ile/index.html", "fr", "", f'<picture><source media="(min-width: 1000px)" srcset="{vide}">'
+                  '<img src="/assets/carte/a.pmtiles" srcset="/b.webp 480w,/assets/carte/a.pmtiles 960w,\n /c.webp"></picture>')
+        self.assertEqual(sorted(self.titres()), ["Lien interne mort : /b.webp", "Lien interne mort : /c.webp"])
+        self.assertEqual(robot.adresses_srcset(f"{vide} 1x, /d.webp 2x"), [vide, "/d.webp"])
+        self.assertEqual(robot.adresses_srcset(" /e.webp, /f.webp 2x ,"), ["/e.webp", "/f.webp"])
+
     def test_hreflang_mort(self):
         self.page("en/index.html", "en", '<link rel="alternate" hreflang="de" href="https://portolea.example/de/">', "")
         self.assertEqual(self.titres(), ["Lien interne mort : /de/"])
