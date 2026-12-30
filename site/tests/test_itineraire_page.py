@@ -607,6 +607,7 @@ class Page(unittest.TestCase):
         code = ("var D = {lieux: [{k: 'marin', z: 'MQ/region:Sud'}, {k: 'bequia', z: 'VC/archipel:Grenadines/ile:Bequia'},\n"
                 "  {k: 'trinite', z: 'FR/region:Bretagne', bs: 'atlantique'}, {k: 'brest', z: 'FR/region:Bretagne', bs: 'atlantique'}]};\n"
                 "var escales = {}, noms = {'VC/archipel:Grenadines': 'les Grenadines', 'FR/region:Bretagne': 'la Bretagne', bequia: 'Bequia', marin: 'Le Marin'};\n"
+                "function nomVu(v) { return noms[v] || v; }\n"   # la page passe par nomVu (noms dans la langue) ; ici, sans D.zones
                 "var form = {depart: {value: ''}, retour: {value: ''}}, visites = [], dits = [], dessins = 0, heures = 0;\n"
                 "function lieu(k) { return D.lieux.filter(function (l) { return l.k === k; })[0]; }\n"
                 "function trouver(v) { return lieu(v) ? v : null; }\n"
@@ -919,6 +920,35 @@ class Finitions(unittest.TestCase):
         self.assertIn("else if (dernier) h += lienFiche(cle);", SCRIPT)
         self.assertIn("+ lienFiche(cle) + '</section>'", fonction(SCRIPT, "blocMouillage"))
         self.assertIn("T('La fiche complète {lieu}'", fonction(SCRIPT, "lienFiche"))
+
+    def test_destinations_dans_la_langue_de_la_page(self):
+        # « Grenadines (Saint-Vincent-et-les-Grenadines) » dans le résumé de la page polonaise (dev, 30/12) : le libellé français du
+        # moteur reste la clé de la recherche ; résumé, pastilles, suggestions et portée prennent les noms et la précision de la langue.
+        import i18n
+        r = self.node("\n".join([
+            "let LANGUE = 'en';",
+            "const T = (s) => LANGUE === 'fr' ? s : ({pays: 'country', 'île': 'island', archipel: 'archipelago', zone: 'area'})[s] || s;",
+            "const D = {zones: {VC: 'Saint-Vincent-et-les-Grenadines', 'VC/archipel:Grenadines': 'Grenadines', GD: 'Grenade', 'GD/ile:Grenade': 'Grenade',",
+            "  BS: 'Bahamas', 'BS/archipel:Eleuthera': 'Eleuthera', 'BS/ile:Eleuthera': 'Eleuthera', 'GR/zone:Crete': 'Crète'},",
+            "  np: {VC: {en: 'Saint Vincent and the Grenadines'}, GD: {en: 'Grenada'}, 'GD/ile:Grenade': {en: 'Grenada'}, 'GR/zone:Crete': {en: 'Crete'}}};",
+            "const noms = {'VC/archipel:Grenadines': 'Grenadines (Saint-Vincent-et-les-Grenadines)', GD: 'Grenade (pays)', 'GD/ile:Grenade': 'Grenade (île)',",
+            "  'BS/archipel:Eleuthera': 'Eleuthera (archipel)', 'GR/zone:Crete': 'Crète (zone)', 'MQ:Le Marin': 'Le Marin, port de plaisance — Martinique'};"]
+            + [fonction(SCRIPT, n) for n in ("nomLocal", "nomZone", "nomVu")] + [
+            "const z = ['VC/archipel:Grenadines', 'GD', 'GD/ile:Grenade', 'BS/archipel:Eleuthera', 'GR/zone:Crete', 'MQ:Le Marin', 'XX'];",
+            "const en = z.map((c) => nomVu(c)); LANGUE = 'fr'; console.log(JSON.stringify([en, z.map((c) => nomVu(c))]));"]))
+        self.assertEqual(r, [["Grenadines (Saint Vincent and the Grenadines)", "Grenada (country)", "Grenada (island)", "Eleuthera (archipelago)",
+                              "Crete (area)", "Le Marin, port de plaisance — Martinique", "XX"],
+                             ["Grenadines (Saint-Vincent-et-les-Grenadines)", "Grenade (pays)", "Grenade (île)", "Eleuthera (archipel)",
+                              "Crète (zone)", "Le Marin, port de plaisance — Martinique", "XX"]])
+        for appel in ("esc(nomVu(v))", "{ nom: nomVu(v) }", "enumere(retirees.map(function (v) { return nomVu(v); }))",
+                      "enumere(visites.map(function (v) { return nomVu(v); }))", "n: nomZone(z), z: z.length === 2 ? '' : nomZone(z.slice(0, 2))",
+                      "a: nomLocal(z) ? autres.concat(D.zones[z]) : autres"):
+            self.assertIn(appel, SCRIPT)
+        self.assertEqual(SCRIPT.count("esc(noms[z.zone] ? nomVu(z.zone) : z.nom)"), 2)
+        self.assertNotIn("noms[v] || v", SCRIPT)
+        for lg, (archipel, zone) in {"en": ("archipelago", "area"), "pl": ("archipelag", "obszar")}.items():
+            table = i18n.lire(lg)
+            self.assertEqual((table[i18n.empreinte("archipel")], table[i18n.empreinte("zone")]), (archipel, zone))
 
     def test_tuiles_des_coques_sur_petit_telephone(self):
         # « Monocoqu / e » de 320 à 375 px : sur un petit téléphone, la tuile garde son mot entier. Le plus long, « Monokadłub »,

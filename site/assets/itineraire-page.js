@@ -194,6 +194,15 @@
   }
   function pays(code) { return nomLocal(code) || D.zones[code] || code; }
   function nomZone(code) { return nomLocal(code) || D.zones[code] || ''; }   // « Côte sud » : « South coast »
+  /* Une destination dans la langue de la page, avec sa précision : « Grenadines (Saint Vincent and the Grenadines) », « Grenada (island) ».
+     Le libellé français du moteur (I.libelles) reste la clé de la recherche ; une escale garde le sien, déjà dans la langue (ileOuPays). */
+  function nomVu(z) {
+    var fr = noms[z] || z, nom = D && D.zones[z], p = nom && fr.indexOf(nom + ' (') === 0 ? fr.slice(nom.length + 2, -1) : '';
+    if (!nom) return fr;
+    if (p && p === D.zones[z.slice(0, 2)]) p = nomZone(z.slice(0, 2));
+    else if (p) p = { pays: T('pays'), 'île': T('île'), archipel: T('archipel'), zone: T('zone') }[p] || p;
+    return nomZone(z) + (p ? ' (' + p + ')' : '');
+  }
   /* Seuil ou écluse (D118) : la fenêtre d'accès autour de la pleine mer, calculée par le moteur, ou la consigne sans heures. */
   /* Courant général de l'étape (D123) : direction où il porte, correction de cap et dérive sans correction ; indicatif. */
   function rose(d) {
@@ -421,7 +430,8 @@
         var z = lib.table[texte];
         destinations[texte] = z;
         var autres = autresNoms(z);
-        candidats.destinations.push({ t: texte, n: D.zones[z], z: z.length === 2 ? '' : D.zones[z.slice(0, 2)] || '', g: z.length === 2 ? 'pays' : 'zone', k: z, a: autres });
+        candidats.destinations.push({ t: texte, n: nomZone(z), z: z.length === 2 ? '' : nomZone(z.slice(0, 2)), g: z.length === 2 ? 'pays' : 'zone', k: z,
+          a: nomLocal(z) ? autres.concat(D.zones[z]) : autres });   // le nom français se trouve encore, juste après celui de la langue
         autres.forEach(function (n) { if (!lib.table[n]) alias[n] = z; });
       });
       Object.keys(alias).forEach(function (n) { if (!destinations[n]) destinations[n] = alias[n]; });
@@ -527,7 +537,7 @@
     var vaut = (D && D.vaut) || {};   // « Saint-Vincent-et-les-Grenadines » choisi : la pastille dit les Grenadines (D090)
     visites = visites.map(function (v) { return vaut[v] || v; }).filter(function (v, x, t) { return t.indexOf(v) === x; });
     racine.querySelector('[data-visites]').innerHTML = visites.map(function (v, x) {
-      return '<li class="i-visite">' + esc(noms[v] || v) + '<button type="button" class="i-visite__retirer" data-retirer-visite="' + x + '" aria-label="' + esc(T('Retirer {nom}', { nom: noms[v] || v })) + '">×</button></li>';
+      return '<li class="i-visite">' + esc(nomVu(v)) + '<button type="button" class="i-visite__retirer" data-retirer-visite="' + x + '" aria-label="' + esc(T('Retirer {nom}', { nom: nomVu(v) })) + '">×</button></li>';
     }).join('');
     if (moteur) portee();
   }
@@ -551,7 +561,7 @@
     if (!retirees.length) return;
     visites = visites.filter(function (v) { return retirees.indexOf(v) < 0; });
     dessinerVisites();
-    dire(T('Hors de portée : {liste}.', { liste: enumere(retirees.map(function (v) { return noms[v] || v; })) }));
+    dire(T('Hors de portée : {liste}.', { liste: enumere(retirees.map(function (v) { return nomVu(v); })) }));
   }
   function basculerQuand() {
     var choix = form.quand.value;
@@ -586,9 +596,9 @@
       boite.innerHTML = (proches.length ? '<span class="i-portee__titre">' + T('À portée en {duree} :', { duree: pluriel(nuits, T('nuit'), T('nuits')) }) + '</span> ' + proches.map(function (z) {
         var juste = z.nuits > nuits - 2;
         return '<button type="button" class="i-portee__ile" data-souhait="' + esc(z.zone) + '"'
-          + (juste ? ' title="' + esc(T('Selon les horaires des bureaux et la durée du jour, le programme peut ne pas y arriver.')) + '"' : '') + '>' + esc(noms[z.zone] || z.nom)
+          + (juste ? ' title="' + esc(T('Selon les horaires des bureaux et la durée du jour, le programme peut ne pas y arriver.')) + '"' : '') + '>' + esc(noms[z.zone] ? nomVu(z.zone) : z.nom)
           + ' <small>' + (juste ? T('de justesse, {duree} au moins', { duree: pluriel(z.nuits, T('nuit'), T('nuits')) }) : T('dès {duree}', { duree: pluriel(z.nuits, T('nuit'), T('nuits')) })) + '</small></button>';
-      }).join('') : '') + (loin.length ? ' <span class="i-portee__loin">' + T('Plus loin : {liste}.', { liste: loin.map(function (z) { return T('{nom}, {duree} au moins', { nom: esc(noms[z.zone] || z.nom), duree: pluriel(z.nuits, T('nuit'), T('nuits')) }); }).join(' ; ') }) + '</span>' : '');
+      }).join('') : '') + (loin.length ? ' <span class="i-portee__loin">' + T('Plus loin : {liste}.', { liste: loin.map(function (z) { return T('{nom}, {duree} au moins', { nom: esc(noms[z.zone] ? nomVu(z.zone) : z.nom), duree: pluriel(z.nuits, T('nuit'), T('nuits')) }); }).join(' ; ') }) + '</span>' : '');
     }, 350);
   }
   /* Embarquement à 17 h, comme en location (le formulaire ne demande plus si le bateau est loué : fondateur, 27/11/2026). Tant que l'équipage n'a pas choisi son heure.
@@ -907,7 +917,7 @@
       return T('Du {debut} au {fin}', { debut: jourCourt(form.debut.value), fin: jourCourt(form.fin.value, true) })
         + ' · ' + pluriel(Math.round((Date.parse(form.fin.value) - Date.parse(form.debut.value)) / 86400000), T('nuit'), T('nuits'));
     }
-    if (nom === 'ou') return !visites.length ? T('Portolea compose le tour') : D ? enumere(visites.map(function (v) { return noms[v] || v; })) : pluriel(visites.length, T('destination'), T('destinations'));
+    if (nom === 'ou') return !visites.length ? T('Portolea compose le tour') : D ? enumere(visites.map(function (v) { return nomVu(v); })) : pluriel(visites.length, T('destination'), T('destinations'));
     if (nom === 'bateau') {   // le bateau de la flotte par son nom ; la longueur que sa fiche n'a pas se lit ici aussi
       var b = bateauFlotte();
       return [b ? libelleChoisi('flotte') : libelleChoisi('coque'), b && b.longueur_m ? '' : libelleChoisi('taille'), T('tirant d’eau {m} m', { m: metres(+form.tirant.value || 0) })].filter(Boolean).join(' · ');
