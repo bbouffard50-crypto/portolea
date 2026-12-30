@@ -16,6 +16,7 @@ sys.path.insert(0, str(ICI.parent))
 sys.path.insert(0, str(ICI.parent.parent / "etl"))
 import i18n  # noqa: E402
 import traduire  # noqa: E402
+import traduire_comptes  # noqa: E402
 
 PAGE = """<!doctype html>
 <html lang="fr">
@@ -380,6 +381,36 @@ class Verification(unittest.TestCase):
         manquants = {"a": {"n": 1}, "b": {"n": 9}, "c": {"n": 3}}
         self.assertEqual(traduire.lots(manquants, 2), [["b", "c"], ["a"]])
         self.assertEqual(traduire.lots({"un deux trois": {"n": 1}, "quatre": {"n": 1}}, 9, mots_max=3), [["quatre"], ["un deux trois"]])
+
+
+class Comptes(unittest.TestCase):
+    def test_chaque_forme_de_la_phrase_de_compte_est_traduite(self):
+        """30/12 : mouillages, champs de bouées et ports comptés à part. Toute forme que page_zone.compte écrit (genre absent,
+        singulier, pluriel ; une ou plusieurs fiches ; date de chaque bassin ; hub des mouillages) a sa traduction dans chaque
+        langue, nombres recopiés : sinon le chapô reste en français et la page de zone peut être omise. Une forme manque
+        (nouveau mois de données, phrase retouchée) : python3 etl/traduire_comptes.py --ecrire."""
+        import itertools
+        import bassin
+        import donnees
+        import page_zone
+        self.assertEqual({lg: len(traduire_comptes.manquantes(lg)) for lg in i18n.AUTRES}, {lg: 0 for lg in i18n.AUTRES})
+        genres = {"mouillage": {"type": "mouillage", "sous_type": None}, "bouees": {"type": "mouillage", "sous_type": "Champ de bouées"},
+                  "port_marina": {"type": "port_marina", "sous_type": "Marina"}}
+        classes = "4 mouillages classés par Portolea score, du mieux noté au moins bien, toutes îles confondues. "
+        dates = {b.get("date_donnees") or donnees.DATE_DONNEES for b in bassin.tous()}
+        for lg in i18n.AUTRES:
+            tr = i18n.Traducteur(lg)
+            for ns in itertools.product((0, 1, 3), repeat=3):
+                lieux = [{**genres[g], "ext_key": f"{g}{i}"} for g, n in zip(genres, ns) for i in range(n)]
+                d = {"chemins_lieux": {x["ext_key"]: f"/fr/{x['ext_key']}/" for x in lieux}}
+                for date, publiees in itertools.product(dates, (set(), {"/fr/port_marina0/", "/fr/bouees0/"}, set(d["chemins_lieux"].values()))):
+                    phrase = page_zone.compte(lieux, publiees, {**d, "bassin": {"date_donnees": date}})
+                    for source in (phrase, classes + phrase) if lieux else ():
+                        if "port" in source and source.startswith(classes):
+                            continue  # le hub des mouillages n'a pas de port
+                        t = tr.chercher(source)
+                        self.assertIsNotNone(t, (lg, source))
+                        self.assertEqual(sorted(i18n.NOMBRE.findall(t)), sorted(i18n.NOMBRE.findall(source)), (lg, source, t))
 
 
 class AnciennesAdresses(unittest.TestCase):
