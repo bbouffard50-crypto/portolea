@@ -55,6 +55,11 @@ class Descriptions(unittest.TestCase):
         self.assertEqual(page_zone.description_zone("Bahamas", lieux),
                          "Bahamas : 3 mouillages et 1 port, avec abri, services et formalités, fiche par fiche.")
         self.assertEqual(page_zone.description_zone("Redonda", []), "Redonda : aucun mouillage ni port répertorié pour l’instant.")
+        champs = [{"type": "mouillage", "sous_type": "Champ de bouées"}] * 2  # 30/12 : comptés à part des mouillages
+        self.assertEqual(page_zone.description_zone("Bahamas", lieux + champs),
+                         "Bahamas : 3 mouillages, 2 champs de bouées et 1 port, avec abri, services et formalités, fiche par fiche.")
+        self.assertEqual(page_zone.description_zone("Anegada", champs[:1]),
+                         "Anegada : 1 champ de bouées, avec abri, services et formalités, fiche par fiche.")
 
     def test_titre_traduit_trop_long(self):
         import i18n

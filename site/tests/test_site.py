@@ -196,6 +196,10 @@ class Accueil(unittest.TestCase):
         monde = [donnees.totaux(donnees.vue(D, b)) for b in donnees.bassins_publies(D)]  # tous les bassins, sans les pays (16/12)
         for texte in (f"<li>{sum(m['mouillages'] for m in monde)} mouillages</li>", f"<li>{sum(m['ports'] for m in monde)} ports et marinas</li>"):
             self.assertIn(texte, hero)
+        # 30/12 : les champs de bouées (ancre interdite) ont leur chiffre et ne comptent plus dans « mouillages »
+        champs = sum(m["bouees"] for m in monde)
+        self.assertEqual(sum(m["mouillages"] for m in monde) + champs, sum(x["type"] == "mouillage" for x in D["lieux"]))
+        self.assertEqual(f"<li>{donnees.nombre(champs, donnees.BOUEES)}</li>" in hero, champs > 0)
         self.assertNotIn("pays et territoires", hero)
         destinations = re.search(r'<section class="h-section" id="destinations".*?</section>', PAGE, re.S).group(0)
         self.assertNotIn("pays et territoires", destinations)  # retour du fondateur 17/12 : plus de nombre de pays ni d'îles
@@ -254,7 +258,7 @@ class Accueil(unittest.TestCase):
             self.assertIn(f'<a class="h-carte__lien" href="{D["chemins"][cle]}">', carte)
             self.assertIn('<img src="/assets/photos/', carte)
             self.assertLess(carte.index("</div></a>"), carte.index('class="l-photo__credit"'))  # le crédit, avec ses propres liens, hors du lien de la carte
-            self.assertRegex(carte, r'<div class="h-carte__faits">(?:<span>\d+ (?:mouillages?|ports?)</span>){1,2}</div>')  # un nombre nul ne s'affiche pas
+            self.assertRegex(carte, r'<div class="h-carte__faits">(?:<span>\d+ (?:mouillages?|champs? de bouées|ports?)</span>){1,3}</div>')  # un nombre nul ne s'affiche pas
         index = re.search(r'<details class="h-index">(.*?)</details>', section, re.S).group(1)
         liens = set(re.findall(r'href="([^"]+)"', index))
         for v in vues:
@@ -879,6 +883,26 @@ class ClassementFiche(unittest.TestCase):
         self.assertIn("Top mouillage · Martinique", bassin)
         self.assertIn("toutes îles confondues", bassin)
         self.assertIn("Tous les mouillages, pays par pays", bassin)
+
+    def test_champs_de_bouees_comptes_a_part(self):
+        """30/12 : un champ de bouées (ancre interdite) garde le type mouillage mais ne compte plus dans « mouillages » : l'annuaire
+        du bassin et son hub des mouillages annoncent mouillages, champs de bouées et ports à part, dans chaque langue."""
+        from collections import Counter
+        escales = [x for x in V["lieux"] if x["type"] in page_zone.ESCALES]
+        n = Counter(donnees.genre_compte(x) for x in escales)
+        self.assertEqual(n["mouillage"] + n[donnees.BOUEES], sum(x["type"] == "mouillage" for x in escales))
+        annuaire = FICHIERS["fr/antilles/index.html"]
+        self.assertIn(f"{donnees.decompte(n)} répertoriés, dont ", annuaire)
+        au_mouillage = Counter(donnees.genre_compte(x) for x in escales
+                               if x["type"] == "mouillage" and D["par_cle"][x["zone_key"]]["pays"] not in donnees.HORS_ACCUEIL)
+        self.assertIn(f"{donnees.decompte(au_mouillage)} répertoriés, dont ", FICHIERS["fr/antilles/mouillages/index.html"])
+        chapo = html.unescape(re.search(r">(\d[^<]* répertoriés, dont [^<]*)<", annuaire).group(1))
+        for lg in i18n.AUTRES:
+            traduit = i18n.Traducteur(lg).chercher(chapo)
+            self.assertIsNotNone(traduit, (lg, chapo))
+            self.assertEqual(sorted(i18n.NOMBRE.findall(traduit)), sorted(i18n.NOMBRE.findall(chapo)), (lg, traduit))
+        if "en/caribbean/index.html" in FICHIERS:  # la page anglaise, que lit outils/visuels-zones/generer.mjs
+            self.assertIn(html.escape(i18n.Traducteur("en").chercher(chapo), quote=False), FICHIERS["en/caribbean/index.html"])
 
     def test_zone_groupement_cartes_d_iles(self):
         """D053 : un pays, un archipel ou une région dont les sous-zones ont des escales montre une carte par sous-zone

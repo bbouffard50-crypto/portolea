@@ -23,6 +23,7 @@ from page_accueil import bloc_regions
 from page_lieu import ancetres, bloc_fil
 
 ESCALES = ("mouillage", "port_marina")
+REPERE_COMPTE = {**reperes.PAR_DEFAUT, donnees.BOUEES: "bouee"}  # le picto de chaque genre compté (donnees.COMPTES)
 LIBELLE = {"mouillage": "Mouillage", "port_marina": "Port"}
 imp = donnees.imp
 ICI = Path(__file__).resolve().parent
@@ -121,7 +122,8 @@ def codes_langues(f, c):
 def zones_carte(d):
     """{clé de zone: champs de la mini-fiche affichée au survol d'une zone sur la carte de l'accueil (accueil.js)} :
     ce : centre (lat, lon) de ses escales ; nv : niveau d'affichage (pays tant que d'autres zones du pays ont leur page,
-    sinon seul) ; p : pays ; cp : pavillon de courtoisie s'il diffère ; m, po : mouillages et ports ; mo : monnaie ; lg : langues."""
+    sinon seul) ; p : pays ; cp : pavillon de courtoisie s'il diffère ; m, po : mouillages (champs de bouées compris) et ports, poids
+    de la zone dans la recherche ; mo : monnaie ; lg : langues."""
     faits, dr = lire(FAITS), lire(DRAPEAUX)
     positions = defaultdict(list)
     for lieu in d["lieux"]:
@@ -144,7 +146,7 @@ def zones_carte(d):
         nv = z["niveau"] if z["niveau"] != "pays" or len(chemins_pays[z["pays"]]) > 1 else "seul"
         code = dr.get(z["pays"], {}).get("courtoisie")
         x = {"ce": [round(lat, 4), round(lon, 4)], "nv": nv, "p": z["pays"],
-             "m": d["par_type"][(cle, "mouillage")], "po": d["par_type"][(cle, "port_marina")],
+             "m": d["par_type"][(cle, "mouillage")] + d["par_type"][(cle, donnees.BOUEES)], "po": d["par_type"][(cle, "port_marina")],
              "mo": re.split(r"[;,]", monnaie(f, c))[0].strip(), "lg": codes_langues(f, c)}
         if not (ICI / "assets/drapeaux" / f"{z['pays']}.png").exists():
             x["p"] = code  # Pays-Bas caribéens : pas de drapeau propre, celui de l'État souverain
@@ -359,13 +361,13 @@ def bloc_iles(d, enfants, lieux, enfant, c, publiees):
             reste = f" et {len(ports) - 1} autre{'s' if len(ports) > 2 else ''}" if len(ports) > 1 else ""
             lignes += f'<p class="h-ile__top">{reperes.libelle(p) or "Port"}&nbsp;: {nom_}{reste}</p>'
         types = ""
-        for t in ESCALES:
-            n = sum(x["type"] == t for x in membres)
+        for t in donnees.COMPTES:
+            n = sum(donnees.genre_compte(x) == t for x in membres)
             if not n:
                 continue
             texte = donnees.nombre(n, t)
             texte = f'<a href="{d["chemins"][k]}#escales" aria-label="{e(z["nom"])} : {texte}">{texte}</a>'
-            types += f'<li>{reperes.svg(reperes.PAR_DEFAUT[t], 22, classe="n-repere__svg n-repere--liste")}{texte}</li>'
+            types += f'<li>{reperes.svg(REPERE_COMPTE[t], 22, classe="n-repere__svg n-repere--liste")}{texte}</li>'
         o.append(f'<li class="h-ile"><h3 class="h-ile__nom"><a href="{d["chemins"][k]}">{e(z["nom"])}</a></h3>'
                  f'<p class="h-ile__zone">{donnees.NIVEAU[z["niveau"]]}</p>{lignes}<ul class="h-ile__types">{types}</ul></li>')
     return f'<ul class="h-iles">{"".join(o)}</ul>' if o else ""
@@ -486,16 +488,17 @@ def page(etapes, etiquette, titre, chapo, corps, relatif, titre_page, descriptio
 
 
 def compte(lieux, publiees, d):
-    n = {t: sum(x["type"] == t for x in lieux) for t in ESCALES}
-    parts = [donnees.nombre(n[t], t) for t in ESCALES if n[t]]
+    """« 12 mouillages, 3 champs de bouées et 4 ports répertoriés, dont 17 avec leur fiche. Données vérifiées le … »."""
+    n = Counter(donnees.genre_compte(x) for x in lieux)
+    texte = donnees.decompte(n)
     fiches = sum(d["chemins_lieux"][x["ext_key"]] in publiees for x in lieux)
-    if not parts:
+    if not texte:
         return "Aucun mouillage ni port répertorié pour l’instant."
     date = (d.get("bassin") or {}).get("date_donnees") or donnees.DATE_DONNEES  # un bassin ouvert plus tard a sa propre date
-    if sum(n.values()) == 1:  # accord au singulier (recette du 16/12 : « 1 port répertoriés »)
-        return f'{parts[0]} répertorié, {"avec sa fiche" if fiches else "sans fiche pour l’instant"}. Données vérifiées le {date}.'
+    if sum(n[g] for g in donnees.COMPTES) == 1:  # accord au singulier (recette du 16/12 : « 1 port répertoriés »)
+        return f'{texte} répertorié, {"avec sa fiche" if fiches else "sans fiche pour l’instant"}. Données vérifiées le {date}.'
     avec = "avec sa fiche" if fiches == 1 else "avec leur fiche"
-    return f'{" et ".join(parts)} répertoriés, dont {fiches} {avec}. Données vérifiées le {date}.'
+    return f'{texte} répertoriés, dont {fiches} {avec}. Données vérifiées le {date}.'
 
 
 # Article des zones sans texte rédigé (bassins ouverts par D114) : « les Seychelles », « la Turquie » ; les îles s'en passent.
@@ -570,8 +573,7 @@ def traductions_titres(d):
 
 def description_zone(nom, lieux):
     """« Bahamas : 120 mouillages et 40 ports, … » : sans préposition devant le nom (« de Bahamas ») et avec ses chiffres (D084)."""
-    n = Counter(x["type"] for x in lieux)
-    compte = " et ".join(donnees.nombre(n[t], t) for t in donnees.TYPES if n[t])
+    compte = donnees.decompte(Counter(donnees.genre_compte(x) for x in lieux))
     if not compte:
         return f"{nom} : aucun mouillage ni port répertorié pour l’instant."
     return f"{nom} : {compte}, avec abri, services et formalités, fiche par fiche."[:155]

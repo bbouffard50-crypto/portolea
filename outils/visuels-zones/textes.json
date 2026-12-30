@@ -1,13 +1,23 @@
 {
-  "_source": "Textes des bandeaux par langue (22/12/2026). Slogans fr/en/de/es/pl : data/campagne/fiches-reseaux.json (linkedin.<lang>.slogan, coupé sur « · ») ; it et pt rédigés ici. Pluriels : formes [1, 2-4, 5+] pour pl et hr, [1, plusieurs] ailleurs, invariable en tr. Gabarits : {zone} {m} {p} {slogan} {devise}.",
+  "_source": "Textes des bandeaux par langue (22/12/2026). Slogans fr/en/de/es/pl : data/campagne/fiches-reseaux.json (linkedin.<lang>.slogan, coupé sur « · ») ; it et pt rédigés ici. Pluriels : formes [1, 2-4, 5+] pour pl et hr, [1, plusieurs] ailleurs, invariable en tr. Gabarits : {zone} {m} {p} {slogan} {devise}. `bouees` : un champ de bouées se compte à part des mouillages (30/12/2026) ; `repertories` : le bandeau dit que le compte est celui des fiches de Portolea ([un lieu, plusieurs], invariable ailleurs).",
   "mouillages": {
     "fr": ["mouillage", "mouillages"], "en": ["anchorage", "anchorages"], "de": ["Ankerplatz", "Ankerplätze"], "es": ["fondeadero", "fondeaderos"],
     "pl": ["kotwicowisko", "kotwicowiska", "kotwicowisk"], "it": ["ancoraggio", "ancoraggi"], "pt": ["fundeadouro", "fundeadouros"],
     "hr": ["sidrište", "sidrišta", "sidrišta"], "tr": ["demir yeri"]
   },
+  "bouees": {
+    "fr": ["champ de bouées", "champs de bouées"], "en": ["mooring field", "mooring fields"], "de": ["Bojenfeld", "Bojenfelder"], "es": ["campo de boyas", "campos de boyas"],
+    "pl": ["pole boi", "pola boi", "pól boi"], "it": ["campo boe", "campi boe"], "pt": ["campo de boias", "campos de boias"],
+    "hr": ["polje bova", "polja bova", "polja bova"], "tr": ["şamandıra alanı"]
+  },
   "ports": {
     "fr": ["port", "ports"], "en": ["harbour", "harbours"], "de": ["Hafen", "Häfen"], "es": ["puerto", "puertos"],
     "pl": ["port", "porty", "portów"], "it": ["porto", "porti"], "pt": ["porto", "portos"], "hr": ["luka", "luke", "luka"], "tr": ["liman"]
+  },
+  "repertories": {
+    "fr": ["{compte} répertorié", "{compte} répertoriés"], "en": ["{compte} listed"], "de": ["{compte} erfasst"], "es": ["{compte} registrado", "{compte} registrados"],
+    "pl": ["{compte} w przewodniku"], "it": ["{compte} censito", "{compte} censiti"], "pt": ["{compte} listado", "{compte} listados"],
+    "hr": ["{compte} u vodiču"], "tr": ["{compte} kayıtlı"]
   },
   "guide": {
     "fr": "Guide nautique mondial gratuit", "en": "Free worldwide cruising guide", "de": "Kostenloser Törnführer weltweit",
