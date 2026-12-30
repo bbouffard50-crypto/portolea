@@ -25,6 +25,20 @@ const MESURES = `(() => {
     }
   }
   const cartes = [...document.querySelectorAll('.maplibregl-map')];
+  // En-tête : un lien coupé sur deux lignes ne fait pas déborder la page, on compte donc les lignes de son texte.
+  const affiche = (e) => !!e && e.getClientRects().length > 0;
+  const lignes = (e) => {
+    const hauts = new Set(), textes = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+    for (let n = textes.nextNode(); n; n = textes.nextNode()) {
+      const style = getComputedStyle(n.parentElement);
+      if (!n.nodeValue.trim() || (style.position === 'absolute' && style.width === '1px')) continue;  // libellé masqué de la navigation en icônes
+      const plage = document.createRange();
+      plage.selectNodeContents(n);
+      for (const r of plage.getClientRects()) if (r.width > 0) hauts.add(Math.round(r.top));
+    }
+    return hauts.size;
+  };
+  const entete = document.querySelector('.s-entete'), recherche = document.querySelector('.s-entete__recherche');
   return {
     titre: document.title,
     debordement: Math.max(0, d.scrollWidth - largeur),
@@ -32,6 +46,9 @@ const MESURES = `(() => {
     images_cassees: [...document.images].filter((i) => i.complete && i.currentSrc && i.naturalWidth === 0).map((i) => i.currentSrc),
     cartes: cartes.length,
     cartes_dessinees: cartes.length > 0 && cartes.every((c) => { const t = c.querySelector('canvas.maplibregl-canvas'); return t && t.width > 0 && t.height > 0; }),
+    entete_liens_coupes: [...document.querySelectorAll('.s-entete__actions > a, .s-entete__nav > a')].filter((a) => affiche(a) && lignes(a) > 1).map((a) => a.textContent.trim()),
+    entete_recherche: affiche(recherche) ? Math.round(recherche.getBoundingClientRect().width) : null,
+    entete_hauteur: entete ? Math.round(entete.getBoundingClientRect().height) : 0,
     violations: window.__recette ? window.__recette.violations : [],
   };
 })()`;

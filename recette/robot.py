@@ -7,7 +7,7 @@ Usage : python3 recette/robot.py [--commit SHA] [--etapes tests,site,navigateur,
   Étapes     tests       tests du site, de l'ETL, de l'admin et de la fonction des tuiles ;
              site        parcours de tout dist/ : liens et images internes, langues, sitemap, textes de remplissage ;
              navigateur  Chrome sans écran sur les pages types, en mobile (375 px) et sur ordinateur : erreurs, CSP,
-                         débordement, images, carte, captures ;
+                         débordement, images, carte, en-tête sur une ligne, captures ;
              en_ligne    le site publié à --url : redirections, 404, en-têtes, tuiles (206), /api/*, Lighthouse ≥ 90.
   Jeton Cloudflare Access (dev.portolea.com) : CF_ACCESS_CLIENT_ID et CF_ACCESS_CLIENT_SECRET.
   Sortie : recette/sorties/<date>-<commit>/ (rapport.md, rapport.json, captures) ; code 0 vert, 1 rouge.
@@ -62,6 +62,8 @@ TRADUITES = ("accueil", "mouillage")
 PAGES_LIGHTHOUSE = ("accueil", "ile", "mouillage", "carte", "itineraire")
 VUES = [{"nom": "mobile", "largeur": 375, "hauteur": 812, "mobile": True},
         {"nom": "ordinateur", "largeur": 1280, "hauteur": 800, "mobile": False}]
+# En-tête sur ordinateur (30/12) : largeur que garde le champ de recherche, hauteur d'une seule ligne (64 px, trait, 1 px de marge).
+ENTETE_RECHERCHE, ENTETE_HAUTEUR = 200, 66
 # Fonctions /api/* appelées sans données ni session : elles doivent refuser proprement, sans rien envoyer ni écrire.
 API = [("/api/contact", "application/x-www-form-urlencoded", "", (200, 302, 303, 400)),
        ("/api/recherche-vide", "application/json", '{"q":""}', (204,)),
@@ -421,6 +423,16 @@ def constats_navigateur(resultats):
             constats.append(constat("navigateur", "bloquant", "Image cassée" + suffixe, image, **ou))
         if v["cartes"] and not v["cartes_dessinees"]:
             constats.append(constat("navigateur", "bloquant", "Carte non dessinée" + suffixe, **ou))
+        if v["vue"] == "ordinateur":  # une seule ligne de 64 px et son trait ; en mobile la recherche a sa propre ligne
+            etroit = []
+            if v["entete_liens_coupes"]:
+                etroit.append(", ".join(f"« {lien} »" for lien in v["entete_liens_coupes"]) + " sur plus d'une ligne")
+            if v["entete_recherche"] is not None and v["entete_recherche"] < ENTETE_RECHERCHE:
+                etroit.append(f"recherche de {v['entete_recherche']} px ({ENTETE_RECHERCHE} au moins)")
+            if v["entete_hauteur"] > ENTETE_HAUTEUR:
+                etroit.append(f"hauteur de {v['entete_hauteur']} px ({ENTETE_HAUTEUR} au plus)")
+            if etroit:
+                constats.append(constat("navigateur", "bloquant", "En-tête à l'étroit" + suffixe, " ; ".join(etroit), **ou))
     return constats
 
 
