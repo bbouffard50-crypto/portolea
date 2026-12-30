@@ -74,6 +74,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .s-entete__nav svg.lucide { display: block; }
   .s-entete__nav span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
+/* 30/12 : « Se connecter » et « Créer un compte » restent sur une ligne. « Créer un compte » s'efface là où il ne laisserait pas
+   200 px au champ de recherche : de 900 à 1 023 px (navigation en icônes) et de 1 280 à 1 365 px (libellés) ; il reste quand
+   l'en-tête n'affiche pas la recherche (mêmes cas que la baseline). Mesuré dans les cinq langues : test_entete_une_ligne. */
+.s-entete__actions > .n-btn { white-space: nowrap; }
+@media (min-width: 900px) and (max-width: 1023px), (min-width: 1280px) and (max-width: 1365px) {
+  .s-entete .s-entete__inscription { display: none; }
+  .s-entete__rang:not(:has(.s-entete__recherche)) .s-entete__inscription, .s-page:has(.h-hero):not(.s-entete--recherche) .s-entete__inscription { display: inline-flex; }
+}
 
 /* D060 : menu du téléphone (details, sans JavaScript) sous 900 px ; la nav en ligne au-delà. Sur l'accueil, le champ de
    recherche de l'en-tête n'apparaît qu'une fois le héros passé (accueil.js pose .s-entete--recherche). */
