@@ -167,10 +167,10 @@
   var entete = page && page.querySelector('.s-entete__actions');
   function enteteMembre() {
     if (!entete || !session()) return;
-    var connexion = entete.querySelector('a[href$="/compte/connexion/"]'), inscription = entete.querySelector('a[href$="/compte/inscription/"]');
+    var connexion = entete.querySelector('a[href$="/compte/connexion/"]'), inscriptions = entete.querySelectorAll('a[href$="/compte/inscription/"]');
     var espace = entete.querySelector('a[data-membre]');
     if (connexion && espace) { connexion.remove(); espace.hidden = false; }
-    if (inscription) inscription.remove();
+    inscriptions.forEach(function (a) { a.remove(); });
   }
 
   // suivre(nom, params) : un événement de mesure d’audience (D078), remplacé par mesure.js ; sans lui, rien ne part.

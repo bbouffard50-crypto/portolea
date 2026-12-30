@@ -453,6 +453,28 @@ class Accueil(unittest.TestCase):
             self.assertEqual(len(libelles), 6, lg)
             self.assertLessEqual(sum(map(len, libelles)), 91, f"{lg} : en-tête à remesurer à 1 280 et 1 366 px, {libelles}")
 
+    def test_entete_invite_courte(self):
+        """30/12 : l'invite de la recherche de l'en-tête tient entière dans les cinq langues de 320 à 1 920 px (mesuré dans Chrome,
+        visiteur et membre, barre de défilement de 17 px comprise) ; de 640 à 767 px la recherche garde sa propre ligne, sauf sur
+        l'accueil. Un membre connecté ne voit « Créer un compte » ni dans l'en-tête ni dans le menu du téléphone (site.js n'en
+        retirait que le premier)."""
+        css = re.sub(r"\s+", " ", FICHIERS["assets/site.css"])
+        self.assertIn("@media (min-width: 640px) and (max-width: 767px) { .s-page:not(:has(.h-hero)) .s-entete__rang { flex-wrap: wrap; } "
+                      ".s-page:not(:has(.h-hero)) .s-entete .s-entete__recherche { order: 3; flex-basis: 100%; max-width: none; "
+                      "margin: 0 0 var(--espace-2); } }", css)
+        self.assertIn("inscriptions = entete.querySelectorAll('a[href$=\"/compte/inscription/\"]')", FICHIERS["assets/site.js"])
+        self.assertIn("inscriptions.forEach(function (a) { a.remove(); });", FICHIERS["assets/site.js"])
+        for lg in i18n.LANGUES:
+            page = FICHIERS.get(f"{lg}/index.html")
+            if not page:
+                continue
+            invite = html.unescape(re.search(r'<form class="s-entete__recherche[^>]*>.*?placeholder="([^"]*)"', page, re.S).group(1))
+            if lg != "fr":
+                self.assertNotEqual(invite, "Mouillage, port, île", f"{lg} : invite non traduite")
+            # La plus large, « Anchorage, harbour, island » (26 caractères, 179 px), garde 28 px de marge au pire (320 px avec une
+            # barre de défilement) ; au-delà de 26 caractères, remesurer de 320 à 1 920 px avant de relever ce plafond.
+            self.assertLessEqual(len(invite), 26, f"{lg} : « {invite} »")
+
     def test_aucune_ressource_externe(self):
         """Rien ne se charge ailleurs que sur le site (scripts, feuilles, images) ; seuls des liens sortent (crédits photo, réseaux)."""
         externes = re.findall(r'(?:src|<link[^>]*href)="(https?://[^"]+)"', PAGE)
