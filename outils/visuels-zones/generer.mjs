@@ -79,6 +79,14 @@ function alternates(html) {
   return res;
 }
 const nomDeLaPage = (html) => decoder(bloc(html, /<li aria-current="page">([^<]+)<\/li>/) || '');
+// Le compte des fiches, lu dans le chapô de la page anglaise : « 386 anchorages, 21 mooring fields and 370 ports listed ».
+// Un champ de bouées n'est pas un mouillage (site/donnees.py, genre_compte) ; un genre absent de la phrase vaut 0.
+function lireCompte(html, cle) {
+  const m = /((?:[\d,]+ (?:anchorages?|mooring fields?|ports?|harbours?)(?:, | and )?)+) listed/.exec(html);
+  if (!m) throw new Error(`${cle} : compte introuvable sur la page`);
+  const n = (re) => +(re.exec(m[1]) || ['', '0'])[1].replace(/,/g, '');
+  return { mouillages: n(/([\d,]+) anchorages?/), bouees: n(/([\d,]+) mooring fields?/), ports: n(/([\d,]+) (?:ports?|harbours?)/) };
+}
 
 // Pages d'une zone dans les 5 langues du site, son nom dans chacune, ses points et le fond de sa carte.
 async function lireZone(z) {
@@ -91,18 +99,15 @@ async function lireZone(z) {
   const icones = bloc(en, /<script type="application\/json" data-icones>(.*?)<\/script>/s) || '{}';
   const fond = bloc(en, /data-zone-fond="([^"]+)"/);
   if (!points.length || !fond) throw new Error(`${z.cle} : pas de carte sur ${z.page}`);
-  return { urls, noms, points, icones, fond, mouillages: points.filter((p) => !p.p).length, ports: points.filter((p) => p.p).length };
+  return { urls, noms, points, icones, fond, ...lireCompte(en, z.cle) };
 }
 // Bassin : ses noms (data/bassins), le compte de l'annuaire du bassin, le plan des bassins (carte-zones.js) par langue.
 async function lireBassin(z) {
   const b = JSON.parse(fs.readFileSync(path.join(RACINE, 'data/bassins', z.bassin + '.json'), 'utf8'));
   const en = await page(z.page);
-  const m = /([\d,]+) anchorages and ([\d,]+) (?:ports|harbours) listed/.exec(en);
-  if (!m) throw new Error(`${z.cle} : compte introuvable sur ${z.page}`);
   const plan = await lirePlan();
   const cadre = plan.bassins.en.match(new RegExp(`<a href="[^"]*" data-bassin="${z.bassin}"[^>]*data-vue='([^']+)'`));
-  return { urls: alternates(en), noms: Object.assign({}, b.nom, z.noms || {}), plan, vue: JSON.parse(cadre[1]),
-    mouillages: +m[1].replace(/,/g, ''), ports: +m[2].replace(/,/g, '') };
+  return { urls: alternates(en), noms: Object.assign({}, b.nom, z.noms || {}), plan, vue: JSON.parse(cadre[1]), ...lireCompte(en, z.cle) };
 }
 let plan_;
 async function lirePlan() {
@@ -114,7 +119,7 @@ async function lirePlan() {
     const html = await page(urls[lang]);
     bassins[lang] = bloc(html, /(<ul class="m-plan__bassins">.*?<\/ul>)/s);
   }
-  const attributs = bloc(en, /(<div class="m-plan" data-fond="[^"]+" data-terre="[^"]+" data-nuages="[^"]+" data-polices="[^"]+")/);
+  const attributs = bloc(en, /(<div class="m-plan" data-fond="[^"]+" data-terre="[^"]+"(?: data-nuages="[^"]+")? data-polices="[^"]+")/);
   return (plan_ = { urls, bassins, attributs });
 }
 
@@ -327,9 +332,11 @@ body { font-family: var(--font-texte); color: #fff; }
 .carre .bandeau__droite { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 14px; text-align: left; }
 .carre .bandeau__guide { margin: 0; font-size: 19px; }`;
 
-function bandeau({ lang, zone, mouillages, ports }) {
+// Le compte est celui des fiches de Portolea, et il le dit (« … listed ») : ce n'est pas un chiffre sur la zone (30/12/2026).
+function bandeau({ lang, zone, mouillages, bouees, ports }) {
+  const liste = [mouillages && compte(lang, mouillages, 'mouillages'), bouees && compte(lang, bouees, 'bouees'), ports && compte(lang, ports, 'ports')].filter(Boolean).join(' · ');
   return `<div class="bandeau"><div class="bandeau__symbole">${SYMBOLE}</div><div class="bandeau__texte"><p class="bandeau__zone">${esc(zone)}</p>
-<p class="bandeau__compte">${esc([mouillages && compte(lang, mouillages, 'mouillages'), ports && compte(lang, ports, 'ports')].filter(Boolean).join(' · '))}</p></div>
+<p class="bandeau__compte">${esc(liste && gabarit(pluriel(lang, mouillages + bouees + ports, TX.repertories[lang]), { compte: liste }))}</p></div>
 <div class="bandeau__droite"><p class="bandeau__site">portolea.com</p><p class="bandeau__guide">${esc(TX.guide[lang])}</p></div></div>
 <p class="sources">© OpenStreetMap · Protomaps</p>`;
 }
@@ -347,7 +354,7 @@ function pageZone(z, d, lang, [W, H]) {
   return entete(lang, W, H, style) + `<div class="cadre">
 <figure class="l-carte z-carte" data-zone-fond="${d.fond}" data-zone-polices="/assets/carte/polices/"><div class="l-carte__vue"></div>
 <script type="application/json" data-points>${JSON.stringify(d.points)}</script><script type="application/json" data-icones>${d.icones}</script></figure>
-${bandeau({ lang, zone: d.noms[lang], mouillages: d.mouillages, ports: d.ports })}</div>
+${bandeau({ lang, zone: d.noms[lang], mouillages: d.mouillages, bouees: d.bouees, ports: d.ports })}</div>
 ${PILOTE({ bounds, padding: { top: 28, bottom: bas + 24, left: 40, right: 40 }, maxZoom: 11, couche: 'escales', relief, reliefBornes: RELIEF_BORNES, mer: MER, sombre: !!opt.sombre })}
 <script src="/assets/site.js"></script><script src="/assets/carte.js"></script><script src="/assets/zone.js"></script></body></html>`;
 }
@@ -370,7 +377,7 @@ function pagePlan(z, d, lang, [W, H]) {
     cadrage = { bounds: d.vue, padding: { top: 36, bottom: bas + 36, left: 36, right: 36 }, maxZoom: 3.9, points: true, rayon: 4.5, couche: 'zones-pays', plan: true,
       // Sous le zoom 4 le globe garde la photo NASA (carte-zones.js) : pas de relief ni de bord de couverture visibles.
       relief: false, reliefBornes: RELIEF_BORNES, mer: MER, sombre: !!opt.sombre };
-    texte = bandeau({ lang, zone: d.noms[lang], mouillages: d.mouillages, ports: d.ports });
+    texte = bandeau({ lang, zone: d.noms[lang], mouillages: d.mouillages, bouees: d.bouees, ports: d.ports });
   }
   const monde = `.bandeau--monde .bandeau__zone { white-space: normal; font-size: ${carre ? 44 : 34}px; line-height: ${carre ? 52 : 42}px; }
 .bandeau--monde .bandeau__compte { font-style: italic; }
@@ -411,7 +418,7 @@ for (const z of CONF.zones) {
   if (z.type === 'zone') d = await lireZone(z);
   else if (z.type === 'bassin') d = await lireBassin(z);
   else d = { plan: await lirePlan(), noms: {}, urls: Object.fromEntries(LANGUES_SITE.map((l) => [l, `/${l}/`])) };
-  const compteTxt = z.type === 'monde' ? '' : ` : ${d.mouillages} mouillages, ${d.ports} ports`;
+  const compteTxt = z.type === 'monde' ? '' : ` : ${d.mouillages} mouillages, ${d.bouees} champs de bouées, ${d.ports} ports`;
   console.log(`${z.cle}${compteTxt}`);
   for (const lang of z.langues) {
     if (opt.langue && !opt.langue.split(',').includes(lang)) continue;
@@ -425,10 +432,11 @@ for (const z of CONF.zones) {
       const pageUrl = SITE + (d.urls[lang] || d.urls.en);
       let alt;
       if (z.type === 'monde') alt = gabarit(TX.alt_monde[lang], slogan(lang));
-      else alt = gabarit(TX.alt_zone[lang], { zone: d.noms[lang], m: compte(lang, d.mouillages, 'mouillages'), p: compte(lang, d.ports, 'ports') })
+      else alt = gabarit(TX.alt_zone[lang], { zone: d.noms[lang], p: compte(lang, d.ports, 'ports'),
+        m: [(d.mouillages || !d.bouees) && compte(lang, d.mouillages, 'mouillages'), d.bouees && compte(lang, d.bouees, 'bouees')].filter(Boolean).join(', ') })
         .replace(/\{?0 [^,:]+? (et|and|und|y|i|e|ve) /u, '').replace(/ (et|and|und|y|i|e|ve) 0 [^,:]+/u, '');
       index.push({ zone: z.cle, type: z.type, langue: lang, format, fichier, alt, page_url: pageUrl, nom: d.noms[lang] || 'Portolea',
-        lieux: z.type === 'monde' ? null : { mouillages: d.mouillages, ports: d.ports, total: d.mouillages + d.ports }, date: AUJOURDHUI });
+        lieux: z.type === 'monde' ? null : { mouillages: d.mouillages, bouees: d.bouees, ports: d.ports, total: d.mouillages + d.bouees + d.ports }, date: AUJOURDHUI });
       console.log(`  ${fichier}`);
     }
   }
@@ -471,7 +479,7 @@ const planche = `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><tit
 img{width:100%;height:auto;display:block;border:1px solid #dde}figcaption{font-size:12px;line-height:16px;margin-top:6px;color:#345}code{font-size:11px}ul{font-size:14px}</style></head><body>
 <h1>Visuels de campagne Portolea — ${images.length} images, ${AUJOURDHUI}</h1>
 <p>Fichiers dans <code>data/campagne/visuels-zones/</code>, index : <code>index.json</code>. Généré par <code>outils/visuels-zones/generer.mjs</code>.</p>
-${[...groupes].map(([zone, liste]) => `<h2>${esc(zone)} — ${esc(liste[0].nom || '')}${liste[0].lieux ? ` · ${liste[0].lieux.mouillages} mouillages, ${liste[0].lieux.ports} ports` : ''}</h2><div class="g">${liste.map((i) => `<figure><img src="${i.fichier}" alt="${esc(i.alt)}" loading="lazy"><figcaption><code>${i.fichier}</code><br>${esc(i.alt)}<br><a href="${i.page_url}">${i.page_url}</a></figcaption></figure>`).join('')}</div>`).join('\n')}
+${[...groupes].map(([zone, liste]) => `<h2>${esc(zone)} — ${esc(liste[0].nom || '')}${liste[0].lieux ? ` · ${liste[0].lieux.mouillages} mouillages, ${liste[0].lieux.bouees || 0} champs de bouées, ${liste[0].lieux.ports} ports` : ''}</h2><div class="g">${liste.map((i) => `<figure><img src="${i.fichier}" alt="${esc(i.alt)}" loading="lazy"><figcaption><code>${i.fichier}</code><br>${esc(i.alt)}<br><a href="${i.page_url}">${i.page_url}</a></figcaption></figure>`).join('')}</div>`).join('\n')}
 <h2>Zones de groupes sans page sur le site</h2><ul>${nonCouvertes.map((x) => `<li><strong>${esc(x.zone)}</strong> → visuel « ${esc(x.substitut)} »${x.note ? ' — ' + esc(x.note) : ''}</li>`).join('')}</ul>
 </body></html>`;
 fs.writeFileSync(path.join(SORTIE, 'planche.html'), planche);

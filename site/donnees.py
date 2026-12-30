@@ -34,6 +34,10 @@ TYPES = {
     "mouillage": ("mouillages", "mouillage", "mouillages"),
     "port_marina": ("ports", "port", "ports"),
 }
+# Genre sous lequel une escale est comptée -> (singulier, pluriel), dans l'ordre des phrases. Un champ de bouées (ancre interdite)
+# garde le type « mouillage » (pages, adresses, classement) mais ne compte plus dans « N mouillages » (30/12/2026).
+BOUEES = "bouees"
+COMPTES = {"mouillage": ("mouillage", "mouillages"), BOUEES: ("champ de bouées", "champs de bouées"), "port_marina": ("port", "ports")}
 
 # Destinations de l'accueil, du nord au sud : (région, présentation, zones), lues dans le bassin. Clé de zone : le pays, ou une île
 # quand le pays ISO n'est qu'un regroupement administratif (Pays-Bas caribéens, États-Unis).
@@ -170,14 +174,19 @@ def bassins_publies(d):
     return [b for b in bassin.tous() if b["cle"] in cles]
 
 
+def genre_compte(lieu):
+    """Le genre sous lequel un lieu est compté (COMPTES) : son type, sauf le champ de bouées, compté à part des mouillages."""
+    return BOUEES if lieu["type"] == "mouillage" and lieu.get("sous_type") == "Champ de bouées" else lieu["type"]
+
+
 def compter(par_cle, lieux):
-    """Nombre de lieux par zone, sous-zones comprises : au total et par type."""
+    """Nombre de lieux par zone, sous-zones comprises : au total et par genre compté (genre_compte)."""
     total, par_type = Counter(), Counter()
     for lieu in lieux:
         cle = lieu["zone_key"]
         while cle:
             total[cle] += 1
-            par_type[(cle, lieu["type"])] += 1
+            par_type[(cle, genre_compte(lieu))] += 1
             cle = par_cle[cle]["parent"]
     return total, par_type
 
@@ -203,15 +212,22 @@ def totaux(d):
         "lieux": len(d["lieux"]),
         "pays": sum(z["niveau"] == "pays" for z in d["zones"]),
         "iles": sum(z["niveau"] == "ile" for z in d["zones"]),
-        "mouillages": sum(lieu["type"] == "mouillage" for lieu in d["lieux"]),
+        "mouillages": sum(genre_compte(lieu) == "mouillage" for lieu in d["lieux"]),
+        "bouees": sum(genre_compte(lieu) == BOUEES for lieu in d["lieux"]),
         "ports": sum(lieu["type"] == "port_marina" for lieu in d["lieux"]),
     }
 
 
-def nombre(n, type_):
-    """« 1 mouillage », « 6 mouillages », « 3 ports »."""
-    _, singulier, pluriel = TYPES[type_]
+def nombre(n, genre):
+    """« 1 mouillage », « 6 mouillages », « 2 champs de bouées », « 3 ports »."""
+    singulier, pluriel = COMPTES[genre]
     return f"{n} {singulier if n == 1 else pluriel}"
+
+
+def decompte(n):
+    """« 12 mouillages, 3 champs de bouées et 4 ports » : `n` = {genre compté: nombre} ; un genre à zéro est omis, « » si rien."""
+    parts = [nombre(n[g], g) for g in COMPTES if n.get(g)]
+    return " et ".join(filter(None, [", ".join(parts[:-1]), *parts[-1:]]))
 
 
 def destinations(d):
@@ -229,14 +245,14 @@ def situation(d, zone):
 
 
 def iles_phares(d, combien=8):
-    """Les îles qui comptent le plus de mouillages, puis de ports."""
+    """Les îles qui comptent le plus de mouillages (champs de bouées compris : l'ordre n'a pas changé), puis de ports."""
     iles = [z for z in d["zones"] if z["niveau"] == "ile" and a_sa_page(d, z)]
-    cle = lambda z: (-d["par_type"][(z["ext_key"], "mouillage")], -d["par_type"][(z["ext_key"], "port_marina")],
-                     -d["total"][z["ext_key"]], z["nom"])
+    cle = lambda z: (-d["par_type"][(z["ext_key"], "mouillage")] - d["par_type"][(z["ext_key"], BOUEES)],
+                     -d["par_type"][(z["ext_key"], "port_marina")], -d["total"][z["ext_key"]], z["nom"])
     res = []
     for z in sorted(iles, key=cle)[:combien]:
         types = [{"type": t, "n": d["par_type"][(z["ext_key"], t)], "texte": nombre(d["par_type"][(z["ext_key"], t)], t)}
-                 for t in TYPES if d["par_type"][(z["ext_key"], t)]]
+                 for t in COMPTES if d["par_type"][(z["ext_key"], t)]]
         res.append({"cle": z["ext_key"], "nom": z["nom"], "url": d["chemins"][z["ext_key"]],
                     "situation": situation(d, z), "types": types})
     return res
@@ -254,11 +270,11 @@ def autres_zones(d, sauf):
     for z in d["zones"]:
         if z["niveau"] == "pays" or z["ext_key"] in sauf or not a_sa_page(d, z):
             continue
-        n = {t: d["par_type"][(z["ext_key"], t)] for t in TYPES}
+        n = {t: d["par_type"][(z["ext_key"], t)] for t in COMPTES}
         if sum(n.values()) < SEUIL_AUTRES:
             continue
         res.append({"cle": z["ext_key"], "nom": z["nom"], "pays": PAYS_COURT.get(z["pays"], imp.PAYS[z["pays"]]), "n": sum(n.values()),
-                    "url": d["chemins"][z["ext_key"]], "texte": " et ".join(nombre(n[t], t) for t in TYPES if n[t])})
+                    "url": d["chemins"][z["ext_key"]], "texte": decompte(n)})
     homonymes = Counter(nom for nom, _ in {(h["nom"], h["cle"]) for h in res})
     for h in res:  # deux archipels « Grenadines » : on précise le pays
         h["libelle"] = f"{h['nom']}, {h['pays']}" if homonymes[h["nom"]] > 1 else h["nom"]

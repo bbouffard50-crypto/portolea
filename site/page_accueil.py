@@ -210,7 +210,7 @@ def bloc_destinations(d, c, P, apercu, sauf, vues):
             img, credit = image(P, i, apercu, TAILLES["carte"])
         else:
             img, credit = '<span class="h-carte__vide" aria-hidden="true"></span>', ""
-        faits = "".join(f"<span>{donnees.nombre(d['par_type'][(k, t)], t)}</span>" for t in donnees.TYPES if d["par_type"][(k, t)])
+        faits = "".join(f"<span>{donnees.nombre(d['par_type'][(k, t)], t)}</span>" for t in donnees.COMPTES if d["par_type"][(k, t)])
         o.append(f'<li class="h-carte"><a class="h-carte__lien" href="{d["chemins"][k]}"><div class="h-carte__visuel">{img}</div>'
                  f'<div class="h-carte__corps"><div class="h-carte__nom">{e(donnees.nom_zone(z))}</div>'
                  f'<div class="h-carte__faits">{faits}</div></div></a>{credit}</li>')
@@ -309,8 +309,9 @@ def bloc_bassins(bassins):
     o = []
     for v in bassins:
         mots, t = donnees.libelles(v["bassin"]), donnees.totaux(v)
+        bouees = f'{donnees.nombre(t["bouees"], donnees.BOUEES)}, ' if t["bouees"] else ""
         o.append(f'<section class="h-region"><h3 class="t-h3"><a href="{mots["url"]}">{e(mots["nom"])}</a></h3>'
-                 f'<p class="h-region__texte">{e(mots["etendue_maj"])} : {t["mouillages"]} mouillages, {t["ports"]} ports et marinas.</p>'
+                 f'<p class="h-region__texte">{e(mots["etendue_maj"])} : {t["mouillages"]} mouillages, {bouees}{t["ports"]} ports et marinas.</p>'
                  f'<ul class="h-liens"><li><a class="h-lien" href="{mots["url"]}">Destinations</a></li>'
                  f'<li><a class="h-lien" href="{page_carte.chemin(v["bassin"])}">Carte</a></li></ul></section>')
     return ('\n<section class="h-section" id="bassins" aria-labelledby="t-bassins"><div class="s-contenu">'
@@ -330,7 +331,7 @@ def construire(d, url_exemple, c=None, bassins=(), meilleurs=None):
     url = f"{SITE_URL}{relatif}"
     vues = list(bassins) or [dict(d, bassin=d.get("bassin") or donnees.B)]
     P = contexte(dict(d, lieux=[x for v in vues for x in v["lieux"]]))  # les photos des escales de tous les bassins publiés
-    monde = {k: sum(donnees.totaux(v)[k] for v in vues) for k in ("mouillages", "ports")}  # tous les bassins, sans compter les pays
+    monde = {k: sum(donnees.totaux(v)[k] for v in vues) for k in ("mouillages", "bouees", "ports")}  # tous les bassins, sans compter les pays
     description = DESCRIPTION.format(n=sum(donnees.totaux(v)["lieux"] for v in vues), ou=ou(vues))
 
     def page(apercu):
@@ -339,6 +340,7 @@ def construire(d, url_exemple, c=None, bassins=(), meilleurs=None):
         destinations = bloc_destinations(d, c, P, apercu, sauf, vues)
         tops, liste = bloc_tops(d, cm, P, apercu, sauf, palmares)
         valeurs = {"bassins_ou": ou(vues), "n_mouillages": monde["mouillages"], "n_ports": monde["ports"],
+                   "bouees": f'\n        <li>{donnees.nombre(monde["bouees"], donnees.BOUEES)}</li>' if monde["bouees"] else "",
                    "mosaique": mosaique, "destinations": destinations, "bassins": bloc_bassins(bassins), "index_regions": bloc_index(vues), "tops": tops, "classements": bloc_classements(vues),
                    "photo_fiche": bloc_fiche(d, P, apercu), "portrait": portrait(apercu), "url_exemple": url_exemple,
                    "rose": rose(set(donnees.B["textes"]["rose_exemple"]["secteurs"]), donnees.B["textes"]["rose_exemple"]["texte"])}
