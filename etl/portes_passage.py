@@ -49,6 +49,10 @@ ACCES_MAX = 3.0  # milles : au-delà, un lieu à terre sur la trame n'est pas re
 RACCORD = 4.0  # milles : une poche fermée sur la trame (port derrière une passe étroite) se relie au nœud le plus proche
 VENT = (70, 90, 110)  # caps vers lesquels on cherche une terre au vent (alizé)
 FETCH = 10  # milles : une terre plus proche au vent abrite de la mer du large
+ISTHME, TOUR = 0.5, 5.0  # km : une arête qui coupe une bande de terre d'au plus ISTHME km, qu'on contourne par plus de TOUR
+# km de côte (et 10 fois sa largeur), est refusée. La trame de MAILLE degrés (environ 225 m) ne voit pas un isthme plus étroit
+# qu'une case : Groix - La Trinité traversait l'isthme de Penthièvre (30/12). Les passes et canaux sont de la mer au trait de
+# côte vectoriel, donc restent ouverts ; une jetée effleurée se contourne de près et ne compte pas.
 MASSIF = 3  # milles de terre au vent : au-delà, la terre coupe aussi le vent (île large, donc haute le plus souvent)
 
 
@@ -197,6 +201,7 @@ class Trame:
         self.l = int(round((self.est - self.ouest) / maille))
         self.h = int(round((self.nord - self.sud) / maille))
         self.c = bytearray(self.l * self.h)
+        self.isthmes = None  # Isthmes : terre vectorielle, posée par tramer()
 
     def case(self, lon, lat):
         return (lon - self.ouest) / self.maille, (lat - self.sud) / self.maille
@@ -273,11 +278,12 @@ class Trame:
         pas, lb, blocs = self.pas, self.lb, self.b
         n = int(longueur / (pas / 2)) + 1
         dx, dy = (xb - xa) / n, (yb - ya) / n
-        if not any(blocs[int((ya + dy * k) / pas) * lb + int((xa + dx * k) / pas)] for k in range(n + 1)):
-            return True
-        n = int(longueur * 2) + 1
-        dx, dy, l, c = (xb - xa) / n, (yb - ya) / n, self.l, self.c
-        return not any(c[int(ya + dy * k) * l + int(xa + dx * k)] for k in range(n + 1))
+        if any(blocs[int((ya + dy * k) / pas) * lb + int((xa + dx * k) / pas)] for k in range(n + 1)):
+            n = int(longueur * 2) + 1
+            dx, dy, l, c = (xb - xa) / n, (yb - ya) / n, self.l, self.c
+            if any(c[int(ya + dy * k) * l + int(xa + dx * k)] for k in range(n + 1)):
+                return False
+        return self.isthmes is None or self.isthmes.libre(a, b)
 
     def au_vent(self, p):
         """(exposé, déventé) pour le point p, d'après la terre rencontrée sur FETCH milles vers chacun des caps au vent :
@@ -317,6 +323,7 @@ def tramer(trame, cartes=CARTES, journal=print, fond="antilles"):
         for p in polys:
             trame.remplir(p)
     journal(f"trame {trame.l} × {trame.h}, {len(grosses)} tuiles au zoom 7, {len(fines)} au zoom {ZOOM_FIN}")
+    trame.isthmes = Isthmes(terres_vecteur(anneaux, grosses, emprise))
     # Côtes pour les portes : les tuiles fines là où elles existent, les grosses ailleurs.
     cotes = [a for _, _, _, polys in anneaux for p in polys for a in p]
     for _, _, _, polys in grosses:
@@ -325,6 +332,78 @@ def tramer(trame, cartes=CARTES, journal=print, fond="antilles"):
                 cotes.append([(lon, lat, dedans and tuile_de(lon - 360 if lon > 180 else lon, lat, ZOOM_FIN) not in fines)
                               for lon, lat, dedans in a])
     return cotes
+
+
+class Isthmes:
+    """Terre au trait de côte vectoriel (polygones des tuiles, pair-impair comme la trame) : refuse les arêtes qui coupent un
+    isthme trop étroit pour la trame (voir ISTHME, TOUR)."""
+
+    def __init__(self, terres):
+        from shapely.strtree import STRtree
+        self.terres = [t for t in terres if not t.is_empty]
+        self.arbre = STRtree(self.terres)
+
+    def libre(self, a, b):
+        from shapely.geometry import LineString
+        ligne = LineString([a[:2], b[:2]])
+        for i in self.arbre.query(ligne):
+            t = self.terres[i]
+            if not t.intersects(ligne):
+                continue
+            x = t.intersection(ligne)
+            for m in getattr(x, "geoms", [x]):
+                if m.geom_type == "LineString" and 1e-5 < m.length <= ISTHME / 111 and self.tour(m) > max(TOUR / 111, 10 * m.length):
+                    return False
+        return True
+
+    def tour(self, m):
+        """Degrés de côte du plus court tour entre l'entrée et la sortie du morceau de ligne m dans la terre ; infini quand le
+        tour sort de la zone regardée (0,15 degré autour), 0 quand l'entrée et la sortie ne sont pas sur un même anneau."""
+        from shapely.geometry import Point
+        from shapely.ops import substring, unary_union
+        zone = m.buffer(0.15).envelope
+        proches = [self.terres[i] for i in self.arbre.query(zone)]
+        terre = unary_union([t.intersection(zone).buffer(1e-7) for t in proches])
+        a, b = Point(m.coords[0]), Point(m.coords[-1])
+        meilleur = None
+        for c in getattr(terre, "geoms", [terre]):
+            if c.geom_type != "Polygon" or c.distance(a) > 1e-6:
+                continue
+            for anneau in [c.exterior] + list(c.interiors):
+                if anneau.distance(a) > 1e-6 or anneau.distance(b) > 1e-6:
+                    continue
+                da, db = sorted((anneau.project(a), anneau.project(b)))
+                for arc in (substring(anneau, da, db), unary_union([substring(anneau, db, anneau.length), substring(anneau, 0, da)])):
+                    long = arc.length if arc.distance(zone.exterior) > 1e-6 else math.inf
+                    meilleur = long if meilleur is None else min(meilleur, long)
+        return meilleur or 0
+
+
+def terres_vecteur(fines, grosses, emprise):
+    """Polygones de terre des tuiles (pair-impair), les grosses tuiles privées des cases des fines."""
+    from shapely.geometry import Polygon, box
+    from shapely.ops import unary_union
+
+    def terre(anneaux):
+        g = None
+        for a in anneaux:
+            if len(a) >= 3:
+                r = Polygon([q[:2] for q in a]).buffer(0)
+                g = r if g is None else g.symmetric_difference(r)
+        return g
+
+    sortie, cases = [], []
+    for z, x, y, polys in fines:
+        ouest, nord = lonlat(z, x, y, 0, 0, 1)[:2]
+        est, sud = lonlat(z, x + 1, y + 1, 0, 0, 1)[:2]
+        cases.append(box(continu(ouest, emprise), sud, continu(est, emprise), nord))
+        sortie += [t for t in map(terre, polys) if t is not None]
+    fin = unary_union(cases) if cases else None
+    for _, _, _, polys in grosses:
+        for t in map(terre, polys):
+            if t is not None:
+                sortie.append(t.difference(fin) if fin is not None and t.intersects(fin) else t)
+    return sortie
 
 
 # --- Portes : angles saillants des côtes, repoussés au large ---
@@ -673,11 +752,14 @@ def exporter(noeuds, aretes, rattache):
 
 def lieux_escales(cle="antilles", emprise=EMPRISE):
     """Les escales possibles d'un itinéraire dans le bassin `cle` : la même liste que le moteur (site/itineraire_donnees.py),
-    longitudes dans le cadre continu de l'emprise (D116)."""
+    longitudes dans le cadre continu de l'emprise (D116). Une escale hors de l'emprise (Puerto Obaldía, sous le 9e parallèle)
+    (plus de 0,1 degré) n'a pas de côte dans la trame : elle reste hors du graphe, comme avant, plutôt qu'en lieu isolé."""
     import donnees
     import itineraire_donnees
     d = donnees.charger()
-    return [dict(x, lon=continu(x["lon"], emprise)) for x, _ in itineraire_donnees.escales_possibles(d) if donnees.bassin_du_lieu(d, x) == cle]
+    escales = [dict(x, lon=continu(x["lon"], emprise)) for x, _ in itineraire_donnees.escales_possibles(d) if donnees.bassin_du_lieu(d, x) == cle]
+    m = 0.1  # Mulatupu (8,95°) est juste au bord et bien relié
+    return [x for x in escales if emprise[0] - m <= x["lon"] <= emprise[2] + m and emprise[1] - m <= x["lat"] <= emprise[3] + m]
 
 
 def emprise_bassin(cle):

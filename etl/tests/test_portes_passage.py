@@ -90,6 +90,15 @@ class TrameTerreMer(unittest.TestCase):
         t.blocs()
         self.assertFalse(t.libre((-61.8, 14.5), (-61.2, 14.5)))
 
+    def test_isthme_trop_etroit_pour_la_trame(self):
+        # Deux terres de 10 km reliées par un isthme de 100 m : la ligne qui le coupe est refusée, celle qui effleure un coin passe.
+        from shapely.geometry import box
+        terres = [box(-61.6, 14.4, -61.5, 14.5).union(box(-61.5, 14.4495, -61.4, 14.4505)).union(box(-61.4, 14.4, -61.3, 14.5))]
+        isthmes = pp.Isthmes(terres)
+        self.assertFalse(isthmes.libre((-61.45, 14.44), (-61.45, 14.46)))
+        self.assertTrue(isthmes.libre((-61.62, 14.499), (-61.599, 14.52)))
+        self.assertTrue(isthmes.libre((-61.45, 14.3), (-61.45, 14.39)))
+
     def test_acces_d_un_lieu_a_terre(self):
         t = trame_ile()
         self.assertEqual(pp.acces(t, -61.8, 14.5), (-61.8, 14.5))
@@ -234,6 +243,21 @@ class GraphePublie(unittest.TestCase):
     def test_route_symetrique(self):
         a, b, _ = self.TRAJETS[0]
         self.assertAlmostEqual(pp.route(a, b, self.graphe)[0], pp.route(b, a, self.graphe)[0], places=6)
+
+
+class GrapheAtlantique(unittest.TestCase):
+    """Graphe publié de l'Atlantique (D116) : les isthmes que la trame ouvre à tort restent fermés (corrections.csv)."""
+
+    def test_groix_la_trinite_contourne_quiberon(self):
+        # L'isthme de Penthièvre (3°08'W, 47°32'-47°33'N) est trop étroit pour la trame : la route le traversait (30/12).
+        graphe = pp.charger(pp.sortie_bassin("atlantique"))
+        b = "atlantique-guides/bretagne/"
+        d, pas = pp.route(b + "Locmaria", b + "La Trinité-sur-Mer", graphe)
+        for (xa, ya), (xb, yb) in zip(pas, pas[1:]):
+            if min(xa, xb) <= -3.1385 <= max(xa, xb):
+                lat = ya + (yb - ya) * (-3.1385 - xa) / (xb - xa)
+                self.assertFalse(47.53 <= lat <= 47.56, f"la route traverse la presqu'île à {lat:.3f}° N")
+        self.assertLess(min(y for _, y in pas), 47.48)  # passe au sud de la pointe de Conguel
 
 
 if __name__ == "__main__":
