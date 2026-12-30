@@ -650,9 +650,12 @@ services, horaires) ; URL et détail dans les colonnes internes des tables.
   « peut s'échouer » ; on ne demande pas si le bateau est loué (`d.loue = true`, décision du 27/11). Membre d'une entreprise
   (30/12, essai du fondateur sur dev) : le menu « Bateau de la flotte » de `itineraire-envoi.js` se pose en tête de cette étape
   (événement `portolea:flotte`), sur le bateau gardé, sinon le premier ; sa fiche répond pour la coque, la longueur et le tirant
-  d'eau, ces questions se cachent (`suivreFlotte`) et ce que la fiche n'a pas se demande ; « Autre bateau » rend les questions.
-  Le calcul lit la longueur exacte de la fiche. Une demande qui attendait le retour de la connexion garde le bateau décrit
-  (`flotteArrive`). *Qui est le skipper* :
+  d'eau, ces questions se cachent (`suivreFlotte`) et ce que la fiche n'a pas se demande, la longueur depuis la tranche par
+  défaut ; « Autre bateau » rend les questions. Le calcul lit la longueur exacte de la fiche (`bateauLu`) : parti avant
+  l'arrivée de la flotte, il est refait quand elle arrive. Une demande qui attendait le retour de la connexion garde le bateau
+  décrit (`flotteArrive`). L'appareil ne garde que le choix fait dans le menu : un bateau décrit à la main sans la liste sous
+  les yeux (hors session, flotte pas encore validée) vaut pour la demande en cours (`bateauSaisi`, `'decrit'`).
+  *Qui est le skipper* :
   un professionnel (`pro`) ou « moi ou un équipier » (`cotier` ; `large` seulement après le geste « Autoriser la navigation de nuit »
   du programme, `nuitEnMer`). *Quel style* : les quatre styles D071, une ligne chacun. Les heures sont sous « Préciser les
   heures » dans l'étape des dates, « J'exclus les mouillages difficiles » dans celle du style. Bateau, skipper et style sont
