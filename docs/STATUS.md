@@ -1,4 +1,7 @@
 # État du projet
+- 30/12 En-tête d'ordinateur sur une ligne (validé par le fondateur le 30/12 ; pas encore en production, où le défaut existe) : à 900 et à 1 280 px, « Se connecter » et « Créer un compte »
+  passaient sur deux lignes et la recherche tombait sous 190 px. `site/assets/site.css` : ces liens ne se coupent plus, et « Créer un compte » s'efface de 900 à 1 023 px
+  et de 1 280 à 1 365 px quand la recherche est affichée (il reste en haut de l'accueil). Vérifié dans Chrome, 5 langues, visiteur et membre ; `test_entete_une_ligne`.
 - 29/12 D131 après D138, en production sur le oui du fondateur : les 80 textes étoffés caducs des pages découpées (D138) refaits par `rediger_fiches.py --lieux`
   (Opus rédige, Sonnet vérifie ; dossier avec les escales de la même ligne, « meme_ligne »), puis vérifiés fait par fait (4 agents, 1 210 faits : 729 justifiés
   par les guides, 420 confirmés sur le web, 54 sans source retirés, 7 contredits corrigés ; rapport `d131-verification-faits.md` des notes), 420 blocs traduits

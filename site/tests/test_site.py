@@ -423,6 +423,32 @@ class Accueil(unittest.TestCase):
                        "/fr/conditions/", "/fr/confidentialite/", "/fr/mentions-legales/"):  # D061 : pages légales construites
             self.assertIn(f'href="{chemin}"', pied)
 
+    def test_entete_une_ligne(self):
+        """30/12 : dès 900 px, « Se connecter » et « Créer un compte » tiennent sur une ligne et le champ de recherche garde 200 px.
+        Mesuré dans Chrome (cinq langues, visiteur et membre, barre de défilement de 17 px comprise) : « Créer un compte » s'efface
+        de 900 à 1 023 px (navigation en icônes) et de 1 280 à 1 365 px (libellés), sauf quand l'en-tête n'affiche pas la recherche."""
+        css = re.sub(r"\s+", " ", FICHIERS["assets/site.css"])
+        self.assertIn(".s-entete__actions > .n-btn { white-space: nowrap; }", css)
+        self.assertIn("@media (min-width: 900px) and (max-width: 1023px), (min-width: 1280px) and (max-width: 1365px) { "
+                      ".s-entete .s-entete__inscription { display: none; } "
+                      ".s-entete__rang:not(:has(.s-entete__recherche)) .s-entete__inscription, "
+                      ".s-page:has(.h-hero):not(.s-entete--recherche) .s-entete__inscription { display: inline-flex; } }", css)
+        # Les deux plages suivent la navigation : en icônes jusqu'à 1 279 px, en libellés ensuite.
+        self.assertIn("@media (min-width: 900px) and (max-width: 1279px) { .s-entete__nav svg.lucide { display: block; }", css)
+        # Dès 1 366 px tout s'affiche : les quatre libellés, « Se connecter » et « Créer un compte » laissent 200 px à la recherche
+        # tant qu'ils ne dépassent pas 91 caractères en tout (89 en français). Au-delà, remesurer avant de relever ce plafond.
+        for lg in i18n.LANGUES:
+            page = FICHIERS.get(f"{lg}/index.html")
+            if not page:
+                continue
+            entete = re.search(r'<header class="s-entete">(.*?)</header>', page, re.S).group(1)
+            nav = re.search(r'<nav class="s-entete__nav"[^>]*>(.*?)</nav>', entete, re.S).group(1)
+            compte = re.search(r'</details>(.*?)<details class="s-menu">', entete, re.S).group(1)
+            liens = re.findall(r"<a [^>]*>(.*?)</a>", nav, re.S) + re.findall(r'<a class="n-btn(?![^>]*data-membre)[^>]*>(.*?)</a>', compte, re.S)
+            libelles = [html.unescape(re.sub(r"<[^>]+>", "", lien)).strip() for lien in liens]  # sans l'icône ni le <span lang="fr"> d'un libellé à traduire
+            self.assertEqual(len(libelles), 6, lg)
+            self.assertLessEqual(sum(map(len, libelles)), 91, f"{lg} : en-tête à remesurer à 1 280 et 1 366 px, {libelles}")
+
     def test_aucune_ressource_externe(self):
         """Rien ne se charge ailleurs que sur le site (scripts, feuilles, images) ; seuls des liens sortent (crédits photo, réseaux)."""
         externes = re.findall(r'(?:src|<link[^>]*href)="(https?://[^"]+)"', PAGE)
