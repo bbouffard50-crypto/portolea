@@ -1,4 +1,7 @@
 # État du projet
+- 30/12 D146 Retours relevés sur nos posts Facebook (« Oui, à la demande » puis « Oui, mets en service » du fondateur) : mesure d'abord, Facebook n'envoie aucun mail de commentaire malgré des réglages justes (0 des 33 retours rangés n'aurait été capté), la collecte par mail est écartée. À la place, `outils/campagne/facebook/releve_commentaires.js` lit la page d'un post dans le Chrome du fondateur et `python3 admin/retours.py` range le relevé (`cle_source` unique, nature « à classer », nos réponses reconnues, saisies à la main rattachées au lieu d'être doublées).
+  Essais : PGlite 037 (14 vérifications), `admin/tests/test_retours.py` (14, dont le script joué sur une fausse page), un vrai post relevé deux fois sur une copie d'essai : 8 lignes et 6 saisies rattachées, puis 0. Relecture indépendante : 6 défauts corrigés.
+  Mise en service, dans cet ordre : déployer la page (`admin/retours.js` ; l'ancienne ne connaît pas « à classer »), jouer 037 ; puis le premier relevé réel, à la demande du fondateur.
 - 30/12 D145 onglet « Partenaires et concurrents » de l'admin (Campagne), commité sur le « oui » du fondateur : Sailserver (relance ~13/01), Navily et
   4 concurrents, dernière et prochaine action, statut ; `data/campagne/concurrents-partenaires.csv` lu par `admin/partenaires.py` et `partenaires.js` du Worker
   (sur main, sans redéployer). Tests `test_partenaires.py` et `partenaires.test.mjs` verts.

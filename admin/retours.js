@@ -7,7 +7,7 @@
 
   const CANAUX = { facebook: 'Facebook', mail: 'Mail', forum: 'Forum', youtube: 'YouTube', site: 'Site', autre: 'Autre' };
   const NATURES = { information: ['Information', 'modifie'], critique: ['Critique', 'archive'], question: ['Question', 'brouillon'],
-    encouragement: ['Encouragement', '0'], autre: ['Autre', '0'] };
+    encouragement: ['Encouragement', '0'], autre: ['Autre', '0'], a_classer: ['À classer', 'approx'] };
   const REPONSES = { a_repondre: ['À répondre', 'approx'], repondu: ['Répondu', 'modifie'], sans_reponse: ['Pas de réponse', '0'] };
   const SUITES = { a_traiter: ['À traiter', 'approx'], en_cours: ['En cours', 'brouillon'], utilise: ['Utilisé', 'modifie'],
     sans_suite: ['Sans suite', '0'] };
@@ -29,6 +29,7 @@
   function ligne(r) {
     const ou = el('td', {}, el('strong', {}, dateFr(r.recu_le)), aide([CANAUX[r.canal], r.origine].filter(Boolean).join(' · ')));
     if (r.sujet) ou.append(aide(`« ${r.sujet} »`));
+    if (r.cle_source) ou.append(aide('Relevé sur Facebook')); // D146 : lu dans la page du post, pas saisi à la main
     if (/^https:\/\//.test(r.lien || '')) ou.append(el('a', { class: 'a-lien', href: r.lien, target: '_blank', rel: 'noopener' }, 'ouvrir'));
     const quoi = el('td', {}, badge(NATURES[r.nature]), el('strong', {}, r.auteur || 'Auteur inconnu'), el('div', {}, extrait(r.texte)));
     const reponse = el('td', {}, badge(REPONSES[r.reponse]), r.repondu_le ? `le ${dateFr(r.repondu_le)}` : null,
