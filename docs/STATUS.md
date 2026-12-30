@@ -1,4 +1,7 @@
 # État du projet
+- 30/12 D145 onglet « Partenaires et concurrents » de l'admin (Campagne), commité sur le « oui » du fondateur : Sailserver (relance ~13/01), Navily et
+  4 concurrents, dernière et prochaine action, statut ; `data/campagne/concurrents-partenaires.csv` lu par `admin/partenaires.py` et `partenaires.js` du Worker
+  (sur main, sans redéployer). Tests `test_partenaires.py` et `partenaires.test.mjs` verts.
 - 30/12 D142 suite (« Oui, fais-le » du fondateur) : fiabilité recalculée chaque nuit par `surveillance-sources.yml` sur la branche `donnees` (`fiabilite/fiabilite.json`), servie par le Worker (repli : instantané du déploiement) ; la fiche cochée est mise à jour à l'écran tout de suite (`verifieeIci`, parité avec `noter()` : `admin/tests/test_fiabilite_admin.py`). Worker déployé. Au passage : la mise à jour de la branche `donnees` échouait (29 et 30/12) quand le déploiement dev avait poussé entre-temps (rebase sur clone superficiel) ; les deux étapes se reposent maintenant sur la pointe de la branche.
 - 29/12 D131 après D138, en production sur le oui du fondateur : les 80 textes étoffés caducs des pages découpées (D138) refaits par `rediger_fiches.py --lieux`
   (Opus rédige, Sonnet vérifie ; dossier avec les escales de la même ligne, « meme_ligne »), puis vérifiés fait par fait (4 agents, 1 210 faits : 729 justifiés

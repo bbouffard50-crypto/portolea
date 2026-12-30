@@ -10,7 +10,7 @@ Six entrées de menu, les écrans d'expert derrière « Outils » ; la page et s
   « Enregistrer » collant en bas. Photos, vidéos et infos pratiques s'enregistrent aussitôt, le reste avec « Enregistrer ».
 - **Communauté** : À traiter (`vue-moderation`, l'ancien « À valider », avec en bas les avis qui contredisent une fiche), Avis (historique par statut), Membres (deux filtres).
 - **Publier** (`vue-publications`) : portolea.com et le site d'essai, « Mettre à jour le site d'essai » (`construire`) et « Publier sur portolea.com » (`p-promouvoir`), historique sous « Détails ».
-- **Campagne** : Envois, Retours (`vue-retours`, D143 : ce qu'on nous dit hors du site, notre réponse, la suite donnée), Annuaires, Concurrents (`vue-concurrents`, D140 : ce que les plaisanciers citent), Clics vers les partenaires.
+- **Campagne** : Envois, Retours (`vue-retours`, D143 : ce qu'on nous dit hors du site, notre réponse, la suite donnée), Annuaires, Concurrents (`vue-concurrents`, D140 : ce que les plaisanciers citent), Partenaires et concurrents (`vue-partenaires`, D145 : dernière et prochaine action par acteur), Clics vers les partenaires.
 - **Outils ▾** : tableau d'édition en série (`vue-tableaux`), importer / exporter des fiches (fenêtre `d-import`), tracés Google Earth à rattacher, surveillance des sites sources (`vue-sources`), ajouter un point sur la carte, se déconnecter.
 Chaque écran garde `vue-<nom>` et `voir-<nom>` et se recharge à l'événement `<nom>` que `basculer()` émet à chaque ouverture. Téléphone : le menu passe en bas
 (Aujourd'hui, Fiches, Communauté, Publier, Plus), les tableaux `a-table--cartes` deviennent des cartes. Le reste de ce document décrit les écrans un à un.
@@ -187,3 +187,6 @@ Robot de vérification (18/12) : `node admin/cloudflare/robot_admin.mjs` après 
 
 ## Retours (D143, 29/12/2026)
 Onglet « Retours » de Campagne : ce qu'on nous dit hors du site (groupes Facebook, réponses à nos mails, forums, YouTube), un retour par ligne avec notre réponse et ce qu'on en a fait ; filtres « à répondre », « à traiter », recherche ; l'accueil compte ceux qui attendent. Table privée `retours_recus` de Supabase (migration 036) : noms et textes ne vont jamais dans le dépôt. En local `admin/retours.py`, en ligne `retours.js` du Worker, mêmes requêtes (`retours.test.mjs`) ; `/api/retours` lit, `/api/retour` ajoute, corrige ou supprime.
+
+## Partenaires et concurrents (D145, 30/12/2026)
+Onglet de Campagne : une ligne par acteur (concurrent, partenaire, partenaire potentiel), site, ce qu'il apporte, dernière action et sa date, prochaine action (échue en tête), statut. Tenu dans `data/campagne/concurrents-partenaires.csv` (entreprises seulement, ni nom de personne ni e-mail : le fichier les refuse) ; en local `admin/partenaires.py`, en ligne `partenaires.js` du Worker, qui lit le fichier sur main (sans redéployer). Lecture seule : mettre le CSV à jour après chaque action.

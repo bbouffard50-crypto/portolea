@@ -57,6 +57,7 @@ import publications  # noqa: E402
 import campagnes  # noqa: E402
 import concurrents  # noqa: E402
 import retours  # noqa: E402
+import partenaires  # noqa: E402
 import zones_mouillages  # noqa: E402
 
 imp = donnees.imp
@@ -78,7 +79,7 @@ STATIQUES = {"/": (ICI / "index.html", "text/html"), "/admin.js": (ICI / "admin.
              "/campagnes.js": (ICI / "campagnes.js", "text/javascript"),
              "/sorties.js": (ICI / "sorties.js", "text/javascript"), "/annuaires.js": (ICI / "annuaires.js", "text/javascript"),
              "/accueil.js": (ICI / "accueil.js", "text/javascript"),
-             "/concurrents.js": (ICI / "concurrents.js", "text/javascript"), "/retours.js": (ICI / "retours.js", "text/javascript"),
+             "/concurrents.js": (ICI / "concurrents.js", "text/javascript"), "/retours.js": (ICI / "retours.js", "text/javascript"), "/partenaires.js": (ICI / "partenaires.js", "text/javascript"),
              "/admin.css": (ICI / "admin.css", "text/css"), "/tokens.css": (RACINE / "design-system/tokens.css", "text/css")}
 VALEURS_SERVICE = ("", "oui", "non", "?")
 TARIFS = ("", "gratuit", "payant")
@@ -992,6 +993,11 @@ class Admin(http.server.BaseHTTPRequestHandler):
         if url.path == "/api/retours":  # vue « Retours » : ce qu'on nous dit hors du site, réponse, suite donnée (D143)
             try:
                 return self.repondre(200, retours.lister())
+            except ValueError as err:
+                return self.repondre(503, {"erreur": str(err)})
+        if url.path == "/api/partenaires":  # vue « Partenaires et concurrents » : dernière et prochaine action (D145)
+            try:
+                return self.repondre(200, partenaires.lister())
             except ValueError as err:
                 return self.repondre(503, {"erreur": str(err)})
         if url.path == "/api/campagnes":  # vue « Campagnes » : envois et relances du programme de Gmail (D098)

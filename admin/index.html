@@ -24,6 +24,7 @@
   <script src="accueil.js" defer></script>
   <script src="concurrents.js" defer></script>
   <script src="retours.js" defer></script>
+  <script src="partenaires.js" defer></script>
 </head>
 <body>
   <header class="a-tete">
@@ -392,6 +393,7 @@
       <button type="button" role="tab" id="voir-retours" data-vue="retours" aria-selected="false">Retours</button>
       <button type="button" role="tab" id="voir-annuaires" data-vue="annuaires" aria-selected="false">Annuaires</button>
       <button type="button" role="tab" id="voir-concurrents" data-vue="concurrents" aria-selected="false">Concurrents</button>
+      <button type="button" role="tab" id="voir-partenaires" data-vue="partenaires" aria-selected="false">Partenaires et concurrents</button>
       <button type="button" role="tab" id="voir-sorties" data-vue="sorties" aria-selected="false">Clics vers les partenaires</button>
     </div>
     <main id="vue-campagnes" class="a-moderation" hidden>
@@ -548,6 +550,21 @@
           <p id="k-m-message" class="a-message" aria-live="polite"></p>
         </form>
       </dialog>
+    </main>
+    <main id="vue-partenaires" class="a-moderation" hidden>
+      <div class="a-moderation__barre">
+        <select id="cp-type" aria-label="Filtrer par type">
+          <option value="tous">Tous</option><option value="partenaires">Partenaires</option><option value="concurrents">Concurrents</option>
+        </select>
+        <input type="search" id="cp-q" placeholder="Nom, action, apport" aria-label="Chercher un concurrent ou un partenaire">
+        <p id="cp-resume" class="a-aide"></p>
+      </div>
+      <p id="cp-message" class="a-message" aria-live="polite"></p>
+      <div class="a-table-defile"><table class="a-table a-retours a-table--cartes">
+        <thead><tr><th>Acteur</th><th>Ce qu’il apporte ou représente</th><th>Dernière action</th><th>Prochaine action</th><th>Statut</th></tr></thead>
+        <tbody id="cp-corps"></tbody>
+      </table></div>
+      <p class="a-aide">Tenu dans data/campagne/concurrents-partenaires.csv : entreprises seulement, ni nom de personne ni adresse e-mail.</p>
     </main>
     <main id="vue-sorties" class="a-moderation" hidden>
       <div class="a-moderation__barre">
