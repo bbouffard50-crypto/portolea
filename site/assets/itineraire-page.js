@@ -134,11 +134,13 @@
   function ico(nom) { return '<svg class="lucide" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-' + nom + '"></use></svg>'; }
   function nombre(x, decimales) { return x.toFixed(decimales == null ? 1 : decimales).replace('.', LANGUE.slice(0, 2) === 'en' ? '.' : ',').replace(/[.,]0$/, ''); }
   function metres(x) { return String(Math.round(x * 100) / 100).replace('.', LANGUE.slice(0, 2) === 'en' ? '.' : ','); }   // 12,8 ; 1,25 ; 2 : la fiche d'un bateau, au centimètre
-  function milles(x, decimales) { return x < 2 ? T('{n} mille', { n: nombre(x, decimales) }) : T('{n} milles', { n: nombre(x, decimales) }); }
+  function milles(x, decimales) { var n = nombre(x, decimales); return +n.replace(',', '.') < 2 ? T('{n} mille', { n: n }) : T('{n} milles', { n: n }); }   // l'accord suit le nombre écrit : 1,96 s'écrit « 2 milles »
   /* « noce|nocy » (polonais) : 2 à 4 (sauf 12 à 14), puis les autres nombres. */
-  function pluriel(n, mot, mots) {
+  function pluriel(n, mot, mots) { return n + ' ' + forme(n, mot, mots); }
+  /* Le mot seul, quand le nombre s'écrit à part (« <strong>12</strong> postojów », recette du 30/12) : la même règle. */
+  function forme(n, mot, mots) {
     var m = n > 1 ? mots || mot + 's' : mot, f = m.split('|'), d = n % 10, c = n % 100;
-    return n + ' ' + (f.length < 2 ? m : d >= 2 && d <= 4 && (c < 12 || c > 14) ? f[0] : f[1]);
+    return f.length < 2 ? m : d >= 2 && d <= 4 && (c < 12 || c > 14) ? f[0] : f[1];
   }
   function heure(hhmm) { var p = hhmm.split(':'); return LANGUE.slice(0, 2) !== 'fr' ? +p[0] + ':' + p[1] : +p[0] + ' h' + (p[1] === '00' ? '' : ' ' + p[1]); }
   function duree(h) { var m = Math.round(h * 60), hh = Math.floor(m / 60), mm = m % 60, fr = LANGUE.slice(0, 2) === 'fr'; return hh ? hh + ' h' + (mm ? ' ' + ('0' + mm).slice(-2) + (fr ? '' : ' min') : '') : mm + ' min'; }   // « 1 h 30 », hors français « 1 h 30 min »
@@ -178,12 +180,12 @@
   function lieu(cle) { return moteur.lieu(cle); }
   function fiche(cle) { return F.escales[cle] || {}; }
   function court(cle) { return fiche(cle).c || lieu(cle).n; }
-  function ile(l) { return D.zones[l.z] || D.zones[l.p] || ''; }
+  function ile(l) { return nomZone(l.z) || nomZone(l.p); }
   /* L'île de l'escale, à défaut son pays (« Bequia », « Martinique ») : ce que l'équipage cherche, quand « Côte sud » ne lui dit rien. */
   function ileOuPays(l) {
     var m = l.z.split('/');
-    for (var n = m.length; n > 0; n--) if (m[n - 1].indexOf('ile:') === 0) return D.zones[m.slice(0, n).join('/')] || D.zones[l.p] || '';
-    return D.zones[l.p] || '';
+    for (var n = m.length; n > 0; n--) if (m[n - 1].indexOf('ile:') === 0) return nomZone(m.slice(0, n).join('/')) || nomZone(l.p);
+    return nomZone(l.p);
   }
   /* Le nom d'un pays dans la langue de la page (D.np, Wikidata) ; en français, celui des zones. */
   function nomLocal(code) {
@@ -191,6 +193,7 @@
     return (D.np && D.np[code] && D.np[code][LANGUE.slice(0, 2)]) || D.zones[code] || '';
   }
   function pays(code) { return nomLocal(code) || D.zones[code] || code; }
+  function nomZone(code) { return nomLocal(code) || D.zones[code] || ''; }   // « Côte sud » : « South coast »
   /* Seuil ou écluse (D118) : la fenêtre d'accès autour de la pleine mer, calculée par le moteur, ou la consigne sans heures. */
   /* Courant général de l'étape (D123) : direction où il porte, correction de cap et dérive sans correction ; indicatif. */
   function rose(d) {
@@ -315,7 +318,7 @@
           var px = x(iles[z].lo / iles[z].n), py = y(iles[z].la / iles[z].n);
           if (poses.length > 8 || py < 56 || py > H - 40 || px < 60 || px > L - 60 || poses.some(function (q) { return Math.abs(q[0] - px) < 90 && Math.abs(q[1] - py) < 20; })) return;
           poses.push([px, py]);
-          h += '<text class="i-planche__nom" x="' + px + '" y="' + py + '" text-anchor="middle">' + esc(D.zones[z]) + '</text>';
+          h += '<text class="i-planche__nom" x="' + px + '" y="' + py + '" text-anchor="middle">' + esc(nomZone(z)) + '</text>';
         });
         return h;
       } };
@@ -367,7 +370,7 @@
       if (libre(px - 14, py, 18, 12)) { poses.push([px - 14, py]); textes += '<text class="i-planche__num" x="' + (px - 9) + '" y="' + (py + 4) + '" text-anchor="end">' + (n + 1) + '</text>'; }
     });
     Object.keys(iles).forEach(function (z) {
-      var nom = D.zones[z] || D.zones[z.slice(0, 2)] || '', large = nom.length * 6.8, px = Math.min(iles[z].x + 10, L - 6 - large), py = iles[z].y / iles[z].n + 4;
+      var nom = nomZone(z) || nomZone(z.slice(0, 2)), large = nom.length * 6.8, px = Math.min(iles[z].x + 10, L - 6 - large), py = iles[z].y / iles[z].n + 4;
       if (!nom || py < 14 || py > H - 8 || !libre(px + large / 2, py, large / 2 + 12, 13)) return;
       poses.push([px + large / 2, py]);
       textes += '<text class="i-planche__nom" x="' + px + '" y="' + py + '">' + esc(nom) + '</text>';
@@ -1204,7 +1207,12 @@
       + (fi.rg && fi.rg[3] ? ' <span class="n-badge n-badge--top">' + ico('star') + T('Top mouillage') + '</span>' : '') + '</h4>'
       + (fi.tx ? '<p>' + esc(fi.tx) + '</p>' : '')
       + (faits.length ? '<ul class="i-faits">' + faits.map(function (t) { return '<li>' + ico(t[0]) + '<span>' + esc(t[1]) + '</span></li>'; }).join('') + '</ul>' : '')
-      + (l.u ? '<p><a class="i-lien" href="' + esc(l.u) + '" target="_blank" rel="noopener">' + T('La fiche complète {lieu}', { lieu: esc(de(court(cle))) }) + ico('chevron-right') + '</a></p>' : '') + '</section>';
+      + lienFiche(cle) + '</section>';
+  }
+  /* Le lien vers la fiche de l'escale : sous le mouillage d'une nuit, et seul le dernier jour quand il n'a pas de nuit (recette du 30/12). */
+  function lienFiche(cle) {
+    var l = lieu(cle);
+    return l && l.u ? '<p><a class="i-lien" href="' + esc(l.u) + '" target="_blank" rel="noopener">' + T('La fiche complète {lieu}', { lieu: esc(de(court(cle))) }) + ico('chevron-right') + '</a></p>' : '';
   }
   function blocVideos(cle) {
     var vi = fiche(cle).vi;
@@ -1311,7 +1319,7 @@
       if (!t || !t.a) continue;
       if (deja.some(function (d) { return d === z || d.indexOf(z + '/') === 0; })) return '';
       var nuits = programme.jours.filter(function (g) { return g.nuit && (lieu(g.nuit).z === z || lieu(g.nuit).z.indexOf(z + '/') === 0); }).length;
-      return '<div class="i-chapitre"><p class="i-chapitre__nom">' + drapeau(l.p) + '<strong>' + esc(D.zones[z]) + '</strong><span>' + T('{duree} ici', { duree: pluriel(nuits, T('nuit'), T('nuits')) }) + '</span></p><p>' + esc(t.a) + '</p></div>';
+      return '<div class="i-chapitre"><p class="i-chapitre__nom">' + drapeau(l.p) + '<strong>' + esc(nomZone(z)) + '</strong><span>' + T('{duree} ici', { duree: pluriel(nuits, T('nuit'), T('nuits')) }) + '</span></p><p>' + esc(t.a) + '</p></div>';
     }
     return '';
   }
@@ -1431,6 +1439,7 @@
     if (x === 0) h += preparer(programme);   // dans la première feuille : on ne le saute pas en ouvrant le premier jour
     h += blocClearance(x) + fil(f, x) + (dernier ? restitution() : '');
     if (f.nuit) h += blocFaire(cle, x) + blocTerre(cle) + blocVivres(f, x) + blocMouillage(cle, f.rouleuse) + blocVideos(cle);
+    else if (dernier) h += lienFiche(cle);
     if (f.etape) h += '<details class="i-plus i-calcul"><summary>' + T('Le calcul de l’étape') + '</summary><p>' + calcul(f.etape) + '</p></details>';
     if (f.nuit && !(f.apresNuitEnMer && (programme.jours[passage(x)] || {}).nuitsEnMer > 1)) h += '<div class="i-autres"><button class="n-btn n-btn--discret" type="button" data-autres="' + f.j + '">' + ico('refresh-cw') + T('Changer d’escale') + '</button><ul class="i-autres__liste" data-autres-liste hidden></ul></div>';
     return h + '</div></li>';
@@ -1495,7 +1504,7 @@
       + (demande.retour && demande.retour !== demande.depart ? T(', bateau rendu {lieu}', { lieu: esc(a(court(demande.retour))) }) : '') + '.' + suppose + '</p>'
       + demandeDite(p) + '</div>'
       + '<ul class="i-totaux"><li><strong>' + nombre(p.total.nm, 0) + '</strong> ' + T('milles') + '</li><li><strong>' + duree(p.total.heures) + '</strong> ' + T('de mer') + '</li>'
-      + '<li><strong>' + escalesVues.length + '</strong> ' + (escalesVues.length > 1 ? T('escales') : T('escale')) + '</li><li><strong>' + iles.length + '</strong> ' + (iles.length > 1 ? T('îles ou côtes') : T('île')) + '</li></ul>'
+      + '<li><strong>' + escalesVues.length + '</strong> ' + forme(escalesVues.length, T('escale'), T('escales')) + '</li><li><strong>' + iles.length + '</strong> ' + forme(iles.length, T('île'), T('îles ou côtes')) + '</li></ul>'
       // Garder, envoyer, imprimer : sous les chiffres au téléphone, à côté du titre à l'ordinateur.
       + '<div class="v-actions i-actions i-actions--tete">' + actions() + '</div>'
       + souhaits(p) + ruban(p)
@@ -1787,7 +1796,7 @@
   function enBref(nuits) {
     var morceaux = [court(demande.depart) + (demande.retour && demande.retour !== demande.depart ? ' → ' + court(demande.retour) : ''), pluriel(nuits, T('nuit'), T('nuits'))];
     (demande.visiter || []).forEach(function (z) {
-      var nom = D.zones[z] || (lieu(z) ? court(z) : z);
+      var nom = nomZone(z) || (lieu(z) ? court(z) : z);
       if (morceaux.indexOf(nom) < 0) morceaux.push(nom);   // « Grenadines » de la Grenade et de Saint-Vincent : un seul nom
     });
     morceaux.push(bateauDit());
@@ -2910,7 +2919,7 @@
     fin.className = 'i-cine__fin'; fin.setAttribute('aria-labelledby', 'i-cine-fin-titre');
     fin.innerHTML = '<p class="i-surtitre">' + T('Croisière déroulée') + '</p><h2 class="i-cine__fin-titre" id="i-cine-fin-titre">' + esc(titreVoyage(p)) + '</h2>'
       + '<ul class="i-cine__totaux"><li><strong>' + nombre(p.total.nm, 0) + '</strong> ' + T('milles') + '</li><li><strong>' + duree(p.total.heures) + '</strong> ' + T('de mer') + '</li>'
-      + '<li><strong>' + escales.length + '</strong> ' + (escales.length > 1 ? T('escales') : T('escale')) + '</li><li><strong>' + iles.length + '</strong> ' + (iles.length > 1 ? T('îles ou côtes') : T('île'))
+      + '<li><strong>' + escales.length + '</strong> ' + forme(escales.length, T('escale'), T('escales')) + '</li><li><strong>' + iles.length + '</strong> ' + forme(iles.length, T('île'), T('îles ou côtes'))
       + '</li><li><strong>' + cine.pays.length + '</strong> ' + T('pays') + '</li></ul>'
       + '<div class="v-actions"><button class="n-btn n-btn--primaire" type="button" data-enregistrer>' + ico('send') + T('Enregistrer / Envoyer') + '</button>'
       + '<button class="n-btn n-btn--secondaire" type="button" data-cine="revoir">' + ico('refresh-cw') + T('Revoir') + '</button>'

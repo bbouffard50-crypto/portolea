@@ -326,7 +326,15 @@
     (logo ? rpc('mon_equipe').then(function (rows) { return rows.length === 1 ? stockage(logo, { method: 'DELETE' }) : null; }).catch(function () {})
           : Promise.resolve())
       .then(function () { return sb.api('/rest/v1/rpc/supprimer_mon_compte', { method: 'POST', corps: {} }); })
-      .then(function () { sb.oublier(); location.href = URL_CONNEXION + '#supprime'; }, function (e) { dire(e.message); });
+      .then(function () {
+        // Ce que l'appareil gardait (bateau du générateur D147, recherches, fiches vues, demande en cours) part avec le compte,
+        // comme l'annonce la page (recette du 30/12). Les papiers de clearance ont leur propre bouton « Effacer » (D099).
+        try {
+          ['portolea.itineraire.profil', 'portolea.recherches', 'portolea.fiches'].forEach(function (k) { localStorage.removeItem(k); });
+          ['portolea.itineraire', 'portolea.itineraire.lancer'].forEach(function (k) { sessionStorage.removeItem(k); });
+        } catch (x) { /* stockage refusé : rien n'y était gardé */ }
+        sb.oublier(); location.href = URL_CONNEXION + '#supprime';
+      }, function (e) { dire(e.message); });
   }
 
   /* ---- Mon entreprise (D048, docs/COMPTE-ENTREPRISE.md) ---- */

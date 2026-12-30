@@ -859,5 +859,73 @@ class BaseDuLoueur(unittest.TestCase):
             None])  # son propre bateau
 
 
+class Finitions(unittest.TestCase):
+    """Recette du 30/12/2026 (D147), « Oui, prépare-les » du fondateur : accords, noms traduits, lien du dernier jour, tuiles."""
+
+    def node(self, code):
+        return json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
+
+    @unittest.skipUnless(shutil.which("node"), "node absent")
+    def test_milles_au_nombre_ecrit(self):
+        # « J4 Anse Mamin 2 mille · 1 h » : 1,96 mille s'écrivait « 2 » au singulier ; l'accord suit maintenant le nombre écrit.
+        r = self.node("\n".join(["let LANGUE = 'fr';", "function T(s, v) { return s.replace(/\\{(\\w+)\\}/g, (m, k) => v[k]); }",
+                                 fonction(SCRIPT, "nombre"), fonction(SCRIPT, "milles"),
+                                 "const fr = [milles(1.96, 0), milles(1.4, 0), milles(1.5), milles(1.96), milles(0.4), milles(12.4, 0)];",
+                                 "LANGUE = 'en';", "console.log(JSON.stringify([fr, [milles(1.5), milles(1.96, 0)]]));"]))
+        self.assertEqual(r, [["2 milles", "1 mille", "1,5 mille", "2 milles", "0,4 mille", "12 milles"], ["1.5 mille", "2 milles"]])
+
+    @unittest.skipUnless(shutil.which("node"), "node absent")
+    def test_totaux_au_pluriel_polonais(self):
+        # « 12 postoje », « 9 wyspy » : après 5 (et 12 à 14), le polonais prend la seconde forme ; les totaux écrivent le nombre à part.
+        r = self.node("\n".join([fonction(SCRIPT, "forme"), fonction(SCRIPT, "pluriel"),
+                                 "const e = ['postój', 'postoje|postojów'], i = ['wyspa', 'wyspy lub wybrzeża|wysp lub wybrzeży'];",
+                                 "console.log(JSON.stringify([[1, 3, 5, 12, 22, 25].map(n => forme(n, e[0], e[1])), forme(9, i[0], i[1]), forme(4, i[0], i[1]),",
+                                 "  pluriel(5, 'noc', 'noce|nocy'), forme(12, 'escale', 'escales'), forme(1, 'escale', 'escales')]));"]))
+        self.assertEqual(r, [["postój", "postoje", "postojów", "postojów", "postoje", "postojów"], "wysp lub wybrzeży", "wyspy lub wybrzeża",
+                             "5 nocy", "escales", "escale"])
+        self.assertEqual(SCRIPT.count("forme(escalesVues.length, T('escale'), T('escales'))") + SCRIPT.count("forme(escales.length, T('escale'), T('escales'))"), 2)
+        self.assertEqual(SCRIPT.count("forme(iles.length, T('île'), T('îles ou côtes'))"), 2)
+        import i18n
+        pl = i18n.lire("pl")
+        self.assertEqual(pl[i18n.empreinte("escales")], "postoje|postojów")
+        self.assertEqual(pl[i18n.empreinte("îles ou côtes")], "wyspy lub wybrzeża|wysp lub wybrzeży")
+        # la carte du monde écrit aussi « 1 379 escales » sous chaque bassin, avec la même ligne
+        zones = (ICI.parent / "assets/carte-zones.js").read_text(encoding="utf-8")
+        r = self.node("\n".join(["let mot = 'postoje|postojów'; const T = () => mot;", fonction(zones, "compteEscales"),
+                                 "const pl = [compteEscales(1379, 'pl'), compteEscales(23, 'pl'), compteEscales(212, 'pl')];",
+                                 "mot = 'escales'; console.log(JSON.stringify([pl, compteEscales(1379, 'fr')]));"]))
+        self.assertEqual(r, [["1379 postojów", "23 postoje", "212 postojów"], "1 379 escales"])
+
+    def test_titre_espagnol_sans_article(self):
+        # « Rumbo a Granadinas » : un archipel prend l'article en espagnol (las Granadinas, los Roques) ; le titre dit la destination.
+        import i18n
+        self.assertEqual(i18n.lire("es")[i18n.empreinte("Cap sur {lieux}")], "Destino: {lieux}")
+
+    @unittest.skipUnless(shutil.which("node"), "node absent")
+    def test_ile_et_pays_dans_la_langue_de_la_page(self):
+        # « Port de Plaisance de Propriano — Corse » sur la page anglaise : l'île, le pays et les zones prennent le nom de la langue (D.np).
+        r = self.node("\n".join(["let LANGUE = 'en';", "const D = {zones: {FR: 'France', 'FR/ile:Corse': 'Corse', GD: 'Grenade'},",
+                                 "  np: {'FR/ile:Corse': {en: 'Corsica', de: 'Korsika'}, GD: {en: 'Grenada'}}};"]
+                                + [fonction(SCRIPT, n) for n in ("nomLocal", "pays", "nomZone", "ile", "ileOuPays")] + [
+                                 "const corse = {z: 'FR/ile:Corse', p: 'FR'}, grenade = {z: 'GD', p: 'GD'};",
+                                 "const en = [ileOuPays(corse), ile(grenade), ile(grenade) === pays('GD')];",
+                                 "LANGUE = 'fr'; console.log(JSON.stringify([en, ileOuPays(corse), ile(grenade)]));"]))
+        self.assertEqual(r, [["Corsica", "Grenada", True], "Corse", "Grenade"])
+        self.assertNotIn("esc(D.zones[z])", SCRIPT)  # titres de chapitre et noms de la planche
+        self.assertIn("var nom = nomZone(z) || (lieu(z) ? court(z) : z);", fonction(SCRIPT, "enBref"))  # la demande du bloc de connexion
+
+    def test_lien_de_fiche_le_dernier_jour(self):
+        # Le dernier jour, sans nuit, n'avait pas de lien vers la fiche du port d'arrivée.
+        self.assertIn("else if (dernier) h += lienFiche(cle);", SCRIPT)
+        self.assertIn("+ lienFiche(cle) + '</section>'", fonction(SCRIPT, "blocMouillage"))
+        self.assertIn("T('La fiche complète {lieu}'", fonction(SCRIPT, "lienFiche"))
+
+    def test_tuiles_des_coques_sur_petit_telephone(self):
+        # « Monocoqu / e » de 320 à 375 px : sur un petit téléphone, la tuile garde son mot entier. Le plus long, « Monokadłub »,
+        # fait 65 px à 12,16 px pour 62 px de place à 320 px : à 3,6 % et 1 px de marge, il tient (mesuré en cinq langues, 320 à 414 px).
+        self.assertRegex(STYLES, r"@media \(max-width: 420px\) \{[^}]*\n  \.i-choix--3 \.i-choix__carte \{ padding-inline: 1px; "
+                                 r"font-size: clamp\(11px, 3\.6vw, 15px\); hyphens: auto; \}")
+
+
 if __name__ == "__main__":
     unittest.main()
