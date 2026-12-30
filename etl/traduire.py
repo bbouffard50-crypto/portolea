@@ -11,7 +11,8 @@ Usage : python3 etl/traduire.py                     état : par langue, pages pu
 Le site est assemblé (site/build.py) : site/i18n.py relève, pour chaque langue, les blocs sans traduction et les pages omises.
 Chaque bloc est un texte français avec des marqueurs ⟦n⟧ à la place des balises. Un lot est soumis avec le glossaire
 nautique (data/traductions/glossaire.csv) et un schéma JSON de sortie ; chaque traduction est vérifiée par code (marqueurs,
-nombres, adresses web, longueur, rien d'inchangé pour une phrase) puis écrite dans data/traductions/<lg>.csv. Les refus vont
+nombres, adresses web, longueur, rien d'inchangé pour une phrase, longitudes et secteurs abrégés à l'image du source) puis
+écrite dans data/traductions/<lg>.csv. Les refus vont
 dans data/review/traductions-defauts.csv et seront représentés au prochain passage. Le script est idempotent : il ne retraduit
 jamais un bloc présent dans le CSV ; un texte source modifié a une autre empreinte et redevient « à traduire ».
 """
@@ -29,6 +30,7 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE / "site"))
 sys.path.insert(0, str(RACINE / "etl"))
+import corriger_secteurs  # noqa: E402
 import i18n  # noqa: E402
 from completer_ia import lire_reponse, trouver_cli  # noqa: E402
 
@@ -38,6 +40,8 @@ VERROU = RACINE / "data/review/traduction-auto.verrou"  # une seule traduction a
 ECHECS_MAX = 3  # appels ratés d'affilée : Claude ne répond pas (bac à sable, hors ligne), inutile d'insister
 ECRITES = 0  # traductions écrites par ce processus (la traduction automatique reconstruit le site s'il y en a)
 LANGUE = {"en": "anglais", "de": "allemand", "es": "espagnol", "pl": "polonais"}
+ROSE = {"en": "N, NE, E, SE, S, SW, W, NW", "de": "N, NO, O, SO, S, SW, W, NW", "es": "N, NE, E, SE, S, SO, O, NO",
+        "pl": "N, NE, E, SE, S, SW, W, NW"}  # la rose française N, NE, E, SE, S, SO, O, NO dans chaque langue
 TAILLE_LOT, MOTS_LOT, DELAI = 80, 1500, 600  # blocs et mots par lot, délai d'un appel (s)
 SCHEMA = {"type": "object", "required": ["traductions"],
           "properties": {"traductions": {"type": "array", "items": {
@@ -55,6 +59,9 @@ Règles :
   îles prennent leur nom usuel en {langue} (Grenade → {exemple}).
 - Garde tous les nombres, unités, prix, canaux VHF, téléphones, adresses web et e-mails ; adapte seulement la ponctuation des
   nombres à la langue. « m » reste le mètre, « M » le mille nautique, « nd » devient l'abréviation locale du nœud.
+- Points cardinaux abrégés : en français « O » est l'ouest. La rose N, NE, E, SE, S, SO, O, NO s'écrit en {langue}, dans le même
+  ordre : {rose}. Une longitude ouest « 61°05,00′ O » s'écrit « 61°05,00′ {ouest} ». Garde chaque liste de secteurs entière et
+  dans son ordre, sans la résumer ni la mettre en toutes lettres.
 - Garde la syntaxe Markdown ou les symboles (·, —, ›) tels quels s'il y en a.
 - Glossaire (français → {langue}) :
 {glossaire}
@@ -70,7 +77,7 @@ def glossaire(lg):
 
 def consigne(lg):
     exemple = {"en": "Grenada", "de": "Grenada", "es": "Granada", "pl": "Grenada"}[lg]
-    return SYSTEME.format(langue=LANGUE[lg], exemple=exemple, glossaire=glossaire(lg))
+    return SYSTEME.format(langue=LANGUE[lg], exemple=exemple, glossaire=glossaire(lg), rose=ROSE[lg], ouest=ROSE[lg].split(", ")[6])
 
 
 def commande(cli, lg, modele):
@@ -155,8 +162,9 @@ def reparer(source, texte):
     return texte
 
 
-def defauts(source, texte):
-    """Les défauts d'une traduction : [] si elle est recevable."""
+def defauts(source, texte, lg=None):
+    """Les défauts d'une traduction : [] si elle est recevable. Avec la langue, les longitudes et les secteurs abrégés
+    doivent être l'image de ceux du source (etl/corriger_secteurs.py) : « O » resté tel quel dit l'est en allemand."""
     d = []
     if not texte or not texte.strip():
         return ["vide"]
@@ -176,6 +184,8 @@ def defauts(source, texte):
     titre = len(mots) <= 8 and not re.search(r"[.!?;]", source) and sum(m[:1].isupper() for m in mots) >= 2  # « Auberge de la Roche d'Or »
     if len(mots) >= 5 and " ".join(texte.split()) == " ".join(source.split()) and MOTS_FR.search(source) and not (nom_propre or titre):
         d.append("inchangé")
+    if lg and corriger_secteurs.examiner(source, texte, lg) != (texte, []):
+        d.append("secteurs")
     return d
 
 
@@ -246,7 +256,8 @@ def traduire_langue(cli, lg, manquants, modele, taille, mots, limite=0):
         bonnes, mauvaises = {}, []
         for i, source in enumerate(lot):
             texte = reparer(source, (reponses.get(i) or "").strip())
-            d = defauts(source, texte)
+            texte = corriger_secteurs.examiner(source, texte, lg)[0]  # « 2°17,05′ O », « SO, O, NO » recopiés : réécrits dans la langue
+            d = defauts(source, texte, lg)
             (bonnes.__setitem__(source, texte) if not d else mauvaises.append((source, texte, d)))
         if bonnes:
             i18n.ecrire(lg, bonnes)
