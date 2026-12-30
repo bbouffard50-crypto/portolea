@@ -2,16 +2,24 @@
 
 Points cardinaux des traductions (sécurité de navigation) : « O » est l'ouest en français et l'est (Ost) en allemand. Aucune
 ligne de data/traductions/{de,pl,en}.csv ne garde une longitude ouest écrite « O » ni une liste de secteurs qui n'est pas
-l'image de celle du source ; etl/traduire.py réécrit ce qu'il peut et refuse le reste (défaut « secteurs »).
+l'image de celle du source ; etl/traduire.py réécrit ce qu'il peut et refuse le reste (défaut « secteurs »). Ce que les tables
+ne voient pas (rose d'abri et graduations de la carte en SVG, data-copier du bouton « Copier ») suit la rose de la langue
+(i18n.ROSE) ; test_site.PointsCardinauxTraduits le vérifie sur toutes les pages construites.
 """
+import html
+import re
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI.parent))
 sys.path.insert(0, str(ICI.parent.parent / "etl"))
+import composants  # noqa: E402
 import corriger_secteurs as cs  # noqa: E402
+import i18n  # noqa: E402
+import page_lieu  # noqa: E402
 import traduire  # noqa: E402
 
 ABRI = "Le mouillage est abrité des secteurs N, SE, S, SO, O, NO ; la houle de NE, E y fait rouler."
@@ -83,6 +91,49 @@ class Tables(unittest.TestCase):
                 _, corrigees, a_trancher = cs.passer(lg)
                 self.assertEqual(sorted(corrigees)[:20], [], "abréviations françaises restées dans la traduction")
                 self.assertEqual([(r["cle"], e) for r, e in a_trancher][:20], [], "secteurs qui ne sont pas l'image du source")
+
+
+class HorsDesTables(unittest.TestCase):
+    """Ce que les tables ne voient pas (SVG opaques, attribut data-copier) : la page traduite l'écrit dans la rose de sa langue.
+    Page faite des vraies fonctions de la fiche ; la table traduit les coordonnées comme data/traductions (corriger_secteurs)."""
+
+    def traduire(self, page, lg):
+        with mock.patch.object(i18n, "lire", lambda lg: {}), mock.patch.object(i18n, "gabarits", lambda lg: {}):
+            vide = i18n.Traducteur(lg)
+            vide.html(page)
+        table = {i18n.empreinte(s): cs.examiner(s, s, lg)[0] if lg in cs.LANGUES else s for s in vide.manquants}
+        if lg == "de":  # 372 des 890 longitudes est de de.csv s'écrivent « O » (Ost)
+            table = {k: re.sub(r"′ E(?=⟦)", "′ O", t) for k, t in table.items()}
+        with mock.patch.object(i18n, "lire", lambda lg: table), mock.patch.object(i18n, "gabarits", lambda lg: {}):
+            tr = i18n.Traducteur(lg)
+            t = tr.html(page)
+        self.assertIsNotNone(t, tr.manquants)
+        return t
+
+    def test_rose_graduations_et_copie(self):
+        for (lat, lon), ouest in (((12.4667, -61.4833), True), ((43.1, 5.9), False)):  # Tyrrel Bay ; rade d'Hyères (est)
+            lieu = {"lat": lat, "lon": lon, "type": "mouillage", "ext_key": "essai"}
+            carte, _ = page_lieu.carte(None, lieu, {"carte": {}}, [])
+            page = (f'<html lang="fr"><body><div class="n-rose">{composants.rose({"SO", "O", "NO"}, "Abrité des secteurs SO, O, NO")}'
+                    f"</div>{carte}{page_lieu.bloc_coord(lieu)}</body></html>")
+            for lg in ("de", "en", "pl", "es"):
+                with self.subTest(langue=lg, lon=lon):
+                    t = self.traduire(page, lg)
+                    rose = dict(zip(i18n.ROSE_FR.split(", "), i18n.ROSE[lg].split(", ")))
+                    self.assertEqual(re.findall(r'<text class="n-rose__cardinal"[^>]*>([^<]*)</text>', t),
+                                     [rose[x] for x in ("N", "E", "S", "O")])  # de : N, O, S, W ; en, pl : N, E, S, W ; es : N, E, S, O
+                    lettre = rose["O" if ouest else "E"]
+                    graduations = re.findall(r"<text [^>]*>\d+°\d+′ ([EOW])</text>", t)
+                    self.assertGreaterEqual(len(graduations), 3)
+                    self.assertEqual(set(graduations), {lettre})
+                    affiche, copie = (html.unescape(x) for x in re.search(
+                        r'<span class="t-donnee">([^<]*)</span><button\b[^>]*?\sdata-copier="([^"]*)"', t).groups())
+                    if lg == "es":  # l'espagnol garde la copie du français, octet pour octet
+                        self.assertEqual(copie, html.unescape(re.search(r'data-copier="([^"]*)"', page).group(1)))
+                        continue
+                    self.assertEqual(affiche[-1], lettre)  # de, à l'est : « O » affiché
+                    self.assertEqual(copie[:-1], affiche[:-1])  # le bouton copie ce que la page affiche…
+                    self.assertEqual(copie[-1], "W" if ouest else "E")  # … en lettres internationales, jamais « O »
 
 
 if __name__ == "__main__":

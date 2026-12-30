@@ -40,8 +40,7 @@ VERROU = RACINE / "data/review/traduction-auto.verrou"  # une seule traduction a
 ECHECS_MAX = 3  # appels ratés d'affilée : Claude ne répond pas (bac à sable, hors ligne), inutile d'insister
 ECRITES = 0  # traductions écrites par ce processus (la traduction automatique reconstruit le site s'il y en a)
 LANGUE = {"en": "anglais", "de": "allemand", "es": "espagnol", "pl": "polonais"}
-ROSE = {"en": "N, NE, E, SE, S, SW, W, NW", "de": "N, NO, O, SO, S, SW, W, NW", "es": "N, NE, E, SE, S, SO, O, NO",
-        "pl": "N, NE, E, SE, S, SW, W, NW"}  # la rose française N, NE, E, SE, S, SO, O, NO dans chaque langue
+ROSE = i18n.ROSE  # la rose française N, NE, E, SE, S, SO, O, NO dans chaque langue
 TAILLE_LOT, MOTS_LOT, DELAI = 80, 1500, 600  # blocs et mots par lot, délai d'un appel (s)
 SCHEMA = {"type": "object", "required": ["traductions"],
           "properties": {"traductions": {"type": "array", "items": {
