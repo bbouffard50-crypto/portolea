@@ -5,27 +5,31 @@
    Classes déjà prises par site.css pour les pages d'information, à ne pas redéfinir : form, texte, photos, videos, retour, facultatif,
    piege, chiffres (« Qui sommes-nous » : sa grille écrasait celle des chiffres de la couverture, d'où i-totaux). */
 .i-page { --i-bord: max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: var(--espace-5); padding-top: var(--espace-4); padding-bottom: var(--espace-8); }
-.i-frise ol, .i-jours, .i-visites, .i-badges, .i-faits, .i-points, .i-autres__liste, .i-variantes ul, .i-idees, .i-totaux, .i-ruban, .i-etape, .i-puces,
+.i-frise ol, .i-jours, .i-visites, .i-badges, .i-faits, .i-points, .i-autres__liste, .i-idees, .i-totaux, .i-ruban, .i-etape, .i-puces,
 .i-services, .i-fil, .i-pas, .i-liste, .i-agenda, .i-films, .i-table, .i-clearances { list-style: none; margin: 0; padding: 0; }
 .i-surtitre { margin: 0; color: var(--large); font: 600 13px/18px var(--font-texte); letter-spacing: 0.08em; text-transform: uppercase; }
 .i-feuille { display: flex; flex-direction: column; gap: var(--espace-4); min-width: 0; padding: var(--espace-5) var(--espace-4); border: 1px solid var(--trait); border-radius: var(--rayon-l); background: var(--surface); }
 .n-scope .i-feuille > * { margin: 0; }
 
-/* La une : la photo, la feuille du formulaire qui mord dessus, les idées de croisière */
-.i-une { display: flex; flex-direction: column; }
-.i-une__vue { position: relative; margin: 0 calc(-1 * var(--i-bord)); aspect-ratio: 16 / 9; overflow: hidden; background: var(--haut-fond); }
+/* La une (fondateur, 29/12/2026) : le titre et la première question dans le premier écran. Téléphone : la photo en bandeau,
+   la feuille du formulaire qui mord dessus, les idées de croisière, la présentation. Ordinateur : la feuille à gauche, les
+   idées de croisière à droite à la place de la photo, la présentation dessous sur toute la largeur (plus bas, min-width: 1000px). */
+.i-une { display: grid; gap: var(--espace-5); }
+.i-une > * { min-width: 0; }
+.i-une__vue { position: relative; margin: 0 calc(-1 * var(--i-bord)); aspect-ratio: 5 / 2; overflow: hidden; background: var(--haut-fond); }
+.i-une__vue picture { display: contents; }
 .i-une__vue img, .i-couv__vue img, .i-jour__vue img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .i-une__vue .l-photo__credit { top: 8px; bottom: auto; }  /* le bas de la photo passe sous la feuille : le crédit, exigé par la licence, reste lisible */
-.i-une__corps { position: relative; display: grid; gap: var(--espace-6); margin-top: -48px; }
-.i-une--sans .i-une__corps { margin-top: 0; }
+.i-une > .i-feuille { position: relative; margin-top: calc(-40px - var(--espace-5)); }
+.i-une--sans > .i-feuille { margin-top: 0; }
 .n-scope .i-une .t-h1 { font-size: 30px; line-height: 36px; text-wrap: balance; }
-.i-une__cote { display: flex; flex-direction: column; gap: var(--espace-4); min-width: 0; }
-.n-scope .i-une__cote > * { margin: 0; }
+.i-une__idees { display: flex; flex-direction: column; gap: var(--espace-3); }
+.n-scope .i-une__idees > * { margin: 0; }
 .i-idees { display: grid; grid-auto-flow: column; grid-auto-columns: 72%; gap: var(--espace-3); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; padding-bottom: var(--espace-2); }
 .i-idee { display: flex; flex-direction: column; gap: 4px; min-width: 0; scroll-snap-align: start; }
 .i-idee__carte { display: flex; flex-direction: column; width: 100%; padding: 0; border: 1px solid var(--trait); border-radius: var(--rayon-m); background: var(--surface); color: var(--encre); font: inherit; text-align: left; overflow: hidden; cursor: pointer; }
 .i-idee__carte:hover, .i-idee__carte:focus-visible { border-color: var(--large); }
-.i-idee__carte img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--haut-fond); }
+.i-idee__carte img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; background: var(--haut-fond); }  /* à l'ordinateur, les six idées en vue dans le premier écran ; une vue allongée reste nette */
 .i-idee__texte { display: flex; flex-direction: column; padding: 10px 12px 12px; }
 .i-idee__texte strong { font: 600 16px/22px var(--font-display); }
 .i-idee__texte span { color: var(--encre-douce); font-size: 14px; line-height: 20px; }
@@ -81,24 +85,25 @@
 .i-acces { min-width: 0; }
 .i-acces .k-tiers > span { white-space: normal; text-align: left; }
 .n-scope .i-attente { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; color: var(--encre-douce); }
+.i-page:not(.i-page--programme) > .i-attente { display: none; }  /* avant le premier programme, l'attente se dit dans la feuille, à la place du formulaire */
+.n-scope .i-acces__demande { font-weight: 600; }
+.i-acces > .n-btn--discret { align-self: flex-start; }
+.i-acces, .i-saisie > .i-attente { scroll-margin-top: 96px; }
+.n-scope .i-acces h2:focus { outline: none; }  /* le focus n'y vient que par le script, pour l'annonce */
 .n-scope .i-feuille > .n-alerte { padding: 10px 14px; border-radius: var(--rayon-m); }
 .n-scope .i-avertissement { display: flex; gap: 8px; align-items: flex-start; max-width: var(--mesure); margin: 0; color: var(--encre-douce); }
 .n-scope .i-avertissement > svg.lucide { width: 18px; height: 18px; flex: none; margin-top: 2px; }
-/* Programme affiché : la une se retire, la demande tient en une ligne */
+/* Programme affiché : la une se retire, la couverture porte la demande */
 .i-page--programme .i-une { display: none; }
-.i-rappel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--espace-2) var(--espace-4); padding: var(--espace-2) var(--espace-4); border: 1px solid var(--trait); border-radius: var(--rayon-m); background: var(--surface); }
-.n-scope .i-rappel p { margin: 0; font-weight: 600; }
-.i-rappel .n-btn { min-height: var(--cible-tactile); }
-/* Style et vitesse, réglables d'en haut du programme : pastilles du rappel, badges de la couverture, bouton de la frise */
-.i-rappel__reglages { display: flex; gap: 8px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }  /* une ligne, même sur téléphone */
+/* La demande sur la couverture (fondateur, 29/12/2026 : une barre la redisait au-dessus) : le bateau et qui le mène, puis les
+   pastilles qui la changent, seul accès aux réglages (style, vitesse, retour au formulaire) */
+.i-couv__demande { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.n-scope .i-couv__demande p { flex: 1 1 100%; margin: 0; font-weight: 600; }
 .i-pastille-reglage { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: var(--cible-tactile); padding: 0 12px; border: 1px solid var(--trait-fort); border-radius: var(--rayon-pilule);
   background: var(--surface); color: var(--encre); font: 400 14px/20px var(--font-texte); cursor: pointer; }
 .i-pastille-reglage:hover { border-color: var(--large); }
 .n-scope .i-pastille-reglage svg.lucide { width: 18px; height: 18px; color: var(--large); }
 .i-pastille-reglage__mot { display: none; }  /* « Style : », « Vitesse : » à partir de 600 px */
-.n-scope .i-badge-reglage { position: relative; border: 0; color: var(--large); cursor: pointer; }
-.i-badge-reglage::after { content: ""; position: absolute; inset: -10px; }  /* badge de 24 px, zone de toucher agrandie */
-.i-badge-reglage__geste { text-decoration: underline; text-underline-offset: 2px; }
 .i-reglages { width: min(640px, calc(100vw - 32px)); }
 .i-reglages__tete, .i-question__tete { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--espace-3); }
 .n-scope .i-reglages__tete .t-h2 { margin: 0; }
@@ -133,6 +138,8 @@
 .i-couv__vue .l-photo__credit { top: 8px; bottom: auto; }  /* le bas de l'image passe sous la feuille */
 .i-couv__feuille { position: relative; margin-top: -40px; }
 .i-couv--sans .i-couv__feuille { margin-top: 0; }
+.i-couv__mots { display: grid; gap: var(--espace-4); min-width: 0; }
+.n-scope .i-couv__mots > * { margin: 0; }
 .n-scope .i-couv__titre { margin: 0; font: 650 30px/36px var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
 .n-scope .i-couv__resume { margin: 0; color: var(--encre-douce); font-size: 17px; line-height: 26px; }
 .i-totaux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espace-3) var(--espace-4); }
@@ -153,14 +160,13 @@
 .n-scope .i-ruban svg.lucide { width: 16px; height: 16px; }  /* les nuits en mer : une lune à la place du drapeau */
 
 /* Frise des jours : reste en haut de l'écran pendant la lecture */
-.i-frise { position: sticky; top: 0; z-index: 12; display: flex; align-items: center; gap: 8px; margin: 0 calc(-1 * var(--i-bord)); padding: var(--espace-2) var(--i-bord) 2px; background: var(--fond); border-bottom: 1px solid var(--trait); }
-.i-frise ol { display: flex; gap: 6px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: thin; padding: 6px 2px 6px; }
+/* La frise des jours : un repère collé en haut de l'écran pendant la lecture des journées seulement (classe posée par
+   suivre()) ; sous la couverture, elle doublait « Le voyage en un coup d'œil » (fondateur, 29/12/2026). */
+.i-frise { position: fixed; top: 0; left: 0; right: 0; z-index: 12; padding: var(--espace-2) var(--i-bord) 2px; background: var(--fond); border-bottom: 1px solid var(--trait);
+  transform: translateY(-110%); visibility: hidden; transition: transform 0.2s ease, visibility 0s 0.2s; }
+.i-frise--vue { transform: none; visibility: visible; transition: transform 0.2s ease; }
+.i-frise ol { display: flex; gap: 6px; max-width: var(--largeur-page); margin-inline: auto; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: thin; padding: 6px 2px 6px; }
 .i-frise li { flex: none; scroll-snap-align: center; }
-.i-frise ol { flex: 1; min-width: 0; }
-.i-frise__reglages { flex: none; display: inline-flex; align-items: center; gap: 6px; min-width: var(--cible-tactile); min-height: var(--cible-tactile); padding: 0 12px;
-  border: 1px solid var(--trait-fort); border-radius: var(--rayon-m); background: var(--surface); color: var(--large); font: 600 13px/18px var(--font-texte); cursor: pointer; }
-.n-scope .i-frise__reglages svg.lucide { width: 18px; height: 18px; }
-.i-frise__reglages span { display: none; }
 .i-frise__jour { position: relative; display: grid; grid-template-columns: auto auto; align-items: center; justify-items: start; column-gap: 6px; width: 108px; min-height: var(--cible-tactile); padding: 6px 10px;
   border: 1px solid var(--trait-fort); border-radius: var(--rayon-m); background: var(--surface); color: var(--encre); font: 600 13px/18px var(--font-texte); text-align: left; cursor: pointer; }
 .i-frise__num { color: var(--encre-douce); }
@@ -353,11 +359,11 @@
 .i-autre__texte .t-petit { flex-basis: 100%; color: var(--encre-douce); }
 
 /* Variantes, réglages, actions */
-.n-scope .i-variantes .t-h3 { margin: 0 0 var(--espace-2); font-size: 17px; line-height: 24px; }
-.i-variantes ul { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 1fr); gap: var(--espace-3); overflow-x: auto; scrollbar-width: thin; padding-bottom: 4px; }
-.i-variante { display: flex; flex-direction: column; gap: 2px; width: 100%; height: 100%; padding: var(--espace-3) var(--espace-4); border: 1px solid var(--trait-fort); border-radius: var(--rayon-l); background: var(--surface); color: var(--encre); font: inherit; text-align: left; cursor: pointer; }
-.i-variante strong { font: 600 17px/24px var(--font-display); }
-.i-variante__etapes { color: var(--encre-douce); font-size: 14px; line-height: 20px; }
+/* Les façons de faire ce voyage : des onglets au-dessus du coup d'œil */
+.i-variantes { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 1fr); gap: var(--espace-2); overflow-x: auto; scrollbar-width: thin; padding-bottom: 4px; }
+.i-variante { display: flex; flex-direction: column; gap: 2px; width: 100%; height: 100%; min-height: var(--cible-tactile); padding: var(--espace-2) var(--espace-3); border: 1px solid var(--trait-fort); border-radius: var(--rayon-m); background: var(--surface); color: var(--encre); font: inherit; font-size: 14px; line-height: 20px; text-align: left; cursor: pointer; }
+.i-variante strong { font: 600 16px/22px var(--font-display); }
+.i-variante__etapes { color: var(--encre-douce); }
 .i-variante--choisie { border-color: var(--large); box-shadow: inset 0 0 0 2px var(--large); background: var(--haut-fond); }
 .i-reglages .i-grille, .i-reglages .v-actions { margin-top: var(--espace-3); }
 .i-rythmes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -365,6 +371,40 @@
 .i-rythmes .n-btn { min-height: var(--cible-tactile); padding: 0 16px; border-radius: var(--rayon-pilule); }
 .i-rythmes .n-btn[aria-pressed="true"] { border-color: var(--large); background: var(--haut-fond); }
 .i-actions { margin-top: 0; }
+/* Parcours en étapes (D147) : six questions, une seule ouverte ; une étape passée se replie sur sa réponse, à venir elle s'efface */
+.i-jalons { display: grid; gap: var(--espace-2); }
+.i-jalon { border: 1px solid var(--trait); border-radius: var(--rayon-m); background: var(--surface); }
+.i-jalon:focus:not(:focus-visible) { outline: none; }
+.i-jalon--ouvert { border-color: var(--large); box-shadow: var(--ombre-1); }
+.i-jalon__tete { display: flex; align-items: center; gap: var(--espace-3); min-height: 60px; padding: 6px var(--espace-2) 6px var(--espace-4); }
+.i-jalon__picto { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--trait); border-radius: 50%; color: var(--encre-douce); }
+.i-jalon__texte { flex: 1; min-width: 0; }
+.n-scope .i-jalon__titre { margin: 0; color: var(--encre-douce); font: 500 17px/24px var(--font-display); }
+.n-scope .i-jalon__resume { margin: 0; color: var(--encre-douce); font-size: 15px; line-height: 20px; }
+.i-jalon__resume:empty { display: none; }
+.i-jalon__geste { flex: none; display: grid; place-items: center; width: var(--cible-tactile); height: var(--cible-tactile); padding: 0; border: 0; border-radius: 50%; background: none; color: var(--large); cursor: pointer; }
+.i-jalon__geste:hover { background: var(--haut-fond); }
+.i-jalon--fait .i-jalon__tete { cursor: pointer; }
+.i-jalon--fait .i-jalon__picto { border-color: transparent; background: var(--haut-fond); color: var(--large); }
+.i-jalon--ouvert .i-jalon__picto { border-color: transparent; background: var(--large); color: var(--sur-large); }
+.n-scope .i-jalon--fait .i-jalon__titre, .n-scope .i-jalon--ouvert .i-jalon__titre { color: var(--encre); font-weight: 650; }
+.i-jalon__corps { display: grid; gap: var(--espace-3); padding: var(--espace-1) var(--espace-4) var(--espace-4); }
+.n-scope .i-jalon__corps > .v-aide, .n-scope .i-jalon__corps > .i-portee { margin: 0; }
+.i-jalons__pied { display: grid; gap: var(--espace-3); }
+.i-jalons__pied .v-actions { margin: 0; }
+/* Un choix à toucher : picto, nom, précision */
+.i-choix { display: grid; gap: var(--espace-2); }
+.i-choix--2, .i-choix--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.i-choix--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.i-choix__carte { position: relative; display: grid; justify-items: center; align-content: start; gap: 6px; padding: var(--espace-3) 6px; border: 1px solid var(--trait-fort);
+  border-radius: var(--rayon-m); background: var(--surface); color: var(--encre); font-weight: 600; font-size: 15px; line-height: 20px; text-align: center; cursor: pointer; }
+.i-choix__carte { overflow-wrap: anywhere; }   /* un nom long d'une autre langue se coupe plutôt que de déborder */
+.i-choix__carte input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.n-scope .i-choix__carte svg.lucide { width: 48px; height: 48px; color: var(--large); stroke-width: 1.4; }
+.i-choix__plus { color: var(--encre-douce); font-size: 14px; font-weight: 400; line-height: 18px; }
+.i-choix__carte:hover { background: var(--surface-creux); }
+.i-choix__carte:has(input:checked) { border-color: var(--large); background: var(--haut-fond); box-shadow: inset 0 0 0 1px var(--large); }
+.i-choix__carte:has(input:focus-visible) { outline: 2px solid var(--large); outline-offset: 2px; }
 /* Avis sur le programme (D065) : étoiles et pastilles de avis.css, à la taille d'un doigt */
 .i-avis { display: grid; gap: var(--espace-3); padding-top: var(--espace-5); border-top: 1px solid var(--trait); }
 .i-avis__form, .i-avis__suite { display: grid; gap: var(--espace-4); }
@@ -384,14 +424,18 @@
 .i-avis__jours .v-pastilles { padding-top: var(--espace-2); }
 .n-scope .i-avis__mot { min-height: 96px; padding-block: 10px; resize: vertical; }
 .i-avis__mention { margin: 0; color: var(--encre-douce); }
-.i-actions--tete { padding-top: var(--espace-4); border-top: 1px solid var(--trait); }  /* envoyer, imprimer : dès la couverture */
+/* Garder, envoyer, imprimer, dès la couverture : le bouton principal sur toute la largeur, les deux autres côte à côte
+   quand leurs libellés tiennent sur une ligne (sinon l'un sous l'autre : téléphone étroit, langues aux mots longs) */
+.i-actions--tete .n-btn { flex: 1 1 auto; justify-content: center; padding-inline: var(--espace-3); white-space: nowrap; }
+.i-actions--tete .n-btn--primaire { flex-basis: 100%; }
 
 @media (min-width: 600px) {
   .i-feuille { padding: var(--espace-5); }
-  .i-frise__reglages span, .i-pastille-reglage__mot { display: inline; }
+  .i-pastille-reglage__mot { display: inline; }
   .i-question--flottante { inset: auto 24px 24px auto; width: 400px; max-height: calc(100vh - 48px); border-radius: var(--rayon-l); padding-bottom: var(--espace-4); }
-  .i-une__vue { margin: 0; border-radius: var(--rayon-l); aspect-ratio: 21 / 9; }
-  .i-une__corps { padding-inline: var(--espace-4); }
+  .i-une__vue { margin: 0; border-radius: var(--rayon-l); aspect-ratio: 3 / 1; }
+  .i-une > .i-feuille { margin-inline: var(--espace-4); }
+  .i-points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .i-idees { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; padding-bottom: 0; }
   .i-couv__vues { margin: 0; border-radius: var(--rayon-l); }
   .i-couv__feuille { margin: -48px var(--espace-4) 0; }
@@ -402,7 +446,7 @@
 }
 @media (min-width: 800px) {
   .n-scope .i-une .t-h1 { font-size: 40px; line-height: 46px; }
-  .i-couv__vues { aspect-ratio: 21 / 9; grid-template-columns: 2fr 1fr; grid-auto-rows: minmax(0, 1fr); }
+  .i-couv__vues { aspect-ratio: 7 / 2; grid-template-columns: 2fr 1fr; grid-auto-rows: minmax(0, 1fr); }
   .i-couv__vues--1 { grid-template-columns: 1fr; }
   .i-couv__vues--3 .i-couv__vue:first-child { grid-row: span 2; }
   .i-couv__vue:nth-child(n + 2) { display: block; }
@@ -410,10 +454,19 @@
   .n-scope .i-couv__titre { font-size: 40px; line-height: 46px; }
 }
 @media (min-width: 900px) { .i-frise { top: 65px; } }
+@media (min-width: 600px) { .i-frise { padding-inline: max(30px, env(safe-area-inset-left, 0px)); } .i-frise ol { max-width: calc(var(--largeur-page) - 28px); } }  /* alignée sur le contenu de la page */
 @media (min-width: 1000px) {
-  .i-une__corps { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-  .i-une__cote { padding-top: calc(48px + var(--espace-5)); }
-  .i-une--sans .i-une__cote { padding-top: 0; }
+  .i-une { grid-template: "feuille idees" auto "points points" auto / minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--espace-6); align-items: start; }
+  .i-une__vue { display: none; }  /* les idées de croisière portent les photos */
+  .i-une > .i-feuille { grid-area: feuille; margin: 0; }
+  .i-une__idees { grid-area: idees; }
+  .i-presentation { grid-area: points; }
+  .i-points { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* La couverture : les mots et les chiffres à gauche, garder / envoyer / imprimer à droite, en vue dès le premier écran */
+  .i-couv__feuille { display: grid; grid-template-columns: minmax(0, 1fr) 380px; column-gap: var(--espace-6); }
+  .i-couv__feuille > * { grid-column: 1 / -1; }
+  .i-couv__feuille > .i-couv__mots, .i-couv__feuille > .i-totaux { grid-column: 1; }
+  .i-couv__feuille > .i-actions--tete { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
 }
 @media (min-width: 1100px) {
   .i-corps { grid-template-columns: minmax(0, 1fr) minmax(340px, 38%); align-items: start; }
@@ -548,7 +601,7 @@
 .i-cine__totaux li { display: flex; flex-direction: column; color: var(--encre-douce); font-size: 14px; line-height: 20px; }
 .i-cine__totaux strong { color: var(--encre); font: 650 24px/30px var(--font-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
 @media (min-width: 900px) { .i-cine__fin { left: 24px; transform: translateY(-50%); } }
-@media (prefers-reduced-motion: reduce) { .i-jour__corps, .i-cine__escale { transition: none; } .i-voiles--faseye .i-voile, .i-cote--cinema .i-bateau svg, .i-tampon--frappe, .i-cote--cinema .i-repere--vu, .i-cine__carton, .i-cine__escale { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .i-jour__corps, .i-cine__escale, .i-frise, .i-frise--vue { transition: none; } .i-voiles--faseye .i-voile, .i-cote--cinema .i-bateau svg, .i-tampon--frappe, .i-cote--cinema .i-repere--vu, .i-cine__carton, .i-cine__escale { animation: none; } }
 .i-papier { display: none; }  /* la carte du voyage : sur le papier, où la carte interactive ne s'imprime pas */
 /* Le papier (ou le PDF) : un livret qui se lit sans l'écran. Tout ce qui est colonne ou grille à l'écran devient des blocs qui
    se suivent, les gap des marges : une journée tenue d'un seul tenant laissait des pages à moitié vides, WebKit ne coupe ni
@@ -556,8 +609,13 @@
    titre, un bloc, une ligne de liste) ne se coupe pas. Essayé dans Chrome et dans WebKit (Safari, iPhone) le 26/11/2026. */
 @media print {
   @page { margin: 12mm; }
-  .i-une, .i-rappel, .i-frise, .i-cote, .i-autres, .i-avis, .i-variantes, .i-reglages, .i-rythmes, .i-actions, .i-question, .i-badge-reglage__geste, .i-bloc--videos, .i-attente, .i-allonger,
+  .i-une, .i-frise, .i-cote, .i-autres, .i-avis, .i-variantes, .i-reglages, .i-rythmes, .i-actions, .i-question, .i-bloc--videos, .i-attente, .i-allonger,
   .i-manque__pistes, .i-manque__titre-pistes, .l-galerie__nav, .s-entete, .s-pied { display: none !important; }
+  /* Sur le papier, la demande se lit, elle ne se change pas : les pastilles sans cadre ni icône, sans le retour au formulaire */
+  .i-couv__demande [data-modifier], .i-couv__demande svg.lucide { display: none !important; }
+  .i-couv__demande { gap: 0 var(--espace-4); }
+  .i-pastille-reglage { min-height: 0; padding: 0; border: 0; }
+  .i-pastille-reglage__mot { display: inline; }
   .i-page { print-color-adjust: exact; -webkit-print-color-adjust: exact; padding: 0; }  /* les fonds teintés (clearance, réserves) restent */
   .i-page, .i-resultat, .i-corps, .i-colonne, .i-jours, .i-jour, .i-preparer, .i-jour__corps, .i-carton, .i-bloc, .i-couv, .i-feuille, .i-table, .i-fil,
   .i-services, .i-faits, .i-agenda, .i-pas, .i-clearances, .i-manque, .i-manque__une, .i-reserves, .i-jour__tete, .i-chapitre { display: block; }

@@ -468,11 +468,11 @@ def formalites(lieux):
     (D116) : sortie à faire, pas de court séjour ni de formalité interne, départ dans les 24 h."""
     sortie = {pays: {"t": r["territoire"], "s": r["sortie"], "g": r["groupee_h"], "i": r["interne"], "d": r["declaration"],
                      "pr": r["preavis_h"], "v": r["depart_sous_h"], "frais": r["frais"], "note": r["note"], "f": r["fiabilite"],
-                     "sec": r.get("securite") or None}
+                     "sec": r.get("securite") or None, "ed": 0 if r.get("entree_directe") == "non" else 1}
               for pays, r in passages.formalites().items()}
     for pays in sorted({e["p"] for e in lieux} - set(sortie)):
         sortie[pays] = {"t": pays, "s": "oui", "g": None, "i": "", "d": "", "pr": None, "v": None, "frais": "", "note": NOTE_INCONNUE,
-                        "f": "non_verifie", "sec": None}
+                        "f": "non_verifie", "sec": None, "ed": 1}
     return sortie
 
 
@@ -585,6 +585,9 @@ def construire(d, a_construire=None, rangs=None):
         "formulaires": [{"n": f["nom"], "u": f["url"], "p": f["pays"], "b": f["lieu"], "s": int(f["statut"] == "obligatoire"),
                          "t": f["type"], "o": int(f["fiabilite"] == "officiel")} for f in passages.formulaires()],
         "formalites": formalites(lieux),
+        # D147 : croisières de référence du secteur, une par ligne de la table, les escales sans page du site mises à None
+        "refs": [dict(r, e=[k if k in presents or k == "MER" else None for k in r["e"]]) for r in passages.croisieres_reference()
+                 if r["de"] in presents and r["re"] in presents],
         "ev": [{k: ev[k] for k in ("i", "g", "m", "p", "j") if k in ev} for ev in agenda],
         "vent": vent, "courants": courants(), "fuseaux": {pays: FUSEAUX[pays] for pays in sorted({e["p"] for e in lieux})},
         # Repères de carte (D112) : les images des repères présents, avec (`cle`) et sans (`cle-s`) rose des vents, pour la carte du tracé

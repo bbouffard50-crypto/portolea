@@ -4,6 +4,7 @@ interne) sauf climatologie-vent.csv (etl/climatologie_vent.py). Le graphe de nav
 (etl/portes_passage.py).
 """
 import csv
+import hashlib
 import re
 from pathlib import Path
 
@@ -160,6 +161,30 @@ def avitaillement():
 def classiques():
     """{clé d'escale : part des programmes publics du secteur qui y passent la nuit, de 0 à 1} : les escales classiques."""
     return {r["lieu"]: int(r["programmes"]) / int(r["sur"]) for r in _lire("escales-classiques.csv")}
+
+
+def code_reference(identifiant):
+    """Le nom d'un programme de référence hors de sa table : un code neutre. L'identifiant de la table porte le nom de
+    l'opérateur et les données du moteur sont publiques ; les programmes ne sont jamais nommés sur le site (ITINERAIRE.md §12)."""
+    return "r" + hashlib.sha1(identifiant.encode("utf-8")).hexdigest()[:7]
+
+
+def croisieres_reference():
+    """[{id, de, re, n, sk, e}] : les programmes publics de croisière du secteur (D147, `croisieres-reference.csv`), une entrée
+    d'`e` par nuit dans l'ordre : clé d'escale, "MER" (nuit en mer) ou None (mouillage que la page ne nomme pas). `sk` : skipper
+    professionnel à bord (croisière à la cabine ou avec skipper). `id` : le code neutre de la ligne (`code_reference`). Les lignes
+    `ecarte-*` (sites écartés) et sans escale sont ignorées."""
+    chemin = DOSSIER / "croisieres-reference.csv"
+    if not chemin.exists():
+        return []
+    sortie = []
+    for r in _lire("croisieres-reference.csv"):
+        escales = [x.strip() for x in r["escales"].split(";") if x.strip()]
+        if not escales or not r["nuits"].strip():
+            continue
+        sortie.append({"id": code_reference(r["id"]), "de": r["depart"], "re": r["retour"] or r["depart"], "n": int(r["nuits"]),
+                       "sk": int(r["skipper"].strip() == "pro"), "e": [None if x == "?" else x for x in escales]})
+    return sortie
 
 
 def classiques_deux_nuits():
