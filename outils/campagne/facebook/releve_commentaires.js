@@ -1,6 +1,7 @@
 /* Relevé des commentaires d'un de nos posts Facebook (D146). Facebook n'envoie pas de mail de commentaire et ne donne aucun accès
    programmé aux groupes : à la demande du fondateur, une session ouvre le post par son adresse dans son Chrome et exécute ce
-   script dans la page (« await » + ce fichier). Il ne publie rien : il affiche tous les commentaires, déplie les réponses et les
+   script dans la page (« window.__portolea = » + ce fichier, résultat lu ensuite par tranches : un fil long dépasse les 45 s d'un appel
+   de l'outil). Il ne publie rien : il affiche tous les commentaires, déplie les réponses et les
    textes longs, puis pose un bouton « Copier le relevé » ; un clic met le relevé (JSON) dans le presse-papiers, que `pbpaste`
    écrit dans data/raw/facebook/releves/ (hors Git : noms et textes ne vont jamais dans le dépôt). Suite : python3
    admin/retours.py <fichier>. Libellés lus : ceux de Facebook en anglais, mesurés le 30/12/2026. Ne rend que des comptes et le
