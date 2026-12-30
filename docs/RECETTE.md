@@ -27,8 +27,9 @@ itinéraire envoyé sans puis avec personnalisation, lien ouvert sans compte, av
 signalement, PDF/GPX, export et suppression du compte, bandeau cookies), nettoie ses données de test et écrit le procès-verbal
 `docs/recettes/<date>-<commit>.md`. Il ne corrige rien et ne publie rien.
 
-Depuis D097 l'itinéraire demande un compte : sans session, la page montre le bloc de connexion (c'est lui que le robot capture et
-que Lighthouse mesure). Les parcours réels écrivent dans la base commune à dev et à la production : il leur faut le oui du
+Depuis D147 le compte de l'itinéraire est demandé après les questions : sans session, la page montre le formulaire en six étapes
+(c'est lui que le robot capture et que Lighthouse mesure) et « Créer mon itinéraire » amène le bloc de connexion.
+Les parcours réels écrivent dans la base commune à dev et à la production : il leur faut le oui du
 fondateur pour ce passage (compte de test recréé, envois, e-mails « vient d'être ouvert »), cité tel quel à l'agent, et un
 navigateur sans la session du fondateur. Si dev est fermé au navigateur intégré (Cloudflare Access), la recette du 13/12 a servi :
 copie locale du commit reliée à la vraie base sur le port 8001 (`http://localhost:8001/fr/compte/**` est une adresse de retour

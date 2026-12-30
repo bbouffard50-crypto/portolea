@@ -69,6 +69,9 @@ console.log(JSON.stringify({
   voeuBequiaLent: leger(M.programme({...marin, fin: '2027-02-20', niveau: 'expert', visiter: ['VC/archipel:Grenadines/ile:Bequia'],
                                      reglages: {voile: 4, moteur: 4.5}})),
   g14: leger(M.programme(soir)), g9: leger(M.programme({...soir, fin: '2027-02-15'})), g7: leger(M.programme({...soir, fin: '2027-02-13'})),
+  // D147 : un skipper professionnel, sept et dix nuits, comme les croisières à la cabine du Marin (croisieres-reference.csv).
+  pro7: leger(M.programme({...soir, fin: '2027-02-13', barre: 'pro'})), pro10: leger(M.programme({...soir, fin: '2027-02-16', barre: 'pro'})),
+  debutant7: leger(M.programme({...soir, fin: '2027-02-13', barre: 'debutant'})),
   juniorLoin: leger(M.programme({...marin, niveau: 'junior', visiter: ['VC/archipel:Grenadines']})),
   portee: M.destinations(marin).filter(z => ['MQ', 'LC', 'VC/archipel:Grenadines', 'GD'].includes(z.zone)),
   pitons: etape('Malgretoute', 'Port Elizabeth'),
@@ -127,6 +130,7 @@ console.log(JSON.stringify({
   // skipper professionnel et la navigation de nuit ; Bonaire, dont la route passe au large du Venezuela ; un équipage junior
   // qui demande Sainte-Lucie.
   roques: [{fin: '2027-02-13'}, {fin: '2027-02-21', skipper: true, nuit: 'utile'}].map(plus => leger(M.programme({...soir, visiter: ['VE/archipel:Los Roques'], ...plus}))),
+  roquesBarre: leger(M.programme({...soir, visiter: ['VE/archipel:Los Roques'], fin: '2027-02-13', barre: 'cotier'})),
   bonaire: leger(M.programme({...soir, fin: '2027-02-27', visiter: ['BQ/ile:Bonaire'], skipper: true, nuit: 'utile'})),
   juniorLucie: M.programme({...soir, fin: '2027-02-13', visiter: ['LC'], niveau: 'junior'}).souhaits,
   // « Passer à N nuits » tient parole : la demande relancée avec les nuits de la piste atteint la destination (les Grenadines
@@ -191,6 +195,8 @@ class Itineraire(unittest.TestCase):
         for nom, contenu in (("moteur", {k: v for k, v in d.items() if k != "formulaires"}), ("fiches", self.F)):
             public = json.dumps(contenu, ensure_ascii=False, separators=(",", ":"))
             self.assertFalse("https://" in public or "verifie_le" in public, nom)  # ni provenance ni date de vérification (CLAUDE.md §5 et §8)
+            # D147 : un programme de référence n'est jamais nommé sur le site ; l'identifiant de sa ligne porte le nom de l'opérateur
+            self.assertEqual([r["id"] for r in passages._lire("croisieres-reference.csv") if r["id"] in public], [], nom)
             self.assertLess(len(gzip.compress(public.encode("utf-8"))) / 1024, 420, nom)  # ce que le réseau transporte (22/12 : +664 événements hors Antilles D134 et 75 mouillages de Croatie et d’Occitanie, 417 Ko ; 19/12 : +224 escales de Méditerranée orientale, 398 Ko ; +232 escales de la côte atlantique française, 391 Ko ; D116 : cinq bassins, 180 Ko aux Antilles seules ; D122 : +585 escales du monde dans le graphe, 357 Ko ; +68 escales de la Manche, 367 Ko)
         # Une étape existe sur le site (fondateur, 25/11/2026) : ni repère ni chantier sans fiche, donc ni Young Island ni Tobago Cays pour l'instant.
         self.assertEqual([e["k"] for e in d["lieux"] if not e.get("u") or e.get("rep") or e["t"] == "r"], [])
@@ -512,6 +518,48 @@ class Itineraire(unittest.TestCase):
         self.assertEqual(p["embarquement"], {"heure": "17:00", "soir": True, "retour": "10:00"})
         libre = self.R["p7"]  # départ à 11 h : on navigue dès le premier jour
         self.assertEqual((libre["embarquement"]["soir"], libre["jours"][0]["type"]), (False, "navigation"))
+
+    def test_croisieres_de_reference_skipper_pro(self):
+        """D147 : avec un skipper professionnel, le programme suit la croisière de référence de même durée à deux nuits près.
+        Sept nuits : appareillage le soir de l'embarquement, nuit en mer vers Bequia, Mayreau ou Tobago Cays, Saint-Vincent,
+        Soufrière, dernière nuit à Sainte-Anne. Dix nuits : la même trame, plus de séjours. Entre plusieurs programmes de la même
+        durée, le moteur suit le plus représentatif (celui dont les nuits se retrouvent le plus chez les autres, au même rang),
+        pas celui qui nomme le plus d'escales : avec la table à vingt programmes il suivait le seul des sept qui dort à quai le
+        premier soir, et n'en gardait que 3 nuits sur 7 (30/12/2026)."""
+        baies = lambda p: [self.lieux[c]["n"] for c in p["escales"]]
+        refs = {r["id"]: r for r in self.D["refs"]}
+        communes = lambda r, pairs: sum(1 for o in pairs if o is not r for a, b in zip(r["e"], o["e"]) if a and a == b)
+        for cle, nuits in (("pro7", 7), ("pro10", 10)):
+            p = self.R[cle]
+            ref, pairs = refs[p["reference"]["id"]], [r for r in self.D["refs"] if r["sk"] and r["n"] == nuits]
+            self.assertIn(ref, pairs, ref)   # un programme avec skipper, de la même durée que la demande
+            self.assertEqual(communes(ref, pairs), max(communes(r, pairs) for r in pairs), ref)   # le plus représentatif
+            self.assertGreaterEqual(p["reference"]["suivies"], nuits - 2 - ref["e"].count(None), p["reference"])   # une nuit « ? » ne se suit pas
+            self.assertLessEqual(len(p["reference"]["ecarts"]), 2, p["reference"])
+            for e in p["reference"]["ecarts"]:
+                self.assertIn(e["code"], ("nuit", "inconnue", "ferme", "jour", "heures", "houle", "evenement", "choix"), e)
+            self.assertEqual(p["jours"][0]["type"], "nuit_en_mer", p["jours"][0])   # on appareille le soir même, de nuit
+            self.assertTrue(p["jours"][0]["departLocal"] >= "17:30", p["jours"][0])
+            self.assertTrue(any("ile:Bequia" in self.lieux[c]["z"] for c in p["escales"]), baies(p))   # Bequia au matin, quel que soit le mouillage de l'île
+            self.assertTrue(any("Sainte-Anne" in n for n in baies(p)[-1:]), baies(p))   # dernière nuit à Sainte-Anne, bateau rendu au Marin
+            self.assertNotIn("souhait_effleure", p["alertes"])
+        self.assertTrue(any("Petit Bateau" in n or "Petit Rameau" in n for n in baies(self.R["pro7"])), baies(self.R["pro7"]))   # Tobago Cays
+        # L'entrée en Martinique se vise au port de retour le matin de la restitution (déclaration en ligne) : pas de « lendemain » bloquant.
+        entrees = [fo for fo in self.R["pro7"]["formalites"] if fo["type"] == "entree" and self.lieux[fo["lieu"]]["p"] == "MQ"]
+        self.assertEqual([fo["quand"] for fo in entrees], ["retour"], entrees)
+        # Sans skipper, pas de nuit en mer le premier soir et pas de référence « pro » : la famille dort au port.
+        d = self.R["debutant7"]
+        self.assertEqual(d["jours"][0]["type"], "attente", d["jours"][0])
+        self.assertTrue(d["reference"] is None or not refs[d["reference"]["id"]]["sk"], d["reference"])
+
+    def test_piste_de_nuit_avec_la_reponse_du_skipper(self):
+        """D147 : « l'un de nous » (barre = cotier) laisse au moteur ses pistes. La réponse était réappliquée à chaque essai
+        dérivé (navigation de nuit, skipper professionnel) et l'effaçait : Los Roques restait « hors de portée » sans le geste
+        « Autoriser la navigation de nuit ». Elle vaut la demande d'avant, sans skipper ni nuit : même piste."""
+        avant, barre = self.R["roques"][0]["souhaits"][0], self.R["roquesBarre"]["souhaits"][0]
+        self.assertFalse(barre["atteint"])
+        self.assertTrue(barre["piste"] and barre["piste"]["nuit"], barre)
+        self.assertEqual((barre["piste"]["nuits"], barre["piste"]["niveau"]), (avant["piste"]["nuits"], avant["piste"]["niveau"]))
 
     def test_grenadines_depuis_le_marin(self):
         """Calage sur vingt programmes publics de loueurs, de croisiéristes et de journaux de bord (relevé du 25/11/2026) :
