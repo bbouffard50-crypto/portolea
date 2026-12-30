@@ -53,7 +53,10 @@ jobs:
         run: |
           git config user.name "portolea-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add -A data/admin/photos-attente
+          # Deux envois rapprochés : le premier passage a tout rangé, le suivant ne trouve plus le dossier, ni sur le disque
+          # ni dans l'index, et « git add » d'un chemin inconnu sort en erreur. Rien à ranger : pas de commit, fin verte.
+          attente=$(git ls-files --cached --others -- data/admin/photos-attente)
+          if [ -n "$attente" ]; then git add -A data/admin/photos-attente; fi
           git add site/contenu/photos-escales.json site/contenu/photos/index.json
           if [ -f data/admin/photos-refusees.jsonl ]; then git add data/admin/photos-refusees.jsonl; fi
           git diff --cached --quiet && exit 0

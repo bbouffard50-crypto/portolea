@@ -1,4 +1,7 @@
 # État du projet
+- 30/12 Workflow « Photos de l'admin » rouge le 30/12 (exécution 52713511491) : deux photos enregistrées à 4 s d'écart, le premier passage a rangé les deux, le second ne trouvait plus
+  `data/admin/photos-attente` et `git add` sortait en 128. `photos-admin.yml` : `git ls-files` avant `git add -A`, donc fin verte sans commit quand il n'y a rien à ranger ; une vraie erreur de git reste rouge.
+  Étape rejouée dans un dépôt de test (8 cas, avec et sans dossier d'attente). Aucune photo perdue : les deux sont dans la galerie de Bahía de Ocoa et en production (même image envoyée deux fois, doublon à retirer).
 - 30/12 En-tête d'ordinateur sur une ligne (validé par le fondateur le 30/12 ; pas encore en production, où le défaut existe) : à 900 et à 1 280 px, « Se connecter » et « Créer un compte »
   passaient sur deux lignes et la recherche tombait sous 190 px. `site/assets/site.css` : ces liens ne se coupent plus, et « Créer un compte » s'efface de 900 à 1 023 px
   et de 1 280 à 1 365 px quand la recherche est affichée (il reste en haut de l'accueil). Vérifié dans Chrome, 5 langues, visiteur et membre ; `test_entete_une_ligne`.
