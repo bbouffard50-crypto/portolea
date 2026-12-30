@@ -65,7 +65,7 @@ SYMBOLES_RECHERCHE = ("anchor", "sailboat", "hammer", "map-pin")  # dessinées p
 RECHERCHE_ENTETE = (
     f'<form class="s-entete__recherche h-recherche" role="search" action="/{donnees.LANGUE}/recherche/" data-recherche-entete>'
     + icones.svg("search") + '<div class="h-combo"><input id="q-entete" class="h-recherche__saisie" type="search" name="q" '
-    'placeholder="Chercher un mouillage, un port, une île" aria-label="Chercher un mouillage, un port ou une île" autocomplete="off">'
+    'placeholder="Mouillage, port, île" aria-label="Chercher un mouillage, un port ou une île" autocomplete="off">'  # 30/12 : courte, entière dès 320 px
     '</div><svg class="s-symboles" aria-hidden="true" focusable="false">'
     + "".join(f'<symbol id="i-{n}" viewBox="0 0 24 24">{icones.chemins(n)}</symbol>' for n in SYMBOLES_RECHERCHE)
     + "</svg></form>")
