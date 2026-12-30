@@ -53,6 +53,7 @@ import services_ports  # noqa: E402
 import sources_lieu  # noqa: E402
 import sources as collectes  # noqa: E402  (sources() plus bas : zones et lieux des sources)
 import fiabilite  # noqa: E402  (etl/ : fiabilité des fiches, D142)
+import veracite  # noqa: E402  (site/ : grade des faits affichés, D148)
 import publications  # noqa: E402
 import campagnes  # noqa: E402
 import concurrents  # noqa: E402
@@ -75,7 +76,7 @@ STATIQUES = {"/": (ICI / "index.html", "text/html"), "/admin.js": (ICI / "admin.
              "/tableaux.js": (ICI / "tableaux.js", "text/javascript"), "/traces.js": (ICI / "traces.js", "text/javascript"),
              "/moderation.js": (ICI / "moderation.js", "text/javascript"), "/sources.js": (ICI / "sources.js", "text/javascript"),
              "/membres.js": (ICI / "membres.js", "text/javascript"), "/publications.js": (ICI / "publications.js", "text/javascript"),
-             "/campagnes.js": (ICI / "campagnes.js", "text/javascript"),
+             "/campagnes.js": (ICI / "campagnes.js", "text/javascript"), "/veracite.js": (ICI / "veracite.js", "text/javascript"),
              "/sorties.js": (ICI / "sorties.js", "text/javascript"), "/annuaires.js": (ICI / "annuaires.js", "text/javascript"),
              "/accueil.js": (ICI / "accueil.js", "text/javascript"),
              "/concurrents.js": (ICI / "concurrents.js", "text/javascript"), "/retours.js": (ICI / "retours.js", "text/javascript"),
@@ -979,6 +980,8 @@ class Admin(http.server.BaseHTTPRequestHandler):
             return self.repondre(200, {"sources": sources_lieu.lire(parse_qs(url.query).get("cle", []))})
         if url.path == "/api/fiabilite":  # bloc « Fiabilité » de la vue Sources et notes des lieux (D142)
             return self.repondre(200, fiabilite.mesurer(donnees.charger()))
+        if url.path == "/api/veracite":  # vue « Véracité » : grade de chaque fait affiché, X à arbitrer, sources interdites (D148)
+            return self.repondre(200, veracite.mesurer(donnees.charger()))
         if url.path == "/api/publications":  # vue « Publications » : ce poste, dev, prod, constructions en cours (D095)
             return self.repondre(200, publications.mesurer(SITE, "force" in parse_qs(url.query)))
         if url.path == "/api/sorties":  # vue « Clics » (D119) : l'espace KV SORTIES n'est lu que par l'admin en ligne

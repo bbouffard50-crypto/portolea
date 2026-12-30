@@ -187,3 +187,9 @@ Robot de vérification (18/12) : `node admin/cloudflare/robot_admin.mjs` après 
 
 ## Retours (D143, 29/12/2026)
 Onglet « Retours » de Campagne : ce qu'on nous dit hors du site (groupes Facebook, réponses à nos mails, forums, YouTube), un retour par ligne avec notre réponse et ce qu'on en a fait ; filtres « à répondre », « à traiter », recherche ; l'accueil compte ceux qui attendent. Table privée `retours_recus` de Supabase (migration 036) : noms et textes ne vont jamais dans le dépôt. En local `admin/retours.py`, en ligne `retours.js` du Worker, mêmes requêtes (`retours.test.mjs`) ; `/api/retours` lit, `/api/retour` ajoute, corrige ou supprime.
+
+## Véracité des faits (D148, 29/12/2026)
+Outil « Véracité des faits » (`admin/veracite.js`, `/api/veracite` servi par `admin/serveur.py` seulement : l'admin en ligne ne le calcule pas encore) :
+`site/veracite.mesurer` note chaque fait affiché A/B/C/X/0 d'après `data/review/faits-sources.csv` (jamais le texte des sources) ; chiffres par périmètre
+(Antilles, toutes), puis les fiches à arbitrer d'abord (contradictions X, faits de décision sans source, valeurs venues d'une source interdite), avec le détail
+des sources de chaque X et un lien vers la fiche. Le fondateur tranche un X en corrigeant la fiche ou en marquant la ligne dans `faits-sources.csv` (`docs/VERACITE.md`).

@@ -646,7 +646,7 @@ class Fiche(unittest.TestCase):
                           r'(<p class="l-score__usages">.*?</p>)?</div>', FICHE, re.S).group(0)  # Tyrrel Bay
         self.assertIn('<p class="l-score__titre">Portolea score</p>', score)
         self.assertRegex(score, r'<span class="l-score__note">\d,\d<small>/10</small></span><span class="l-score__libelle">')
-        self.assertRegex(score, r"critères sur 1[56]</span>")
+        self.assertRegex(score, r"critères sur 1[56](, dont \d+ à confirmer)?</span>")  # D148 : les faits C comptent, à confirmer
         self.assertNotIn("l-note", score)
         self.assertNotIn("l-crit__note", score)
         self.assertIn('<span class="l-crit__nom">Tenue</span><span class="l-crit__valeur">Excellente</span>'
@@ -690,16 +690,15 @@ class Fiche(unittest.TestCase):
         """Les critères non renseignés ne font pas de pictos : une ligne les nomme, à compléter (D022)."""
         chastanet = FICHIERS["fr/sainte-lucie/anse-chastanet/index.html"]  # Schœlcher complété par l'agent (25/11/2026)
         pictos = re.search(r'<ul class="l-pictos".*?</ul>', chastanet, re.S).group(0)
-        self.assertEqual(pictos.count("<li"), 3)  # D029 : des faits seulement (amarrage, fond, bateaux, capacité, prix) ; marée négligeable, pas de « Bateaux »
+        self.assertEqual(pictos.count("<li"), 2)  # D029 : des faits seulement (amarrage, fond, bateaux, capacité, prix) ; marée négligeable, pas de « Bateaux » ; D148 : le fond ne venait que de Navily, retiré
         self.assertNotIn("Non renseigné", pictos)
         self.assertNotIn("Marée", pictos)  # marée ou courant négligeable : pas affiché (fondateur, 25/11)
-        self.assertIn('<p class="l-pictos__manque">Non renseigné&nbsp;: bateaux, capacité. '
+        self.assertIn('<p class="l-pictos__manque">Non renseigné&nbsp;: type de fond, bateaux, capacité. '
                       '<a href="/fr/compte/connexion/">Compléter</a></p>', chastanet)
         self.assertNotIn("l-pictos--long", chastanet)
         pictos = re.search(r'<ul class="l-pictos.*?</ul>', FICHE, re.S).group(0)  # Tyrrel Bay : critères du bloc « criteres » (D024)
-        self.assertIn('<span class="l-picto__valeur">Ancre · Bouée · Quai</span>', pictos)
+        self.assertIn("Ancre · Bouée · Quai, à confirmer", pictos)  # D148 (règle transitoire) : un fait à source unique s'affiche « à confirmer »
         self.assertNotIn("Non renseigné", pictos)  # bateaux et capacité proposés par l'agent (D033)
-        self.assertNotIn("à confirmer", pictos)  # D036 : propositions relues par le fondateur
         anse = FICHIERS["fr/martinique/baie-de-fort-de-france/anse-a-l-ane/index.html"]
         pictos = re.search(r'<ul class="l-pictos.*?</ul>', anse, re.S).group(0)
         self.assertGreaterEqual(pictos.count("<li"), 2)  # D029 : cinq faits au plus ; la liste se replie au-delà de quatre
@@ -909,7 +908,7 @@ class ClassementFiche(unittest.TestCase):
         fiches = {k: v for k, v in FICHIERS.items() if k.startswith("fr/martinique/") and 'class="l-score"' in v}
         tops = [k for k, v in fiches.items() if "n-badge--top" in v]
         self.assertTrue(1 <= len(tops) <= 10, tops)
-        page = fiches[tops[0]]
+        page = next(fiches[k] for k in tops if "Top mouillage ·" in fiches[k])  # un port peut aussi porter « Top port » (D148 : notes recalculées)
         self.assertRegex(page, r'<a class="n-badge n-badge--top" href="/fr/martinique/#palmares">.*?Top mouillage · n° \d+ · Martinique</a>')
         self.assertRegex(page, r'<a class="l-score__rang" href="/fr/martinique/#palmares">N° \d+( ex æquo)? sur \d+ mouillages classés · Martinique</a>')
         classes = [k for k, v in fiches.items() if "l-score__rang" in v]
@@ -1012,7 +1011,7 @@ class ClassementFiche(unittest.TestCase):
                          ["Rendezvous Bay", "Little Bay", "Carr’s Bay"])
         self.assertEqual([x.count('<span class="z-top__est">estimée</span>') for x in items], [0, 0, 1])
         self.assertEqual([re.search(r'<span class="z-top__n">([^<]+)', x).group(1) for x in items], ["1", "2", "–"])
-        self.assertRegex(items[1], r'<span class="z-top__note">6,1<small>/10</small></span>')
+        self.assertRegex(items[1], r'<span class="z-top__note">5,8<small>/10</small></span>')  # 6,1 avec la sûreté et l'affluence venues de Navily (D148 : retirées)
         self.assertRegex(items[2], r'<span class="z-top__note">8,0<small>/10</small><span class="z-top__est">estimée</span></span>')
         self.assertIn("Une note estimée n’entre pas dans le classement.", page)
 
@@ -1969,9 +1968,9 @@ class PlanEtServices(unittest.TestCase):
         marin = FichesAuto.page(None, next(x for x in ports if x["nom"] == "Le Marin, port de plaisance"))
         self.assertIn('<a href="tel:+596596748383">+596 596 74 83 83</a>', marin)  # dans le texte du guide (intro ou section)
         pictos = re.search(r'<ul class="l-pictos.*?</ul>', marin, re.S).group(0)
-        self.assertIn('<span class="l-picto__nom">Places</span><span class="l-picto__valeur">830 places · 200 visiteurs', pictos)
+        self.assertIn('<span class="l-picto__nom">Places</span><span class="l-picto__valeur">830 places', pictos)  # D148 : « 200 visiteurs » venait de Noonsite
         self.assertIn('<span class="l-picto__nom">VHF</span><span class="l-picto__valeur">Canal 09</span>', pictos)
-        self.assertIn('<span class="l-picto__nom">Carburant</span><span class="l-picto__valeur">Gazole · Essence</span>', pictos)
+        self.assertIn('<span class="l-picto__nom">Carburant</span><span class="l-picto__valeur">Gazole</span>', pictos)  # la station du port ne vend pas d'essence (D148, 29/12)
         self.assertIn("Port d’entrée</span>", marin)
         self.assertIn('<li><strong>Au ponton</strong>&nbsp;: ', marin)
         self.assertIn('class="l-score__note"', marin)  # D057 : les critères de l'agent notent le port sans relecture

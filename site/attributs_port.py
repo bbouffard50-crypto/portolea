@@ -306,7 +306,8 @@ def pictos(a):
     else:
         prix = ""
     o.append(("prix", "coins", "Prix", prix or "Non renseigné", "info" if prix else "inconnu"))
-    return [a_confirmer(p, a) for p in o]
+    import veracite  # D148 : un fait de décision aux sources divergentes
+    return [veracite.divergent(a_confirmer(p, a), a, CHAMPS_PICTO) for p in o]
 
 
 # Champs dont chaque picto est fait (« à confirmer » quand l'un d'eux ne tient qu'à l'agent).

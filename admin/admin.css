@@ -95,7 +95,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .a-badge--A { background: var(--succes-fond); color: var(--succes); }
 .a-badge--B { background: var(--haut-fond); color: var(--large-fonce); }
 .a-badge--C { background: var(--alerte-fond); color: var(--alerte); }
-.a-badge--D { background: var(--danger-fond); color: var(--danger); }
+.a-badge--D, .a-badge--X { background: var(--danger-fond); color: var(--danger); }
+.a-badge--0 { background: var(--surface-creux); color: var(--encre-douce); }
+.a-veracite-detail td { background: var(--surface-creux); font-size: 13px; }
+.a-veracite-detail ul { margin: 0; padding-left: 18px; }
 .a-fiabilite { margin-bottom: var(--espace-3); }
 .a-verifier { max-width: 1400px; margin-bottom: var(--espace-3); }
 .a-verifier td { vertical-align: top; }

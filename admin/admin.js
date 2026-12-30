@@ -530,7 +530,7 @@ async function enregistrerZone(e) {
 // Chaque écran garde son identifiant « vue-<nom> » et son bouton « voir-<nom> » ; un écran se recharge quand on y revient.
 
 const SECTIONS = { accueil: ['accueil'], fiches: ['carte'], communaute: ['moderation', 'avis', 'membres'], publier: ['publications'],
-  campagne: ['campagnes', 'retours', 'annuaires', 'concurrents', 'sorties'], outils: ['tableaux', 'sources'] };
+  campagne: ['campagnes', 'retours', 'annuaires', 'concurrents', 'sorties'], outils: ['tableaux', 'sources', 'veracite'] };
 const sectionDe = vue => Object.keys(SECTIONS).find(s => SECTIONS[s].includes(vue));
 const derniereVue = {}; // par section, l'onglet ouvert la dernière fois
 let vueActive = 'accueil', carteVue = false; // la carte, créée cachée, se recadre à sa première apparition

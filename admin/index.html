@@ -24,6 +24,7 @@
   <script src="accueil.js" defer></script>
   <script src="concurrents.js" defer></script>
   <script src="retours.js" defer></script>
+  <script src="veracite.js" defer></script>
 </head>
 <body>
   <header class="a-tete">
@@ -42,6 +43,7 @@
             <button type="button" id="importer">Importer / exporter des fiches</button>
             <button type="button" id="t-traces" hidden></button>
             <button type="button" id="voir-sources" data-vue="sources">Surveillance des sites sources</button>
+            <button type="button" id="voir-veracite" data-vue="veracite">Véracité des faits</button>
             <button type="button" id="ajouter" aria-pressed="false">Ajouter un point sur la carte</button>
             <button type="button" id="deconnexion">Se déconnecter</button>
           </div>
@@ -574,6 +576,31 @@
   <!-- Outils : les écrans d’expert, rangés derrière le menu « Outils » (tableaux.js, sources.js) -->
   <div class="a-section" id="section-outils" hidden>
     <p class="a-section__titre"><span class="a-aide">Outil ·</span> <strong id="outils-titre"></strong></p>
+    <main id="vue-veracite" class="a-moderation" hidden>
+      <div class="a-moderation__barre">
+        <p id="v-resume" class="a-aide"></p>
+        <label class="a-aide">Fiches <select id="v-perimetre"><option value="antilles">Antilles</option><option value="toutes">toutes</option></select></label>
+        <button type="button" id="v-rafraichir" class="a-bouton">Recalculer</button>
+      </div>
+      <p id="v-message" class="a-message" aria-live="polite"></p>
+      <div class="a-table-defile">
+      <section class="a-fiabilite">
+        <h2 class="a-ecarts__titre">Véracité des faits</h2>
+        <p class="a-aide">Chaque fait affiché (un champ d’une fiche) est noté d’après ses sources (data/review/faits-sources.csv, site/veracite.py) :
+          A deux sources indépendantes concordantes dont une officielle ou l’exploitant · B une seule officielle, ou deux autres concordantes et récentes ·
+          C une seule publication, donnée ouverte, communauté ou membre · X contradiction à arbitrer · 0 aucune source (connaissance d’un modèle, guide seul).
+          Les valeurs venues de Navily, Noonsite, NoForeignLand, Active Captain ou Waterway Guide n’ont pas de source : elles sont listées pour être remplacées.</p>
+        <ul id="v-chiffres" class="a-chiffres"></ul>
+        <h3 class="a-ecarts__titre">Fiches à arbitrer d’abord</h3>
+        <p id="v-liste-aide" class="a-aide"></p>
+        <table class="a-table a-verifier">
+          <thead><tr><th>Fiche</th><th>Faits</th><th>A</th><th>B</th><th>C</th><th>X</th><th>0</th><th>Décision sans source</th><th>Sources interdites</th><th></th></tr></thead>
+          <tbody id="v-liste"></tbody>
+        </table>
+        <button type="button" id="v-liste-plus" class="a-bouton" hidden>Voir 50 de plus</button>
+      </section>
+      </div>
+    </main>
     <main id="vue-tableaux" class="a-tableaux" hidden>
       <div class="a-tableaux__barre">
         <div class="a-onglets" role="tablist" id="t-onglets">
