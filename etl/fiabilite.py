@@ -1,5 +1,7 @@
 """Fiabilité des fiches (D142) : ce que l'admin montre pour tenir la véracité des fiches, sans LLM.
 Usage : python3 etl/fiabilite.py [--json FICHIER]
+  Chaque nuit, surveillance-sources.yml l'écrit sur la branche `donnees` (fiabilite/fiabilite.json) : l'admin en ligne lit
+  ce fichier (repli : l'instantané de son déploiement) ; en local, l'admin recalcule à chaque lecture.
   Pour chaque fiche (port ou mouillage) : ses sources (couverture_sources, D106), sa vérification par le fondateur
   (`verifiee_le` posé dans l'admin, ou une proposition du site acceptée, ou une fiche de mouillage relue), les faits proposés
   par les agents qui attendent sa relecture (attributs-ia.csv, attributs-ports-ia.csv) et une note :
@@ -192,7 +194,7 @@ def main():
     res = mesurer(donnees.charger())
     rapport(res)
     if "--json" in sys.argv:
-        Path(sys.argv[sys.argv.index("--json") + 1]).write_text(json.dumps(res, ensure_ascii=False), encoding="utf-8")
+        Path(sys.argv[sys.argv.index("--json") + 1]).write_text(json.dumps(res, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
 if __name__ == "__main__":

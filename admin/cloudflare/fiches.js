@@ -446,9 +446,9 @@ export async function commitFichiers(env, quoi, chemins, fn) {
   throw new ErreurGitHub("Le dépôt a changé deux fois pendant l'enregistrement : réessayez.");
 }
 
-/** Un fichier texte de main, ou null s'il n'existe pas. */
-export async function lireTexte(env, chemin) {
-  return github(env, `/contents/${chemin}?ref=main`, BRUT);
+/** Un fichier texte de main (ou d'une autre branche), ou null s'il n'existe pas. */
+export async function lireTexte(env, chemin, branche = "main") {
+  return github(env, `/contents/${chemin}?ref=${branche}`, BRUT);
 }
 
 export async function lire(env) {

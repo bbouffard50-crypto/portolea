@@ -22,7 +22,7 @@ import { construire, mesurer, promouvoir } from "./publier.js";
 import { importerKML, reporter, trace } from "./traces.js";
 import { exporter, importer } from "./echange.js";
 import { agir as agirSource, lire as lireSourcesLieu } from "./sources_lieu.js";
-import { ESSAI, ErreurGitHub, etatTexte, prechauffer, lire, modifier, enregistrerLieu, enregistrerZone, enregistrerLignes } from "./fiches.js";
+import { ESSAI, ErreurGitHub, etatTexte, prechauffer, lire, lireTexte, modifier, enregistrerLieu, enregistrerZone, enregistrerLignes } from "./fiches.js";
 
 prechauffer(INSTANTANE); // au démarrage de l'instance, hors du temps de calcul des requêtes
 
@@ -30,6 +30,13 @@ const aujourdhui = () => new Date().toISOString().slice(0, 10);
 async function tableau(env, fichier = "tableau") { // instantané des tableaux (ou des sources), servi sans être relu (CPU)
   const r = await env.ASSETS.fetch(new Request(`https://assets.local/donnees/${fichier}.json`));
   return r.text();
+}
+async function fiabilite(env) { // D142 : l'état recalculé chaque nuit (surveillance-sources.yml → branche donnees), sinon celui du déploiement
+  try {
+    const t = await lireTexte(env, "fiabilite/fiabilite.json", "donnees");
+    if (t) return t;
+  } catch { /* GitHub injoignable ou jeton absent : l'instantané */ }
+  return tableau(env, "fiabilite");
 }
 const avecEtat = async (env, inst, cle, corr, autres = "") => json(`{"k":${JSON.stringify(cle)},${autres}"etat":${etatTexte(inst, corr)},"tableau":${await tableau(env)}}`);
 const json = (texte) => new Response(texte, { headers: { "Content-Type": "application/json; charset=utf-8" } });
@@ -68,7 +75,7 @@ export const ROUTES = {
   "GET /api/export": () => { throw new RangeError("Export : utilisez le lien « tout exporter » de la page (les fiches viennent par parties)."); },
   "POST /api/export": async (env, inst, e) => json(await exporter(env, inst, e.partie, Array.isArray(e.cles) ? e.cles : null)),
   "GET /api/sources": async (env) => json(await tableau(env, "sources")),
-  "GET /api/fiabilite": async (env) => json(await tableau(env, "fiabilite")), // D142 : fiabilité des fiches au déploiement
+  "GET /api/fiabilite": async (env) => json(await fiabilite(env)), // D142
   "POST /api/import": async (env, inst, e) => {
     const r = await (e.kml ? importerKML : importer)(env, inst, e, aujourdhui());
     if (!r.corr) return r;

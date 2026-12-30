@@ -398,3 +398,20 @@ test("Portolea score : comparaison avant → après et écarts identiques au Pyt
   const types = new Set(je.r.ecarts.map((e) => e.type));
   for (const t of ["securite", "fait", "confort", "etoiles"]) assert.ok(types.has(t), `écart ${t} couvert`);
 });
+
+// ---- D142 : fiabilité des fiches ----
+const { ROUTES } = await import("./worker.js");
+test("fiabilité : l'état de la nuit (branche donnees), sinon l'instantané du déploiement", async () => {
+  const avant = globalThis.fetch;
+  const envF = { GITHUB_JETON: "j", ASSETS: { fetch: async () => new Response('{"date":"2026-12-29","origine":"deploiement"}') } };
+  const lire = async () => (await ROUTES["GET /api/fiabilite"](envF)).text();
+  try {
+    globalThis.fetch = async (u, o) => { assert.match(String(u), /\/contents\/fiabilite\/fiabilite\.json\?ref=donnees$/); assert.equal(o.headers.Accept, "application/vnd.github.raw+json"); return new Response('{"date":"2026-12-30"}'); };
+    assert.equal(await lire(), '{"date":"2026-12-30"}');
+    globalThis.fetch = async () => new Response("", { status: 404 }); // pas encore calculée
+    assert.equal(await lire(), '{"date":"2026-12-29","origine":"deploiement"}');
+    globalThis.fetch = async () => { throw new TypeError("réseau"); };
+    assert.equal(await lire(), '{"date":"2026-12-29","origine":"deploiement"}');
+    assert.equal(await (await ROUTES["GET /api/fiabilite"]({ ...envF, GITHUB_JETON: undefined })).text(), '{"date":"2026-12-29","origine":"deploiement"}');
+  } finally { globalThis.fetch = avant; }
+});

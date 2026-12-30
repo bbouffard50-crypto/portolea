@@ -14,6 +14,7 @@ let polygones = [], polygone = [], dessin = false; // zone de mouillage (D026) :
 let ouvert = null;                  // { genre: 'lieu' | 'zone', x } en cours de modification
 let sale = false, ajout = false, ongletActif = 'lieux';
 let fiab = {};                      // fiabilité par clé de lieu (/api/fiabilite, D142) : { note, raisons, verifiee_le, … }
+const verifieesIci = {};            // clé → date cochée dans cette session, appliquée sur l'état reçu (en ligne : celui de la nuit)
 
 function el(tag, attrs = {}, ...enfants) {
   const n = document.createElement(tag);
@@ -86,10 +87,20 @@ async function chargerFiabilite() {
   try {
     const r = await api('api/fiabilite');
     fiab = Object.fromEntries(r.fiches.map(f => [f.k, f]));
+    for (const [k, jour] of Object.entries(verifieesIci)) verifieeIci(fiab[k], jour, r.indicateurs);
     document.dispatchEvent(new CustomEvent('fiabilite', { detail: r })); // sources.js
     afficherLieux();
     if (ouvert && ouvert.genre === 'lieu') ligneFiabilite(ouvert.x);
   } catch { /* sans fiabilité : la liste s'affiche sans note */ }
+}
+
+function verifieeIci(f, jour, ind) { // la fiche cochée le `jour` : ce que noter() (etl/fiabilite.py) dirait, sans attendre le recalcul
+  if (!f || (f.verifiee_le || '') >= jour) return;
+  if (!f.verifiee) ind.verifiees += 1;
+  if (!f.verifiee_le) { f.enjeu -= 1; if (!f.relue) ind.jamais_verifiees -= 1; }
+  f.verifiee_le = jour; f.verifiee = true;
+  f.raisons = f.raisons.filter(r => !/^(jamais vérifiée|vérifiée le )/.test(r));
+  if (f.note === 'B' && !f.attente_site) { ind.notes.B -= 1; ind.notes.A += 1; f.note = 'A'; }
 }
 
 function ligneFiabilite(x) {
@@ -444,10 +455,11 @@ async function enregistrerLieu(e) {
   bouton.disabled = true;
   try {
     const r = await api('api/lieu', corps);
+    if ($('l-verifiee').checked) verifieesIci[r.k] = corps.verifiee_le;
     sale = false;
     charger(r.etat);
     rappeler();
-    chargerFiabilite(); // la note de la fiche enregistrée (en ligne : celle du dernier déploiement)
+    chargerFiabilite(); // la note de la fiche enregistrée (en ligne : l'état de la nuit, la case cochée appliquée par-dessus)
     // description et activités passent par api/lignes (le tableau d'édition en série), avec les valeurs que la fiche vient d'écrire
     if (texte.description !== (avant.description || '') || JSON.stringify(texte.activites) !== JSON.stringify(avant.activites || [])) {
       const r2 = await api('api/lignes', { lieux: [{ ...origine('lieu', r.k), ...texte }], zones: [] });
