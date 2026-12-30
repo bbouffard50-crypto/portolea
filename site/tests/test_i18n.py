@@ -386,7 +386,7 @@ class Verification(unittest.TestCase):
 class Comptes(unittest.TestCase):
     def test_chaque_forme_de_la_phrase_de_compte_est_traduite(self):
         """30/12 : mouillages, champs de bouées et ports comptés à part. Toute forme que page_zone.compte écrit (genre absent,
-        singulier, pluriel ; une ou plusieurs fiches ; date de chaque bassin ; hub des mouillages) a sa traduction dans chaque
+        singulier, pluriel ; une ou plusieurs fiches ; date de chaque bassin ; hub des mouillages et ses classés) a sa traduction dans chaque
         langue, nombres recopiés : sinon le chapô reste en français et la page de zone peut être omise. Une forme manque
         (nouveau mois de données, phrase retouchée) : python3 etl/traduire_comptes.py --ecrire."""
         import itertools
@@ -396,7 +396,7 @@ class Comptes(unittest.TestCase):
         self.assertEqual({lg: len(traduire_comptes.manquantes(lg)) for lg in i18n.AUTRES}, {lg: 0 for lg in i18n.AUTRES})
         genres = {"mouillage": {"type": "mouillage", "sous_type": None}, "bouees": {"type": "mouillage", "sous_type": "Champ de bouées"},
                   "port_marina": {"type": "port_marina", "sous_type": "Marina"}}
-        classes = "4 mouillages classés par Portolea score, du mieux noté au moins bien, toutes îles confondues. "
+        classes_par = " classés par Portolea score, du mieux noté au moins bien, toutes îles confondues. "
         dates = {b.get("date_donnees") or donnees.DATE_DONNEES for b in bassin.tous()}
         for lg in i18n.AUTRES:
             tr = i18n.Traducteur(lg)
@@ -405,12 +405,30 @@ class Comptes(unittest.TestCase):
                 d = {"chemins_lieux": {x["ext_key"]: f"/fr/{x['ext_key']}/" for x in lieux}}
                 for date, publiees in itertools.product(dates, (set(), {"/fr/port_marina0/", "/fr/bouees0/"}, set(d["chemins_lieux"].values()))):
                     phrase = page_zone.compte(lieux, publiees, {**d, "bassin": {"date_donnees": date}})
-                    for source in (phrase, classes + phrase) if lieux else ():
-                        if "port" in source and source.startswith(classes):
-                            continue  # le hub des mouillages n'a pas de port
+                    # Le hub des mouillages (sans port) : ses classés en tête, mouillages et champs de bouées nommés à part
+                    hub = [donnees.decompte({"mouillage": a, donnees.BOUEES: b}) + classes_par + phrase
+                           for a, b in itertools.product((0, 1, 3), repeat=2) if (a or b) and a <= ns[0] and b <= ns[1] and not ns[2]]
+                    for source in [phrase, *hub] if lieux else ():
                         t = tr.chercher(source)
                         self.assertIsNotNone(t, (lg, source))
                         self.assertEqual(sorted(i18n.NOMBRE.findall(t)), sorted(i18n.NOMBRE.findall(source)), (lg, source, t))
+
+    def test_bloc_du_classement_derive_du_bloc_sans_champs_de_bouees(self):
+        """Un bloc du classement qui nomme les champs de bouées prend la traduction du même bloc sans eux : seul le nom change,
+        dans son morceau ; rien à dériver, bloc d'avant non traduit ou nom introuvable : None (le bloc reste à etl/traduire.py)."""
+        class Faux:
+            LIGNES = {"⟦0⟧Bon⟦1⟧⟦2⟧N° 2 sur 33 mouillages classés · Martinique⟦3⟧": "⟦0⟧Good anchorages⟦1⟧⟦2⟧No. 2 of 33 ranked anchorages · Martinique⟦3⟧",
+                      "Top mouillage · n° 2 · Martinique": "Top anchorage · no. 2 · Martinique", "Top mouillage · Corse": "Best spot · Corsica"}
+
+            def chercher(self, source):
+                return self.LIGNES.get(source)
+        derive = lambda bloc: traduire_comptes.deriver("en", bloc, Faux())  # noqa: E731
+        self.assertEqual(derive("⟦0⟧Bon⟦1⟧⟦2⟧N° 2 sur 33 mouillages et champs de bouées classés · Martinique⟦3⟧"),
+                         "⟦0⟧Good anchorages⟦1⟧⟦2⟧No. 2 of 33 ranked anchorages and mooring fields · Martinique⟦3⟧")
+        self.assertEqual(derive("Top champ de bouées · n° 2 · Martinique"), "Top mooring field · no. 2 · Martinique")
+        self.assertIsNone(derive("Top champ de bouées · Corse"))  # « anchorage » introuvable dans la traduction d'avant
+        self.assertIsNone(derive("Top champ de bouées · Sardaigne"))  # bloc d'avant non traduit
+        self.assertIsNone(derive("Anse Mitan"))
 
 
 class AnciennesAdresses(unittest.TestCase):

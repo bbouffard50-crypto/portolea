@@ -1569,7 +1569,7 @@ def bloc_titre(fiche, zone, rang=None, avis=""):
     Un top de sa zone de référence (D045) porte le badge « Top mouillage », qui mène au classement.
     `avis` : l'avertissement des avis officiels aux voyageurs (D064), sous le nom, avant les photos."""
     top = maj_fiches.hors(f'<p class="l-titre__rang"><a class="n-badge n-badge--top" href="{rang["url"]}">{icones.svg("star")}'
-                          f'Top {"port" if rang.get("genre") == "port" else "mouillage"} · n° {rang["rang"]} · {e(rang["zone_nom"])}</a></p>' if rang and rang["top"] else "")
+                          f'{classement.top(rang)} · n° {rang["rang"]} · {e(rang["zone_nom"])}</a></p>' if rang and rang["top"] else "")
     # Le genre est dans le h1 (« Mouillage Crocus Bay », ce que l'on cherche) ; le nom en <bdi> : une traduction par genre
     return (f'<header class="l-titre"><h1 class="l-titre__h1" id="t-titre"><small class="t-etiquette l-bref__sur">{e(fiche["etiquette"])}</small> '
             f'<span class="t-h1"><bdi>{e(fiche["nom"])}</bdi></span></h1><p class="l-bref__zone">{e(zone)}</p>{top}{avis}</header>')
@@ -1833,6 +1833,8 @@ def construire(d, nom, fiche=None, apercu=True, classement_=None):
         recherche["p"] = photos[0]["id"]  # et sa première photo (vignette 480)
     if rang and rang["top"]:
         recherche["tp"] = rang["rang"]  # badge « Top mouillage » dans la ligne de résultat (D045)
+        if rang.get("bouee"):
+            recherche["tb"] = 1  # un champ de bouées : « Top champ de bouées »
     if agenda:
         recherche["ev"] = sorted({m for ev in agenda for m in ev["mois"]})
     icones.ensure_files({"stamp", "circle-check", "clock", "external-link", "ship-wheel", "chevron-down"} | {icone_web(v) for faits in faits_web.values() for v, _ in faits})

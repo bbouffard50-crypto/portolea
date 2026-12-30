@@ -13,6 +13,9 @@ et un badge « Top mouillage », calculés par `site/classement.py` à chaque co
   un « top 10 » sur 6 mouillages n'aurait pas de sens.
 - **Rang** : par note, puis part des poids connus (confiance), puis nom. Même note et même part : rang partagé, « ex æquo ».
 - **Badge « Top mouillage »** : rangs 1 à 3 ; rangs 1 à 10 quand la zone de référence compte au moins 30 classés.
+- **Champs de bouées** (30/12/2026, fondateur : « classés ensemble, dit clairement ») : ils gardent leur rang parmi les mouillages, sous leur nom :
+  « N° 2 sur 33 mouillages et champs de bouées classés · … », badge « Top champ de bouées », chapô « 177 mouillages et 13 champs de bouées classés ».
+  Aucun rang ne change ; traductions dérivées sans modèle (`etl/traduire_comptes.py --classement --ecrire`).
 - **Neutralité** : rien d'affilié n'entre dans le rang ; le badge n'est pas une recommandation de navigation (avertissement du site).
 - Pas de données structurées `aggregateRating` tant qu'il n'existe pas d'avis de membres : une note calculée n'est pas un avis.
 - Les ports et marinas ont leur propre classement depuis D052 (26/11) : `classement.calculer(d, scores, "port")`, mêmes règles, badge « Top port »,
