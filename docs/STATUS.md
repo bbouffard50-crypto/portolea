@@ -1,4 +1,7 @@
 # État du projet
+- 30/12 Classement : champs de bouées classés avec les mouillages, nommés à part (fondateur, 30/12 : « Classés ensemble, dit clairement », sur un aperçu). Branche `claude/compassionate-matsumoto-90538f`
+  recomposée sur main 253c148b : PAS sur main, ni dev, ni prod. Aucun rang ne change : « 150 mouillages et 27 champs de bouées classés par Portolea score », « N° 5 sur 11 mouillages et champs de bouées
+  classés · Grenade » (7 zones), badge « Top champ de bouées » (3 fiches). Traductions dérivées sans modèle : `etl/traduire_comptes.py --classement --ecrire` (258 lignes par langue, à relancer si une zone change).
 - 30/12 Points ouverts du rapport D131/D138 sourcés, EN PRODUCTION sur le oui du fondateur (« Oui, en prod » ; lot b7197ef9 sur le tag 07a316a0, promotion 52981767088 verte) : Marine Stadium Marina 20 à 40 pi (12,2 m, miami.gov ;
   attribut `longueur_max` 13 → 12.2), chantier Ciramar / Dominicana Caribbean Shipyards (navires de commerce) à Las Calderas, Grenville port d'entrée officiel
   (Grenada Ports Authority, Pure Grenada ; plus de « fermé le week-end » ; attribut `clearance` oui, carte Douane corrigée), Cruz Bay au nord des bouées vertes (NPS), Guánica fond mou de bonne tenue (Coast
