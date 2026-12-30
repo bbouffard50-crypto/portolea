@@ -97,6 +97,10 @@
     cap: { poids: 0.12, max: 2.5, rayon: 0.35 },   // points par mille gagné : on s'éloigne la première moitié, jusqu'au rayon
                                // (part des milles de la croisière au rythme choisi), on revient la seconde
     deja: 5, evite: 3,         // points perdus à revenir sur une escale, ou à reprendre celle d'un programme déjà proposé
+    // Croisière de référence (D147) : le programme public du secteur qui ressemble à la demande ; une nuit là où il dort ce
+    // jour-là vaut `jour`, la veille ou le lendemain `voisin`. Les contraintes dures (heures de jour, clearance, fermetures,
+    // tirant d'eau) passent avant ; le programme dit chaque écart et sa raison.
+    reference: { jour: 10, voisin: 5, premierSoir: 25 },   // `premierSoir` : milles au moins d'une nuit en mer dès le soir de l'embarquement (skipper pro)
     memeBaie: 1.2,             // milles : en deçà d'une escale déjà faite, une autre escale compte comme un retour (voir dejaVu)
     frontiereRetour: 3,        // points perdus à passer une frontière le matin du retour : la clearance avant de rendre le bateau
     dernierSoir: 4,            // points perdus quand une famille passe le dernier soir à la base ou dans sa baie (fondateur,
@@ -376,6 +380,8 @@
       return suites[0].every(function (p) { return D.ponts[p].etat === 'ouvert'; }) ? suites[0].map(function (p) { return D.ponts[p]; }) : null;
     }
 
+    var BARRE = { pro: { skipper: true, nuit: 'utile' }, debutant: { skipper: false, niveau: 'junior', nuit: 'non', equipage: 'famille' },
+                  cotier: { skipper: false, niveau: 'confirme', nuit: 'non' }, large: { skipper: false, niveau: 'expert', nuit: 'utile' } };
     function programme(demande, options) {
       var o = options || {}, depart = parCle[demande.depart], retour = parCle[demande.retour || demande.depart];
       if (!depart || !retour) return { erreur: T('Escale de départ ou de retour inconnue.') };
@@ -400,6 +406,10 @@
       }
       var nuits = demande.fin ? Math.round((jourDe(demande.fin) - base) / JOUR) : +demande.nuits;
       if (!(nuits >= 1 && nuits <= 30) || nuits % 1) return { erreur: T('La croisière doit durer de 1 à 30 nuits, en nuits entières.') };
+      // Qui tient la barre (D147, fondateur 29/12/2026) : une seule réponse d'usager règle skipper, niveau, navigation de nuit et
+      // équipage ; les anciens champs restent lus pour les demandes enregistrées avant. La réponse est consommée ici : les essais
+      // dérivés de la demande (pistes « navigation de nuit » ou « skipper professionnel », variantes) changent ces champs un à un.
+      if (BARRE[demande.barre]) demande = Object.assign({}, demande, BARRE[demande.barre], { barre: null });
       var bateau = demande.bateau || { type: 'cata', longueur: 12.8, tirant: 1.3 };
       // Avec un skipper professionnel à bord, c'est lui qui fixe ce qui est possible : étapes d'un équipage expert, navigation de nuit.
       var skipper = !!demande.skipper;
@@ -609,9 +619,10 @@
         var duree = c.d * 60, fo = { type: 'sortie', lieu: a.k, bureau: c.nom, duree: duree, fiabilite: c.f, inconnu: !Object.keys(c.h).length };
         if (e.arrivee == null) {   // port de départ : au bureau entre l'embarquement et l'appareillage, aux heures d'ouverture
           fo.quand = 'avant';
-          var m0 = fenetre(c, j, j === 0 ? heureDepart : 360, duree);
+          // Le jour de l'embarquement, après l'arrivée à bord ; avec un skipper professionnel, dans la journée, avant les équipiers (D147).
+          var m0 = fenetre(c, j, j === 0 && !skipper ? heureDepart : 360, duree);
           if (m0 != null && instant(j, m0, a) + duree * MIN <= dep) { fo.debut = instant(j, m0, a); return { formalite: fo }; }
-          var mv = j >= 1 ? fenetre(c, j - 1, j - 1 === 0 ? heureDepart : 0, duree) : null;
+          var mv = j >= 1 ? fenetre(c, j - 1, j - 1 === 0 && !skipper ? heureDepart : 0, duree) : null;
           if (mv != null && dep - instant(j - 1, mv, a) - duree * MIN <= validite(a.p) * H) { fo.debut = instant(j - 1, mv, a); return { formalite: fo }; }
           if (m0 == null) return { refus: 'bureau de clearance de ' + a.n + ' fermé avant le départ' };
           fo.debut = instant(j, m0, a);
@@ -656,6 +667,16 @@
         if (f) { fo.declaration = f.d; fo.preavis = f.pr; }
         var m = fenetre(c, j, local(arrivee, j, b), duree);
         if (m != null) { fo.quand = 'arrivee'; fo.debut = instant(j, m, b); return { formalite: fo, libre: 0 }; }
+        // Pays où l'on déclare en ligne puis l'on mouille (îles françaises, États-Unis : `ed` = 0) : la dernière nuit, le bureau du
+        // port de retour vise l'attestation le matin de la restitution (D147 : Sainte-Anne la veille, la capitainerie du Marin au retour).
+        var cr = D.clearance[retour.k];
+        if (f && f.ed === 0 && j === nuits - 1 && cr && b !== retour && territoire(retour.p) === territoire(b.p)) {
+          var mr = fenetre(cr, j + 1, 0, cr.d * 60);
+          if (mr != null && mr + cr.d * 60 <= heureRetour) {
+            fo.quand = 'retour'; fo.bureau = cr.nom; fo.debut = instant(j + 1, mr, retour); fo.inconnu = !Object.keys(cr.h).length; fo.fiabilite = cr.f;
+            return { formalite: fo, libre: 0 };
+          }
+        }
         m = fenetre(c, j + 1, 0, duree);
         if (m == null) return { refus: 'bureau de clearance de ' + b.n + ' fermé à l’arrivée et le lendemain' };
         fo.quand = 'lendemain'; fo.debut = instant(j + 1, m, b);
@@ -780,6 +801,57 @@
       }
       var dormable = new Uint8Array(lieux.length), proches_ = {};
       region.forEach(function (l) { if (!refusNuit(l)) dormable[l.i] = 1; });
+      /* Croisière de référence (D147) : parmi les programmes publics du secteur (`D.refs`), ceux qui partent du même port (ou de sa
+         baie), y reviennent, durent autant à une nuit près, avec ou sans skipper professionnel comme la demande, et passent par
+         chaque destination souhaitée. On suit le plus représentatif : la même durée d'abord, puis celui dont les nuits se
+         retrouvent le plus, au même rang, chez les autres de sa durée, puis le plus d'escales connues. Un programme à part ne fait
+         pas référence, même s'il nomme toutes ses escales : au Marin, un seul des sept programmes de sept nuits dort à quai le
+         premier soir ; suivi, il ne laissait que 3 nuits communes sur 7. Ses nuits sont alignées sur les nôtres (une de plus : on
+         saute la sienne du milieu ; une de moins : on double celle du milieu). */
+      var ref = null, candidats = [];
+      (D.refs || []).forEach(function (r) {
+        var de = parCle[r.de], re = parCle[r.re || r.de];
+        if (!de || !re || Math.abs(r.n - nuits) > 1 || !!r.sk !== skipper) return;
+        if (de !== depart && milles([de.lo, de.la], [depart.lo, depart.la]) > REGLES.memeBaie) return;
+        if (re !== retour && milles([re.lo, re.la], [retour.lo, retour.la]) > REGLES.memeBaie) return;
+        var escs = r.e.map(function (k) { return k && parCle[k] || null; });
+        if (voeux.some(function (w) { return !escs.some(function (l) { return l && w.cibles.indexOf(l) >= 0; }); })) return;
+        candidats.push({ r: r, connues: escs.filter(Boolean).length });
+      });
+      candidats.forEach(function (c) {
+        var communes = 0;
+        candidats.forEach(function (o) {
+          if (o !== c && o.r.n === c.r.n) c.r.e.forEach(function (k, j) { if (k && k === o.r.e[j]) communes++; });
+        });
+        var score = (c.r.n === nuits ? 1e6 : 0) + 100 * communes + c.connues;   // trois critères dans l'ordre : aucun ne déborde sur le précédent
+        if (!ref || score > ref.score) ref = { id: c.r.id, n: c.r.n, e: c.r.e.map(voisineOuElle), score: score };
+      });
+      /* Une escale de référence où ce bateau ne dort pas (mouillage de jour, tirant d'eau) : l'escale voisine de la même baie où
+         l'on dort (Soufrière Bay → Malgretoute), sinon elle-même (l'écart dira pourquoi). */
+      function voisineOuElle(k) {
+        var l = k && k !== 'MER' ? parCle[k] : null;
+        if (!l || dormable[l.i]) return k;
+        var mieux = null, dm = REGLES.memeBaie * 1.5;
+        region.forEach(function (q) { var d = distance(l, q); if (dormable[q.i] && d < dm) { dm = d; mieux = q; } });
+        return mieux ? mieux.k : k;
+      }
+      function refEsc(j) {
+        if (!ref || j < 0 || j >= nuits) return null;
+        var x = ref.n === nuits ? j : ref.n > nuits ? (j < nuits / 2 ? j : j + 1) : (j < nuits / 2 ? j : j - 1);
+        return ref.e[x] || null;
+      }
+      /* L'escale `l` est-elle celle de la référence pour la nuit j (`x` : sa clé, 'MER' ou null) ? La même, ou une escale de la
+         même baie (Point Bay et Port Elizabeth, Malgretoute et Soufrière). */
+      function memeEscale(l, x) {
+        if (!x || x === 'MER' || !l) return false;
+        var r = parCle[x];
+        return !!r && (r === l || distance(r, l) < REGLES.memeBaie);
+      }
+      function refPoints(l, j) {
+        if (!ref) return 0;
+        if (memeEscale(l, refEsc(j))) return REGLES.reference.jour;
+        return memeEscale(l, refEsc(j - 1)) || memeEscale(l, refEsc(j + 1)) ? REGLES.reference.voisin : 0;
+      }
       /* Escales où dormir à une journée de l : calculé à la demande, gardé. */
       function proches(l) {
         return proches_[l.i] || (proches_[l.i] = region.filter(function (q) { return q !== l && dormable[q.i] && saut(l, q, jourUtile(q)); }));
@@ -936,12 +1008,12 @@
               var total = aller[l.i] + km + 1 + retourC, rm = retourParMer(c);
               if (mieux == null || total < mieux) {
                 mieux = total;
-                cibles.mer_ = { total: total + (soir ? 1 : 0), aller: km, retour: rm ? rm.k : null, de: l.k, vers: c.k, nm: Math.round(arbre(c.nd).dist[l.nd] + (l.ec || 0) + (c.ec || 0)) };
+                cibles.mer_ = { total: total + (soir && !skipper ? 1 : 0), aller: km, retour: rm ? rm.k : null, de: l.k, vers: c.k, nm: Math.round(arbre(c.nd).dist[l.nd] + (l.ec || 0) + (c.ec || 0)) };
               }
             });
           });
         }
-        return mieux == null ? null : mieux + (soir ? 1 : 0);   // la nuit de l'embarquement se passe au port
+        return mieux == null ? null : mieux + (soir && !skipper ? 1 : 0);   // la nuit de l'embarquement se passe au port, sauf skipper pro
       }
       if (o.besoin) {   // les nuits qu'il faut pour la première destination, avec ces réglages (voir piste)
         var nb = voeux.length ? nuitsPour(voeux[0].cibles) : null, dm = voeux.length ? voeux[0].cibles.mer_ : null;
@@ -976,7 +1048,7 @@
         var n = { lieu: b, arrivee: journee.arrivee != null ? journee.arrivee : e.arrivee, jArrivee: journee.jArrivee != null ? journee.jArrivee : e.jArrivee,
                   libre: journee.libre || 0, finEntree: journee.finEntree || (b === e.lieu ? e.finEntree : 0), entree: journee.changeTerritoire ? journee.arrivee : e.entree, grandes: e.grandes, repos: e.repos,
                   sansAvit: commerces(b) ? 0 : e.sansAvit + (journee.nuits || 1), sansEau: pointEau(b) ? 0 : e.sansEau + (journee.nuits || 1), vus: Object.assign({}, e.vus), jours: e.jours.concat(journee.fiches),
-                  score: e.score + gain, mer: e.mer, debarque: e.debarque, faits: e.faits | masque[b.i], finis: e.finis | (e.faits & ~masque[b.i]), coins: e.coins,
+                  score: e.score + gain, mer: e.mer, merSoir: e.merSoir, debarque: e.debarque, faits: e.faits | masque[b.i], finis: e.finis | (e.faits & ~masque[b.i]), coins: e.coins,
                   sortie: journee.sortie || (e.sortie && e.sortie.terr === territoire(b.p) ? e.sortie : null) };
         if (masque[b.i] && b !== e.lieu) n.coins = e.coins.concat([[b.lo, b.la]]);
         n.score += acquis(b, n.faits) - acquis(e.lieu, e.faits);
@@ -984,7 +1056,7 @@
         var tb = territoire(b.p), ta = territoire(e.lieu.p), nuitsJour = journee.nuits || 1;   // séjours par pays : un de plus à chaque frontière
         var deja = e.fetes || '|', ev = fete(b, j + nuitsJour - 1, deja);   // la nuit passée à l'escale : la dernière de la journée (après une nuit en mer)
         n.fetes = ev ? deja + ev.x + '|' : deja;
-        if (ev) n.score += ev.pts;
+        if (ev) { n.score += ev.pts; var fd = journee.fiches[journee.fiches.length - 1]; if (fd) fd.fete = 1; }   // la journée vaut par son événement (ecarts : `evenement`)
         if (tb !== ta) {
           n.sejours = Object.assign({}, e.sejours); n.sejours[tb] = (n.sejours[tb] || 0) + 1;
           n.score -= REGLES.frontiere + (n.sejours[tb] > 2 ? REGLES.zigzag : 0) + (e.nuitsIci === 1 && e.terrAvant === tb ? REGLES.crochet : 0);
@@ -1012,7 +1084,8 @@
           : prise ? Math.min(cap_.h, REGLES.priseRoute) : cap_.h;
         // À une journée d'ici (voir proches), ou rester ; pour une nuit en mer, les escales au-delà d'une journée aussi.
         // À bord après 15 h sur un bateau loué : la nuit se passe au port (D049).
-        var candidats = imposes[j] ? [parCle[imposes[j]]].filter(Boolean) : premier && soir ? [a]
+        // Avec un skipper professionnel, le soir même : la nuit au port, ou une nuit en mer vers une escale à portée (D147).
+        var candidats = imposes[j] ? [parCle[imposes[j]]].filter(Boolean) : premier && soir ? (skipper && nuitPermise ? [a].concat(proches(a), horsJour(a)) : [a])
           : [a].concat(proches(a), nuitPermise && !premier && (e.mer || 0) < maxMer ? horsJour(a) : []);
         // Faut-il quitter ce pays un jour ? Alors la sortie peut se faire ici, avant une dernière escale sans bureau.
         var aQuitter = territoire(a.p) !== territoire(retour.p) || enRoute;
@@ -1034,7 +1107,7 @@
             // En aller simple, pas de repos dû avant la première grande étape : on ne s'arrête pas à 15 milles du départ.
             var du = merite && e.repos < reposCible && (j + 1) >= (e.repos + 1) * nuits / (reposCible + 1) && (depart === retour || e.grandes.length > 0);
             gain = (n - REGLES.classique * (b.cl || 0)) * 0.9 + (premier ? -2 : du ? REGLES.repos.du : merite && (captif || e.repos < reposCible) ? 1.5 : -4)
-              + (merite && (e.dernierGrand || n >= 8) ? 0.5 : 0) + (ici ? REGLES.sejour : 0) + (merite ? REGLES.classiqueRepos * (b.cl2 || 0) : 0);
+              + (merite && (e.dernierGrand || n >= 8) ? 0.5 : 0) + (ici ? REGLES.sejour : 0) + (merite ? REGLES.classiqueRepos * (b.cl2 || 0) : 0) + refPoints(a, j);
             fiche = { j: j, type: premier ? 'attente' : 'repos', de: a.k, vers: a.k, nuit: a.k, note: n, sejour: ici };
             if (premier && soir) fiche.embarquement = true;   // nuit à bord après un embarquement en fin de journée
             var r = suivant(e, b, j, { fiches: [fiche], libre: 0 }, gain);
@@ -1056,7 +1129,7 @@
             var deTrop = grande && !souple && !transit && !imposes[j] && (e.dernierGrand || grandesRecentes(e, j) >= rythme.grandes);
             var revu = premier ? e.vus[b.k] : dejaVu(e, b, j === nuits - 1);   // un retour dans la baie : ni ses points de classique, ni rien à découvrir
             gain = n - (revu ? REGLES.deja + REGLES.classique * (b.cl || 0) : 0) - (evites[b.k] ? REGLES.evite : 0) - (a.t === 'p' && b.t === 'p' ? 1 : 0) + versLeLarge(a, b, j, e.faits)
-              + (ici ? REGLES.sejour + (nouveau(e, b) ? REGLES.ile + REGLES.classiqueVoeu * (b.cl || 0) : 0) : 0) - (deTrop ? REGLES.grandeDeTrop : 0);
+              + (ici ? REGLES.sejour + (nouveau(e, b) ? REGLES.ile + REGLES.classiqueVoeu * (b.cl || 0) : 0) : 0) - (deTrop ? REGLES.grandeDeTrop : 0) + refPoints(b, j);
             // Le rythme : hors de sa fourchette de milles, des points en moins. Dans une destination souhaitée, les îles sont
             // proches : pas de minimum, et chaque mille coûte un peu, pour faire le tour de proche en proche.
             if (surPlace) gain -= nm * REGLES.proche + (nm > rythme.nm[1] ? (nm - rythme.nm[1]) * 0.2 : 0);
@@ -1082,12 +1155,17 @@
           }
           var mer = REGLES.nuitEnMer;
           // Nuit en mer : pas contre une nuit imposée, et vers un mouillage d'approche facile (§5.3) ou un port.
-          if (nuitPermise && !premier && nm >= mer.nm[0] && nm <= mer.nm[1] && j + 2 <= nuits && (e.mer || 0) < maxMer && faisable(b, joursPleins - 1, 0)
+          // Le soir de l'embarquement, un skipper professionnel appareille dans l'heure et navigue de nuit (D147 : c'est ce que font les
+          // croisières à la cabine du Marin) ; l'étape peut être plus courte, on attend le jour pour atterrir.
+          var soirPro = premier && soir && skipper;
+          if (nuitPermise && (!premier || soirPro) && nm >= (soirPro ? REGLES.reference.premierSoir : mer.nm[0]) && nm <= mer.nm[1] && j + 2 <= nuits && (e.mer || 0) < maxMer && faisable(b, joursPleins - 1, 0)
               && !imposes[j] && !(imposes[j + 1] && imposes[j + 1] !== b.k) && (b.t === 'p' || (b.cr || {}).approche >= 8)) {
             var et = etape(a, b, bateau, mois, demande.reglages), lever = soleilDe(b, j + 1).lever + 30 * MIN;
-            // Départ entre 15 h et 17 h, le plus tôt qui arrive de jour ; arrivée avant midi.
-            var dep = Math.max(instant(j, mer.depart[0], a), lever - et.heures * H);
-            if (dep > instant(j, mer.depart[1], a) || dep + et.heures * H > instant(j + 1, mer.arriveeMax, b)) return;
+            // Départ entre 15 h et 17 h (dans l'heure ou les deux qui suivent l'embarquement, le premier soir), le plus tôt qui
+            // arrive de jour ; arrivée avant midi.
+            // Le premier soir, on part dans l'heure et l'on ralentit au besoin pour atterrir au jour (Le Marin 18 h → Bequia au lever).
+            var dep = soirPro ? instant(j, heureDepart + 60, a) : Math.max(instant(j, mer.depart[0], a), lever - et.heures * H);
+            if ((!soirPro && dep > instant(j, mer.depart[1], a)) || Math.max(dep + et.heures * H, lever) > instant(j + 1, mer.arriveeMax, b)) return;
             if (dep < (e.libre || 0)) return;   // l'entrée remise à ce matin n'est pas finie
             var faux = { arrivee: e.arrivee, jArrivee: e.jArrivee, entree: e.entree, libre: 0, sortie: e.sortie, finEntree: e.finEntree };
             var so = sortie(faux, a, b, j + 1, dep);   // le bateau est là depuis la veille ou le matin : toute la journée pour la sortie
@@ -1095,16 +1173,18 @@
             // La sortie se fait le jour du départ, avant d'appareiller (la « veille » de l'arrivée) : finie avant le départ de 15 h-17 h.
             if (so.formalite && so.formalite.debut != null && so.formalite.debut + so.formalite.duree * MIN > dep) return;
             if (so.formalite && so.formalite.quand === 'veille') so.formalite.quand = 'avant';
-            var arr = dep + et.heures * H, auPort = formalitePort(b, arr), en = entree(a, b, j + 1, arr + (auPort ? auPort.duree * MIN : 0));
+            var arr = Math.max(dep + et.heures * H, lever), auPort = formalitePort(b, arr), en = entree(a, b, j + 1, arr + (auPort ? auPort.duree * MIN : 0));
             if (en.refus) return;
             var fo = [so.formalite, auPort, en.formalite].filter(Boolean);
             var f1 = { j: j, type: 'nuit_en_mer', de: a.k, vers: b.k, depart: dep, arrivee: arr, etape: et, formalites: fo, ponts: [],
                        departLocal: hhmm(local(dep, j, a)), arriveeLocal: hhmm(local(arr, j + 1, b)) };
             var f2 = { j: j + 1, type: 'repos', de: b.k, vers: b.k, nuit: b.k, note: n, apresNuitEnMer: true, sejour: ici };
             gain = 5 + n + (demande.nuit === 'voulue' && !e.mer ? 6 : 0) - (dejaVu(e, b) ? REGLES.deja + REGLES.classique * (b.cl || 0) : 0) - (evites[b.k] ? REGLES.evite : 0) + versLeLarge(a, b, j, e.faits)
-              + (ici ? REGLES.sejour + (nouveau(e, b) ? REGLES.ile + REGLES.classiqueVoeu * (b.cl || 0) : 0) : 0);
+              + (ici ? REGLES.sejour + (nouveau(e, b) ? REGLES.ile + REGLES.classiqueVoeu * (b.cl || 0) : 0) : 0)
+              + (refEsc(j) === 'MER' ? REGLES.reference.jour : 0) + refPoints(b, j + 1);
             var sm = suivant(e, b, j, { fiches: [f1, f2], arrivee: arr, jArrivee: j + 1, libre: en.libre, finEntree: en.formalite ? en.formalite.debut + en.formalite.duree * MIN : 0, changeTerritoire: !!en.formalite, nuits: 2 }, gain - auPres(et));
             sm.mer = (e.mer || 0) + 1; sm.apres = j + 2; sm.dernierGrand = false; sm.repos = e.repos + 1;
+            if (soirPro) sm.merSoir = 1;   // la nuit du soir de l'embarquement ne compte pas comme une « branche en mer » dans le faisceau
             sorties.push(sm);
           }
         });
@@ -1149,7 +1229,7 @@
         for (x = j + 1; x < t.j; x++) fiches.push({ j: x, type: 'en_mer', de: a.k, vers: b.k, jourDeMer: x - j + 1, nuitsEnMer: k });
         fiches.push({ j: t.j, type: 'repos', de: b.k, vers: b.k, nuit: b.k, note: n, apresNuitEnMer: true, sejour: ici });
         var gain = 5 + n - (dejaVu(e, b) ? REGLES.deja + REGLES.classique * (b.cl || 0) : 0) - (evites[b.k] ? REGLES.evite : 0) + versLeLarge(a, b, j, e.faits)
-          + (ici ? REGLES.sejour + (nouveau(e, b) ? REGLES.ile + REGLES.classiqueVoeu * (b.cl || 0) : 0) : 0);
+          + (ici ? REGLES.sejour + (nouveau(e, b) ? REGLES.ile + REGLES.classiqueVoeu * (b.cl || 0) : 0) : 0) + refPoints(b, t.j);
         var sm = suivant(e, b, j, { fiches: fiches, arrivee: t.arrivee, jArrivee: t.j, libre: en.libre, finEntree: en.formalite ? en.formalite.debut + en.formalite.duree * MIN : 0, changeTerritoire: !!en.formalite, nuits: k + 1 }, gain);
         sm.mer = (e.mer || 0) + 1; sm.apres = t.j + 1; sm.dernierGrand = false; sm.repos = e.repos + 1;
         if (longue) sm.debarque = t.j;
@@ -1182,12 +1262,17 @@
           // Les premiers de chaque clé, puis la moitié autant de seconds (voir ranger) et d'états après une nuit en mer. Dans la
           // seconde recherche, quelques états de plus par pays : une branche partie à l'étranger paie tôt ses clearances et ses ports
           // d'entrée, et la coupe l'écartait avant qu'elle ne rapporte (Le Marin, 12 nuits, restait en Martinique).
-          var premiers = tous.filter(function (e) { return !e.mer && !e.second; }), garde = premiers.slice(0, w), parPays = {};
+          // En mer : une nuit en mer en cours de croisière ; celle du soir de l'embarquement (skipper pro, D147) est une branche comme les autres.
+          var enMer_ = function (e) { return (e.mer || 0) > (e.merSoir || 0); };
+          var premiers = tous.filter(function (e) { return !enMer_(e) && !e.second; }), garde = premiers.slice(0, w), parPays = {};
           if (deux) {
             garde.forEach(function (e) { var t = territoire(e.lieu.p); parPays[t] = (parPays[t] || 0) + 1; });
             premiers.slice(w).forEach(function (e) { var t = territoire(e.lieu.p); if ((parPays[t] || 0) < REGLES.seconde.parPays) { parPays[t] = (parPays[t] || 0) + 1; garde.push(e); } });
           }
-          garde = garde.concat(tous.filter(function (e) { return !e.mer && e.second; }).slice(0, w / 2), tous.filter(function (e) { return e.mer; }).slice(0, w / 2));
+          garde = garde.concat(tous.filter(function (e) { return !enMer_(e) && e.second; }).slice(0, w / 2), tous.filter(enMer_).slice(0, w / 2));
+          // La branche qui dort là où dort la croisière de référence (D147) reste dans le faisceau : elle paie tôt (nuit en mer,
+          // clearance) ce qu'elle rapporte ensuite.
+          if (ref) tous.forEach(function (e) { if (garde.indexOf(e) < 0 && memeEscale(e.lieu, refEsc(j - 1))) garde.push(e); });
           // Quelques places par ensemble de destinations déjà vues : qui a passé quatre nuits en mer pour Los Roques a moins de
           // points que ceux restés sur place, et c'est lui que l'on cherche.
           if (enVoeu) {
@@ -1456,7 +1541,46 @@
                  // Vent : la moyenne du mois (saison). La prévision la remplacera quand le départ sera à moins d'une semaine.
                  meteo: { source: 'saison', mois: mois, vent: vent(depart.la, depart.lo, mois) },
                  niveau: mer || longue > 30 || canaux >= 2 ? 3 : canaux === 1 || longue > 15 ? 2 : 1, rythme: nomRythme, alertes: alertes,
-                 vitesses: v, escales: nuitees.map(function (f) { return f.nuit; }), deconseilles: deconseilles, longes: longesIci, skipper: skipper };
+                 vitesses: v, escales: nuitees.map(function (f) { return f.nuit; }), deconseilles: deconseilles, longes: longesIci, skipper: skipper,
+                 reference: ecarts(jours) };
+      }
+      /* La croisière de référence suivie et ses écarts (D147) : pour chaque nuit où le programme ne dort pas là où elle dort (ni la
+         veille ni le lendemain), la raison : escale fermée à ce bateau ou cette nuit (`ferme`, le motif de refusNuit), pas de page
+         sur le site (`inconnue`), houle de nord l'hiver (`houle`), un événement à l'escale choisie (`evenement`), nuit en mer que
+         notre profil ne fait pas (`nuit`) ou que nous faisons pour arriver de jour là où elle arrive de nuit (`jour`), sinon une
+         escale mieux notée (`choix`). */
+      function ecarts(jours) {
+        if (!ref) return null;
+        var nuitJ = {}, feteJ = {};
+        jours.forEach(function (f) {
+          if (f.nuit) { nuitJ[f.j] = f.nuit; if (f.fete) feteJ[f.j] = 1; }
+          else if (f.type === 'nuit_en_mer' || f.type === 'en_mer') nuitJ[f.j] = 'MER';
+        });
+        var liste = [], suivies = 0;
+        for (var j = 0; j < nuits; j++) {
+          var k = refEsc(j), notre = nuitJ[j] || null, ln = notre && notre !== 'MER' ? parCle[notre] : null;
+          if (!k) continue;
+          if ((k === 'MER' && notre === 'MER') || memeEscale(ln, k) || memeEscale(ln, refEsc(j - 1)) || memeEscale(ln, refEsc(j + 1))
+              || memeEscale(parCle[nuitJ[j - 1]], k) || memeEscale(parCle[nuitJ[j + 1]], k)) { suivies++; continue; }
+          var l = k === 'MER' ? null : parCle[k], code, detail = null;
+          if (k === 'MER') code = 'nuit';
+          else if (!l) code = 'inconnue';
+          else if (refusNuit(l)) { code = 'ferme'; detail = refusNuit(l); }
+          else if (notre === 'MER') code = 'jour';
+          else if (tropLoin(j > 0 ? nuitJ[j - 1] : depart.k, l)) code = 'heures';
+          else if (houleDeNord(l)) code = 'houle';
+          else if (feteJ[j]) code = 'evenement';
+          else code = 'choix';
+          liste.push({ j: j, lieu: k === 'MER' ? null : k, mer: k === 'MER', notre: notre === 'MER' ? null : notre, code: code, detail: detail });
+        }
+        return { id: ref.id, nuits: ref.n, suivies: suivies, ecarts: liste };
+      }
+      /* L'escale `l` est-elle hors d'une étape de jour depuis la nuit `k` (milles du niveau, ou heures de jour) ? */
+      function tropLoin(k, l) {
+        var a = k && k !== 'MER' ? parCle[k] : null;
+        if (!a) return false;
+        var nm = arbre(a.nd).dist[l.nd] + (a.ec || 0) + (l.ec || 0), et = nm <= cap_.nm ? etape(a, l, bateau, mois, demande.reglages) : null;
+        return !isFinite(nm) || nm > cap_.nm || !et || et.heures > cap_.h;
       }
 
       var choisis = [res.finis[0]], evites = {};   // deux variantes : la même recherche, en évitant les escales déjà proposées

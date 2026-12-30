@@ -31,7 +31,9 @@ Sur localhost, rien ne part sans `?mesure=test`. Dans l'aperçu (artifact), jama
 | | `partage`, `copie` | emplacement / quoi | mesure.js |
 | Itinéraire | `formulaire_debut` → `formulaire_envoi` (formulaire=itineraire) | | mesure.js |
 | | `itineraire_saisie_invalide` | message | itineraire-page.js |
-| | `itineraire_connexion_demandee` | | itineraire-page.js |
+| | `itineraire_etape` | etape (depart, quand, ou, bateau, barre, style) : une étape passée par « Continuer » (D147 ; la dimension `etape` existe déjà) | itineraire-page.js |
+| | `itineraire_connexion_demandee` | le bloc de connexion s'ouvre après les six questions (D147 ; à l'entrée de la page du 12 au 29/12/2026 : ne pas comparer les deux périodes) | itineraire-page.js |
+| | `itineraire_connexion_refusee` | retour du fournisseur sans connexion (refusée ou annulée) | itineraire-page.js |
 | | `itineraire_genere` | nuits, milles, style, hors_portee, recalcul | itineraire-page.js |
 | | `itineraire_erreur` | erreur, piste, recalcul | itineraire-page.js |
 | Compte | `connexion_debut` | method (fournisseur) | mesure.js |

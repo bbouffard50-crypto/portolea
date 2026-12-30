@@ -447,9 +447,12 @@ Refait le 25/11/2026 après le rejet de la première page (« nulle », « très
 voyage, carte vivante, livre de bord) ; retenu : le livre de bord, la planche de carte et la table des journées du carnet, les
 îles à portée de la carte vivante. Règles du système de design tenues : pas de dégradé, pas de texte sur une image (pastilles
 opaques seulement), une feuille en `surface` qui mord sur la photo, magenta réglementaire pour la seule clearance.
-- **Une** : photo plein cadre choisie à la main, feuille avec le titre et le formulaire, quatre idées de croisière en cartes
-  photo (un toucher remplit le formulaire et lance le calcul). Programme affiché : la une se retire, la demande tient en une
-  ligne (« Le Marin · 14 nuits · Grenadines · catamaran 12,8 m », « Modifier ma demande »).
+- **Une** (refaite le 29/12, D147) : la feuille avec le titre et le formulaire en tête du premier écran. Ordinateur : les
+  idées de croisière en cartes photo à sa droite (un toucher remplit le formulaire et lance la demande), les quatre atouts
+  dessous sur toute la largeur ; la photo de une n'y est ni montrée ni téléchargée. Six idées en vue, le monde entier d'un
+  coup d'œil (`EN_VUE`, choisies à la main, une par bassin au moins, chacune avec la photo d'une escale de son programme) ;
+  les autres dans le volet replié de leur bassin, sans redite. Téléphone : la photo choisie à la main en bandeau, la feuille, les idées, les
+  atouts. Programme affiché : la une se retire, la couverture porte la demande.
 - **En tête** (fondateur, 26/11 : « je demande Los Roques, on me répond Martinique et Sainte-Lucie ») : une destination
   manquée a son panneau avant la couverture (annoncé, et qui reçoit le focus) : distance de la traversée, raison (nuits,
   niveau au-dessus, navigation de nuit ; ou escale « de jour », pays sans port d'entrée connu, vedette sans autonomie),
@@ -459,18 +462,23 @@ opaques seulement), une feuille en `surface` qui mord sur la photo, magenta rég
   pays déconseillé où l'on dort ou que l'on longe, traversées sans escale, heures de moteur d'un retour au vent, saison
   cyclonique ; en location, l'accord écrit du loueur est dit nécessaire, skipper ou non.
 - **Couverture** : une à trois vues du voyage (destinations souhaitées et escales classiques d'abord), titre (« Cap sur les
-  Grenadines »), dates, quatre chiffres (milles, heures de mer, escales, îles), souhaits atteints (avec « Passer à N nuits »),
-  ruban des pays avec pavillons et nuits (et les nuits en mer), niveau, bateau, skipper, rythme, départs à l'aube, puis
-  « Enregistrer / Envoyer », « Imprimer ou PDF » et GPX, redits en bas de page.
-- **Frise** collante des jours (type, escale, barre longue comme les milles du jour, tampon aux formalités, panier aux
-  courses). **Planche du voyage** (côtes, toutes les étapes, jours et îles nommés) dessinée aux dimensions de son cadre ; la
+  Grenadines »), dates, la demande (`demandeDite` : ce que le titre et les dates ne disent pas, « Catamaran 13 m, avec
+  skipper professionnel », puis les pastilles Style, Vitesse et « Modifier ma demande », seul endroit où la changer ; sur le
+  papier, une ligne de texte), quatre chiffres (milles, heures de mer, escales, îles), « Enregistrer / Envoyer », « Imprimer
+  ou PDF » et GPX (à côté du titre à l'ordinateur, sous les chiffres au téléphone ; redits en bas de page), souhaits atteints
+  (avec « Passer à N nuits »), ruban des pays avec pavillons et nuits (et les nuits en mer), niveau, nuits en mer, départs à
+  l'aube. Plus de barre de demande au-dessus du programme (29/12 : elle redisait départ, nuits et destination).
+- **Frise** des jours (type, escale, barre longue comme les milles du jour, tampon aux formalités, panier aux courses) :
+  collée en haut de l'écran pendant la lecture des journées seulement (29/12 ; sous la couverture, elle doublait le coup
+  d'œil). **Planche du voyage** (côtes, toutes les étapes, jours et îles nommés) dessinée aux dimensions de son cadre ; la
   **carte** interactive la remplace d'office dès 1 100 px (collante, elle suit la lecture, « Dérouler le voyage ») et à la
   demande en dessous (bouton « Carte interactive » : ni bibliothèque ni fond de carte chargés au téléphone sans le vouloir).
   Une seule carte, gardée d'un programme à l'autre. Mention « tracé indicatif ». **Le bateau** de la demande y figure, vu de
   dessus (catamaran, monocoque ou moteur), l'étrave dans le sens de la route : il se pose à l'escale du jour montré, et
   « Dérouler le voyage » lui fait parcourir chaque étape (durée selon les milles ; sans animation : un jour toutes les deux
   secondes) ; les jours déjà faits passent en trait plein.
-- **Le voyage en un coup d'œil** : une ligne par journée, un intertitre par pays avec son pavillon. **Avant de partir** :
+- **Le voyage en un coup d'œil** : sous les onglets des variantes (programme conseillé, puis une ou deux variantes dites par
+  leurs escales propres), une ligne par journée, un intertitre par pays avec son pavillon. **Avant de partir** :
   formalités du voyage (passages au bureau, règles par pays, rappel « à vérifier auprès des autorités »), avitaillement (plein
   du départ, commerces en route, nuits sur les réserves), vent de la saison et alertes.
 - **Une journée** : la vue (photos créditées de l'escale en galerie quand il y en a plusieurs, les suivantes chargées au
@@ -488,7 +496,7 @@ opaques seulement), une feuille en `surface` qui mord sur la photo, magenta rég
   disent l'heure d'arrivée et l'entrée dans le pays ; « Changer d'escale » n'y est pas proposé (il rejouerait la route).
 - **Avitaillement livré** : « Courses sur commande » dans « Avant de partir » (service, délai, ce qu'il faut savoir,
   lien « Voir le site »), rappel à l'embarquement, une ligne par service dans les commerces de chaque port.
-- Variantes (trois façons de faire ce voyage), rythme en un geste (Détente, Équilibré, Intense), réglage des vitesses, GPX
+- Variantes (onglets au-dessus du coup d'œil), rythme en un geste (Détente, Équilibré, Intense), réglage des vitesses, GPX
   des étapes (pas une route).
 - **Papier et PDF** (fondateur, 26/11 : « pas de bonne qualité, soucis de pagination ») : la feuille `print` fait un livret.
   Avant : chaque journée tenue d'un seul tenant (demi-pages vides, titres et photos seuls en bas de page) et, dans Chrome,
@@ -602,3 +610,62 @@ services, horaires) ; URL et détail dans les colonnes internes des tables.
 - **Recalage** : un constat ne change rien tout seul. Le fondateur lit le CSV (et les commentaires), décide ; le réglage est
   modifié dans `REGLES` ou dans une table `data/raw/passages/*.csv`, rejoué sur les demandes gardées des retours mal notés, daté
   ici et dans `docs/DECISIONS.md`. Le passage suivant se lit avec `--depuis` la date du recalage.
+
+## 12. Croisières de référence et formulaire en six étapes (D147, 29/12/2026, sur dev le 30/12, à valider)
+- **Pourquoi** : au Marin, le fondateur n'a pas retrouvé les programmes des croisières à la cabine (Catlante 8 et 11 jours,
+  Kazaden) : ils appareillent le soir de l'embarquement avec un skipper professionnel et dorment en mer vers Bequia, ce que le
+  profil « location sans skipper » interdisait ; la case « nuit » ne jouait pas le premier soir ; la dernière nuit tombait en
+  rade du Marin, Sainte-Anne étant bloquée par une entrée « le lendemain » (bureau aux heures inconnues).
+- **Table** `data/raw/passages/croisieres-reference.csv` (une ligne par programme public : `id, operateur, url, genre, depart,
+  retour, nuits, skipper (pro|non), nuit_en_mer, escales` (clés du moteur, `MER`, `?`), `escales_texte, bassin, releve_le,
+  notes` ; lignes `ecarte-<site>` pour les sources refusées). `site/passages.croisieres_reference()` la lit, `itineraire_donnees`
+  la passe au moteur (`D.refs`, escales hors du guide → `null`, `id` remplacé par un code neutre, `passages.code_reference` :
+  l'identifiant de la ligne porte le nom de l'opérateur et les données du moteur sont publiques). Contrôle :
+  `site/tests/test_croisieres_reference.py`.
+  Les programmes ne sont jamais nommés sur le site (§10) ; seules les escales comptent.
+- **Moteur** (`itineraire.js`) : `demande.barre` ∈ `pro | debutant | cotier | large` fixe skipper, niveau, nuit en mer et
+  équipage (`BARRE`). La réponse est consommée à l'entrée de `programme()` (`barre: null`) : les essais dérivés d'une
+  demande (pistes « navigation de nuit » ou « skipper professionnel ») changent ces champs un à un ; sans cela Los Roques
+  restait hors de portée sans le geste « Autoriser la navigation de nuit » (corrigé le 29/12). La référence retenue : même départ et retour (ou même baie), nuits à ± 1, même cadre (skipper pro ou
+  non), destinations souhaitées couvertes ; entre plusieurs, la même durée d'abord, puis la plus représentative (ses nuits
+  se retrouvent le plus, au même rang, chez les autres de sa durée), puis le plus d'escales connues (30/12 : avec vingt
+  programmes, le seul des sept de sept nuits à dormir à quai le premier soir était suivi parce qu'il nomme toutes ses
+  escales, 3 nuits communes sur 7). Elle guide le faisceau
+  (`REGLES.reference` : 10 points la nuit à l'escale de la référence, 5 dans la même baie, l'état qui la suit est toujours
+  gardé). Skipper pro : appareillage dans l'heure le soir de l'embarquement (étape ≥ 25 nm, atterrissage au jour, sortie
+  faite dans la journée), nuit qui ne compte pas comme « branche en mer » dans le faisceau. Pays où l'on déclare en ligne
+  (`entree_directe = non` dans `formalites-pays.csv`, `D.formalites[p].ed = 0`) : la dernière nuit, l'entrée se vise au port
+  de retour le matin de la restitution (`quand: 'retour'`) : Sainte-Anne redevient la dernière nuit. Le programme porte
+  `reference: { id, nuits, suivies, ecarts: [{ j, lieu, mer, notre, code, detail }] }`, codes `nuit` (elle dort en mer),
+  `inconnue` (escale hors du guide), `ferme` (refus de nuit, detail), `jour` (nous dormons en mer), `heures`, `houle`,
+  `evenement` (la journée vaut par un événement, `fiche.fete`), `choix`. Pas encore de raison « sargasses » ni « météo du
+  moment » : le moteur n'a que les moyennes de saison (§5).
+- **Page** (refaite le 29/12 après l'essai du fondateur : trop de questions d'un bloc, libellés obscurs) : la case « nuit »,
+  skipper, niveau, équipage et rythme disparaissent. Six étapes courtes, une seule ouverte, dans l'ordre départ, dates,
+  destination, bateau, skipper, style (`_etape`, `data-etape`, classes `i-jalon`) : le voyage d'abord, ce qui change peu
+  ensuite. Une étape passée se replie en une ligne (sa réponse) avec un crayon ; un seul pied (message d'erreur,
+  « Continuer » puis « Créer mon itinéraire ») que le script déplace dans l'étape ouverte (`ouvrirEtape`, `continuer`).
+  Choix en cartes à picto (`_choix`). *Quel bateau* : catamaran, monocoque, bateau à moteur (et sa vitesse), longueur en
+  pieds et mètres, tirant d'eau estimé d'après coque et longueur (`TIRANTS`, recalculé à chaque changement, corrigeable),
+  « peut s'échouer » ; on ne demande pas si le bateau est loué (`d.loue = true`, décision du 27/11). *Qui est le skipper* :
+  un professionnel (`pro`) ou « moi ou un équipier » (`cotier` ; `large` seulement après le geste « Autoriser la navigation de nuit »
+  du programme, `nuitEnMer`). *Quel style* : les quatre styles D071, une ligne chacun. Les heures sont sous « Préciser les
+  heures » dans l'étape des dates, « J'exclus les mouillages difficiles » dans celle du style. Bateau, skipper et style sont
+  gardés sur l'appareil (`localStorage` `portolea.itineraire.profil`, `v: 2` ; pas de colonne en base) : au retour, seules
+  départ, dates et destination s'ouvrent. Mesure : `itineraire_etape` (`etape`) à chaque étape passée.
+  Le moteur rend toujours `programme.reference` (nuits suivies, écarts codés) ; la page ne l'affiche plus (fondateur, 29/12 :
+  trop long, mal placé, « personne ne va le lire »).
+- **Compte après les questions** (fondateur, 29/12 au soir) : plus de mur à l'entrée. Sans session, « Créer mon itinéraire »
+  (`soumettre` → `demanderCompte`) remplace le formulaire par le bloc de connexion : titre, demande en une ligne (`enBref`),
+  boutons des fournisseurs, « Modifier ma demande ». La demande attend dans l'onglet (`portolea.itineraire` et `.lancer` en
+  `sessionStorage`) ; au retour du fournisseur, « Calcul du programme… » tient la place du formulaire, puis le programme
+  (membre) ou la fenêtre de bienvenue, qui relance le calcul (nouveau membre). Refus ou annulation : le bloc revient avec le
+  message. Mesure : `itineraire_connexion_demandee` (désormais après les questions), `itineraire_connexion_refusee`.
+- **Résultat allégé** (fondateur, 29/12 au soir) : voir §8 (la couverture seule porteuse de la demande et des réglages,
+  actions à côté du titre, variantes en onglets, frise pendant la lecture) ; idées de croisière à côté du formulaire.
+- **Tests** : `test_croisieres_de_reference_skipper_pro` (7 nuits → catlante-grenadines-8j, 10 → 11j, ≥ 5 et ≥ 8 nuits
+  suivies, ≤ 2 écarts, nuit en mer le premier soir, Bequia, Tobago Cays, Sainte-Anne, entrée « retour ») ;
+  `test_formulaire_rapide_et_expert` refait ; `test_demande_sur_la_couverture` ; `test_parcours_en_etapes` (tirant d'eau par coque, « Continuer » qui contrôle
+  l'étape, profil gardé, mesure) ; `test_piste_de_nuit_avec_la_reponse_du_skipper` ; `test_parcours_compte` :
+  `test_compte_apres_les_questions`, `test_aiguillage_vers_le_programme` (visiteur, membre, nouveau membre, session expirée,
+  refus) ; `test_page_du_resultat_allegee`, `test_variantes_en_onglets`.

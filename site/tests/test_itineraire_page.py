@@ -32,26 +32,58 @@ class Page(unittest.TestCase):
         self.assertLess(len(PAGE["description"]), 200)
 
     def test_formulaire_rapide_et_expert(self):
-        for champ in ("depart", "retour", "debut", "fin", "nuits", "mois", "type", "longueur", "tirant", "style",
-                      "nuit", "exclureDifficiles", "heureDepart", "heureRetour", "quand"):
+        for champ in ("depart", "retour", "debut", "fin", "nuits", "mois", "type", "coque", "allure", "taille", "tirant", "barre", "style",
+                      "exclureDifficiles", "echouage", "heureDepart", "heureRetour", "quand"):
             self.assertRegex(HTML, f'name="{champ}"', champ)
-        # Fondateur, 27/11/2026 : plus de « bateau loué / mon bateau » ni de dérogation ; le skipper professionnel est un niveau,
-        # la nuit une case à cocher.
-        # Fondateur, 27/11/2026 (D071) : quatre styles et deux cases remplacent expérience, équipage et rythme.
-        for champ in ("loue", "skipper", "derogation", "niveau", "equipage", "rythme"):
+        # Fondateur, 29/12/2026 (D147) : six étapes courtes, une seule ouverte, dans l'ordre départ, dates, destination, bateau,
+        # skipper, style. Plus de « loué » ni de cadre location / mien, de niveau, d'équipage, de rythme, de case « navigation de nuit ».
+        for champ in ("loue", "cadre", "longueur", "skipper", "derogation", "niveau", "equipage", "rythme", "nuit"):
             self.assertNotRegex(HTML, f'name="{champ}"', champ)
+        self.assertEqual(re.findall(r'data-etape="([a-z]+)"', HTML), ["depart", "quand", "ou", "bateau", "barre", "style"])
+        self.assertEqual(HTML.count("data-etape-corps hidden"), 5)  # sans script, la première seule est ouverte
         for style in ("farniente", "terroir", "cap"):
             self.assertIn(f'<input type="radio" name="style" value="{style}">', HTML)
         self.assertIn('<input type="radio" name="style" value="equilibre" checked>', HTML)
-        self.assertIn('<input type="checkbox" name="nuit" value="utile">', HTML)  # décochée par défaut : une permission
+        self.assertIn('<input type="radio" name="coque" value="cata" checked>', HTML)
+        self.assertIn('<input type="hidden" name="type" value="cata">', HTML)  # ce que lit le moteur : cata, mono, moteur_lent…
+        self.assertEqual(re.findall(r'name="barre" value="([a-z]+)"', HTML), ["pro", "cotier"])  # deux réponses, pas quatre
+        self.assertIn('<input type="radio" name="barre" value="cotier" checked>', HTML)  # sans skipper pro, prudent par défaut
+        # Un picto par choix : trois coques, deux skippers, quatre styles.
+        self.assertEqual(len(re.findall(r'<label class="i-choix__carte"><input type="radio" name="\w+" value="\w+"(?: checked)?><svg ', HTML)), 9)
         self.assertIn('<input type="checkbox" name="exclureDifficiles">', HTML)
         self.assertIn('<input type="radio" name="quand" value="dates" checked>', HTML)  # « J'ai mes dates » par défaut
         self.assertIn("if (!form.debut.value && !form.fin.value) datesParDefaut();", SCRIPT)  # prochain samedi, sept nuits
-        self.assertIn('id="i-visiter"', HTML)  # ce que l'on souhaite visiter
         self.assertIn("Port de retour", HTML)
-        expert = HTML[HTML.index("<details"):HTML.index("</details>")]
-        self.assertIn('name="style"', expert)  # le bateau et le style se précisent au second temps
-        self.assertNotIn('name="depart"', expert)
+
+        def etape(nom):
+            debut = HTML.index(f'data-etape="{nom}"')
+            suivante = HTML.find('data-etape="', debut + 1)
+            return HTML[debut:suivante if suivante > 0 else HTML.index("</form>", debut)]
+        for nom, champs in (("depart", ("depart", "retour")), ("quand", ("quand", "debut", "fin", "nuits", "mois", "heureDepart", "heureRetour")),
+                            ("bateau", ("type", "coque", "allure", "taille", "tirant", "echouage")), ("barre", ("barre",)),
+                            ("style", ("style", "exclureDifficiles"))):
+            for champ in champs:
+                self.assertIn(f'name="{champ}"', etape(nom), (nom, champ))  # chaque question dans son étape
+        self.assertIn('id="i-visiter"', etape("ou"))  # ce que l'on souhaite visiter, avec les îles à portée
+        self.assertIn("data-portee", etape("ou"))
+        # Un seul « Continuer » et un seul « Créer mon itinéraire » : le script les déplace dans l'étape ouverte, avec le message d'erreur.
+        self.assertEqual(HTML.count("data-etape-suite"), 1)
+        self.assertEqual(HTML.count('type="submit" data-creer'), 1)
+        self.assertIn("data-erreur", HTML[HTML.index("data-pied"):HTML.index("data-etape-suite")])
+        self.assertNotIn("C’est noté", HTML)
+        # Les tailles du formulaire sont celles du script ; les allures, les vitesses du moteur de calcul.
+        tailles = re.findall(r'<option value="(\d+)"', HTML[HTML.index('id="i-taille"'):HTML.index('id="i-tirant"')])
+        self.assertEqual(tailles, re.findall(r"(\d+): [\d.]+", re.search(r"var PIEDS = \{([^}]+)\}", SCRIPT).group(1)))
+        moteur = (ICI.parent / "assets/itineraire.js").read_text(encoding="utf-8")
+        vitesses = dict(re.findall(r"moteur_(lent|semi|rapide): (\d+)", re.search(r"moteur: \{([^}]+)\}", moteur).group(1)))
+        for allure, noeuds in vitesses.items():
+            self.assertRegex(HTML, rf'name="allure" value="{allure}"[^>]*><span>[^<]*, {noeuds} nœuds</span>')
+        # Le script : profil gardé sur l'appareil, bateau jamais « à moi ou loué », skipper à deux réponses, tirant d'eau estimé, étapes comptées.
+        for morceau in ("localStorage.setItem(CLE_PROFIL", "d.loue = true;", "d.barre = form.barre.value === 'pro' ? 'pro' : nuitEnMer ? 'large' : 'cotier';",
+                        "form.tirant.value = tirantEstime();", "window.portolea.suivre('itineraire_etape', { etape: nom });",
+                        "ouvrirEtape(prochaine());", "else if (c('[data-etape-suite]')) demarrer().then(continuer, horsLigne);"):
+            self.assertIn(morceau, SCRIPT, morceau)
+        self.assertNotIn("form.nuit.", SCRIPT)   # la case « navigation de nuit » a disparu (form.nuits reste)
         champs = set(re.findall(r'<(?:input|select) class="n-champ__saisie" id="([^"]+)"', HTML))
         self.assertEqual(champs - set(re.findall(r'<label class="n-champ__label" for="([^"]+)"', HTML)), set())  # un libellé par champ
         self.assertGreater(len(champs), 9)
@@ -82,8 +114,8 @@ class Page(unittest.TestCase):
 
     def test_crochets_du_script(self):
         # Tout attribut data-… que le script cherche dans la page au chargement existe dans le HTML servi.
-        for crochet in ("data-form", "data-resultat", "data-visites", "data-ajouter-visite", "data-demo", "data-erreur", "data-portee", "data-rappel",
-                        "data-rappel-texte", "data-modifier", 'data-etat="attente"', "data-donnees=", "data-fiches=", "data-cotes=", "data-fond=", "data-polices="):
+        for crochet in ("data-form", "data-resultat", "data-visites", "data-ajouter-visite", "data-demo", "data-erreur", "data-portee",
+                        'data-etat="attente"', "data-donnees=", "data-fiches=", "data-cotes=", "data-fond=", "data-polices="):
             self.assertIn(crochet, HTML, crochet)
         for ident in re.findall(r"querySelector\('#(i-[a-z-]+)'\)", SCRIPT):
             self.assertIn(f'id="{ident}"', HTML, ident)
@@ -128,7 +160,7 @@ class Page(unittest.TestCase):
 
     def test_cibles_impression_et_credit(self):
         # Système de design, règle 3 : ce qui se touche mesure au moins cible-tactile (48 px).
-        for selecteur in (".i-portee__ile", ".i-allonger", ".i-adapter", ".i-rappel .n-btn", ".i-rythmes .n-btn", ".i-pas__jour", ".i-plus > summary", ".i-frise__jour",
+        for selecteur in (".i-portee__ile", ".i-allonger", ".i-adapter", ".i-pastille-reglage", ".i-rythmes .n-btn", ".i-pas__jour", ".i-plus > summary", ".i-frise__jour",
                           ".i-table__jour"):
             regle = re.search(re.escape(selecteur) + r" \{([^}]*)\}", STYLES)
             self.assertTrue(regle, selecteur)
@@ -159,6 +191,22 @@ class Page(unittest.TestCase):
         self.assertLess(HTML.index('class="i-feuille"'), HTML.index("<h1"))
         idees = re.findall(r'data-idee data-depart="([^"]+)" data-visiter="([^"]+)" data-nuits="(\d+)"', HTML)
         self.assertEqual(len(idees), len(page_itineraire.toutes_idees()))
+        # Fondateur, 29/12/2026 : à l'ordinateur, les idées à côté du formulaire (sous la page, personne ne les voyait) et la
+        # présentation dessous ; la photo de une n'y est ni montrée ni téléchargée.
+        self.assertLess(HTML.index('class="i-une__idees"'), HTML.index('class="i-presentation"'))
+        ordinateur = STYLES[STYLES.index("@media (min-width: 1000px)"):]
+        self.assertIn('.i-une { grid-template: "feuille idees" auto "points points" auto /', ordinateur)
+        self.assertIn(".i-une__vue { display: none; }", ordinateur)
+        if 'class="i-une__vue"' in HTML:
+            self.assertIn(f'<picture><source media="(min-width: 1000px)" srcset="{page_itineraire.VIDE}"><img ', HTML)
+        # Fondateur, 29/12/2026 : « les suggestions n'affichent que des itinéraires aux Antilles ». Six idées en vue, une par
+        # bassin au moins, chacune avec sa photo ; les autres dans le volet replié de leur bassin, sans redite.
+        bassin_de = {i[0]: b for b, liste in page_itineraire.IDEES.items() for i in liste}
+        self.assertEqual({bassin_de[t] for t in page_itineraire.EN_VUE}, set(page_itineraire.IDEES))
+        en_vue = HTML[HTML.index('class="i-une__idees"'):HTML.index('<details class="i-bassin"')]
+        self.assertEqual(re.findall(r"<strong>([^<]+)</strong>", en_vue), list(page_itineraire.EN_VUE))
+        self.assertEqual(en_vue.count('class="i-idee__credit"'), len(page_itineraire.EN_VUE))
+        self.assertNotIn('name="idees" open', HTML)
         # D116 : le moteur reçoit les escales de tous les bassins, pas la vue du bassin courant (dev du 16/12 : aucune idée hors Antilles ne partait)
         self.assertIn("page_itineraire.donnees_page(d, a_construire, rangs)", (ICI.parent / "build.py").read_text(encoding="utf-8"))
 
@@ -168,7 +216,7 @@ class Page(unittest.TestCase):
             debut = SCRIPT.index(antillais)
             self.assertIn(".bs ?", SCRIPT[debut - 200:debut + 60], antillais)
         self.assertIn("var noel = !depart.bs &&", (ICI.parent / "assets/itineraire.js").read_text(encoding="utf-8"))
-        self.assertEqual(HTML.count('class="i-idee__credit"'), HTML.count('-480.webp" width='))  # une photo, son crédit dessous
+        self.assertEqual(HTML.count('class="i-idee__credit"'), len(re.findall(r'-(?:480|960)\.webp" width=', HTML)))  # une photo, son crédit dessous
         if 'class="i-une__vue"' in HTML:  # la photo de une, seule image prioritaire, créditée
             une = HTML[HTML.index('class="i-une__vue"'):HTML.index("</figure>")]
             self.assertIn('fetchpriority="high"', une)
@@ -305,18 +353,87 @@ class Page(unittest.TestCase):
         self.assertRegex(STYLES[STYLES.index("@media print"):], r"\.i-question,")
 
     def test_reglages_en_haut(self):
-        # Style et vitesse s'ouvrent d'en haut (rappel, couverture, frise collée en haut), plus en bas des journées.
-        self.assertIn("data-rappel-reglages", HTML)
-        self.assertIn("boutonsReglages(programme)", SCRIPT[SCRIPT.index("function rappel"):])
-        self.assertIn('data-reglages-ouvrir="vitesse"', SCRIPT[SCRIPT.index("function couverture"):SCRIPT.index("function actions")])
-        self.assertIn('data-reglages-ouvrir="style"', SCRIPT[SCRIPT.index("function frise"):SCRIPT.index("function preparer")])
+        # Style et vitesse s'ouvrent d'en haut, plus en bas des journées ; d'un seul endroit, les pastilles de la couverture
+        # (fondateur, 29/12/2026 : une barre au-dessus du programme, des badges et un bouton de la frise se répétaient).
+        self.assertIn("boutonsReglages(p)", fonction(SCRIPT, "demandeDite"))
+        self.assertEqual(SCRIPT.count("boutonsReglages("), 2)  # sa définition, et la demande de la couverture
+        self.assertEqual(SCRIPT.count("data-reglages-ouvrir="), 2)  # les deux pastilles
+        self.assertEqual(fonction(SCRIPT, "boutonsReglages").count("data-reglages-ouvrir="), 2)
         debut = SCRIPT.index("function afficher() {\n    if (carte && carte.portoleaFond")  # D116 : la carte d'un autre bassin part d'abord
         affichage = SCRIPT[debut:SCRIPT.index("resultat.hidden = false;", debut)]
         self.assertNotIn("reglagesVitesse(", affichage)
-        self.assertIn("couverture(p) + variantes()", affichage)
         self.assertIn("racine.querySelectorAll('[data-reglage]')", SCRIPT[SCRIPT.index("function recalculer"):])
-        for selecteur in (".i-pastille-reglage", ".i-frise__reglages"):
-            self.assertRegex(STYLES, re.escape(selecteur) + r" \{[^}]*min-height: var\(--cible-tactile\)", selecteur)
+        self.assertRegex(STYLES, r"\.i-pastille-reglage \{[^}]*min-height: var\(--cible-tactile\)")
+
+    def test_page_du_resultat_allegee(self):
+        """Fondateur, 29/12/2026 : six blocs se répétaient au-dessus des journées. La couverture porte seule la demande et ses
+        réglages (la barre qui la redisait au-dessus du programme est fondue dedans) et met « Enregistrer / Envoyer » en vue ;
+        les variantes sont des onglets du coup d'œil ; la frise ne se montre que pendant la lecture des journées ; le bloc
+        « croisières de référence » ne s'affiche plus (le moteur les suit toujours : tests/test_croisieres_reference.py)."""
+        couverture = fonction(SCRIPT, "couverture")
+        for redite in ("T('Catamaran')", "T('Skipper professionnel')", "STYLES[p.rythme]", "vitesseDe(p)"):
+            self.assertNotIn(redite, couverture, redite)
+        self.assertEqual(SCRIPT.count("demandeDite("), 2)   # sa définition, et la couverture : la demande dite une fois
+        self.assertLess(couverture.index("i-couv__resume"), couverture.index("demandeDite(p)"))   # le titre, les dates, puis la demande
+        self.assertLess(couverture.index("demandeDite(p)"), couverture.index("i-totaux"))
+        for retire in ("data-rappel", "i-rappel", "function rappel("):
+            self.assertNotIn(retire, HTML + SCRIPT + STYLES, retire)
+        self.assertIn("racine.classList.add('i-page--programme')", fonction(SCRIPT, "afficher"))
+        self.assertRegex(STYLES[STYLES.index("@media print"):], r"\.i-couv__demande \[data-modifier\], \.i-couv__demande svg\.lucide \{ display: none !important; \}")
+        self.assertLess(couverture.index("i-totaux"), couverture.index("i-actions--tete"))   # les chiffres, puis garder / envoyer / imprimer
+        self.assertLess(couverture.index("i-actions--tete"), couverture.index("souhaits(p) + ruban(p)"))
+        self.assertRegex(STYLES, r"\.i-couv__feuille > \.i-actions--tete \{ grid-column: 2; grid-row: 1 / span 2;")   # à côté du titre, à l'ordinateur
+        for retire in ("function reference(", "ECARTS", "i-reserve--reference", "i-frise__reglages", "i-badge-reglage", "Trois façons de faire ce voyage"):
+            self.assertNotIn(retire, SCRIPT + STYLES, retire)
+        debut = SCRIPT.index("function afficher() {\n    if (carte && carte.portoleaFond")
+        affichage = SCRIPT[debut:SCRIPT.index("resultat.hidden = false;", debut)]
+        self.assertIn("T('Le voyage en un coup d’œil') + '</h3>' + variantes() + table(p)", affichage)
+        self.assertIn("bande.classList.toggle('i-frise--vue'", fonction(SCRIPT, "suivre"))
+        self.assertRegex(STYLES, r"\.i-frise \{[^}]*position: fixed[^}]*visibility: hidden")
+        self.assertRegex(STYLES, r"\.i-frise--vue \{[^}]*visibility: visible")
+
+    @unittest.skipUnless(shutil.which("node"), "node absent")
+    def test_demande_sur_la_couverture(self):
+        # Fondateur, 29/12/2026 : la barre de la demande fondue dans la couverture, sans redire ce que le titre, les dates et le
+        # surtitre disent déjà (départ, destination, nuits) : le bateau, qui le mène, style, vitesse, « Modifier ma demande ».
+        code = ("function T(t, v) { return t.replace(/\\{(\\w+)\\}/g, function (_, k) { return v[k]; }); } function esc(t) { return t; } function ico(n) { return '<i ' + n + '>'; }\n"
+                "function nombre(n) { return String(n).replace('.', ','); } function capitale(t) { return t.charAt(0).toUpperCase() + t.slice(1); }\n"
+                "var STYLES = { equilibre: 'Équilibré' }, demande = { depart: 'm/Le Marin', visiter: ['Grenadines'], bateau: { type: 'cata', longueur: 16 }, barre: 'pro' };\n"
+                + "\n".join(fonction(SCRIPT, nom) for nom in ("vitesseDe", "boutonsReglages", "bateauDit", "demandeDite"))
+                + "\nvar p = { rythme: 'equilibre', vitesses: { voile: 6.5, moteur: 6 }, nuits: 14 }, r = [demandeDite(p)];\n"
+                "demande.barre = 'cotier'; demande.bateau = { type: 'mono', longueur: 12 }; r.push(demandeDite(p)); console.log(JSON.stringify(r));")
+        pro, seul = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
+        self.assertIn("<p>Catamaran 16 m, avec skipper professionnel</p>", pro)
+        self.assertIn("<p>Monocoque 12 m</p>", seul)
+        for redite in ("Le Marin", "Grenadines", "14", "nuit"):
+            self.assertNotIn(redite, pro, redite)
+        self.assertEqual(pro.count("data-reglages-ouvrir="), 2)
+        self.assertIn("6,5 nœuds", pro)
+        self.assertEqual(pro.count("data-modifier"), 1)
+        self.assertLess(pro.index('data-reglages-ouvrir="vitesse"'), pro.index("data-modifier"))
+
+    @unittest.skipUnless(shutil.which("node"), "node absent")
+    def test_variantes_en_onglets(self):
+        # Le titre en annonçait trois quand il y en avait deux : plus de compte dans un titre, un onglet par façon de faire, et la
+        # variante dite par les escales que le programme conseillé n'a pas.
+        code = ("function T(t, v) { return t.replace(/\\{(\\w+)\\}/g, function (_, k) { return v[k]; }); } function esc(t) { return t; } function court(c) { return c.split('/')[1]; }\n"
+                "function nombre(n) { return String(n); } function duree(h) { return h + ' h'; }\n"
+                "var principal = { escales: ['m/Le Marin', 'b/Bequia', 't/Tobago Cays', 'b/Bequia'], total: { nm: 238, heures: 49 }, variantes: [] }, programme = principal;\n"
+                + fonction(SCRIPT, "variantes")
+                + "\nvar r = [variantes()];\n"
+                "principal.variantes = [{ escales: ['m/Le Marin', 'b/Bequia', 'x/Mustique', 'y/Canouan', 'z/Mayreau', 'x/Mustique'], total: { nm: 240, heures: 50 } }];\n"
+                "r.push(variantes()); programme = principal.variantes[0]; r.push(variantes());\n"
+                "principal.variantes.push({ escales: ['m/Le Marin', 'b/Bequia'], total: { nm: 200, heures: 40 } }); r.push(variantes());\n"
+                "console.log(JSON.stringify(r));")
+        seul, deux, choisie, trois = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
+        self.assertEqual(seul, "")   # un seul programme : pas d'onglets
+        self.assertEqual(deux.count('data-variante="'), 2)
+        self.assertEqual(trois.count('data-variante="'), 3)
+        self.assertIn('<span class="i-variante__etapes">par Mustique, Canouan…</span>', deux)   # deux noms, « … » pour la suite, sans redite
+        self.assertEqual(trois.count("i-variante__etapes"), 1)   # une variante sans escale nouvelle ne dit que ses chiffres
+        self.assertIn('data-variante="0" aria-pressed="true"', deux)
+        self.assertIn('i-variante--choisie" data-variante="1" aria-pressed="true"', choisie)
+        self.assertNotRegex(deux + trois, r"<h\d")
 
     def test_derouler_en_cinema(self):
         # Fondateur, 27/11/2026 : « Dérouler le voyage » plus ludique ; carte plein écran, sillage, bandeau, escales allumées, tampons.
@@ -515,6 +632,38 @@ class Page(unittest.TestCase):
                              ["FR"],                                                         # « FR » (deux bassins) a des escales atlantiques : gardé
                              "", 1, "Hors de portée : Le Marin.",                              # retour antillais depuis Brest : effacé, heures recalées, dit
                              "trinite", 1])                                                  # retour du même bassin : gardé
+
+    @unittest.skipUnless(shutil.which("node"), "node absent")
+    def test_parcours_en_etapes(self):
+        """D147, fondateur 29/12/2026 : le tirant d'eau suit la coque et la longueur (un monocoque cale plus qu'un catamaran) ;
+        « Continuer » contrôle l'étape ouverte, la replie et ouvre la première qui attend ; le profil se garde une fois ses
+        trois questions passées."""
+        tables = re.search(r"  var PIEDS = .*?\};\n", SCRIPT, re.S).group()
+        code = ("var form = { type: { value: 'cata' }, coque: { value: 'mono' }, allure: { value: 'semi' }, taille: { value: '44' }, tirant: { value: '' } };\n"
+                "var racine = { querySelector: function () { return { value: '' }; } }, suivis = [], gardes = 0, erreurs = [], portBon = false;\n"
+                "var window = { portolea: { suivre: function (n, p) { suivis.push(n + ':' + (p.etape || p.message)); } } };\n"
+                "var ETAPES = ['depart', 'quand', 'ou', 'bateau', 'barre', 'style'], faites = {}, ouverte = 'depart';\n"
+                "function lireDepart() { if (!portBon) throw new Error('port'); } function lireQuand() {} function ajouterVisite() {}\n"
+                "function garderProfil() { gardes++; } function brouillon() {} function erreur(t) { erreurs.push(t); } function ouvrirEtape(nom) { ouverte = nom; }\n"
+                + tables + "\n".join(fonction(SCRIPT, n) for n in ("coqueDe", "tirantEstime", "bateauChoisi", "prochaine", "continuer"))
+                + "\nvar r = { tirants: [] };\n"
+                "bateauChoisi(); r.tirants.push([form.type.value, form.tirant.value]);\n"
+                "form.coque.value = 'cata'; bateauChoisi(); r.tirants.push([form.type.value, form.tirant.value]);\n"
+                "form.coque.value = 'moteur'; form.allure.value = 'rapide'; form.taille.value = '34'; bateauChoisi(); r.tirants.push([form.type.value, form.tirant.value]);\n"
+                "r.cale = Object.keys(PIEDS).every(function (k) { return TIRANTS.mono[k] > TIRANTS.cata[k] && TIRANTS.cata[k] >= TIRANTS.moteur[k]; });\n"
+                "continuer(); r.refus = [ouverte, Object.keys(faites), erreurs.slice()];\n"
+                "portBon = true; continuer(); r.apresPort = ouverte; continuer(); continuer(); r.apresVoyage = ouverte;\n"
+                "form.coque.value = 'mono'; form.taille.value = '44'; form.type.value = 'mono'; form.tirant.value = '';\n"
+                "continuer(); r.apresBateau = [ouverte, form.tirant.value, gardes];\n"
+                "continuer(); continuer(); r.fin = [ouverte, gardes]; r.suivis = suivis; console.log(JSON.stringify(r));")
+        r = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
+        self.assertEqual(r["tirants"], [["mono", 2.1], ["cata", 1.3], ["moteur_rapide", 1]])
+        self.assertTrue(r["cale"])
+        self.assertEqual(r["refus"], ["depart", [], ["port"]])      # le port ne se choisit pas dans la liste : on reste, le message est là
+        self.assertEqual([r["apresPort"], r["apresVoyage"]], ["quand", "bateau"])
+        self.assertEqual(r["apresBateau"], ["barre", 2.1, 0])       # tirant d'eau vide : l'estimation ; le profil attend ses trois réponses
+        self.assertEqual(r["fin"], [None, 1])                       # tout est dit : plus d'étape ouverte, le profil est gardé
+        self.assertEqual(r["suivis"], ["itineraire_saisie_invalide:port"] + ["itineraire_etape:" + n for n in ("depart", "quand", "ou", "bateau", "barre", "style")])
 
     @unittest.skipUnless(shutil.which("node"), "node absent")
     def test_syntaxe_des_scripts(self):
