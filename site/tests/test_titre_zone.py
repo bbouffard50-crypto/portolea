@@ -23,7 +23,7 @@ class TitreMouillages(unittest.TestCase):
 
 
 class Compte(unittest.TestCase):
-    D = {"chemins_lieux": {"a": "/fr/a/", "b": "/fr/b/"}, "bassin": {"date_donnees": "15/12/2026"}}
+    D = {"chemins_lieux": {"a": "/fr/a/", "b": "/fr/b/", "c": "/fr/c/"}, "bassin": {"date_donnees": "15/12/2026"}}
 
     def test_accord(self):
         c = lambda lieux, pub: page_zone.compte(lieux, pub, self.D)  # noqa: E731
@@ -31,6 +31,20 @@ class Compte(unittest.TestCase):
         self.assertTrue(c([port], {"/fr/a/"}).startswith("1 port répertorié, avec sa fiche."))
         self.assertTrue(c([port], set()).startswith("1 port répertorié, sans fiche"))
         self.assertTrue(c([port, mouillage], {"/fr/a/"}).endswith("répertoriés, dont 1 avec sa fiche. Données vérifiées le 15/12/2026."))
+
+    def test_champs_de_bouees_a_part(self):
+        """30/12 : un champ de bouées (ancre interdite) garde le type mouillage mais ne compte plus dans « mouillages »."""
+        c = lambda lieux, pub=frozenset(): page_zone.compte(lieux, pub, self.D)  # noqa: E731
+        port, mouillage = {"ext_key": "a", "type": "port_marina"}, {"ext_key": "b", "type": "mouillage", "sous_type": "natural=bay"}
+        champ = {"ext_key": "c", "type": "mouillage", "sous_type": "Champ de bouées"}
+        self.assertTrue(c([mouillage] * 2 + [champ] * 3 + [port] * 4).startswith("2 mouillages, 3 champs de bouées et 4 ports répertoriés, dont 0 avec leur fiche."))
+        self.assertTrue(c([mouillage, champ, port]).startswith("1 mouillage, 1 champ de bouées et 1 port répertoriés, dont "))
+        self.assertTrue(c([mouillage, champ, champ]).startswith("1 mouillage et 2 champs de bouées répertoriés, dont "))  # sans port
+        self.assertTrue(c([champ, port, port]).startswith("1 champ de bouées et 2 ports répertoriés, dont "))  # sans mouillage
+        self.assertTrue(c([mouillage, port]).startswith("1 mouillage et 1 port répertoriés, dont "))  # sans champ de bouées : la phrase d'avant
+        self.assertTrue(c([champ], {"/fr/c/"}).startswith("1 champ de bouées répertorié, avec sa fiche."))  # un seul lieu : singulier
+        self.assertTrue(c([champ]).startswith("1 champ de bouées répertorié, sans fiche"))
+        self.assertEqual(c([]), "Aucun mouillage ni port répertorié pour l’instant.")
 
 
 if __name__ == "__main__":

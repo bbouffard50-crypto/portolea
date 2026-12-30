@@ -196,6 +196,10 @@ class Accueil(unittest.TestCase):
         monde = [donnees.totaux(donnees.vue(D, b)) for b in donnees.bassins_publies(D)]  # tous les bassins, sans les pays (16/12)
         for texte in (f"<li>{sum(m['mouillages'] for m in monde)} mouillages</li>", f"<li>{sum(m['ports'] for m in monde)} ports et marinas</li>"):
             self.assertIn(texte, hero)
+        # 30/12 : les champs de bouées (ancre interdite) ont leur chiffre et ne comptent plus dans « mouillages »
+        champs = sum(m["bouees"] for m in monde)
+        self.assertEqual(sum(m["mouillages"] for m in monde) + champs, sum(x["type"] == "mouillage" for x in D["lieux"]))
+        self.assertEqual(f"<li>{donnees.nombre(champs, donnees.BOUEES)}</li>" in hero, champs > 0)
         self.assertNotIn("pays et territoires", hero)
         destinations = re.search(r'<section class="h-section" id="destinations".*?</section>', PAGE, re.S).group(0)
         self.assertNotIn("pays et territoires", destinations)  # retour du fondateur 17/12 : plus de nombre de pays ni d'îles
@@ -254,7 +258,7 @@ class Accueil(unittest.TestCase):
             self.assertIn(f'<a class="h-carte__lien" href="{D["chemins"][cle]}">', carte)
             self.assertIn('<img src="/assets/photos/', carte)
             self.assertLess(carte.index("</div></a>"), carte.index('class="l-photo__credit"'))  # le crédit, avec ses propres liens, hors du lien de la carte
-            self.assertRegex(carte, r'<div class="h-carte__faits">(?:<span>\d+ (?:mouillages?|ports?)</span>){1,2}</div>')  # un nombre nul ne s'affiche pas
+            self.assertRegex(carte, r'<div class="h-carte__faits">(?:<span>\d+ (?:mouillages?|champs? de bouées|ports?)</span>){1,3}</div>')  # un nombre nul ne s'affiche pas
         index = re.search(r'<details class="h-index">(.*?)</details>', section, re.S).group(1)
         liens = set(re.findall(r'href="([^"]+)"', index))
         for v in vues:
@@ -906,6 +910,26 @@ class ClassementFiche(unittest.TestCase):
         self.assertIn("toutes îles confondues", bassin)
         self.assertIn("Tous les mouillages, pays par pays", bassin)
 
+    def test_champs_de_bouees_comptes_a_part(self):
+        """30/12 : un champ de bouées (ancre interdite) garde le type mouillage mais ne compte plus dans « mouillages » : l'annuaire
+        du bassin et son hub des mouillages annoncent mouillages, champs de bouées et ports à part, dans chaque langue."""
+        from collections import Counter
+        escales = [x for x in V["lieux"] if x["type"] in page_zone.ESCALES]
+        n = Counter(donnees.genre_compte(x) for x in escales)
+        self.assertEqual(n["mouillage"] + n[donnees.BOUEES], sum(x["type"] == "mouillage" for x in escales))
+        annuaire = FICHIERS["fr/antilles/index.html"]
+        self.assertIn(f"{donnees.decompte(n)} répertoriés, dont ", annuaire)
+        au_mouillage = Counter(donnees.genre_compte(x) for x in escales
+                               if x["type"] == "mouillage" and D["par_cle"][x["zone_key"]]["pays"] not in donnees.HORS_ACCUEIL)
+        self.assertIn(f"{donnees.decompte(au_mouillage)} répertoriés, dont ", FICHIERS["fr/antilles/mouillages/index.html"])
+        chapo = html.unescape(re.search(r">(\d[^<]* répertoriés, dont [^<]*)<", annuaire).group(1))
+        for lg in i18n.AUTRES:
+            traduit = i18n.Traducteur(lg).chercher(chapo)
+            self.assertIsNotNone(traduit, (lg, chapo))
+            self.assertEqual(sorted(i18n.NOMBRE.findall(traduit)), sorted(i18n.NOMBRE.findall(chapo)), (lg, traduit))
+        if "en/caribbean/index.html" in FICHIERS:  # la page anglaise, que lit outils/visuels-zones/generer.mjs
+            self.assertIn(html.escape(i18n.Traducteur("en").chercher(chapo), quote=False), FICHIERS["en/caribbean/index.html"])
+
     def test_zone_groupement_cartes_d_iles(self):
         """D053 : un pays, un archipel ou une région dont les sous-zones ont des escales montre une carte par sous-zone
         (nom, niveau, mieux noté, marina ou port, nombres), du nord au sud, ses escales hors sous-zone à part, et replie la liste."""
@@ -928,7 +952,7 @@ class ClassementFiche(unittest.TestCase):
         self.assertIn('<h3 class="t-h3">Grenadines : autres escales</h3>', ouvert)  # Palm Island… n'ont pas d'île en base
         self.assertIn("Union Island</a></h3>", ouvert)  # Union Island a une île en base (lot du 04/12) : sa carte
         self.assertIn("Chatham Bay, Union Island", replie)  # ses escales vont dans sa liste repliée
-        self.assertIn("Voir la liste des 25 escales", replie)  # 29 moins les 4 déjà visibles ; Bougainvilla Dock ajouté (15/12)
+        self.assertIn("Voir la liste des 20 escales", replie)  # 29 moins les 4 déjà visibles ; Bougainvilla Dock ajouté (15/12) ; 30/12, audit des mouillages : 2 archivées, 3 passées en repère
         bahamas = FICHIERS["fr/bahamas/index.html"]
         self.assertIn('<p class="h-ile__zone">Archipel</p>', bahamas)
         # D054 : la carte interactive juste sous « Découvrir », avant les cartes d'îles ; photos et vidéos empruntées aux escales ;
@@ -1686,7 +1710,7 @@ class FichesAuto(unittest.TestCase):
         return FICHIERS[D["chemins_lieux"][lieu["ext_key"]].strip("/") + "/index.html"]
 
     def test_une_page_par_escale(self):
-        self.assertEqual(len(self.ESCALES), 2128)  # 23/12 : Trouville-sur-Mer ajoutée, séparée de Deauville ; 22/12 : Linton Bay et Portobelo (côte de Colón, Panama, retours Facebook) ; 22/12 : main (côte atlantique française, Méditerranée orientale) + 75 mouillages de Croatie et d’Occitanie (recherche du 18/12) ; 224 escales de Crète, Grèce, Chypre, Malte, Tunisie, Slovénie, Monténégro et Albanie (recherche du 17/12, 31 doublons de D122 écartés) ; 585 escales OpenStreetMap validées par le fondateur (D122, 16/12, Caen et La Roche-Bernard écartées le 17/12), 68 de Bretagne nord, du Cotentin et des îles Anglo-Normandes (17/12) ; 184 escales de l'Atlantique, de la Méditerranée élargie, de l'océan Indien et du Pacifique (D112, 15/12) ; 13 escales de San Blas, Panama (D110, 15/12) ; Clifton – Bougainvilla Dock (Union Island) ajouté (15/12) ; 39 escales de Corse et de la Côte d'Azur (D109, 15/12) ; doublon OSM de Marina Casa de Campo archivé, Tyrell Bay Marina placée (13/12) ; 48 îles sans escale pourvues (D084, 03/12) ; The Baths (Virgin Gorda) ajoutée (D084, 03/12) ; osm/w375459494 archivé par le fondateur dans l'admin en ligne (28/11) ; lieux archivés par le fondateur dans l'admin (27/11, Guadeloupe surtout, Sainte-Luce) ; Privateer Bay (Norman Island) ajoutée par le fondateur (26/11) ; D047 (25/11) ; Anse Mabouyas retirée (interdit), Tobago Cays, Palm Island et PSV en mouillages (25/11) : repères de baie requalifiés, escales OpenStreetMap ; 292 la veille ; Salt Whistle Bay et Petite Martinique placées (D040)
+        self.assertEqual(len(self.ESCALES), 2108)  # 30/12 : audit des mouillages des Caraïbes validé par le fondateur, 9 fiches archivées et 11 passées en repère ; 23/12 : Trouville-sur-Mer ajoutée, séparée de Deauville ; 22/12 : Linton Bay et Portobelo (côte de Colón, Panama, retours Facebook) ; 22/12 : main (côte atlantique française, Méditerranée orientale) + 75 mouillages de Croatie et d’Occitanie (recherche du 18/12) ; 224 escales de Crète, Grèce, Chypre, Malte, Tunisie, Slovénie, Monténégro et Albanie (recherche du 17/12, 31 doublons de D122 écartés) ; 585 escales OpenStreetMap validées par le fondateur (D122, 16/12, Caen et La Roche-Bernard écartées le 17/12), 68 de Bretagne nord, du Cotentin et des îles Anglo-Normandes (17/12) ; 184 escales de l'Atlantique, de la Méditerranée élargie, de l'océan Indien et du Pacifique (D112, 15/12) ; 13 escales de San Blas, Panama (D110, 15/12) ; Clifton – Bougainvilla Dock (Union Island) ajouté (15/12) ; 39 escales de Corse et de la Côte d'Azur (D109, 15/12) ; doublon OSM de Marina Casa de Campo archivé, Tyrell Bay Marina placée (13/12) ; 48 îles sans escale pourvues (D084, 03/12) ; The Baths (Virgin Gorda) ajoutée (D084, 03/12) ; osm/w375459494 archivé par le fondateur dans l'admin en ligne (28/11) ; lieux archivés par le fondateur dans l'admin (27/11, Guadeloupe surtout, Sainte-Luce) ; Privateer Bay (Norman Island) ajoutée par le fondateur (26/11) ; D047 (25/11) ; Anse Mabouyas retirée (interdit), Tobago Cays, Palm Island et PSV en mouillages (25/11) : repères de baie requalifiés, escales OpenStreetMap ; 292 la veille ; Salt Whistle Bay et Petite Martinique placées (D040)
         for lieu in self.ESCALES:
             self.assertIn(D["chemins_lieux"][lieu["ext_key"]].strip("/") + "/index.html", FICHIERS)
 

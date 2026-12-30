@@ -5,6 +5,10 @@
    "modifie_le": "2026-12-23",
    "nom": "Deauville — bassin Morny"
   },
+  "caraibes-gps/1.05.4/Bahia Honda Key": {
+   "modifie_le": "2026-12-30",
+   "nature_repere": "repere"
+  },
   "caraibes-gps/1.07/Honeymoon Harbour": {
    "description": "Gun Cay est une île étroite et inhabitée au sud de Bimini, à environ 9 milles, juste au nord de North Cat Cay. Son phare, construit en 1836, se dresse à l'extrémité sud. Honeymoon Harbour est la petite anse au nord de l'île, avec une plage et un ponton. On y mouille de jour sur ancre, sur le sable. Les raies de l'anse attirent les visiteurs venus de Bimini. Il n'y a ni eau, ni commerce, ni service : il faut tout apporter et tout remporter. C'est une halte de jour, pas un abri pour la nuit. Les formalités d'entrée se font à Bimini ou à la marina de Cat Cay, toutes deux ports d'entrée.",
    "lat": 25.5869165,
@@ -23,6 +27,16 @@
    "nature_repere": "repere",
    "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Faits : bahamas.com/islands/berry-islands (trou bleu, falaise, ruines), Wikipedia « Chub Cay » (accès par bateau seulement), douanes bahamascustoms.gov.bs/about-us, lus le 28/11/2026. Point : OSM way 1469204796 (plage), dans l'échancrure nord-ouest de l'île en fer à cheval, 0,95 km du repère d'île. Aucune source officielle ne décrit précisément le mouillage : halte d'annexe pour le trou bleu ; côté et fonds à confirmer.",
    "sous_type": "Point de mouillage publié",
+   "type": "mouillage"
+  },
+  "caraibes-gps/1.13/Treasure Cay Marina": {
+   "modifie_le": "2026-12-30",
+   "sous_type": "Port / quai",
+   "type": "port_marina"
+  },
+  "caraibes-gps/1.15/Hope Town Harbour": {
+   "modifie_le": "2026-12-30",
+   "sous_type": "Champ de bouées",
    "type": "mouillage"
   },
   "caraibes-gps/1.16/Great Guana Cay": {
@@ -69,6 +83,11 @@
    "sous_type": "Champ de bouées",
    "type": "mouillage"
   },
+  "caraibes-gps/1.26/North Mooring Field, Warderick Wells": {
+   "modifie_le": "2026-12-30",
+   "sous_type": "Champ de bouées",
+   "type": "mouillage"
+  },
   "caraibes-gps/1.26/O’Brien’s Cay": {
    "description": "O'Brien's Cay est un petit cay du sud du parc national terrestre et marin des Exumas, entre Hog Cay et Cambridge Cay. Le parc y entretient un champ de bouées, attribué au premier arrivé, sans réservation. On paie ensuite en ligne en fonction de la longueur, à partir de 27,27 BSD plus TVA. L'ancre est interdite dans les champs de bouées et sur le corail. Tout près, l'Aquarium et l'épave d'un avion posée par environ 15 pieds d'eau attirent les nageurs. Le courant peut y être fort : rester dans l'anse ou venir à l'étale, sans toucher le récif. Une redevance de 14 BSD par personne et par jour s'applique à la plongée. Le parc interdit toute pêche et tout prélèvement, et n'a pas de collecte des déchets. Le camping exige un permis. Le parc répond sur la VHF 09. Formalités avant d'entrer dans le parc, dans un port d'entrée des Bahamas.",
    "lat": 24.3266133,
@@ -79,6 +98,11 @@
    "sous_type": "Champ de bouées",
    "type": "mouillage"
   },
+  "caraibes-gps/1.26/Pirate’s Lair, Warderick Wells": {
+   "modifie_le": "2026-12-30",
+   "sous_type": "Champ de bouées",
+   "type": "mouillage"
+  },
   "caraibes-gps/1.26/Shroud Cay": {
    "description": "Shroud Cay marque l'entrée nord du parc national terrestre et marin des Exumas. L'île est faite de nombreux îlots reliés par un dédale de criques et de mangrove. Le parc y entretient un champ de bouées attribué au premier arrivé, sans réservation. On paie en ligne ensuite, en fonction de la longueur, à partir de 27,27 BSD plus TVA. L'ancre reste interdite dans le champ et sur le corail ; ailleurs elle se paie au pied. Les criques se visitent en annexe au ralenti, en kayak ou en paddle. Seule la crique nord est ouverte aux annexes à moteur, sans sillage ; les autres leur sont fermées. Le parc interdit toute pêche et tout prélèvement et ne collecte aucun déchet. Les chiens restent sur les plages. Le parc répond sur la VHF 09. Formalités avant, dans un port d'entrée des Bahamas.",
    "modifie_le": "2026-11-28",
@@ -86,6 +110,10 @@
    "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Champ de bouées et criques tirés du guide du Bahamas National Trust (PDF ECLSP) et des règles du parc (PDF BNT), tarifs sur bnt.bs/payexumapark, lus le 28/11/2026. Point : repère existant Shroud Cay, qui porte le nom du champ dans la liste du parc ; la position exacte du champ n'est publiée ni par le parc ni dans OSM (seules des plages sans nom), à affiner.",
    "sous_type": "Champ de bouées",
    "type": "mouillage"
+  },
+  "caraibes-gps/1.27/Big Major Cay": {
+   "modifie_le": "2026-12-30",
+   "nature_repere": "repere"
   },
   "caraibes-gps/1.28/Black Point": {
    "description": "Black Point est le village de Great Guana Cay, dans les Exumas, au sud du parc national des Exuma Cays. Le village a une petite piste d'aviation et quelques restaurants. Le mouillage se trouve devant le village, sur la côte ouest qui donne sur le banc, avec un quai public où l'on débarque en annexe. Black Point Public Dock est un port d'entrée des Exumas : mieux vaut prévenir la douane des Exumas avant d'arriver. À terre, on trouve un ravitaillement de base et de quoi manger. Les cays voisins se rejoignent en annexe par beau temps.",
@@ -176,6 +204,11 @@
    "sous_type": "Point de mouillage publié",
    "type": "mouillage"
   },
+  "caraibes-gps/1.41/Long Bay": {
+   "modifie_le": "2026-12-30",
+   "sous_type": "Repère géographique",
+   "type": "poi"
+  },
   "caraibes-gps/1.46/South Dock, Grand Turk": {
    "coord_status": "ok",
    "description": "Grand Turk est l'île de la capitale des Turks-et-Caïcos, Cockburn Town. South Dock, au sud de la ville, est le port de commerce de l'île et un port d'entrée pour la plaisance. On déclare son arrivée au moins 24 heures à l'avance sur SailClear, puis on fait les formalités sur instruction ; hors des heures ouvrables, une surtaxe s'applique et l'équipage peut devoir rester à bord jusqu'au lendemain. La Border Force délivre le permis de croisière. Ce n'est pas un port de plaisance : les cargos y accostent, et le quai des paquebots est juste au sud. La côte ouest est un parc marin national. On mouille sur sable clair seulement, jamais sur le corail ou les herbiers, et pas à moins de 300 pieds d'une bouée. Les bouées de plongée exigent une licence des parcs ; sans licence, ou au-delà de 60 pieds, on mouille dans la zone d'ancrage désignée. Pêche et jet-ski interdits dans les parcs. À Gibbs Cay, on ne nourrit pas les raies. À terre : la ville et l'aéroport international.",
@@ -188,6 +221,19 @@
    "sous_type": "Port / quai",
    "type": "port_marina"
   },
+  "caraibes-gps/2.08/Golfo de Guacanayabo": {
+   "modifie_le": "2026-12-30",
+   "statut_publication": "archive"
+  },
+  "caraibes-gps/2.09/Bahía de Guantánamo": {
+   "modifie_le": "2026-12-30",
+   "statut_publication": "archive"
+  },
+  "caraibes-gps/2.13/Bloody Bay": {
+   "modifie_le": "2026-12-30",
+   "sous_type": "Champ de bouées",
+   "type": "mouillage"
+  },
   "caraibes-gps/2.15/Lime Cay": {
    "description": "Lime Cay est un petit îlot boisé bordé de plages, au sud de Port Royal, à l'entrée de Kingston Harbour. Il mesure environ 420 m sur 90 m et fait partie de l'aire protégée de Palisadoes–Port Royal. C'est une halte de jour. Les bateaux viennent de Port Royal et se placent sur la côte ouest, à moins de 100 m du rivage, souvent avec une bouée à l'avant et une amarre à terre à l'arrière. Les voiliers mouillent plutôt plus au large, ou sur les bouées les plus éloignées de la plage. Le chenal East Channel, emprunté par les navires de Kingston, passe au nord de l'îlot. Aucune zone de baignade n'est délimitée : nageurs, bateaux-taxis et jet-skis se croisent devant la plage, surtout le week-end et les jours fériés. Les bateaux-taxis abordent au milieu de la côte ouest. Les formalités d'entrée en Jamaïque se font d'abord à Kingston, Montego Bay ou Port Antonio. À Kingston, le Royal Jamaica Yacht Club, dans le parc des Palisadoes, reçoit les bateaux jusqu'à 50 pieds.",
    "lat": 17.9182418,
@@ -197,6 +243,15 @@
    "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Mouillage et usages : étude de capacité Port Royal/Lime Cay faite pour la TPDCo (agence publique du tourisme), novembre 2005, https://www.tpdco.org/wp-content/uploads/2016/07/Port-Royal-Location-Report.pdf, lue le 28/11/2026 ; règles d'entrée : Jamaica Tourist Board, https://www.visitjamaica.com/cruises/sailing-to-jamaica/, lu le 28/11/2026. Point : OSM node 2969915758 lu le 28/11/2026 via l'API map (bbox -76.845,17.900,-76.800,17.935). Distinct de l'escale Kingston Harbour (4,6 km, dans le port ; Lime Cay est en mer ouverte, hors du port). Données d'usage de 2005, antérieures à l'ouragan Melissa (2025) : à revoir.",
    "sous_type": "Point de mouillage publié",
    "type": "mouillage"
+  },
+  "caraibes-gps/2.16/Bogue Lagoon": {
+   "modifie_le": "2026-12-30",
+   "sous_type": "Repère géographique",
+   "type": "poi"
+  },
+  "caraibes-gps/2.19/Golfe de la Gonâve": {
+   "modifie_le": "2026-12-30",
+   "statut_publication": "archive"
   },
   "caraibes-gps/2.25/Cayo Levantado": {
    "description": "Cayo Levantado est un îlot boisé de la baie de Samaná, au nord-est de la République dominicaine, long d'environ un kilomètre. Il appartient au domaine public, mais un hôtel en occupe une partie et dispose de son propre quai privé. Le mouillage publié se trouve entre l'îlot et Punta Balandra, à l'est : un peu abrité des vents de nord, il reste rouleur pour un voilier quand la houle entre dans la baie. L'accès se fait par le chenal balisé qui longe la rive nord de la baie. À terre, la plage publique et le quai public de la côte ouest reçoivent les navettes de Samaná ; on y trouve restaurants et bars. Il faut laisser libres les accès des navettes. Les formalités d'entrée, l'Armada et les services se trouvent à Samaná, à Puerto Bahía.",
@@ -229,6 +284,15 @@
    "note": "Zone sans escale (D084), requalifiée le 28/11/2026 : mouillage à l'ouest de Punta Catuano, abrité des vents d'est, par 8,2 à 9,1 m ; côte sud sans mouillage (NGA Sailing Directions Pub. 147, 15e éd., § 7.49, copie du PDF officiel lue le 28/11/2026, msi.nga.mil en erreur). Parc national Cotubanamá (Wikipedia). Point : hameau de Catuano, OSM node 4406623082 (ODbL), à 11 km du repère d'île, à l'extrémité ouest de l'île.",
    "sous_type": "Point de mouillage publié",
    "type": "mouillage"
+  },
+  "caraibes-gps/2.30/Puerto de San Juan": {
+   "modifie_le": "2026-12-30",
+   "sous_type": "Port / quai",
+   "type": "port_marina"
+  },
+  "caraibes-gps/2.32/Cayo Icacos": {
+   "modifie_le": "2026-12-30",
+   "nature_repere": "repere"
   },
   "caraibes-gps/2.34/Cayo Luis Peña": {
    "description": "Cayo Luis Peña est une île inhabitée à l'ouest de Culebra, protégée par le refuge national de faune de Culebra. Ses eaux appartiennent à la réserve naturelle du canal Luis Peña, gérée par le DRNA de Porto Rico. On y vient de jour, en bateau, devant la plage de sable de la côte nord, tournée vers Culebra. Les fonds de la réserve sont protégés : l'ancre se pose sur le sable, hors du corail. À terre, on marche, on se baigne et on fait du snorkeling ; il n'y a aucun équipement. Les zones publiques du refuge ouvrent de 6 h à 18 h et la nuit sur l'île est interdite : prévoir de revenir dormir à Culebra. Eau, courses et services se trouvent sur Culebra. Porto Rico étant un territoire des États-Unis, l'arrivée depuis l'étranger se déclare auprès des douanes américaines (CBP) avant toute escale.",
@@ -283,6 +347,21 @@
    "sous_type": "Point de mouillage publié",
    "type": "mouillage"
   },
+  "caraibes-gps/2.42/Hawksnest Bay": {
+   "modifie_le": "2026-12-30",
+   "sous_type": "Champ de bouées",
+   "type": "mouillage"
+  },
+  "caraibes-gps/2.43/Leinster Bay": {
+   "modifie_le": "2026-12-30",
+   "sous_type": "Champ de bouées",
+   "type": "mouillage"
+  },
+  "caraibes-gps/2.44/Hurricane Hole": {
+   "modifie_le": "2026-12-30",
+   "sous_type": "Champ de bouées",
+   "type": "mouillage"
+  },
   "caraibes-gps/2.45/Buck Island Reef (St Croix)": {
    "description": "Buck Island est une île inhabitée du monument national de Buck Island Reef, à environ 2,4 km au nord-est de St Croix. Les plaisanciers jettent l'ancre uniquement dans la zone désignée devant West Beach, à l'ouest de l'île ; aucun permis n'est demandé pour cet ancrage pour l'instant, mais les règles de permis doivent évoluer. Entrer dans le lagon et prendre une bouée du sentier sous-marin, à la pointe est, exige un permis annuel. Le parc ferme la nuit pour protéger les tortues qui pondent : pas de camping et pas de nuit à terre. À terre, des sentiers parcourent la forêt sèche ; la plage de West Beach est en grande partie érodée. Aucun service sur l'île : eau, carburant et courses se trouvent à St Croix. Les bateaux venant de l'étranger font leur déclaration d'arrivée auprès de la douane américaine à Gallows Bay, à Christiansted.",
    "lat": 17.7882764,
@@ -293,6 +372,11 @@
    "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Règles lues le 28/11/2026 sur nps.gov/buis (basicinfo, conditions : alerte du 20/05/2025). Point : OSM node 356559515 « West Beach », 0,89 km du repère d'île. Île 176 acres et historique : Wikipedia. Pas d'information officielle sur l'ancrage de nuit en dehors de la fermeture nocturne du parc.",
    "sous_type": "Point de mouillage publié",
    "type": "mouillage"
+  },
+  "caraibes-gps/2.46/Wickham’s Cay": {
+   "modifie_le": "2026-12-30",
+   "sous_type": "Port / quai",
+   "type": "port_marina"
   },
   "caraibes-gps/2.48/Little Jost Van Dyke": {
    "description": "Little Jost Van Dyke est une île inhabitée à l'est de Jost Van Dyke. Entre les deux, sur leur côté sud, Diamond Cay est un tout petit îlot classé parc national et sanctuaire d'oiseaux ; à marée basse, un banc de sable le relie à Jost Van Dyke. On s'arrête dans l'anse qui le borde, côté sous le vent, où il offre des plages de sable ; un récif étendu entoure l'îlot, et l'ancre n'est permise que hors des zones interdites et à plus de 100 yards d'une bouée. Les sternes, fous bruns et pélicans nichent sur l'îlot : on l'observe sans déranger les oiseaux. Sur la rive de Jost Van Dyke en face se trouvent un bar de plage et ses pontons ; le Bubbly Pool, bassin naturel, est tout proche. Les bateaux étrangers font leur entrée à la douane de Jost Van Dyke, qui vend aussi le permis des parcs nationaux.",
@@ -348,6 +432,11 @@
    "sous_type": "Champ de bouées",
    "type": "mouillage"
   },
+  "caraibes-gps/2.52/The Caves (Norman Island)": {
+   "modifie_le": "2026-12-30",
+   "sous_type": "Repère géographique",
+   "type": "poi"
+  },
   "caraibes-gps/2.52/The Indians": {
    "description": "The Indians sont un petit groupe de rochers inhabités qui sortent de l'eau à l'ouest de Pelican Island, au sud de Tortola. Il n'y a ni plage ni débarquement : on vient pour le snorkeling et la plongée autour des rochers. On s'amarre à une bouée de jour du parc national : orange pour les bateaux sans plongée, blanche pour la plongée, bleue pour les annexes. Le permis des parcs nationaux est obligatoire ; l'amarrage est limité à 90 minutes, un seul bateau par bouée, sans pêche, et jamais la nuit. Les bouées sont prises dans l'ordre d'arrivée. Pour la nuit, il faut rejoindre un mouillage voisin, par exemple The Bight de Norman Island. Aucun service sur place. Les bateaux étrangers achètent le permis à la douane de Tortola, Virgin Gorda ou Jost Van Dyke lors de l'entrée.",
    "modifie_le": "2026-11-28",
@@ -355,6 +444,11 @@
    "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Wikipedia (The Indians) et pages du Trust (programme de conservation marine, archive web 2025 ; règlement 2008) lues le 28/11/2026. Point : repère existant GeoNames 3577584. Escales du site The Caves (1,9 km) et The Bight (2,1 km) : sites distincts.",
    "sous_type": "Champ de bouées",
    "type": "mouillage"
+  },
+  "caraibes-gps/2.53/RMS Rhone": {
+   "modifie_le": "2026-12-30",
+   "sous_type": "Repère géographique",
+   "type": "poi"
   },
   "caraibes-gps/2.54/Great Camanoe": {
    "description": "Great Camanoe est une île surtout résidentielle au nord de Beef Island, accessible seulement par bateau. Sur sa côte est, Cam Bay forme un parc national : un récif peu profond et un lagon y gardent l'eau calme, devant une plage de sable blanc. Un sentier mène à l'étang salé qui sépare Cam Bay de Lee Bay, sur la côte ouest, autre arrêt habituel. Le permis de mouillage des parcs nationaux est obligatoire ; les bouées du parc servent de jour seulement, 90 minutes au plus, et l'ancre n'est permise que là où elle est autorisée, à plus de 100 yards d'une bouée. À terre : randonnée, pique-nique et observation des oiseaux ; des tortues vertes broutent les herbiers du lagon. Aucun service sur place. Les bateaux étrangers achètent le permis à la douane de Tortola, Virgin Gorda ou Jost Van Dyke lors de l'entrée.",
@@ -397,6 +491,11 @@
    "sous_type": "Champ de bouées",
    "type": "mouillage"
   },
+  "caraibes-gps/3.04/Shoal Bay East": {
+   "modifie_le": "2026-12-30",
+   "sous_type": "Champ de bouées",
+   "type": "mouillage"
+  },
   "caraibes-gps/3.07/Rocher Créole": {
    "description": "Le Rocher Créole est un îlot rocheux au nord de la baie de Grand-Case, dans la réserve naturelle nationale de Saint-Martin. Le site est entièrement protégé. Les bateaux peuvent y venir à condition de prendre une bouée de la réserve adaptée à leur taille. Quatre bouées jaunes marquées « 15 tonnes / 50 ft maxi » sont réservées aux bateaux de plaisance de 15 m au plus ou de moins de 15 tonnes. Les six bouées blanches « diving only » vont aux clubs de plongée, les trois « dinghy only » aux annexes. Une grande bouée jaune, à 250 m du rocher, marque la limite de la réserve. L'ancre est interdite, comme le stationnement après 21 h : c'est un arrêt de jour. On reste dans le chenal d'accès et aucun engin à moteur n'entre dans la bande de 30 m devant la plage. Il est interdit de débarquer et d'escalader le rocher, où nichent fous bruns et pailles-en-queue. La plongée en bouteille passe par un club. Un projet examiné en 2026 doit porter le nombre de bouées à 13.",
    "lat": 18.1180995,
@@ -423,6 +522,82 @@
    "nom": "Antigua Superyacht Marina",
    "note": "Renommée Antigua Superyacht Marina & Resort : aycmarinaresort.com renvoie vers https://www.asmarinaresort.com, lu le 13/12/2026 (VHF 68/09, +1 268 460 1544). L'adresse de la page garde l'ancien nom."
   },
+  "caraibes-gps/3.33/Little Bay, port": {
+   "modifie_le": "2026-12-30",
+   "nature_repere": "repere"
+  },
+  "caraibes-gps/3.37.1/Dublanc": {
+   "modifie_le": "2026-12-30",
+   "nature_repere": "repere"
+  },
+  "caraibes-gps/3.38.1/Mahaut": {
+   "modifie_le": "2026-12-30",
+   "nature_repere": "repere"
+  },
+  "caraibes-gps/3.38.1/Massacre": {
+   "modifie_le": "2026-12-30",
+   "nature_repere": "repere"
+  },
+  "caraibes-gps/3.39/Roseau": {
+   "modifie_le": "2026-12-30",
+   "sous_type": "Champ de bouées",
+   "type": "mouillage"
+  },
+  "caraibes-gps/3.40/Champagne Beach": {
+   "modifie_le": "2026-12-30",
+   "sous_type": "Repère géographique",
+   "type": "poi"
+  },
+  "caraibes-gps/3.40/Soufrière Bay": {
+   "modifie_le": "2026-12-30",
+   "sous_type": "Champ de bouées",
+   "type": "mouillage"
+  },
+  "caraibes-gps/4.06/Anse Chastanet": {
+   "modifie_le": "2026-12-30",
+   "sous_type": "Champ de bouées",
+   "type": "mouillage"
+  },
+  "caraibes-gps/4.06/Anse Mamin": {
+   "modifie_le": "2026-12-30",
+   "sous_type": "Champ de bouées",
+   "type": "mouillage"
+  },
+  "caraibes-gps/4.06/Malgretoute": {
+   "modifie_le": "2026-12-30",
+   "sous_type": "Champ de bouées",
+   "type": "mouillage"
+  },
+  "caraibes-gps/4.06/Soufrière Bay": {
+   "modifie_le": "2026-12-30",
+   "sous_type": "Champ de bouées",
+   "type": "mouillage"
+  },
+  "caraibes-gps/4.08/Careenage": {
+   "modifie_le": "2026-12-30",
+   "sous_type": "Port / quai",
+   "type": "port_marina"
+  },
+  "caraibes-gps/4.20/Beauséjour Bay": {
+   "modifie_le": "2026-12-30",
+   "sous_type": "Champ de bouées",
+   "type": "mouillage"
+  },
+  "caraibes-gps/4.20/Dragon Bay": {
+   "modifie_le": "2026-12-30",
+   "sous_type": "Champ de bouées",
+   "type": "mouillage"
+  },
+  "caraibes-gps/4.20/Grand Mal Bay": {
+   "modifie_le": "2026-12-30",
+   "sous_type": "Champ de bouées",
+   "type": "mouillage"
+  },
+  "caraibes-gps/4.20/Molinère Bay": {
+   "modifie_le": "2026-12-30",
+   "sous_type": "Repère géographique",
+   "type": "poi"
+  },
   "caraibes-gps/4.22/Hog Island": {
    "lat": 11.99994,
    "lon": -61.74118,
@@ -447,6 +622,16 @@
    "modifie_le": "2026-11-27",
    "nom": "Man O’ War Bay"
   },
+  "caraibes-gps/4.36/Kralendijk, bouées visiteurs": {
+   "modifie_le": "2026-12-30",
+   "sous_type": "Champ de bouées",
+   "type": "mouillage"
+  },
+  "caraibes-gps/4.37/Lac Bay": {
+   "modifie_le": "2026-12-30",
+   "sous_type": "Repère géographique",
+   "type": "poi"
+  },
   "caraibes-gps/4.37/No Name Beach": {
    "description": "Klein Bonaire est un îlot inhabité à l'ouest de Kralendijk. Le gouvernement l'a racheté en 1999. Il est classé zone protégée et fait partie du parc marin national de Bonaire. L'ancre y est interdite aux bateaux de plaisance. Devant la plage de No Name, quatre bouées sont prévues pour les petites unités, et des bouées blanches délimitent la zone de dépose des bateaux-taxis. Les bouées publiques s'utilisent deux heures au plus, premier arrivé premier servi, jamais la nuit, pour des bateaux de 13 m au plus. Pour la nuit, les voiliers vont sur les bouées visiteurs de la baie de Kralendijk, après enregistrement à la douane. Dans le parc, la vitesse est limitée à 10 km/h, et à 5 km/h dans les champs de bouées. No Name est le principal site de ponte des tortues de l'île : ne marchez pas sur les nids. À terre, quelques abris ouverts, ni eau courante ni toilettes. La redevance nature est obligatoire pour l'année civile.",
    "lat": 12.1684224,
@@ -456,6 +641,14 @@
    "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Règles et bouées : pages Mooring, Boating et Klein Bonaire de stinapabonaire.org et plan de gestion du parc marin 2022-2028 (STINAPA), lus le 28/11/2026 ; le plan donne 15 m comme limite des bouées publiques, la page Mooring 13 m (valeur retenue, plus récente). Point : nœud OSM 3637980736, débarcadère de No Name, à 25 m du repère existant No Name Beach. Kralendijk (bouées de nuit) reste l'escale de nuit ; ici, arrêt de jour.",
    "sous_type": "Champ de bouées",
    "type": "mouillage"
+  },
+  "caraibes-gps/4.40/Blue Bay": {
+   "modifie_le": "2026-12-30",
+   "nature_repere": "repere"
+  },
+  "caraibes-gps/4.41/Fuik Bay": {
+   "modifie_le": "2026-12-30",
+   "nature_repere": "repere"
   },
   "caraibes-gps/4.41/Klein Curaçao": {
    "description": "Klein Curaçao est un îlot plat et inhabité au large de la pointe sud-est de Curaçao, marqué par un ancien phare. Les yachts mouillent devant la côte ouest, sous le vent, face à la plage et à la jetée où accostent les bateaux d'excursion. Le mouillage relève de l'autorité portuaire de Curaçao : le Harbour Master délivre un permis d'ancre, pour une zone et une durée limitées, une fois faites l'immigration et la douane à Willemstad. Aucune bouée de nuit n'est prévue pour les yachts : ne pas prendre les bouées des excursions, et ne jamais ancrer dans le corail. Houle et courant rendent parfois le débarquement en annexe délicat. Aucun service sur l'îlot : ni eau, ni carburant, ni commerce.",
@@ -487,6 +680,14 @@
    "sous_type": "Point de mouillage publié",
    "type": "mouillage"
   },
+  "caraibes-gps/5.02/Cartí (Gardi Sugdub)": {
+   "modifie_le": "2026-12-30",
+   "nature_repere": "repere"
+  },
+  "caraibes-gps/5.11/Ustupu (Ogobsucun)": {
+   "modifie_le": "2026-12-30",
+   "nature_repere": "repere"
+  },
   "guides-gp-vc-gd/grenadines-1-bequia-union.md/Baradal / réserve des tortues": {
    "coord_status": "approx",
    "lat": 12.6305,
@@ -496,6 +697,24 @@
    "note": "Requalifié en mouillage le 25/11/2026 (fondateur) ; tag OSM d'origine : natural=coastline. Position estimée au sud de Baradal, hors de la zone balisée des tortues (guide), à confirmer.",
    "sous_type": "Point de mouillage publié",
    "type": "mouillage"
+  },
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Canouan : Glossy Bay / Sandy Lane Yacht Club": {
+   "modifie_le": "2026-12-30",
+   "sous_type": "Marina",
+   "type": "port_marina"
+  },
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Canouan : L’Anse Guyac, côte ouest": {
+   "modifie_le": "2026-12-30",
+   "statut_publication": "archive"
+  },
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Canouan : côte est, Carenage Bay / Windward Bay / Godahl Beach et Grand Cols Reef": {
+   "modifie_le": "2026-12-30",
+   "sous_type": "Repère géographique",
+   "type": "poi"
+  },
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Carnash Bay et plage dite Careenage dans certains guides": {
+   "modifie_le": "2026-12-30",
+   "statut_publication": "archive"
   },
   "guides-gp-vc-gd/grenadines-1-bequia-union.md/Clifton : Anchorage Yacht Club, Bougainvilla et Lambi’s Dock": {
    "autres_noms": "Anchorage Yacht Club ; Clifton",
@@ -519,6 +738,16 @@
    "note": "Lot Union Island v2 : rade d’entrée (douane) ; le quai Anchorage est un port à part.",
    "sous_type": "Rade (zone d’ancrage principale)",
    "type": "mouillage"
+  },
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Mustique : Britannia Bay / Lovell": {
+   "modifie_le": "2026-12-30",
+   "sous_type": "Champ de bouées",
+   "type": "mouillage"
+  },
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Mustique : Endeavour Bay, Macaroni Bay et côte au vent": {
+   "modifie_le": "2026-12-30",
+   "sous_type": "Repère géographique",
+   "type": "poi"
   },
   "guides-gp-vc-gd/grenadines-1-bequia-union.md/Palm Island / Prune Island": {
    "lat": 12.5852,
@@ -558,13 +787,38 @@
    "sous_type": "Point de mouillage publié",
    "type": "mouillage"
   },
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Port Elizabeth / Admiralty Bay, mouillage principal": {
+   "modifie_le": "2026-12-30",
+   "nature_repere": "repere"
+  },
   "guides-gp-vc-gd/grenadines-1-bequia-union.md/Richmond Bay / Belmont / Big Sand / Bloody Bay / Anchorage Bay, Union Island": {
    "modifie_le": "2026-12-04",
    "nom": "Richmond Bay",
    "note": "Nom court : Belmont, Big Sand, Bloody Bay et Anchorage Bay sont des plages ou baies de la même côte (guide Grenadines 1, JSON Union Island du 04/12/2026)."
   },
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Twassante Bay et côte au vent de Mayreau": {
+   "modifie_le": "2026-12-30",
+   "sous_type": "Repère géographique",
+   "type": "poi"
+  },
+  "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Cassada Bay / Cow Bay": {
+   "modifie_le": "2026-12-30",
+   "statut_publication": "archive"
+  },
+  "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Hillsborough Bay": {
+   "modifie_le": "2026-12-30",
+   "nature_repere": "repere"
+  },
+  "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Isle de Ronde / Ronde Island : Corn Store Bay": {
+   "modifie_le": "2026-12-30",
+   "nature_repere": "repere"
+  },
   "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Prickly Bay et chantiers du sud de Grenade": {
    "nom": "Prickly Bay"
+  },
+  "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Sparrows / Sparrow Bay": {
+   "modifie_le": "2026-12-30",
+   "statut_publication": "archive"
   },
   "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Tyrell Bay Marina & Boatyard": {
    "coord_status": "ok",
@@ -573,13 +827,67 @@
    "modifie_le": "2026-12-13",
    "note": "Sans coordonnées, la fiche n'était pas construite (404 depuis la recherche). Point : carte du site officiel https://www.tyrellbaymarinacarriacou.com/ (12.4619498, -61.48423), concordant avec le nœud OSM 5557752642 « Tyrell Bay Marina Carriacou » (12.46229, -61.48418), lus le 13/12/2026."
   },
+  "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Windward / Watering Bay": {
+   "modifie_le": "2026-12-30",
+   "nature_repere": "repere"
+  },
+  "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse Fidelin / Fideling, Terre-de-Bas": {
+   "modifie_le": "2026-12-30",
+   "nature_repere": "repere"
+  },
+  "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse à la Gourde / Le Helleux–Gros Sable / Pointe des Châteaux": {
+   "modifie_le": "2026-12-30",
+   "statut_publication": "archive"
+  },
+  "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse-Bertrand : Bourg / Porte d’Enfer / Grande Vigie": {
+   "modifie_le": "2026-12-30",
+   "statut_publication": "archive"
+  },
+  "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Baie de Pompierre": {
+   "modifie_le": "2026-12-30",
+   "sous_type": "Repère géographique",
+   "type": "poi"
+  },
+  "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Bourg / Coquelet / Anse Mire": {
+   "modifie_le": "2026-12-30",
+   "sous_type": "Champ de bouées",
+   "type": "mouillage"
+  },
+  "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Figuier, Rodrigue, Grande Anse de Terre-de-Haut et Grand Îlet": {
+   "modifie_le": "2026-12-30",
+   "nature_repere": "repere"
+  },
   "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Grande Baie, Le Gosier": {
    "modifie_le": "2026-11-26",
    "statut_publication": "archive"
   },
+  "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Grande-Anse, Terre-de-Bas": {
+   "lat": 15.860513,
+   "lon": -61.623125,
+   "modifie_le": "2026-12-30",
+   "note": "Position : nœud OpenStreetMap n4832638947 (natural=bay « Grande Anse »), posée le 30/12/2026 (audit des mouillages)."
+  },
   "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/La Datcha / Anse Tabarin, Le Gosier": {
-   "modifie_le": "2026-11-26",
-   "nom": "Anse Tabarin"
+   "modifie_le": "2026-12-30",
+   "nom": "Anse Tabarin",
+   "sous_type": "Champ de bouées",
+   "type": "mouillage"
+  },
+  "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Pain de Sucre / Anse à Cointe / Petite Anse de Terre-de-Haut": {
+   "modifie_le": "2026-12-30",
+   "sous_type": "Champ de bouées",
+   "type": "mouillage"
+  },
+  "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Petite-Anse / Bord de Mer, Terre-de-Bas": {
+   "lat": 15.85077,
+   "lon": -61.649392,
+   "modifie_le": "2026-12-30",
+   "note": "Position : nœud OpenStreetMap n5315452419 (natural=bay « Petite Anse »), posée le 30/12/2026 (audit des mouillages)."
+  },
+  "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Pointe Fouillole / Lagon Bleu": {
+   "modifie_le": "2026-12-30",
+   "sous_type": "Champ de bouées",
+   "type": "mouillage"
   },
   "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Saint-François : port de pêche / gare maritime": {
    "modifie_le": "2026-11-26",
@@ -593,10 +901,15 @@
    "coord_status": "ok",
    "lat": 16.1325,
    "lon": -61.7735,
-   "modifie_le": "2026-11-26",
+   "modifie_le": "2026-12-30",
    "nature_repere": "mouillage",
    "nom": "Anse de Bouillante",
-   "sous_type": "Point de mouillage publié"
+   "sous_type": "Champ de bouées",
+   "type": "mouillage"
+  },
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse du Vieux-Fort / Pointe Madame / Îlet Kahouanne": {
+   "modifie_le": "2026-12-30",
+   "statut_publication": "archive"
   },
   "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Baille-Argent, Pointe-Noire": {
    "modifie_le": "2026-11-26",
@@ -663,6 +976,14 @@
    "modifie_le": "2026-11-26",
    "nature_repere": "mouillage"
   },
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Grande Anse de Trois-Rivières": {
+   "coord_status": "ok",
+   "lat": 15.9589186,
+   "lon": -61.672485,
+   "modifie_le": "2026-12-30",
+   "nature_repere": "repere",
+   "note": "Position : plage OpenStreetMap w25808892 (natural=beach « Plage de Grande Anse »), posée le 30/12/2026 (audit des mouillages)."
+  },
   "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Lamentin / Rivière Salée": {
    "modifie_le": "2026-11-26",
    "statut_publication": "archive"
@@ -684,11 +1005,11 @@
    "coord_status": "ok",
    "lat": 16.1912,
    "lon": -61.5855,
-   "modifie_le": "2026-11-26",
+   "modifie_le": "2026-12-30",
    "nature_repere": "mouillage",
    "note": "Oui, il est possible de mouiller devant Petit-Bourg ou d'utiliser les équipements de son port communal (qui abrite le premier port à sec de Guadeloupe), mais l'accès en mer est réservé aux unités à faible tirant d'eau en raison des hauts-fonds du Petit Cul-de-Sac Marin\n\n• Accès et tirant d'eau. Situé au cœur du bourg (secteur de la Vinaigrerie), le port est partagé entre pêcheurs et plaisanciers locaux. L'approche demande une grande vigilance en raison de la faible profondeur et des bancs de sable environnants (tirant d'eau inférieur à 1,50 mètre recommandé).\n• Équipements sur place. Le site dispose d'une cale de mise à l'eau, d'un parking et d'une aire de carénage, mais ne propose pas de places visiteurs sur ponton pour les voiliers de croisière ni de poste de douane (clearance).\n• Mouillage devant le port. Il est possible de mouiller par 3 à 5 mètres sur fond de sable vaseux devant la passe (16.1912000 / -61.5855000), mais l'endroit est exposé au clapot levé par les alizés d'est. Pou",
-   "sous_type": "Point de mouillage publié",
-   "type": "mouillage"
+   "sous_type": "Port / quai",
+   "type": "port_marina"
   },
   "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Pointe Beautiran, Petit-Canal": {
    "modifie_le": "2026-11-26",
@@ -1287,16 +1608,19 @@
    ]
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Cap Chevalier / îlet Chevalier": {
-   "modifie_le": "2026-11-23",
+   "modifie_le": "2026-12-30",
    "nature_repere": "repere",
    "note": "Position OSM à vérifier : Cap Chevalier | Tag OSM d'origine : place=hamlet | Zone recalée (anciennement MQ/region:Côte Atlantique)",
+   "sous_type": "Port / quai",
+   "type": "port_marina",
    "zone_key": "MQ/region:Côte sud"
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Cap Salomon": {
-   "modifie_le": "2026-11-23",
+   "modifie_le": "2026-12-30",
    "nature_repere": "mouillage",
    "note": "Position OSM à vérifier : Cap Salomon | Tag OSM d'origine : natural=cape",
-   "sous_type": "Point de mouillage publié"
+   "sous_type": "Champ de bouées",
+   "type": "mouillage"
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Cul-de-Sac du Marin : rade, La Duprey et secteur intérieur": {
    "description": "Premier hub nautique des Petites Antilles et abri quasi fermé, incontournable pour le carénage, l'avitaillement et les formalités avant une transat ou les Grenadines.\n\nApproche : chenal bien balisé, de jour comme de nuit, mais cayes et hauts-fonds nombreux : restez strictement entre les marques. Trafic dense, surtout le samedi lors des rotations de charters.\n\nMouillage et tenue : abri total contre la houle, mais clapot d'annexes constant et rafales descendant des mornes. Fonds de vase molle de 4 à 12 mètres, avec du sable par endroits et des herbiers à l'intérieur de la baie : enfouissez bien l'ancre en marche arrière pour passer la couche liquide en surface. Là où l'ancre est interdite, prenez une bouée attribuée ou une place à quai. Zone très encombrée devant la marina ; plus calme, et eau plus claire, côté Sainte-Anne (sud-ouest). La Duprey est un site de pêche, sans quai visiteur. Les trois trous à cyclone sont soumis à restrictions : pas d'aussière à la mangrove sans autorisation.\n\nServices : marina (830 places, 100 bouées), chantiers, shipchandlers complets, carburants, clearance à la capitainerie et supermarchés avec pontons d'annexe dédiés.\n\nVigilance : eau trouble (baignade à éviter), rejet d'eaux noires strictement interdit, cadenassez systématiquement l'annexe et le hors-bord la nuit.",
@@ -1325,7 +1649,7 @@
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Grande Anse d’Arlet, incluant la rade extérieure": {
    "lat": 14.5016869,
    "lon": -61.0864888,
-   "modifie_le": "2026-11-24",
+   "modifie_le": "2026-12-30",
    "nature_repere": "mouillage",
    "note": "Tag OSM d'origine : natural=bay",
    "reperes": [
@@ -1336,7 +1660,8 @@
      "nom": "Ponton d’annexe"
     }
    ],
-   "sous_type": "Point de mouillage publié",
+   "sous_type": "Champ de bouées",
+   "type": "mouillage",
    "zone": [
     [
      [
@@ -1424,9 +1749,11 @@
    "note": "Position OSM à vérifier : Dostaly | Tag OSM d'origine : place=locality"
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/La Cherry / Taupinière": {
-   "modifie_le": "2026-11-24",
+   "modifie_le": "2026-12-30",
    "nature_repere": "repere",
    "note": "Position OSM à vérifier : La Cherry | Tag OSM d'origine : place=locality",
+   "sous_type": "Port / quai",
+   "type": "port_marina",
    "zone": [
     [
      [
@@ -1467,9 +1794,11 @@
    ]
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/La Trinité, baie du bourg / port du Cosmy": {
-   "modifie_le": "2026-11-23",
+   "lat": 14.746746,
+   "lon": -60.957813,
+   "modifie_le": "2026-12-30",
    "nature_repere": "mouillage",
-   "note": "Position OSM à vérifier : La Trinité | Tag OSM d'origine : place=town",
+   "note": "Position OSM à vérifier : La Trinité | Tag OSM d'origine : place=town Position : nœud OpenStreetMap n4745061238 (natural=bay « Havre de la Trinité »), posée le 30/12/2026 (audit des mouillages).",
    "sous_type": "Point de mouillage publié"
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Carbet : Grande Anse et Le Coin": {
@@ -1489,10 +1818,11 @@
    "note": "Position : centre du bassin de la marina (OSM w924392073, ODbL)"
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Prêcheur / La Charmeuse": {
-   "modifie_le": "2026-11-23",
+   "modifie_le": "2026-12-30",
    "nature_repere": "mouillage",
    "note": "Position OSM à vérifier : Le Prêcheur | Tag OSM d'origine : place=village",
-   "sous_type": "Point de mouillage publié"
+   "sous_type": "Port / quai",
+   "type": "port_marina"
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Robert, havre / bourg": {
    "coord_status": "ok",
@@ -1563,9 +1893,11 @@
    ]
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Petite Anse d’Arlet": {
-   "modifie_le": "2026-11-23",
+   "modifie_le": "2026-12-30",
    "nature_repere": "repere",
-   "note": "Tag OSM d'origine : natural=bay"
+   "note": "Tag OSM d'origine : natural=bay",
+   "sous_type": "Port / quai",
+   "type": "port_marina"
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Petite Grenade / cul-de-sac de Petite Grenade": {
    "lat": 14.5663786,
@@ -1701,21 +2033,24 @@
    ]
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Sainte-Marie / Marigot / Basse-Pointe": {
-   "modifie_le": "2026-11-23",
+   "modifie_le": "2026-12-30",
    "nature_repere": "repere",
-   "note": "Position OSM à vérifier : Sainte-Marie | Tag OSM d'origine : place=town"
+   "note": "Position OSM à vérifier : Sainte-Marie | Tag OSM d'origine : place=town",
+   "statut_publication": "archive"
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Schœlcher : Case-Navire / Fond Lahayé": {
-   "modifie_le": "2026-11-23",
-   "nature_repere": "mouillage",
+   "modifie_le": "2026-12-30",
+   "nature_repere": "repere",
    "note": "Position OSM à vérifier : Schœlcher | Tag OSM d'origine : place=town | Zone recalée (anciennement MQ/region:Nord Caraïbe)",
    "sous_type": "Point de mouillage publié",
    "zone_key": "MQ/region:Baie de Fort-de-France"
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Tartane / La Crique": {
-   "modifie_le": "2026-11-24",
+   "modifie_le": "2026-12-30",
    "nature_repere": "repere",
    "note": "Position OSM à vérifier : Tartane | Tag OSM d'origine : place=hamlet",
+   "sous_type": "Port / quai",
+   "type": "port_marina",
    "zone": [
     [
      [
@@ -1815,12 +2150,12 @@
    "description": null,
    "lat": 14.4667957,
    "lon": -60.921912,
-   "modifie_le": "2026-11-24",
+   "modifie_le": "2026-12-30",
    "nature_repere": "mouillage",
    "nom": "Sainte-Luce, devant le bourg",
    "note": "Fiche créée d'après le tracé du fondateur sur Google Earth (24/11/2026).",
    "nouveau": true,
-   "sous_type": "Point de mouillage publié",
+   "sous_type": "Champ de bouées",
    "statut_publication": "publie",
    "type": "mouillage",
    "zone": [
@@ -2148,6 +2483,14 @@
   "osm/n3213289768": {
    "modifie_le": "2026-12-13",
    "note": "Doublon OSM de caraibes-gps/2.27/Marina Casa de Campo (même marina, à 300 m) : la fiche affichait sa jumelle comme escale la plus proche. Archivé le 13/12/2026 avant la campagne « vérifiez votre fiche ».",
+   "statut_publication": "archive"
+  },
+  "osm/n3568140308": {
+   "modifie_le": "2026-12-30",
+   "statut_publication": "archive"
+  },
+  "osm/n775748059": {
+   "modifie_le": "2026-12-30",
    "statut_publication": "archive"
   },
   "osm/n9897256591": {
