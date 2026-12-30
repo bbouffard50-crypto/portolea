@@ -478,8 +478,14 @@ def rapport(res):
         print(f"  X à arbitrer {i['x']} · faits de décision sans source {i['zero_decision']} · valeurs issues de sources interdites {i['interdites']}")
 
 
-def main():
+def ecrire_json(res, chemin):
+    """Le rapport de `mesurer`, compact : servi tel quel par l'admin en ligne (/api/veracite), recalculé chaque nuit par
+    surveillance-sources.yml sur la branche `donnees` (veracite/veracite.json), et à chaque déploiement (instantané)."""
     import json
+    Path(chemin).write_text(json.dumps(res, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+def main():
     import donnees
     d = donnees.charger()
     if "amorcer" in sys.argv:
@@ -488,7 +494,7 @@ def main():
     res = mesurer(d)
     rapport(res)
     if "--json" in sys.argv:
-        Path(sys.argv[sys.argv.index("--json") + 1]).write_text(json.dumps(res, ensure_ascii=False), encoding="utf-8")
+        ecrire_json(res, sys.argv[sys.argv.index("--json") + 1])
 
 
 if __name__ == "__main__":

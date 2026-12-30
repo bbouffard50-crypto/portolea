@@ -32,12 +32,12 @@ async function tableau(env, fichier = "tableau") { // instantané des tableaux (
   const r = await env.ASSETS.fetch(new Request(`https://assets.local/donnees/${fichier}.json`));
   return r.text();
 }
-async function fiabilite(env) { // D142 : l'état recalculé chaque nuit (surveillance-sources.yml → branche donnees), sinon celui du déploiement
+async function deLaNuit(env, nom) { // D142, D148 : l'état recalculé chaque nuit (surveillance-sources.yml → branche donnees), sinon celui du déploiement
   try {
-    const t = await lireTexte(env, "fiabilite/fiabilite.json", "donnees");
+    const t = await lireTexte(env, `${nom}/${nom}.json`, "donnees");
     if (t) return t;
   } catch { /* GitHub injoignable ou jeton absent : l'instantané */ }
-  return tableau(env, "fiabilite");
+  return tableau(env, nom);
 }
 const avecEtat = async (env, inst, cle, corr, autres = "") => json(`{"k":${JSON.stringify(cle)},${autres}"etat":${etatTexte(inst, corr)},"tableau":${await tableau(env)}}`);
 const json = (texte) => new Response(texte, { headers: { "Content-Type": "application/json; charset=utf-8" } });
@@ -76,7 +76,8 @@ export const ROUTES = {
   "GET /api/export": () => { throw new RangeError("Export : utilisez le lien « tout exporter » de la page (les fiches viennent par parties)."); },
   "POST /api/export": async (env, inst, e) => json(await exporter(env, inst, e.partie, Array.isArray(e.cles) ? e.cles : null)),
   "GET /api/sources": async (env) => json(await tableau(env, "sources")),
-  "GET /api/fiabilite": async (env) => json(await fiabilite(env)), // D142
+  "GET /api/fiabilite": async (env) => json(await deLaNuit(env, "fiabilite")), // D142
+  "GET /api/veracite": async (env) => json(await deLaNuit(env, "veracite")), // D148 : vue « Véracité » (site/veracite.py)
   "POST /api/import": async (env, inst, e) => {
     const r = await (e.kml ? importerKML : importer)(env, inst, e, aujourdhui());
     if (!r.corr) return r;
@@ -115,7 +116,7 @@ const BRANCHE_ESSAI = /^essai-robot-[a-z0-9-]{1,40}$/;
 const COOKIE = "__Host-portolea_admin";
 const PUBLICS = new Set(["/tokens.css"]); // la page de connexion en a besoin
 const STATIQUES = new Set(["/campagnes.js", "/admin.js", "/tableaux.js", "/traces.js", "/moderation.js", "/sources.js", "/membres.js",
-  "/publications.js", "/sorties.js", "/annuaires.js", "/accueil.js", "/concurrents.js", "/retours.js", "/partenaires.js", "/admin.css", "/tokens.css"]);
+  "/publications.js", "/sorties.js", "/annuaires.js", "/accueil.js", "/concurrents.js", "/retours.js", "/partenaires.js", "/veracite.js", "/admin.css", "/tokens.css"]);
 
 const enc = new TextEncoder();
 const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
