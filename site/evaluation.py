@@ -466,6 +466,7 @@ def evaluer(a, avis=None, genre="mouillage"):
     `avis` : les avis publiés des membres (sinon ceux du lieu `_lieu` des attributs) : chaque critère qu'ils renseignent
     est pondéré par la moyenne bayésienne de note_avec_avis (D042, EVALUATION §10) ; un critère inconnu prend leur valeur."""
     a = a or {}
+    a_confirmer_ = a.get("_c", set())  # D148 (règle transitoire du 29/12) : les faits C notent, la confiance plafonne à « moyenne »
     g = grille(genre)
     mouillage = g is GRILLES["mouillage"]
     if avis is None:
@@ -486,6 +487,7 @@ def evaluer(a, avis=None, genre="mouillage"):
             n, v, origine, abaisse = float(plafond_surete), "avis_officiel", "avis_officiel", True
         notes[cle] = n
         crit.append({"cle": cle, "libelle": nom, "groupe": groupe, "valeur": v, "origine": origine, "sans_objet": sans_objet, "avis": nb,
+                     "a_confirmer": cle in a_confirmer_ and origine == "saisi" and not nb,
                      "valeur_libelle": f"Avis officiels : {officiel['libelle'].lower()}" if v == "avis_officiel"
                      else R.LIBELLE_VALEUR.get((cle, v), "Non renseigné"),
                      "note": None if n is None else round(n, 1), "etoiles": None if n is None else round(n) / 2})
@@ -532,7 +534,8 @@ def evaluer(a, avis=None, genre="mouillage"):
             adapte.append(nom)
     debutant = [r for c, seuil, r in g["debutant"] if notes.get(c) is not None and notes[c] <= seuil]
     return {"genre": "mouillage" if mouillage else "port", "interdit": interdit, "note": note, "libelle": ferme if interdit else libelle(note),
-            "confiance": "elevee" if part >= 0.75 else "moyenne" if part >= 0.5 else "estimee", "part_connue": round(part, 2),
+            "confiance": "moyenne" if part >= 0.75 and any(c["a_confirmer"] for c in crit) else "elevee" if part >= 0.75 else "moyenne" if part >= 0.5 else "estimee",
+            "part_connue": round(part, 2), "a_confirmer": sum(1 for c in crit if c["a_confirmer"]),
             "plafond": plafond, "groupes": groupes, "criteres": crit, "nuit": nuit(a, notes) if mouillage else None, "usages": usages,
             "adapte": adapte, "deconseille": deconseille, "debutant": debutant, "nb_avis": len(avis),
             # D137 : usage réel pour le classement : halte de jour déclarée (fondateur ou guide), amarrage jamais confirmé

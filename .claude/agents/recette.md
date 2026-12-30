@@ -33,9 +33,9 @@ la preuve. Les règles du projet (`CLAUDE.md`) s'appliquent ; la procédure est 
    | Changer de langue (5) depuis une fiche | même fiche dans la langue choisie |
    | Recherche « Tyrrel », puis un mot sans résultat | la fiche apparaît ; message « aucun résultat » |
    | Carte : zoom, clic sur un repère | la fiche s'ouvre |
-   | Itinéraire sans session (D097) | bloc « Créez votre compte gratuit… » à la place du formulaire |
+   | Itinéraire sans session (D147) : répondre aux six étapes, puis « Créer mon itinéraire » | formulaire visible sans compte ; le bloc de connexion ne vient qu'après, avec la demande résumée en une ligne |
    | Connexion : chaque fournisseur affiché | mène à la page du fournisseur (sans aller plus loin) |
-   | Connexion compte « recette », retour sur la page itinéraire (`recette/connexion.py <site> /fr/itineraires/nouveau/`) | adresse nettoyée, en-tête « Mon espace », fenêtre « Bienvenue à bord » |
+   | Connexion compte « recette », retour sur la page itinéraire (`recette/connexion.py <site> /fr/itineraires/nouveau/`) | adresse nettoyée, en-tête « Mon espace », fenêtre « Bienvenue à bord » ; une fois validée, le programme demandé avant la connexion s'affiche |
    | Bienvenue : sans la case, « Annuler », puis validation | refus ; compte supprimé et bloc de connexion ; profil + 3 consentements (cgu, confidentialite, age) |
    | Itinéraire : générer, exporter PDF et GPX | fichiers non vides, escales cohérentes |
    | Envoi `[recette]` sans la case « Personnaliser » | lien ouvert sans session : « Préparé par recette », aucune marque |

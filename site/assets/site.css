@@ -82,6 +82,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .s-entete .s-entete__inscription { display: none; }
   .s-entete__rang:not(:has(.s-entete__recherche)) .s-entete__inscription, .s-page:has(.h-hero):not(.s-entete--recherche) .s-entete__inscription { display: inline-flex; }
 }
+/* 30/12 : de 640 à 767 px, la recherche dans la ligne n'aurait que 155 à 280 px : elle garde sa propre ligne, comme au téléphone.
+   Pas sur l'accueil : l'en-tête n'y colle pas sous 900 px, sa recherche n'apparaît qu'hors de l'écran. test_entete_invite_courte. */
+@media (min-width: 640px) and (max-width: 767px) {
+  .s-page:not(:has(.h-hero)) .s-entete__rang { flex-wrap: wrap; }
+  .s-page:not(:has(.h-hero)) .s-entete .s-entete__recherche { order: 3; flex-basis: 100%; max-width: none; margin: 0 0 var(--espace-2); }
+}
 
 /* D060 : menu du téléphone (details, sans JavaScript) sous 900 px ; la nav en ligne au-delà. Sur l'accueil, le champ de
    recherche de l'en-tête n'apparaît qu'une fois le héros passé (accueil.js pose .s-entete--recherche). */

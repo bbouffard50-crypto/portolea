@@ -198,3 +198,9 @@ Tests : `admin/tests/test_retours.py` (collecte, et le script sur une fausse pag
 
 ## Partenaires et concurrents (D145, 30/12/2026)
 Onglet de Campagne : une ligne par acteur (concurrent, partenaire, partenaire potentiel), site, ce qu'il apporte, dernière action et sa date, prochaine action (échue en tête), statut. Tenu dans `data/campagne/concurrents-partenaires.csv` (entreprises seulement, ni nom de personne ni e-mail : le fichier les refuse) ; en local `admin/partenaires.py`, en ligne `partenaires.js` du Worker, qui lit le fichier sur main (sans redéployer). Lecture seule : mettre le CSV à jour après chaque action.
+
+## Véracité des faits (D148, 29/12/2026)
+Outil « Véracité des faits » (`admin/veracite.js`, `/api/veracite` servi par `admin/serveur.py` seulement : l'admin en ligne ne le calcule pas encore) :
+`site/veracite.mesurer` note chaque fait affiché A/B/C/X/0 d'après `data/review/faits-sources.csv` (jamais le texte des sources) ; chiffres par périmètre
+(Antilles, toutes), puis les fiches à arbitrer d'abord (contradictions X, faits de décision sans source, valeurs venues d'une source interdite), avec le détail
+des sources de chaque X et un lien vers la fiche. Le fondateur tranche un X en corrigeant la fiche ou en marquant la ligne dans `faits-sources.csv` (`docs/VERACITE.md`).

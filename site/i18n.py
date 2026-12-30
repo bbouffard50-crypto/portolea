@@ -79,6 +79,14 @@ ATTRIBUTS = re.compile(r'\s(alt|title|aria-label|placeholder|aria-description)="
 META = re.compile(r'(<meta (?:name|property)="(?:description|og:title|og:description|twitter:title|twitter:description)" '
                   r'content=")([^"]*)(")')
 CHEMIN_FR = re.compile(r"/fr/[^\s\"'<>#?)\]]*")
+# Points cardinaux (sécurité de navigation) : la rose française dans chaque langue ; « O » est l'ouest en français et en
+# espagnol, l'est (Ost) en allemand. etl/traduire.py en fait la consigne du traducteur ; les tables ne voient ni les SVG
+# (OPAQUE) ni data-copier, la page traduite les reprend ici (Traducteur._opaque, COPIER : copie en lettres internationales).
+ROSE_FR = "N, NE, E, SE, S, SO, O, NO"
+ROSE = {"en": "N, NE, E, SE, S, SW, W, NW", "de": "N, NO, O, SO, S, SW, W, NW", "es": ROSE_FR, "pl": "N, NE, E, SE, S, SW, W, NW"}
+CARDINAL_SVG = re.compile(  # lettre de la rose d'abri (composants.rose), graduation de la carte d'une fiche (page_lieu.carte)
+    r'(<text class="n-rose__cardinal"[^>]*>|<text\b[^>]*>\d+°\d+′ )([NESO])(?=</text>)')
+COPIER = re.compile(r'(<span class="t-donnee">([^<]*)</span><button\b[^>]*?\sdata-copier=")[^"]*"')  # page_lieu.bloc_coord
 CLES_LD = {"name", "description", "text", "headline", "alternateName", "caption"}
 
 
@@ -316,6 +324,13 @@ class Traducteur:
             else:
                 morceaux[i] = t
         texte = "".join(morceaux)
+        # Le bouton « Copier » copie les coordonnées que la page traduite affiche (« 62°51,24′ W », pas « O »), en lettres
+        # internationales : l'est allemand affiché « O » est copié « E », que les applis (et recherche.js) ne lisent pas ouest
+        if ROSE.get(self.lg, ROSE_FR) != ROSE_FR:
+            lettres = dict(zip(ROSE[self.lg].split(", "), ROSE["en"].split(", ")))
+            texte = COPIER.sub(lambda m: m.group(1) + html.escape(re.sub(
+                r"(′\s?)([NSEOW])(?=\s|$)", lambda x: x.group(1) + lettres.get(x.group(2), x.group(2)),
+                html.unescape(m.group(2)))) + '"', texte)
         texte = ATTRIBUTS.sub(self._attribut, texte)
         texte = META.sub(self._meta, texte)
         texte = re.sub(r"<!--§(\d+)-->", lambda m: self._opaque(opaques[int(m.group(1))]), texte)
@@ -353,7 +368,11 @@ class Traducteur:
         return f"{m.group(1)}{t}{m.group(3)}"
 
     def _opaque(self, bloc):
-        """Les données structurées sont traduites champ par champ ; le reste (scripts, SVG) passe tel quel."""
+        """Les données structurées sont traduites champ par champ ; les lettres cardinales des SVG suivent la rose de la
+        langue (« O » → « W ») ; le reste (scripts, SVG) passe tel quel."""
+        if bloc.startswith("<svg") and self.lg in ROSE:
+            rose = dict(zip(ROSE_FR.split(", "), ROSE[self.lg].split(", ")))
+            return CARDINAL_SVG.sub(lambda m: m.group(1) + rose[m.group(2)], bloc)
         if not bloc.startswith('<script type="application/ld+json">'):
             return bloc
         debut, fin = bloc.index(">") + 1, bloc.rindex("<")

@@ -236,5 +236,20 @@ class GraphePublie(unittest.TestCase):
         self.assertAlmostEqual(pp.route(a, b, self.graphe)[0], pp.route(b, a, self.graphe)[0], places=6)
 
 
+class GrapheAtlantique(unittest.TestCase):
+    """Graphe publié de l'Atlantique (D116) : les isthmes que la trame ouvre à tort restent fermés (corrections.csv)."""
+
+    def test_groix_la_trinite_contourne_quiberon(self):
+        # L'isthme de Penthièvre (3°08'W, 47°32'-47°33'N) est trop étroit pour la trame : la route le traversait (30/12).
+        graphe = pp.charger(pp.sortie_bassin("atlantique"))
+        b = "atlantique-guides/bretagne/"
+        d, pas = pp.route(b + "Locmaria", b + "La Trinité-sur-Mer", graphe)
+        for (xa, ya), (xb, yb) in zip(pas, pas[1:]):
+            if min(xa, xb) <= -3.1385 <= max(xa, xb):
+                lat = ya + (yb - ya) * (-3.1385 - xa) / (xb - xa)
+                self.assertFalse(47.53 <= lat <= 47.56, f"la route traverse la presqu'île à {lat:.3f}° N")
+        self.assertLess(min(y for _, y in pas), 47.48)  # passe au sud de la pointe de Conguel
+
+
 if __name__ == "__main__":
     unittest.main()

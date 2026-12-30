@@ -453,6 +453,28 @@ class Accueil(unittest.TestCase):
             self.assertEqual(len(libelles), 6, lg)
             self.assertLessEqual(sum(map(len, libelles)), 91, f"{lg} : en-tête à remesurer à 1 280 et 1 366 px, {libelles}")
 
+    def test_entete_invite_courte(self):
+        """30/12 : l'invite de la recherche de l'en-tête tient entière dans les cinq langues de 320 à 1 920 px (mesuré dans Chrome,
+        visiteur et membre, barre de défilement de 17 px comprise) ; de 640 à 767 px la recherche garde sa propre ligne, sauf sur
+        l'accueil. Un membre connecté ne voit « Créer un compte » ni dans l'en-tête ni dans le menu du téléphone (site.js n'en
+        retirait que le premier)."""
+        css = re.sub(r"\s+", " ", FICHIERS["assets/site.css"])
+        self.assertIn("@media (min-width: 640px) and (max-width: 767px) { .s-page:not(:has(.h-hero)) .s-entete__rang { flex-wrap: wrap; } "
+                      ".s-page:not(:has(.h-hero)) .s-entete .s-entete__recherche { order: 3; flex-basis: 100%; max-width: none; "
+                      "margin: 0 0 var(--espace-2); } }", css)
+        self.assertIn("inscriptions = entete.querySelectorAll('a[href$=\"/compte/inscription/\"]')", FICHIERS["assets/site.js"])
+        self.assertIn("inscriptions.forEach(function (a) { a.remove(); });", FICHIERS["assets/site.js"])
+        for lg in i18n.LANGUES:
+            page = FICHIERS.get(f"{lg}/index.html")
+            if not page:
+                continue
+            invite = html.unescape(re.search(r'<form class="s-entete__recherche[^>]*>.*?placeholder="([^"]*)"', page, re.S).group(1))
+            if lg != "fr":
+                self.assertNotEqual(invite, "Mouillage, port, île", f"{lg} : invite non traduite")
+            # La plus large, « Anchorage, harbour, island » (26 caractères, 179 px), garde 28 px de marge au pire (320 px avec une
+            # barre de défilement) ; au-delà de 26 caractères, remesurer de 320 à 1 920 px avant de relever ce plafond.
+            self.assertLessEqual(len(invite), 26, f"{lg} : « {invite} »")
+
     def test_aucune_ressource_externe(self):
         """Rien ne se charge ailleurs que sur le site (scripts, feuilles, images) ; seuls des liens sortent (crédits photo, réseaux)."""
         externes = re.findall(r'(?:src|<link[^>]*href)="(https?://[^"]+)"', PAGE)
@@ -624,7 +646,7 @@ class Fiche(unittest.TestCase):
                           r'(<p class="l-score__usages">.*?</p>)?</div>', FICHE, re.S).group(0)  # Tyrrel Bay
         self.assertIn('<p class="l-score__titre">Portolea score</p>', score)
         self.assertRegex(score, r'<span class="l-score__note">\d,\d<small>/10</small></span><span class="l-score__libelle">')
-        self.assertRegex(score, r"critères sur 1[56]</span>")
+        self.assertRegex(score, r"critères sur 1[56](, dont \d+ à confirmer)?</span>")  # D148 : les faits C comptent, à confirmer
         self.assertNotIn("l-note", score)
         self.assertNotIn("l-crit__note", score)
         self.assertIn('<span class="l-crit__nom">Tenue</span><span class="l-crit__valeur">Excellente</span>'
@@ -668,16 +690,15 @@ class Fiche(unittest.TestCase):
         """Les critères non renseignés ne font pas de pictos : une ligne les nomme, à compléter (D022)."""
         chastanet = FICHIERS["fr/sainte-lucie/anse-chastanet/index.html"]  # Schœlcher complété par l'agent (25/11/2026)
         pictos = re.search(r'<ul class="l-pictos".*?</ul>', chastanet, re.S).group(0)
-        self.assertEqual(pictos.count("<li"), 3)  # D029 : des faits seulement (amarrage, fond, bateaux, capacité, prix) ; marée négligeable, pas de « Bateaux »
+        self.assertEqual(pictos.count("<li"), 2)  # D029 : des faits seulement (amarrage, fond, bateaux, capacité, prix) ; marée négligeable, pas de « Bateaux » ; D148 : le fond ne venait que de Navily, retiré
         self.assertNotIn("Non renseigné", pictos)
         self.assertNotIn("Marée", pictos)  # marée ou courant négligeable : pas affiché (fondateur, 25/11)
-        self.assertIn('<p class="l-pictos__manque">Non renseigné&nbsp;: bateaux, capacité. '
+        self.assertIn('<p class="l-pictos__manque">Non renseigné&nbsp;: type de fond, bateaux, capacité. '
                       '<a href="/fr/compte/connexion/">Compléter</a></p>', chastanet)
         self.assertNotIn("l-pictos--long", chastanet)
         pictos = re.search(r'<ul class="l-pictos.*?</ul>', FICHE, re.S).group(0)  # Tyrrel Bay : critères du bloc « criteres » (D024)
-        self.assertIn('<span class="l-picto__valeur">Ancre · Bouée · Quai</span>', pictos)
+        self.assertIn("Ancre · Bouée · Quai, à confirmer", pictos)  # D148 (règle transitoire) : un fait à source unique s'affiche « à confirmer »
         self.assertNotIn("Non renseigné", pictos)  # bateaux et capacité proposés par l'agent (D033)
-        self.assertNotIn("à confirmer", pictos)  # D036 : propositions relues par le fondateur
         anse = FICHIERS["fr/martinique/baie-de-fort-de-france/anse-a-l-ane/index.html"]
         pictos = re.search(r'<ul class="l-pictos.*?</ul>', anse, re.S).group(0)
         self.assertGreaterEqual(pictos.count("<li"), 2)  # D029 : cinq faits au plus ; la liste se replie au-delà de quatre
@@ -887,7 +908,7 @@ class ClassementFiche(unittest.TestCase):
         fiches = {k: v for k, v in FICHIERS.items() if k.startswith("fr/martinique/") and 'class="l-score"' in v}
         tops = [k for k, v in fiches.items() if "n-badge--top" in v]
         self.assertTrue(1 <= len(tops) <= 10, tops)
-        page = fiches[tops[0]]
+        page = next(fiches[k] for k in tops if "Top mouillage ·" in fiches[k])  # un port peut aussi porter « Top port » (D148 : notes recalculées)
         self.assertRegex(page, r'<a class="n-badge n-badge--top" href="/fr/martinique/#palmares">.*?Top mouillage · n° \d+ · Martinique</a>')
         self.assertRegex(page, r'<a class="l-score__rang" href="/fr/martinique/#palmares">N° \d+( ex æquo)? sur \d+ mouillages classés · Martinique</a>')
         classes = [k for k, v in fiches.items() if "l-score__rang" in v]
@@ -990,7 +1011,7 @@ class ClassementFiche(unittest.TestCase):
                          ["Rendezvous Bay", "Little Bay", "Carr’s Bay"])
         self.assertEqual([x.count('<span class="z-top__est">estimée</span>') for x in items], [0, 0, 1])
         self.assertEqual([re.search(r'<span class="z-top__n">([^<]+)', x).group(1) for x in items], ["1", "2", "–"])
-        self.assertRegex(items[1], r'<span class="z-top__note">6,1<small>/10</small></span>')
+        self.assertRegex(items[1], r'<span class="z-top__note">5,8<small>/10</small></span>')  # 6,1 avec la sûreté et l'affluence venues de Navily (D148 : retirées)
         self.assertRegex(items[2], r'<span class="z-top__note">8,0<small>/10</small><span class="z-top__est">estimée</span></span>')
         self.assertIn("Une note estimée n’entre pas dans le classement.", page)
 
@@ -1947,9 +1968,9 @@ class PlanEtServices(unittest.TestCase):
         marin = FichesAuto.page(None, next(x for x in ports if x["nom"] == "Le Marin, port de plaisance"))
         self.assertIn('<a href="tel:+596596748383">+596 596 74 83 83</a>', marin)  # dans le texte du guide (intro ou section)
         pictos = re.search(r'<ul class="l-pictos.*?</ul>', marin, re.S).group(0)
-        self.assertIn('<span class="l-picto__nom">Places</span><span class="l-picto__valeur">830 places · 200 visiteurs', pictos)
+        self.assertIn('<span class="l-picto__nom">Places</span><span class="l-picto__valeur">830 places', pictos)  # D148 : « 200 visiteurs » venait de Noonsite
         self.assertIn('<span class="l-picto__nom">VHF</span><span class="l-picto__valeur">Canal 09</span>', pictos)
-        self.assertIn('<span class="l-picto__nom">Carburant</span><span class="l-picto__valeur">Gazole · Essence</span>', pictos)
+        self.assertIn('<span class="l-picto__nom">Carburant</span><span class="l-picto__valeur">Gazole</span>', pictos)  # la station du port ne vend pas d'essence (D148, 29/12)
         self.assertIn("Port d’entrée</span>", marin)
         self.assertIn('<li><strong>Au ponton</strong>&nbsp;: ', marin)
         self.assertIn('class="l-score__note"', marin)  # D057 : les critères de l'agent notent le port sans relecture
@@ -2568,3 +2589,44 @@ class Agenda(unittest.TestCase):
         self.assertRegex(PAGE, r'data-evenements="/assets/evenements\.json\?v=[0-9a-f]{8}"')
         self.assertIn("window.PORTOLEA_EVENEMENTS = [", LOCAL)
         self.assertNotIn("window.PORTOLEA_EVENEMENTS", FICHE)
+
+
+class PointsCardinauxTraduits(unittest.TestCase):
+    def test_ouest_hors_des_tables(self):
+        """Sécurité de navigation (CLAUDE.md §8) : « O » est l'ouest en français, l'est (Ost) en allemand. Sur chaque page
+        allemande, anglaise et polonaise, ce que les tables ne voient pas (SVG opaques, data-copier) suit la rose de la langue
+        (i18n.ROSE) : lettres de la rose d'abri, graduations de longitude de la carte du même côté que les coordonnées
+        affichées, bouton « Copier » qui copie les coordonnées affichées en lettres internationales (l'est allemand affiché
+        « O » est copié « E »), coordonnées jamais laissées en français."""
+        coord = re.compile(r'<span class="t-donnee">([^<]*)</span><button\b[^>]*?\sdata-copier="([^"]*)"')
+        rose = re.compile(r'<text class="n-rose__cardinal"[^>]*>([^<]*)</text>')
+        graduation = re.compile(r"<text [^>]*>(\d+)°\d+′ ([EOW])</text>")
+        for lg in ("de", "en", "pl"):
+            cardinaux = i18n.ROSE[lg].split(", ")[::2]  # de : N, O, S, W ; en, pl : N, E, S, W
+            cote = {"N": "N", "S": "S", "E": "E", "W": "W", cardinaux[1]: "E"}  # ce que la lettre dit dans la langue (de : O = Ost)
+            lettre = re.compile(r"(′\s?)([NSEOW])(?=\s|$)")
+            vus = {"copie": 0, "rose": 0, "graduation": 0}
+            for chemin in FICHIERS:
+                if not (chemin.startswith(f"{lg}/") and chemin.endswith(".html")):
+                    continue
+                page = FICHIERS[chemin]
+                lettres = rose.findall(page)
+                if lettres:
+                    vus["rose"] += 1
+                    self.assertEqual(lettres, cardinaux * (len(lettres) // 4), chemin)
+                self.assertNotRegex(page, r'<span lang="fr"><span class="t-donnee">[^<]*′', chemin)  # coordonnées sans leur ligne
+                affiches = coord.findall(page)
+                for affiche, copie in affiches:
+                    vus["copie"] += 1
+                    attendu = lettre.sub(lambda x: x.group(1) + cote.get(x.group(2), "?"), html.unescape(affiche))
+                    self.assertEqual(html.unescape(copie), attendu, chemin)
+                graduations = [x for d, x in graduation.findall(page) if d != "0"]  # près du méridien 0, des deux côtés
+                if graduations:
+                    vus["graduation"] += 1
+                    if lg != "de":
+                        self.assertNotIn("O", graduations, chemin)
+                    if affiches:
+                        lon = re.search(r"′ ([EOW])$", html.unescape(affiches[0][0]))
+                        if lon and lon.group(1) in cote:
+                            self.assertEqual({cote.get(x) for x in graduations}, {cote[lon.group(1)]}, chemin)
+            self.assertTrue(all(n > 50 for n in vus.values()), (lg, vus))
