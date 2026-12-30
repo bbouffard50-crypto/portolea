@@ -1,0 +1,30 @@
+{
+ "id": "5pw5EwOuNvY",
+ "lieux": {
+  "caraibes-gps/2.29/Bahía de Ocoa": {
+   "contradictions": [],
+   "date": "2026-12-30",
+   "modele": "gemini-3.5-flash-lite",
+   "propositions": [
+    {
+     "champ": "eau",
+     "confiance": "haute",
+     "justification": "L'eau de la baie est tres claire et transparente tout au long des images aeriennes.",
+     "seconde": 250,
+     "url": "https://www.youtube.com/watch?v=5pw5EwOuNvY&t=250s",
+     "valeur": "cristalline"
+    },
+    {
+     "champ": "paysage",
+     "confiance": "haute",
+     "justification": "Les vues aeriennes de la plage et de la vegetation environnante presentent un beau paysage naturel.",
+     "seconde": 13,
+     "url": "https://www.youtube.com/watch?v=5pw5EwOuNvY&t=13s",
+     "valeur": "tres_beau"
+    }
+   ],
+   "raison": "La video montre clairement Playa Chiquita dans la Bahia de Ocoa.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

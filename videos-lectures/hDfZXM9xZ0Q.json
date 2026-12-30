@@ -1,0 +1,22 @@
+{
+ "id": "hDfZXM9xZ0Q",
+ "lieux": {
+  "caraibes-gps/2.29/Bahía de las Calderas": {
+   "contradictions": [],
+   "date": "2026-12-30",
+   "modele": "gemini-3.5-flash-lite",
+   "propositions": [
+    {
+     "champ": "eau",
+     "confiance": "haute",
+     "justification": "Les images aeriennes montrent des eaux tres claires et transparentes sur les hauts-fonds.",
+     "seconde": 5,
+     "url": "https://www.youtube.com/watch?v=hDfZXM9xZ0Q&t=5s",
+     "valeur": "cristalline"
+    }
+   ],
+   "raison": "La video montre clairement la baie, les dunes et les salines de Las Calderas.",
+   "verdict": "ce_lieu"
+  }
+ }
+}

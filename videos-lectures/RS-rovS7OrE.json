@@ -1,0 +1,38 @@
+{
+ "id": "RS-rovS7OrE",
+ "lieux": {
+  "mediterranee-guides/chypre/Pissouri Bay": {
+   "contradictions": [],
+   "date": "2026-12-30",
+   "modele": "gemini-3.5-flash-lite",
+   "propositions": [
+    {
+     "champ": "eau",
+     "confiance": "haute",
+     "justification": "L eau de la mer est tres claire et turquoise tout au long de la video.",
+     "seconde": 40,
+     "url": "https://www.youtube.com/watch?v=RS-rovS7OrE&t=40s",
+     "valeur": "cristalline"
+    },
+    {
+     "champ": "plage",
+     "confiance": "haute",
+     "justification": "On voit une belle plage de galets et de sable au bord de l eau.",
+     "seconde": 40,
+     "url": "https://www.youtube.com/watch?v=RS-rovS7OrE&t=40s",
+     "valeur": "belle"
+    },
+    {
+     "champ": "svc_restaurant",
+     "confiance": "haute",
+     "justification": "Plusieurs restaurants et tavernes sont visibles sur le front de mer.",
+     "seconde": 52,
+     "url": "https://www.youtube.com/watch?v=RS-rovS7OrE&t=52s",
+     "valeur": "sur_place"
+    }
+   ],
+   "raison": "La video montre Pissouri Bay a Chypre.",
+   "verdict": "ce_lieu"
+  }
+ }
+}
