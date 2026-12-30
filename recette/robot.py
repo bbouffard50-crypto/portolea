@@ -77,6 +77,20 @@ SRCSET = re.compile(r'\ssrcset="([^"]*)"', re.I)
 NON_WEB = ("#", "mailto:", "tel:", "geo:", "sms:", "data:", "javascript:", "blob:")
 
 
+def adresses_srcset(srcset):
+    """Les adresses d'un `srcset`, lues comme le fait le navigateur : une adresse est une suite sans espace, qui peut contenir
+    une virgule (image inscrite dans la page, `data:image/gif;base64,…`) ; la virgule qui sépare deux images termine l'adresse
+    ou suit son descripteur (`480w`, `2x`)."""
+    adresses = []
+    while True:
+        srcset = srcset.lstrip(" \t\r\n\f,")
+        m = re.match(r"\S+", srcset)
+        if not m:
+            return adresses
+        adresses.append(m.group(0).rstrip(","))
+        srcset = srcset[m.end():] if m.group(0).endswith(",") else srcset[m.end():].partition(",")[2]
+
+
 def constat(etape, gravite, titre, detail="", page="", capture=""):
     return {"etape": etape, "gravite": gravite, "titre": titre, "detail": detail, "page": page, "capture": capture}
 
@@ -232,7 +246,7 @@ def etape_site(dist, depot):
             fuites.setdefault(m.group(0).strip("<> "), []).append(page)
         liens = ATTRIBUT.findall(sans_script)
         for srcset in SRCSET.findall(sans_script):
-            liens += [morceau.strip().split(" ")[0] for morceau in srcset.split(",")]
+            liens += adresses_srcset(srcset)
         for lien in liens:
             chemin = site.interne(lien, page)
             if chemin and not site.existe(chemin):
