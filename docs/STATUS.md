@@ -1,6 +1,6 @@
 # État du projet
-- 30/12 Champs de bouées comptés à part des mouillages (branche `claude/compassionate-matsumoto-90538f`, PAS sur main ni en prod : le libellé attend le oui du
-  fondateur) : « 386 mouillages, 21 champs de bouées et 370 ports répertoriés, dont … » (pages de zone, accueil, méta-descriptions), bandeau des visuels
+- 30/12 Champs de bouées comptés à part des mouillages (branche `claude/compassionate-matsumoto-90538f`, PAS sur main ni en prod ; libellé validé par le
+  fondateur le 30/12, « Oui, je valide ») : « 386 mouillages, 21 champs de bouées et 370 ports répertoriés, dont … » (pages de zone, accueil, méta-descriptions), bandeau des visuels
   « … · 21 mooring fields · 370 harbours listed ». Traductions sans modèle : `etl/traduire_comptes.py --ecrire` (238 lignes par langue en fin de CSV : à rejouer, pas à fusionner par git). Reste : le classement dit encore « N mouillages classés ».
 - 30/12 D146 Retours relevés sur nos posts Facebook (« Oui, à la demande » puis « Oui, mets en service » du fondateur) : mesure d'abord, Facebook n'envoie aucun mail de commentaire malgré des réglages justes (0 des 33 retours rangés n'aurait été capté), la collecte par mail est écartée. À la place, `outils/campagne/facebook/releve_commentaires.js` lit la page d'un post dans le Chrome du fondateur et `python3 admin/retours.py` range le relevé (`cle_source` unique, nature « à classer », nos réponses reconnues, saisies à la main rattachées au lieu d'être doublées).
   Essais : PGlite 037 (14 vérifications), `admin/tests/test_retours.py` (14, dont le script joué sur une fausse page), un vrai post relevé deux fois sur une copie d'essai : 8 lignes et 6 saisies rattachées, puis 0. Relecture indépendante : 6 défauts corrigés.
