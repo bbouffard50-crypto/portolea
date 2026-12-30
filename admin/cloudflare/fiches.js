@@ -101,9 +101,18 @@ function coord(edition, valeur, axe) {
   return arrondi(v, 7);
 }
 
+/** corrections._point : [lon, lat] dans l'emprise d'un bassin, les deux axes ensemble (coord() les contrôle un par un :
+ * 10° E, 50° N a la longitude de la Méditerranée et la latitude de l'Atlantique, sans être dans aucun bassin). */
+function point(edition, lon, lat) {
+  [lon, lat] = [coord(edition, lon, "lon"), coord(edition, lat, "lat")];
+  const emprises = Object.values(edition.bassins);
+  if (emprises.length && !emprises.some((e) => contient(e, lat, lon))) throw erreur(`Position ${flottant(lat)}, ${flottant(lon)} hors des bassins couverts.`);
+  return [lon, lat];
+}
+
 export function anneau(edition, valeur) {
   if (!Array.isArray(valeur) || valeur.some((p) => !Array.isArray(p) || p.length !== 2)) throw erreur("Zone : une liste de sommets [longitude, latitude].");
-  const sommets = valeur.map(([lon, lat]) => [coord(edition, lon, "lon"), coord(edition, lat, "lat")]);
+  const sommets = valeur.map(([lon, lat]) => point(edition, lon, lat));
   if (sommets.length > 1 && sommets[0][0] === sommets.at(-1)[0] && sommets[0][1] === sommets.at(-1)[1]) sommets.pop();
   if (sommets.length < MIN_SOMMETS) throw erreur(`Zone : au moins ${MIN_SOMMETS} sommets.`);
   return sommets;
@@ -119,7 +128,7 @@ export function zone(edition, valeur) {
 export function ponton(edition, valeur) {
   if (!valeur || (Array.isArray(valeur) && !valeur.length)) return null;
   if (!Array.isArray(valeur) || valeur.length !== 2) throw erreur("Ponton : un point [longitude, latitude].");
-  return [coord(edition, valeur[0], "lon"), coord(edition, valeur[1], "lat")];
+  return point(edition, valeur[0], valeur[1]);
 }
 
 export function genreRepere(nom) {
@@ -197,6 +206,7 @@ export function verifierLieu(edition, entree, source, zones) {
   if (cles.length && lat !== null && !cles.some((c) => contient(edition.bassins[c], lat, lon))) { // D109, D114 : un des bassins de son pays
     throw erreur(`Position ${flottant(lat)}, ${flottant(lon)} hors des bassins de ce pays (${cles.join(", ")}).`);
   }
+  if (lat !== null) point(edition, lon, lat); // un pays sans bassin déclaré : au moins dans un des bassins
   return { nom, type, sous_type: sousType, zone_key: entree.zone_key, lat, lon, coord_status: statut, note: texte(entree.note, MAX_NOTE, "Note"),
     statut_publication: entree.statut_publication, description: texte(entree.description, MAX_TEXTE, "Description"),
     activites: activites(edition, entree.activites), nature_repere: nature, zone: z, reperes: r, verifiee_le: dateIso(entree.verifiee_le) };

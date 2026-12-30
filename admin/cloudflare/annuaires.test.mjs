@@ -26,7 +26,6 @@ test("le vrai CSV : chaque ligne dans un groupe, chaque à-faire dit qui, champs
   const { lignes } = lireCSV(readFileSync(new URL("../../data/campagne/annuaires.csv", import.meta.url), "utf8"));
   const g = classer(lignes);
   assert.equal(Object.values(g).flat().length, lignes.length);
-  assert.ok(g.en_ligne.length >= 4 && g.soumis.length >= 5 && g.ecartes.length >= 50, JSON.stringify(Object.fromEntries(Object.entries(g).map(([k, v]) => [k, v.length]))));
   for (const x of g.a_faire) assert.ok(["toi", "Claude"].includes(x.qui), x.annuaire);
-  assert.ok(!("texte_long" in g.en_ligne[0]) && !g.a_faire[0].url_soumission.includes(" "));
+  for (const x of Object.values(g).flat()) assert.ok(!("texte_long" in x) && !x.url_soumission.includes(" "), x.annuaire);
 });

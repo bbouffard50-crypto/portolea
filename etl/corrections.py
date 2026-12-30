@@ -109,11 +109,21 @@ def _coord(valeur, axe):
     return round(v, 7)  # précision des sources OSM : relire une position ne la modifie pas
 
 
+def _point(lon, lat):
+    """[lon, lat] dans l'emprise d'un bassin, les deux axes ensemble (_coord les contrôle un par un : 10° E, 50° N a la
+    longitude de la Méditerranée et la latitude de l'Atlantique, sans être dans aucun bassin)."""
+    lon, lat = _coord(lon, "lon"), _coord(lat, "lat")
+    bassins = imp.bassin.tous()
+    if bassins and not any(imp.bassin.contient(b, lat, lon) for b in bassins):
+        raise ValueError(f"Position {lat}, {lon} hors des bassins couverts.")
+    return [lon, lat]
+
+
 def _anneau(valeur):
     """[[lon, lat], …] d'un polygone : au moins trois sommets, dans la zone couverte."""
     if not isinstance(valeur, list) or any(not isinstance(p, (list, tuple)) or len(p) != 2 for p in valeur):
         raise ValueError("Zone : une liste de sommets [longitude, latitude].")
-    sommets = [[_coord(lon, "lon"), _coord(lat, "lat")] for lon, lat in valeur]
+    sommets = [_point(lon, lat) for lon, lat in valeur]
     if sommets[0] == sommets[-1] and len(sommets) > 1:
         sommets.pop()  # anneau fermé (GeoJSON) : le dernier sommet répète le premier
     if len(sommets) < MIN_SOMMETS:
@@ -138,7 +148,7 @@ def _ponton(valeur):
         return None
     if not isinstance(valeur, (list, tuple)) or len(valeur) != 2:
         raise ValueError("Ponton : un point [longitude, latitude].")
-    return [_coord(valeur[0], "lon"), _coord(valeur[1], "lat")]
+    return _point(valeur[0], valeur[1])
 
 
 def genre_repere(nom):
@@ -239,6 +249,8 @@ def verifier_lieu(entree, source, zones):
     if cles and lat is not None and not any(imp.bassin.contient(imp.bassin.charger(c), lat, lon) for c in cles):
         # D109, D114 : dans l'emprise d'un des bassins de son pays, pas ailleurs
         raise ValueError(f"Position {lat}, {lon} hors des bassins de ce pays ({', '.join(cles)}).")
+    if lat is not None:
+        _point(lon, lat)  # un pays sans bassin déclaré : au moins dans un des bassins
     return {"nom": nom, "type": type_, "sous_type": sous_type, "zone_key": entree["zone_key"], "lat": lat, "lon": lon,
             "coord_status": coord, "note": _texte(entree.get("note"), MAX_NOTE, "Note"),
             "statut_publication": entree["statut_publication"],
