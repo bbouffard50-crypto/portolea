@@ -669,65 +669,98 @@ class Page(unittest.TestCase):
     def test_bateau_de_la_flotte(self):
         """Fondateur, 30/12/2026 : pour un loueur, le bateau se dit une fois, dans « Quel bateau ? ». Le menu de sa flotte y arrive
         sur le bateau gardé, sinon le premier ; la fiche répond aux questions à sa place (coque, longueur, tirant d'eau), et ce
-        qu'elle n'a pas se demande. « Autre bateau » rend les questions. Un calcul déjà parti garde le bateau décrit."""
+        qu'elle n'a pas se demande. « Autre bateau » rend les questions. Un calcul déjà parti garde le bateau décrit ; parti
+        avant la flotte avec le bateau gardé, il est refait sur la longueur exacte de la fiche. L'appareil ne garde que ce qui
+        est choisi dans le menu."""
         envoi = (ICI.parent / "assets/itineraire-envoi.js").read_text(encoding="utf-8")
         self.assertIn("""page.querySelector('[data-etape="bateau"] [data-etape-corps]')""", envoi)   # le menu, dans l'étape du bateau
         self.assertIn("new CustomEvent('portolea:flotte', { detail: { bateaux: flotte, menu: select } })", envoi)
         self.assertNotRegex(envoi, r"form\.(type|longueur|tirant)\b")   # les champs de l'étape sont ceux du générateur, lui seul les écrit
         self.assertIn("document.addEventListener('portolea:flotte', function (e) { flotteArrive(e.detail); });", SCRIPT)
-        self.assertIn("longueur: (bf && +bf.longueur_m) || PIEDS[form.taille.value] || 13", SCRIPT)   # longueur exacte : des ports la limitent
+        self.assertIn("d.bateau = bateauLu();", fonction(SCRIPT, "lire"))   # le calcul et l'arrivée de la flotte lisent le même bateau
+        self.assertIn("    saisis[e.target.name] = 1;\n    bateauSaisi(e.target);\n", SCRIPT)   # tout geste du formulaire passe par la règle essayée ici
+        self.assertIn("flotte: choixFlotte === 'decrit' ? null : choixFlotte", fonction(SCRIPT, "garderProfil"))   # l'appareil ne garde que le choix fait dans le menu
+        noms = re.findall(r"^  function (\w+)\(", SCRIPT, re.M)
+        self.assertEqual(sorted(n for n in set(noms) if noms.count(n) > 1), [])   # deux fonctions du même nom : la seconde efface la première, sans erreur
         tables = re.search(r"  var PIEDS = .*?\};\n", SCRIPT, re.S).group()
         code = ("var grille = { hidden: false }, cLong = { hidden: false, parentNode: grille }, cTir = { hidden: false, parentNode: grille };\n"
                 "var cartes = { hidden: false }, siMoteur = { hidden: true }, ligne = { textContent: '', hidden: true }, gestes = [];\n"
-                "var form, racine = { querySelector: function () { return siMoteur; } }, menu, flotte, menuFlotte, choixFlotte;\n"
+                "var form, racine = { querySelector: function () { return siMoteur; } }, menu, flotte, menuFlotte, choixFlotte, reglages = {};\n"
                 "var demande = null, auRetour = false, programme = null, resultat = { hidden: true }, moteur = null, soumis = 0, LANGUE = 'fr';\n"
                 "function Event(type, o) { this.type = type; this.remonte = !!(o && o.bubbles); }\n"
                 "function T(t, v) { return t.replace(/\\{(\\w+)\\}/g, function (_, k) { return v[k]; }); }\n"
                 "function dessinerEtapes() {} function portee() {} function soumettre() { soumis++; }\n"
+                "function libelleChoisi(nom) { return '<' + nom + '>'; }\n"
                 "var BATEAUX = [{ id: 3, modele: 'Dufour 412', type: 'mono', longueur_m: 12.4, tirant_m: 2.1 }, { id: 7, modele: 'Lagoon 42', type: 'cata', longueur_m: 12.8, tirant_m: 1.25 },\n"
-                "  { id: 9, modele: 'Trawler', type: 'moteur_lent', longueur_m: null, tirant_m: null }];\n"
-                "function neuf(garde, parti, retour) {   // une page qui s'ouvre : catamaran 13 m par défaut, le choix gardé, un calcul déjà parti, un retour de connexion\n"
-                "  form = { type: { value: 'cata' }, coque: { value: 'cata' }, allure: { value: 'semi' },\n"
-                "    taille: { value: '44', closest: function () { return cLong; } }, tirant: { value: '1.3', closest: function () { return cTir; } },\n"
+                "  { id: 9, modele: 'Trawler', type: 'moteur_lent', longueur_m: null, tirant_m: null }, { id: 11, modele: 'Cata de 13 m', type: 'cata', longueur_m: 13, tirant_m: 1.3 }];\n"
+                "// une page qui s'ouvre : le choix gardé, un calcul déjà parti, un retour de connexion, les champs laissés (catamaran 13 m par défaut), un programme affiché\n"
+                "function neuf(garde, parti, retour, champs, affiche) {\n"
+                "  champs = champs || ['cata', '44', '1.3'];\n"
+                "  form = { type: { value: champs[0] }, coque: { value: 'cata' }, allure: { value: 'semi' },\n"
+                "    taille: { value: champs[1], closest: function () { return cLong; } }, tirant: { value: champs[2], closest: function () { return cTir; } },\n"
                 "    querySelector: function () { return { closest: function () { return cartes; } }; } };\n"
                 "  menu = { value: '', parentNode: { querySelector: function () { return ligne; } }, dispatchEvent: function (e) { gestes.push(e.type + (e.remonte ? '+' : '')); } };\n"
-                "  flotte = []; menuFlotte = null; choixFlotte = garde; demande = parti ? {} : null; auRetour = !!retour; programme = null; resultat.hidden = true; soumis = 0; gestes = [];\n"
+                "  flotte = []; menuFlotte = null; choixFlotte = garde; demande = parti || affiche ? { bateau: 'avant' } : null; auRetour = !!retour;\n"
+                "  programme = affiche ? {} : null; resultat.hidden = !affiche; soumis = 0; gestes = [];\n"
                 "  flotteArrive({ bateaux: BATEAUX, menu: menu });\n"
                 "}\n"
+                "function choisir(valeur) { menu.value = valeur; bateauSaisi(menu); return vue(); }   // le geste du menu, par la règle du formulaire\n"
                 "function vue() { return [menu.value, choixFlotte, form.type.value, form.taille.value, +form.tirant.value, cartes.hidden, siMoteur.hidden, cLong.hidden, cTir.hidden, grille.hidden, ligne.hidden ? null : ligne.textContent]; }\n"
-                + tables + "\n".join(fonction(SCRIPT, n) for n in ("metres", "coqueDe", "tirantEstime", "tailleDe", "bateauChoisi", "bateauMontre", "bateauFlotte", "suivreFlotte", "flotteArrive"))
+                + tables + "\n".join(fonction(SCRIPT, n) for n in ("metres", "coqueDe", "tirantEstime", "tailleDe", "bateauChoisi", "bateauMontre", "bateauFlotte", "bateauLu", "suivreFlotte", "flotteArrive", "bateauSaisi", "resume"))
                 + "\nvar r = {};\n"
-                "neuf(null); r.premier = vue(); r.gestes = gestes.slice();\n"
-                "menu.value = '1'; suivreFlotte(); r.lagoon = vue();\n"
-                "menu.value = '2'; suivreFlotte(); r.trawler = vue();\n"
-                "form.taille.value = '34'; bateauChoisi(); r.trawler34 = [form.type.value, +form.tirant.value, siMoteur.hidden];\n"
-                "form.tirant.value = '1.6'; suivreFlotte(true); r.corrige = +form.tirant.value; suivreFlotte(); r.estime = +form.tirant.value;\n"
-                "menu.value = 'autre'; suivreFlotte(); r.autre = vue();\n"
+                "neuf(null); r.premier = vue(); r.gestes = gestes.slice(); r.lu = bateauLu(); r.resume = resume('bateau');\n"
+                "r.trawler = choisir('2'); r.resumeSansFiche = resume('bateau');\n"
+                "form.taille.value = '34'; bateauChoisi(); bateauSaisi({ name: 'taille' }); r.trawler34 = [choixFlotte, form.type.value, +form.tirant.value, siMoteur.hidden];\n"
+                "r.lagoon = choisir('1'); r.retourTrawler = choisir('2').slice(3, 5);\n"
+                "reglages = { voile: 7 }; r.autre = choisir('autre'); r.reglagesMenu = reglages; r.resumeAutre = resume('bateau');\n"
+                "choixFlotte = null; bateauSaisi({ name: 'depart' }); r.autreChamp = choixFlotte; bateauSaisi({ name: 'coque' }); r.listeSousLesYeux = choixFlotte;\n"
+                "flotte = []; menuFlotte = null; r.decrit = [null, 7, 'autre'].map(function (c) { choixFlotte = c; bateauSaisi({ name: 'tirant' }); return choixFlotte; });\n"
                 "neuf(7); r.garde = vue();\n"
-                "neuf('autre'); r.gardeAutre = vue();\n"
-                "neuf(null, true); r.parti = vue(); neuf(null, false, true); r.retour = vue(); neuf(7, false, true); r.retourGarde = vue().slice(0, 3);\n"
+                "neuf('autre'); r.gardeAutre = vue(); neuf('decrit'); r.gardeDecrit = vue();\n"
+                "neuf(null, true); r.parti = vue(); r.partiDemande = demande.bateau; neuf(null, false, true); r.retour = vue(); neuf(7, false, true); r.retourGarde = vue().slice(0, 3);\n"
                 "neuf(99); r.disparu = vue().slice(0, 2);\n"
-                "form.type.value = 'cata'; form.taille.value = '44'; form.tirant.value = '1.25'; choixFlotte = 7; programme = {}; resultat.hidden = false; flotte = []; flotteArrive({ bateaux: BATEAUX, menu: menu }); r.memeFiche = soumis;\n"
-                "form.tirant.value = '1.1'; flotteArrive({ bateaux: BATEAUX, menu: menu }); r.ficheCorrigee = [soumis, +form.tirant.value];\n"
+                "neuf(9, false, false, ['moteur_lent', '34', '1']); r.memeEstime = vue().slice(3, 5); neuf(9, false, false, ['moteur_lent', '34', '1.6']); r.memeCorrige = vue().slice(3, 5);\n"
+                "neuf(9, false, false, ['cata', '34', '1.1']); r.ficheChangee = vue().slice(2, 5);\n"
+                "neuf(7, true, false, ['cata', '44', '1.25']); r.enAttente = [soumis, demande.bateau];\n"
+                "neuf(7, false, false, ['cata', '44', '1.25'], true); r.longueurExacte = soumis;\n"
+                "neuf(11, false, false, ['cata', '44', '1.3'], true); r.memeFiche = soumis;\n"
+                "neuf(11, false, false, ['cata', '44', '1.1'], true); r.ficheCorrigee = [soumis, +form.tirant.value];\n"
+                "reglages = { voile: 7 }; neuf(11); r.reglagesGardes = reglages; neuf(null); r.reglagesTombes = reglages;\n"
                 "r.metres = [metres(12.8), metres(1.25), metres(2), metres(2.1)]; LANGUE = 'en'; r.metres.push(metres(1.25));\n"
                 "console.log(JSON.stringify(r));")
         r = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
         # menu, choix gardé, type, taille, tirant d'eau ; cachés : cartes de coque, allure, longueur, tirant d'eau, leur grille ; la fiche sous le menu
         self.assertEqual(r["premier"], ["0", 3, "mono", "40", 2.1, True, True, True, True, True, "12,4 m · tirant d’eau 2,1 m"])   # rien de dit : le premier bateau
         self.assertEqual(r["gestes"], ["change"])                    # le dossier envoyé suit, sans passer pour un geste du formulaire
-        self.assertEqual(r["lagoon"], ["1", 3, "cata", "44", 1.25, True, True, True, True, True, "12,8 m · tirant d’eau 1,25 m"])
-        self.assertEqual(r["trawler"], ["2", 3, "moteur_lent", "44", 1.2, True, True, False, False, False, None])   # fiche sans longueur ni tirant d'eau : demandés, estimés
-        self.assertEqual(r["trawler34"], ["moteur_lent", 1, True])   # la longueur change : le type de la fiche reste, l'allure ne se demande pas
-        self.assertEqual([r["corrige"], r["estime"]], [1.6, 1])      # même bateau qu'à la dernière visite : le tirant d'eau corrigé reste ; un autre : l'estimation
-        self.assertEqual(r["autre"], ["autre", 3, "moteur_lent", "34", 1, False, False, False, False, False, None])   # les questions reviennent
+        self.assertEqual(r["lu"], {"type": "mono", "longueur": 12.4, "tirant": 2.1})   # le calcul lit la longueur exacte de la fiche : des ports la limitent
+        self.assertEqual(r["resume"], "<flotte> · tirant d’eau 2,1 m")                 # l'étape repliée nomme le bateau
+        # fiche sans longueur ni tirant d'eau : demandés, la longueur depuis la tranche par défaut (pas les 40 pieds du bateau d'avant), le tirant d'eau estimé
+        self.assertEqual(r["trawler"], ["2", 9, "moteur_lent", "44", 1.2, True, True, False, False, False, None])
+        self.assertEqual(r["resumeSansFiche"], "<flotte> · <taille> · tirant d’eau 1,2 m")   # la longueur comptée se lit dans l'étape repliée
+        self.assertEqual(r["trawler34"], [9, "moteur_lent", 1, True])   # la longueur donnée : le bateau et le type de la fiche restent, l'allure ne se demande pas
+        self.assertEqual(r["lagoon"], ["1", 7, "cata", "44", 1.25, True, True, True, True, True, "12,8 m · tirant d’eau 1,25 m"])
+        self.assertEqual(r["retourTrawler"], ["44", 1.2])
+        self.assertEqual(r["autre"], ["autre", "autre", "moteur_lent", "44", 1.2, False, False, False, False, False, None])   # les questions reviennent
+        self.assertEqual([r["reglagesMenu"], r["resumeAutre"]], [{}, "<coque> · <taille> · tirant d’eau 1,2 m"])   # les vitesses réglées valaient pour l'autre bateau
+        # une question du bateau remplie à la main : « Autre bateau » si la liste est sous les yeux ; sans liste (hors session,
+        # flotte pas encore validée), un bateau décrit pour cette demande, et « Autre bateau » déjà dit le reste
+        self.assertEqual([r["autreChamp"], r["listeSousLesYeux"], r["decrit"]], [None, "autre", ["decrit", "decrit", "autre"]])
         self.assertEqual(r["garde"], ["1", 7, "cata", "44", 1.25, True, True, True, True, True, "12,8 m · tirant d’eau 1,25 m"])
-        self.assertEqual(r["gardeAutre"], ["autre", "autre", "cata", "44", 1.3, False, True, False, False, False, None])   # décrit à la main : rien ne bouge
+        self.assertEqual(r["gardeAutre"], ["autre", "autre", "cata", "44", 1.3, False, True, False, False, False, None])   # « Autre bateau » dit : rien ne bouge
+        self.assertEqual(r["gardeDecrit"], ["autre", "decrit", "cata", "44", 1.3, False, True, False, False, False, None])   # décrit à la main : pareil
         self.assertEqual(r["parti"], ["autre", None, "cata", "44", 1.3, False, True, False, False, False, None])   # calcul déjà parti : le bateau décrit reste, rien n'est retenu
+        self.assertEqual(r["partiDemande"], "avant")                 # et sa demande n'est pas touchée
         self.assertEqual(r["retour"], r["parti"])                    # demande qui attendait le retour de la connexion : pareil, que la flotte arrive avant ou après le calcul
         self.assertEqual(r["retourGarde"], ["1", 7, "cata"])         # le bateau gardé, lui, revient
         self.assertEqual(r["disparu"], ["0", 3])                     # bateau retiré de la flotte : le premier
-        self.assertEqual(r["memeFiche"], 0)                          # la fiche n'a pas changé : le programme affiché reste
-        self.assertEqual(r["ficheCorrigee"], [1, 1.25])              # tirant d'eau corrigé dans « Ma flotte » : le programme affiché se recalcule
+        self.assertEqual([r["memeEstime"], r["memeCorrige"]], [["34", 1], ["34", 1.6]])   # le même bateau qu'à la dernière visite : la longueur donnée reste, le tirant d'eau corrigé aussi
+        self.assertEqual(r["ficheChangee"], ["moteur_lent", "34", 1])   # son type a changé dans « Ma flotte » : le tirant d'eau qui n'était qu'estimé suit
+        # calcul parti avant la flotte, sur les 13 m de la tranche : en attente, il part avec les 12,8 m de la fiche ; affiché, il est refait
+        self.assertEqual(r["enAttente"], [0, {"type": "cata", "longueur": 12.8, "tirant": 1.25}])
+        self.assertEqual(r["longueurExacte"], 1)
+        self.assertEqual(r["memeFiche"], 0)                          # la fiche dit ce que le calcul a lu : le programme affiché reste
+        self.assertEqual(r["ficheCorrigee"], [1, 1.3])               # tirant d'eau corrigé dans « Ma flotte » : le programme affiché se recalcule
+        self.assertEqual([r["reglagesGardes"], r["reglagesTombes"]], [{"voile": 7}, {}])   # les vitesses réglées à la main valent pour un type de bateau
         self.assertEqual(r["metres"], ["12,8", "1,25", "2", "2,1", "1.25"])
 
     @unittest.skipUnless(shutil.which("node"), "node absent")

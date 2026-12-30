@@ -715,8 +715,7 @@
     // Le bateau, le skipper et le style (D147). Embarquement à 17 h comme en location : le formulaire ne demande pas si le bateau
     // est loué (fondateur, 27/11 et 29/12/2026). Une nuit en mer acceptée d'un geste vaut pour cette croisière (`nuitEnMer`).
     d.loue = true;
-    var bf = bateauFlotte();   // sa longueur exacte : des ports la limitent
-    d.bateau = { type: form.type.value || 'cata', longueur: (bf && +bf.longueur_m) || PIEDS[form.taille.value] || 13, tirant: Math.min(5, Math.max(0.3, +form.tirant.value || tirantEstime())) };
+    d.bateau = bateauLu();
     d.barre = form.barre.value === 'pro' ? 'pro' : nuitEnMer ? 'large' : 'cotier';
     d.style = form.style.value; d.exclureDifficiles = form.exclureDifficiles.checked;
     d.echouage = form.echouage.checked;   // D118 : mouillages qui assèchent
@@ -813,19 +812,28 @@
   }
   /* ---- bateau de la flotte (itineraire-envoi.js, D055), pour un membre d'une entreprise : il se choisit ici, dans l'étape
      « Quel bateau ? », et sa fiche répond aux questions à sa place ; « Autre bateau » les rend (fondateur, 30/12/2026).
-     `choixFlotte` : le numéro du bateau choisi, 'autre' pour un bateau décrit à la main, null tant que rien n'est dit. ---- */
+     `choixFlotte` : le numéro du bateau choisi ; 'autre' pour « Autre bateau » ; 'decrit' pour un bateau décrit à la main sans
+     la liste sous les yeux (hors session, flotte pas encore validée), gardé le temps de cette demande, pas sur l'appareil ;
+     null tant que rien n'est dit. ---- */
   var flotte = [], menuFlotte = null, choixFlotte = null;
   function bateauFlotte() { return (menuFlotte && flotte[+menuFlotte.value]) || null; }
+  /* Le bateau que lit le calcul. Celui de la flotte donne la longueur exacte de sa fiche : des ports la limitent. */
+  function bateauLu() {
+    var b = bateauFlotte();
+    return { type: form.type.value || 'cata', longueur: (b && +b.longueur_m) || PIEDS[form.taille.value] || 13, tirant: Math.min(5, Math.max(0.3, +form.tirant.value || tirantEstime())) };
+  }
   /* Le bateau du menu passe dans les champs que lit le calcul. Les questions dont sa fiche a la réponse se cachent et la
      fiche se lit sous le menu ; une longueur ou un tirant d'eau qu'elle n'a pas se demandent comme pour tout bateau.
-     `garde` : c'est le bateau de la dernière fois, un tirant d'eau corrigé à la main reste. */
-  function suivreFlotte(garde) {
+     `meme` : c'est le bateau de la dernière fois, la longueur donnée à la main reste ; `corrige` : son tirant d'eau aussi. Pour
+     un autre bateau, la longueur que la fiche n'a pas repart de la tranche par défaut, pas de celle du bateau d'avant. */
+  function suivreFlotte(meme, corrige) {
     var b = bateauFlotte(), longueur = form.taille.closest('.n-champ'), tirant = form.tirant.closest('.n-champ'), faits = [];
     if (b) {
       form.type.value = b.type;
       if (b.longueur_m) { form.taille.value = tailleDe(b.longueur_m); faits.push(metres(b.longueur_m) + ' m'); }
+      else if (!meme) form.taille.value = tailleDe(13);
       if (b.tirant_m) { form.tirant.value = b.tirant_m; faits.push(T('tirant d’eau {m} m', { m: metres(b.tirant_m) })); }
-      else if (!garde) form.tirant.value = tirantEstime();
+      else if (!corrige) form.tirant.value = tirantEstime();
     }
     bateauMontre();
     form.querySelector('[name="coque"]').closest('.i-choix').hidden = !!b;
@@ -836,19 +844,33 @@
     dessinerEtapes();
   }
   /* La flotte arrive, peu après la page : le bateau gardé s'il y est encore, sinon le premier. « Autre bateau » déjà dit, un
-     calcul déjà parti ou une demande qui attendait le retour de la connexion laissent le bateau décrit. Une fiche corrigée
-     depuis la dernière visite change les champs : le programme affiché se recalcule, comme pour les bases. */
+     bateau décrit à la main, un calcul déjà parti ou une demande qui attendait le retour de la connexion laissent le bateau
+     décrit. Le bateau que lit le calcul a changé (fiche corrigée depuis la dernière visite, ou calcul parti avant la flotte,
+     donc sur la longueur de la tranche et non celle de la fiche) : le programme affiché se recalcule, comme pour les bases,
+     et un calcul qui attend son tour part avec ce bateau. Les vitesses réglées à la main valent pour un type de bateau. */
   function flotteArrive(detail) {
-    var avant = form.type.value + form.taille.value + form.tirant.value;
+    var avant = JSON.stringify(bateauLu()), type = form.type.value;
     flotte = detail.bateaux; menuFlotte = detail.menu;
-    var b = choixFlotte === 'autre' ? null : flotte.filter(function (x) { return x.id === choixFlotte; })[0] || (demande || auRetour ? null : flotte[0]) || null;
-    var garde = !!b && b.id === choixFlotte;
+    var b = choixFlotte === 'autre' || choixFlotte === 'decrit' ? null
+      : flotte.filter(function (x) { return x.id === choixFlotte; })[0] || (demande || auRetour ? null : flotte[0]) || null;
+    var meme = !!b && b.id === choixFlotte, corrige = meme && +form.tirant.value !== tirantEstime();   // estimé la dernière fois : il suit la fiche
     menuFlotte.value = b ? String(flotte.indexOf(b)) : 'autre';
     menuFlotte.dispatchEvent(new Event('change'));   // sans remonter au formulaire : itineraire-envoi.js retient le bateau du dossier
     if (b) choixFlotte = b.id;
-    suivreFlotte(garde);
+    suivreFlotte(meme, corrige);
+    if (form.type.value !== type) reglages = {};
     if (moteur) portee();
-    if (programme && !resultat.hidden && form.type.value + form.taille.value + form.tirant.value !== avant) soumettre();
+    var lu = bateauLu();
+    if (!demande || JSON.stringify(lu) === avant) return;
+    if (programme && !resultat.hidden) soumettre();
+    else demande = Object.assign({}, demande, { bateau: lu, reglages: reglages });
+  }
+  /* Un geste dans l'étape du bateau. Le menu : ce bateau, ou « Autre bateau ». Une question remplie à la main sans bateau de
+     la flotte : « Autre bateau » si la liste était sous les yeux, sinon un bateau décrit, que la flotte ne remplacera pas au
+     retour de la connexion. */
+  function bateauSaisi(cible) {
+    if (cible === menuFlotte) { choixFlotte = bateauFlotte() ? bateauFlotte().id : 'autre'; reglages = {}; suivreFlotte(); }
+    else if (/^(coque|allure|taille|tirant)$/.test(cible.name) && !bateauFlotte() && choixFlotte !== 'autre') choixFlotte = flotte.length ? 'autre' : 'decrit';
   }
   function lireProfil() {
     var p = null;
@@ -856,7 +878,7 @@
     return p && p.v === 2 ? p : null;   // un profil d'avant le parcours en étapes : les questions reviennent
   }
   function garderProfil() {
-    var p = { v: 2, echouage: form.echouage.checked, flotte: choixFlotte };
+    var p = { v: 2, echouage: form.echouage.checked, flotte: choixFlotte === 'decrit' ? null : choixFlotte };
     PROFIL.forEach(function (c) { p[c] = form[c].value; });
     try { localStorage.setItem(CLE_PROFIL, JSON.stringify(p)); } catch (e) { /* stockage refusé : les questions reviendront */ }
   }
@@ -883,7 +905,10 @@
         + ' · ' + pluriel(Math.round((Date.parse(form.fin.value) - Date.parse(form.debut.value)) / 86400000), T('nuit'), T('nuits'));
     }
     if (nom === 'ou') return !visites.length ? T('Portolea compose le tour') : D ? enumere(visites.map(function (v) { return noms[v] || v; })) : pluriel(visites.length, T('destination'), T('destinations'));
-    if (nom === 'bateau') return [bateauFlotte() ? libelleChoisi('flotte') : libelleChoisi('coque') + ' · ' + libelleChoisi('taille'), T('tirant d’eau {m} m', { m: metres(+form.tirant.value || 0) })].join(' · ');
+    if (nom === 'bateau') {   // le bateau de la flotte par son nom ; la longueur que sa fiche n'a pas se lit ici aussi
+      var b = bateauFlotte();
+      return [b ? libelleChoisi('flotte') : libelleChoisi('coque'), b && b.longueur_m ? '' : libelleChoisi('taille'), T('tirant d’eau {m} m', { m: metres(+form.tirant.value || 0) })].filter(Boolean).join(' · ');
+    }
     return libelleChoisi(nom);
   }
   /* L'état de chaque étape : ouverte, faite (repliée sur sa réponse, avec son crayon) ou à venir. Le message d'erreur et le
@@ -3198,8 +3223,7 @@
   });
   form.addEventListener('change', function (e) {
     saisis[e.target.name] = 1;
-    if (e.target === menuFlotte) { choixFlotte = bateauFlotte() ? bateauFlotte().id : 'autre'; reglages = {}; suivreFlotte(); }
-    else if (/^(coque|allure|taille|tirant)$/.test(e.target.name) && !bateauFlotte()) choixFlotte = 'autre';   // décrit à la main, même sans session : la flotte ne le remplacera pas au retour
+    bateauSaisi(e.target);
     if (e.target.name === 'coque' || e.target.name === 'allure') reglages = {};   // les vitesses réglées valent pour un type de bateau
     if (e.target.name === 'coque' || e.target.name === 'allure' || e.target.name === 'taille') bateauChoisi();
     if (e.target.name === 'barre') nuitEnMer = false;
