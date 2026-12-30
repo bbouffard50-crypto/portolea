@@ -45,3 +45,6 @@ data/raw/avis/
 # pages traduites gardées d’une construction à l’autre (site/i18n.py, D105)
 /.cache/
 data/review/photos-preselection.json
+
+# D148 lot 4 : pages relues et réponses des modèles (les textes des sources ne se gardent pas dans le dépôt)
+data/raw/veracite/

@@ -43,6 +43,7 @@ import classement  # noqa: E402
 import evaluation  # noqa: E402
 import referentiel  # noqa: E402
 import textes_uniques  # noqa: E402
+import veracite  # noqa: E402  (D148 : publication selon le grade)
 import carte_hero  # noqa: E402
 import geometrie  # noqa: E402
 import reperes  # noqa: E402
@@ -624,7 +625,8 @@ def bloc_score(attributs, rang=None, genre="mouillage"):
     tete = (f'<div class="l-score__tete{" l-score__tete--interdit" if s["interdit"] else ""}">'
             + (f'<span class="l-score__note">{_dec(s["note"])}<small>/10</small></span>' if s["note"] is not None else "")
             + f'<span class="l-score__libelle">{e(s["libelle"])}</span>'
-            + (f'<span class="l-score__confiance">{confiance} · {connus} critères sur {applicables}' if note else
+            + (f'<span class="l-score__confiance">{confiance} · {connus} critères sur {applicables}'
+               + (f', dont {s["a_confirmer"]} à confirmer' if s.get("a_confirmer") else "") if note else
                f'<span class="l-score__confiance">Trop peu d’informations pour noter ce {"mouillage" if genre == "mouillage" else "port"} ({connus} critère'
                f'{"s" if connus > 1 else ""} sur {applicables})')
             + (f' · {s["nb_avis"]} avis de marins' if s.get("nb_avis") else "")
@@ -1708,19 +1710,27 @@ def attributs_du_lieu(lieu, fiche):
     """Les attributs d'un mouillage (None pour un port) : guide de la fiche ou passage des guides, critères rédigés."""
     if lieu["type"] != "mouillage":
         return None
-    attributs = attributs_mouillage.attributs(lieu["ext_key"], fiche.get("guide_source") or fiche.get("guide") or fiche_auto.passages().get(lieu["ext_key"]),
-                                              redige=fiche.get("criteres"))
+    passage = fiche.get("guide_source") or fiche.get("guide") or fiche_auto.passages().get(lieu["ext_key"])
+    attributs = attributs_mouillage.attributs(lieu["ext_key"], passage, redige=fiche.get("criteres"))
     # un repère « ponton d'annexe » (D026) donne le débarquement (D029)
     attributs["_ponton"] = any(r.get("genre") == "ponton" for r in lieu.get("reperes") or [])
-    return attributs
+    guide = attributs_mouillage.automatique(passage) if isinstance(passage, dict) else {}
+    attributs["_guide"] = {k for k, v in guide.items() if str(attributs.get(k)) == str(v)}  # D148 : les valeurs que le guide donne aussi
+    return veracite.publier(attributs, lieu["ext_key"], texte_passage(passage))  # D148 : selon le grade de chaque fait
+
+
+def texte_passage(passage):
+    """Le texte d'un passage des guides, pour les contrôles de cohérence texte / attribut (D148)."""
+    return " ".join(t for _, t in (passage or {}).get("colonnes", []) if t) if isinstance(passage, dict) else ""
 
 
 def attributs_du_port(lieu, fiche, nom):
     """Les attributs d'un port au référentiel port (D052 ; None pour un mouillage) : guides, OSM, tables, fondateur."""
     if lieu["type"] != "port_marina":
         return None
-    return attributs_port.attributs(lieu["ext_key"], fiche.get("guide_source") or fiche_auto.passages().get(lieu["ext_key"]), lieu, nom,
-                                    nom=donnees.nom_court(lieu["nom"]))
+    passage = fiche.get("guide_source") or fiche_auto.passages().get(lieu["ext_key"])
+    return veracite.publier(attributs_port.attributs(lieu["ext_key"], passage, lieu, nom, nom=donnees.nom_court(lieu["nom"])),
+                            lieu["ext_key"], texte_passage(passage))  # D148 : selon le grade de chaque fait
 
 
 def score_du_lieu(d, nom, fiche=None):

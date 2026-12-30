@@ -722,7 +722,7 @@ class Itineraire(unittest.TestCase):
         self.assertEqual((photo[1], len(photo), photo[4][:2]), (960, 6, "CC"))
         self.assertTrue(photo[5].startswith("commons.wikimedia.org/wiki/File:"))
         self.assertTrue(0 < len(fiche["tx"]) <= 241 and 0 < len(fiche["te"]) <= 321)
-        self.assertEqual(fiche["cv"]["paysage"], "tres_beau")
+        self.assertTrue(fiche["cv"])  # ses critères rédigés (le paysage « très beau » venait de Waterway Guide : retiré, D148)
         self.assertIn("tres_beau", self.F["lib"]["cv"]["paysage"][1])
         self.assertEqual(self.F["lib"]["ac"]["randonnee"][1], "footprints")  # libellé, icône
         salt = next(e for e in self.D["lieux"] if "Salt Whistle" in e["k"])
