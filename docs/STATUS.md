@@ -1,6 +1,9 @@
 # État du projet
 - 30/12 Recette a4e14c6 (en-tête d'ordinateur sur une ligne, sur prod 00e189ca) : VERT, 0 bloquant, 8 « à voir » sans lien avec le lot ; robot VERT (614 tests du site, 0 lien mort,
   48 vues, « En-tête à l'étroit » muet) ; parcours membre joués et nettoyés ; contrôle en ligne contre portolea.com après la promotion VERT (Lighthouse 95 à 99) ; contact et signalement non faits. `docs/recettes/2026-12-30-a4e14c6.md`.
+- 30/12 Robot de recette, contrôle de l'en-tête à l'écran : sur la vue ordinateur (1 280 px), constat bloquant « En-tête à l'étroit » si un lien de
+  l'en-tête est coupé sur deux lignes, si la recherche fait moins de 200 px ou si l'en-tête dépasse 66 px (`recette/navigateur.mjs`, `recette/robot.py`, `test_entete_a_l_etroit`).
+  Bloquant depuis que la correction de l'en-tête est en production (oui du fondateur le 30/12). Production, 48 vues : 15 constats avant la correction, 0 après.
 - 30/12 Workflow « Photos de l'admin » rouge le 30/12 (exécution 52713511491) : deux photos enregistrées à 4 s d'écart, le premier passage a rangé les deux, le second ne trouvait plus
   `data/admin/photos-attente` et `git add` sortait en 128. `photos-admin.yml` : `git ls-files` avant `git add -A`, donc fin verte sans commit quand il n'y a rien à ranger ; une vraie erreur de git reste rouge.
   Étape rejouée dans un dépôt de test (8 cas, avec et sans dossier d'attente). Aucune photo perdue : les deux sont dans la galerie de Bahía de Ocoa et en production (même image envoyée deux fois, doublon à retirer).

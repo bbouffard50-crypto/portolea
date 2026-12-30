@@ -139,6 +139,25 @@ class TestComptesRendus(unittest.TestCase):
             ("bloquant", "Carte non dessinée (mobile)")])
         self.assertEqual({c["capture"] for c in constats}, {"captures/a.jpg"})
 
+    def test_entete_a_l_etroit(self):
+        """30/12 : à 1 280 px, deux liens de l'en-tête passaient sur deux lignes sans que la page déborde."""
+        vue = {"nom": "mouillage", "chemin": "/fr/a/", "vue": "ordinateur", "statut": 200, "erreurs": [], "requetes_echouees": [],
+               "violations": [], "debordement": 0, "images_cassees": [], "cartes": 0, "cartes_dessinees": False,
+               "entete_liens_coupes": ["Se connecter", "Créer un compte"], "entete_recherche": 172, "entete_hauteur": 65}
+
+        def constats(**mesures):
+            return [(c["gravite"], c["titre"], c["detail"]) for c in robot.constats_navigateur([dict(vue, **mesures)])]
+
+        self.assertEqual(constats(), [("bloquant", "En-tête à l'étroit (ordinateur)",
+                                       "« Se connecter », « Créer un compte » sur plus d'une ligne ; recherche de 172 px (200 au moins)")])
+        self.assertEqual(constats(entete_liens_coupes=[], entete_recherche=440, entete_hauteur=89),
+                         [("bloquant", "En-tête à l'étroit (ordinateur)", "hauteur de 89 px (66 au plus)")])
+        # Rien à dire : recherche de 200 px, ou masquée (accueil, avant de défiler), sur une ligne de 64 px et son trait.
+        self.assertEqual(constats(entete_liens_coupes=[], entete_recherche=200, entete_hauteur=66), [])
+        self.assertEqual(constats(entete_liens_coupes=[], entete_recherche=None), [])
+        # En mobile la recherche passe sous le logo : deux rangs, c'est voulu.
+        self.assertEqual(constats(vue="mobile", entete_liens_coupes=[], entete_recherche=343, entete_hauteur=113), [])
+
 
 class Lighthouse(unittest.TestCase):
     def test_carte_mesuree_cinq_fois_et_mediane(self):
