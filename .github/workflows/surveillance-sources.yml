@@ -49,24 +49,27 @@ jobs:
       - name: Garder l'état sur la branche donnees
         run: |
           git worktree add -q --detach /tmp/donnees origin/donnees
-          mkdir -p /tmp/donnees/surveillance
-          cp data/raw/surveillance/etat.json /tmp/donnees/surveillance/etat.json
-          if [ -f data/raw/surveillance/ia.json ]; then cp data/raw/surveillance/ia.json /tmp/donnees/surveillance/ia.json; fi
           cd /tmp/donnees
-          git add surveillance/etat.json surveillance/ia.json 2>/dev/null || git add surveillance/etat.json
-          git diff --cached --quiet && exit 0
-          git commit -qm "Surveillance des sites de référence : passage du $(date -u +%Y-%m-%d)"
-          for i in 1 2 3; do git push -q origin HEAD:donnees && exit 0; sleep 10; git fetch -q --depth 1 origin donnees && git rebase -q origin/donnees; done
+          for i in 1 2 3; do   # sur la pointe de donnees, même si le déploiement dev a poussé entre-temps (pas de rebase : clone superficiel)
+            git fetch -q --depth 1 origin donnees && git reset -q --hard origin/donnees
+            mkdir -p surveillance && cp "$GITHUB_WORKSPACE/data/raw/surveillance/etat.json" surveillance/etat.json
+            if [ -f "$GITHUB_WORKSPACE/data/raw/surveillance/ia.json" ]; then cp "$GITHUB_WORKSPACE/data/raw/surveillance/ia.json" surveillance/ia.json; fi
+            git add surveillance && git diff --cached --quiet && exit 0
+            git commit -qm "Surveillance des sites de référence : passage du $(date -u +%Y-%m-%d)" && git push -q origin HEAD:donnees && exit 0
+            sleep 10
+          done
           exit 1
       - name: Fiabilité des fiches pour l'admin en ligne (D142)
         continue-on-error: true   # sans recalcul, l'admin montre l'état de la veille, avec sa date
         run: |
           git fetch -q --depth 1 origin donnees   # l'état de surveillance poussé à l'instant (lu par etl/fiabilite.py)
-          mkdir -p /tmp/donnees/fiabilite
-          python3 etl/fiabilite.py --json /tmp/donnees/fiabilite/fiabilite.json
+          python3 etl/fiabilite.py --json /tmp/fiabilite.json
           cd /tmp/donnees
-          git add fiabilite/fiabilite.json
-          git diff --cached --quiet && exit 0
-          git commit -qm "Fiabilité des fiches : état du $(date -u +%Y-%m-%d)"
-          for i in 1 2 3; do git push -q origin HEAD:donnees && exit 0; sleep 10; git fetch -q --depth 1 origin donnees && git rebase -q origin/donnees; done
+          for i in 1 2 3; do
+            git fetch -q --depth 1 origin donnees && git reset -q --hard origin/donnees
+            mkdir -p fiabilite && cp /tmp/fiabilite.json fiabilite/fiabilite.json
+            git add fiabilite && git diff --cached --quiet && exit 0
+            git commit -qm "Fiabilité des fiches : état du $(date -u +%Y-%m-%d)" && git push -q origin HEAD:donnees && exit 0
+            sleep 10
+          done
           exit 1
