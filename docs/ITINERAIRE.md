@@ -611,7 +611,7 @@ services, horaires) ; URL et détail dans les colonnes internes des tables.
   modifié dans `REGLES` ou dans une table `data/raw/passages/*.csv`, rejoué sur les demandes gardées des retours mal notés, daté
   ici et dans `docs/DECISIONS.md`. Le passage suivant se lit avec `--depuis` la date du recalage.
 
-## 12. Croisières de référence et formulaire en six étapes (D147, 29/12/2026, sur dev le 30/12, à valider)
+## 12. Croisières de référence et formulaire en six étapes (D147, 29/12/2026, validé par le fondateur le 30/12)
 - **Pourquoi** : au Marin, le fondateur n'a pas retrouvé les programmes des croisières à la cabine (Catlante 8 et 11 jours,
   Kazaden) : ils appareillent le soir de l'embarquement avec un skipper professionnel et dorment en mer vers Bequia, ce que le
   profil « location sans skipper » interdisait ; la case « nuit » ne jouait pas le premier soir ; la dernière nuit tombait en
