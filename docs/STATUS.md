@@ -1,4 +1,7 @@
 # État du projet
+- 30/12 Points cardinaux des traductions (sécurité de navigation ; commité sur `claude/musing-shaw-aac748`, PAS en production : attend le oui du fondateur) : « O » est l'ouest en français et l'est en allemand. `etl/corriger_secteurs.py` compare longitudes et secteurs abrégés de chaque ligne à ceux du source : `de.csv` 494 lignes
+  (365 longitudes « O » → « W », 125 listes restées en français, 4 erreurs tranchées à la main), `pl.csv` 409 (71 longitudes, 328 listes dont 45 en notation maison où « W » voulait dire wschód, 10 à la main), `en.csv` 3 (secteurs oubliés). `traduire.py` : consigne par langue, réécriture d'office, défaut « secteurs ».
+  `test_secteurs_traductions.py` (tables entières) ; relecture indépendante de 254 lignes, 0 défaut. Reste : la rose des vents des fiches garde « O » à l'ouest dans toutes les langues (SVG non traduit) ; l'est allemand s'écrit tantôt O, tantôt E.
 - 30/12 Recette a4e14c6 (en-tête d'ordinateur sur une ligne, sur prod 00e189ca) : VERT, 0 bloquant, 8 « à voir » sans lien avec le lot ; robot VERT (614 tests du site, 0 lien mort,
   48 vues, « En-tête à l'étroit » muet) ; parcours membre joués et nettoyés ; contrôle en ligne contre portolea.com après la promotion VERT (Lighthouse 95 à 99) ; contact et signalement non faits. `docs/recettes/2026-12-30-a4e14c6.md`.
 - 30/12 Robot de recette, contrôle de l'en-tête à l'écran : sur la vue ordinateur (1 280 px), constat bloquant « En-tête à l'étroit » si un lien de
