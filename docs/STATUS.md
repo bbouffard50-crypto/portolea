@@ -1,4 +1,7 @@
 # État du projet
+- 31/12 Doublons de ports nés de l'audit des 405 mouillages, réglés sur le « Oui, règle-les » du fondateur : Careenage (Barbade) archivé, doublon de The Careenage
+  (même bassin, 0,2 M), clé retirée d'`evenements.csv` ; Wickham’s Cay (Tortola) renommé Village Cay Marina (ses faits viennent du guide 02) et reposé sur OSM node 2286686410,
+  il était sur la base The Moorings (adresse de page inchangée). Antilles : 381 → 380 ports. Sur dev ; production à son oui.
 - 30/12 Points ouverts du rapport D131/D138 sourcés, EN PRODUCTION sur le oui du fondateur (« Oui, en prod » ; lot b7197ef9 sur le tag 07a316a0, promotion 52981767088 verte) : Marine Stadium Marina 20 à 40 pi (12,2 m, miami.gov ;
   attribut `longueur_max` 13 → 12.2), chantier Ciramar / Dominicana Caribbean Shipyards (navires de commerce) à Las Calderas, Grenville port d'entrée officiel
   (Grenada Ports Authority, Pure Grenada ; plus de « fermé le week-end » ; attribut `clearance` oui, carte Douane corrigée), Cruz Bay au nord des bouées vertes (NPS), Guánica fond mou de bonne tenue (Coast
