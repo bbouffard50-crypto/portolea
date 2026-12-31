@@ -1,4 +1,9 @@
 # État du projet
+- 30/12 Points ouverts du rapport D131/D138 sourcés sur le oui du fondateur (« Oui, sur dev »), sur dev : Marine Stadium Marina 20 à 40 pi (12,2 m, miami.gov ;
+  attribut `longueur_max` 13 → 12.2), chantier Ciramar / Dominicana Caribbean Shipyards (navires de commerce) à Las Calderas, Grenville port d'entrée officiel
+  (Grenada Ports Authority, Pure Grenada ; plus de « fermé le week-end » ; attribut `clearance` oui, carte Douane corrigée), Cruz Bay au nord des bouées vertes (NPS), Guánica fond mou de bonne tenue (Coast
+  Pilot 5, déc. 2026), Ocoa région aride (Wikipédia Azua), Anse des Cayes hôtel Le Manapany. 7 textes étoffés édités par code (contrôle `rediger_fiches.defauts`
+  vert), traduits. Non confirmés, laissés retirés : bouées du Rhone par couleur, Heritage Quay « premier projet SJDC », 40 autres faits (note `d138-sources-points-ouverts.md`).
 - 31/12 Invites courtes hors de l'en-tête (validé par le fondateur le 31/12 : « Oui, en production » ; pas encore en production) :
   accueil « Lieu, île, port », Recherche « Lieu ou coordonnées », itinéraire « Ex. Le Marin, Ajaccio » et « Ex. les Grenadines, la Corse »,
   retour DE/PL raccourci, menu ☰ polonais « Kontakt » ; entières dès 360 px dans les 5 langues (320 px : accueil EN/DE/ES/PL et retour coupés).
