@@ -4,7 +4,7 @@ seychelles,Seychelles,Baie Lazare,SC,,,Mahé,auto,mouillage,Baie Lazare Beach,na
 seychelles,Seychelles,Baie Sainte-Anne,SC,,,Praslin,a_verifier,mouillage,,,,-4.3419,55.7719,"plus proche objet OSM à 686 m : sans nom (natural=beach); déplacé de 1971 m (plage ou baie OSM de même nom) depuis -4.3245,55.7685"
 seychelles,Seychelles,Anse Lazio,SC,,,Praslin,auto,mouillage,Anse Lazio,natural=beach,w41677980,-4.2935,55.7013,"déplacé de 173 m (plage ou baie OSM de même nom) depuis -4.2925,55.7025"
 seychelles,Seychelles,La Passe,SC,,,La Digue,a_verifier,port_marina,Eden Island,,,-4.3564,55.8254,"plus proche objet OSM à 50084 m : Eden Island (leisure=marina); déplacé de 120 m (eau la plus proche) depuis -4.3565,55.8265"
-maldives,Maldives,Malé / Hulhumalé,MV,,Atoll de Malé Nord,,a_verifier,mouillage,,,,4.1985,73.5385,plus proche objet OSM à 723 m : sans nom (natural=beach)
+maldives,Maldives,Malé / Hulhumalé,MV,,Atoll de Malé Nord,,a_verifier,mouillage,,seamark:type=anchorage,w292483582,4.2088,73.5171,"centre de la zone de mouillage des petits navires d'OSM (avis aux navigateurs NM 5053(P)/2013), à l'ouest de Hulhumalé ; déplacé de 1,4 mille le 31/12/2026 depuis 4.1985,73.5385, une plage d'un lagon fermé par la chaussée Hulhulé - Hulhumalé"
 maldives,Maldives,Uligan,MV,,Atoll Haa Alifu,,a_verifier,mouillage,,,,7.0845,72.9315,plus proche objet OSM à 749 m : sans nom (natural=beach)
 maldives,Maldives,Gan,MV,,Atoll d'Addu,,a_verifier,mouillage,,,,-0.6833,73.1458,plus proche objet OSM à 432 m : sans nom (natural=beach)
 maurice,Maurice,Port Louis,MU,,,,auto,port_marina,La Marina,leisure=marina,n3075511129,-20.1617,57.4985,"déplacé de 22 m (eau la plus proche) depuis -20.1615,57.4985"
