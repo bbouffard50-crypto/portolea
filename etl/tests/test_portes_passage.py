@@ -3,6 +3,7 @@
 Graphe de navigation des itinéraires (D040) : lecture des tuiles, trame terre / mer, portes, arêtes, raccords, exposition,
 puis distances par la mer du graphe publié sur des trajets connus. Sans réseau ni archive de carte.
 """
+import importlib.util
 import sys
 import unittest
 from pathlib import Path
@@ -89,6 +90,16 @@ class TrameTerreMer(unittest.TestCase):
         t.mur((-61.5, 14.2), (-61.5, 14.8))
         t.blocs()
         self.assertFalse(t.libre((-61.8, 14.5), (-61.2, 14.5)))
+
+    @unittest.skipUnless(importlib.util.find_spec("shapely"), "shapely sert seulement à recalculer le graphe (.venv du Mac)")
+    def test_isthme_trop_etroit_pour_la_trame(self):
+        # Deux terres de 10 km reliées par un isthme de 100 m : la ligne qui le coupe est refusée, celle qui effleure un coin passe.
+        from shapely.geometry import box
+        terres = [box(-61.6, 14.4, -61.5, 14.5).union(box(-61.5, 14.4495, -61.4, 14.4505)).union(box(-61.4, 14.4, -61.3, 14.5))]
+        isthmes = pp.Isthmes(terres)
+        self.assertFalse(isthmes.libre((-61.45, 14.44), (-61.45, 14.46)))
+        self.assertTrue(isthmes.libre((-61.62, 14.499), (-61.599, 14.52)))
+        self.assertTrue(isthmes.libre((-61.45, 14.3), (-61.45, 14.39)))
 
     def test_acces_d_un_lieu_a_terre(self):
         t = trame_ile()

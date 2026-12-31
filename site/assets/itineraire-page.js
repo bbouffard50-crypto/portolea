@@ -134,7 +134,11 @@
   function ico(nom) { return '<svg class="lucide" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-' + nom + '"></use></svg>'; }
   function nombre(x, decimales) { return x.toFixed(decimales == null ? 1 : decimales).replace('.', LANGUE.slice(0, 2) === 'en' ? '.' : ',').replace(/[.,]0$/, ''); }
   function metres(x) { return String(Math.round(x * 100) / 100).replace('.', LANGUE.slice(0, 2) === 'en' ? '.' : ','); }   // 12,8 ; 1,25 ; 2 : la fiche d'un bateau, au centimètre
-  function milles(x, decimales) { var n = nombre(x, decimales); return +n.replace(',', '.') < 2 ? T('{n} mille', { n: n }) : T('{n} milles', { n: n }); }   // l'accord suit le nombre écrit : 1,96 s'écrit « 2 milles »
+  function pointVirgule() { return LANGUE.slice(0, 2) === 'fr' ? ' ; ' : '; '; }   // l'espace avant le point-virgule est française : « 8 nights; Les Saintes »
+  function milles(x, decimales) {   // l'accord suit le nombre écrit : 1,96 s'écrit « 2 milles » ; le singulier va jusqu'à 2 en français, à 1 seul ailleurs (« 0,5 millas »)
+    var n = nombre(x, decimales);
+    return (LANGUE.slice(0, 2) === 'fr' ? +n.replace(',', '.') < 2 : n === '1') ? T('{n} mille', { n: n }) : T('{n} milles', { n: n });
+  }
   /* « noce|nocy » (polonais) : 2 à 4 (sauf 12 à 14), puis les autres nombres. */
   function pluriel(n, mot, mots) { return n + ' ' + forme(n, mot, mots); }
   /* Le mot seul, quand le nombre s'écrit à part (« <strong>12</strong> postojów », recette du 30/12) : la même règle. */
@@ -187,10 +191,13 @@
     for (var n = m.length; n > 0; n--) if (m[n - 1].indexOf('ile:') === 0) return nomZone(m.slice(0, n).join('/')) || nomZone(l.p);
     return nomZone(l.p);
   }
-  /* Le nom d'un pays dans la langue de la page (D.np, Wikidata) ; en français, celui des zones. */
+  /* Le nom d'un pays dans la langue de la page (D.np, Wikidata) ; en français, celui des zones. Une île qui y porterait le nom de son
+     pays garde le sien : Wikidata a donné l'État pour l'île de Saint-Vincent (« Saint Vincent and the Grenadines », recette du 31/12). */
   function nomLocal(code) {
-    if (LANGUE.slice(0, 2) === 'fr') return '';
-    return (D.np && D.np[code] && D.np[code][LANGUE.slice(0, 2)]) || D.zones[code] || '';
+    var lg = LANGUE.slice(0, 2), n = D.np && D.np[code] && D.np[code][lg], etat = code.length > 2 && D.np && D.np[code.slice(0, 2)];
+    if (lg === 'fr') return '';
+    if (n && etat && n === etat[lg] && D.zones[code] !== D.zones[code.slice(0, 2)]) n = '';
+    return n || D.zones[code] || '';
   }
   function pays(code) { return nomLocal(code) || D.zones[code] || code; }
   function nomZone(code) { return nomLocal(code) || D.zones[code] || ''; }   // « Côte sud » : « South coast »
@@ -200,7 +207,7 @@
     var fr = noms[z] || z, nom = D && D.zones[z], p = nom && fr.indexOf(nom + ' (') === 0 ? fr.slice(nom.length + 2, -1) : '';
     if (!nom) return fr;
     if (p && p === D.zones[z.slice(0, 2)]) p = nomZone(z.slice(0, 2));
-    else if (p) p = { pays: T('pays'), 'île': T('île'), archipel: T('archipel'), zone: T('zone') }[p] || p;
+    else if (p) p = z.length === 2 ? T('pays') : { archipel: T('archipel'), ile: T('île') }[z.split('/').pop().split(':')[0]] || T('zone');   // le genre, choisi comme I.libelles
     return nomZone(z) + (p ? ' (' + p + ')' : '');
   }
   /* Seuil ou écluse (D118) : la fenêtre d'accès autour de la pleine mer, calculée par le moteur, ou la consigne sans heures. */
@@ -598,7 +605,7 @@
         return '<button type="button" class="i-portee__ile" data-souhait="' + esc(z.zone) + '"'
           + (juste ? ' title="' + esc(T('Selon les horaires des bureaux et la durée du jour, le programme peut ne pas y arriver.')) + '"' : '') + '>' + esc(noms[z.zone] ? nomVu(z.zone) : z.nom)
           + ' <small>' + (juste ? T('de justesse, {duree} au moins', { duree: pluriel(z.nuits, T('nuit'), T('nuits')) }) : T('dès {duree}', { duree: pluriel(z.nuits, T('nuit'), T('nuits')) })) + '</small></button>';
-      }).join('') : '') + (loin.length ? ' <span class="i-portee__loin">' + T('Plus loin : {liste}.', { liste: loin.map(function (z) { return T('{nom}, {duree} au moins', { nom: esc(noms[z.zone] ? nomVu(z.zone) : z.nom), duree: pluriel(z.nuits, T('nuit'), T('nuits')) }); }).join(' ; ') }) + '</span>' : '');
+      }).join('') : '') + (loin.length ? ' <span class="i-portee__loin">' + T('Plus loin : {liste}.', { liste: loin.map(function (z) { return T('{nom}, {duree} au moins', { nom: esc(noms[z.zone] ? nomVu(z.zone) : z.nom), duree: pluriel(z.nuits, T('nuit'), T('nuits')) }); }).join(pointVirgule()) }) + '</span>' : '');
     }, 350);
   }
   /* Embarquement à 17 h, comme en location (le formulaire ne demande plus si le bateau est loué : fondateur, 27/11/2026). Tant que l'équipage n'a pas choisi son heure.
@@ -1164,7 +1171,7 @@
     port.s.forEach(function (s) { if (!par[s[0]]) { par[s[0]] = []; ordre.push(s[0]); } par[s[0]].push(s); });
     return '<ul class="i-services">' + ordre.map(function (t) {
       if (t === 'livraison' || t === 'drive') return par[t].map(commande).join('');
-      return '<li>' + ico(SERVICES[t][1]) + '<span><strong>' + SERVICES[t][0] + '</strong> ' + par[t].map(service).filter(function (t2) { return t2.trim(); }).join(' ; ') + '</span></li>';
+      return '<li>' + ico(SERVICES[t][1]) + '<span><strong>' + SERVICES[t][0] + '</strong> ' + par[t].map(service).filter(function (t2) { return t2.trim(); }).join(pointVirgule()) + '</span></li>';
     }).join('') + '</ul>';
   }
   function blocVivres(f, x) {
@@ -1189,7 +1196,7 @@
       .concat(atouts.map(function (t) { return '<li>' + ico('star') + esc(t) + '</li>'; }));
     var voir = (fi.vo || []).filter(function (v) { return v.indexOf(':') > 0; }).map(function (v) { return v.replace(/ \(\d+\)/, ''); });
     if (puces.length) h += '<ul class="i-puces">' + puces.join('') + '</ul>';
-    if (voir.length) h += '<p class="i-voir">' + ico('binoculars') + '<span>' + T('À voir : {liste}.', { liste: voir.map(esc).join(' ; ') }) + ' <em class="i-doute">' + T('À confirmer sur place.') + '</em></span></p>';
+    if (voir.length) h += '<p class="i-voir">' + ico('binoculars') + '<span>' + T('À voir : {liste}.', { liste: voir.map(esc).join(pointVirgule()) }) + ' <em class="i-doute">' + T('À confirmer sur place.') + '</em></span></p>';
     h += '<div data-agenda="' + x + '"></div>';
     return '<section class="i-bloc i-bloc--faire"' + (puces.length || voir.length ? '' : ' data-vide hidden') + '><h4 class="i-bloc__titre">' + ico('compass') + T('À faire sur place') + '</h4>' + h + '</section>';
   }
@@ -1409,7 +1416,7 @@
       : T('{vivres} ; {eau}.', { vivres: n[0] >= 2 ? T('Le plein de vivres se fait ici') : n[0] === 1 ? T('De quoi compléter les vivres ici ; le gros des courses, avant d’embarquer') : T('Peu de commerces ici : les vivres, avant d’embarquer'), eau: eau }));
     var surCommande = commandes(v.port).map(function (s) { return esc(s[1].replace(/^Par /, 'par ')) + (s[3] ? ' (' + esc(s[3]) + ')' : ''); })
       .filter(function (s, n, tous) { return tous.indexOf(s) === n; });   // un même service, livré et en drive, n'est dit qu'une fois
-    if (surCommande.length) liste.push(T('Courses livrées, à bord ou au quai, ou retirées en drive, à commander d’avance : {liste}.', { liste: surCommande.join(' ; ') })
+    if (surCommande.length) liste.push(T('Courses livrées, à bord ou au quai, ou retirées en drive, à commander d’avance : {liste}.', { liste: surCommande.join(pointVirgule()) })
       + ' ' + T('Le détail suit, dans « Avant de partir ».'));
     if (sortie) liste.push(T('Clearance de sortie {pays} : {bureau}, avant d’appareiller.', { pays: deLe(lieu(sortie.lieu).p), bureau: esc(sortie.bureau) }));
     if (programme.pays.some(function (q) { return /Dollar EC/.test((F.zones[q.p] || {}).m || ''); })) liste.push(T('Des dollars EC en petites coupures : bouées, parcs et vendeurs en barque se paient en espèces.'));

@@ -129,6 +129,27 @@ class Amorcage(unittest.TestCase):
         self.assertEqual(res["antilles"]["decision"]["0"], 0)
         self.assertEqual(res["indicateurs"]["interdites"], 1)
 
+    def test_json_de_l_admin_en_ligne(self):
+        """Ce que la nuit écrit sur `donnees` et que admin/veracite.js lit tel quel (/api/veracite du Worker)."""
+        import json
+        lieux = [{"ext_key": "l1", "nom": "Port É", "type": "port_marina", "zone_key": "z", "statut_publication": "publie"}]
+        table = {("l1", "clearance"): [src("O", "oui", "https://customs.gov.x/", "2026-12"), src("C", "non", "https://forum.x/")]}
+        res = v.calculer(lieux, {"l1": {"clearance": "non"}}, table, [], J, {"l1": "LC"}, {"l1": "/ports/x/"}, {"LC": "Sainte-Lucie"}, {"LC"})
+        with tempfile.TemporaryDirectory() as dos:
+            chemin = Path(dos) / "veracite.json"
+            v.ecrire_json(res, chemin)
+            texte = chemin.read_text(encoding="utf-8")
+        self.assertEqual(json.loads(texte), res)
+        self.assertNotIn(", ", texte[:200])  # compact : servi sans être relu
+        self.assertIn("Port É", texte)  # UTF-8, pas d'échappement \\u
+        self.assertEqual(set(res), {"date", "indicateurs", "antilles", "fiches"})
+        f = res["fiches"][0]
+        for cle in ("k", "nom", "type", "pays_nom", "publie", "antilles", "faits", "grades", "x", "zero_decision", "interdites"):
+            self.assertIn(cle, f)  # les champs que lit la vue
+        self.assertEqual((f["pays_nom"], f["url"], f["x"][0]["champ"]), ("Sainte-Lucie", "/ports/x/", "clearance"))
+        self.assertEqual({"type", "valeur", "url", "date"}, set(f["x"][0]["sources"][0]))
+        self.assertEqual(res["antilles"]["x"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()

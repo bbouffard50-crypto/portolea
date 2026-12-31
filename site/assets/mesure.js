@@ -181,6 +181,7 @@
   }
   function champ(e) {
     var el = e.target, form = el && (el.form || (el.closest && el.closest('form')));
+    if (el === form) return;   // un événement du formulaire lui-même (port choisi de l'itinéraire) : form.type y serait son champ caché « type »
     var x = form && etatDe(form);
     if (!x) return;
     if (!x.debut) { x.debut = true; suivre('formulaire_debut', { formulaire: x.nom }); }

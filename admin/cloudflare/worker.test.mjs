@@ -415,3 +415,17 @@ test("fiabilité : l'état de la nuit (branche donnees), sinon l'instantané du 
     assert.equal(await (await ROUTES["GET /api/fiabilite"]({ ...envF, GITHUB_JETON: undefined })).text(), '{"date":"2026-12-29","origine":"deploiement"}');
   } finally { globalThis.fetch = avant; }
 });
+
+test("véracité (D148) : l'état de la nuit (veracite/veracite.json sur donnees), sinon l'instantané du déploiement", async () => {
+  const avant = globalThis.fetch;
+  let lu = "";
+  const envV = { GITHUB_JETON: "j", ASSETS: { fetch: async (r) => { lu = r.url; return new Response('{"date":"2026-12-29"}'); } } };
+  const lire = async () => (await ROUTES["GET /api/veracite"](envV)).text();
+  try {
+    globalThis.fetch = async (u) => { assert.match(String(u), /\/contents\/veracite\/veracite\.json\?ref=donnees$/); return new Response('{"date":"2026-12-30","fiches":[]}'); };
+    assert.equal(await lire(), '{"date":"2026-12-30","fiches":[]}');
+    globalThis.fetch = async () => new Response("", { status: 404 });
+    assert.equal(await lire(), '{"date":"2026-12-29"}');
+    assert.equal(lu, "https://assets.local/donnees/veracite.json");
+  } finally { globalThis.fetch = avant; }
+});

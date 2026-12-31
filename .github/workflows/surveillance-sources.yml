@@ -4,7 +4,8 @@
 # propre à une fiche sont lus par Gemini (etl/propositions_sites.py, secret GEMINI_API_KEY) : les mises à jour de fiche proposées
 # vont, en attente, dans attributs-ia.csv / attributs-ports-ia.csv sur main ; le fondateur les valide dans le mail du lundi (D126).
 # Après le passage, la fiabilité des fiches (D142, etl/fiabilite.py) est recalculée et gardée sur `donnees`
-# (fiabilite/fiabilite.json) : l'admin en ligne la lit là, au lieu de l'instantané de son déploiement.
+# (fiabilite/fiabilite.json) : l'admin en ligne la lit là, au lieu de l'instantané de son déploiement. De même pour la véracité
+# des faits (D148, site/veracite.py : grades, X à arbitrer) : veracite/veracite.json, lu par la vue « Véracité ».
 name: Surveillance des sites de référence
 on:
   schedule:
@@ -70,6 +71,19 @@ jobs:
             mkdir -p fiabilite && cp /tmp/fiabilite.json fiabilite/fiabilite.json
             git add fiabilite && git diff --cached --quiet && exit 0
             git commit -qm "Fiabilité des fiches : état du $(date -u +%Y-%m-%d)" && git push -q origin HEAD:donnees && exit 0
+            sleep 10
+          done
+          exit 1
+      - name: Véracité des faits pour l'admin en ligne (D148)
+        continue-on-error: true   # sans recalcul, la vue « Véracité » montre l'état de la veille, avec sa date
+        run: |
+          python3 site/veracite.py mesurer --json /tmp/veracite.json
+          cd /tmp/donnees
+          for i in 1 2 3; do
+            git fetch -q --depth 1 origin donnees && git reset -q --hard origin/donnees
+            mkdir -p veracite && cp /tmp/veracite.json veracite/veracite.json
+            git add veracite && git diff --cached --quiet && exit 0
+            git commit -qm "Véracité des faits : état du $(date -u +%Y-%m-%d)" && git push -q origin HEAD:donnees && exit 0
             sleep 10
           done
           exit 1

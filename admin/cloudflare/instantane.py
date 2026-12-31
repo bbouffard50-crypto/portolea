@@ -218,6 +218,8 @@ if __name__ == "__main__":
     # bloc « Fiabilité » (D142) : sources, vérifications et faits en attente par fiche, au déploiement
     (ICI / "genere/fiabilite.json").write_text(json.dumps(serveur.fiabilite.mesurer(serveur.donnees.charger()), ensure_ascii=False,
                                                           separators=(",", ":")), encoding="utf-8")
+    # vue « Véracité » (D148) : grades des faits et X à arbitrer, au déploiement (la nuit les recalcule sur `donnees`)
+    serveur.veracite.ecrire_json(serveur.veracite.mesurer(serveur.donnees.charger()), ICI / "genere/veracite.json")
     parties = export()  # lot 4b
     (ICI / "genere/instantane.json").write_text(json.dumps({**instantane(), "export": parties}, ensure_ascii=False, separators=(",", ":")),
                                                 encoding="utf-8")

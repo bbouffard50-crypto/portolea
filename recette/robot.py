@@ -583,7 +583,9 @@ def lighthouse(url, cible, sortie, jeton, perf_indicative=False):
             rapport = dossier / f"{nom}-{essai + 1}.json"
             commande = ["npx", "--yes", LIGHTHOUSE, url + chemins[nom], "--quiet", "--output=json", f"--output-path={rapport}",
                         "--only-categories=performance,accessibility,best-practices,seo",
-                        "--chrome-flags=--headless=new --no-sandbox", f"--extra-headers={dossier / 'entetes.json'}"]
+                        # --disable-quic : mesure en HTTP/2. Le simulateur de Lighthouse ne connaît pas HTTP/3 (il le compte comme HTTP/1.1,
+                        # une connexion par fichier) : selon le protocole que Chrome choisit, la même page vaut 96 ou 90 (30/12, dix mesures).
+                        "--chrome-flags=--headless=new --no-sandbox --disable-quic", f"--extra-headers={dossier / 'entetes.json'}"]
             if cible == "dev":
                 commande.append("--skip-audits=is-crawlable,robots-txt")  # dev : noindex voulu ; robots.txt lu sans le jeton Access
             if chrome():

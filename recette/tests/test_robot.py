@@ -193,6 +193,25 @@ class Lighthouse(unittest.TestCase):
         self.assertEqual(lancees.count("accueil"), 3)
         self.assertEqual(constats, [])
 
+    def test_mesure_en_http2(self):
+        """Lighthouse simule HTTP/3 comme HTTP/1.1 : la même page perd 6 points quand Chrome le choisit. Toutes les mesures se font sans."""
+        drapeaux = []
+
+        def faux_lighthouse(commande, **_):
+            drapeaux.append(next(x for x in commande if x.startswith("--chrome-flags=")).split("=", 1)[1].split())
+            sortie = Path(next(x for x in commande if x.startswith("--output-path=")).split("=", 1)[1])
+            sortie.write_text('{"categories": {"performance": {"score": 0.99, "title": "Performance"}}}')
+            return type("R", (), {"returncode": 0, "stderr": ""})()
+
+        vrai, robot.subprocess.run = robot.subprocess.run, faux_lighthouse
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                robot.lighthouse("https://exemple.test", "prod", Path(d), {})
+        finally:
+            robot.subprocess.run = vrai
+        self.assertEqual(len(drapeaux), sum(robot.MESURES_LIGHTHOUSE_PAGE.get(n, robot.MESURES_LIGHTHOUSE) for n in robot.PAGES_LIGHTHOUSE))
+        self.assertTrue(all("--disable-quic" in d for d in drapeaux), drapeaux[:2])
+
 
 if __name__ == "__main__":
     unittest.main()

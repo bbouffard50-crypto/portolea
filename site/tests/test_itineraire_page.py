@@ -872,8 +872,10 @@ class Finitions(unittest.TestCase):
         r = self.node("\n".join(["let LANGUE = 'fr';", "function T(s, v) { return s.replace(/\\{(\\w+)\\}/g, (m, k) => v[k]); }",
                                  fonction(SCRIPT, "nombre"), fonction(SCRIPT, "milles"),
                                  "const fr = [milles(1.96, 0), milles(1.4, 0), milles(1.5), milles(1.96), milles(0.4), milles(12.4, 0)];",
-                                 "LANGUE = 'en';", "console.log(JSON.stringify([fr, [milles(1.5), milles(1.96, 0)]]));"]))
-        self.assertEqual(r, [["2 milles", "1 mille", "1,5 mille", "2 milles", "0,4 mille", "12 milles"], ["1.5 mille", "2 milles"]])
+                                 "LANGUE = 'es';", "console.log(JSON.stringify([fr, [milles(0.5), milles(1, 0), milles(1.5), milles(1.04), milles(1.96, 0)]]));"]))
+        # le singulier va jusqu'à 2 en français, à 1 seul ailleurs : « 0,5 millas » (recette du 31/12 ; EN, DE, PL écrivent NM, sm, Mm)
+        self.assertEqual(r, [["2 milles", "1 mille", "1,5 mille", "2 milles", "0,4 mille", "12 milles"],
+                             ["0,5 milles", "1 mille", "1,5 milles", "1 mille", "2 milles"]])
 
     @unittest.skipUnless(shutil.which("node"), "node absent")
     def test_totaux_au_pluriel_polonais(self):
@@ -929,17 +931,20 @@ class Finitions(unittest.TestCase):
             "let LANGUE = 'en';",
             "const T = (s) => LANGUE === 'fr' ? s : ({pays: 'country', 'île': 'island', archipel: 'archipelago', zone: 'area'})[s] || s;",
             "const D = {zones: {VC: 'Saint-Vincent-et-les-Grenadines', 'VC/archipel:Grenadines': 'Grenadines', GD: 'Grenade', 'GD/ile:Grenade': 'Grenade',",
-            "  BS: 'Bahamas', 'BS/archipel:Eleuthera': 'Eleuthera', 'BS/ile:Eleuthera': 'Eleuthera', 'GR/zone:Crete': 'Crète'},",
-            "  np: {VC: {en: 'Saint Vincent and the Grenadines'}, GD: {en: 'Grenada'}, 'GD/ile:Grenade': {en: 'Grenada'}, 'GR/zone:Crete': {en: 'Crete'}}};",
+            "  BS: 'Bahamas', 'BS/archipel:Eleuthera': 'Eleuthera', 'BS/ile:Eleuthera': 'Eleuthera', 'GR/zone:Crete': 'Crète', 'VC/ile:Saint-Vincent': 'Saint-Vincent'},",
+            "  np: {VC: {en: 'Saint Vincent and the Grenadines'}, GD: {en: 'Grenada'}, 'GD/ile:Grenade': {en: 'Grenada'}, 'GR/zone:Crete': {en: 'Crete'},",
+            "    'VC/ile:Saint-Vincent': {en: 'Saint Vincent and the Grenadines'}}};",
             "const noms = {'VC/archipel:Grenadines': 'Grenadines (Saint-Vincent-et-les-Grenadines)', GD: 'Grenade (pays)', 'GD/ile:Grenade': 'Grenade (île)',",
-            "  'BS/archipel:Eleuthera': 'Eleuthera (archipel)', 'GR/zone:Crete': 'Crète (zone)', 'MQ:Le Marin': 'Le Marin, port de plaisance — Martinique'};"]
+            "  'BS/archipel:Eleuthera': 'Eleuthera (archipel)', 'GR/zone:Crete': 'Crète (zone)', 'MQ:Le Marin': 'Le Marin, port de plaisance — Martinique',",
+            "  'VC/ile:Saint-Vincent': 'Saint-Vincent'};"]
             + [fonction(SCRIPT, n) for n in ("nomLocal", "nomZone", "nomVu")] + [
-            "const z = ['VC/archipel:Grenadines', 'GD', 'GD/ile:Grenade', 'BS/archipel:Eleuthera', 'GR/zone:Crete', 'MQ:Le Marin', 'XX'];",
+            "const z = ['VC/archipel:Grenadines', 'GD', 'GD/ile:Grenade', 'BS/archipel:Eleuthera', 'GR/zone:Crete', 'MQ:Le Marin', 'XX', 'VC/ile:Saint-Vincent'];",
             "const en = z.map((c) => nomVu(c)); LANGUE = 'fr'; console.log(JSON.stringify([en, z.map((c) => nomVu(c))]));"]))
         self.assertEqual(r, [["Grenadines (Saint Vincent and the Grenadines)", "Grenada (country)", "Grenada (island)", "Eleuthera (archipelago)",
-                              "Crete (area)", "Le Marin, port de plaisance — Martinique", "XX"],
+                              "Crete (area)", "Le Marin, port de plaisance — Martinique", "XX", "Saint-Vincent"],
                              ["Grenadines (Saint-Vincent-et-les-Grenadines)", "Grenade (pays)", "Grenade (île)", "Eleuthera (archipel)",
-                              "Crète (zone)", "Le Marin, port de plaisance — Martinique", "XX"]])
+                              "Crète (zone)", "Le Marin, port de plaisance — Martinique", "XX", "Saint-Vincent"]])
+        # Saint-Vincent, l'île, portait le nom du pays sur les pages EN, DE, ES, PL (Wikidata, recette du 31/12) : elle garde le sien
         for appel in ("esc(nomVu(v))", "{ nom: nomVu(v) }", "enumere(retirees.map(function (v) { return nomVu(v); }))",
                       "enumere(visites.map(function (v) { return nomVu(v); }))", "n: nomZone(z), z: z.length === 2 ? '' : nomZone(z.slice(0, 2))",
                       "a: nomLocal(z) ? autres.concat(D.zones[z]) : autres"):
@@ -949,6 +954,43 @@ class Finitions(unittest.TestCase):
         for lg, (archipel, zone) in {"en": ("archipelago", "area"), "pl": ("archipelag", "obszar")}.items():
             table = i18n.lire(lg)
             self.assertEqual((table[i18n.empreinte("archipel")], table[i18n.empreinte("zone")]), (archipel, zone))
+
+    @unittest.skipUnless(shutil.which("node"), "node absent")
+    def test_lien_partage_dernier_jour_et_milles(self):
+        # Recette du 31/12 : la page du lien partagé écrivait encore « 2 mille » pour 1,96 et laissait le dernier jour sans lien de fiche.
+        js = (ICI.parent / "assets/partage.js").read_text(encoding="utf-8")
+        r = self.node("\n".join(["const P = {LANGUE: 'fr'};", "function T(s, v) { return s.replace(/\\{(\\w+)\\}/g, (m, k) => v[k]); }",
+                                 fonction(js, "nombre"), fonction(js, "milles"),
+                                 "const fr = [milles(1.96), milles(1.4), milles(12.4)]; P.LANGUE = 'es';",
+                                 "console.log(JSON.stringify([fr, [milles(0.5), milles(1), milles(1.96)]]));"]))
+        self.assertEqual(r, [["2 milles", "1,4 mille", "12 milles"], ["0,5 milles", "1 mille", "2 milles"]])
+        self.assertIn("[['route', T('Distance'), milles(f.nm)], ", js)
+        self.assertNotIn("f.nm < 2 ?", js)
+        self.assertIn("} else if (dernier && f.vers) {\n        var fin = ficheArrivee(f.vers);", js)
+        self.assertIn("T('La fiche complète {lieu}', { lieu: P.LANGUE === 'fr' ? deLieu(n) : n })", fonction(js, "ficheArrivee"))
+
+    @unittest.skipUnless(shutil.which("node"), "node absent")
+    def test_point_virgule_hors_francais(self):
+        # « at least 8 nights ; Les Saintes » (recette de l'en-tête, 31/12) : l'espace avant le point-virgule n'existe qu'en français.
+        r = self.node("\n".join(["let LANGUE = 'en';", fonction(SCRIPT, "pointVirgule"),
+                                 "const en = pointVirgule(); LANGUE = 'fr'; console.log(JSON.stringify([en, pointVirgule()]));"]))
+        self.assertEqual(r, ["; ", " ; "])
+        self.assertEqual((SCRIPT.count("join(' ; ')"), SCRIPT.count(".join(pointVirgule())")), (0, 4))
+
+    @unittest.skipUnless(shutil.which("node"), "node absent")
+    def test_mesure_ignore_le_formulaire_lui_meme(self):
+        # Le port choisi envoie « change » au formulaire : mesure.js y lisait form.type, le champ caché « type » (un élément), puis
+        # dernier.slice échouait en quittant la page et formulaire_abandon ne partait jamais (recette de l'en-tête, 31/12).
+        mesure = (ICI.parent / "assets/mesure.js").read_text(encoding="utf-8")
+        r = self.node("\n".join(["const envoyes = []; function suivre(n) { envoyes.push(n); }",
+                                 "var FORMULAIRES = [['.i-page', 'itineraire']], suivis = [];", fonction(mesure, "etatDe"), fonction(mesure, "champ"),
+                                 "const bloc = { querySelectorAll: () => [1] };",
+                                 "const form = { getAttribute: () => null, closest: (s) => s === '.i-page' ? bloc : s === 'form' ? form : null, attributes: [],",
+                                 "  name: '', id: '', type: { name: 'type' } };",
+                                 "const port = { form: form, name: 'depart', id: '', getAttribute: () => null, type: 'text' };",
+                                 "champ({ target: port }); champ({ target: form }); const x = suivis[0];",
+                                 "console.log(JSON.stringify([x.nom, x.dernier, typeof x.dernier.slice, envoyes]));"]))
+        self.assertEqual(r, ["itineraire", "depart", "function", ["formulaire_debut"]])
 
     def test_tuiles_des_coques_sur_petit_telephone(self):
         # « Monocoqu / e » de 320 à 375 px : sur un petit téléphone, la tuile garde son mot entier. Le plus long, « Monokadłub »,
