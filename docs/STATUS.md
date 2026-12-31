@@ -1,5 +1,5 @@
 # État du projet
-- 30/12 Points ouverts du rapport D131/D138 sourcés sur le oui du fondateur (« Oui, sur dev »), sur dev : Marine Stadium Marina 20 à 40 pi (12,2 m, miami.gov ;
+- 30/12 Points ouverts du rapport D131/D138 sourcés, EN PRODUCTION sur le oui du fondateur (« Oui, en prod » ; lot b7197ef9 sur le tag 07a316a0, promotion 52981767088 verte) : Marine Stadium Marina 20 à 40 pi (12,2 m, miami.gov ;
   attribut `longueur_max` 13 → 12.2), chantier Ciramar / Dominicana Caribbean Shipyards (navires de commerce) à Las Calderas, Grenville port d'entrée officiel
   (Grenada Ports Authority, Pure Grenada ; plus de « fermé le week-end » ; attribut `clearance` oui, carte Douane corrigée), Cruz Bay au nord des bouées vertes (NPS), Guánica fond mou de bonne tenue (Coast
   Pilot 5, déc. 2026), Ocoa région aride (Wikipédia Azua), Anse des Cayes hôtel Le Manapany. 7 textes étoffés édités par code (contrôle `rediger_fiches.defauts`
