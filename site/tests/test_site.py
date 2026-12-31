@@ -2614,3 +2614,44 @@ class Agenda(unittest.TestCase):
         self.assertRegex(PAGE, r'data-evenements="/assets/evenements\.json\?v=[0-9a-f]{8}"')
         self.assertIn("window.PORTOLEA_EVENEMENTS = [", LOCAL)
         self.assertNotIn("window.PORTOLEA_EVENEMENTS", FICHE)
+
+
+class PointsCardinauxTraduits(unittest.TestCase):
+    def test_ouest_hors_des_tables(self):
+        """Sécurité de navigation (CLAUDE.md §8) : « O » est l'ouest en français, l'est (Ost) en allemand. Sur chaque page
+        allemande, anglaise et polonaise, ce que les tables ne voient pas (SVG opaques, data-copier) suit la rose de la langue
+        (i18n.ROSE) : lettres de la rose d'abri, graduations de longitude de la carte du même côté que les coordonnées
+        affichées, bouton « Copier » qui copie les coordonnées affichées en lettres internationales (l'est allemand affiché
+        « O » est copié « E »), coordonnées jamais laissées en français."""
+        coord = re.compile(r'<span class="t-donnee">([^<]*)</span><button\b[^>]*?\sdata-copier="([^"]*)"')
+        rose = re.compile(r'<text class="n-rose__cardinal"[^>]*>([^<]*)</text>')
+        graduation = re.compile(r"<text [^>]*>(\d+)°\d+′ ([EOW])</text>")
+        for lg in ("de", "en", "pl"):
+            cardinaux = i18n.ROSE[lg].split(", ")[::2]  # de : N, O, S, W ; en, pl : N, E, S, W
+            cote = {"N": "N", "S": "S", "E": "E", "W": "W", cardinaux[1]: "E"}  # ce que la lettre dit dans la langue (de : O = Ost)
+            lettre = re.compile(r"(′\s?)([NSEOW])(?=\s|$)")
+            vus = {"copie": 0, "rose": 0, "graduation": 0}
+            for chemin in FICHIERS:
+                if not (chemin.startswith(f"{lg}/") and chemin.endswith(".html")):
+                    continue
+                page = FICHIERS[chemin]
+                lettres = rose.findall(page)
+                if lettres:
+                    vus["rose"] += 1
+                    self.assertEqual(lettres, cardinaux * (len(lettres) // 4), chemin)
+                self.assertNotRegex(page, r'<span lang="fr"><span class="t-donnee">[^<]*′', chemin)  # coordonnées sans leur ligne
+                affiches = coord.findall(page)
+                for affiche, copie in affiches:
+                    vus["copie"] += 1
+                    attendu = lettre.sub(lambda x: x.group(1) + cote.get(x.group(2), "?"), html.unescape(affiche))
+                    self.assertEqual(html.unescape(copie), attendu, chemin)
+                graduations = [x for d, x in graduation.findall(page) if d != "0"]  # près du méridien 0, des deux côtés
+                if graduations:
+                    vus["graduation"] += 1
+                    if lg != "de":
+                        self.assertNotIn("O", graduations, chemin)
+                    if affiches:
+                        lon = re.search(r"′ ([EOW])$", html.unescape(affiches[0][0]))
+                        if lon and lon.group(1) in cote:
+                            self.assertEqual({cote.get(x) for x in graduations}, {cote[lon.group(1)]}, chemin)
+            self.assertTrue(all(n > 50 for n in vus.values()), (lg, vus))
