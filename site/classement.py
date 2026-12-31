@@ -39,7 +39,7 @@ def _ancetres(d, cle):
 
 def calculer(d, scores, genre="mouillage"):
     """`scores` : {clé du lieu: evaluation.evaluer(...)} des mouillages publiés (ou des ports, `genre` = port, D052 : classement à part).
-    -> {"notes": {clé: note}, "rangs": {clé: {rang, n, ex_aequo, top, zone, zone_nom, url}} (le rang affiché : dans l'île, sinon dans
+    -> {"notes": {clé: note}, "rangs": {clé: {rang, n, ex_aequo, top, zone, zone_nom, url, quoi, bouee}} (le rang affiché : dans l'île, sinon dans
     le bassin), "par_zone": {clé de zone de référence: [clés classées], None: tous les classés du bassin, du meilleur au moins bon},
     "bassin": {clé: rang dans le bassin}, "fiches": {clé: {note, libelle, confiance, forts}} (points forts : groupes notés 8 et plus)}."""
     mots = donnees.libelles(d.get("bassin") or donnees.B)  # le bassin des données reçues (D109 : un classement par bassin)
@@ -64,6 +64,9 @@ def calculer(d, scores, genre="mouillage"):
         n = len(ordre)
         seuil = TOP_LARGE if n >= MIN_LARGE else TOP
         zone = d["par_cle"][z] if z else None
+        # Les genres classés ensemble dans la zone : un champ de bouées reste au classement des mouillages, nommé à part (30/12/2026)
+        quoi = "ports" if genre == "port" else " et ".join(donnees.COMPTES[g][1] for g in ("mouillage", donnees.BOUEES)
+                                                           if any(donnees.genre_compte(par_cle[a]) == g for a in ordre))
         for k in ordre:
             rang = 1 + sum(1 for a in ordre if valeur[a] > valeur[k])
             if z is None:
@@ -72,6 +75,7 @@ def calculer(d, scores, genre="mouillage"):
                 continue  # déjà classé dans son île : un seul rang affiché
             rangs[k] = {"rang": rang, "n": n, "ex_aequo": sum(1 for a in ordre if valeur[a] == valeur[k]) > 1, "top": rang <= seuil,
                         "zone": z, "zone_nom": donnees.nom_zone(zone) if zone else ici[0], "genre": genre,
+                        "quoi": quoi, "bouee": donnees.genre_compte(par_cle[k]) == donnees.BOUEES,
                         # D058 : les meilleurs spots de la zone ; les ports n'ont pas encore de palmarès de zone : le hub des ports
                         "url": (d["chemins"][z] + "#palmares" if zone else ici[1] + "mouillages/") if genre == "mouillage" else ici[1] + "ports/"}
     fiches = {k: {"note": s["note"], "libelle": s["libelle"], "confiance": s["confiance"],
@@ -114,5 +118,10 @@ def palmares(lieux, c):
 
 
 def libelle(r):
-    """« N° 2 ex æquo sur 33 mouillages classés · Martinique » (ou « ports classés »)."""
-    return f"N° {r['rang']}{' ex æquo' if r['ex_aequo'] else ''} sur {r['n']} {'ports' if r.get('genre') == 'port' else 'mouillages'} classés · {r['zone_nom']}"
+    """« N° 2 ex æquo sur 33 mouillages classés · Martinique » (ou « ports classés », « mouillages et champs de bouées classés »)."""
+    return f"N° {r['rang']}{' ex æquo' if r['ex_aequo'] else ''} sur {r['n']} {r['quoi']} classés · {r['zone_nom']}"
+
+
+def top(r):
+    """Le nom du badge d'un top : « Top mouillage », « Top port » (D052), « Top champ de bouées » (classé avec les mouillages)."""
+    return "Top " + ("port" if r.get("genre") == "port" else "champ de bouées" if r.get("bouee") else "mouillage")

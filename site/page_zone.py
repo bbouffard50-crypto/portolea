@@ -386,7 +386,7 @@ def bloc_classement(d, cles, c, bassin=False):
         zone = d["par_cle"][lieu["zone_key"]]
         ou = donnees.nom_zone(zone) if zone["niveau"] == "pays" else f'{zone["nom"]}, {imp.PAYS[zone["pays"]]}'
         forts = f'<span class="n-lieu__faits">{e(", ".join(f["forts"]))}</span>' if f["forts"] else ""
-        top = (f'<span class="n-badge n-badge--top">{icones.svg("star")}Top mouillage · {e(r["zone_nom"])}</span>' if r["top"] else "")
+        top = (f'<span class="n-badge n-badge--top">{icones.svg("star")}{classement.top(r)} · {e(r["zone_nom"])}</span>' if r["top"] else "")
         o.append(f'<li class="z-rang"><span class="z-rang__n">{c["bassin"][k] if bassin else r["rang"]}</span>'
                  f'<a class="n-lieu n-lieu--plat" href="{d["chemins_lieux"][k]}"><span class="z-rang__corps">'
                  f'<span class="n-lieu__nom">{e(donnees.nom_court(lieu["nom"]))}</span>'
@@ -708,8 +708,9 @@ def construire(d, publiees, c=None, par_bassin=None):
         chapo_, corps_ = compte(choisis, publiees, d), groupes(d, choisis, lambda x: d["par_cle"][x["zone_key"]]["pays"], lambda k: imp.PAYS[k],
                                                               lambda k: d["chemins"][k], publiees, c["notes"])
         if type_ == "mouillage" and c["par_zone"].get(None):
-            n = len(c["par_zone"][None])
-            chapo_ = f"{n} mouillages classés par Portolea score, du mieux noté au moins bien, toutes îles confondues. {chapo_}"
+            genre = {x["ext_key"]: donnees.genre_compte(x) for x in d["lieux"]}
+            n = donnees.decompte(Counter(genre[k] for k in c["par_zone"][None]))  # « 177 mouillages et 13 champs de bouées »
+            chapo_ = f"{n} classés par Portolea score, du mieux noté au moins bien, toutes îles confondues. {chapo_}"
             corps_ = (bloc_classement(d, c["par_zone"][None], c, bassin=True)
                       + f'<h2 class="t-h2">Tous les mouillages, pays par pays</h2>{corps_}')
         pages.append(page(fil + [ici, (pluriel.capitalize(), None)], "Bassin", f"{pluriel.capitalize()} {du}",
