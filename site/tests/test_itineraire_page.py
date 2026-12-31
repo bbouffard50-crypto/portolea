@@ -607,6 +607,7 @@ class Page(unittest.TestCase):
         code = ("var D = {lieux: [{k: 'marin', z: 'MQ/region:Sud'}, {k: 'bequia', z: 'VC/archipel:Grenadines/ile:Bequia'},\n"
                 "  {k: 'trinite', z: 'FR/region:Bretagne', bs: 'atlantique'}, {k: 'brest', z: 'FR/region:Bretagne', bs: 'atlantique'}]};\n"
                 "var escales = {}, noms = {'VC/archipel:Grenadines': 'les Grenadines', 'FR/region:Bretagne': 'la Bretagne', bequia: 'Bequia', marin: 'Le Marin'};\n"
+                "function nomVu(v) { return noms[v] || v; }\n"   # la page passe par nomVu (noms dans la langue) ; ici, sans D.zones
                 "var form = {depart: {value: ''}, retour: {value: ''}}, visites = [], dits = [], dessins = 0, heures = 0;\n"
                 "function lieu(k) { return D.lieux.filter(function (l) { return l.k === k; })[0]; }\n"
                 "function trouver(v) { return lieu(v) ? v : null; }\n"
@@ -857,6 +858,145 @@ class BaseDuLoueur(unittest.TestCase):
             {"accueil": "18:00", "prise": 120, "retour": None},  # retour à un port qui n'est pas une base
             None,  # entreprise non vérifiée : rien de la base dans le programme ni dans le lien
             None])  # son propre bateau
+
+
+class Finitions(unittest.TestCase):
+    """Recette du 30/12/2026 (D147), « Oui, prépare-les » du fondateur : accords, noms traduits, lien du dernier jour, tuiles."""
+
+    def node(self, code):
+        return json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
+
+    @unittest.skipUnless(shutil.which("node"), "node absent")
+    def test_milles_au_nombre_ecrit(self):
+        # « J4 Anse Mamin 2 mille · 1 h » : 1,96 mille s'écrivait « 2 » au singulier ; l'accord suit maintenant le nombre écrit.
+        r = self.node("\n".join(["let LANGUE = 'fr';", "function T(s, v) { return s.replace(/\\{(\\w+)\\}/g, (m, k) => v[k]); }",
+                                 fonction(SCRIPT, "nombre"), fonction(SCRIPT, "milles"),
+                                 "const fr = [milles(1.96, 0), milles(1.4, 0), milles(1.5), milles(1.96), milles(0.4), milles(12.4, 0)];",
+                                 "LANGUE = 'es';", "console.log(JSON.stringify([fr, [milles(0.5), milles(1, 0), milles(1.5), milles(1.04), milles(1.96, 0)]]));"]))
+        # le singulier va jusqu'à 2 en français, à 1 seul ailleurs : « 0,5 millas » (recette du 31/12 ; EN, DE, PL écrivent NM, sm, Mm)
+        self.assertEqual(r, [["2 milles", "1 mille", "1,5 mille", "2 milles", "0,4 mille", "12 milles"],
+                             ["0,5 milles", "1 mille", "1,5 milles", "1 mille", "2 milles"]])
+
+    @unittest.skipUnless(shutil.which("node"), "node absent")
+    def test_totaux_au_pluriel_polonais(self):
+        # « 12 postoje », « 9 wyspy » : après 5 (et 12 à 14), le polonais prend la seconde forme ; les totaux écrivent le nombre à part.
+        r = self.node("\n".join([fonction(SCRIPT, "forme"), fonction(SCRIPT, "pluriel"),
+                                 "const e = ['postój', 'postoje|postojów'], i = ['wyspa', 'wyspy lub wybrzeża|wysp lub wybrzeży'];",
+                                 "console.log(JSON.stringify([[1, 3, 5, 12, 22, 25].map(n => forme(n, e[0], e[1])), forme(9, i[0], i[1]), forme(4, i[0], i[1]),",
+                                 "  pluriel(5, 'noc', 'noce|nocy'), forme(12, 'escale', 'escales'), forme(1, 'escale', 'escales')]));"]))
+        self.assertEqual(r, [["postój", "postoje", "postojów", "postojów", "postoje", "postojów"], "wysp lub wybrzeży", "wyspy lub wybrzeża",
+                             "5 nocy", "escales", "escale"])
+        self.assertEqual(SCRIPT.count("forme(escalesVues.length, T('escale'), T('escales'))") + SCRIPT.count("forme(escales.length, T('escale'), T('escales'))"), 2)
+        self.assertEqual(SCRIPT.count("forme(iles.length, T('île'), T('îles ou côtes'))"), 2)
+        import i18n
+        pl = i18n.lire("pl")
+        self.assertEqual(pl[i18n.empreinte("escales")], "postoje|postojów")
+        self.assertEqual(pl[i18n.empreinte("îles ou côtes")], "wyspy lub wybrzeża|wysp lub wybrzeży")
+        # la carte du monde écrit aussi « 1 379 escales » sous chaque bassin, avec la même ligne
+        zones = (ICI.parent / "assets/carte-zones.js").read_text(encoding="utf-8")
+        r = self.node("\n".join(["let mot = 'postoje|postojów'; const T = () => mot;", fonction(zones, "compteEscales"),
+                                 "const pl = [compteEscales(1379, 'pl'), compteEscales(23, 'pl'), compteEscales(212, 'pl')];",
+                                 "mot = 'escales'; console.log(JSON.stringify([pl, compteEscales(1379, 'fr')]));"]))
+        self.assertEqual(r, [["1379 postojów", "23 postoje", "212 postojów"], "1 379 escales"])
+
+    def test_titre_espagnol_sans_article(self):
+        # « Rumbo a Granadinas » : un archipel prend l'article en espagnol (las Granadinas, los Roques) ; le titre dit la destination.
+        import i18n
+        self.assertEqual(i18n.lire("es")[i18n.empreinte("Cap sur {lieux}")], "Destino: {lieux}")
+
+    @unittest.skipUnless(shutil.which("node"), "node absent")
+    def test_ile_et_pays_dans_la_langue_de_la_page(self):
+        # « Port de Plaisance de Propriano — Corse » sur la page anglaise : l'île, le pays et les zones prennent le nom de la langue (D.np).
+        r = self.node("\n".join(["let LANGUE = 'en';", "const D = {zones: {FR: 'France', 'FR/ile:Corse': 'Corse', GD: 'Grenade'},",
+                                 "  np: {'FR/ile:Corse': {en: 'Corsica', de: 'Korsika'}, GD: {en: 'Grenada'}}};"]
+                                + [fonction(SCRIPT, n) for n in ("nomLocal", "pays", "nomZone", "ile", "ileOuPays")] + [
+                                 "const corse = {z: 'FR/ile:Corse', p: 'FR'}, grenade = {z: 'GD', p: 'GD'};",
+                                 "const en = [ileOuPays(corse), ile(grenade), ile(grenade) === pays('GD')];",
+                                 "LANGUE = 'fr'; console.log(JSON.stringify([en, ileOuPays(corse), ile(grenade)]));"]))
+        self.assertEqual(r, [["Corsica", "Grenada", True], "Corse", "Grenade"])
+        self.assertNotIn("esc(D.zones[z])", SCRIPT)  # titres de chapitre et noms de la planche
+        self.assertIn("var nom = nomZone(z) || (lieu(z) ? court(z) : z);", fonction(SCRIPT, "enBref"))  # la demande du bloc de connexion
+
+    def test_lien_de_fiche_le_dernier_jour(self):
+        # Le dernier jour, sans nuit, n'avait pas de lien vers la fiche du port d'arrivée.
+        self.assertIn("else if (dernier) h += lienFiche(cle);", SCRIPT)
+        self.assertIn("+ lienFiche(cle) + '</section>'", fonction(SCRIPT, "blocMouillage"))
+        self.assertIn("T('La fiche complète {lieu}'", fonction(SCRIPT, "lienFiche"))
+
+    def test_destinations_dans_la_langue_de_la_page(self):
+        # « Grenadines (Saint-Vincent-et-les-Grenadines) » dans le résumé de la page polonaise (dev, 30/12) : le libellé français du
+        # moteur reste la clé de la recherche ; résumé, pastilles, suggestions et portée prennent les noms et la précision de la langue.
+        import i18n
+        r = self.node("\n".join([
+            "let LANGUE = 'en';",
+            "const T = (s) => LANGUE === 'fr' ? s : ({pays: 'country', 'île': 'island', archipel: 'archipelago', zone: 'area'})[s] || s;",
+            "const D = {zones: {VC: 'Saint-Vincent-et-les-Grenadines', 'VC/archipel:Grenadines': 'Grenadines', GD: 'Grenade', 'GD/ile:Grenade': 'Grenade',",
+            "  BS: 'Bahamas', 'BS/archipel:Eleuthera': 'Eleuthera', 'BS/ile:Eleuthera': 'Eleuthera', 'GR/zone:Crete': 'Crète', 'VC/ile:Saint-Vincent': 'Saint-Vincent'},",
+            "  np: {VC: {en: 'Saint Vincent and the Grenadines'}, GD: {en: 'Grenada'}, 'GD/ile:Grenade': {en: 'Grenada'}, 'GR/zone:Crete': {en: 'Crete'},",
+            "    'VC/ile:Saint-Vincent': {en: 'Saint Vincent and the Grenadines'}}};",
+            "const noms = {'VC/archipel:Grenadines': 'Grenadines (Saint-Vincent-et-les-Grenadines)', GD: 'Grenade (pays)', 'GD/ile:Grenade': 'Grenade (île)',",
+            "  'BS/archipel:Eleuthera': 'Eleuthera (archipel)', 'GR/zone:Crete': 'Crète (zone)', 'MQ:Le Marin': 'Le Marin, port de plaisance — Martinique',",
+            "  'VC/ile:Saint-Vincent': 'Saint-Vincent'};"]
+            + [fonction(SCRIPT, n) for n in ("nomLocal", "nomZone", "nomVu")] + [
+            "const z = ['VC/archipel:Grenadines', 'GD', 'GD/ile:Grenade', 'BS/archipel:Eleuthera', 'GR/zone:Crete', 'MQ:Le Marin', 'XX', 'VC/ile:Saint-Vincent'];",
+            "const en = z.map((c) => nomVu(c)); LANGUE = 'fr'; console.log(JSON.stringify([en, z.map((c) => nomVu(c))]));"]))
+        self.assertEqual(r, [["Grenadines (Saint Vincent and the Grenadines)", "Grenada (country)", "Grenada (island)", "Eleuthera (archipelago)",
+                              "Crete (area)", "Le Marin, port de plaisance — Martinique", "XX", "Saint-Vincent"],
+                             ["Grenadines (Saint-Vincent-et-les-Grenadines)", "Grenade (pays)", "Grenade (île)", "Eleuthera (archipel)",
+                              "Crète (zone)", "Le Marin, port de plaisance — Martinique", "XX", "Saint-Vincent"]])
+        # Saint-Vincent, l'île, portait le nom du pays sur les pages EN, DE, ES, PL (Wikidata, recette du 31/12) : elle garde le sien
+        for appel in ("esc(nomVu(v))", "{ nom: nomVu(v) }", "enumere(retirees.map(function (v) { return nomVu(v); }))",
+                      "enumere(visites.map(function (v) { return nomVu(v); }))", "n: nomZone(z), z: z.length === 2 ? '' : nomZone(z.slice(0, 2))",
+                      "a: nomLocal(z) ? autres.concat(D.zones[z]) : autres"):
+            self.assertIn(appel, SCRIPT)
+        self.assertEqual(SCRIPT.count("esc(noms[z.zone] ? nomVu(z.zone) : z.nom)"), 2)
+        self.assertNotIn("noms[v] || v", SCRIPT)
+        for lg, (archipel, zone) in {"en": ("archipelago", "area"), "pl": ("archipelag", "obszar")}.items():
+            table = i18n.lire(lg)
+            self.assertEqual((table[i18n.empreinte("archipel")], table[i18n.empreinte("zone")]), (archipel, zone))
+
+    @unittest.skipUnless(shutil.which("node"), "node absent")
+    def test_lien_partage_dernier_jour_et_milles(self):
+        # Recette du 31/12 : la page du lien partagé écrivait encore « 2 mille » pour 1,96 et laissait le dernier jour sans lien de fiche.
+        js = (ICI.parent / "assets/partage.js").read_text(encoding="utf-8")
+        r = self.node("\n".join(["const P = {LANGUE: 'fr'};", "function T(s, v) { return s.replace(/\\{(\\w+)\\}/g, (m, k) => v[k]); }",
+                                 fonction(js, "nombre"), fonction(js, "milles"),
+                                 "const fr = [milles(1.96), milles(1.4), milles(12.4)]; P.LANGUE = 'es';",
+                                 "console.log(JSON.stringify([fr, [milles(0.5), milles(1), milles(1.96)]]));"]))
+        self.assertEqual(r, [["2 milles", "1,4 mille", "12 milles"], ["0,5 milles", "1 mille", "2 milles"]])
+        self.assertIn("[['route', T('Distance'), milles(f.nm)], ", js)
+        self.assertNotIn("f.nm < 2 ?", js)
+        self.assertIn("} else if (dernier && f.vers) {\n        var fin = ficheArrivee(f.vers);", js)
+        self.assertIn("T('La fiche complète {lieu}', { lieu: P.LANGUE === 'fr' ? deLieu(n) : n })", fonction(js, "ficheArrivee"))
+
+    @unittest.skipUnless(shutil.which("node"), "node absent")
+    def test_point_virgule_hors_francais(self):
+        # « at least 8 nights ; Les Saintes » (recette de l'en-tête, 31/12) : l'espace avant le point-virgule n'existe qu'en français.
+        r = self.node("\n".join(["let LANGUE = 'en';", fonction(SCRIPT, "pointVirgule"),
+                                 "const en = pointVirgule(); LANGUE = 'fr'; console.log(JSON.stringify([en, pointVirgule()]));"]))
+        self.assertEqual(r, ["; ", " ; "])
+        self.assertEqual((SCRIPT.count("join(' ; ')"), SCRIPT.count(".join(pointVirgule())")), (0, 4))
+
+    @unittest.skipUnless(shutil.which("node"), "node absent")
+    def test_mesure_ignore_le_formulaire_lui_meme(self):
+        # Le port choisi envoie « change » au formulaire : mesure.js y lisait form.type, le champ caché « type » (un élément), puis
+        # dernier.slice échouait en quittant la page et formulaire_abandon ne partait jamais (recette de l'en-tête, 31/12).
+        mesure = (ICI.parent / "assets/mesure.js").read_text(encoding="utf-8")
+        r = self.node("\n".join(["const envoyes = []; function suivre(n) { envoyes.push(n); }",
+                                 "var FORMULAIRES = [['.i-page', 'itineraire']], suivis = [];", fonction(mesure, "etatDe"), fonction(mesure, "champ"),
+                                 "const bloc = { querySelectorAll: () => [1] };",
+                                 "const form = { getAttribute: () => null, closest: (s) => s === '.i-page' ? bloc : s === 'form' ? form : null, attributes: [],",
+                                 "  name: '', id: '', type: { name: 'type' } };",
+                                 "const port = { form: form, name: 'depart', id: '', getAttribute: () => null, type: 'text' };",
+                                 "champ({ target: port }); champ({ target: form }); const x = suivis[0];",
+                                 "console.log(JSON.stringify([x.nom, x.dernier, typeof x.dernier.slice, envoyes]));"]))
+        self.assertEqual(r, ["itineraire", "depart", "function", ["formulaire_debut"]])
+
+    def test_tuiles_des_coques_sur_petit_telephone(self):
+        # « Monocoqu / e » de 320 à 375 px : sur un petit téléphone, la tuile garde son mot entier. Le plus long, « Monokadłub »,
+        # fait 65 px à 12,16 px pour 62 px de place à 320 px : à 3,6 % et 1 px de marge, il tient (mesuré en cinq langues, 320 à 414 px).
+        self.assertRegex(STYLES, r"@media \(max-width: 420px\) \{[^}]*\n  \.i-choix--3 \.i-choix__carte \{ padding-inline: 1px; "
+                                 r"font-size: clamp\(11px, 3\.6vw, 15px\); hyphens: auto; \}")
 
 
 if __name__ == "__main__":

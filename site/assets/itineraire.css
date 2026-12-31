@@ -399,6 +399,9 @@
 .i-choix__carte { position: relative; display: grid; justify-items: center; align-content: start; gap: 6px; padding: var(--espace-3) 6px; border: 1px solid var(--trait-fort);
   border-radius: var(--rayon-m); background: var(--surface); color: var(--encre); font-weight: 600; font-size: 15px; line-height: 20px; text-align: center; cursor: pointer; }
 .i-choix__carte { overflow-wrap: anywhere; }   /* un nom long d'une autre langue se coupe plutôt que de déborder */
+@media (max-width: 420px) {   /* trois tuiles sur un petit téléphone : « Monokadłub », le plus long, tient sur une ligne (recette du 30/12, cinq langues, 320 à 414 px) */
+  .i-choix--3 .i-choix__carte { padding-inline: 1px; font-size: clamp(11px, 3.6vw, 15px); hyphens: auto; }
+}
 .i-choix__carte input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .n-scope .i-choix__carte svg.lucide { width: 48px; height: 48px; color: var(--large); stroke-width: 1.4; }
 .i-choix__plus { color: var(--encre-douce); font-size: 14px; font-weight: 400; line-height: 18px; }

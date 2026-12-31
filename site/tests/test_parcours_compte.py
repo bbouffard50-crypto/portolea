@@ -143,5 +143,25 @@ class ParcoursCompte(unittest.TestCase):
                         COMPTE.index("window.portolea.enteteMembre();"))
 
 
+class AppareilApresSuppression(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("node"), "node absent")
+    def test_l_appareil_oublie_ce_qu_il_gardait(self):
+        # Recette du 30/12/2026 : après « Supprimer mon compte », le bateau du générateur, les recherches et les fiches vues restaient
+        # sur l'appareil alors que la page les annonce effacés. Les papiers de clearance gardent leur propre bouton (D099).
+        code = "\n".join([
+            "const l = {'portolea.itineraire.profil': '{}', 'portolea.recherches': '[]', 'portolea.fiches': 'a|b', 'portolea.papiers': '{}', 'portolea.session': 'x'};",
+            "const s = {'portolea.itineraire': '{}', 'portolea.itineraire.lancer': '1', 'portolea.retour': '/fr/'};",
+            "const magasin = (o) => ({getItem: (k) => (k in o ? o[k] : null), setItem: (k, v) => { o[k] = String(v); }, removeItem: (k) => { delete o[k]; }});",
+            "global.localStorage = magasin(l); global.sessionStorage = magasin(s); global.window = {confirm: () => true}; global.location = {href: ''};",
+            "const entreprise = null, monRole = null, URL_CONNEXION = '/fr/compte/connexion/';",
+            "const sb = {api: () => Promise.resolve(null), oublier: () => { delete l['portolea.session']; }};",
+            "const T = (x) => x, dire = (m) => console.log('ERREUR ' + m), rpc = () => Promise.resolve([]), stockage = () => Promise.resolve();",
+            fonction(COMPTE, "supprimerCompte"),
+            "supprimerCompte();",
+            "setTimeout(() => console.log(JSON.stringify({l: Object.keys(l), s: Object.keys(s), href: location.href})), 50);"])
+        r = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
+        self.assertEqual(r, {"l": ["portolea.papiers"], "s": ["portolea.retour"], "href": "/fr/compte/connexion/#supprime"})
+
+
 if __name__ == "__main__":
     unittest.main()
