@@ -52,6 +52,11 @@
   var PAYS = ['in', ['get', 'nv'], ['literal', ['pays', 'seul']]];  // nommés de loin, en capitales
   var ILES = ['!=', ['get', 'nv'], 'pays'];  // nommées de près (un pays « seul » est les deux)
 
+  /* « 1 379 escales » sous le nom d'un bassin ; en polonais « postoje|postojów » : 2 à 4 (sauf 12 à 14), puis les autres nombres. */
+  function compteEscales(n, langue) {
+    var f = T('escales').split('|'), d = n % 10, c = n % 100;
+    return n.toLocaleString(langue) + ' ' + (f.length > 1 && d >= 2 && d <= 4 && (c < 12 || c > 14) ? f[0] : f[f.length - 1]);
+  }
   function dans(b, lon, lat) {
     return lon >= b.emprise[0][0] && lon <= b.emprise[1][0] && lat >= b.emprise[0][1] && lat <= b.emprise[1][1];
   }
@@ -335,7 +340,7 @@
         var langue = document.documentElement.lang || 'fr';
         noms.features.forEach(function (f, i) {
           var n = lieux.filter(function (x) { return dans(BASSINS[i], x.lo, x.la); }).length;
-          if (n) f.properties.c = n.toLocaleString(langue) + ' ' + T('escales');
+          if (n) f.properties.c = compteEscales(n, langue);
         });
         if (carte.getSource('bassins')) carte.getSource('bassins').setData(noms);
       }).catch(function () {});  // sans l'index, la carte des zones reste

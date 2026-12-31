@@ -125,6 +125,19 @@
     racine.querySelector('[data-bateau]').hidden = false;
   }
 
+  /* « 2 milles » pour 1,96 : l'accord suit le nombre écrit ; le singulier va jusqu'à 2 en français, à 1 seul ailleurs (comme itineraire-page.js). */
+  function milles(x) {
+    var n = nombre(x, x < 10 ? 1 : 0);
+    return (P.LANGUE === 'fr' ? +n.replace(',', '.') < 2 : n === '1') ? T('{n} mille', { n: n }) : T('{n} milles', { n: n });
+  }
+  /* Le dernier jour, sans nuit : le lien vers la fiche du port d'arrivée, comme sur la page de l'itinéraire (recette du 31/12). */
+  function ficheArrivee(cle) {
+    var a = lienLieu(cle), p = el('p', 'p-nuit'), n = lieu(cle).n;
+    if (!a.href) return null;
+    a.textContent = T('La fiche complète {lieu}', { lieu: P.LANGUE === 'fr' ? deLieu(n) : n });
+    p.appendChild(ico('anchor')); p.appendChild(a);
+    return p;
+  }
   function titreJour(f, x, dernier) {
     var vers = lieu(f.nuit || f.vers).n;
     if (f.type === 'nuit_en_mer') return f.nuitsEnMer > 1 ? T('Traversée de {n} nuits vers {lieu}', { n: f.nuitsEnMer, lieu: vers }) : T('Nuit en mer vers {lieu}', { lieu: vers });
@@ -182,8 +195,7 @@
       if (x === 0 && depart) li.appendChild(blocBase('Rendez-vous chez', r.depart, depart, accueil(e, !f.nm), true));
       if (f.nm) {
         var faits = el('ul', 'p-faits');
-        var distance = nombre(f.nm, f.nm < 10 ? 1 : 0);
-        [['route', T('Distance'), f.nm < 2 ? T('{n} mille', { n: distance }) : T('{n} milles', { n: distance })], ['clock', T('En mer'), f.heures ? duree(f.heures) : null],
+        [['route', T('Distance'), milles(f.nm)], ['clock', T('En mer'), f.heures ? duree(f.heures) : null],
           ['sailboat', T('Départ'), f.depart ? heure(f.depart) : null],
           ['anchor', T('Arrivée'), f.arrivee ? (f.type !== 'nuit_en_mer' ? heure(f.arrivee) : f.nuitsEnMer > 1 ? T('{heure}, après {n} nuits en mer', { heure: heure(f.arrivee), n: f.nuitsEnMer })
             : T('{heure}, le lendemain', { heure: heure(f.arrivee) })) : null]].forEach(function (t) {
@@ -206,6 +218,9 @@
         n.appendChild(lienLieu(f.nuit));
         if (l.i || l.p) n.appendChild(el('span', 'p-nuit__ile', ' · ' + [l.i, l.i !== l.p ? l.p : null].filter(Boolean).join(', ')));
         li.appendChild(n);
+      } else if (dernier && f.vers) {
+        var fin = ficheArrivee(f.vers);
+        if (fin) li.appendChild(fin);
       }
       if (dernier && retour) li.appendChild(blocBase('Retour chez', r.retour || r.depart, retour,
         /^\d\d:\d\d$/.test(e.retour || '') ? T('Bateau rendu avant {heure}, pour l’état des lieux.', { heure: heure(e.retour) }) : '', false));
