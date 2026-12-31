@@ -715,10 +715,10 @@ class Fiche(unittest.TestCase):
         """Les critères non renseignés ne font pas de pictos : une ligne les nomme, à compléter (D022)."""
         chastanet = FICHIERS["fr/sainte-lucie/anse-chastanet/index.html"]  # Schœlcher complété par l'agent (25/11/2026)
         pictos = re.search(r'<ul class="l-pictos".*?</ul>', chastanet, re.S).group(0)
-        self.assertEqual(pictos.count("<li"), 2)  # D029 : des faits seulement (amarrage, fond, bateaux, capacité, prix) ; marée négligeable, pas de « Bateaux » ; D148 : le fond ne venait que de Navily, retiré
+        self.assertEqual(pictos.count("<li"), 3)  # D029 : des faits seulement (amarrage, fond, bateaux, capacité, prix) ; marée négligeable, pas de « Bateaux » ; D148 : le fond ne venait que de Navily, retiré ; 31/12 : profondeur 15–40 m du guide (volume 4)
         self.assertNotIn("Non renseigné", pictos)
         self.assertNotIn("Marée", pictos)  # marée ou courant négligeable : pas affiché (fondateur, 25/11)
-        self.assertIn('<p class="l-pictos__manque">Non renseigné&nbsp;: type de fond, bateaux, capacité. '
+        self.assertIn('<p class="l-pictos__manque">Non renseigné&nbsp;: bateaux, capacité. '  # le picto du fond porte la profondeur
                       '<a href="/fr/compte/connexion/">Compléter</a></p>', chastanet)
         self.assertNotIn("l-pictos--long", chastanet)
         pictos = re.search(r'<ul class="l-pictos.*?</ul>', FICHE, re.S).group(0)  # Tyrrel Bay : critères du bloc « criteres » (D024)

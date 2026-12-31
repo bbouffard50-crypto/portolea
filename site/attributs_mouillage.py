@@ -60,9 +60,10 @@ FERME = re.compile(r"fermée?s?|interdite?s?|hors service", re.I)
 NUIT_NON = re.compile(r"pas de nuit|pas (un|une|d['’]e?) ?(\w+ ){0,2}de nuit|de jour (seulement|uniquement)|(arrêt|ancre|halte|escale|"
                       r"bou[ée]es?|stop) de jour|jour uniquement|ni (de )?nuit|aucune nuit", re.I)
 NUIT_OUI = re.compile(r"bou[ée]es? de nuit|nuit (possible|autorisée)|pour la nuit|de nuit (possible|autorisé)", re.I)
+RESSAC_PAR_HOULE = r"par (?:la |une )?houles?\b"  # « ressac par houle d’ouest » : par moments, quand cette houle est là
 ROULEUR = re.compile(r"rouleu|exposée?s? (à la houle|au ressac|à la mer)|côte exposée|baie ouverte|mauvaise option si la houle|"
-                     r"houle (rentre|entre)|ressac|pas un abri", re.I)
-VARIABLE = re.compile(r"houles?\b|\broule(r)?\b|clapot|mer calme|beau temps|temps calme|bonnes conditions|fenêtre", re.I)
+                     r"houle (rentre|entre)|ressac(?! " + RESSAC_PAR_HOULE + r")|pas un abri", re.I)
+VARIABLE = re.compile(r"houles?\b|\broule(r)?\b|clapot|mer calme|beau temps|temps calme|bonnes conditions|fenêtre|ressac " + RESSAC_PAR_HOULE, re.I)
 ABRITE = re.compile(r"bien abrit|très abrit|abri sûr|bon abri|abrité de|protégée? (de la|des) houle", re.I)
 HOULE_DE = re.compile(r"houles? (?:de |du |d['’])((?:nord|sud)(?:[- ](?:est|ouest))?|est|ouest|atlantique|N[OEW]?|S[OEW]?|E|O|W)\b", re.I)
 PROFONDEUR = re.compile(r"(\d+(?:[,.]\d+)?)\s?(?:–|-|à)\s?(\d+(?:[,.]\d+)?)\s?m\b|(?:fonds? de|par)\s(\d+(?:[,.]\d+)?)\s?m\b|"

@@ -840,7 +840,8 @@ console.log(JSON.stringify({
         # Recette du 16/12 : sept nuits au sud de la Corse ne s'appellent plus « Autour de France » (18/12 : avec les ports corses remplis, elles restent en Corse) ; l'île, l'archipel ou la région
         # qui contient toutes les nuits, avec son article ; aux Antilles, la Martinique reste la Martinique (ses régions sont des côtes).
         self.assertEqual(self.page()["titres"], [
-            "Autour de la Corse", "Autour des Açores", "Autour des Fidji", "Autour de Hawaï", "Autour de la Martinique",
+            "Autour de la Corse", "Autour des Açores", "Autour des Fidji", "Autour de Hawaï",
+            "Martinique et Sainte-Lucie",  # 31/12 : fonds et houle de Sainte-Lucie lus (volume 4) : la semaine passe par Marigot Bay, Soufrière, Rodney Bay
             "Martinique, Sainte-Lucie et Saint-Vincent-et-les-Grenadines", "Autour des Grenadines",  # les Tobago Cays vont avec les Grenadines
             "Autour de la Floride", "Sint Maarten, Saint-Martin et Saint-Barthélemy"])
         self.assertEqual(self.F["zones"]["FR/ile:Corse"]["n"], "la Corse")

@@ -1,4 +1,12 @@
 # État du projet
+- 31/12 Limite D138 levée (demande du fondateur « corrige la limite du volume 4 »), sur dev : `lire_guide` lit le texte qui suit le nom en gras
+  de la première cellule (16 lignes du volume 4) et l'ajoute à la fin de la première colonne, phrases répétées retirées ; 42 pages de Sainte-Lucie à
+  Los Roques gagnent fonds, abri et houle (Grand Anse 4 à 10 m, Anse Cochon 6 à 15 m, Soufrière 15 à 40 m…). 16 blocs D036 réécrits (Sonnet puis Opus,
+  relus, 4 corrections), 3 descriptions D025 et 9 textes étoffés D131 complétés à la main, 199 blocs traduits par langue (Haiku, 0 refus).
+  Roulis : « ressac par houle de X » vaut « certaines nuits », plus « souvent » (`RESSAC_PAR_HOULE`) ; sinon Anse Cochon, Cumberland Bay passaient
+  « de jour » et trois croisières de référence cassaient ; Soufrière : « ressac d’ouest » du guide écrit « ressac par houle d’ouest ».
+  Reste : la règle « roche » prend « approche » pour un fond rocheux (55 lieux, Paynes Bay de plus ici) ; Wallilabou sans fond affiché (guide sable et vase,
+  témoignage sable : sources divergentes D148).
 - 31/12 Doublons de ports nés de l'audit des 405 mouillages, réglés sur le « Oui, règle-les » du fondateur : Careenage (Barbade) archivé, doublon de The Careenage
   (même bassin, 0,2 M), clé retirée d'`evenements.csv` ; Wickham’s Cay (Tortola) renommé Village Cay Marina (ses faits viennent du guide 02) et reposé sur OSM node 2286686410,
   il était sur la base The Moorings (adresse de page inchangée). Antilles : 381 → 380 ports. Sur dev ; production à son oui.

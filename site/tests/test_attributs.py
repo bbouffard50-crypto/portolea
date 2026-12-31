@@ -54,6 +54,8 @@ class Guides(unittest.TestCase):
         self.assertEqual((a["houle"], a["houle_de"], a["nuit"]), ("variable", "N", "non"))
         self.assertEqual((a["fond"], a["profondeur"]), ("sable", "3–6"))
         self.assertEqual(am.lecture_guides(passage("Baie ouverte, ressac."))["houle"], "rouleur")
+        # un ressac lié à une houle ne vient que par moments (volume 4, 31/12 : Anse Cochon, Cumberland Bay restent des nuits)
+        self.assertEqual(am.lecture_guides(passage("Abri des vents d’est, ressac par houle d’ouest/nord-ouest."))["houle"], "variable")
         self.assertNotIn("profondeur", am.lecture_guides(passage("Navires de 10–15 m sur bouée.")))
 
     def test_prix(self):

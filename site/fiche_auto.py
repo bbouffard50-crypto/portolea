@@ -40,6 +40,16 @@ def article(genre):
     return ARTICLE.get(genre, "un mouillage")
 
 
+def sans_redite(texte):
+    """Le texte sans les phrases répétées mot pour mot (volume 4 : « Anse La Raye : fonds de 5 à 10 m… » écrit deux fois)."""
+    vues, res = set(), []
+    for phrase in re.split(r"(?<=[.!?])\s+", texte):
+        if phrase not in vues:
+            vues.add(phrase)
+            res.append(phrase)
+    return " ".join(res)
+
+
 def lire_guide(chemin):
     """Sections ## et ### d'un guide : titre, paragraphes et lignes de tableau dont la première cellule est en gras."""
     sections, entetes = [], None
@@ -59,9 +69,13 @@ def lire_guide(chemin):
             if entetes is None:
                 entetes = cellules
                 continue
-            m = re.fullmatch(r"\*\*(.+?)\*\*.*", cellules[0])
+            m = re.fullmatch(r"\*\*(.+?)\*\*(.*)", cellules[0])
             if m:
-                sections[-1]["lignes"].append({"nom": m.group(1).strip(), "colonnes": list(zip(entetes[1:], cellules[1:]))})
+                colonnes = list(zip(entetes[1:], cellules[1:]))
+                suite = m.group(2).strip()
+                if colonnes and re.match(r"[A-ZÀ-Ý*]", suite):  # « **Grand Anse / …** Grand Anse : fonds… » : complète la première colonne
+                    colonnes[0] = (colonnes[0][0], sans_redite(f"{colonnes[0][1]} {suite}"))
+                sections[-1]["lignes"].append({"nom": m.group(1).strip(), "colonnes": colonnes})
             continue
         entetes = None
         if ligne:

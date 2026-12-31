@@ -23,6 +23,22 @@ LIEUX = ["Grand Anse Bay", "Morne Rouge Bay", "True Blue Bay"]
 
 
 class Decoupage(unittest.TestCase):
+    def test_texte_apres_le_nom_en_gras(self):
+        """Volume 4 : « **Grand Anse / …** Grand Anse : fonds… » complète la première colonne, sans phrase répétée ;
+        une simple précision du nom (« **Carriacou Marine**, sud-ouest de la baie ») reste hors du texte."""
+        import tempfile
+        with tempfile.TemporaryDirectory() as dossier:
+            chemin = Path(dossier) / "guide.md"
+            chemin.write_text("## Grenade\n\n| Escale | Amarrage, fond | À terre |\n|---|---|---|\n"
+                              "| **Grand Anse / Morne Rouge** Grand Anse : fonds de **4 à 10 m**. Grand Anse : fonds de **4 à 10 m**. "
+                              "| Morne Rouge : petite anse. | Courses. |\n"
+                              "| **Carriacou Marine**, sud-ouest de la baie | Quai. | Eau. |\n", encoding="utf-8")
+            lignes = fiche_auto.lire_guide(chemin)[0]["lignes"]
+        self.assertEqual(lignes[0]["nom"], "Grand Anse / Morne Rouge")
+        self.assertEqual(lignes[0]["colonnes"][0], ("Amarrage, fond", "Morne Rouge : petite anse. Grand Anse : fonds de **4 à 10 m**."))
+        self.assertEqual(lignes[0]["colonnes"][1], ("À terre", "Courses."))
+        self.assertEqual(lignes[1]["colonnes"][0], ("Amarrage, fond", "Quai."))
+
     def test_alias(self):
         self.assertIn("grand anse", fiche_auto.alias("Grand Anse Bay"))
         self.assertIn("st david's", fiche_auto.alias("Saint David’s Harbour"))
