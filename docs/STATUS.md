@@ -1,4 +1,7 @@
 # État du projet
+- 31/12 Doublons de ports nés de l'audit des 405 mouillages, réglés sur le « Oui, règle-les » du fondateur : Careenage (Barbade) archivé, doublon de The Careenage
+  (même bassin, 0,2 M), clé retirée d'`evenements.csv` ; Wickham’s Cay (Tortola) renommé Village Cay Marina (ses faits viennent du guide 02) et reposé sur OSM node 2286686410,
+  il était sur la base The Moorings (adresse de page inchangée). Antilles : 381 → 380 ports. Sur dev ; production à son oui.
 - 30/12 Classement : champs de bouées classés avec les mouillages, nommés à part (fondateur, 30/12 : « Classés ensemble, dit clairement », sur un aperçu). Branche `claude/compassionate-matsumoto-90538f`
   recomposée sur main 253c148b : PAS sur main, ni dev, ni prod. Aucun rang ne change : « 150 mouillages et 27 champs de bouées classés par Portolea score », « N° 5 sur 11 mouillages et champs de bouées
   classés · Grenade » (7 zones), badge « Top champ de bouées » (3 fiches). Traductions dérivées sans modèle : `etl/traduire_comptes.py --classement --ecrire` (258 lignes par langue, à relancer si une zone change).
