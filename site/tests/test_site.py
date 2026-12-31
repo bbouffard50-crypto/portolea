@@ -475,6 +475,31 @@ class Accueil(unittest.TestCase):
             # barre de défilement) ; au-delà de 26 caractères, remesurer de 320 à 1 920 px avant de relever ce plafond.
             self.assertLessEqual(len(invite), 26, f"{lg} : « {invite} »")
 
+    def test_invites_courtes_hors_entete(self):
+        """31/12 : les invites de la grande recherche de l'accueil, de la page Recherche et du formulaire d'itinéraire (départ,
+        retour, envies) tiennent entières dès 360 px dans les cinq langues (place du texte mesurée dans Chrome de 320 à 1 280 px,
+        police du site) ; le menu du téléphone polonais dit « Kontakt », comme le pied de page."""
+        francais = {"q": "Lieu, île, port", "q-page": "Lieu ou coordonnées", "i-depart": "Ex. Le Marin, Ajaccio",
+                    "i-retour": "Le même que le départ", "i-visiter": "Ex. les Grenadines, la Corse"}
+        # Plus long texte retenu par champ, toutes langues : au-delà, remesurer de 320 à 1 280 px avant de relever un plafond.
+        plafonds = {"q": 20, "q-page": 23, "i-depart": 23, "i-retour": 22, "i-visiter": 28}
+        for lg in i18n.LANGUES:
+            itineraire = i18n.PAGES_TRADUITES["itineraires/nouveau"].get(lg, "itineraires/nouveau")
+            pages = {"q": f"{lg}/index.html", "q-page": f"{lg}/recherche/index.html"}
+            pages.update(dict.fromkeys(("i-depart", "i-retour", "i-visiter"), f"{lg}/{itineraire}/index.html"))
+            for champ, chemin in pages.items():
+                self.assertIn(chemin, FICHIERS, f"{lg} : page absente (traduction manquante ?)")
+                saisie = re.search(r'<input[^>]*\sid="%s"[^>]*>' % champ, FICHIERS[chemin]).group(0)
+                invite = html.unescape(re.search(r'\splaceholder="([^"]*)"', saisie).group(1))
+                if lg == "fr":
+                    self.assertEqual(invite, francais[champ])
+                else:
+                    self.assertNotEqual(invite, francais[champ], f"{lg} : invite de {champ} non traduite")
+                self.assertLessEqual(len(invite), plafonds[champ], f"{lg} : « {invite} »")
+        menu = re.search(r'<nav class="s-menu__liens".*?</nav>', FICHIERS["pl/index.html"], re.S).group(0)
+        self.assertIn("<span>Kontakt</span>", menu)
+        self.assertNotIn("<span>Contact</span>", menu)
+
     def test_aucune_ressource_externe(self):
         """Rien ne se charge ailleurs que sur le site (scripts, feuilles, images) ; seuls des liens sortent (crédits photo, réseaux)."""
         externes = re.findall(r'(?:src|<link[^>]*href)="(https?://[^"]+)"', PAGE)

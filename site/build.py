@@ -153,7 +153,7 @@ def page_recherche():
         f'<form class="r-form" action="/{donnees.LANGUE}/recherche/" method="get" role="search">',
         '<div class="n-recherche h-combo">' + icones.svg("search")
         + '<input id="q-page" class="n-champ__saisie" type="search" name="q" autocomplete="off" spellcheck="false" '
-        'enterkeyhint="search" placeholder="Un lieu, une île, un port, des coordonnées" aria-label="Chercher un lieu, une île ou un port"></div>',
+        'enterkeyhint="search" placeholder="Lieu ou coordonnées" aria-label="Chercher un lieu, une île ou un port"></div>',
         '<button class="n-btn n-btn--primaire" type="submit">Chercher</button>',
         '<button class="n-btn n-btn--secondaire r-autour" type="button" data-autour>' + icones.svg("locate-fixed") + "Autour de moi</button>",
         "</form>",

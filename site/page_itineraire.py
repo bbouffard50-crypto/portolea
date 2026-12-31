@@ -178,7 +178,7 @@ def formulaire():
             '<div class="v-actions"><button class="n-btn n-btn--primaire" type="button" data-etape-suite>Continuer</button>'
             f'<button class="n-btn n-btn--primaire n-btn--large" type="submit" data-creer hidden>{icones.svg("route")}Créer mon itinéraire</button></div></div>')
     depart = (
-        _champ("i-depart", "Port de départ", 'name="depart" autocomplete="off" spellcheck="false" placeholder="Ex. Le Marin, Ajaccio, Las Palmas" required', combo=True)
+        _champ("i-depart", "Port de départ", 'name="depart" autocomplete="off" spellcheck="false" placeholder="Ex. Le Marin, Ajaccio" required', combo=True)
         + '<details class="v-plus i-plus" data-retour><summary>Retour dans un autre port</summary>'
         + _champ("i-retour", 'Port de retour <span class="v-facultatif">le même si vide</span>',
                  'name="retour" autocomplete="off" spellcheck="false" placeholder="Le même que le départ"', combo=True)
@@ -201,7 +201,7 @@ def formulaire():
         '<p class="i-portee" data-portee hidden></p>'
         '<div class="n-champ"><label class="n-champ__label" for="i-visiter">Ce que vous souhaitez visiter <span class="v-facultatif">facultatif</span></label>'
         '<div class="i-ajout"><div class="h-combo"><input class="n-champ__saisie" id="i-visiter" autocomplete="off" spellcheck="false" '
-        'placeholder="Une île, un archipel, un mouillage : les Grenadines, la Corse, les Açores…"></div>'
+        'placeholder="Ex. les Grenadines, la Corse"></div>'
         '<button class="n-btn n-btn--secondaire" type="button" data-ajouter-visite>Ajouter</button></div>'
         '<ul class="i-visites" data-visites></ul></div>')
     # Le bateau : la coque en trois pictos (l'allure en plus au moteur), la longueur, et le tirant d'eau que le script estime
