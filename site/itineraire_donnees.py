@@ -456,7 +456,7 @@ def contenu(lieu, fiche, a, score, rangs, dims, web, choisies=None):
             o["po"] = code  # essence, gazole, eau, douches, toilettes
     rang = rangs["rangs"].get(cle)
     if rang:
-        o["rg"] = [rang["rang"], rang["n"], rang["zone_nom"], int(rang["top"])]
+        o["rg"] = [rang["rang"], rang["n"], rang["zone_nom"], int(rang["top"]) * (2 if rang.get("bouee") else 1)]  # 2 : top, champ de bouées
     o["fo"] = rangs["fiches"].get(cle, {}).get("forts")
     source = f.get("guide_source") or f.get("guide")
     o["vhf"] = [v for genre, _, v, _ in contacts.contacts(source) if genre == "vhf"] if source else None

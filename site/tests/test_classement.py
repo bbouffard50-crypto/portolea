@@ -42,7 +42,7 @@ class Classement(unittest.TestCase):
         scores = {f"mq{i}": score(8.5 - i * 0.2) for i in range(12)}
         c = classement.calculer(d, scores)
         self.assertEqual(c["rangs"]["mq0"], {"rang": 1, "n": 12, "ex_aequo": False, "top": True, "zone": "MQ", "zone_nom": "Martinique",
-                                             "url": "/fr/martinique/#palmares", "genre": "mouillage"})  # D058 : les meilleurs spots de la zone
+                                             "url": "/fr/martinique/#palmares", "genre": "mouillage", "quoi": "mouillages", "bouee": False})  # D058 : les meilleurs spots de la zone
         self.assertTrue(c["rangs"]["mq2"]["top"])
         self.assertFalse(c["rangs"]["mq3"]["top"])
         self.assertEqual(c["rangs"]["mq11"]["rang"], 12)
@@ -52,6 +52,21 @@ class Classement(unittest.TestCase):
         self.assertEqual((ports["rangs"]["mq0"]["genre"], ports["rangs"]["mq0"]["url"]), ("port", "/fr/antilles/ports/"))
         self.assertEqual(classement.libelle(ports["rangs"]["mq3"]), "N° 4 sur 12 ports classés · Martinique")
         self.assertIn("ports", classement.VIDE)
+
+    def test_champ_de_bouees_classe_avec_les_mouillages(self):
+        """Un champ de bouées garde son rang parmi les mouillages ; le libellé du rang et le badge le nomment à part."""
+        d = monde()
+        d["lieux"][1]["sous_type"] = "Champ de bouées"
+        c = classement.calculer(d, {f"mq{i}": score(8.5 - i * 0.2) for i in range(12)})
+        self.assertEqual([c["rangs"][k]["rang"] for k in ("mq0", "mq1", "mq2")], [1, 2, 3])
+        self.assertEqual(classement.libelle(c["rangs"]["mq0"]), "N° 1 sur 12 mouillages et champs de bouées classés · Martinique")
+        self.assertEqual((classement.top(c["rangs"]["mq0"]), classement.top(c["rangs"]["mq1"])), ("Top mouillage", "Top champ de bouées"))
+        seuls = monde()
+        for x in seuls["lieux"]:
+            x["sous_type"] = "Champ de bouées"
+        c = classement.calculer(seuls, {f"mq{i}": score(8.5 - i * 0.2) for i in range(12)})
+        self.assertEqual(classement.libelle(c["rangs"]["mq3"]), "N° 4 sur 12 champs de bouées classés · Martinique")
+        self.assertEqual(classement.top(classement.calculer(d, {f"mq{i}": score(8.0) for i in range(12)}, "port")["rangs"]["mq1"]), "Top port")
 
     def test_usage_avere(self):
         """D137 : une halte de jour déclarée ou un amarrage seulement supposé ne se classe pas et n'entre pas au palmarès."""

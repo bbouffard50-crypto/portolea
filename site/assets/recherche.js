@@ -517,7 +517,7 @@
       lien.addEventListener('click', function () { retenir(x); });
       texte.appendChild(nommer(lien, x, saisi));
       texte.appendChild(creer('p', 'r-ligne__zone', l.detail || x.s));
-      if (x.tp) texte.appendChild(creer('span', 'n-badge n-badge--top r-ligne__top', T('Top mouillage')));
+      if (x.tp) texte.appendChild(creer('span', 'n-badge n-badge--top r-ligne__top', x.tb ? T('Top champ de bouées') : T('Top mouillage')));
       li.appendChild(signe(x));
       li.appendChild(texte);
       if (x.q) {
