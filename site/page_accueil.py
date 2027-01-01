@@ -270,7 +270,7 @@ def bloc_tops(d, c, P, apercu, sauf, palmares):
             planche = carte_affiche.planche(lieu["lat"], lieu["lon"], reperes.cle(lieu)) if lieu.get("lat") is not None else ""
             img, credit = planche or '<span class="h-carte__vide" aria-hidden="true"></span>', ""
         badge = ('<span class="n-badge">Note estimée</span>' if not r else
-                 f'<span class="n-badge n-badge--top">{icones.svg("star")}Top mouillage · {e(r["zone_nom"])}</span>' if r["top"] else "")
+                 f'<span class="n-badge n-badge--top">{icones.svg("star")}{classement.top(r)} · {e(r["zone_nom"])}</span>' if r["top"] else "")
         nom = donnees.nom_court(lieu["nom"])
         cache = "" if k in visibles else " hidden"
         o.append(f'<li class="h-carte h-score" data-b="{bassin[k]}" data-n="{c["notes"][k]}"{cache}><a class="h-carte__lien" href="{d["chemins_lieux"][k]}">'

@@ -933,9 +933,9 @@ class ClassementFiche(unittest.TestCase):
         fiches = {k: v for k, v in FICHIERS.items() if k.startswith("fr/martinique/") and 'class="l-score"' in v}
         tops = [k for k, v in fiches.items() if "n-badge--top" in v]
         self.assertTrue(1 <= len(tops) <= 10, tops)
-        page = next(fiches[k] for k in tops if "Top mouillage ·" in fiches[k])  # un port peut aussi porter « Top port » (D148 : notes recalculées)
-        self.assertRegex(page, r'<a class="n-badge n-badge--top" href="/fr/martinique/#palmares">.*?Top mouillage · n° \d+ · Martinique</a>')
-        self.assertRegex(page, r'<a class="l-score__rang" href="/fr/martinique/#palmares">N° \d+( ex æquo)? sur \d+ mouillages classés · Martinique</a>')
+        page = next(fiches[k] for k in tops if re.search(r"Top (mouillage|champ de bouées) ·", fiches[k]))  # un port peut aussi porter « Top port » (D148 : notes recalculées)
+        self.assertRegex(page, r'<a class="n-badge n-badge--top" href="/fr/martinique/#palmares">.*?Top (mouillage|champ de bouées) · n° \d+ · Martinique</a>')
+        self.assertRegex(page, r'<a class="l-score__rang" href="/fr/martinique/#palmares">N° \d+( ex æquo)? sur \d+ mouillages( et champs de bouées)? classés · Martinique</a>')
         classes = [k for k, v in fiches.items() if "l-score__rang" in v]
         self.assertGreater(len(classes), len(tops))  # les autres classés ont le rang sans le badge
         self.assertTrue(any('class="l-voisins__note"' in v for v in fiches.values()))
@@ -955,6 +955,22 @@ class ClassementFiche(unittest.TestCase):
         self.assertIn("Top mouillage · Martinique", bassin)
         self.assertIn("toutes îles confondues", bassin)
         self.assertIn("Tous les mouillages, pays par pays", bassin)
+
+    def test_champs_de_bouees_nommes_dans_le_classement(self):
+        """30/12 (fondateur : « classés ensemble, dit clairement ») : un champ de bouées garde son rang parmi les mouillages, sous son
+        nom : chapô du classement du bassin, ligne de rang et badge de sa fiche ; le chapô se traduit dans chaque langue."""
+        hub = FICHIERS["fr/antilles/mouillages/index.html"]
+        chapo = html.unescape(re.search(r">(\d[^<]* classés par Portolea score[^<]*)<", hub).group(1))
+        pages = [FICHIERS.get(D["chemins_lieux"][x["ext_key"]].strip("/") + "/index.html", "") for x in V["lieux"] if donnees.genre_compte(x) == donnees.BOUEES]
+        classees = [p for p in pages if "l-score__rang" in p]
+        self.assertEqual("champ" in chapo.split(" classés par ")[0], bool(classees), chapo)
+        for p in classees:
+            self.assertRegex(p, r'class="l-score__rang"[^>]*>N° \d+( ex æquo)? sur \d+ (mouillages et )?champs de bouées classés · ')
+            self.assertNotIn("Top mouillage · n°", p)
+        for lg in i18n.AUTRES:
+            traduit = i18n.Traducteur(lg).chercher(chapo)
+            self.assertIsNotNone(traduit, (lg, chapo))
+            self.assertEqual(sorted(i18n.NOMBRE.findall(traduit)), sorted(i18n.NOMBRE.findall(chapo)), (lg, traduit))
 
     def test_champs_de_bouees_comptes_a_part(self):
         """30/12 : un champ de bouées (ancre interdite) garde le type mouillage mais ne compte plus dans « mouillages » : l'annuaire

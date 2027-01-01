@@ -1221,7 +1221,7 @@
     faits = faits.filter(function (t) { return t[1]; });
     if (!fi.tx && !faits.length && !l.u) return '';
     return '<section class="i-bloc i-bloc--mouillage"><h4 class="i-bloc__titre">' + ico(l.t === 'm' ? 'anchor' : 'ship') + (l.t === 'm' ? T('Le mouillage') : T('Le port'))
-      + (fi.rg && fi.rg[3] ? ' <span class="n-badge n-badge--top">' + ico('star') + T('Top mouillage') + '</span>' : '') + '</h4>'
+      + (fi.rg && fi.rg[3] ? ' <span class="n-badge n-badge--top">' + ico('star') + (fi.rg[3] === 2 ? T('Top champ de bouées') : T('Top mouillage')) + '</span>' : '') + '</h4>'
       + (fi.tx ? '<p>' + esc(fi.tx) + '</p>' : '')
       + (faits.length ? '<ul class="i-faits">' + faits.map(function (t) { return '<li>' + ico(t[0]) + '<span>' + esc(t[1]) + '</span></li>'; }).join('') + '</ul>' : '')
       + lienFiche(cle) + '</section>';

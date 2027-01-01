@@ -725,6 +725,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .l-titre__h1 { margin: 0; font: inherit; }
 .l-titre__h1 > span { display: block; }
 .l-titre__rang { margin: var(--espace-2) 0 0; }
+.l-titre__rang .n-badge, .z-rang__corps .n-badge { white-space: normal; }  /* badge long : à la ligne plutôt que hors de l'écran */
 .n-badge--top { background: var(--surface-creux); text-decoration: none; color: var(--encre); }
 .n-badge--top svg.lucide { color: var(--note); fill: var(--note); }
 .l-voisins__note { font-variant-numeric: tabular-nums; color: var(--encre); }
