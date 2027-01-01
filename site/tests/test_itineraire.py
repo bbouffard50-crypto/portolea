@@ -847,6 +847,15 @@ console.log(JSON.stringify({
         self.assertEqual(self.F["zones"]["FR/ile:Corse"]["n"], "la Corse")
         self.assertEqual(self.D["np"]["US/region:Floride"]["en"], "Florida")
 
+    def test_iles_principales_en_espagnol(self):
+        # « Maó — Minorque » sur la page espagnole (31/12) : Wikidata a rangé « Menorca » dans son libellé « mul », commun à toutes
+        # les langues, et retiré le libellé es ; etl/noms_zones.noms le reprend. Les îles principales ont leur nom espagnol.
+        iles = {"ES/region:Îles Baléares/ile:Minorque": "Menorca", "ES/region:Îles Baléares/ile:Majorque": "Mallorca", "FR/ile:Corse": "Córcega",
+                "IT/region:Sardaigne": "Cerdeña", "IT/region:Sicile": "Sicilia", "GR/region:Crète/ile:Crète": "Creta", "MT/ile:Malte": "Malta",
+                "MQ": "Martinica", "GP": "Guadalupe", "LC/ile:Sainte-Lucie": "Santa Lucía", "DM/ile:Dominique": "Dominica",
+                "GD/ile:Grenade": "Granada", "MF/ile:Saint-Martin": "San Martín", "PR/ile:Porto Rico": "Puerto Rico"}
+        self.assertEqual({z: self.D["np"].get(z, {}).get("es") for z in iles}, iles)
+
     def test_destinations_a_portee_dans_chaque_bassin(self):
         # Recette du 16/12 : hors des Antilles aussi, des îles à portée (l'île d'Elbe depuis Bonifacio, Pico depuis Horta), sous leur région.
         bonifacio, horta, marin = self.page()["portee"]

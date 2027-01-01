@@ -1,4 +1,7 @@
 # État du projet
+- 01/01 Noms espagnols des zones (suite de D147 ; NON EN PRODUCTION, attend le oui du fondateur) : la page espagnole de l'itinéraire écrivait « Maó — Minorque ». Wikidata range le nom commun à toutes les langues dans le libellé « mul » et retire les libellés identiques (Q52636 : plus de libellé es) ;
+  `etl/noms_zones.noms` prend « mul » pour une langue sans libellé. 5 libellés es ajoutés par lecture ciblée, rien d'autre : Menorca (ES `/es/espana/minorque/` → `/es/espana/menorca/`, 4 adresses en 301 D124), Île-de-Batz, Nusa Penida, Jersey, Kekova ; tests `test_libelle_commun_a_toutes_les_langues`, `test_iles_principales_en_espagnol`.
+  68 zones sans nom espagnol sur Wikidata (ni es, ni mul, ni article) : 16 gardent un mot français en ES (Archipel des Glénan, Îles Élaphites…). Ne pas relancer `noms_zones.py langues` en entier sans relecture (« Republic of Ireland », alias perdus) ; Grand Bahama pointe sur un stade (Q4355404). Listes complètes dans le message du commit.
 - 31/12 Limite D138 levée (demande du fondateur « corrige la limite du volume 4 »), sur dev : `lire_guide` lit le texte qui suit le nom en gras
   de la première cellule (16 lignes du volume 4) et l'ajoute à la fin de la première colonne, phrases répétées retirées ; 42 pages de Sainte-Lucie à
   Los Roques gagnent fonds, abri et houle (Grand Anse 4 à 10 m, Anse Cochon 6 à 15 m, Soufrière 15 à 40 m…). 16 blocs D036 réécrits (Sonnet puis Opus,
