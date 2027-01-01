@@ -16,6 +16,12 @@
     return '<fieldset class="v-critere' + (manque ? ' v-critere--manque' : '') + '"><legend>' + esc(c.libelle)
       + (manque ? '<span class="n-badge">' + T('Personne ne l’a encore dit') + '</span>' : '') + '</legend>' + pastilles('crit_' + c.cle, c.valeurs) + '</fieldset>';
   }
+  // Vent de : la valeur reste le secteur français (N … SO, O, NO, referentiel.SECTEURS, celui de la base) ; le libellé suit la
+  // rose de la langue (i18n.ROSE, comme meteo.js) : « O » est l'ouest en français et en espagnol, l'est (Ost) en allemand.
+  function secteurAffiche(s) {
+    if (P.LANGUE === 'de') return s.replace(/[EO]/g, function (x) { return x === 'E' ? 'O' : 'W'; });
+    return P.LANGUE === 'en' || P.LANGUE === 'pl' ? s.replace(/O/g, 'W') : s;
+  }
   function bloc(titre, contenu, classe) {
     return '<fieldset class="v-bloc' + (classe ? ' ' + classe : '') + '"><legend class="t-h3">' + esc(titre) + '</legend>' + contenu + '</fieldset>';
   }
@@ -53,7 +59,8 @@
       + '<select class="n-champ__saisie" name="fait_prix_unite" aria-label="' + esc(T('Unité')) + '">' + options(ref.unites) + '</select></div></fieldset>';
     if (genre !== 'mouillage' && !g.criteres.length) return prix;
     var o = [bloc(T('Conditions pendant votre séjour'), ref.conditions.map(function (c) {
-      return '<fieldset class="v-critere"><legend>' + esc(c[1]) + '</legend>' + pastilles('cond_' + c[0], c[2]) + '</fieldset>';
+      var valeurs = c[0] === 'vent_de' ? c[2].map(function (v) { return [v[0], secteurAffiche(v[1])]; }) : c[2];
+      return '<fieldset class="v-critere"><legend>' + esc(c[1]) + '</legend>' + pastilles('cond_' + c[0], valeurs) + '</fieldset>';
     }).join(''))];
     var manquants = g.criteres.filter(function (c) { return manque.indexOf(c.cle) >= 0; });
     if (manquants.length) o.push(bloc(T('Ce qui manque sur cette fiche'), manquants.map(function (c) { return critere(c, true); }).join(''), 'v-bloc--manque'));
