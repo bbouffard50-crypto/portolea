@@ -38,7 +38,7 @@ ANCIENS_CHAMPS = ("amarrage", "nuit", "houle", "houle_de", "abri_de", "fond", "p
 CHAMPS = referentiel.champs()  # D029 : faits, critères, nuit forcée, services « Autour »
 MODES = {"ancre": "Ancre", "bouee": "Bouée", "quai": "Quai", "aussiere": "Aussière à terre"}
 FONDS = {"sable": r"sable", "herbier": r"herbier", "vase": r"vas(e|eux)", "corail": r"corail|coraux|coralli",
-         "roche": r"roche|rocheu", "gravier": r"gravier", "galets": r"galets?", "dalle": r"dalles?|platier|plaque rocheuse"}
+         "roche": r"\broches?\b|\brocheu|\brocher", "gravier": r"gravier", "galets": r"galets?", "dalle": r"dalles?|platier|plaque rocheuse"}
 DIRECTIONS = [("NO", r"nord[- ]ouest|\bNO\b|\bNW\b"), ("NE", r"nord[- ]est|\bNE\b"), ("SO", r"sud[- ]ouest|\bSO\b|\bSW\b"),
               ("SE", r"sud[- ]est|\bSE\b"), ("N", r"nord|\bN\b"), ("S", r"sud|\bS\b"), ("O", r"ouest|\bO\b|\bW\b"),
               ("E", r"\best\b|\bE\b|atlantique")]
