@@ -78,8 +78,11 @@ def choisir(candidats, elements, centre, rayon, nom):
 
 
 def noms(element, nom_affiche):
-    """Libellés par langue et alias distincts du nom affiché, sans codes ni bruit (les sigles d'usage : donnees.ALIAS_ZONES)."""
-    libelles = {lg: element["labels"][lg]["value"] for lg in LANGUES if lg in element.get("labels", {})}
+    """Libellés par langue et alias distincts du nom affiché, sans codes ni bruit (les sigles d'usage : donnees.ALIAS_ZONES).
+    Une langue sans libellé prend le libellé « mul » : Wikidata y range le nom commun à toutes les langues et retire les
+    libellés identiques (Q52636 : « Menorca », plus de libellé es ; la page espagnole écrivait « Minorque »)."""
+    labels = element.get("labels", {})
+    libelles = {lg: (labels.get(lg) or labels["mul"])["value"] for lg in LANGUES if lg in labels or "mul" in labels}
     vus = {donnees.slug(nom_affiche)} | {donnees.slug(v) for v in libelles.values()}
     alias = []
     for lg in ("fr", "en"):

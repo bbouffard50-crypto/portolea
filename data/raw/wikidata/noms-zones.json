@@ -2062,6 +2062,7 @@
   "libelles": {
    "de": "Menorca",
    "en": "Menorca",
+   "es": "Menorca",
    "fr": "Minorque",
    "it": "Minorca",
    "nl": "Minorca",
@@ -2393,6 +2394,7 @@
   "libelles": {
    "de": "Île de Batz",
    "en": "île de Batz",
+   "es": "Île-de-Batz",
    "fr": "île-de-Batz",
    "nl": "Île de Batz"
   },
@@ -4637,6 +4639,7 @@
   "libelles": {
    "de": "Nusa Penida",
    "en": "Nusa Penida",
+   "es": "Nusa Penida",
    "fr": "Nusa Penida",
    "nl": "Nusa Penida"
   },
@@ -5145,6 +5148,7 @@
   ],
   "libelles": {
    "en": "Jersey",
+   "es": "Jersey",
    "fr": "Jersey"
   },
   "wikidata": "Q785"
@@ -7382,7 +7386,9 @@
   "alias": [
    "Apollonie de Lycie"
   ],
-  "libelles": {},
+  "libelles": {
+   "es": "Kekova"
+  },
   "wikidata": "Q2666727"
  },
  "TR/region:Muğla": {
