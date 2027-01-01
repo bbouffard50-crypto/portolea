@@ -1,4 +1,7 @@
 # État du projet
+- 31/12 Doublons de ports nés de l'audit des 405 mouillages, réglés sur le « Oui, règle-les » du fondateur : Careenage (Barbade) archivé, doublon de The Careenage
+  (même bassin, 0,2 M), clé retirée d'`evenements.csv` ; Wickham’s Cay (Tortola) renommé Village Cay Marina (ses faits viennent du guide 02) et reposé sur OSM node 2286686410,
+  il était sur la base The Moorings (adresse de page inchangée). Antilles : 381 → 380 ports. En production le 01/01/2027 sur son « Oui, en production ».
 - 31/12 Malé (Maldives) replacé (demandé par le fondateur, « corrige aussi Malé », EN PRODUCTION sur son oui « Yes, to production ») : le point Gemini était sur une plage d'un lagon fermé par la chaussée Hulhulé - Hulhumalé, la route de D149 en faisait le tour de l'atoll (Malé - Colombo 499 milles).
   Nouveau repère : centre de la zone de mouillage des petits navires d'OSM (w292483582, avis aux navigateurs NM 5053(P)/2013), 4.2088, 73.5171, à l'ouest de Hulhumalé (`georef-geojson.csv` de l'océan Indien) ; graphe recalculé, Malé - Colombo 414,7 milles.
   4 blocs par langue traduits par script depuis les anciens (coordonnées, « à 1 M » du Bodu Eid) ; en PL « et » → « i », en DE « E » → « O ».
