@@ -4,10 +4,14 @@ Points cardinaux des traductions (sécurité de navigation) : « O » est l'oues
 ligne de data/traductions/{de,pl,en}.csv ne garde une longitude ouest écrite « O » ni une liste de secteurs qui n'est pas
 l'image de celle du source ; etl/traduire.py réécrit ce qu'il peut et refuse le reste (défaut « secteurs »). Ce que les tables
 ne voient pas (rose d'abri et graduations de la carte en SVG, data-copier du bouton « Copier ») suit la rose de la langue
-(i18n.ROSE) ; test_site.PointsCardinauxTraduits le vérifie sur toutes les pages construites.
+(i18n.ROSE) ; test_site.PointsCardinauxTraduits le vérifie sur toutes les pages construites. Le « Vent de » du formulaire d'avis
+(avis.js, depuis /assets/avis.json, un fichier français pour toutes les langues) affiche la même rose et envoie le secteur français.
 """
 import html
+import json
 import re
+import shutil
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -20,6 +24,10 @@ import composants  # noqa: E402
 import corriger_secteurs as cs  # noqa: E402
 import i18n  # noqa: E402
 import page_lieu  # noqa: E402
+import panneau_avis  # noqa: E402
+import referentiel  # noqa: E402
+sys.path.insert(0, str(ICI))  # test_avis_envoi, lancé sans PYTHONPATH=tests
+from test_avis_envoi import NOYAU, fonction  # noqa: E402
 import traduire  # noqa: E402
 
 ABRI = "Le mouillage est abrité des secteurs N, SE, S, SO, O, NO ; la houle de NE, E y fait rouler."
@@ -134,6 +142,26 @@ class HorsDesTables(unittest.TestCase):
                     self.assertEqual(affiche[-1], lettre)  # de, à l'est : « O » affiché
                     self.assertEqual(copie[:-1], affiche[:-1])  # le bouton copie ce que la page affiche…
                     self.assertEqual(copie[-1], "W" if ouest else "E")  # … en lettres internationales, jamais « O »
+
+
+class FormulaireAvis(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("node"), "node absent")
+    def test_vent_de_dans_la_langue_de_la_page(self):
+        """Le niveau 2 du formulaire d'avis (avis.js, niveau2Html) : chaque pastille « Vent de » garde
+        pour valeur le secteur français (la base, referentiel.SECTEURS) et affiche la lettre de la rose de la langue ; un membre
+        allemand ne voit plus « O » pour l'ouest (il l'aurait pris pour Ost, la base aurait enregistré l'ouest)."""
+        esc = "function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\"/g, '&quot;'); }"
+        noms = ("secteurAffiche", "pastilles", "critere", "bloc", "grille", "niveau2Html")
+        ref = json.dumps(panneau_avis.donnees({"fournisseurs": []}), ensure_ascii=False)
+        for lg in ("fr", "es", "de", "en", "pl"):
+            code = "\n".join([NOYAU, esc, f"var P = {{ LANGUE: '{lg}' }};", *map(fonction, noms), f"var ref = {ref};",
+                              "console.log(JSON.stringify(niveau2Html(ref, 'mouillage', [])));"])
+            h = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
+            pastilles = re.findall(r'name="cond_vent_de" value="([^"]*)"><span>([^<]*)</span>', h)
+            self.assertEqual([v for v, _ in pastilles], list(referentiel.SECTEURS), lg)
+            self.assertEqual([l for _, l in pastilles], i18n.ROSE.get(lg, i18n.ROSE_FR).split(", "), lg)
+            if lg in ("de", "en", "pl"):
+                self.assertEqual(dict(pastilles)["O"], "W", lg)
 
 
 if __name__ == "__main__":
