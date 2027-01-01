@@ -5423,39 +5423,6 @@
    }
   ]
  },
- "caraibes-gps/4.08/Careenage": {
-  "fiche": "barbade-careenage",
-  "nom": "Careenage",
-  "videos": [
-   {
-    "id": "zQApxfehBTw",
-    "format": "short",
-    "titre": "Yachts moored at Careenage (Constitution River) Barbados🇧🇧 #barbados #viral #usa #london",
-    "langue": "en",
-    "chaine": "Twinman2dworld",
-    "date": "2026-11-18",
-    "duree": 25
-   },
-   {
-    "id": "N_OGmRCRprE",
-    "format": "video",
-    "titre": "Careenage #barbados #deemwango",
-    "langue": "en",
-    "chaine": "Star Hat",
-    "date": "2026-11-11",
-    "duree": 82
-   },
-   {
-    "id": "lL97CTW94pg",
-    "format": "short",
-    "titre": "Careenage Marina in Bridgetown #barbados #travel #explore #walking #caribbean #wanderlust",
-    "langue": "en",
-    "chaine": "Globetrotting Gang",
-    "date": "2023-10-26",
-    "duree": 16
-   }
-  ]
- },
  "caraibes-gps/4.09/Carlisle Bay": {
   "fiche": "barbade-carlisle-bay",
   "nom": "Carlisle Bay",
@@ -35815,7 +35782,7 @@
  },
  "caraibes-gps/2.46/Wickham’s Cay": {
   "fiche": "iles-vierges-britanniques-tortola-wickhams-cay",
-  "nom": "Wickham’s Cay",
+  "nom": "Village Cay Marina",
   "videos": [
    {
     "id": "-nBF-fjoTHs",
@@ -40457,6 +40424,876 @@
    }
   ]
  },
+ "mediterranee-guides/malte/Mġarr ix-Xini": {
+  "fiche": "malte-gozo-mgarr-ix-xini",
+  "nom": "Mġarr ix-Xini",
+  "videos": [
+   {
+    "id": "jyJAWPYZRLI",
+    "format": "video",
+    "titre": "Is Malta Worth Visiting in December? (Gozo Island Day Trip)",
+    "langue": "en",
+    "chaine": "Jumis Visuals",
+    "date": "2026-11-25",
+    "duree": 583
+   },
+   {
+    "id": "5skbv1j9RnQ",
+    "format": "video",
+    "titre": "GOZO MALTA 2027 👉DO NOT make this mistake! 🇲🇹 10 Must-Do things & where to stay! ",
+    "langue": "en",
+    "chaine": "Wanderlusting with Joe",
+    "date": "2026-11-20",
+    "duree": 1225
+   },
+   {
+    "id": "vuBC3JQEKzo",
+    "format": "video",
+    "titre": "Gozo Island Tour 🇲🇹 | Malta’s Beautiful Hidden Gem",
+    "langue": "en",
+    "chaine": "Hoosier llama",
+    "date": "2026-10-30",
+    "duree": 583
+   }
+  ]
+ },
+ "mediterranee-guides/malte/Mġarr — Marina": {
+  "fiche": "malte-gozo-mgarr-marina",
+  "nom": "Mġarr — Marina",
+  "videos": [
+   {
+    "id": "OqU_e6GyzbQ",
+    "format": "video",
+    "titre": "Malta z drona 4k Mgarr Ix-Xini Gozo",
+    "langue": "pl",
+    "chaine": "Jerzy Orłowski",
+    "date": "2026-12-29",
+    "duree": 303
+   },
+   {
+    "id": "L8jc-JTN1Qw",
+    "format": "short",
+    "titre": "MALTA| Mgarr Harbour, Gozo 🇲🇹 | Beautiful Views of Gozo’s Main Port #Shorts",
+    "langue": "en",
+    "chaine": "Out and about in MALTA - Your Local Guide :)",
+    "date": "2026-12-29",
+    "duree": 45
+   },
+   {
+    "id": "0j27zA-wkC8",
+    "format": "short",
+    "titre": "Evening at Mġarr Harbour, Gozo 🇲🇹⛴️✨",
+    "langue": "en",
+    "chaine": "Moving Through",
+    "date": "2026-12-29",
+    "duree": 39
+   }
+  ]
+ },
+ "mediterranee-guides/malte/Ramla Bay": {
+  "fiche": "malte-gozo-ramla-bay",
+  "nom": "Ramla Bay",
+  "videos": [
+   {
+    "id": "eqf4tGLlJVk",
+    "format": "short",
+    "titre": "Gozo has a red beach: Ramla Bay",
+    "langue": "en",
+    "chaine": "Discover-Malta",
+    "date": "2027-01-01",
+    "duree": 16
+   },
+   {
+    "id": "0AamZJnflN8",
+    "format": "short",
+    "titre": "the beauty of #ramlabay #gozo #Malta #island #maltainwinter",
+    "langue": "en",
+    "chaine": "antonie onosimoski",
+    "date": "2026-12-23",
+    "duree": 19
+   },
+   {
+    "id": "Wne2BxATAmQ",
+    "format": "video",
+    "titre": "I Stay at the Ramla Bay Resort Malta",
+    "langue": "en",
+    "chaine": "MaltesePhil",
+    "date": "2026-12-17",
+    "duree": 2098
+   }
+  ]
+ },
+ "mediterranee-guides/malte/Xlendi": {
+  "fiche": "malte-gozo-xlendi",
+  "nom": "Xlendi",
+  "videos": [
+   {
+    "id": "9doBjXTiMQo",
+    "format": "short",
+    "titre": "Gozo z drona 🚁 zatoka Xlendi między klifami #shorts",
+    "langue": "pl",
+    "chaine": "Artur Tata",
+    "date": "2026-12-31",
+    "duree": 22
+   },
+   {
+    "id": "PZE5kI7j1hI",
+    "format": "short",
+    "titre": "Exploring Xlendi | #VisitGozo",
+    "langue": "en",
+    "chaine": "Visit Gozo",
+    "date": "2026-12-28",
+    "duree": 19
+   },
+   {
+    "id": "oZu6Dn1cR68",
+    "format": "short",
+    "titre": "XLENDI BAY,GOZO MALTA #malta #maltatourism #maltatravel #shorts #reels #viral #trending #ytshorts",
+    "langue": "hi",
+    "chaine": "Travel With Deogam",
+    "date": "2026-12-26",
+    "duree": 30
+   }
+  ]
+ },
+ "mediterranee-guides/malte/Grand Harbour Marina": {
+  "fiche": "malte-grand-harbour-marina",
+  "nom": "Grand Harbour Marina",
+  "videos": [
+   {
+    "id": "0Zo9AOdo7Hc",
+    "format": "short",
+    "titre": "Malta. The Grand Harbour.",
+    "langue": "en",
+    "chaine": "colin tipton",
+    "date": "2026-12-16",
+    "duree": 32
+   },
+   {
+    "id": "rzZUrH2zx4c",
+    "format": "video",
+    "titre": "Malta. Grand Harbour. Money Money Money.",
+    "langue": "en",
+    "chaine": "colin tipton",
+    "date": "2026-12-10",
+    "duree": 64
+   },
+   {
+    "id": "06WDjLYiaDs",
+    "format": "video",
+    "titre": "#7052 TRAVEL TIME - A Night Walk at the Marina Grand Harbour (Part 2) of Birgu, Malta, Europe",
+    "langue": "en",
+    "chaine": "TRAVEL TIME & TAILS",
+    "date": "2026-11-09",
+    "duree": 90
+   }
+  ]
+ },
+ "mediterranee-guides/malte/Kalkara — Marina": {
+  "fiche": "malte-kalkara-marina",
+  "nom": "Kalkara — Marina",
+  "videos": [
+   {
+    "id": "Oe9QzF1iwls",
+    "format": "short",
+    "titre": "Kalkara Harbour Ride 🇲🇹 | Discover Malta",
+    "langue": "en",
+    "chaine": "Lo-Fi Ride Malta",
+    "date": "2026-12-27",
+    "duree": 28
+   },
+   {
+    "id": "Zn9GkQ5pdjI",
+    "format": "video",
+    "titre": "Discovering Il-Kalkara: Malta’s Quiet Coastal Secret",
+    "langue": "fr",
+    "chaine": "Virtual Trip",
+    "date": "2025-06-20",
+    "duree": 120
+   }
+  ]
+ },
+ "mediterranee-guides/osm-mt/Laguna Marina": {
+  "fiche": "malte-laguna-marina",
+  "nom": "Laguna Marina",
+  "videos": [
+   {
+    "id": "Bs3sFZU-w_E",
+    "format": "short",
+    "titre": "¡La Laguna Azul (Blue Lagoon) de Comino es la mejor playa de Malta! | Qué ver y hacer en Gozo",
+    "langue": "es",
+    "chaine": "Perdiendo el Rumbo",
+    "date": "2025-09-20",
+    "duree": 58
+   }
+  ]
+ },
+ "mediterranee-guides/osm-mt/Manoel Island Yacht Marina": {
+  "fiche": "malte-manoel-island-yacht-marina",
+  "nom": "Manoel Island Yacht Marina",
+  "videos": [
+   {
+    "id": "qs9Dkk9RqtI",
+    "format": "short",
+    "titre": "Malta Manoel Island 2025 #shorts #trending #youtubeshorts #trendingshorts #viral #youtube #reels #yt",
+    "langue": "en",
+    "chaine": "VloggingMyItchyFeet",
+    "date": "2025-10-21",
+    "duree": 26
+   },
+   {
+    "id": "iaI-HR1QVGs",
+    "format": "video",
+    "titre": "Cruising around Manoel Island #malta #shortsfeeds #shorts #youtubeshorts #trendingreels #viralreels",
+    "langue": "en",
+    "chaine": "VloggingMyItchyFeet",
+    "date": "2025-08-16",
+    "duree": 158
+   },
+   {
+    "id": "gpEZ40pI0Ek",
+    "format": "short",
+    "titre": "Yachts on Manoel Island in Malta #shorts #youtubeshort #trendingshorts #ytshorts #traveling #travel",
+    "langue": "en",
+    "chaine": "VloggingMyItchyFeet",
+    "date": "2025-07-29",
+    "duree": 59
+   }
+  ]
+ },
+ "mediterranee-guides/malte/Marsaskala": {
+  "fiche": "malte-marsaskala",
+  "nom": "Marsaskala",
+  "videos": [
+   {
+    "id": "QWBkjdTClS8",
+    "format": "short",
+    "titre": "The Hidden Salt Pans of Marsaskala, Malta!",
+    "langue": "en",
+    "chaine": "London Veedu ",
+    "date": "2026-12-23",
+    "duree": 35
+   },
+   {
+    "id": "3m5GwSJyzeg",
+    "format": "video",
+    "titre": "Malta’s Forgotten War Shelters Beneath Marsaskala",
+    "langue": "en",
+    "chaine": "THE MORNING XEMX",
+    "date": "2026-12-19",
+    "duree": 139
+   },
+   {
+    "id": "z3SkleFKwY8",
+    "format": "video",
+    "titre": "Marsaskala Malta Life along Marsaskala Promenade - Malta Documentary about Living in Malta 4K",
+    "langue": "en",
+    "chaine": "Yet Another Traveller Channel",
+    "date": "2026-12-18",
+    "duree": 1312
+   }
+  ]
+ },
+ "mediterranee-guides/malte/Marsaxlokk": {
+  "fiche": "malte-marsaxlokk",
+  "nom": "Marsaxlokk",
+  "videos": [
+   {
+    "id": "QoQHfRt_Eh0",
+    "format": "short",
+    "titre": "These boats are watching you: Marsaxlokk, Malta",
+    "langue": "en",
+    "chaine": "Discover-Malta",
+    "date": "2027-01-01",
+    "duree": 16
+   },
+   {
+    "id": "gtqAfBotC0g",
+    "format": "short",
+    "titre": "marsaxlokk Malta",
+    "langue": "en",
+    "chaine": "TripLover",
+    "date": "2026-12-27",
+    "duree": 15
+   },
+   {
+    "id": "cLRMZOmbk3k",
+    "format": "video",
+    "titre": "Marsaxlokk - Malta [walking tour] NO TALK",
+    "langue": "mt",
+    "chaine": "Bez Pierniczenia",
+    "date": "2026-12-07",
+    "duree": 983
+   }
+  ]
+ },
+ "mediterranee-guides/malte/Mellieħa Bay — Għadira": {
+  "fiche": "malte-melliea-bay-gadira",
+  "nom": "Mellieħa Bay — Għadira",
+  "videos": [
+   {
+    "id": "96N__n7ZO4Y",
+    "format": "short",
+    "titre": "Malta's biggest sandy beach: Mellieħa Bay",
+    "langue": "en",
+    "chaine": "Discover-Malta",
+    "date": "2027-01-01",
+    "duree": 16
+   },
+   {
+    "id": "kqkA2WUhsFs",
+    "format": "video",
+    "titre": "Mellieha Bay, Malta - 20.10.2026",
+    "langue": "zx",
+    "chaine": "AdventuresOfReny",
+    "date": "2026-12-23",
+    "duree": 191
+   },
+   {
+    "id": "qmSJfDasiII",
+    "format": "video",
+    "titre": "MELLIEĦA (MALTA): From a Majestic Church to the Most Beautiful Sandy Beach! 🏖️🇲🇹",
+    "langue": "en",
+    "chaine": "Bite Sized Traveling",
+    "date": "2026-12-12",
+    "duree": 170
+   }
+  ]
+ },
+ "mediterranee-guides/malte/Msida & Ta' Xbiex — Marina": {
+  "fiche": "malte-msida-ta-xbiex-marina",
+  "nom": "Msida & Ta' Xbiex — Marina",
+  "videos": [
+   {
+    "id": "YpXaWpaspgA",
+    "format": "video",
+    "titre": "Malta 4K ☀️ | Sliema, Balluta Bay, St Julian's, Ta' Xbiex & Msida | Raw Engine",
+    "langue": "en",
+    "chaine": "Lo-Fi Ride Malta",
+    "date": "2026-11-14",
+    "duree": 1666
+   },
+   {
+    "id": "LLQG3JhtYTg",
+    "format": "short",
+    "titre": "MSIDA - Ta’ Xbiex Marina  🇲🇹",
+    "langue": "mt",
+    "chaine": "SDB ceylon 🇱🇰",
+    "date": "2024-11-19",
+    "duree": 50
+   }
+  ]
+ },
+ "mediterranee-guides/malte/Paradise Bay": {
+  "fiche": "malte-paradise-bay",
+  "nom": "Paradise Bay",
+  "videos": [
+   {
+    "id": "EHijM71ynew",
+    "format": "video",
+    "titre": "Paradise Bay Resort, Malta. Happy winter sojourn with Travel Aura and Nigel Cecil - a brief review",
+    "langue": "en",
+    "chaine": "Travel Aura",
+    "date": "2026-12-16",
+    "duree": 528
+   },
+   {
+    "id": "GFI4aI-YqiE",
+    "format": "video",
+    "titre": "Paradise Bay Resort ★★★★ Malta | Habitación, piscinas, buffet y excursión al Blue Lagoon de Comino",
+    "langue": "es",
+    "chaine": "David Martín López",
+    "date": "2026-11-06",
+    "duree": 550
+   },
+   {
+    "id": "lEtd-Fj2JIA",
+    "format": "short",
+    "titre": "Paradise bay Malta",
+    "langue": "pl",
+    "chaine": "Sebus.travel",
+    "date": "2026-10-25",
+    "duree": 27
+   }
+  ]
+ },
+ "mediterranee-guides/osm-mt/Portomaso Marina": {
+  "fiche": "malte-portomaso-marina",
+  "nom": "Portomaso Marina",
+  "videos": [
+   {
+    "id": "dSKz0kbYPdw",
+    "format": "video",
+    "titre": "Malta in December 🇲🇹 | Exploring Portomaso Marina, St. Julian’s | Luxury Yachts & 4K Walking Tour",
+    "langue": "en",
+    "chaine": "Wander DIY",
+    "date": "2026-12-27",
+    "duree": 1752
+   },
+   {
+    "id": "Y9XkoSsuAlE",
+    "format": "video",
+    "titre": "Portomaso Marina Malta 🇲🇹 Luxury Yachts & Beautiful Harbour | Malte Walking Tour",
+    "langue": "en",
+    "chaine": "Malak in Paris ",
+    "date": "2026-12-19",
+    "duree": 417
+   },
+   {
+    "id": "yAUvvU3I8ZI",
+    "format": "short",
+    "titre": "Portomaso Marina in Malta",
+    "langue": "en",
+    "chaine": "Madagascar trip",
+    "date": "2026-11-12",
+    "duree": 36
+   }
+  ]
+ },
+ "mediterranee-guides/osm-mt/Sa Maison Marina": {
+  "fiche": "malte-sa-maison-marina",
+  "nom": "Sa Maison Marina",
+  "videos": [
+   {
+    "id": "eAZik9Gi93g",
+    "format": "video",
+    "titre": "Malta EU - Sa Maison Marina & Gardens",
+    "langue": "mt",
+    "chaine": "High Flying Malta",
+    "date": "2023-12-26",
+    "duree": 195
+   }
+  ]
+ },
+ "mediterranee-guides/malte/St George's Bay": {
+  "fiche": "malte-st-georges-bay",
+  "nom": "St George's Bay",
+  "videos": [
+   {
+    "id": "VmaJJXQ5nq8",
+    "format": "video",
+    "titre": "Sliema to St. Julian’s Malta- Coastal Walk to St. George’s Bay",
+    "langue": "en",
+    "chaine": "Places Traveled",
+    "date": "2026-12-07",
+    "duree": 1612
+   },
+   {
+    "id": "6m3kobgGraA",
+    "format": "short",
+    "titre": "23°C & Sunny in Malta This November! 🇲🇹 St. George's Bay Waves",
+    "langue": "en",
+    "chaine": "What Matters Most with Jen",
+    "date": "2026-11-13",
+    "duree": 16
+   },
+   {
+    "id": "PChoBlePia0",
+    "format": "short",
+    "titre": "WHY IS THIS PATCH OF ST. GEORGE’S BAY STILL UNDEVELOPED?",
+    "langue": "en",
+    "chaine": "StJuliansUncensored",
+    "date": "2026-11-10",
+    "duree": 20
+   }
+  ]
+ },
+ "mediterranee-guides/malte/St Paul's Bay — Mistra": {
+  "fiche": "malte-st-pauls-bay-mistra",
+  "nom": "St Paul's Bay — Mistra",
+  "videos": [
+   {
+    "id": "HKVOF9MKqUk",
+    "format": "video",
+    "titre": "St. Julian’s, Sliema or St. Paul’s Bay? 🇲🇹 | Malta Travel Guide",
+    "langue": "en",
+    "chaine": "World Beyond",
+    "date": "2026-11-28",
+    "duree": 748
+   },
+   {
+    "id": "stHg9-hAT4c",
+    "format": "video",
+    "titre": "Is St. Paul’s Bay a Good Area to Stay in Malta? 🇲🇹",
+    "langue": "en",
+    "chaine": "Elisa Maria",
+    "date": "2026-11-23",
+    "duree": 754
+   },
+   {
+    "id": "o3KDeKbBEXQ",
+    "format": "video",
+    "titre": "MALTA - STRAWBERRY DAQUIRI AND WEED SHOPS ST. PAULS BAY",
+    "langue": "en",
+    "chaine": "Aldo's Journeys",
+    "date": "2026-11-22",
+    "duree": 653
+   }
+  ]
+ },
+ "mediterranee-guides/malte/St Thomas Bay": {
+  "fiche": "malte-st-thomas-bay",
+  "nom": "St Thomas Bay",
+  "videos": [
+   {
+    "id": "4NmvomqQVA0",
+    "format": "video",
+    "titre": "Ride With Me to St. Thomas Bay | Malta",
+    "langue": "en",
+    "chaine": "Lo-Fi Ride Malta",
+    "date": "2026-12-29",
+    "duree": 497
+   },
+   {
+    "id": "F8Jc7xNrjjE",
+    "format": "video",
+    "titre": "4K/60FPS ⛵ St. Thomas's Bay ⛵ Marsaskala. Malta. Sunday 27 Dec 2026 ⛵",
+    "langue": "mt",
+    "chaine": "harryrambler",
+    "date": "2026-12-27",
+    "duree": 429
+   },
+   {
+    "id": "dZT-w6a8_4s",
+    "format": "video",
+    "titre": "4K/60FPS🚶Evening stroll along St Thomas Bay. Marsaskala. Malta. Sat 21 Nov 2026🚶",
+    "langue": "en",
+    "chaine": "harryrambler",
+    "date": "2026-11-21",
+    "duree": 1233
+   }
+  ]
+ },
+ "atlantique-guides/maroc-atlantique/Agadir": {
+  "fiche": "maroc-cote-atlantique-du-maroc-agadir",
+  "nom": "Agadir",
+  "videos": [
+   {
+    "id": "iv2JrZD_WvA",
+    "format": "short",
+    "titre": "Imourane Beach, Agadir Morocco 🇲🇦 | Stunning Atlantic Coast #Shorts",
+    "langue": "zx",
+    "chaine": "AndrzejTravels",
+    "date": "2026-12-28",
+    "duree": 29
+   },
+   {
+    "id": "UxW3Xm-GRew",
+    "format": "short",
+    "titre": "Agadir: une vue panoramique",
+    "langue": "fr",
+    "chaine": "hinda mark",
+    "date": "2026-12-23",
+    "duree": 30
+   },
+   {
+    "id": "awSHV2w627E",
+    "format": "video",
+    "titre": "voici 5 plages à absolument tester à agadir au maroc",
+    "langue": "fr",
+    "chaine": "VOYAGE AU MAROC 🇲🇦",
+    "date": "2026-11-08",
+    "duree": 70
+   }
+  ]
+ },
+ "atlantique-guides/maroc-atlantique/Casablanca": {
+  "fiche": "maroc-cote-atlantique-du-maroc-casablanca",
+  "nom": "Casablanca",
+  "videos": [
+   {
+    "id": "yK3IcjwcXqs",
+    "format": "video",
+    "titre": "Casablanca 🇲🇦: A City of Beauty, Light and Contrasts | Morocco in Pictures #CasablancaViews #Morocco",
+    "langue": "en",
+    "chaine": "WanderSoul",
+    "date": "2026-12-18",
+    "duree": 105
+   },
+   {
+    "id": "MMuz1eD2FHM",
+    "format": "short",
+    "titre": "🇲🇦 Ain Diab Beach Lalla Meriem Casablanca Morocco🌊 #shorts",
+    "langue": "en",
+    "chaine": "Beach Escape",
+    "date": "2026-12-18",
+    "duree": 21
+   },
+   {
+    "id": "FSLp0dj1EWg",
+    "format": "short",
+    "titre": "Casablanca côté mer 🌊 Une magnifique balade face à l'Atlantique 🇲🇦 | POV 4K #Shorts",
+    "langue": "zx",
+    "chaine": "CasaBlanca Street POV",
+    "date": "2026-11-24",
+    "duree": 51
+   }
+  ]
+ },
+ "atlantique-guides/maroc-atlantique/Dakhla": {
+  "fiche": "maroc-cote-atlantique-du-maroc-dakhla",
+  "nom": "Dakhla",
+  "videos": [
+   {
+    "id": "mMR8uyL9C7k",
+    "format": "video",
+    "titre": "pourquoi le Maroc construit un port en plein désert à Dakhla ?",
+    "langue": "fr",
+    "chaine": "Maghreb News",
+    "date": "2026-12-16",
+    "duree": 666
+   },
+   {
+    "id": "kV-sn2upvFg",
+    "format": "short",
+    "titre": "L’ambassadeur de France au Maroc en visite à Dakhla dans le cadre du partenariat renforcé",
+    "langue": "fr",
+    "chaine": "Medi1TV Afrique",
+    "date": "2026-11-23",
+    "duree": 50
+   },
+   {
+    "id": "HKqun8lvJcI",
+    "format": "short",
+    "titre": "Dakhla🐪L’île Du Dragon 🐉,La Dune Blanche, #dakhla #اكسبلور #morocco",
+    "langue": "fr",
+    "chaine": "IM95",
+    "date": "2026-11-20",
+    "duree": 58
+   }
+  ]
+ },
+ "atlantique-guides/maroc-atlantique/Essaouira": {
+  "fiche": "maroc-cote-atlantique-du-maroc-essaouira",
+  "nom": "Essaouira",
+  "videos": [
+   {
+    "id": "wHQ5990oWKo",
+    "format": "short",
+    "titre": "Road trip au Maroc : ESSAOUIRA 🇲🇦 Promenade sur les remparts face à l'océan Atlantique !",
+    "langue": "fr",
+    "chaine": "Rêves, Voyages & Rencontres | Thierry Eusèbe –",
+    "date": "2026-12-18",
+    "duree": 28
+   },
+   {
+    "id": "8eKKav1UfeA",
+    "format": "short",
+    "titre": "Essaouira city morocco 🇲🇦",
+    "langue": "ar",
+    "chaine": "Maskour Salah",
+    "date": "2026-12-01",
+    "duree": 48
+   },
+   {
+    "id": "ZOc7lKJcN8w",
+    "format": "video",
+    "titre": "QUE FAIRE À ESSAOUIRA | 15 choses incontournables à visiter | Guide Voyage : Que voir AU MAROC",
+    "langue": "fr",
+    "chaine": "COMPARALY | Voyage & Conseils",
+    "date": "2026-09-25",
+    "duree": 184
+   }
+  ]
+ },
+ "atlantique-guides/maroc-atlantique/Mohammedia": {
+  "fiche": "maroc-cote-atlantique-du-maroc-mohammedia",
+  "nom": "Mohammedia",
+  "videos": [
+   {
+    "id": "ozUsC6RrrJQ",
+    "format": "video",
+    "titre": "Pêche en mer à Mohammedia | الصيد فالبحر بالمحمدية 🎣 لحظات لا تُفوّت",
+    "langue": "ar",
+    "chaine": "Yallaho M3ana - Zahra wa Mohammed",
+    "date": "2026-07-22",
+    "duree": 779
+   },
+   {
+    "id": "GnO18YTLVdk",
+    "format": "short",
+    "titre": "La galère portugaise, la vessie de mer ou Physalie à Mohammedia, Maroc. Ne pas toucher ! ",
+    "langue": "fr",
+    "chaine": "Dorina Ro",
+    "date": "2026-05-17",
+    "duree": 60
+   },
+   {
+    "id": "VQSEc7Mts3U",
+    "format": "video",
+    "titre": "Mohammedia : La Ville Des Fleurs",
+    "langue": "ar",
+    "chaine": "SAAIDSAGHOUR",
+    "date": "2025-07-09",
+    "duree": 1963
+   }
+  ]
+ },
+ "atlantique-guides/maroc-atlantique/Rabat": {
+  "fiche": "maroc-cote-atlantique-du-maroc-rabat",
+  "nom": "Rabat",
+  "videos": [
+   {
+    "id": "xf-RszpcdjE",
+    "format": "video",
+    "titre": "RABAT, Morocco: The Capital of Morocco 🇲🇦 | Complete City Tour",
+    "langue": "it",
+    "chaine": "Earth Photart",
+    "date": "2026-12-31",
+    "duree": 1811
+   },
+   {
+    "id": "HtowDkqT4QM",
+    "format": "video",
+    "titre": "Rabat avec Houria 2027 🇲🇦 Kasbah des Oudayas, Tour Hassan et Médina",
+    "langue": "fr",
+    "chaine": "Houria du Maroc",
+    "date": "2026-12-28",
+    "duree": 242
+   },
+   {
+    "id": "wsvc1m6-8Wo",
+    "format": "short",
+    "titre": "Discover Rabat, Morocco 🇲🇦 | A Breathtaking View of the Atlantic Ocean",
+    "langue": "en",
+    "chaine": "Discover Rabat 4K ",
+    "date": "2026-12-13",
+    "duree": 17
+   }
+  ]
+ },
+ "mediterranee-guides/maroc-mediterraneen/Al Hoceïma": {
+  "fiche": "maroc-cote-mediterraneenne-du-maroc-al-hoceima",
+  "nom": "Al Hoceïma",
+  "videos": [
+   {
+    "id": "vqeCAroqnKY",
+    "format": "video",
+    "titre": "Tanger-Tétouan-Al Hoceïma : le Nord du Maroc comme vous ne l'avez jamais vu..",
+    "langue": "fr",
+    "chaine": "MAROCULTURE",
+    "date": "2026-11-22",
+    "duree": 149
+   },
+   {
+    "id": "VqnyKABc4pM",
+    "format": "short",
+    "titre": "Al Hoceima Morocco 4K | Mediterranean Beaches & Hidden Coastal Gems",
+    "langue": "en",
+    "chaine": "Worth Going",
+    "date": "2026-10-31",
+    "duree": 55
+   },
+   {
+    "id": "puRBddydJNM",
+    "format": "video",
+    "titre": "Tourisme à al hoceima Morocco 🇲🇦",
+    "langue": "fr",
+    "chaine": "époxy, polyuréthane  pour revêtement de béton ",
+    "date": "2026-10-16",
+    "duree": 168
+   }
+  ]
+ },
+ "mediterranee-guides/maroc-mediterraneen/Saïdia": {
+  "fiche": "maroc-cote-mediterraneenne-du-maroc-saidia",
+  "nom": "Saïdia",
+  "videos": [
+   {
+    "id": "zYABZz-dWl4",
+    "format": "video",
+    "titre": "أجواء مشمسة وبحر هاديء في يوم السبت بالسعيدية 🇲🇦 جولة ممتعة في الجوهرة الزرقاء 👌 Saïdia 🩵",
+    "langue": "ar",
+    "chaine": "Houssam vlog",
+    "date": "2026-12-05",
+    "duree": 2117
+   },
+   {
+    "id": "Y2FJow2oARM",
+    "format": "video",
+    "titre": "SAÏDIA 🇲🇦Le paradis bleu du Maroc",
+    "langue": "fr",
+    "chaine": "travelmaroc30",
+    "date": "2026-11-17",
+    "duree": 77
+   },
+   {
+    "id": "tzIn25Jq2ys",
+    "format": "short",
+    "titre": "SAIDIA – modrá perla MAROKA",
+    "langue": "sk",
+    "chaine": "Hydrotour",
+    "date": "2026-10-19",
+    "duree": 49
+   }
+  ]
+ },
+ "mediterranee-guides/maroc-mediterraneen/Smir": {
+  "fiche": "maroc-cote-mediterraneenne-du-maroc-smir",
+  "nom": "Smir",
+  "videos": [
+   {
+    "id": "l8U3o94mJR4",
+    "format": "short",
+    "titre": "📍Marina Smir, Tetouan, Morocco ✨️😍",
+    "langue": "fr",
+    "chaine": "Safir | سافِر",
+    "date": "2026-07-14",
+    "duree": 23
+   },
+   {
+    "id": "FriG7YuEWrQ",
+    "format": "video",
+    "titre": "🚗 Voyage de M’diq à Fnideq | Marina Smir & Plage Ryfiyin 🌊✨",
+    "langue": "fr",
+    "chaine": "AFRASAN",
+    "date": "2025-08-23",
+    "duree": 282
+   },
+   {
+    "id": "pbbsfIHx2EE",
+    "format": "video",
+    "titre": "Marina Smir Beach Tetouan Morocco شاطئ مارينا سمير تطوان المغرب لسعني قنديل البحر",
+    "langue": "ar",
+    "chaine": "Hanna Life",
+    "date": "2023-06-19",
+    "duree": 497
+   }
+  ]
+ },
+ "mediterranee-guides/maroc-mediterraneen/Tanger": {
+  "fiche": "maroc-cote-mediterraneenne-du-maroc-tanger",
+  "nom": "Tanger",
+  "videos": [
+   {
+    "id": "-eLD1D5x_Gs",
+    "format": "video",
+    "titre": "Tanger porte le nom d'une femme ?! 🇲🇦 | Blad Argan, épisode 3",
+    "langue": "fr",
+    "chaine": "Blad Argan",
+    "date": "2026-12-26",
+    "duree": 133
+   },
+   {
+    "id": "-CxH7utyjjw",
+    "format": "video",
+    "titre": "Week-end à Tanger : entre mer et océan | TF1 INFO",
+    "langue": "fr",
+    "chaine": "TF1 INFO",
+    "date": "2026-11-22",
+    "duree": 459
+   },
+   {
+    "id": "ZvLoxpQgvMc",
+    "format": "video",
+    "titre": "Tanger 🇲🇦 au coucher du soleil | Malabata & Avenue Mohammed VI en 4K",
+    "langue": "fr",
+    "chaine": "Farid Explore",
+    "date": "2026-11-10",
+    "duree": 906
+   }
+  ]
+ },
  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Cafard / Grande Anse du Diamant": {
   "fiche": "martinique-anses-d-arlet-et-diamant-anse-cafard-grande-anse-du-diamant",
   "nom": "Anse Cafard",
@@ -40844,6 +41681,21 @@
    }
   ]
  },
+ "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Baie du Galion / Spoutourne": {
+  "fiche": "martinique-cote-atlantique-baie-du-galion-spoutourne",
+  "nom": "Baie du Galion",
+  "videos": [
+   {
+    "id": "wzhdNGAQiUw",
+    "format": "video",
+    "titre": "Randonnée à l'anse Spoutourne - Petite boucle de 2h - Tartane -  4K",
+    "langue": "fr",
+    "chaine": "Frédéric ACHEEN",
+    "date": "2025-04-09",
+    "duree": 474
+   }
+  ]
+ },
  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlet Chancel": {
   "fiche": "martinique-cote-atlantique-ilet-chancel",
   "nom": "Îlet Chancel",
@@ -40865,6 +41717,54 @@
     "chaine": "ATOUT DRONE 76",
     "date": "2024-10-06",
     "duree": 182
+   }
+  ]
+ },
+ "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlet Madame / Pointe La Rose": {
+  "fiche": "martinique-cote-atlantique-ilet-madame-pointe-la-rose",
+  "nom": "Îlet Madame",
+  "videos": [
+   {
+    "id": "ZIMBhvkaMsM",
+    "format": "video",
+    "titre": "UN DERNIER HOMMAGE A ROSALIE ROSE MOUFLARD 88 ANS. DD NEWS MARTINIQUE",
+    "langue": "fr",
+    "chaine": "DD NEWS MARTINIQUE",
+    "date": "2023-04-22",
+    "duree": 368
+   }
+  ]
+ },
+ "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlets Oscar et Thierry / Baignoire de Joséphine": {
+  "fiche": "martinique-cote-atlantique-ilets-oscar-et-thierry-baignoire-de-josephine",
+  "nom": "Îlets Oscar et Thierry",
+  "videos": [
+   {
+    "id": "lMsKIeKfeGM",
+    "format": "video",
+    "titre": "Excursion Baignoire de Joséphine en petit comité en Martinique",
+    "langue": "fr",
+    "chaine": "Scheherazade excursions Martinique",
+    "date": "2026-10-11",
+    "duree": 66
+   },
+   {
+    "id": "5rpmEA_O9PQ",
+    "format": "video",
+    "titre": "Excursion Journée Catamaran Fonds blancs à la baignoire de Joséphine",
+    "langue": "fr",
+    "chaine": "Scheherazade excursions Martinique",
+    "date": "2026-10-08",
+    "duree": 162
+   },
+   {
+    "id": "RXQ4G6kJUMU",
+    "format": "short",
+    "titre": "Sortie bateau aux ilets du François, baignoire de Joséphine et mangrove",
+    "langue": "fr",
+    "chaine": "Excursions Beyond the Beach",
+    "date": "2026-07-30",
+    "duree": 59
    }
   ]
  },
@@ -41390,6 +42290,39 @@
    }
   ]
  },
+ "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse à Voile / Anse Couleuvre / Anse Céron": {
+  "fiche": "martinique-nord-caraibe-anse-a-voile-anse-couleuvre-anse-ceron",
+  "nom": "Anse à Voile",
+  "videos": [
+   {
+    "id": "lQvZT7nZtNI",
+    "format": "short",
+    "titre": "Anse Couleuvre dans le Nord Caraïbes!!",
+    "langue": "fr",
+    "chaine": "Liveyourdreams ",
+    "date": "2026-05-12",
+    "duree": 39
+   },
+   {
+    "id": "9zDnkhSwE6c",
+    "format": "video",
+    "titre": "Randonnée de l’anse couleuvre en Martinique. Cascade et mygale !!!",
+    "langue": "fr",
+    "chaine": "Le Globe Croqueur",
+    "date": "2024-08-05",
+    "duree": 140
+   },
+   {
+    "id": "XIzRnRKUZy0",
+    "format": "video",
+    "titre": "Anse Couleuvre et Cascade Couleuvre: Faut-il réellement les Visiter ? Notre Avis Honnête !",
+    "langue": "fr",
+    "chaine": "TIC & TAC Les Aventuriers",
+    "date": "2024-02-06",
+    "duree": 1181
+   }
+  ]
+ },
  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Bellefontaine": {
   "fiche": "martinique-nord-caraibe-bellefontaine",
   "nom": "Bellefontaine",
@@ -41588,6 +42521,780 @@
    }
   ]
  },
+ "ocean-indien-guides/maurice/Black River / Tamarin": {
+  "fiche": "maurice-black-river-tamarin",
+  "nom": "Black River",
+  "videos": [
+   {
+    "id": "iHRy2U_dFHU",
+    "format": "video",
+    "titre": "MAURITIUS BLACK RIVER GORGE @zaheeroree3212 #roshnizaheer_forever",
+    "langue": "en",
+    "chaine": "Roshni Dindoyal",
+    "date": "2026-12-08",
+    "duree": 101
+   },
+   {
+    "id": "2aJzVML7WDo",
+    "format": "short",
+    "titre": "Mauritius Catamaran Cruise 🇲🇺🌊 Boat Tour at Black River Tamarin #shorts #mauritius #catamaran",
+    "langue": "zx",
+    "chaine": "Roamran",
+    "date": "2026-11-14",
+    "duree": 59
+   },
+   {
+    "id": "PA9ONM02rxs",
+    "format": "video",
+    "titre": "We Found Gollum Waterfall! | Black River Gorges Hike POV 🇲🇺",
+    "langue": "zx",
+    "chaine": "Deeroo Lost",
+    "date": "2026-10-31",
+    "duree": 288
+   }
+  ]
+ },
+ "ocean-indien-guides/maurice/Grand Baie": {
+  "fiche": "maurice-grand-baie",
+  "nom": "Grand Baie",
+  "videos": [
+   {
+    "id": "eWmFYtw6v1E",
+    "format": "video",
+    "titre": "Grand Baie Mauritius 🇲🇺 1st Jan 2027 | Vijaypal Yadav ",
+    "langue": "hi",
+    "chaine": "Vijaypal Yadav",
+    "date": "2027-01-01",
+    "duree": 296
+   },
+   {
+    "id": "e5k_yoIa59w",
+    "format": "video",
+    "titre": "Grand Baie, Mauritius",
+    "langue": "en",
+    "chaine": "TourOnePlanet",
+    "date": "2026-12-23",
+    "duree": 119
+   },
+   {
+    "id": "NCS_SzO7RUA",
+    "format": "video",
+    "titre": "Grand baie mauritius | grand baie bazar mauritius walking tour |grand baie beach |mauritius shopping",
+    "langue": "hi",
+    "chaine": "Aarti and Parth vlogs",
+    "date": "2026-12-17",
+    "duree": 744
+   }
+  ]
+ },
+ "ocean-indien-guides/maurice/Mahébourg / Blue Bay": {
+  "fiche": "maurice-mahebourg-blue-bay",
+  "nom": "Mahébourg",
+  "videos": [
+   {
+    "id": "GfE4z_OJpxs",
+    "format": "video",
+    "titre": "Living in Mahébourg, Mauritius: Blue Bay, Pointe d'Esny, house prices and beaches (2026)",
+    "langue": "en",
+    "chaine": "Noukaz",
+    "date": "2026-12-30",
+    "duree": 398
+   },
+   {
+    "id": "6pUo_UTZ7D4",
+    "format": "short",
+    "titre": "Régate à Mahébourg, Ile Maurice",
+    "langue": "fr",
+    "chaine": "Famille au Soleil",
+    "date": "2026-12-22",
+    "duree": 45
+   },
+   {
+    "id": "uxPYojtHDLs",
+    "format": "video",
+    "titre": "Vlog 6: 📍 Solo Trip in Mahébourg",
+    "langue": "en",
+    "chaine": "Mauritian_feed",
+    "date": "2026-12-22",
+    "duree": 120
+   }
+  ]
+ },
+ "ocean-indien-guides/maurice/Port Louis": {
+  "fiche": "maurice-port-louis",
+  "nom": "Port Louis",
+  "videos": [
+   {
+    "id": "DLa2nUeCOGg",
+    "format": "video",
+    "titre": "Feux d'artifice du Nouvel An 2027 : vue panoramique de Port-Louis jusqu'au littoral nord",
+    "langue": "fr",
+    "chaine": "INFORMUS",
+    "date": "2026-12-31",
+    "duree": 444
+   },
+   {
+    "id": "9Q1AZHpf178",
+    "format": "video",
+    "titre": "24 December Christmas Eve in Port Louis | Crowded | Best places for Christmas Shopping ",
+    "langue": "hi",
+    "chaine": "Sooper Vlog",
+    "date": "2026-12-24",
+    "duree": 944
+   },
+   {
+    "id": "iQtkFKFx3XM",
+    "format": "video",
+    "titre": "Port Louis Christmas Shopping in Mauritius 🇲🇺 | Busy Streets, Markets & Festive Vibes! 🎄",
+    "langue": "hi",
+    "chaine": "Nomadic Tanveer ",
+    "date": "2026-12-21",
+    "duree": 1817
+   }
+  ]
+ },
+ "ocean-indien-guides/osm-mu/Anse Mourouk": {
+  "fiche": "maurice-rodrigues-anse-mourouk",
+  "nom": "Anse Mourouk",
+  "videos": [
+   {
+    "id": "SDQev0eBj6U",
+    "format": "video",
+    "titre": "C Rodrigues Mourouk , Rodrigues Island, Mauritius | Travel With Mayra",
+    "langue": "en",
+    "chaine": "Travel With Mayra",
+    "date": "2026-09-16",
+    "duree": 207
+   },
+   {
+    "id": "XfBgqNVIJlY",
+    "format": "short",
+    "titre": "Mourouk Beach Mauritius | Beach Guide #Shorts",
+    "langue": "en",
+    "chaine": "Mauritius Beach Life",
+    "date": "2026-08-25",
+    "duree": 19
+   },
+   {
+    "id": "cgftlwtRTqs",
+    "format": "video",
+    "titre": "Rodrigue 2026 - Mourouk to Graviers",
+    "langue": "en",
+    "chaine": "Soonil Sawaram",
+    "date": "2026-08-10",
+    "duree": 530
+   }
+  ]
+ },
+ "ocean-indien-guides/maurice/Port Mathurin": {
+  "fiche": "maurice-rodrigues-port-mathurin",
+  "nom": "Port Mathurin",
+  "videos": [
+   {
+    "id": "UTNmAiZ8C_A",
+    "format": "video",
+    "titre": "une journee seule a port mathurin rodrigues",
+    "langue": "fr",
+    "chaine": "kristina Simply",
+    "date": "2026-11-09",
+    "duree": 76
+   },
+   {
+    "id": "pTzFZ2Eg_1Y",
+    "format": "short",
+    "titre": "Port Mathurin from point monir #travel #rodrigues #island  #peace #views # #amazingdestinations",
+    "langue": "en",
+    "chaine": "Varun Blue Marlin ",
+    "date": "2026-09-13",
+    "duree": 51
+   },
+   {
+    "id": "67E8QeiLy1M",
+    "format": "short",
+    "titre": "Port Mathurin Rodrigues island. #views #rodrigues #island #peace #paradise #heaven #beautiful",
+    "langue": "en",
+    "chaine": "Varun Blue Marlin ",
+    "date": "2026-09-08",
+    "duree": 34
+   }
+  ]
+ },
+ "ocean-indien-guides/mayotte/Bouéni": {
+  "fiche": "mayotte-grande-terre-boueni",
+  "nom": "Bouéni",
+  "videos": [
+   {
+    "id": "8UiQ_ksGWms",
+    "format": "video",
+    "titre": "Marine Le Pen reçue par ses partisans à Boueni",
+    "langue": "fr",
+    "chaine": "Mayotte la 1ère",
+    "date": "2026-12-13",
+    "duree": 110
+   }
+  ]
+ },
+ "ocean-indien-guides/mayotte/Mamoudzou": {
+  "fiche": "mayotte-grande-terre-mamoudzou",
+  "nom": "Mamoudzou",
+  "videos": [
+   {
+    "id": "lhDBURF3Qjg",
+    "format": "video",
+    "titre": "Backpacking A Bench In Mamoudzou Mayotte Where I Wrote Average Inhabitant - July 2025",
+    "langue": "en",
+    "chaine": "Jonny Blair",
+    "date": "2025-11-15",
+    "duree": 117
+   },
+   {
+    "id": "wRSR4D5crGc",
+    "format": "video",
+    "titre": "Shared Taxi Trying To Find L'Escale Hostel In Mamoudzou - Grande-Terre - Mayotte - July 2025",
+    "langue": "en",
+    "chaine": "Jonny Blair",
+    "date": "2025-08-02",
+    "duree": 76
+   },
+   {
+    "id": "uUpghrg1pco",
+    "format": "video",
+    "titre": "Reality Reflection 18 Years Travel Blogging From Mamoudzou - Grande-Terre - Mayotte - July 2025",
+    "langue": "en",
+    "chaine": "Jonny Blair",
+    "date": "2025-08-02",
+    "duree": 593
+   }
+  ]
+ },
+ "ocean-indien-guides/mayotte/Dzaoudzi": {
+  "fiche": "mayotte-petite-terre-dzaoudzi",
+  "nom": "Dzaoudzi",
+  "videos": [
+   {
+    "id": "scnndW6EQ6w",
+    "format": "video",
+    "titre": "Chigoma fête de la Mairie de Dzaoudzi ",
+    "langue": "fr",
+    "chaine": "Oudjama Wa Petite-Terre",
+    "date": "2026-05-20",
+    "duree": 650
+   },
+   {
+    "id": "RW2eeTI16dM",
+    "format": "video",
+    "titre": "Freddy Novou : le nouveau maire de Dzaoudzi Labattoir était l'invité du journal",
+    "langue": "fr",
+    "chaine": "Mayotte la 1ère",
+    "date": "2026-04-15",
+    "duree": 460
+   },
+   {
+    "id": "KIntjxd-2iY",
+    "format": "video",
+    "titre": "Mayotte la 1ère bat la campagne – étape à Dzaoudzi-Labattoir",
+    "langue": "fr",
+    "chaine": "Mayotte la 1ère",
+    "date": "2026-02-26",
+    "duree": 436
+   }
+  ]
+ },
+ "mediterranee-guides/osm-mc/Port de Fontvieille": {
+  "fiche": "monaco-port-de-fontvieille",
+  "nom": "Port de Fontvieille",
+  "videos": [
+   {
+    "id": "2UV133yhn6g",
+    "format": "short",
+    "titre": "Port de Fontvieille, Monaco | From the Cactus-Lined Cliff to the Mediterranean",
+    "langue": "en",
+    "chaine": "MonacoLife official 🇲🇨",
+    "date": "2026-12-09",
+    "duree": 25
+   },
+   {
+    "id": "fcUmtmB0J74",
+    "format": "short",
+    "titre": "Monaco from Above | A Red-and-White Boat in Port de Fontvieille",
+    "langue": "en",
+    "chaine": "MonacoLife official 🇲🇨",
+    "date": "2026-12-08",
+    "duree": 21
+   },
+   {
+    "id": "Gd7_avPApog",
+    "format": "short",
+    "titre": "Monaco from Above | The Cliff and Yachts of Port de Fontvieille",
+    "langue": "en",
+    "chaine": "MonacoLife official 🇲🇨",
+    "date": "2026-12-06",
+    "duree": 29
+   }
+  ]
+ },
+ "mediterranee-guides/osm-mc/Port Hercule de Monaco": {
+  "fiche": "monaco-port-hercule-de-monaco",
+  "nom": "Port Hercule de Monaco",
+  "videos": [
+   {
+    "id": "QgzLrQ5NVlA",
+    "format": "video",
+    "titre": "Monaco superyacht marina Port Hercule harbour. ",
+    "langue": "en",
+    "chaine": "B.G Travel",
+    "date": "2027-01-01",
+    "duree": 1022
+   },
+   {
+    "id": "yQFwmVWgbgo",
+    "format": "short",
+    "titre": "Monaco from Above: A Winter Panorama of Port Hercule",
+    "langue": "en",
+    "chaine": "MonacoLife official 🇲🇨",
+    "date": "2027-01-01",
+    "duree": 29
+   },
+   {
+    "id": "EVr1-diyugM",
+    "format": "short",
+    "titre": "Monaco’s Port Hercule: From Skyline to Mediterranean",
+    "langue": "en",
+    "chaine": "MonacoLife official 🇲🇨",
+    "date": "2026-12-31",
+    "duree": 24
+   }
+  ]
+ },
+ "mediterranee-guides/osm-me/Bigova": {
+  "fiche": "montenegro-bigova",
+  "nom": "Bigova",
+  "videos": [
+   {
+    "id": "4uuB4KYoXfA",
+    "format": "video",
+    "titre": "bigova bay  - Montenegro 🇲🇪",
+    "langue": "de",
+    "chaine": "Yael Palomera",
+    "date": "2026-10-12",
+    "duree": 170
+   },
+   {
+    "id": "s4_l856RBFo",
+    "format": "video",
+    "titre": "Bigova ~ Boka Kotorska II Discover Montenegro in colour ™ #bayofkotor 🌊⚓🎣",
+    "langue": "en",
+    "chaine": "Discover Montenegro",
+    "date": "2024-11-09",
+    "duree": 290
+   },
+   {
+    "id": "dRB5k534FHY",
+    "format": "video",
+    "titre": "Bigova Kotor Montenegro 🇲🇪 Picturesque fishing village ☀️ 2023 4k 60fps Walking Tour - with Captions",
+    "langue": "en",
+    "chaine": "Nature Strolls ",
+    "date": "2023-09-13",
+    "duree": 471
+   }
+  ]
+ },
+ "mediterranee-guides/montenegro/Budva port": {
+  "fiche": "montenegro-budva-port",
+  "nom": "Budva port",
+  "videos": [
+   {
+    "id": "2pG8oa69ITQ",
+    "format": "short",
+    "titre": "Budva, Montenegro is very beautiful❤️😱",
+    "langue": "en",
+    "chaine": "Mr. Detector Scooty",
+    "date": "2026-12-31",
+    "duree": 18
+   },
+   {
+    "id": "niN5m0ESDc4",
+    "format": "video",
+    "titre": "E249 – Almost Out of Fuel in Montenegro! Exploring Budva, Tivat & Kotor",
+    "langue": "en",
+    "chaine": "Sailing No Regrets",
+    "date": "2026-12-26",
+    "duree": 1360
+   },
+   {
+    "id": "1t0ZF12C8Xs",
+    "format": "short",
+    "titre": "Port in Budva. Montenegro. Port w Budvie. Czarnogóra #balkan #travel #europe",
+    "langue": "en",
+    "chaine": "qentet",
+    "date": "2026-11-30",
+    "duree": 54
+   }
+  ]
+ },
+ "mediterranee-guides/montenegro/Kotor marina": {
+  "fiche": "montenegro-kotor-marina",
+  "nom": "Kotor marina",
+  "videos": [
+   {
+    "id": "niN5m0ESDc4",
+    "format": "video",
+    "titre": "E249 – Almost Out of Fuel in Montenegro! Exploring Budva, Tivat & Kotor",
+    "langue": "en",
+    "chaine": "Sailing No Regrets",
+    "date": "2026-12-26",
+    "duree": 1360
+   },
+   {
+    "id": "tRYfTiihgMk",
+    "format": "short",
+    "titre": "⚓ Waterfront Scenes in Kotor 🇲🇪",
+    "langue": "en",
+    "chaine": "Raw Travel Moments",
+    "date": "2026-12-15",
+    "duree": 57
+   },
+   {
+    "id": "ECP1ImwXajI",
+    "format": "short",
+    "titre": "IL NAUTICS Speed Boat Tour Kotor Montenegro to Blue Cave with Aleksandar Radovic +38269646363",
+    "langue": "en",
+    "chaine": "IL NAUTICS VIP BOAT TOUR Montenegro",
+    "date": "2026-12-12",
+    "duree": 20
+   }
+  ]
+ },
+ "mediterranee-guides/montenegro/Lazure Marina": {
+  "fiche": "montenegro-lazure-marina",
+  "nom": "Lazure Marina",
+  "videos": [
+   {
+    "id": "UL9Oy1NqJbg",
+    "format": "short",
+    "titre": "Art Experience at Lazure Hotel & Marina, Montenegro | Ivana Milić",
+    "langue": "sr",
+    "chaine": "Ivana Milic ART&MORE",
+    "date": "2026-12-18",
+    "duree": 15
+   },
+   {
+    "id": "hMi6FFlolvc",
+    "format": "short",
+    "titre": "Sunrise in Lazure Marina",
+    "langue": "en",
+    "chaine": "Mikolos",
+    "date": "2026-12-09",
+    "duree": 24
+   },
+   {
+    "id": "8toIoCZonu4",
+    "format": "short",
+    "titre": "A Dreamy Day at Lazure Marina ⛵✨",
+    "langue": "en",
+    "chaine": "Nature Lens",
+    "date": "2026-11-01",
+    "duree": 32
+   }
+  ]
+ },
+ "mediterranee-guides/montenegro/Luštica Bay Marina": {
+  "fiche": "montenegro-lustica-bay-marina",
+  "nom": "Luštica Bay Marina",
+  "videos": [
+   {
+    "id": "HqrIIgIYM1g",
+    "format": "video",
+    "titre": "A Private Mediterranean Retreat | Luštica Bay, Montenegro",
+    "langue": "ru",
+    "chaine": "Prime real estate Montenegro",
+    "date": "2026-12-23",
+    "duree": 75
+   },
+   {
+    "id": "W8hYGPauWAU",
+    "format": "short",
+    "titre": "Walking  Luštica - Part 1",
+    "langue": "en",
+    "chaine": "Mikolos",
+    "date": "2026-12-21",
+    "duree": 54
+   },
+   {
+    "id": "OQGva5Rs-ns",
+    "format": "short",
+    "titre": "Luštica Bay, Montenegro | Marina & Golf Living from €333,000 #Shorts",
+    "langue": "en",
+    "chaine": "Luxe Terra Group",
+    "date": "2026-12-16",
+    "duree": 23
+   }
+  ]
+ },
+ "mediterranee-guides/montenegro/Marina Bar": {
+  "fiche": "montenegro-marina-bar",
+  "nom": "Marina Bar",
+  "videos": [
+   {
+    "id": "8opHLbbBsW4",
+    "format": "short",
+    "titre": "Bar, Montenegro #shorts #beautiful #travel",
+    "langue": "en",
+    "chaine": "Travel VM",
+    "date": "2026-12-26",
+    "duree": 25
+   },
+   {
+    "id": "PNRvuBfUNl0",
+    "format": "short",
+    "titre": "Private Bootstour in Montenegro ab Marina Bar #shorts",
+    "langue": "de",
+    "chaine": "Monte i More",
+    "date": "2026-12-21",
+    "duree": 17
+   },
+   {
+    "id": "VX5PfCpuO_o",
+    "format": "short",
+    "titre": "Montenegro Urlaub ohne Stundenplan: Frühling 2027 in Bar #shorts",
+    "langue": "de",
+    "chaine": "Monte i More",
+    "date": "2026-12-20",
+    "duree": 21
+   }
+  ]
+ },
+ "mediterranee-guides/montenegro/Perast": {
+  "fiche": "montenegro-perast",
+  "nom": "Perast",
+  "videos": [
+   {
+    "id": "pJUJOU17vFY",
+    "format": "short",
+    "titre": "Perast in the rain: Montenegro without the crowds 🌧️🇲🇪 #shorts #perast #montenegro",
+    "langue": "en",
+    "chaine": "TUTİ",
+    "date": "2026-11-01",
+    "duree": 16
+   },
+   {
+    "id": "Xmsq2I0D-q0",
+    "format": "short",
+    "titre": "If You Haven’t Been to Perast, Montenegro Yet",
+    "langue": "en",
+    "chaine": "Nomad Maru",
+    "date": "2026-10-02",
+    "duree": 24
+   },
+   {
+    "id": "U6a8a4vdNyY",
+    "format": "video",
+    "titre": "Perast, Montenegro: What to Know Before You Visit",
+    "langue": "en",
+    "chaine": "Wolters World",
+    "date": "2026-09-30",
+    "duree": 556
+   }
+  ]
+ },
+ "mediterranee-guides/osm-me/Pine": {
+  "fiche": "montenegro-pine",
+  "nom": "Pine",
+  "videos": [
+   {
+    "id": "SO199KZngQM",
+    "format": "short",
+    "titre": "December in Montenegro 🌊🌲 | Sunny Adriatic Coastline & Pine Cliffs",
+    "langue": "en",
+    "chaine": "WHISPERING TRAILS",
+    "date": "2026-12-31",
+    "duree": 22
+   },
+   {
+    "id": "JubD9l1kjNM",
+    "format": "short",
+    "titre": "Sunlight Through the Pine Trees ☀️🌲 | Rafailovići",
+    "langue": "en",
+    "chaine": "Nature Lens",
+    "date": "2026-12-04",
+    "duree": 32
+   },
+   {
+    "id": "PNqEfiHF4Wk",
+    "format": "short",
+    "titre": "Black Lake Durmitor: glassy glacial waters mirrored beneath rugged pine-clad peaks in 4K",
+    "langue": "en",
+    "chaine": "World Serenity 4K",
+    "date": "2026-11-27",
+    "duree": 49
+   }
+  ]
+ },
+ "mediterranee-guides/osm-me/Porto Montenegro": {
+  "fiche": "montenegro-porto-montenegro",
+  "nom": "Porto Montenegro",
+  "videos": [
+   {
+    "id": "NZpwQqceOTo",
+    "format": "short",
+    "titre": "What does €1.5 million buy you in Porto Montenegro? #realestate #portomontenegro #tivat",
+    "langue": "en",
+    "chaine": "ntRealty - Montenegro Real Estate Professionals",
+    "date": "2026-11-07",
+    "duree": 32
+   },
+   {
+    "id": "n3NKONl5uXc",
+    "format": "video",
+    "titre": "Porto Montenegro: from Tivat Naval Base to Luxury Marina | €1.5m Penthouse Tour",
+    "langue": "en",
+    "chaine": "ntRealty - Montenegro Real Estate Professionals",
+    "date": "2026-11-07",
+    "duree": 488
+   },
+   {
+    "id": "yJZq9Bit8t4",
+    "format": "short",
+    "titre": "Porto Montenegro 🇲🇪 Tivat",
+    "langue": "sr",
+    "chaine": "farxod Shodiyev",
+    "date": "2026-11-06",
+    "duree": 35
+   }
+  ]
+ },
+ "mediterranee-guides/osm-me/Portonovi Marina": {
+  "fiche": "montenegro-portonovi-marina",
+  "nom": "Portonovi Marina",
+  "videos": [
+   {
+    "id": "pxxSc21yi-I",
+    "format": "video",
+    "titre": "Three bedrooms on the marina | Portonovi, Montenegro",
+    "langue": "en",
+    "chaine": "LIVERIA - International Realty",
+    "date": "2026-12-17",
+    "duree": 61
+   },
+   {
+    "id": "-YcRPIVvSKk",
+    "format": "video",
+    "titre": "Luxury Penthouse at Portonovi, Herceg Novi, Montenegro | Sea-View Luxury Residence in Boka Bay",
+    "langue": "en",
+    "chaine": "Montenegro Properties",
+    "date": "2026-11-09",
+    "duree": 178
+   },
+   {
+    "id": "B6pM1lU0gvQ",
+    "format": "short",
+    "titre": "Beautiful Yachts in Portonovi, Montenegro ⛵",
+    "langue": "en",
+    "chaine": "Nature Lens",
+    "date": "2026-11-06",
+    "duree": 37
+   }
+  ]
+ },
+ "mediterranee-guides/montenegro/Rose bay": {
+  "fiche": "montenegro-rose-bay",
+  "nom": "Rose bay",
+  "videos": [
+   {
+    "id": "xcBIrQePO3w",
+    "format": "short",
+    "titre": "Wachhaus Caballa is a fort near rose bay in Montenegro.",
+    "langue": "en",
+    "chaine": "Xplor8tor1",
+    "date": "2026-12-18",
+    "duree": 29
+   },
+   {
+    "id": "0JR4xx5BJUI",
+    "format": "video",
+    "titre": "Iberostar Rose Hall Suites, Montego Bay: Is It Worth It? | Bro Is All Over",
+    "langue": "en",
+    "chaine": "Bro Is All Over",
+    "date": "2026-11-20",
+    "duree": 188
+   },
+   {
+    "id": "W6q8upQ_Yt8",
+    "format": "short",
+    "titre": "Forte Rose Beach 2, Montenegro",
+    "langue": "en",
+    "chaine": "unpacq",
+    "date": "2026-07-07",
+    "duree": 15
+   }
+  ]
+ },
+ "mediterranee-guides/montenegro/Škver harbour": {
+  "fiche": "montenegro-skver-harbour",
+  "nom": "Škver harbour",
+  "videos": [
+   {
+    "id": "HiqiEKl-D8Q",
+    "format": "short",
+    "titre": "Jutarnja atmosfera u Luci Škver u Herceg Novom💙🐟#hercegnovi #škver #montenegro #crnagora #gpanjkov",
+    "langue": "sr",
+    "chaine": "Goran Panjkov",
+    "date": "2026-07-16",
+    "duree": 53
+   },
+   {
+    "id": "rUuO4A4hwps",
+    "format": "short",
+    "titre": "📍Najbolji restoran u srcu Herceg Novog – luka Škver! 🥩🧀🥗🥃🍾",
+    "langue": "sr",
+    "chaine": "Goran Panjkov",
+    "date": "2025-08-07",
+    "duree": 60
+   },
+   {
+    "id": "DFFTrFuUtjU",
+    "format": "short",
+    "titre": "Beauty of skver ⛵ #montenegro",
+    "langue": "en",
+    "chaine": "ANUVIN ANBAGAM",
+    "date": "2023-07-18",
+    "duree": 30
+   }
+  ]
+ },
+ "mediterranee-guides/montenegro/Sveti Stefan": {
+  "fiche": "montenegro-sveti-stefan",
+  "nom": "Sveti Stefan",
+  "videos": [
+   {
+    "id": "BpxgyIpJtD4",
+    "format": "short",
+    "titre": "Sveti Stefan Island Village, Montenegro",
+    "langue": "en",
+    "chaine": "The Rhythm",
+    "date": "2027-01-01",
+    "duree": 21
+   },
+   {
+    "id": "fm1OrJfd7rk",
+    "format": "short",
+    "titre": "Stone, sea, and a sunset worth the detour. | Sveti Stefan, Montenegro",
+    "langue": "en",
+    "chaine": "Koray Travels",
+    "date": "2026-12-30",
+    "duree": 25
+   },
+   {
+    "id": "o9821pq1lHI",
+    "format": "video",
+    "titre": "Sveti Stefan Montenegro (2026 Guide) — Can You Visit the Island? Beaches & Milocer Park",
+    "langue": "en",
+    "chaine": "Croatia Travels",
+    "date": "2026-12-16",
+    "duree": 86
+   }
+  ]
+ },
  "caraibes-gps/3.34/Carr’s Bay": {
   "fiche": "montserrat-carrs-bay",
   "nom": "Carr’s Bay",
@@ -41684,6 +43391,558 @@
     "chaine": "Sailing PILAR - Blue Dot Voyages",
     "date": "2024-12-13",
     "duree": 1123
+   }
+  ]
+ },
+ "pacifique-guides/niue/Alofi": {
+  "fiche": "niue-alofi",
+  "nom": "Alofi",
+  "videos": [
+   {
+    "id": "BI9l3Mjbo3o",
+    "format": "short",
+    "titre": "Alofi, Niue, 2025",
+    "langue": "en",
+    "chaine": "Ben",
+    "date": "2026-10-13",
+    "duree": 35
+   },
+   {
+    "id": "6sD_b-tXYoc",
+    "format": "video",
+    "titre": "Exploring Niue 🇳🇺 | Heavy Rain in Alofi, Omahi Sea Track & Private Plantation Drive | South Pacific",
+    "langue": "en",
+    "chaine": "LONE TRACK",
+    "date": "2026-09-19",
+    "duree": 470
+   },
+   {
+    "id": "6OVETWJLuaY",
+    "format": "video",
+    "titre": "🦀 Niue's Hidden Gems: Alofi Friday Market & Giant Coconut Crab (UGA) | South Pacific Island Life",
+    "langue": "en",
+    "chaine": "LONE TRACK",
+    "date": "2026-09-05",
+    "duree": 546
+   }
+  ]
+ },
+ "pacifique-guides/nouvelle-caledonie/Baie de Prony": {
+  "fiche": "nouvelle-caledonie-grande-terre-baie-de-prony",
+  "nom": "Baie de Prony",
+  "videos": [
+   {
+    "id": "xmMWT2AUng0",
+    "format": "video",
+    "titre": "Prony : un paradis caché au cœur du Grand Sud calédonien 🌴 | ILBDM #6",
+    "langue": "fr",
+    "chaine": "Nouvelle-Calédonie la 1ère",
+    "date": "2026-11-14",
+    "duree": 1108
+   },
+   {
+    "id": "iah6FY9xeK4",
+    "format": "video",
+    "titre": "Prony : du bagne au Paradis",
+    "langue": "fr",
+    "chaine": "seimelo",
+    "date": "2026-05-21",
+    "duree": 228
+   },
+   {
+    "id": "GnPkEx6FzgU",
+    "format": "short",
+    "titre": "Explore #NewCaledonia Great South from underwater and its impressing Prony Needle 💦",
+    "langue": "en",
+    "chaine": "New Caledonia",
+    "date": "2024-04-23",
+    "duree": 38
+   }
+  ]
+ },
+ "pacifique-guides/nouvelle-caledonie/Port Moselle": {
+  "fiche": "nouvelle-caledonie-grande-terre-port-moselle",
+  "nom": "Port Moselle",
+  "videos": [
+   {
+    "id": "_MqMzZiHJn4",
+    "format": "video",
+    "titre": "NOUS ÉTIONS SUR L AIRE DE CAMPING CAR GRATUITE DE SAINT-NICOLAS-DE-PORT (MEURTHE-ET-MOSELLE)",
+    "langue": "fr",
+    "chaine": "momos  camping-car",
+    "date": "2026-12-18",
+    "duree": 329
+   },
+   {
+    "id": "7LZgbuCexJ8",
+    "format": "video",
+    "titre": "Driving 🏝️New Caledonia🏝️: Port MOSELLE to Port DESPOINTES.",
+    "langue": "en",
+    "chaine": "🏝️NEW CALEDONIA🏝️ Unveiled",
+    "date": "2023-03-20",
+    "duree": 1940
+   }
+  ]
+ },
+ "pacifique-guides/nouvelle-caledonie/Baie de Kuto": {
+  "fiche": "nouvelle-caledonie-ile-des-pins-baie-de-kuto",
+  "nom": "Baie de Kuto",
+  "videos": [
+   {
+    "id": "kUyXkQqepr4",
+    "format": "video",
+    "titre": "Baie de Kuto, Île des Pins 🇳🇨 | من الغابة إلى الجنة 🌴 | Forest to Turquoise Beach Magic!",
+    "langue": "ar",
+    "chaine": "Khaled Voyager & Explorer ",
+    "date": "2026-11-15",
+    "duree": 455
+   },
+   {
+    "id": "BgNgTPkCK8s",
+    "format": "short",
+    "titre": "Baie de Kuto",
+    "langue": "fr",
+    "chaine": "Aux mains de Caroline",
+    "date": "2026-10-15",
+    "duree": 23
+   },
+   {
+    "id": "9ftKvP7kSX8",
+    "format": "short",
+    "titre": "Sunset dans la baie de Kuto",
+    "langue": "fr",
+    "chaine": "Antoine Elziere",
+    "date": "2026-02-28",
+    "duree": 35
+   }
+  ]
+ },
+ "pacifique-guides/osm-nz/Auckland Central Marina": {
+  "fiche": "nouvelle-zelande-auckland-auckland-central-marina",
+  "nom": "Auckland Central Marina",
+  "videos": [
+   {
+    "id": "6rtXnSZWVNc",
+    "format": "short",
+    "titre": "Viaduct Harbour Auckland Central",
+    "langue": "en",
+    "chaine": "Vicinity NZ",
+    "date": "2026-01-12",
+    "duree": 39
+   },
+   {
+    "id": "U2TcCuefufA",
+    "format": "video",
+    "titre": "Elegant Marina Retreat - 1A/22 Pakenham Street E, Auckland Central",
+    "langue": "en",
+    "chaine": "Gabriela Galateanu ",
+    "date": "2023-12-21",
+    "duree": 78
+   },
+   {
+    "id": "INUTvpUMlsY",
+    "format": "video",
+    "titre": "Viaduct Harbour Auckland, city's most central marina",
+    "langue": "en",
+    "chaine": "& Unfiltered Life",
+    "date": "2023-03-01",
+    "duree": 143
+   }
+  ]
+ },
+ "pacifique-guides/osm-nz/Bayswater Marina": {
+  "fiche": "nouvelle-zelande-auckland-bayswater-marina",
+  "nom": "Bayswater Marina",
+  "videos": [
+   {
+    "id": "VHtLPl8GexA",
+    "format": "short",
+    "titre": "Gearing up for ferry trip from bayswater #bayswater #auckland #supercalifragilisticexpialidocious",
+    "langue": "en",
+    "chaine": "Explore the beautiful place",
+    "date": "2026-10-01",
+    "duree": 24
+   },
+   {
+    "id": "kIMMTRW1N-c",
+    "format": "video",
+    "titre": "Auckland city, Auckland Harbour Bridge 🌉 and Sunset 🌇 ✨️. From Bayswater Marina, North Shore.",
+    "langue": "en",
+    "chaine": "Andrew the Kiwi ",
+    "date": "2026-01-27",
+    "duree": 181
+   },
+   {
+    "id": "6l0o9mNbNLk",
+    "format": "video",
+    "titre": "DEVON PORT+BAYSWATER MARINA|AUCKLAND NEW ZEALAND",
+    "langue": "en",
+    "chaine": "Gilbacstv family vlog",
+    "date": "2025-06-19",
+    "duree": 382
+   }
+  ]
+ },
+ "pacifique-guides/osm-nz/Gulf Harbour Marina": {
+  "fiche": "nouvelle-zelande-auckland-gulf-harbour-marina",
+  "nom": "Gulf Harbour Marina",
+  "videos": [
+   {
+    "id": "-gZnzwapVMY",
+    "format": "video",
+    "titre": "GULF HARBOUR , Whangaparāoa Peninsula in Auckland, New Zealand .... ",
+    "langue": "en",
+    "chaine": "Touch Of Paradise  (Z ලංකා)",
+    "date": "2026-12-27",
+    "duree": 70
+   },
+   {
+    "id": "KWsGbyEs9Uk",
+    "format": "video",
+    "titre": "캠핑카여행7- 대참사? 짱구야 제발…(Gulf Harbour Marina)",
+    "langue": "ko",
+    "chaine": "k-grey nomad ^-^ 뻥쟁이 아저씨",
+    "date": "2026-11-07",
+    "duree": 1465
+   },
+   {
+    "id": "T_0e1AM5_bQ",
+    "format": "short",
+    "titre": "奥克兰最像欧洲的 Marina，我找到了。游艇、海风、碧蓝的海水，没有拥挤的人群，只有慢下来的时间。如果你也喜欢安静看海，这里值得收藏。📍Gulf Harbour Marina, Auckland",
+    "langue": "zh",
+    "chaine": "NewIsle Journeys (新岛风光行)",
+    "date": "2026-10-26",
+    "duree": 22
+   }
+  ]
+ },
+ "pacifique-guides/osm-nz/Milford Marina": {
+  "fiche": "nouvelle-zelande-auckland-milford-marina",
+  "nom": "Milford Marina",
+  "videos": [
+   {
+    "id": "nwQcFHzZ5-Y",
+    "format": "video",
+    "titre": "Open Water Swim Training & Clinics - Milford Beach, Auckland",
+    "langue": "en",
+    "chaine": "Boost Coaching Ltd",
+    "date": "2026-12-01",
+    "duree": 74
+   },
+   {
+    "id": "UbXy7yGQlwM",
+    "format": "short",
+    "titre": "9 Holiday Road, Milford, North Shore City",
+    "langue": "en",
+    "chaine": "New Zealand Sotheby's International Realty",
+    "date": "2026-08-20",
+    "duree": 48
+   },
+   {
+    "id": "9aPikYtTkyw",
+    "format": "video",
+    "titre": "Walk to Milford Beach | Milford, Auckland North Shore | 4K",
+    "langue": "en",
+    "chaine": "Walk NZ",
+    "date": "2026-04-17",
+    "duree": 610
+   }
+  ]
+ },
+ "pacifique-guides/osm-nz/Orapiu Bay": {
+  "fiche": "nouvelle-zelande-auckland-orapiu-bay",
+  "nom": "Orapiu Bay",
+  "videos": [
+   {
+    "id": "QujmMFleTs4",
+    "format": "video",
+    "titre": "8 and 24 Te Matuku Point Lane, Orapiu, Waiheke Island",
+    "langue": "en",
+    "chaine": "New Zealand Sotheby's International Realty",
+    "date": "2026-08-23",
+    "duree": 120
+   },
+   {
+    "id": "VZrmGSaCqQE",
+    "format": "video",
+    "titre": "739 Orapiu Road, Orapiu, Waiheke Island",
+    "langue": "zx",
+    "chaine": "New Zealand Sotheby's International Realty",
+    "date": "2026-02-09",
+    "duree": 121
+   },
+   {
+    "id": "wSYrq63k-9E",
+    "format": "video",
+    "titre": "729 Orapiu Road, Waiheke Island",
+    "langue": "zx",
+    "chaine": "New Zealand Sotheby's International Realty",
+    "date": "2026-01-21",
+    "duree": 121
+   }
+  ]
+ },
+ "pacifique-guides/osm-nz/Sandspit Marina": {
+  "fiche": "nouvelle-zelande-auckland-sandspit-marina",
+  "nom": "Sandspit Marina",
+  "videos": [
+   {
+    "id": "1AkHgjJVA1Y",
+    "format": "video",
+    "titre": "5 Kotare Place, Sandspit: 3D Views and Double D Living",
+    "langue": "en",
+    "chaine": "Di Balich",
+    "date": "2026-02-23",
+    "duree": 62
+   },
+   {
+    "id": "ICA5Xi1DMOI",
+    "format": "short",
+    "titre": "26 Brick Bay Drive, Sandspit",
+    "langue": "en",
+    "chaine": "Dianna Coman",
+    "date": "2024-12-28",
+    "duree": 33
+   },
+   {
+    "id": "1c3etZD8V3M",
+    "format": "video",
+    "titre": "NZ | Buy house at 76 Brick Bay Drive, Sandspit, Rodney, Auckland, NewZealand | MapFlagged",
+    "langue": "en",
+    "chaine": "MapFlagged",
+    "date": "2024-10-07",
+    "duree": 191
+   }
+  ]
+ },
+ "pacifique-guides/osm-nz/Silver Bay": {
+  "fiche": "nouvelle-zelande-auckland-silver-bay",
+  "nom": "Silver Bay",
+  "videos": [
+   {
+    "id": "f6OpFKPLuvo",
+    "format": "video",
+    "titre": "Jeff Snyder - Church Inside The YMCA - CITY Movement - Silver Bay 2025",
+    "langue": "en",
+    "chaine": "Archie Adams",
+    "date": "2025-10-15",
+    "duree": 2220
+   },
+   {
+    "id": "9TJ9lGDnTNE",
+    "format": "short",
+    "titre": "Silver Riders do Boys Toys in Browns Bay, Auckland  New Zealand 🇳🇿",
+    "langue": "en",
+    "chaine": "Angie's 2 Wheels",
+    "date": "2025-09-14",
+    "duree": 33
+   },
+   {
+    "id": "jXOcNYQYAbE",
+    "format": "short",
+    "titre": "How to target silver trevally in NZ 🎣🇳🇿",
+    "langue": "en",
+    "chaine": "Auckland Fishing",
+    "date": "2025-03-29",
+    "duree": 32
+   }
+  ]
+ },
+ "pacifique-guides/osm-nz/Waiheke Marina": {
+  "fiche": "nouvelle-zelande-auckland-waiheke-marina",
+  "nom": "Waiheke Marina",
+  "videos": [
+   {
+    "id": "VngvB7oWf98",
+    "format": "video",
+    "titre": "National winks to Opportunity promising to review bottom trawling and create new Waiheke reserve",
+    "langue": "en",
+    "chaine": "nzherald.co.nz",
+    "date": "2026-10-10",
+    "duree": 102
+   },
+   {
+    "id": "kBoeVG397KM",
+    "format": "short",
+    "titre": "🇳🇿 Planning a Waiheke Island Trip? You Need to See This! 🌊⛵",
+    "langue": "en",
+    "chaine": "ASHISH GUSAIN VLOGGER",
+    "date": "2026-09-23",
+    "duree": 39
+   },
+   {
+    "id": "fYFbJBdpjnM",
+    "format": "video",
+    "titre": "New Zealand's Iconic Ferry Journey - SeaLink Waiheke Island Experience🌺",
+    "langue": "en",
+    "chaine": "New Zealand Unfolded",
+    "date": "2026-09-10",
+    "duree": 104
+   }
+  ]
+ },
+ "pacifique-guides/osm-nz/Westhaven Marina": {
+  "fiche": "nouvelle-zelande-auckland-westhaven-marina",
+  "nom": "Westhaven Marina",
+  "videos": [
+   {
+    "id": "H8YMs2KemMk",
+    "format": "short",
+    "titre": "Auckland Harbour Bridge & Westhaven Harbour #like + #subscribe & Happy 2027 NZ!",
+    "langue": "en",
+    "chaine": "Explore Auckland , NZ with @TheOrangeGrove Air BnB",
+    "date": "2026-12-29",
+    "duree": 22
+   },
+   {
+    "id": "WLKeYe044yI",
+    "format": "short",
+    "titre": "Westhaven Marina, Auckland 🇳🇿🌊 | Clear Skies & Harbour Views #shorts",
+    "langue": "en",
+    "chaine": "Aero Land",
+    "date": "2026-12-23",
+    "duree": 30
+   },
+   {
+    "id": "052VeXCGepA",
+    "format": "short",
+    "titre": "Grey skies and calm waters at  Westhaven #auckland #views #newzealand #shorts #ytshorts",
+    "langue": "en",
+    "chaine": "VlogonwithHRISHI",
+    "date": "2026-12-07",
+    "duree": 16
+   }
+  ]
+ },
+ "pacifique-guides/osm-nz/Waikawa Marina": {
+  "fiche": "nouvelle-zelande-marlborough-waikawa-marina",
+  "nom": "Waikawa Marina",
+  "videos": [
+   {
+    "id": "2vx4RljR0aM",
+    "format": "video",
+    "titre": "Overfalls & Down The Sounds. Sailing the mythical Marlborough Sounds from Wakatahuri to Waikawa.",
+    "langue": "en",
+    "chaine": "Longform Sailing",
+    "date": "2026-12-31",
+    "duree": 1419
+   },
+   {
+    "id": "sLK-kGLFIcE",
+    "format": "short",
+    "titre": "4/93 Waikawa Road, Picton, Marlborough",
+    "langue": "en",
+    "chaine": "Property Brokers",
+    "date": "2026-11-25",
+    "duree": 21
+   },
+   {
+    "id": "odxHPdcw_A4",
+    "format": "video",
+    "titre": "Waikawa Bay, Picton | Will Porter Team - Bayleys Marlborough",
+    "langue": "en",
+    "chaine": "Real Photo - Sam McDonald",
+    "date": "2026-10-28",
+    "duree": 114
+   }
+  ]
+ },
+ "pacifique-guides/osm-nz/Nelson Marina": {
+  "fiche": "nouvelle-zelande-nelson-nelson-marina",
+  "nom": "Nelson Marina",
+  "videos": [
+   {
+    "id": "jh0xnzWUrv4",
+    "format": "video",
+    "titre": "Marina Resort, Nelson Bay, Australia | Travel With Chitra",
+    "langue": "en",
+    "chaine": "Travel With Chitra",
+    "date": "2026-11-12",
+    "duree": 165
+   },
+   {
+    "id": "LCRYXGtu7-I",
+    "format": "video",
+    "titre": "❤️ **MIL RAZÕES – Nelson Mimbir & Marina**",
+    "langue": "pt",
+    "chaine": "AFRO MIMBIR",
+    "date": "2026-11-08",
+    "duree": 363
+   },
+   {
+    "id": "gHUckfiB6VY",
+    "format": "short",
+    "titre": "this is the old part of Nelson City Marina",
+    "langue": "en",
+    "chaine": "Just Fun With Alan",
+    "date": "2026-10-18",
+    "duree": 15
+   }
+  ]
+ },
+ "pacifique-guides/osm-nz/Bay of Islands Marina": {
+  "fiche": "nouvelle-zelande-northland-bay-of-islands-marina",
+  "nom": "Bay of Islands Marina",
+  "videos": [
+   {
+    "id": "O_V1E1wKEjY",
+    "format": "video",
+    "titre": "January Cruise Part 3 - Whangamumu to Bay of Islands - SV WAKAWAKA 2026",
+    "langue": "en",
+    "chaine": "eyes333333",
+    "date": "2026-12-28",
+    "duree": 1018
+   },
+   {
+    "id": "O4uIYH7QZsM",
+    "format": "video",
+    "titre": "Bay of Islands: Teluk Tempat Selandia Baru Lahir!",
+    "langue": "id",
+    "chaine": "Xevron Mahesa",
+    "date": "2026-12-17",
+    "duree": 64
+   },
+   {
+    "id": "GYFTA_KSpFs",
+    "format": "video",
+    "titre": "Bay of Islands, Nouvelle-Zélande - Oct nov 2026",
+    "langue": "fr",
+    "chaine": "Paul et Dom’ PEIKEA",
+    "date": "2026-11-22",
+    "duree": 726
+   }
+  ]
+ },
+ "pacifique-guides/osm-nz/Marsden Cove Marina": {
+  "fiche": "nouvelle-zelande-northland-marsden-cove-marina",
+  "nom": "Marsden Cove Marina",
+  "videos": [
+   {
+    "id": "uNSFuN3_j0s",
+    "format": "short",
+    "titre": "Building at Marsden Cove? TC3 slabs and ground replacement",
+    "langue": "en",
+    "chaine": "Marsden Homes",
+    "date": "2026-11-26",
+    "duree": 40
+   },
+   {
+    "id": "8LR87m3J63s",
+    "format": "short",
+    "titre": "How Pauanui Inspired the Marsden Cove Canals #shorts",
+    "langue": "en",
+    "chaine": "The Puzzle Factory Podcast",
+    "date": "2026-08-28",
+    "duree": 32
+   },
+   {
+    "id": "HEqe2p5BXmo",
+    "format": "video",
+    "titre": "TE ARAROA - NZ - NOVEMBRE 2025 - DE CAP REINGA A MARSDEN COVE",
+    "langue": "fr",
+    "chaine": "Paul et Dom’ PEIKEA",
+    "date": "2025-11-27",
+    "duree": 495
    }
   ]
  },
