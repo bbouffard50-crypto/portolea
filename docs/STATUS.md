@@ -1,4 +1,7 @@
 # État du projet
+- 31/12 Malé (Maldives) replacé (demandé par le fondateur, « corrige aussi Malé », EN PRODUCTION sur son oui « Yes, to production ») : le point Gemini était sur une plage d'un lagon fermé par la chaussée Hulhulé - Hulhumalé, la route de D149 en faisait le tour de l'atoll (Malé - Colombo 499 milles).
+  Nouveau repère : centre de la zone de mouillage des petits navires d'OSM (w292483582, avis aux navigateurs NM 5053(P)/2013), 4.2088, 73.5171, à l'ouest de Hulhumalé (`georef-geojson.csv` de l'océan Indien) ; graphe recalculé, Malé - Colombo 414,7 milles.
+  4 blocs par langue traduits par script depuis les anciens (coordonnées, « à 1 M » du Bodu Eid) ; en PL « et » → « i », en DE « E » → « O ».
 - 30/12 Points ouverts du rapport D131/D138 sourcés sur le oui du fondateur (« Oui, sur dev »), sur dev : Marine Stadium Marina 20 à 40 pi (12,2 m, miami.gov ;
   attribut `longueur_max` 13 → 12.2), chantier Ciramar / Dominicana Caribbean Shipyards (navires de commerce) à Las Calderas, Grenville port d'entrée officiel
   (Grenada Ports Authority, Pure Grenada ; plus de « fermé le week-end » ; attribut `clearance` oui, carte Douane corrigée), Cruz Bay au nord des bouées vertes (NPS), Guánica fond mou de bonne tenue (Coast
