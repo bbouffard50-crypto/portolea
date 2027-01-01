@@ -32,6 +32,12 @@ class Choix(unittest.TestCase):
         self.assertEqual(res["libelles"]["en"], "British Virgin Islands")
         self.assertEqual(res["alias"], ["Virgin Islands, British"])  # codes et sigles écartés, la casse ne fait pas un autre nom
 
+    def test_libelle_commun_a_toutes_les_langues(self):
+        # Q52636 : Wikidata a retiré le libellé es « Menorca », rangé dans « mul » ; la page espagnole écrivait « Minorque ».
+        res = n.noms(element(libelles=[("mul", "Menorca"), ("fr", "Minorque"), ("pl", "Minorka")]), "Minorque")["libelles"]
+        self.assertEqual({lg: res.get(lg) for lg in ("es", "fr", "pl", "mul")}, {"es": "Menorca", "fr": "Minorque", "pl": "Minorka", "mul": None})
+        self.assertEqual(n.noms(element(libelles=[("en", "Hog Cay")]), "Hog Cay")["libelles"], {"en": "Hog Cay"})  # ni es ni mul : rien
+
 
 class Centres(unittest.TestCase):
     def test_centre_des_escales_sous_zones_comprises(self):
