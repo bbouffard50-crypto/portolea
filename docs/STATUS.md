@@ -1,4 +1,7 @@
 # État du projet
+- 01/01 Fond « roche » : `FONDS["roche"]` sans limite de mot prenait « approche », « proches », « accroche » (pas en production, aperçu dev seulement). Règle `\broches?\b|\brocheu|\brocher` :
+  54 lieux perdent un faux fond de roche sur main, 55 sur deployer-dev (+ Paynes Bay, volume 4), aucun n'en gagne ; tous relus (note `roche-approche.md`). Test `test_approche_n_est_pas_une_roche`.
+  `faits-sources.csv` : 4 lignes de guide de Sainte-Anne corrigées à la main (sinon grade X, fond retiré de la fiche) ; 121 à 122 blocs par langue ajoutés en fin de CSV (90 par script, 17 à la main relus).
 - 31/12 Malé (Maldives) replacé (demandé par le fondateur, « corrige aussi Malé » ; pas en production) : le point Gemini était sur une plage d'un lagon fermé par la chaussée Hulhulé - Hulhumalé, la route de D149 en faisait le tour de l'atoll (Malé - Colombo 499 milles).
   Nouveau repère : centre de la zone de mouillage des petits navires d'OSM (w292483582, avis aux navigateurs NM 5053(P)/2013), 4.2088, 73.5171, à l'ouest de Hulhumalé (`georef-geojson.csv` de l'océan Indien) ; graphe recalculé, Malé - Colombo 414,7 milles.
   4 blocs par langue traduits par script depuis les anciens (coordonnées, « à 1 M » du Bodu Eid) ; en PL « et » → « i », en DE « E » → « O ».

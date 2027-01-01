@@ -45,6 +45,13 @@ class Guides(unittest.TestCase):
             self.assertNotIn("corail", fond, texte)
         self.assertEqual(am.lecture_guides(passage("Fond de sable et herbier."))["fond"], "sable;herbier")
 
+    def test_approche_n_est_pas_une_roche(self):
+        """« approche », « proches », « accroche » ne sont pas un fond de roche : 55 fiches en avaient un à tort (01/01/2027)."""
+        for texte in ("Sable. Approche franche sur la côte ouest.", "Sable, îlots proches.", "Sable, vérifier l’accroche."):
+            self.assertEqual(am.automatique(passage(texte))["fond"], "sable", texte)
+        for texte, fond in (("Fond rocheux.", "roche"), ("Sable et roches.", "sable;roche"), ("Sable, rochers au nord.", "sable;roche")):
+            self.assertEqual(am.automatique(passage(texte))["fond"], fond, texte)
+
     def test_doute(self):
         a = am.lecture_guides(passage("Les bouées aperçues peuvent être privées."))
         self.assertEqual(a["amarrage"], "bouee?")
