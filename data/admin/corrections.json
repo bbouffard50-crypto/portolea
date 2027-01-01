@@ -374,7 +374,11 @@
    "type": "mouillage"
   },
   "caraibes-gps/2.46/Wickham’s Cay": {
-   "modifie_le": "2026-12-30",
+   "lat": 18.4233,
+   "lon": -64.6172,
+   "modifie_le": "2026-12-31",
+   "nom": "Village Cay Marina",
+   "note": "Doublon apparent de Sunsail Tortola tranché le 31/12/2026 (« Oui, règle-les ») : la fiche décrit Village Cay (guide 02, 100 places, VHF 16/71) mais l'épingle était sur la base The Moorings ; renommée et reposée sur OSM node 2286686410 « Village Cay Marina ».",
    "sous_type": "Port / quai",
    "type": "port_marina"
   },
@@ -574,8 +578,10 @@
    "type": "mouillage"
   },
   "caraibes-gps/4.08/Careenage": {
-   "modifie_le": "2026-12-30",
+   "modifie_le": "2026-12-31",
+   "note": "Doublon de The Careenage (osm/n2397309723, même bassin, 0,2 M), archivé le 31/12/2026 (« Oui, règle-les ») ; The Careenage garde les faits du bassin.",
    "sous_type": "Port / quai",
+   "statut_publication": "archive",
    "type": "port_marina"
   },
   "caraibes-gps/4.20/Beauséjour Bay": {
